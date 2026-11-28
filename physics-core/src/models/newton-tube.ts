@@ -108,9 +108,9 @@ export class NewtonTubeModel extends PhysicsModelBase {
                 t: tCoin,
                 position: { ...landingPos },
                 velocity: { x: 0, y: 0 },
-                description: `硬币在 t=${tCoin.toFixed(3)}s 落地 (自由落体 t=√(2H/g)), 触地速度 ${(g * tCoin).toFixed(
-                    2
-                )} m/s 后停于 y=0`
+                description: `硬币在 t=${tCoin.toFixed(3)}s 落地 (自由落体 t=√(2H/g)), 触地速度 ${(
+                    g * tCoin
+                ).toFixed(2)} m/s 后停于 y=0`
             });
         }
         if (withAir) {
@@ -192,12 +192,7 @@ export class NewtonTubeModel extends PhysicsModelBase {
                     ? `空气介质: 硬币自由落体于 t=${tCoin.toFixed(3)}s 落地, 羽毛受线性阻力于 t=${tFeather.toFixed(3)}s 落地, 任意时刻羽毛不领先硬币`
                     : `真空介质: 硬币与羽毛均做自由落体, 同时于 t=${tCoin.toFixed(3)}s 落地`,
                 steps: [
-                    {
-                        order: 1,
-                        description: '硬币自由落体',
-                        formula: 'y = H − ½·g·t²',
-                        calculation: `H=${H}m, g=${g}m/s², t_落=√(2H/g)=${tCoin.toFixed(3)}s`
-                    },
+                    { order: 1, description: '硬币自由落体', formula: 'y = H − ½·g·t²', calculation: `H=${H}m, g=${g}m/s², t_落=√(2H/g)=${tCoin.toFixed(3)}s` },
                     ...(withAir
                         ? [
                               {
@@ -284,7 +279,12 @@ export class NewtonTubeModel extends PhysicsModelBase {
 }
 
 /** 二分求精羽毛落地时刻: 单调函数 d(t) = H 的根, 上界由 tCoin 与匀速段估计取大者 */
-function bisectLanding(drop: (t: number) => number, H: number, tCoin: number, tau: number): number {
+function bisectLanding(
+    drop: (t: number) => number,
+    H: number,
+    tCoin: number,
+    tau: number
+): number {
     let lo = 0;
     let hi = Math.max(tCoin, tau, 1);
     // 上界倍增直到 d(hi) ≥ H (d 单调递增, 必然到达)
