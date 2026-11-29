@@ -14,12 +14,18 @@ import { makeBox, makeCylinder, makeLine, makeTextSprite, updateTextSprite } fro
 import { num } from './params';
 
 const WORLD_SCALE = 0.16;
+const INTERFERENCE_SLIT_Y = 0.065;
+const INTERFERENCE_HALF_SCREEN = 0.39;
+const INTERFERENCE_HALF_WINDOW_ORDERS = 2.5;
 
 interface WaveOpticsHandles {
     rootGroup: THREE.Group;
     bench: THREE.Mesh;
     sourceHousing: THREE.Mesh;
     slitPlate: THREE.Group;
+    genericSlit: THREE.Group;
+    doubleSlit: THREE.Group;
+    incidentRays: THREE.Line[];
     /** 单缝前透明薄片示意 (#181 interference 专用，默认隐藏) */
     filmSlab: THREE.Mesh;
     screenBoard: THREE.Mesh;
@@ -94,21 +100,45 @@ export const waveOpticsRig: SceneRig = {
         const slitPlate = new THREE.Group();
         slitPlate.position.set(-0.3, 0.55, 0);
 
+        const genericSlit = new THREE.Group();
         const plateFrame = makeBox(0.02, 0.32, 0.32, 0x0f172a, 0.5, 0.2);
-        slitPlate.add(plateFrame);
+        genericSlit.add(plateFrame);
+        for (const z of [-0.06, 0.06]) {
+            const slitEdge = makeBox(0.022, 0.22, 0.1, 0x1e293b, 0.3, 0.1);
+            slitEdge.position.z = z;
+            genericSlit.add(slitEdge);
+        }
+        slitPlate.add(genericSlit);
 
-        // 双缝/单缝狭缝透光片
-        const slitLeft = makeBox(0.022, 0.22, 0.1, 0x1e293b, 0.3, 0.1);
-        slitLeft.position.set(0, 0, -0.06);
-        slitPlate.add(slitLeft);
+        // 两个沿 y 轴分隔的实际透光开口，与屏上的条纹位移轴一致。
+        const doubleSlit = new THREE.Group();
+        const apertureHalfHeight = 0.012;
+        const innerEdge = INTERFERENCE_SLIT_Y - apertureHalfHeight;
+        const outerEdge = INTERFERENCE_SLIT_Y + apertureHalfHeight;
+        for (const [minY, maxY] of [
+            [-0.16, -outerEdge],
+            [-innerEdge, innerEdge],
+            [outerEdge, 0.16]
+        ] as const) {
+            const strip = makeBox(0.02, maxY - minY, 0.32, 0x0f172a, 0.5, 0.2);
+            strip.position.y = (minY + maxY) / 2;
+            doubleSlit.add(strip);
+        }
+        doubleSlit.visible = false;
+        slitPlate.add(doubleSlit);
 
-        const slitRight = makeBox(0.022, 0.22, 0.1, 0x1e293b, 0.3, 0.1);
-        slitRight.position.set(0, 0, 0.06);
-        slitPlate.add(slitRight);
+        const source = new THREE.Vector3(-1.25, 0.55, 0);
+        const incidentRays = [-1, 1].map(sign => {
+            const target = new THREE.Vector3(-0.31, 0.55 + sign * INTERFERENCE_SLIT_Y, 0);
+            const ray = makeLine([source, target], 0xef4444, 0.65);
+            ray.visible = false;
+            group.add(ray);
+            return ray;
+        });
 
-        // 单缝前透明薄片示意 (置于上缝 +y 侧，仅 interference 且 t>0 && n>1 时显式)
+        // 只在上缝入射一侧插入薄片。
         const filmSlab = new THREE.Mesh(
-            new THREE.BoxGeometry(0.014, 0.12, 0.24),
+            new THREE.BoxGeometry(0.014, 0.036, 0.24),
             new THREE.MeshPhysicalMaterial({
                 color: 0x38bdf8,
                 transparent: true,
@@ -116,7 +146,10 @@ export const waveOpticsRig: SceneRig = {
                 roughness: 0.1
             })
         );
-        filmSlab.position.set(0.026, 0.075, 0);
+        const filmX = -0.032;
+        const filmWorldX = slitPlate.position.x + filmX;
+        const rayFraction = (filmWorldX - source.x) / (-0.31 - source.x);
+        filmSlab.position.set(filmX, INTERFERENCE_SLIT_Y * rayFraction, 0);
         filmSlab.visible = false;
         slitPlate.add(filmSlab);
 
@@ -174,6 +207,9 @@ export const waveOpticsRig: SceneRig = {
             bench,
             sourceHousing,
             slitPlate,
+            genericSlit,
+            doubleSlit,
+            incidentRays,
             filmSlab,
             screenBoard,
             fringeGroup,
@@ -214,6 +250,14 @@ export const waveOpticsRig: SceneRig = {
         // #181 interference 双缝干涉 (含单缝插透明薄片相移) 专用消费引擎分支
         const isInterference =
             'filmThickness' in params || (mv !== undefined && 'fringeShiftMm' in mv && 'deltaYmm' in mv);
+        h.genericSlit.visible = !isInterference;
+        h.doubleSlit.visible = isInterference;
+        for (const line of h.incidentRays) {
+            line.visible = isInterference;
+            (line.material as THREE.LineBasicMaterial).color.setHex(lightColor);
+        }
+        for (const line of h.rayLines) line.visible = !isInterference;
+        if (!isInterference) h.interferenceState = undefined;
         if (isInterference) {
             const slitSepMm = num(params['slitSep'] ?? mv?.slitSeparationMm, 0.5);
             const screenDistM = num(params['screenDist'] ?? mv?.screenDistanceM, 2.0);
@@ -230,22 +274,22 @@ export const waveOpticsRig: SceneRig = {
             h.slitWidth = slitSepMm;
             h.distance = screenDistM;
             h.sceneType = 'interference';
-            h.filmSlab.visible = hasFilm;
+            h.filmSlab.visible = filmThicknessUm > 0;
 
-            const visualSpacing = THREE.MathUtils.clamp(deltaYmm * 0.018, 0.02, 0.085);
-            const shiftY = hasFilm ? THREE.MathUtils.clamp(filmShiftOrders * visualSpacing, -0.32, 0.32) : 0;
+            // 光屏固定显示引擎的 ±2.5Δy 区间。整数级次移出屏幕时保留周期相位。
+            const visualSpacing = INTERFERENCE_HALF_SCREEN / INTERFERENCE_HALF_WINDOW_ORDERS;
+            const phaseOrders = filmShiftOrders - Math.round(filmShiftOrders);
+            const shiftY = phaseOrders * visualSpacing;
             h.interferenceState = { deltaYmm, fringeShiftMm, filmShiftOrders, hasFilm, shiftY };
 
             h.fringeGroup.children.forEach((child, idx) => {
-                const i = idx - 7;
+                const orderFromNearest = idx - 7 + phaseOrders;
                 const mesh = child as THREE.Mesh;
-                const yPos = i * visualSpacing + shiftY;
-                mesh.position.y = yPos;
-                mesh.visible = Math.abs(yPos) <= 0.39;
+                mesh.position.y = orderFromNearest * visualSpacing;
+                mesh.visible = Math.abs(orderFromNearest) <= INTERFERENCE_HALF_WINDOW_ORDERS;
                 const mat = mesh.material as THREE.MeshBasicMaterial;
                 mat.color.setHex(lightColor);
-                const isCenter = Math.abs(i) <= 1;
-                mat.opacity = isCenter ? 0.95 : Math.max(0.2, 0.85 - Math.abs(i) * 0.08);
+                mat.opacity = 0.85;
             });
 
             if (h.statusLabel) {
@@ -400,7 +444,7 @@ export const waveOpticsRig: SceneRig = {
 
     onAnimate(handles, ctx) {
         const h = handles as WaveOpticsHandles;
-        if (!h.fringeGroup) return;
+        if (!h.fringeGroup || h.interferenceState) return;
 
         const { time } = ctx;
         // 光强微抖动与干涉斑动态微波动
