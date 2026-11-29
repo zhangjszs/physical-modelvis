@@ -4,7 +4,7 @@
 > 旧答案与现状明显冲突时，可确认一次"是否仍然有效"。
 > 本文件曾随 `6214cbd` 开源化清理被误删，2026-10-02 规划者从 `d0d9e37` 恢复（D1–D4 原文保留），此后新增 D5+。
 
-> **当前有效结论（2026-11-23，D77–D79）**：**M10（Milestone 4）已达成 8 / 8 CLOSED 收官**；**M11（Milestone 5）进度 5 / 13**（`#170/#176/#178/#183/#184` CLOSED），**今日队列维持 M11 Wave 2 4 单（`#179/#180/#181/#182`，全 `priority:P1` + `ready-for-agent`）**，Wave 3 4 单（`#185/#186/#187/#188`）已全量完成源码 4.2 预审（维持 `priority:P2`）；M12（`#192–#203`，12 单）按 **D75=A** 排在 M11 清零后；**D78=A**（工作区 Node `24→26` 与 IDE 自动保存脏改动由用户自理、Agent 严禁触碰且不用 `--no-verify`）持续生效，**pending 清零**。D44=B / D61=A / D62=A / D68=A / D69=A / D70=A / D71=A / D72=A / D74=A / D75=A / D31 与真实发布红线维持。历史队列不可当作当前指令。
+> **当前有效结论（2026-11-29，D80–D82）**：M10 8/8 收官。M11 5/13，Wave 2 的 #179–#182 退回修订，随后执行 #185/#186/#188/#187。#205 已验收关闭，Node 26 已合入并通过主干 CI。M12 依 D75 排在 M11 收口后。D80 已确认，#204 已关闭。#212 的实施窗口待 Owner 定。D31、D44、D69、D70、D71、D72、D74、D75、D78 和真实发布约定沿用。
 
 ---
 
@@ -1397,8 +1397,34 @@ eslint tests 目录 `no-explicit-any` 降 warn）与 `36aed93`（移除 scripts/
   - **#188（光栅角色散与缺级判据）**：定型 `dispersionRadPerNm` 修正为 `*1e-9` 并同时导出 `dispersionMradPerNm` 防 `toFixed(3)` 精度丢失（`λ>=d` 置标志不伪造有限值），缺级收敛至可见级次并移除 `d/a > 5` 误告警，2D 改消费真实 `asin(λ/d)` 取代小角近似；明确不触碰 `waveOpticsRig.ts`（留给 M12 `#202`）。
 - **队列与一致性**：全仓 25 开放单逐项通过 4.1 检查；今日队列维持 M11 Wave 2 4 单（`#179/#180/#181/#182`，全 `priority:P1` + `ready-for-agent`）；同步修正本文件顶部滞后的 2026-11-19 摘要栏；整体重写 `TASKS.md` 与 GitHub Issues 对齐。
 
+## D80 · 2026-11-28 外部授权咨询单 #204（StepProof 集成与 `experiments/` 教学资源许可/版权边界，已确认：方案 A）
+
+- **日期 / 状态**：2026-11-28；**已确认（方案 A）**（用户同日明确确认）。
+- **用户原话**：「确认代码按 MIT 使用；说明 experiments/ 为无图 Markdown 整理笔记，允许非商用学习/竞赛及 RAG 引用（注明来源），但因基于人教版教材体系，第三方教材版权合规责任由使用方自担。」
+- **调查结论**：
+  1. 2026-11-27 `@River-Duan717`（早稻田大学 IPS 研究生，StepProof 平台，拟参加 AI 创新竞赛）提交 Issue `#204`，询问代码 MIT 集成以及 `experiments/` 中教案、图片等非代码资源的许可、RAG 检索与第三方教材版权限制。
+  2. 源码核查：仓库根目录 `LICENSE` 为标准 **MIT License（Copyright (c) 2026 zhangjszs）**；`experiments/` 仅包含 `README.md` + 27 份纯 Markdown 章节笔记（整理自人教版 2019 高中物理 176 实验），**不含任何图片文件或教材原版扫描件**。
+- **落盘与执行**：已按用户决定在 `#204` 回复并关闭（去除 `needs-info` / `ready-for-human`）；后续若有同类关于 `experiments/` 授权咨询，直接沿用本决定口径（代码 MIT；`experiments/` 为无图 Markdown 整理笔记，允许非商用学习/竞赛及注明来源的 RAG 引用，第三方教材版权合规责任由使用方自担）。
+
+## D81 · 2026-11-28 每日规划：M11 Wave 2 全部验收关闭（9/13）、`e47f255` 脏改动立项 P0 #205 与 M11 Wave 3 4 单入队
+
+- **日期 / 决策者**：2026-11-28；Planner 依日常验收、队列治理与契约 6.1 低风险工程排程权限执行，不涉及红线授权（`#205` 明确禁止触碰用户已提交的 4 份 Node 26 文件）。
+- **昨日现场与独立验收**：读取 `.agent/DIARY/2026-11-28.md`（队列空巡检）、`.agent/DIARY/2026-11-23.md`（Wave 2 完工）、`STATE.md`、`HANDOFF.md` 并核对实际提交 diff 与独立实跑测试（`physics-core` 4 文件 48/48 passed、`visualization` 2 文件 95/95 passed），结合远端 CI/Deploy 与 11-24~28 连续 5 天夜间 `QA 场景巡检` 全绿证据，独立验收通过并关闭 **M11 Wave 2 全部 4 单（`#179/#180/#181/#182`）**，M11 进度推进至 **9 / 13**。
+- **`e47f255` 处置与 P0 `#205` 立项**：核查确认用户于 `2026-11-28 23:32` 本地提交 `e47f255` 落地了 Node `24→26` 升级（D78=A 中 Node 26 决策已由用户落盘），但同时把此前 9 份 IDE 自动保存脏 `.ts` 提交入库，删去 `scene-rig-physics.test.ts` 中 61 行 `#177` 回归测试、给 `chapter2Scenes.ts` 叠加 4 个 UTF-8 BOM 并导致 7 文件 `format:check` 失败、阻断 `.husky/pre-push`。按契约 §1.9（禁改写历史）与 §9（Planner 不写代码），新建 **`#205`（`priority:P0` · `ready-for-agent`）** 置队首，要求 Executor 以正向提交仅恢复 9 份 `.ts` 至 `5e5ef87`、完整保留 4 份 Node 26 文件并打通 `main` 推送与远端 Node 26 CI 验证。
+- **M11 Wave 3 入队与全仓对齐**：为 `#185`（补 2D 相对论 HUD + 3D 消费引擎真源）、`#186`（补 3D `decayStatisticsRig` 用 `c.x_t` 建柱与动态更新）、`#188`、`#187` 补齐 4.2 逐条可判定验收清单并升格 `priority:P1` + `ready-for-agent`；同步分拣 `#204` 记 D80（pending）；整体重写 `TASKS.md` 与 `PLAN.md` 对齐 23 开放单。
+
 ---
 
-## 待用户确认（pending 索引，2026-11-23）
+## D82 · 2026-11-29 主干门禁验收与 M11 波次复验
 
-- **无 pending。**（D78=A / D74=A / D75=A / D68=A / D69=A / D70=A / D71=A / D72=A 与 D44=B 维持。）
+- **交付验收**。[#205](https://github.com/zhangjszs/physical-modelvis/issues/205) 的 [PR #207](https://github.com/zhangjszs/physical-modelvis/pull/207) 以 merge commit 保留 `156bc256`、`e47f255` 和执行分支历史。独立检出 PR head `0c388b9c`，核对正向提交恰好恢复九份文件、四份 Node 配置保持一致、BOM 恢复为一个。`npm run precheck` 退出 0，测试计数 3,275，11 层自检全绿。#177 两条针对性测试通过。[PR CI](https://github.com/zhangjszs/physical-modelvis/actions/runs/46273860628) 与 [PR QA](https://github.com/zhangjszs/physical-modelvis/actions/runs/46273860623) 通过。 [主分支 Node 26 CI](https://github.com/zhangjszs/physical-modelvis/actions/runs/46277001951) 已通过，含四项生产预览浏览器探针。[Pages 部署](https://github.com/zhangjszs/physical-modelvis/actions/runs/46277427893) 已在同一提交成功。
+- **复验修订 D81**。夜间巡检与旧专项通过。基于相同运行路径复核发现 [#179 分压线路](https://github.com/zhangjszs/physical-modelvis/issues/179#issuecomment-7257914749)、[#180 箔片夹角](https://github.com/zhangjszs/physical-modelvis/issues/180#issuecomment-7257918200)、[#181 薄片位置与相位](https://github.com/zhangjszs/physical-modelvis/issues/181#issuecomment-7257921212)、[#182 斜入射与反射动画](https://github.com/zhangjszs/physical-modelvis/issues/182#issuecomment-7257925443) 仍不满足原标准。保持各单已通过的数值和已有决定，四单重开，M11 更新为 5/13。
+- **执行顺序**。`#179 → #180 → #181 → #182 → #185 → #186 → #188 → #187`，全部 P1，经 #205 主干门禁验收解锁。#181 与 #182 串行。#187 加入短窗保留时间精度，沿用 m≥0.01 的输入约定，m=0 作拒绝对照。
+- **路线与风险**。D75 延续，M12 首选 #193/#194/#192。#198 等 #180，#202 等 #181/#182/#188。#208、#209、#211 定 P2，#210 定 P3，因为目前量纲误标证据止于适配器。[#212](https://github.com/zhangjszs/physical-modelvis/issues/212) 为 P2 `needs-info`，RFC 的非采样语义等 #208，是否安排单摆双源实施窗口由 Owner 决定。暂按现有路线推进。
+- **交接**。GitHub 是状态权威。本轮更新 PLAN/TASKS/DECISIONS。规划文件以远端基线为发布起点，从已提交的本地规划记录承接 D80/D81。原工作区的未暂存记录以及 Executor 所属文件留在原交接路径。
+
+---
+
+## 待用户确认（2026-11-29）
+
+- **#212** · 进入实施前确认 Scientific Graphics 单摆双数据源纵切的范围和时间窗口。推荐先保留为内部 RFC，先完成 #208，待 M11/M12 缺陷收口后再评估实施。不影响本轮 8 项。
