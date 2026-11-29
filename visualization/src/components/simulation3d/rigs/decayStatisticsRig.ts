@@ -1,7 +1,7 @@
 /**
  * 衰变统计规律 rig — 引擎直方图柱 + 高斯参数读数 (#159 F-A3 / #161)
  *
- * 单一真源：直方图 (bin, count) 读 charts.x_t / charts.y_t；
+ * 单一真源：直方图 (bin, count) 读 charts.x_t；
  * 均值 λ、标准差 σ、峰值 bin 读 maxValues。替代误用 nuclearRig（α 粒子散射）。
  */
 import * as THREE from 'three';
@@ -26,6 +26,7 @@ export function decayStatsReadouts(result: SimulationResult | null | undefined):
     sigma: number;
     maxBin: number;
     bins: number;
+    nTrials: number;
 } {
     const mv = result?.diagnostics?.maxValues ?? {};
     const c = result ? chartsOf(result, 'decay-statistics') : undefined;
@@ -33,6 +34,7 @@ export function decayStatsReadouts(result: SimulationResult | null | undefined):
         lambda: num(mv['lambda'], NaN),
         sigma: num(mv['sigma'], NaN),
         maxBin: num(mv['maxBin'], NaN),
+        nTrials: num(mv['nTrials'], NaN),
         bins: c?.x_t?.points.length ?? 0
     };
 }
@@ -55,23 +57,6 @@ export const decayStatisticsRig: SceneRig = {
     buildEquipment(_scene, _params, result) {
         const group = new THREE.Group();
         const bars: THREE.Mesh[] = [];
-        const c = result ? chartsOf(result, 'decay-statistics') : undefined;
-        const pts = c?.x_t && c.y_t ? c.x_t.points.map((p, i) => ({ x: p.x, y: c.y_t!.points[i]?.y ?? 0 })) : [];
-        if (pts.length >= 2) {
-            const xMin = pts[0]!.x;
-            const xMax = pts[pts.length - 1]!.x;
-            const spanX = Math.max(xMax - xMin, 1e-6);
-            const yMax = Math.max(...pts.map(p => p.y), 1e-9);
-            const barW = Math.max((BAR_SPAN / pts.length) * 0.72, 0.01);
-            for (const pt of pts) {
-                const h = Math.max((pt.y / yMax) * BAR_H, 0.004);
-                const bar = makeBox(barW, h, 0.3, 0x0ea5e9, 0.4, 0.35);
-                bar.position.set(STAGE_CENTER_X + ((pt.x - xMin) / spanX - 0.5) * BAR_SPAN, CENTER_Y + h / 2, 0);
-                group.add(bar);
-                bars.push(bar);
-            }
-        }
-
         const label = makeTextSprite('', '#0369a1', 22, { x: 1.1, y: 0.4 });
         label.position.set(STAGE_CENTER_X, CENTER_Y + BAR_H + 0.55, 0.2);
         group.add(label);
@@ -80,12 +65,35 @@ export const decayStatisticsRig: SceneRig = {
         group.add(infoLabel);
 
         const handles: DecayStatsHandles = { group, bars, label, infoLabel };
-        applyReadouts(handles, result);
+        this.updateEquipment(handles, _params, result);
         return { group, handles };
     },
 
     updateEquipment(handles, _params, result) {
-        applyReadouts(handles as DecayStatsHandles, result);
+        const h = handles as DecayStatsHandles;
+        const points = result ? (chartsOf(result, 'decay-statistics')?.x_t?.points ?? []) : [];
+        const xMin = points[0]?.x ?? 0;
+        const xMax = points.at(-1)?.x ?? xMin;
+        const span = Math.max(xMax - xMin + 1, 1);
+        const peak = Math.max(result?.diagnostics.maxValues.maxBin ?? 0, 1);
+        for (let i = h.bars.length; i < points.length; i++) {
+            const bar = makeBox(1, 1, 0.3, 0x0ea5e9, 0.4, 0.35);
+            h.group.add(bar);
+            h.bars.push(bar);
+        }
+        h.bars.forEach((bar, i) => {
+            const point = points[i];
+            bar.visible = !!point && point.y > 0;
+            if (!point) return;
+            const height = (point.y / peak) * BAR_H;
+            bar.scale.set((BAR_SPAN / span) * 0.72, height, 1);
+            bar.position.set(
+                STAGE_CENTER_X + ((point.x - xMin + 0.5) / span - 0.5) * BAR_SPAN,
+                CENTER_Y + height / 2,
+                0
+            );
+        });
+        applyReadouts(h, result);
     },
 
     onAnimate() {
@@ -105,7 +113,8 @@ function applyReadouts(h: DecayStatsHandles, result: SimulationResult | null | u
     const r = decayStatsReadouts(result);
     const lam = Number.isFinite(r.lambda) ? `均值 λ = ${r.lambda.toFixed(1)}` : 'λ —';
     const sig = Number.isFinite(r.sigma) ? `σ = ${r.sigma.toFixed(2)}` : 'σ —';
-    const peak = Number.isFinite(r.maxBin) ? `峰值 bin = ${r.maxBin.toFixed(0)}` : '';
-    setLabel(h.label, `多次计数统计 | ${lam} | ${sig}`, '#0369a1');
+    const peak = Number.isFinite(r.maxBin) ? `峰值频数 = ${r.maxBin.toFixed(0)}` : '';
+    const trials = Number.isFinite(r.nTrials) ? ` ｜ ${r.nTrials} 次试验` : '';
+    setLabel(h.label, `多次计数统计 | ${lam} | ${sig}${trials}`, '#0369a1');
     setLabel(h.infoLabel, `${peak} | ${r.bins} 个 bin | 直方图源自引擎 charts | √λ 与 σ 对应`, '#1e293b');
 }

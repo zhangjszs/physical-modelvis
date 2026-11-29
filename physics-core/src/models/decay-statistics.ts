@@ -25,46 +25,47 @@ export class DecayStatisticsModel extends PhysicsModelBase {
         const c = problem.constraints?.decayStatistics;
         if (!c) throw new Error('decay-statistics 需要 decayStatistics 约束');
         const lambda = c.meanCount;
-        const nTrials = c.nTrials;
-        const N = c.sampleCount ?? 1000;
-
-        const pseudoRand = (seed: number) => {
-            let s = seed;
-            return () => {
-                s = (s * 1103515245 + 12345) & 0x7fffffff;
-                return s / 0x7fffffff;
-            };
-        };
-        const rng = pseudoRand(42);
-        const poisson = (lam: number): number => {
-            const L = Math.exp(-lam);
-            let k = 0,
-                p = 1;
-            do {
-                k++;
-                p *= rng();
-            } while (p > L);
-            return k - 1;
+        const nTrials = Math.trunc(c.nTrials);
+        let seed = 42;
+        const uniform = () => {
+            seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+            return (seed + 0.5) / 2 ** 32;
         };
 
-        const counts: number[] = [];
-        for (let i = 0; i < N; i++) counts.push(poisson(lambda));
-        const maxCount = maxOf([...counts, Math.ceil(lambda * 2)]);
-        const histogram: number[] = Array.from({ length: maxCount + 1 }, () => 0);
-        counts.forEach(n => {
-            if (n <= maxCount) histogram[n]++;
-        });
+        // 独立泊松变量之和仍服从泊松分布。拆分后每段 λ ≤ 32，避免概率乘积下溢。
+        const chunkCount = Math.ceil(lambda / 32);
+        const threshold = Math.exp(-lambda / chunkCount);
+        const histogram = Array<number>(Math.ceil(lambda * 2) + 1).fill(0);
+        let sum = 0;
+        let squaredSum = 0;
+        for (let i = 0; i < nTrials; i++) {
+            let count = 0;
+            for (let chunk = 0; chunk < chunkCount; chunk++) {
+                let product = uniform();
+                while (product > threshold) {
+                    count++;
+                    product *= uniform();
+                }
+            }
+            // 小 λ 的尾部可能超出 2λ，继续保留每个实际采样值。
+            while (histogram.length <= count) histogram.push(0);
+            histogram[count]++;
+            sum += count;
+            squaredSum += count ** 2;
+        }
+        const sampleMean = sum / nTrials;
+        const sampleStd = Math.sqrt(Math.max(0, squaredSum / nTrials - sampleMean ** 2));
 
         const x_t: ChartSeries = { xLabel: 'N (计数)', yLabel: '频数', xUnit: '', yUnit: '', points: [] };
         const y_t: ChartSeries = { xLabel: 'N', yLabel: '高斯拟合', xUnit: '', yUnit: '', points: [] };
         const trajectory: TrajectoryPoint[] = [];
         const sigma = Math.sqrt(lambda);
 
-        for (let n = 0; n <= maxCount; n++) {
+        for (let n = 0; n < histogram.length; n++) {
             x_t.points.push({ x: n, y: histogram[n] ?? 0 });
             const gauss =
-                N * (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-((n - lambda) ** 2) / (2 * sigma * sigma));
-            y_t.points.push({ x: n, y: parseFloat(gauss.toFixed(1)) });
+                nTrials * (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-((n - lambda) ** 2) / (2 * sigma * sigma));
+            y_t.points.push({ x: n, y: gauss });
             if (n < 50)
                 trajectory.push({ t: n * 0.01, position: { x: n, y: histogram[n] ?? 0 }, velocity: { x: 0, y: 0 } });
         }
@@ -84,7 +85,7 @@ export class DecayStatisticsModel extends PhysicsModelBase {
             charts: { x_t, y_t },
             diagnostics: {
                 conservedQuantities: [],
-                maxValues: { lambda, sigma, maxBin: maxOf(histogram) },
+                maxValues: { lambda, sigma, maxBin: maxOf(histogram), nTrials, sampleMean, sampleStd },
                 rangeCheck: { withinRange: true, warnings: [] }
             },
             explanation: {
