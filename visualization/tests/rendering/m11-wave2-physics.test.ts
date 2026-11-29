@@ -18,8 +18,8 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
         await loadAllScenes();
     });
 
-    describe('#179 light-control-switch: 2D/3D/引擎在 L=0/0.5/5/1000 状态严格一致', () => {
-        it('场景移除无效 threshold 滑块，L=0/0.5/5/1000 2D 与 3D 消费引擎 maxValues 一致', () => {
+    describe('#179 light-control-switch: 2D/3D/引擎在 L=0/0.5/5/20/1000 状态严格一致', () => {
+        it('场景移除无效 threshold 滑块，L=0/0.5/5/20/1000 2D 与 3D 消费引擎 maxValues 一致', () => {
             const sc = getSceneSync('light-control-switch')!;
             expect(sc).toBeDefined();
             expect(sc.parameters.some(p => p.name === 'threshold')).toBe(false);
@@ -28,6 +28,7 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
                 { L: 0, expectOn: true },
                 { L: 0.5, expectOn: true },
                 { L: 5, expectOn: true },
+                { L: 20, expectOn: false },
                 { L: 1000, expectOn: false }
             ];
 
@@ -52,6 +53,7 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
                 });
                 const joined = rec.texts.join(' ');
                 expect(joined).toContain('L_crit');
+                expect(joined).toContain(`V_B = ${mv.vB?.toFixed(2)} V`);
                 expect(joined).toContain(expectOn ? '灯亮' : '灯灭');
                 expect(joined).toContain(expectOn ? 'NPN 导通' : 'NPN 截止');
 
@@ -82,6 +84,46 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
                 }
             }
         });
+    });
+
+    it('#179 把电源、定值电阻、基极节点、LDR 与地线按分压电路连接', () => {
+        const rec = createRecordingCanvas();
+        drawLightControlSwitchScene({
+            ctx: rec.ctx,
+            width: 900,
+            height: 600,
+            isDark: true,
+            params: {},
+            simulationResult: null,
+            currentTime: 0
+        });
+
+        const pathPoints = rec.calls
+            .filter(({ name }) => name === 'moveTo' || name === 'lineTo')
+            .map(({ name, args }) => [name, ...args]);
+        const top = 600 * 0.18 + 54;
+        const below = 600 * 0.18 + 107;
+        const start = 900 * 0.04;
+        expect(rec.filter('strokeRect').map(({ args }) => args)).toEqual(
+            expect.arrayContaining([
+                [start + 58, top - 10, 44, 20],
+                [start + 182, top - 10, 44, 20]
+            ])
+        );
+        expect(pathPoints).toEqual(
+            expect.arrayContaining([
+                ['moveTo', start + 22, top - 18],
+                ['lineTo', start + 58, top],
+                ['moveTo', start + 102, top],
+                ['lineTo', start + 182, top],
+                ['moveTo', start + 226, top],
+                ['lineTo', start + 256, top + 34],
+                ['moveTo', start + 142, top],
+                ['lineTo', start + 142, below]
+            ])
+        );
+        expect(rec.filter('arc').map(({ args }) => args.slice(0, 3))).toContainEqual([start + 142, top, 4]);
+        expect(pathPoints).toContainEqual(['moveTo', start + 247, top + 34]);
     });
 
     describe('#180 electrostatic-induction: 2D/3D 消费引擎等量异号感应电荷与有界箔片张角', () => {
