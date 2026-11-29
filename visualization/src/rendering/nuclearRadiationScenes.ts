@@ -12,7 +12,6 @@
 import type { SimulationResult } from 'physics-core';
 import { chartsOf } from 'physics-core';
 import {
-    clamp,
     clearScene,
     drawTitle,
     drawHud,
@@ -21,9 +20,11 @@ import {
     interpSeries,
     maxOf,
     roundRectPath,
-    drawInfoBar
+    drawInfoBar,
+    getFrame
 } from './renderingUtils';
-import { E_CHARGE, ELECTRON_MASS } from './constants';
+import { runSceneSimulation } from '../adapters/physicsCoreAdapter';
+import { radiation_deflectionScene } from '../scenes/scenes/modern/radiation-deflection';
 
 export interface ModernSceneOptions {
     ctx: CanvasRenderingContext2D;
@@ -200,18 +201,18 @@ export function drawRadioactiveScene(o: ModernSceneOptions): void {
 }
 
 export function drawRadiationDeflectionScene(o: ModernSceneOptions): void {
-    const { ctx, width: w, height: h, isDark, params, currentTime } = o;
+    const { ctx, width: w, height: h, isDark, params, currentTime, simulationResult } = o;
     clearScene(ctx, w, h, isDark);
     drawTitle(ctx, '放射线在磁场中的偏转', w, isDark, { size: 18, y: 28 });
 
-    const B = params['Bfield'] ?? 0.5;
-    const K_MeV = params['particleEnergy'] ?? 5;
-    const pt = params['particleType'] ?? 0;
+    const result = simulationResult ?? runSceneSimulation(radiation_deflectionScene, params).result;
+    const values = result?.diagnostics.maxValues;
+    const B = values?.B ?? params['Bfield'] ?? 0.5;
+    const K_MeV = values?.E_MeV ?? params['particleEnergy'] ?? 5;
+    const pt = values?.particleTypeFlag ?? params['particleType'] ?? 0;
     const typeName = pt === 1 ? 'β⁻(电子)' : pt === 2 ? 'γ(光子)' : 'α(氦核)';
-    const K_J = K_MeV * 1e6 * E_CHARGE;
-    const q = pt === 1 ? -E_CHARGE : pt === 2 ? 0 : 2 * E_CHARGE;
-    const m = pt === 1 ? ELECTRON_MASS : pt === 2 ? 0 : 4 * 1.6605e-27;
     const color = pt === 1 ? COL.green : pt === 2 ? COL.gray : COL.orange;
+    const radius = values?.r;
 
     const fieldX = w * 0.3,
         fieldW = w * 0.5,
@@ -229,42 +230,34 @@ export function drawRadiationDeflectionScene(o: ModernSceneOptions): void {
     ctx.textAlign = 'center';
     for (let i = 0; i < 6; i++) {
         const bx = fieldX + 20 + (i * (fieldW - 40)) / 5;
-        ctx.fillText('×', bx, top + 16);
+        ctx.fillText('⊙', bx, top + 16);
     }
-    ctx.fillText('B 垂直纸面向里', fieldX + fieldW / 2, top + 32);
+    ctx.fillText('B 垂直纸面向外', fieldX + fieldW / 2, top + 32);
     ctx.textAlign = 'left';
 
-    const startX = w * 0.08;
+    const startX = fieldX;
     const startY = (top + bot) / 2;
-    if (pt === 2) {
+    const track = result?.trajectories[0] ?? [];
+    // 在相同动能和场强下，α/β 共用等比坐标，以较大的 α 半径设置可见范围。
+    const displaySpan = Math.max(2, 2 * (result?.diagnostics.maxValues.alphaRadius ?? 0));
+    const scale = Math.min(fieldW, bot - top - 14) / displaySpan;
+    if (track.length > 0) {
         ctx.strokeStyle = color;
         ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.moveTo(startX, startY);
-        ctx.lineTo(w - 20, startY);
-        ctx.stroke();
-    } else {
-        const p = Math.sqrt(2 * m * K_J);
-        const r = Math.abs(q) > 0 ? p / (Math.abs(q) * B) : 0;
-        const rPix = clamp(r * 120, 16, (bot - top) / 2 - 8);
-        const sign = q > 0 ? 1 : -1; // α 向下(+y), β 向上(−y)
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(startX + rPix, startY, rPix, Math.PI, 0, sign > 0);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(startX, startY);
-        ctx.lineTo(startX + rPix, startY);
+        for (const { position } of track) {
+            ctx.lineTo(startX + position.x * scale, startY + position.y * scale);
+        }
         ctx.stroke();
     }
-    // 入射粒子
-    const prog = (currentTime * 0.5) % 1;
-    const px = startX + prog * (fieldX - startX);
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(px, startY, 5, 0, Math.PI * 2);
-    ctx.fill();
+    const frame = result ? getFrame(result, currentTime) : null;
+    if (frame) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(startX + frame.position.x * scale, startY + frame.position.y * scale, 5, 0, Math.PI * 2);
+        ctx.fill();
+    }
 
     drawHud(
         ctx,
@@ -275,7 +268,7 @@ export function drawRadiationDeflectionScene(o: ModernSceneOptions): void {
             { label: '类型', value: typeName },
             {
                 label: '曲率半径 r',
-                value: pt === 2 ? '∞(不偏)' : `${(Math.sqrt(2 * m * K_J) / (Math.abs(q) * B)).toExponential(2)} m`
+                value: pt === 2 ? '∞(不偏)' : radius === undefined ? '—' : `${radius.toExponential(2)} m`
             }
         ],
         { boxW: 230, lineH: 16 }

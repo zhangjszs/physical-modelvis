@@ -36,6 +36,8 @@ import {
     formatResistance
 } from '../../src/components/simulation3d/rigs/resistanceLawRig';
 import { resistanceLawReadouts, drawResistanceLawScene } from '../../src/rendering/resistanceLawScenes';
+import { radiationDeflectionRig } from '../../src/components/simulation3d/rigs/radiationDeflectionRig';
+import { drawRadiationDeflectionScene } from '../../src/rendering/nuclearRadiationScenes';
 import { createRecordingCanvas } from '../utils/canvasMock';
 import { opticsRig, opticsRigReadouts } from '../../src/components/simulation3d/rigs/opticsRig';
 import { photoelectricRig, photoelectricRigReadouts } from '../../src/components/simulation3d/rigs/photoelectricRig';
@@ -2294,4 +2296,50 @@ describe('#177 牛顿第三定律: 2D/3D 消费双体轨迹, 自由双体内力�
         expect(c.texts.some(t => t.includes('共同加速'))).toBe(false);
         expect(c.texts.some(t => t.includes('a_A=5.00'))).toBe(true);
     });
+});
+
+it('#185 2D 与 3D 使用同一条引擎径迹，变更 α/β/γ 后更新几何', () => {
+    const scene = getSceneSync('radiation-deflection')!;
+    const rig = radiationDeflectionRig.buildEquipment(new THREE.Scene(), {}, null);
+    const { curve } = rig.handles as { curve: THREE.Line };
+    let alphaVisualRadius = 0;
+
+    for (const particleType of [0, 1, 2]) {
+        const params = { particleType, Bfield: 0.5, particleEnergy: 5 };
+        const { result, error } = runSceneSimulation(scene, params);
+        expect(error).toBeNull();
+        expect(result).not.toBeNull();
+        const track = result!.trajectories[0]!;
+        const end = track.at(-1)!.position;
+        const direction = Math.sign(end.y);
+        const r = result!.diagnostics.maxValues.r!;
+
+        radiationDeflectionRig.updateEquipment(rig.handles, params, result);
+        const positions = curve.geometry.getAttribute('position');
+        expect(positions.count).toBe(track.length);
+        expect(positions.getX(positions.count - 1)).toBeGreaterThan(positions.getX(0));
+        const displacement = positions.getY(positions.count - 1) - positions.getY(0);
+        expect(Math.sign(displacement)).toBe(direction === 0 ? 0 : -direction);
+        if (particleType === 0) alphaVisualRadius = Math.abs(displacement);
+        if (particleType === 1) {
+            const alphaRadius = result!.diagnostics.maxValues.alphaRadius!;
+            expect(Math.abs(displacement) / alphaVisualRadius).toBeCloseTo(r / alphaRadius, 5);
+        }
+
+        const rec = createRecordingCanvas();
+        drawRadiationDeflectionScene({
+            ctx: rec.ctx,
+            width: 900,
+            height: 600,
+            isDark: true,
+            params,
+            simulationResult: result,
+            currentTime: track.at(-1)!.t
+        });
+        expect(rec.texts.join(' ')).toContain(particleType === 2 ? '∞(不偏)' : `${r.toExponential(2)} m`);
+        const marker = rec.filter('arc').find(({ args }) => args[2] === 5);
+        const pathEnd = rec.filter('lineTo').at(-1);
+        expect(marker?.args.slice(0, 2)).toEqual(pathEnd?.args);
+        expect(Math.sign(Number(marker?.args[1]) - 305)).toBe(direction);
+    }
 });

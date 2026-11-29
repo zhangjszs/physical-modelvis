@@ -13,9 +13,9 @@ export class RadiationDeflectionModel extends PhysicsModelBase {
     readonly version = '1.0.0';
     readonly description = 'α/β/γ 在匀强磁场中的偏转轨迹对比';
     readonly modelType = 'radiation-deflection' as const;
-    readonly assumptions = ['匀强磁场', '垂直入射', '非相对论近似'];
+    readonly assumptions = ['匀强磁场垂直于运动平面', '粒子沿 +x 入射，y 轴向下', '按相对论能量动量关系计算'];
     readonly applicableRange = 'B: 0.01-5 T; E: 0.1-20 MeV';
-    readonly errorSources = ['相对论效应(β 接近光速)', '磁场不均匀'];
+    readonly errorSources = ['忽略辐射损失、磁场不均匀及粒子与介质的相互作用'];
     readonly requiredParameters: ParameterSpec[] = [
         { name: 'Bfield', unit: 'T', description: '磁感应强度', required: true, min: 0.001, max: 10 },
         { name: 'particleEnergy', unit: 'MeV', description: '粒子动能', required: true, min: 0.01, max: 50 }
@@ -28,48 +28,35 @@ export class RadiationDeflectionModel extends PhysicsModelBase {
         const B = c.Bfield,
             E_MeV = c.particleEnergy,
             type = c.particleType;
-        const e = PHYSICS_CONSTANTS.e.value,
-            // 1 MeV = e×10⁶ J, 取 e 单一真源 (#108 收敛原内联值; α/β 质量维持原状, 待 planner 立单)
-            MeV_to_J = PHYSICS_CONSTANTS.e.value * 1e6;
-
-        let m: number, q: number, label: string;
-        if (type === 'alpha') {
-            m = 4 * 1.66e-27;
-            q = 2 * e;
-            label = 'α';
-        } else if (type === 'beta') {
-            m = PHYSICS_CONSTANTS.electronMass.value;
-            q = -e;
-            label = 'β';
-        } else {
-            m = 1;
-            q = 0;
-            label = 'γ';
-        }
-
-        const E_J = E_MeV * MeV_to_J;
-        const v = type === 'gamma' ? 3e8 : Math.sqrt((2 * E_J) / m);
-        const r = q > 0 ? (m * v) / (q * B) : 0;
+        const e = PHYSICS_CONSTANTS.e.value;
+        const lightSpeed = PHYSICS_CONSTANTS.c.value;
+        const alphaMass = 4 * PHYSICS_CONSTANTS.atomicMassUnit.value;
+        const mass = type === 'alpha' ? alphaMass : type === 'beta' ? PHYSICS_CONSTANTS.electronMass.value : 0;
+        const charge = type === 'alpha' ? 2 * e : type === 'beta' ? -e : 0;
+        const label = type === 'alpha' ? 'α' : type === 'beta' ? 'β' : 'γ';
+        const energy = E_MeV * e * 1e6;
+        const momentum = (restMass: number) =>
+            Math.sqrt(energy * (energy + 2 * restMass * lightSpeed ** 2)) / lightSpeed;
+        const p = momentum(mass);
+        const v = mass === 0 ? lightSpeed : (p * lightSpeed ** 2) / (energy + mass * lightSpeed ** 2);
+        const r = charge === 0 ? 0 : p / (Math.abs(charge) * B);
+        const alphaRadius = momentum(alphaMass) / (2 * e * B);
 
         const x_t: ChartSeries = { xLabel: 'x (m)', yLabel: 'y (m)', xUnit: 'm', yUnit: 'm', points: [] };
         const y_t: ChartSeries = { xLabel: 'x (m)', yLabel: 'y (m)', xUnit: 'm', yUnit: 'm', points: [] };
         const trajectory: TrajectoryPoint[] = [];
 
-        if (type === 'gamma') {
-            for (let i = 0; i <= 20; i++) {
-                const x = i * 0.1;
-                x_t.points.push({ x, y: 0 });
-                trajectory.push({ t: i * 0.01, position: { x, y: 0 }, velocity: { x: 0, y: 0 } });
-            }
-        } else {
-            const sign = type === 'alpha' ? 1 : -1;
-            for (let i = 0; i <= 50; i++) {
-                const phi = ((i / 50) * Math.PI) / 2;
-                const x = sign * r * Math.sin(phi);
-                const y = r * (1 - Math.cos(phi));
-                x_t.points.push({ x: parseFloat(x.toFixed(4)), y: parseFloat(y.toFixed(4)) });
-                trajectory.push({ t: i * 0.01, position: { x, y }, velocity: { x: 0, y: 0 } });
-            }
+        // t 为实验演示时钟。轨迹只显示第一个四分之一圆，速度保存实际的切向速度。
+        const samples = charge === 0 ? 20 : 50;
+        for (let i = 0; i <= samples; i++) {
+            const fraction = i / samples;
+            const angle = (fraction * Math.PI) / 2;
+            const sign = Math.sign(charge);
+            const x = charge === 0 ? 2 * fraction : r * Math.sin(angle);
+            const y = sign * r * (1 - Math.cos(angle));
+            const velocity = charge === 0 ? { x: v, y: 0 } : { x: v * Math.cos(angle), y: sign * v * Math.sin(angle) };
+            x_t.points.push({ x, y });
+            trajectory.push({ t: i * 0.01, position: { x, y }, velocity });
         }
 
         return {
@@ -87,26 +74,34 @@ export class RadiationDeflectionModel extends PhysicsModelBase {
             charts: { x_t, y_t },
             diagnostics: {
                 conservedQuantities: [],
-                maxValues: { B, E_MeV, v, r },
+                maxValues: {
+                    B,
+                    E_MeV,
+                    v,
+                    r,
+                    p,
+                    alphaRadius,
+                    particleTypeFlag: type === 'alpha' ? 0 : type === 'beta' ? 1 : 2
+                },
                 rangeCheck: { withinRange: true, warnings: [] }
             },
             explanation: {
-                summary: `${label} 射线: E=${E_MeV}MeV, B=${B}T, r=${r.toFixed(4)}m`,
+                summary: `${label} 射线: E=${E_MeV}MeV, B=${B}T, ${charge === 0 ? '直线传播' : `r=${r.toPrecision(4)} m`}`,
                 steps: [
                     {
                         order: 1,
                         description: '洛伦兹力',
-                        formula: 'qvB = mv²/r',
-                        result: `r = mv/(qB) = ${r.toFixed(4)} m`
+                        formula: '|q|vB = pv/r',
+                        result: charge === 0 ? 'γ 不带电，沿直线传播' : `r = p/(|q|B) = ${r.toPrecision(4)} m`
                     },
                     { order: 2, description: '三种射线对比', result: 'α 偏转半径 > β; γ 不偏转' }
                 ],
                 formulas: [
                     {
                         name: '回旋半径',
-                        formula: 'r = mv/(qB)',
+                        formula: 'r = p/(|q|B)（带电粒子）',
                         variables: {
-                            m: { value: m, unit: 'kg' },
+                            p: { value: p, unit: 'kg·m/s' },
                             v: { value: v, unit: 'm/s' },
                             r: { value: r, unit: 'm' }
                         }
