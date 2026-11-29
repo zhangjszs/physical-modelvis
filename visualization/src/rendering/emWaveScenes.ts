@@ -271,7 +271,7 @@ export function drawEmWaveHertzScene(opts: ElectromagnetismSceneOptions): void {
 }
 
 export function drawEmWaveCommunicationScene(opts: ElectromagnetismSceneOptions): void {
-    const { ctx, width, height, isDark, params, currentTime } = opts;
+    const { ctx, width, height, isDark, params, currentTime, simulationResult } = opts;
     /**
      * AM 示意三段图: 纯装饰示意, 豁免单一真源 (见 #20)。
      *
@@ -282,9 +282,11 @@ export function drawEmWaveCommunicationScene(opts: ElectromagnetismSceneOptions)
      */
     clearScene(ctx, width, height, isDark);
     drawTitle(ctx, '电磁波发射接收 (AM 调幅)', width, isDark, { size: 18, y: 28 });
-    const carrierFreq = params['carrierFreq'] ?? 1;
-    const audioFreq = params['audioFreq'] ?? 1;
-    const m = params['modulationIndex'] ?? 0.8;
+    const values = simulationResult?.diagnostics.maxValues;
+    const carrierFreq =
+        values?.carrierFreq_Hz === undefined ? (params['carrierFreq'] ?? 1) : values.carrierFreq_Hz / 1e6;
+    const audioFreq = values?.audioFreq_Hz === undefined ? (params['audioFreq'] ?? 1) : values.audioFreq_Hz / 1e3;
+    const m = values?.modulationIndex ?? params['modulationIndex'] ?? 0.8;
     const Ac = params['carrierAmplitude'] ?? 1;
     const ampScale = clamp(Ac, 0.2, 2);
     const distance = params['distance'] ?? 10;
@@ -335,7 +337,14 @@ export function drawEmWaveCommunicationScene(opts: ElectromagnetismSceneOptions)
         ],
         { boxW: 214 }
     );
-    drawInfoBar(ctx, width, height, `已调波 s(t)=A꜀(1+m·cosωₘt)cosω_ct，传输距离 ${distance.toFixed(1)} km`, isDark);
+    const overmodulated = m > 1 ? ' · 过调幅（m > 1）' : '';
+    drawInfoBar(
+        ctx,
+        width,
+        height,
+        `已调波 s(t)=A꜀(1+m·sinωₘt)sinω_ct，传输距离 ${distance.toFixed(1)} km${overmodulated}`,
+        isDark
+    );
 }
 
 export function drawEmSpectrumScene(opts: ElectromagnetismSceneOptions): void {

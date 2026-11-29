@@ -61,14 +61,19 @@ export function trajectoriesToCsv(trajectories: readonly TrajectoryPoint[][]): s
  * 图表 → CSV。每个图表一个块, 块之间空行分隔,
  * 块头为 `# 键名 — yLabel (yUnit)` 注释行。
  */
-export function chartsToCsv(charts: SimulationResult['charts']): string {
+export function chartsToCsv(charts: SimulationResult['charts'], preservePrecision = false): string {
     const blocks: string[] = [];
     for (const [key, series] of Object.entries(charts)) {
         if (!series || !('points' in series) || !Array.isArray(series.points)) continue;
         if (series.points.length === 0) continue;
         const title = `# ${key} — ${series.yLabel} (${series.yUnit})`;
         const header = csvRow([`${series.xLabel} (${series.xUnit})`, `${series.yLabel} (${series.yUnit})`]);
-        const body = series.points.map(p => csvRow([p.x, p.y])).join('\n');
+        const body = series.points
+            .map(({ x, y }) => {
+                if (!preservePrecision) return csvRow([x, y]);
+                return [x, y].map(value => (Number.isFinite(value) ? String(value) : '')).join(',');
+            })
+            .join('\n');
         blocks.push([title, header, body].join('\n'));
     }
     return blocks.join('\n\n');
@@ -87,7 +92,7 @@ export function buildFullExport(result: SimulationResult, sceneName: string): st
     if (result.trajectories.some(t => t.length > 0)) {
         sections.push('# === 轨迹数据 ===', trajectoriesToCsv(result.trajectories));
     }
-    const charts = chartsToCsv(result.charts);
+    const charts = chartsToCsv(result.charts, result.meta.model === 'em-wave-communication');
     if (charts.length > 0) {
         sections.push('# === 图表数据 ===', charts);
     }
