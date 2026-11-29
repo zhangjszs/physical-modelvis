@@ -125,7 +125,10 @@ export class OrbitalModel extends PhysicsModelBase {
                         else sHi = sMid;
                     }
                     const sImpact = (sLo + sHi) / 2;
-                    const posImpact = Vec2.add(r, Vec2.add(Vec2.scale(v, sImpact), Vec2.scale(a, 0.5 * sImpact * sImpact)));
+                    const posImpact = Vec2.add(
+                        r,
+                        Vec2.add(Vec2.scale(v, sImpact), Vec2.scale(a, 0.5 * sImpact * sImpact))
+                    );
                     const velImpact = Vec2.add(v, Vec2.scale(a, sImpact));
                     const rImpact = Math.max(1, Vec2.magnitude(posImpact));
                     impactTime = t + sImpact;

@@ -17,7 +17,12 @@ function makeProblem(opts: NewtonTubeOpts): PhysicsProblem {
         id: 'test-newton-tube',
         model: 'newton-tube',
         bodies: [
-            { id: 'coin', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: opts.height }, velocity: { x: 0, y: 0 } },
+            {
+                id: 'coin',
+                mass: { value: 1, unit: 'kg' },
+                position: { x: 0, y: opts.height },
+                velocity: { x: 0, y: 0 }
+            },
             {
                 id: 'feather',
                 mass: { value: 0.01, unit: 'kg' },
@@ -129,13 +134,21 @@ describe('NewtonTubeModel: 牛顿管双体自由落体 (真空 vs 空气)', () =
     });
 
     it('不同 g / height 单调性: g 越大落地越早, H 越高落地越晚', () => {
-        const tLand = (opts: NewtonTubeOpts) => model.solve(makeProblem(opts)).diagnostics.maxValues.coinLandTime as number;
+        const tLand = (opts: NewtonTubeOpts) =>
+            model.solve(makeProblem(opts)).diagnostics.maxValues.coinLandTime as number;
         expect(tLand({ height: 5, withAir: true, g: 25 })).toBeLessThan(tLand({ height: 5, withAir: true, g: 9.8 }));
-        expect(tLand({ height: 8, withAir: true, g: 9.8 })).toBeGreaterThan(tLand({ height: 3, withAir: true, g: 9.8 }));
+        expect(tLand({ height: 8, withAir: true, g: 9.8 })).toBeGreaterThan(
+            tLand({ height: 3, withAir: true, g: 9.8 })
+        );
         // 空气: 羽毛落地时刻随 v_t 增大而提前, 且恒晚于硬币
-        const featherLand = (vT: number) => model.solve(makeProblem({ height: 1, withAir: true, duration: 10, featherTerminalSpeed: vT })).diagnostics.maxValues.featherLandTime as number;
+        const featherLand = (vT: number) =>
+            model.solve(makeProblem({ height: 1, withAir: true, duration: 10, featherTerminalSpeed: vT })).diagnostics
+                .maxValues.featherLandTime as number;
         expect(featherLand(3.2)).toBeLessThan(featherLand(1.6));
-        expect(featherLand(1.6)).toBeGreaterThan(model.solve(makeProblem({ height: 1, withAir: true, duration: 10 })).diagnostics.maxValues.coinLandTime as number);
+        expect(featherLand(1.6)).toBeGreaterThan(
+            model.solve(makeProblem({ height: 1, withAir: true, duration: 10 })).diagnostics.maxValues
+                .coinLandTime as number
+        );
     });
 
     it('诊断与图表通道: maxValues 五键齐全, 产出 x_t/y_t/v1_t/v2_t', () => {

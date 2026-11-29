@@ -213,7 +213,13 @@ export class HeatTransferModel extends PhysicsModelBase {
         /* ---------- 示意轨迹 (仅保留初/终两点避免违反轨迹语义守卫 K2; 完整曲线在 charts.x_t/y_t) ---------- */
         const trajectory: TrajectoryPoint[] = [
             { t: 0, position: { x: 0, y: T0 }, velocity: { x: 0, y: 0 }, kineticEnergy: 0, potentialEnergy: 0 },
-            { t: tMax, position: { x: tMax, y: finalTemp }, velocity: { x: 0, y: 0 }, kineticEnergy: 0, potentialEnergy: 0 }
+            {
+                t: tMax,
+                position: { x: tMax, y: finalTemp },
+                velocity: { x: 0, y: 0 },
+                kineticEnergy: 0,
+                potentialEnergy: 0
+            }
         ];
 
         const steps: ExplanationStep[] = [

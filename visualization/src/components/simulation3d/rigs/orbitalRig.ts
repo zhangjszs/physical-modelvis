@@ -139,8 +139,7 @@ function applyGeometry(
 
     // #175: 触地碰撞时禁用闭合椭圆, 只画截断后的引擎轨迹 (result=null / 安全轨道保持原逻辑)
     const impacted = Boolean(result?.diagnostics?.flags?.impacted);
-    const points =
-        geom.shape.closed && !impacted ? closedOrbitPoints(geom) : openOrbitPoints(geom, result);
+    const points = geom.shape.closed && !impacted ? closedOrbitPoints(geom) : openOrbitPoints(geom, result);
     handles.orbit.geometry.dispose();
     handles.orbit.geometry = new THREE.BufferGeometry().setFromPoints(points);
 
