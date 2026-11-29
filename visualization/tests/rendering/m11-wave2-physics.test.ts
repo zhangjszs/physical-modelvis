@@ -226,6 +226,28 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
             expect(glassText).toContain('无相对半波损失');
             expect(glassText).not.toContain('Δ=2nd·cosθ_t+λ/2');
 
+            // 近平行入射时，板书的中心条纹颜色与引擎的绝对反射率一致。
+            const grazing = { ...glassParams, thickness: 300, incAngle: 89 };
+            const grazingResult = runSceneSimulation(sc, grazing).result;
+            expect(grazingResult).not.toBeNull();
+            const recGrazing = createRecordingCanvas();
+            drawThinFilmScene({
+                ctx: recGrazing.ctx,
+                width: 900,
+                height: 600,
+                isDark: true,
+                params: grazing,
+                simulationResult: grazingResult,
+                currentTime: 0
+            });
+            const centerIndex = recGrazing.calls.findIndex(
+                ({ name, args }) => name === 'fillRect' && args[0] === 450 && args[1] === 420
+            );
+            const reflectance = grazingResult!.diagnostics.maxValues.Rnorm!;
+            expect(recGrazing.calls[centerIndex - 1]?.args[0]).toBe(
+                `rgb(${Math.round(255 * reflectance)},${Math.round(220 * reflectance)},${Math.round(116 * reflectance)})`
+            );
+
             const threeGlass = new THREE.Scene();
             const builtGlass = waveOpticsRig.buildEquipment(threeGlass, glassParams, glassSim.result);
             const hGlass = builtGlass.handles as {
