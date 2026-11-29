@@ -1578,22 +1578,22 @@ const FORMULA_MAP: Record<string, FormulaDef> = {
         formulas: [
             {
                 name: '洛伦兹力',
-                formula: 'F = qvB',
+                formula: '|F| = |q|vB',
                 variables: 'q: 电荷量, v: 速度, B: 磁感应强度',
                 condition: 'v ⊥ B'
             },
             {
                 name: '回旋半径',
-                formula: 'r = mv / (qB)',
-                variables: 'm: 粒子质量, v: 速率',
+                formula: 'r = p / (|q|B)',
+                variables: 'p: 动量，q: 电荷量，B: 磁感应强度',
                 condition: '匀速圆周运动'
             },
-            { name: '角频率 (回旋频率)', formula: 'ω = qB / m', variables: '与速率无关!', condition: '回旋加速器原理' },
+            { name: '角频率', formula: 'ω = |q|B / (γm)', variables: 'γ: 洛伦兹因子，m: 静质量' },
             {
-                name: '偏转半径 (云室)',
-                formula: 'r ∝ p / (qB)',
-                variables: 'p: 动量, 云室中粒子径迹曲率反映动量',
-                condition: '密立克 / 云室实验'
+                name: '相对论动量',
+                formula: 'pc = √[K(K + 2mc²)]',
+                variables: 'K: 入射动能，m: 静质量，c: 真空光速',
+                condition: '适用于本实验的高速 β 电子'
             }
         ],
         tips: [
