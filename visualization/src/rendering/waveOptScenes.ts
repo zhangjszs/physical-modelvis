@@ -757,24 +757,31 @@ export function drawInterferenceScene(o: WaveOptSceneOptions) {
     ctx.fillRect(slitX - 3, upperSlitY + slitGapPx / 2, 6, Math.max(0, lowerSlitY - upperSlitY - slitGapPx));
     ctx.fillRect(slitX - 3, lowerSlitY + slitGapPx / 2, 6, Math.max(0, h - 40 - (lowerSlitY + slitGapPx / 2)));
 
-    // 单缝前插透明薄片 (位于正 x 侧即上缝前，#181)
+    // 两条入射路径起于同一光源，薄片只覆盖上缝的入射路径。
+    ctx.strokeStyle = RED;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const slitY of [upperSlitY, lowerSlitY]) {
+        ctx.moveTo(28, h / 2);
+        ctx.lineTo(slitX - 3, slitY);
+    }
+    ctx.stroke();
+
     if (filmThicknessUm > 0) {
-        const slabX = slitX + 7;
         const slabW = clamp(6 + filmThicknessUm * 6, 7, 18);
-        const slabH = Math.max(18, slitGapPx * 3);
+        const slabX = slitX - 5 - slabW;
+        const rayFraction = (slabX + slabW / 2 - 28) / (slitX - 3 - 28);
+        const slabY = h / 2 + rayFraction * (upperSlitY - h / 2);
+        const slabH = 10;
         ctx.fillStyle = isDark ? 'rgba(56,189,248,0.45)' : 'rgba(14,165,233,0.35)';
         ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
         ctx.lineWidth = 1.5;
-        ctx.fillRect(slabX, upperSlitY - slabH / 2, slabW, slabH);
-        ctx.strokeRect(slabX, upperSlitY - slabH / 2, slabW, slabH);
+        ctx.fillRect(slabX, slabY - slabH / 2, slabW, slabH);
+        ctx.strokeRect(slabX, slabY - slabH / 2, slabW, slabH);
         ctx.fillStyle = isDark ? '#7dd3fc' : '#0369a1';
         ctx.font = '11px sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(
-            `薄片 n=${filmN.toFixed(2)}, t=${filmThicknessUm.toFixed(2)}μm`,
-            slabX + slabW + 4,
-            upperSlitY + 4
-        );
+        ctx.textAlign = 'right';
+        ctx.fillText(`薄片 n=${filmN.toFixed(2)}, t=${filmThicknessUm.toFixed(2)}μm`, slabX - 4, slabY - 10);
     }
 
     // 屏幕 + 条纹 (视窗 [-2.5·Δy, +2.5·Δy]，正 x 向上指向插片上缝，与引擎 Δ_total=d·x/L−Δ_opt 同号平移)

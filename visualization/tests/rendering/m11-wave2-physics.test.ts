@@ -267,6 +267,55 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
             expect(hFilm.interferenceState?.fringeShiftMm).toBeCloseTo(0.76, 5);
             expect(hFilm.interferenceState!.shiftY).toBeGreaterThan(0);
             expect(hFilm.fringeGroup.children[7]!.position.y).toBeCloseTo(hFilm.interferenceState!.shiftY, 6);
+
+            const edgeParams = { wavelength: 380, slitSep: 0.1, screenDist: 5, filmThickness: 2, filmN: 2.5 };
+            for (const input of [baseParams, { ...filmParams, filmN: 1 }, filmParams, edgeParams]) {
+                const simulation = runSceneSimulation(sc, input);
+                expect(simulation.error).toBeNull();
+                const result = simulation.result!;
+                const { filmShiftOrders, deltaYmm } = result.diagnostics.maxValues;
+                const rec = createRecordingCanvas();
+                drawInterferenceScene({
+                    ctx: rec.ctx,
+                    width: 900,
+                    height: 600,
+                    isDark: true,
+                    params: input,
+                    simulationResult: result,
+                    currentTime: 0
+                });
+                const slab = rec.filter('strokeRect').find(({ args }) => args[3] === 10);
+                expect(slab !== undefined).toBe(input.filmThickness > 0);
+                if (slab) {
+                    const [x, y, width, height] = slab.args.map(Number);
+                    const centerX = x! + width! / 2;
+                    const sourceX = 28;
+                    const slitX = 900 * 0.28;
+                    const slitOffset = Math.max(14, input.slitSep * 60) / 2;
+                    const rayOffset = (slitOffset * (centerX - sourceX)) / (slitX - sourceX);
+                    expect(x! + width!).toBeLessThan(slitX - 3);
+                    expect(300 - rayOffset).toBeGreaterThan(y!);
+                    expect(300 - rayOffset).toBeLessThan(y! + height!);
+                    expect(300 + rayOffset).toBeGreaterThan(y! + height!);
+                }
+                const rig = waveOpticsRig.buildEquipment(new THREE.Scene(), input, result).handles as typeof hBase;
+                const positions = rig.fringeGroup.children
+                    .filter(child => child.visible)
+                    .map(child => child.position.y);
+                const spacing = (positions[1] ?? 0) - (positions[0] ?? 0);
+                expect(spacing).toBeGreaterThan(0);
+                const enginePositions = result.trajectories[0]!.map(point => point.position.x);
+                expect(positions).toHaveLength(enginePositions.length);
+                enginePositions.forEach((x, i) => expect(positions[i]! / spacing).toBeCloseTo(x / deltaYmm!, 6));
+                if (input.filmThickness > 0) {
+                    expect(rig.filmSlab.visible).toBe(true);
+                    expect(rig.filmSlab.position.x).toBeLessThan(0);
+                    expect(rig.filmSlab.position.y).toBeGreaterThan(0);
+                    rig.filmSlab.geometry.computeBoundingBox();
+                    expect(rig.filmSlab.position.y + rig.filmSlab.geometry.boundingBox!.min.y).toBeGreaterThan(0);
+                }
+                if (filmShiftOrders! > 2.5) expect(rec.texts.some(label => label.startsWith('k=0'))).toBe(false);
+            }
         });
     });
 
