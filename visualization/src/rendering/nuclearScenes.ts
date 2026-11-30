@@ -17,6 +17,7 @@
  *   - 'fission-chain'     — 选必三 第五章 裂变链式反应 (k 临界/超临界/次临界)
  */
 
+import { chartsOf } from 'physics-core';
 import type { SimulationResult } from 'physics-core';
 import { E_CHARGE } from './constants';
 import { roundRectPath, clearScene, drawTitle, drawHud, drawArrow, drawGlowCircle } from './renderingUtils';
@@ -302,9 +303,10 @@ export function drawDecayStatisticsScene(o: NuclearSceneOptions): void {
     const { ctx, width: w, height: h, isDark, params, simulationResult, currentTime } = o;
     clearScene(ctx, w, h, isDark);
 
-    const meanCount = params['meanCount'] ?? 50;
-    const nTrials = params['nTrials'] ?? 1000;
-    const sigma = Math.sqrt(meanCount);
+    const stats = simulationResult?.diagnostics.maxValues;
+    const meanCount = stats?.lambda ?? params['meanCount'] ?? 50;
+    const nTrials = stats?.nTrials ?? params['nTrials'] ?? 1000;
+    const sigma = stats?.sigma ?? Math.sqrt(meanCount);
 
     // 布局
     const titleH = 36;
@@ -337,8 +339,9 @@ export function drawDecayStatisticsScene(o: NuclearSceneOptions): void {
     ctx.stroke();
 
     // 数据获取
-    const histChart = simulationResult?.charts?.x_t;
-    const fitChart = simulationResult?.charts?.y_t;
+    const decayCharts = simulationResult ? chartsOf(simulationResult, 'decay-statistics') : undefined;
+    const histChart = decayCharts?.x_t;
+    const fitChart = decayCharts?.y_t;
     const histPoints = histChart?.points ?? [];
     const fitPoints = fitChart?.points ?? [];
 
@@ -372,7 +375,7 @@ export function drawDecayStatisticsScene(o: NuclearSceneOptions): void {
     // X 轴刻度
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    const xStep = xMax > 60 ? 20 : xMax > 30 ? 10 : 5;
+    const xStep = Math.max(5, Math.ceil(xMax / 50) * 5);
     for (let xi = 0; xi <= xMax; xi += xStep) {
         const px = sx(xi);
         if (px > chartX + chartW) break;
@@ -382,7 +385,7 @@ export function drawDecayStatisticsScene(o: NuclearSceneOptions): void {
     ctx.textAlign = 'left';
 
     // --- 直方图柱 ---
-    const barW = Math.max(2, chartW / xMax - 1);
+    const barW = (chartW / (xMax + 1)) * 0.8;
     for (const p of histPoints) {
         if (p.x > xMax || p.y <= 0) continue;
         const px = sx(p.x);

@@ -38,6 +38,7 @@ import {
 import { resistanceLawReadouts, drawResistanceLawScene } from '../../src/rendering/resistanceLawScenes';
 import { radiationDeflectionRig } from '../../src/components/simulation3d/rigs/radiationDeflectionRig';
 import { drawRadiationDeflectionScene } from '../../src/rendering/nuclearRadiationScenes';
+import { drawDecayStatisticsScene } from '../../src/rendering/nuclearScenes';
 import { createRecordingCanvas } from '../utils/canvasMock';
 import { opticsRig, opticsRigReadouts } from '../../src/components/simulation3d/rigs/opticsRig';
 import { photoelectricRig, photoelectricRigReadouts } from '../../src/components/simulation3d/rigs/photoelectricRig';
@@ -797,20 +798,58 @@ describe('#159 F-A3 盖革计数器: 计数率读引擎 charts', () => {
 });
 
 describe('#159 F-A3 衰变统计: 直方图读引擎 charts', () => {
-    it('λ=50、σ≈7.07、maxBin=74', () => {
+    it('λ=50、σ≈7.07，峰值为实际直方图的最大频数', () => {
         const { result } = simulate('decay-statistics');
         const r = decayStatsReadouts(result);
         expect(r.lambda).toBeCloseTo(50, 6);
         expect(r.sigma).toBeCloseTo(7.0711, 3);
-        expect(r.maxBin).toBeCloseTo(74, 6);
+        expect(r.maxBin).toBe(Math.max(...(chartsOf(result, 'decay-statistics')?.x_t?.points ?? []).map(p => p.y)));
         expect(r.bins).toBeGreaterThan(0);
     });
-    it('rig 柱数 = 引擎直方图 bin 数', () => {
-        const { params, result } = simulate('decay-statistics');
-        const built = decayStatisticsRig.buildEquipment(new THREE.Scene(), params, result);
+    it('在现有 rig 随试验次数和均值重绘真实频数，并在 2D 显示', () => {
+        const scene = getSceneSync('decay-statistics')!;
+        const built = decayStatisticsRig.buildEquipment(new THREE.Scene(), {}, null);
         const h = built.handles as DecayStatsHandles;
         expect(decayStatisticsRig.ownParticles).toBe(true);
-        expect(h.bars.length).toBe(decayStatsReadouts(result).bins);
+        const shapes: number[][] = [];
+        for (const params of [
+            { nTrials: 100, meanCount: 50 },
+            { nTrials: 5000, meanCount: 50 },
+            { nTrials: 1000, meanCount: 200 },
+            { nTrials: 1000, meanCount: 50 }
+        ]) {
+            const { result, error } = runSceneSimulation(scene, params);
+            expect(error).toBeNull();
+            const points = result ? (chartsOf(result, 'decay-statistics')?.x_t?.points ?? []) : [];
+            expect(points.length).toBeGreaterThan(0);
+            const peak = Math.max(...points.map(({ y }) => y));
+            decayStatisticsRig.updateEquipment(built.handles, params, result);
+            expect(decayStatsReadouts(result).nTrials).toBe(params.nTrials);
+            expect(h.bars.length).toBeGreaterThanOrEqual(points.length);
+            expect(h.bars.filter(bar => bar.visible)).toHaveLength(points.filter(({ y }) => y > 0).length);
+            for (const [i, point] of points.entries()) {
+                expect(h.bars[i]!.scale.y).toBeCloseTo((1.3 * point.y) / peak, 7);
+            }
+            const rec = createRecordingCanvas();
+            drawDecayStatisticsScene({
+                ctx: rec.ctx,
+                width: 900,
+                height: 600,
+                isDark: true,
+                params: {},
+                simulationResult: result,
+                currentTime: 0
+            });
+            expect(rec.texts.join(' ')).toContain(`n 试验 = ${params.nTrials}`);
+            const bars = rec
+                .filter('fillRect')
+                .filter(
+                    ({ args }) => args.every(arg => typeof arg === 'number') && args[2] === (722 / points.length) * 0.8
+                );
+            expect(bars.length).toBe(points.filter(({ y }) => y > 0).length);
+            shapes.push(h.bars.map(bar => bar.scale.y));
+        }
+        expect(shapes[0]).not.toEqual(shapes[1]);
     });
 });
 
