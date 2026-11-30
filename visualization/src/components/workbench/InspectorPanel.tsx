@@ -9,6 +9,7 @@ import { useSceneRig } from './useSceneRig';
 
 interface InspectorPanelProps {
     onRunSimulation: () => void;
+    onScheduleSimulation: () => void;
 }
 
 type TabType = 'script' | 'params';
@@ -24,7 +25,7 @@ function isNarrowViewport(): boolean {
 }
 
 /** 检查器侧栏：课堂教案 + 参数面板 + 参数对比 + 图层开关 */
-export function InspectorPanel({ onRunSimulation }: InspectorPanelProps) {
+export function InspectorPanel({ onRunSimulation, onScheduleSimulation }: InspectorPanelProps) {
     const currentScene = useSimulationStore(s => s.currentScene);
     const { is3DScene } = useSceneRig(currentScene);
     const hasScript = Boolean(getClassroomScript(currentScene));
@@ -89,7 +90,10 @@ export function InspectorPanel({ onRunSimulation }: InspectorPanelProps) {
                         <ClassroomScriptPanel key={currentScene} />
                     ) : (
                         <>
-                            <ParameterPanel onRunSimulation={onRunSimulation} />
+                            <ParameterPanel
+                                onRunSimulation={onRunSimulation}
+                                onScheduleSimulation={onScheduleSimulation}
+                            />
                             <ComparePanel />
                             <LayerToggle />
                         </>

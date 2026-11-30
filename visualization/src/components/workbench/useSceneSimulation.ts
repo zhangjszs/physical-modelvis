@@ -1,14 +1,16 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useSimulationStore } from '../../store/simulationStore';
 import { runSceneSimulation } from '../../adapters/physicsCoreAdapter';
 import { getDefaultParams } from '../../scenes/sceneRegistry';
 import { computePhotogateMeasurements } from '../../utils/photogate';
 
+const LIVE_UPDATE_DELAY_MS = 150;
+
 /**
  * 仿真运行副作用 hook：场景初始化、自动运行、air-track 光电门数据。
  * 从 ProjectileScene 拆出，行为原样迁移。
  */
-export function useSceneSimulation(): { runSimulation: () => void } {
+export function useSceneSimulation(): { runSimulation: () => void; scheduleSimulation: () => void } {
     const currentScene = useSimulationStore(s => s.currentScene);
     const parameters = useSimulationStore(s => s.parameters);
     const sceneLoadVersion = useSimulationStore(s => s.sceneLoadVersion);
@@ -21,6 +23,14 @@ export function useSceneSimulation(): { runSimulation: () => void } {
     const setExperimentData = useSimulationStore(s => s.setExperimentData);
 
     const scene = scenes.find(s => s.id === currentScene);
+    const pendingSimulation = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const cancelScheduledSimulation = useCallback(() => {
+        if (pendingSimulation.current !== null) clearTimeout(pendingSimulation.current);
+        pendingSimulation.current = null;
+    }, []);
+
+    useEffect(() => cancelScheduledSimulation, [cancelScheduledSimulation]);
 
     // 初始化默认参数
     useEffect(() => {
@@ -29,13 +39,9 @@ export function useSceneSimulation(): { runSimulation: () => void } {
         ensureSceneParameters(currentScene, defaults);
     }, [currentScene, ensureSceneParameters, scene]);
 
-    // 运行仿真
-    //
-    // 参数与场景一律**在调用瞬间从 store 即时读取**，不用渲染期闭包快照。
-    // 因为 ParameterPanel 的 150ms debounce 会持有“创建它的那一帧”的 runSimulation 身份，
-    // 若从闭包读 parameters，每次重算用的都是上一个参数值 ——
-    // 表现为“改完参数后仿真结果稳定滞后一次修改，必须再改一次或点重置才刷新”。
+    // 即时运行使用最新参数，并取代尚未执行的实时更新。
     const runSimulation = useCallback(() => {
+        cancelScheduledSimulation();
         const { currentScene: activeSceneId, parameters: liveParams, scenes } = useSimulationStore.getState();
         const activeScene = scenes.find(s => s.id === activeSceneId);
         if (!activeScene) return;
@@ -48,7 +54,20 @@ export function useSceneSimulation(): { runSimulation: () => void } {
         if (result) {
             setSimulationResult(result);
         }
-    }, [setSimulationResult, setErrorMessage]);
+    }, [cancelScheduledSimulation, setSimulationResult, setErrorMessage]);
+
+    // 防抖随工作台存活。收起检查器或切换标签仍保留同一场景的更新。
+    const scheduleSimulation = useCallback(() => {
+        cancelScheduledSimulation();
+        const { currentScene, sceneLoadVersion } = useSimulationStore.getState();
+        pendingSimulation.current = setTimeout(() => {
+            pendingSimulation.current = null;
+            const current = useSimulationStore.getState();
+            if (current.currentScene === currentScene && current.sceneLoadVersion === sceneLoadVersion) {
+                runSimulation();
+            }
+        }, LIVE_UPDATE_DELAY_MS);
+    }, [cancelScheduledSimulation, runSimulation]);
 
     // 首次加载自动运行
     //
@@ -81,5 +100,5 @@ export function useSceneSimulation(): { runSimulation: () => void } {
         setExperimentData(measurements);
     }, [simulationResult, parameters, currentScene, setExperimentData]);
 
-    return { runSimulation };
+    return { runSimulation, scheduleSimulation };
 }

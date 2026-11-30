@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { useSimulationStore } from '../../store/simulationStore';
 import { NumberField } from '../common/NumberField';
 import { PanelSection } from '../common/PanelSection';
@@ -6,23 +5,16 @@ import type { SceneParameter } from '../../types/visualization';
 
 interface ParameterPanelProps {
     onRunSimulation: () => void;
+    onScheduleSimulation: () => void;
 }
 
-export function ParameterPanel({ onRunSimulation }: ParameterPanelProps) {
+export function ParameterPanel({ onRunSimulation, onScheduleSimulation }: ParameterPanelProps) {
     const currentScene = useSimulationStore(s => s.currentScene);
     const parameters = useSimulationStore(s => s.parameters);
     const setParameter = useSimulationStore(s => s.setParameter);
     const applyPreset = useSimulationStore(s => s.applyPreset);
     const scenes = useSimulationStore(s => s.scenes);
     const scene = scenes.find(s => s.id === currentScene);
-    const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-    useEffect(() => {
-        return () => {
-            if (debounceRef.current) clearTimeout(debounceRef.current);
-        };
-    }, []);
-
     if (!scene) return null;
 
     const liveUpdate = scene.liveUpdate ?? true;
@@ -30,30 +22,19 @@ export function ParameterPanel({ onRunSimulation }: ParameterPanelProps) {
     const handleChange = (param: SceneParameter, value: number) => {
         const clamped = Math.max(param.min, Math.min(param.max, value));
         setParameter(param.name, clamped);
-        if (debounceRef.current) clearTimeout(debounceRef.current);
-        debounceRef.current = setTimeout(() => {
-            if (liveUpdate) {
-                onRunSimulation();
-            }
-        }, 150);
+        if (liveUpdate) onScheduleSimulation();
     };
 
     const handleReset = () => {
         for (const p of scene.parameters) {
             setParameter(p.name, p.default);
         }
-        if (liveUpdate) {
-            if (debounceRef.current) clearTimeout(debounceRef.current);
-            debounceRef.current = setTimeout(() => onRunSimulation(), 150);
-        }
+        if (liveUpdate) onScheduleSimulation();
     };
 
     const handleApplyPreset = (presetParams: Record<string, number>) => {
         applyPreset(presetParams);
-        if (liveUpdate) {
-            if (debounceRef.current) clearTimeout(debounceRef.current);
-            debounceRef.current = setTimeout(() => onRunSimulation(), 150);
-        }
+        if (liveUpdate) onScheduleSimulation();
     };
 
     return (
