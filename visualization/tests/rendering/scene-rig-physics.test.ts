@@ -39,6 +39,8 @@ import { resistanceLawReadouts, drawResistanceLawScene } from '../../src/renderi
 import { radiationDeflectionRig } from '../../src/components/simulation3d/rigs/radiationDeflectionRig';
 import { drawRadiationDeflectionScene } from '../../src/rendering/nuclearRadiationScenes';
 import { drawDecayStatisticsScene } from '../../src/rendering/nuclearScenes';
+import { emWaveRig } from '../../src/components/simulation3d/rigs/emWaveRig';
+import { drawEmWaveCommunicationScene } from '../../src/rendering/emWaveScenes';
 import { createRecordingCanvas } from '../utils/canvasMock';
 import { opticsRig, opticsRigReadouts } from '../../src/components/simulation3d/rigs/opticsRig';
 import { photoelectricRig, photoelectricRigReadouts } from '../../src/components/simulation3d/rigs/photoelectricRig';
@@ -2380,5 +2382,35 @@ it('#185 2D 与 3D 使用同一条引擎径迹，变更 α/β/γ 后更新几何
         const pathEnd = rec.filter('lineTo').at(-1);
         expect(marker?.args.slice(0, 2)).toEqual(pathEnd?.args);
         expect(Math.sign(Number(marker?.args[1]) - 305)).toBe(direction);
+    }
+});
+
+// appended from PR #219 (#187)
+it('#187 电磁波场景的 3D 频率和波长、2D 过调幅读数来自引擎', () => {
+    const scene = getSceneSync('em-wave-communication')!;
+    const initial = emWaveRig.buildEquipment(new THREE.Scene(), { carrierFreq: 2 }, null);
+    const handles = initial.handles as { frequencyMHz: number; wavelengthM: number };
+    expect(handles.frequencyMHz).toBe(2);
+    for (const params of [
+        { carrierFreq: 1, modulationIndex: 0.8 },
+        { carrierFreq: 100, modulationIndex: 2 }
+    ]) {
+        const { result, error } = runSceneSimulation(scene, params);
+        expect(error).toBeNull();
+        emWaveRig.updateEquipment(initial.handles, { carrierFreq: 2 }, result);
+        expect(handles.frequencyMHz).toBe(params.carrierFreq);
+        expect(handles.wavelengthM).toBeCloseTo(299792458 / (params.carrierFreq * 1e6), 7);
+        const rec = createRecordingCanvas();
+        drawEmWaveCommunicationScene({
+            ctx: rec.ctx,
+            width: 900,
+            height: 600,
+            isDark: true,
+            params: {},
+            simulationResult: result,
+            currentTime: 0
+        });
+        expect(rec.texts.some(text => text.includes('过调幅'))).toBe(params.modulationIndex > 1);
+        expect(rec.texts.join(' ')).toContain('sinω');
     }
 });
