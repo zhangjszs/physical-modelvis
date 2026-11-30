@@ -131,8 +131,13 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
             const sc = getSceneSync('electrostatic-induction')!;
             expect(sc).toBeDefined();
 
-            for (const chargeC of [1, -2, 0]) {
-                const params = { chargeC, separation: 2, distanceAC: 10, duration: 5 };
+            for (const [chargeC, separation, distanceAC] of [
+                [1, 2, 10],
+                [100, 0.5, 0.5],
+                [-2, 2, 10],
+                [0, 2, 10]
+            ] as const) {
+                const params = { chargeC, separation, distanceAC, duration: 5 };
                 const { result, error } = runSceneSimulation(sc, params);
                 expect(error).toBeNull();
                 const mv = result!.diagnostics.maxValues as Record<string, number>;
@@ -161,6 +166,22 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
                 expect(joined).toContain(`${thetaDeg.toFixed(1)}°`);
                 expect(joined).toContain('净电荷 = 0.000 μC');
 
+                const pivotX = 900 * 0.42 + 18;
+                const pivotY = 600 * 0.46 + 23;
+                const leafDirections = rec.calls.flatMap(({ name, args }, index) => {
+                    if (name !== 'moveTo' || args[0] !== pivotX || args[1] !== pivotY) return [];
+                    const endpoint = rec.calls[index + 1];
+                    const [x, y] = endpoint?.args ?? [];
+                    return endpoint?.name === 'lineTo' && typeof x === 'number' && typeof y === 'number'
+                        ? [new THREE.Vector2(x - pivotX, y - pivotY)]
+                        : [];
+                });
+                expect(leafDirections).toHaveLength(2);
+                expect((leafDirections[0]!.angleTo(leafDirections[1]!) * 180) / Math.PI).toBeCloseTo(thetaDeg, 5);
+                if (chargeC === 0) {
+                    expect(rec.filter('arc').some(({ args }) => args[2] === 20)).toBe(false);
+                }
+
                 // 3D electroscopeRig 感应分支消费引擎真源
                 const threeScene = new THREE.Scene();
                 const built = electroscopeRig.buildEquipment(threeScene, params, result);
@@ -174,9 +195,19 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
                 expect(h.inductionState!.qFar_uC).toBeCloseTo(qFarUc, 6);
                 expect(Math.abs(h.inductionState!.qNear_uC + h.inductionState!.qFar_uC)).toBeLessThan(1e-12);
                 expect(h.inductionState!.thetaDeg).toBeCloseTo(thetaDeg, 6);
-                const expectedRad = (thetaDeg * Math.PI) / 180;
-                expect(h.foilL.rotation.z).toBeCloseTo(expectedRad, 5);
-                expect(h.foilR.rotation.z).toBeCloseTo(-expectedRad, 5);
+                const baseDirection = new THREE.Vector3(0, -1, 0);
+                const measureAngle = () =>
+                    (baseDirection
+                        .clone()
+                        .applyQuaternion(h.foilL.quaternion)
+                        .angleTo(baseDirection.clone().applyQuaternion(h.foilR.quaternion)) *
+                        180) /
+                    Math.PI;
+                expect(measureAngle()).toBeCloseTo(thetaDeg, 5);
+                for (const time of [0, Math.PI / 16, 2.5]) {
+                    electroscopeRig.onAnimate?.(h, { time, ballPos: new THREE.Vector3(), params, result });
+                    expect(measureAngle()).toBeCloseTo(thetaDeg, 5);
+                }
             }
         });
     });

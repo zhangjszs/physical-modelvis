@@ -1350,11 +1350,9 @@ export interface HertzExperimentConstraint {
 /**
  * 静电感应约束 — 必修三 第十二章
  *
- * 导体 A 在带电体 C 的电场中发生静电感应:
- *   近端 (右侧) 感应异号电荷 q_A_right = −k_ind·Q_C/(d_AC+s)²
- *   远端 (左侧) 感应同号电荷 q_A_left = +k_ind·Q_C/d_AC²
- *   A 整体中性: q_A_left + q_A_right ≈ 0 (感应的中和近似)
- *   箔片张角 θ ∝ |q_net_near| (近端电荷越大, 斥力越大)
+ * 孤立中性导体靠近带电体 C 时，近端感应电荷 q_near 与 Q_C 异号，
+ * 远端电荷 q_far = −q_near，总净电荷严格为零。电量使用 μC。
+ * θ = arctan(k·|q_near|) 是两片箔叶的总夹角，范围为 [0°, 90°)。
  */
 export interface ElectrostaticInductionConstraint {
     /** 带电体 C 电量 (μC) */
@@ -1363,7 +1361,7 @@ export interface ElectrostaticInductionConstraint {
     readonly separation: number;
     /** A 左端到 C 的距离 (cm) */
     readonly distanceAC: number;
-    /** 张角比例系数 (默认 50) */
+    /** 有界箔片张角模型的系数 (μC⁻¹，默认 1.2) */
     readonly thetaK?: number;
     /** 采样点数量 (扫描不同 distanceAC 取值), 默认 30 */
     readonly sampleCount?: number;
