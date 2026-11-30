@@ -17,7 +17,7 @@ import { createAirTrack } from '../equipment/airTrack';
 import { createPhotogate } from '../equipment/photogate';
 import { makeBox, makeTextSprite } from '../primitives';
 import { computePhotogateMeasurements } from '../../../utils/photogate';
-import { findFrameIndex, interpolateFrame } from '../../../utils/frameUtils';
+import { getFrame } from '../../../utils/frameUtils';
 import { num, setLabel } from './params';
 
 /** 导轨的世界长度 (与 createAirTrack(3.6) 一致) */
@@ -126,13 +126,8 @@ export const airTrackRig: SceneRig = {
     onAnimate(handles, { time, params, result }) {
         if (!result) return;
         const h = handles as AirTrackHandles;
-        const traj = result.trajectories[0] ?? [];
-        if (traj.length === 0) return;
-        const idx = findFrameIndex(result.trajectories, time);
-        const p0 = traj[idx];
-        const p1 = traj[Math.min(idx + 1, traj.length - 1)];
-        if (!p0) return;
-        const frame = p1 ? interpolateFrame(p0, p1, time) : p0;
+        const frame = getFrame(result, time);
+        if (!frame) return;
         h.gliderGroup.position.set(airTrackWorldX(frame.position.x, params), TRACK_TOP_Y, 0);
         updateAirTrack(h, params, result, time);
     }

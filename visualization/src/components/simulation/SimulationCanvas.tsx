@@ -5,7 +5,7 @@ import { CanvasRenderer } from '../../rendering/CanvasRenderer';
 import { setupHiDPICanvas } from '../../rendering/dpr';
 import { COLORS } from '../../utils/colorMap';
 import { getThemeTokens } from '../../utils/themeTokens';
-import { findFrameIndex, interpolateFrame, getPlaybackDuration } from '../../utils/frameUtils';
+import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
 import type { TrajectoryPoint, SimulationResult } from 'physics-core';
 import type { Vec2 } from '../../types/visualization';
 import {
@@ -1115,13 +1115,8 @@ export function SimulationCanvas() {
         }
 
         if (isAirTrack) {
-            const trajectories = simulationResult.trajectories;
-            const points = trajectories[0] ?? [];
-            if (points.length === 0) return;
-            const idx = findFrameIndex(trajectories, currentTime);
-            const p0 = points[idx]!;
-            const p1 = points[Math.min(idx + 1, points.length - 1)]!;
-            const frame = interpolateFrame(p0, p1, currentTime);
+            const frame = getFrame(simulationResult, currentTime);
+            if (!frame) return;
             airflowParticlesRef.current = drawAirTrackScene(
                 ctx,
                 cssW,
@@ -1254,10 +1249,8 @@ export function SimulationCanvas() {
                 renderer.drawTrajectory(entryPositions, entry.color, pastCount);
 
                 // 当前帧物体
-                const cIdx = findFrameIndex([entryTraj], currentTime);
-                const cp0 = entryTraj[cIdx]!;
-                const cp1 = entryTraj[Math.min(cIdx + 1, entryTraj.length - 1)]!;
-                const cFrame = interpolateFrame(cp0, cp1, currentTime);
+                const cFrame = getFrame(entry.result, currentTime);
+                if (!cFrame) continue;
                 renderer.drawBody(cFrame.position, 0.12, entry.color, `${entry.paramValue}`);
                 if (visibleLayers.velocityVector && cFrame.velocity) {
                     renderer.drawVector(cFrame.position, cFrame.velocity, entry.color, '', 0.12);
@@ -1267,10 +1260,8 @@ export function SimulationCanvas() {
 
         // ========== 单仿真模式 (原有逻辑) ==========
         if (!inCompareMode) {
-            const idx = findFrameIndex(trajectories, currentTime);
-            const p0 = points[idx]!;
-            const p1 = points[Math.min(idx + 1, points.length - 1)]!;
-            const frame = interpolateFrame(p0, p1, currentTime);
+            const frame = getFrame(simulationResult, currentTime);
+            if (!frame) return;
 
             if (isCircular) {
                 renderer.drawCircularMotionSetup(
@@ -1290,12 +1281,8 @@ export function SimulationCanvas() {
 
             if (isCollision && trajectories.length > 1) {
                 for (let bi = 0; bi < trajectories.length; bi++) {
-                    const traj = trajectories[bi] ?? [];
-                    if (traj.length === 0) continue;
-                    const biIdx = findFrameIndex([traj], currentTime);
-                    const bp0 = traj[biIdx]!;
-                    const bp1 = traj[Math.min(biIdx + 1, traj.length - 1)]!;
-                    const bFrame = interpolateFrame(bp0, bp1, currentTime);
+                    const bFrame = getFrame(simulationResult, currentTime, bi);
+                    if (!bFrame) continue;
                     const bColor = collisionColors[bi % collisionColors.length] ?? COLORS.body;
                     renderer.drawBody(bFrame.position, 0.15, bColor, `物体${bi + 1}`);
                     if (visibleLayers.velocityVector) {

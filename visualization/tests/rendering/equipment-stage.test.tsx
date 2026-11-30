@@ -287,6 +287,29 @@ describe('暂停时按需渲染 (#79)', () => {
         return renderSpy;
     }
 
+    it('#208 第二个默认球按自己的采样时刻更新位置', () => {
+        const rig = makeMockRig('independent-frame-times');
+        const point = (t: number, x: number) => ({ t, position: { x, y: 0 }, velocity: { x: 0, y: 0 } });
+        useSimulationStore.setState({
+            simulationResult: {
+                ...minimalResult(),
+                trajectories: [
+                    [point(0, 0), point(1, 1), point(2, 4)],
+                    [point(0, 0), point(2, 8)]
+                ]
+            },
+            currentTime: 0
+        });
+        render(<EquipmentStage rig={rig} renderer={makeFakeRenderer()} />);
+        flushFrames(1);
+        rig.getVisualPosition.mockClear();
+        act(() => useSimulationStore.getState().setCurrentTime(1.5));
+        flushFrames(1);
+
+        const positions = rig.getVisualPosition.mock.calls.map(([position]) => position.x);
+        expect(positions).toEqual([2.5, 6]);
+    });
+
     it('挂载后首帧渲染一次; 暂停且无交互时连续 60 帧 0 次 render', () => {
         const renderSpy = mountPausedStage();
         flushFrames(1);

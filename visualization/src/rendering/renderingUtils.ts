@@ -11,8 +11,7 @@
  * 3. roundRectPath 使用 gapScenes 的 r=min(r,w/2,h/2) 防溢出版本，最安全
  */
 
-import type { SimulationResult, TrajectoryPoint } from 'physics-core';
-import { findFrameIndex, interpolateFrame } from '../utils/frameUtils';
+export { getFrame } from '../utils/frameUtils';
 
 // ============================================================
 // Group 1: 颜色常量
@@ -437,27 +436,6 @@ export function drawGlowCircle(
 // ============================================================
 // Group 5: 取帧辅助
 // ============================================================
-
-/**
- * 从 simulationResult 取指定时刻的插值帧。
- * @param simulationResult 仿真结果（可为 null）
- * @param currentTime 当前时刻（秒）
- * @param trajectoryIndex 多 trajectory 场景的索引，默认 0
- * @returns 插值后的 TrajectoryPoint，若 result 为空或 trajectory 为空则返回 null
- */
-export function getFrame(
-    simulationResult: SimulationResult | null,
-    currentTime: number,
-    trajectoryIndex = 0
-): TrajectoryPoint | null {
-    const traj = simulationResult?.trajectories[trajectoryIndex];
-    if (!traj || traj.length === 0) return null;
-    const idx = findFrameIndex([traj], currentTime);
-    const p0 = traj[idx];
-    const p1 = traj[Math.min(idx + 1, traj.length - 1)];
-    if (!p0 || !p1) return null;
-    return interpolateFrame(p0, p1, currentTime);
-}
 
 /** 伪随机数 (固定种子, 每帧一致) */
 export function seededRand(seed: number): number {
