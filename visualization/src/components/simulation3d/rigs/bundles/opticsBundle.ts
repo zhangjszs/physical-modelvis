@@ -7,7 +7,7 @@ import { waveRig } from '../waveRig';
 import { dopplerRig } from '../dopplerRig';
 import { opticsRig } from '../opticsRig';
 import { polarizationRig } from '../polarizationRig';
-import { waveOpticsRig } from '../waveOpticsRig';
+import { thinFilmRig, waveOpticsRig } from '../waveOpticsRig';
 import { soundInterferenceRig } from '../soundInterferenceRig';
 import { vibrationRig } from '../vibrationRig';
 import { collisionRig } from '../collisionRig';
@@ -28,7 +28,7 @@ export default {
     'sound-interference': soundInterferenceRig,
     'single-slit': waveOpticsRig,
     'diffraction-grating': waveOpticsRig,
-    'thin-film': waveOpticsRig,
+    'thin-film': thinFilmRig,
     'forced-vibration-freq': vibrationRig,
     'resonance-curve': vibrationRig,
     'double-pendulum-sync': doublePendulumRig,

@@ -19,6 +19,7 @@ interface ElectroscopeHandles {
     foilL: THREE.Mesh;
     foilR: THREE.Mesh;
     chargedRod: THREE.Group;
+    rodGlow: THREE.Mesh;
     faradayCage: THREE.Mesh;
     statusLabel: THREE.Sprite;
     dataLabel: THREE.Sprite;
@@ -149,6 +150,7 @@ export const electroscopeRig: SceneRig = {
             foilL,
             foilR,
             chargedRod,
+            rodGlow,
             faradayCage,
             statusLabel,
             dataLabel,
@@ -179,19 +181,16 @@ export const electroscopeRig: SceneRig = {
 
             const qNearUc = mv?.qNear_uC ?? mv?.qNear ?? qNearFallback;
             const qFarUc = mv?.qFar_uC ?? mv?.qFar ?? qFarFallback;
-            const thetaDeg = THREE.MathUtils.clamp(
-                mv?.theta_deg ?? (180 / Math.PI) * Math.atan(1.2 * Math.abs(qNearUc)),
-                0,
-                89.9
-            );
-            const angleRad = (thetaDeg * Math.PI) / 180;
+            const thetaDeg = mv?.theta_deg ?? (180 / Math.PI) * Math.atan(1.2 * Math.abs(qNearUc));
+            const halfAngleRad = (thetaDeg * Math.PI) / 360;
 
             h.charge = chargeC;
             h.shielded = false;
             h.faradayCage.visible = false;
-            h.targetAngle = angleRad;
-            h.foilL.rotation.z = angleRad;
-            h.foilR.rotation.z = -angleRad;
+            h.rodGlow.visible = chargeC !== 0;
+            h.targetAngle = halfAngleRad;
+            h.foilL.rotation.z = halfAngleRad;
+            h.foilR.rotation.z = -halfAngleRad;
             h.inductionState = { qNear_uC: qNearUc, qFar_uC: qFarUc, thetaDeg };
 
             // 带电棒随 d_AC 远近移动
@@ -219,6 +218,7 @@ export const electroscopeRig: SceneRig = {
         }
 
         h.inductionState = undefined;
+        h.rodGlow.visible = true;
         const charge = num(params['charge'] ?? params['chargeC'] ?? params['q'], 5); // μC 或相对电荷
         const shielded = (params['shielded'] ?? params['shield'] ?? 0) === 1;
 
@@ -260,7 +260,7 @@ export const electroscopeRig: SceneRig = {
 
     onAnimate(handles, ctx) {
         const h = handles as ElectroscopeHandles;
-        if (!h.foilL || !h.foilR) return;
+        if (!h.foilL || !h.foilR || h.inductionState) return;
 
         const { time } = ctx;
         if (!h.shielded && h.targetAngle > 1e-4) {
@@ -270,11 +270,9 @@ export const electroscopeRig: SceneRig = {
             h.foilL.rotation.z = currentAngle;
             h.foilR.rotation.z = -currentAngle;
 
-            // 带电棒微幅接近手抖律动 (感应模式保留基于距离的中心位置)
-            if (!h.inductionState) {
-                const rodSway = Math.sin(time * 2) * 0.03;
-                h.chargedRod.position.x = -0.75 + rodSway;
-            }
+            // 带电棒微幅接近手抖律动
+            const rodSway = Math.sin(time * 2) * 0.03;
+            h.chargedRod.position.x = -0.75 + rodSway;
         } else {
             h.foilL.rotation.z = 0;
             h.foilR.rotation.z = 0;

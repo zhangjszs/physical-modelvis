@@ -172,10 +172,14 @@ export class ThinFilmModel extends PhysicsModelBase {
             reflectance: Rnorm
         } = fresnel;
         const relativePhaseShiftRad = hasRelativeHalfWave ? Math.PI : 0;
+        const sPhaseShiftRad = sHalfWave ? Math.PI : 0;
+        const pPhaseShiftRad = pHalfWave ? Math.PI : 0;
 
         // 等效光程差 (仅当两界面存在相对半波损失时加 λ/2)
         const delta = 2 * n * d * cosT + (hasRelativeHalfWave ? lambda / 2 : 0);
         const m = delta / lambda;
+        const deltaSymbol = polarizationPhaseDiffers ? 'Δ_prop' : 'Δ';
+        const pathText = `${deltaSymbol}=${delta.toFixed(1)}nm${polarizationPhaseDiffers ? '' : `, m=${m.toFixed(2)}`}`;
         const frac = ((m % 1) + 1) % 1;
         const isConstructive = !isSingleInterface && !polarizationPhaseDiffers && Math.min(frac, 1 - frac) < 0.05;
         const isDestructive = !isSingleInterface && !polarizationPhaseDiffers && Math.abs(frac - 0.5) < 0.05;
@@ -250,7 +254,7 @@ export class ThinFilmModel extends PhysicsModelBase {
                 t: 0,
                 position: { x: 0, y: 0 },
                 velocity: { x: 0, y: 0 },
-                description: `Δ=${delta.toFixed(1)}nm, m=${m.toFixed(3)}, ${halfWaveText} → ${verdictText}`
+                description: `${pathText}, ${halfWaveText} → ${verdictText}`
             },
             {
                 label: '反射率 R',
@@ -280,12 +284,12 @@ export class ThinFilmModel extends PhysicsModelBase {
                 formula: deltaFormula,
                 calculation: hasRelativeHalfWave
                     ? `Δ = 2×${n}×${d}×${cosT.toFixed(3)} + ${lambda}/2 = ${delta.toFixed(1)} nm`
-                    : `Δ = 2×${n}×${d}×${cosT.toFixed(3)} = ${delta.toFixed(1)} nm`
+                    : `${deltaSymbol} = 2×${n}×${d}×${cosT.toFixed(3)} = ${delta.toFixed(1)} nm`
             },
             {
                 order: 3,
                 description: '干涉判定',
-                formula: 'Δ = mλ (相长明纹);  Δ = (m+½)λ (相消暗纹)',
+                formula: '各偏振计入自身反射相位后，Δ = mλ (相长明纹)，Δ = (m+½)λ (相消暗纹)',
                 result: verdictText
             },
             {
@@ -329,7 +333,7 @@ export class ThinFilmModel extends PhysicsModelBase {
                     r2p,
                     Rs,
                     Rp,
-                    relativePhaseShiftRad
+                    ...(polarizationPhaseDiffers ? { sPhaseShiftRad, pPhaseShiftRad } : { relativePhaseShiftRad })
                 },
                 flags: {
                     hasRelativeHalfWave,
@@ -345,7 +349,7 @@ export class ThinFilmModel extends PhysicsModelBase {
                 rangeCheck: { withinRange: warnings.length === 0, warnings }
             },
             explanation: {
-                summary: `薄膜干涉 (1→${n}→${nSub}): d=${d}nm, λ=${lambda}nm; ${halfWaveText}, Δ=${delta.toFixed(1)}nm, m=${m.toFixed(2)}, R=${(Rnorm * 100).toFixed(2)}% (${verdictText})`,
+                summary: `薄膜干涉 (1→${n}→${nSub}): d=${d}nm, λ=${lambda}nm; ${halfWaveText}, ${pathText}, R=${(Rnorm * 100).toFixed(2)}% (${verdictText})`,
                 steps,
                 formulas: [
                     {
@@ -372,8 +376,9 @@ export class ThinFilmModel extends PhysicsModelBase {
                         name: 'Airy 复振幅反射率',
                         formula: 'R = ½(R_s + R_p),  R_pol = (r₁² + r₂² + 2r₁r₂cosφ)/(1 + r₁²r₂² + 2r₁r₂cosφ)',
                         variables: {
-                            R: { value: parseFloat(Rnorm.toFixed(4)), unit: '' },
-                            phi_rel: { value: parseFloat(relativePhaseShiftRad.toFixed(4)), unit: 'rad' }
+                            R: { value: Rnorm, unit: '' },
+                            Rs: { value: Rs, unit: '' },
+                            Rp: { value: Rp, unit: '' }
                         }
                     }
                 ]

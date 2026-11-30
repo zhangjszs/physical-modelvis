@@ -30,6 +30,9 @@ export const PHYSICS_CONSTANTS = {
     /** 电子质量 */
     electronMass: q(9.1093837015e-31, 'kg', 'mₑ'),
 
+    /** 统一原子质量单位（CODATA 2022） */
+    atomicMassUnit: q(1.66053906892e-27, 'kg', 'u'),
+
     /** 质子质量 */
     protonMass: q(1.67262192369e-27, 'kg', 'mₚ'),
 

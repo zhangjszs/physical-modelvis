@@ -8,6 +8,7 @@
  * 正交三维电磁场 (E 竖直振荡 / B 水平振荡 / 传播向右)、环形谐振接收器与波谱 HUD。
  */
 import * as THREE from 'three';
+import { PHYSICS_CONSTANTS } from 'physics-core';
 import { SceneRig } from '../EquipmentStage';
 import { makeBox, makeCylinder, makeSphere, makeTextSprite, updateTextSprite } from '../primitives';
 import { num } from './params';
@@ -31,7 +32,7 @@ export const emWaveRig: SceneRig = {
     worldScale: WORLD_SCALE,
     clampToGround: true,
 
-    buildEquipment(scene, params) {
+    buildEquipment(scene, params, result) {
         const group = new THREE.Group();
 
         // 1. 实木实验台架 (长 3.6m, 宽 1.0m, 厚 0.08m)
@@ -129,17 +130,25 @@ export const emWaveRig: SceneRig = {
             wavelengthM: 3.0
         };
 
-        this.updateEquipment(handles, params);
+        this.updateEquipment(handles, params, result);
         return { group, handles };
     },
 
-    updateEquipment(handles, params) {
+    updateEquipment(handles, params, result) {
         const h = handles as EmWaveHandles;
-        const freq = num(params['frequency'] ?? params['freq'] ?? 100, 100); // MHz
+        const values = result?.diagnostics.maxValues;
+        const isCommunication = result?.meta.model === 'em-wave-communication' || 'carrierFreq' in params;
+        const carrierHz = isCommunication ? values?.carrierFreq_Hz : undefined;
+        const freq =
+            carrierHz === undefined
+                ? num(params['carrierFreq'] ?? params['frequency'] ?? params['freq'], 100)
+                : carrierHz / 1e6; // MHz
         h.frequencyMHz = freq;
 
         // 波长 λ = c / f, c ≈ 3e8 m/s
-        const lambda = 300 / Math.max(1, freq); // m
+        const lambda =
+            (isCommunication ? values?.waveLength_m : undefined) ??
+            (freq > 0 ? PHYSICS_CONSTANTS.c.value / (1e6 * freq) : 0); // m
         h.wavelengthM = lambda;
 
         if (h.statusLabel) {
@@ -154,7 +163,9 @@ export const emWaveRig: SceneRig = {
         if (h.measureLabel) {
             updateTextSprite(
                 h.measureLabel,
-                `麦克斯韦预言 ⇛ 赫兹实验证实：电场 E(蓝色竖直) 与 磁场 B(红色水平) 同相位且正交传播`,
+                isCommunication
+                    ? '载波沿空间传播，电场 E 与磁场 B 同相且互相垂直'
+                    : '麦克斯韦预言 ⇛ 赫兹实验证实：电场 E(蓝色竖直) 与 磁场 B(红色水平) 同相位且正交传播',
                 '#2563eb',
                 19
             );

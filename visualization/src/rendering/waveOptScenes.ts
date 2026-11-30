@@ -552,19 +552,18 @@ export function drawThinFilmScene(o: WaveOptSceneOptions) {
     const { ctx, width: w, height: h, isDark, params, simulationResult } = o;
     clearScene(ctx, w, h, isDark);
     drawTitle(ctx, '薄膜干涉', w, isDark, { size: 20, y: 32 });
-
-    // 修复 #182: 正确读取场景参数 refIndex / subsIndex / incAngle 并优先消费引擎 Fresnel 复振幅结果
-    const nFilm = params.refIndex ?? params.refractiveIndex ?? 1.38;
-    const nSub = params.subsIndex ?? 1.5;
-    const thickness = params.thickness ?? 300;
-    const lambda = params.wavelength ?? 550;
-    const incAngle = params.incAngle ?? 0;
+    ctx.textAlign = 'left';
 
     const mv = simulationResult?.diagnostics.maxValues;
     const flags = simulationResult?.diagnostics.flags;
     const thicknessScan = simulationResult ? chartsOf(simulationResult, 'thin-film')?.thickness_scan : undefined;
+    const nFilm = mv?.n ?? params.refIndex ?? params.refractiveIndex ?? 1.38;
+    const nSub = mv?.nSub ?? params.subsIndex ?? 1.5;
+    const thickness = mv?.d ?? params.thickness ?? 300;
+    const lambda = mv?.lambda ?? params.wavelength ?? 550;
+    const thetaDeg = mv?.thetaDeg ?? params.incAngle ?? 0;
 
-    const thetaRad = ((mv?.thetaDeg ?? incAngle) * Math.PI) / 180;
+    const thetaRad = (thetaDeg * Math.PI) / 180;
     const sinT = Math.min(1, Math.sin(thetaRad) / Math.max(1, nFilm));
     const cosT = mv?.cosT ?? Math.sqrt(Math.max(0, 1 - sinT * sinT));
     const r1 = mv?.r1 ?? (1 - nFilm) / (1 + nFilm);
@@ -655,7 +654,7 @@ export function drawThinFilmScene(o: WaveOptSceneOptions) {
           : hasRelativeHalfWave
             ? '有相对半波损失 +λ/2 (r₁·r₂ < 0)'
             : '无相对半波损失 (r₁·r₂ > 0，两界面同相变)';
-    ctx.fillText(phaseBadge, entryX, filmTop - rayLength - 10);
+    ctx.fillText(phaseBadge, 40, filmTop - rayLength - 10);
 
     // 等厚条纹 (按两界面真实 Fresnel Airy 反射率绘制)
     const stripeY = h * 0.7;
@@ -663,16 +662,17 @@ export function drawThinFilmScene(o: WaveOptSceneOptions) {
     ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
     ctx.fillText('等厚干涉条纹 (俯视 · Airy 反射率)', 40, stripeY - 10);
     const stripeW = w - 80;
-    const stripeH = 40;
+    const stripeH = Math.min(40, h * 0.1);
     for (let i = 0; i < stripeW; i += 2) {
         const t = Math.max(0, thickness + (i / stripeW - 0.5) * 300);
-        const reflectance = t === thickness ? Rnorm : thicknessScan ? interpSeries(thicknessScan, t) : evalR(t);
+        const containsCenter = i <= stripeW / 2 && stripeW / 2 < i + 2;
+        const reflectance = containsCenter ? Rnorm : thicknessScan ? interpSeries(thicknessScan, t) : evalR(t);
         const intensity = clamp(reflectance, 0, 1);
         const r = Math.round(255 * intensity);
         const g = Math.round(220 * intensity);
         const b = Math.round(116 * intensity);
         ctx.fillStyle = `rgb(${r},${g},${b})`;
-        ctx.fillRect(40 + i, stripeY, 2, stripeH);
+        ctx.fillRect(40 + i, stripeY, Math.min(2, stripeW - i), stripeH);
     }
 
     const formulaStr = flags?.polarizationPhaseDiffers
@@ -680,13 +680,9 @@ export function drawThinFilmScene(o: WaveOptSceneOptions) {
         : hasRelativeHalfWave
           ? 'Δ=2nd·cosθ_t+λ/2'
           : 'Δ=2nd·cosθ_t';
-    drawSubtitle(
-        ctx,
-        `n=${nFilm.toFixed(2)} n_s=${nSub.toFixed(2)} d=${thickness}nm λ=${lambda}nm ${formulaStr}=${delta.toFixed(1)}nm R=${(Rnorm * 100).toFixed(2)}% (${verdict})`,
-        20,
-        h - 20,
-        isDark
-    );
+    drawSubtitle(ctx, `d=${thickness}nm · λ=${lambda}nm · θ=${thetaDeg}°`, 26, h - 42, isDark);
+    drawSubtitle(ctx, `${formulaStr}=${delta.toFixed(1)}nm`, 26, h - 26, isDark);
+    drawSubtitle(ctx, `R=${(Rnorm * 100).toFixed(2)}% (${verdict})`, 26, h - 10, isDark);
 }
 
 // ========== 7. 光的折射 (Snell 定律) ==========
@@ -753,24 +749,31 @@ export function drawInterferenceScene(o: WaveOptSceneOptions) {
     ctx.fillRect(slitX - 3, upperSlitY + slitGapPx / 2, 6, Math.max(0, lowerSlitY - upperSlitY - slitGapPx));
     ctx.fillRect(slitX - 3, lowerSlitY + slitGapPx / 2, 6, Math.max(0, h - 40 - (lowerSlitY + slitGapPx / 2)));
 
-    // 单缝前插透明薄片 (位于正 x 侧即上缝前，#181)
+    // 两条入射路径起于同一光源，薄片只覆盖上缝的入射路径。
+    ctx.strokeStyle = RED;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const slitY of [upperSlitY, lowerSlitY]) {
+        ctx.moveTo(28, h / 2);
+        ctx.lineTo(slitX - 3, slitY);
+    }
+    ctx.stroke();
+
     if (filmThicknessUm > 0) {
-        const slabX = slitX + 7;
         const slabW = clamp(6 + filmThicknessUm * 6, 7, 18);
-        const slabH = Math.max(18, slitGapPx * 3);
+        const slabX = slitX - 5 - slabW;
+        const rayFraction = (slabX + slabW / 2 - 28) / (slitX - 3 - 28);
+        const slabY = h / 2 + rayFraction * (upperSlitY - h / 2);
+        const slabH = 10;
         ctx.fillStyle = isDark ? 'rgba(56,189,248,0.45)' : 'rgba(14,165,233,0.35)';
         ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
         ctx.lineWidth = 1.5;
-        ctx.fillRect(slabX, upperSlitY - slabH / 2, slabW, slabH);
-        ctx.strokeRect(slabX, upperSlitY - slabH / 2, slabW, slabH);
+        ctx.fillRect(slabX, slabY - slabH / 2, slabW, slabH);
+        ctx.strokeRect(slabX, slabY - slabH / 2, slabW, slabH);
         ctx.fillStyle = isDark ? '#7dd3fc' : '#0369a1';
         ctx.font = '11px sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(
-            `薄片 n=${filmN.toFixed(2)}, t=${filmThicknessUm.toFixed(2)}μm`,
-            slabX + slabW + 4,
-            upperSlitY + 4
-        );
+        ctx.textAlign = 'right';
+        ctx.fillText(`薄片 n=${filmN.toFixed(2)}, t=${filmThicknessUm.toFixed(2)}μm`, slabX - 4, slabY - 10);
     }
 
     // 屏幕 + 条纹 (视窗 [-2.5·Δy, +2.5·Δy]，正 x 向上指向插片上缝，与引擎 Δ_total=d·x/L−Δ_opt 同号平移)
@@ -868,7 +871,15 @@ export function drawDiffractionGratingScene(o: WaveOptSceneOptions) {
     const lambda = lambdaNm * 1e-9;
     // 可见级次 k_max 读引擎 maxValues.orderMax (#62: 引擎按 |sinθ|≤1 截断, 与 floor(d/λ) 同式);
     // 主极大射线 θ_k = asin(kλ/d) 与引擎 principalMaxima 逐字同式, 作为示意图保留自绘。
-    const mvGrating = simulationResult?.diagnostics?.maxValues as { orderMax?: number } | undefined;
+    const mvGrating = simulationResult?.diagnostics.maxValues;
+    const gratingFlags = simulationResult?.diagnostics.flags;
+    const ratio = lambdaNm / (dUm * 1000);
+    const firstOrder =
+        (gratingFlags?.hasFirstOrder ?? ratio < 1)
+            ? (mvGrating?.firstOrderAngleDeg ?? (Math.asin(ratio) * 180) / Math.PI)
+            : null;
+    const dispersion =
+        mvGrating?.dispersionMradPerNm ?? (ratio < 1 ? 1e-6 / (d * Math.sqrt(1 - ratio ** 2)) : undefined);
     const kMax = mvGrating?.orderMax ?? Math.min(orderMax, Math.floor(d / lambda));
 
     const cx = w * 0.5;
@@ -880,12 +891,10 @@ export function drawDiffractionGratingScene(o: WaveOptSceneOptions) {
     // 入射光
     drawArrow(ctx, cx - 120, cy, cx, cy, ORANGE, '');
 
-    const rows: Array<{ k: number; theta: number }> = [];
     for (let k = -kMax; k <= kMax; k++) {
-        const sinT = (k * lambda) / d;
-        if (Math.abs(sinT) > 1) continue;
+        const sinT = k * ratio;
+        if (Math.abs(sinT) >= 1 || gratingFlags?.[`missingOrder${Math.abs(k)}`]) continue;
         const theta = Math.asin(sinT);
-        rows.push({ k, theta });
         const ex = cx + Math.sin(theta) * fanLen * 1.7;
         const ey = cy + Math.cos(theta) * fanLen * 1.7;
         const bright = k === 0 ? 255 : clamp(255 - Math.abs(k) * 40, 90, 255);
@@ -899,7 +908,6 @@ export function drawDiffractionGratingScene(o: WaveOptSceneOptions) {
         ctx.font = '12px sans-serif';
         ctx.fillText(`k=${k}`, ex + 4, ey);
     }
-    const firstOrder = (lambda / d) * (180 / Math.PI);
     drawHud(
         ctx,
         isDark,
@@ -923,7 +931,15 @@ export function drawDiffractionGratingScene(o: WaveOptSceneOptions) {
             boxH: 70
         }
     );
-    drawSubtitle(ctx, `d·sinθ = kλ  →  ±1 级 θ ≈ ${firstOrder.toFixed(1)}°  (N=${N} 谱线越锐)`, 20, h - 20, isDark);
+    const firstOrderLabel =
+        firstOrder === null
+            ? ratio === 1
+                ? '一级方向沿光栅面（90°）'
+                : '一级主极大不存在'
+            : `±1 级 θ=${firstOrder.toFixed(2)}°`;
+    const dispersionLabel = dispersion === undefined ? '' : ` | D₁=${dispersion.toFixed(3)} mrad/nm`;
+    const missingLabel = mvGrating?.missingOrderCount ? ` | 缺级 ${mvGrating.missingOrderCount} 个` : '';
+    drawSubtitle(ctx, `d·sinθ = kλ | ${firstOrderLabel}${dispersionLabel}${missingLabel}`, 20, h - 20, isDark);
 }
 
 // ========== 10. 偏振光 (马吕斯定律) ==========

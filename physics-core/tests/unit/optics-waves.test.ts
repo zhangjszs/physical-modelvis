@@ -112,14 +112,14 @@ describe('#11 光栅: λ≥d 发散与 a>d 非物理组合', () => {
         expect(findNonFinite(r)).toEqual([]);
     });
 
-    it('λ=780nm ≥ d=500nm → 角色散发散, 展示文案不得出现 "NaN"', () => {
+    it('λ=780nm > d=500nm → 角色散无定义, 展示文案不得出现 "NaN"', () => {
         const r = build(0.5, 0.3, 780);
         const step = r.explanation.steps.find(s => s.description.includes('角色散'))!;
         expect(step.calculation).not.toMatch(/NaN/);
-        expect(step.calculation).toContain('发散');
+        expect(step.calculation).toContain('无定义');
         // 全结果(递归, 含字符串内部)不得出现 NaN/Infinity
         expect(findNonFinite(r)).toEqual([]);
-        expect(r.warnings.join()).toContain('角色散发散');
+        expect(r.warnings.join()).toContain('一级主极大不存在');
     });
 
     it('缝宽 a > 光栅常数 d → 显式告警', () => {

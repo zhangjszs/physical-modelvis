@@ -29,6 +29,7 @@ import { readEngineVerticalCircle } from '../../src/rendering/chapter5Scenes';
 import { readWaveMediumFromResult } from '../../src/rendering/engineExtraAccess';
 import { drawSimplePendulumScene } from '../../src/rendering/chapter7Scenes';
 import { measurePendulumPeriod } from '../../src/rendering/pendulumMetrics';
+import { drawDiffractionGratingScene } from '../../src/rendering/waveOptScenes';
 import { createRecordingCanvas } from '../utils/canvasMock';
 
 /** 取渲染源码中某导出函数的完整函数体 (到下一个 export function 为止) — 源码契约断言用 */
@@ -1188,6 +1189,28 @@ describe('L1-migration: 渲染单一真源契约 (M3 批次 1: 光学波动 + �
         const fn = renderFn('waveOptScenes.ts', 'drawDiffractionGratingScene');
         expect(fn, 'k_max 读引擎 maxValues.orderMax').toContain('mvGrating?.orderMax ?? Math.min(orderMax');
         expect(fn, '射线示意性质有注释记录').toContain('示意图');
+        const gratingScene = getSceneSync('diffraction-grating')!;
+        for (const [params, text] of [
+            [{ gratingConst: 2, wavelength: 550 }, 'θ=15.96°'],
+            [{ gratingConst: 0.7, wavelength: 700 }, '90°'],
+            [{ gratingConst: 0.7, wavelength: 701 }, '一级主极大不存在']
+        ] as const) {
+            const { result, error } = runSceneSimulation(gratingScene, params);
+            expect(error).toBeNull();
+            const rec = createRecordingCanvas();
+            drawDiffractionGratingScene({
+                ctx: rec.ctx,
+                width: 900,
+                height: 600,
+                isDark: true,
+                params,
+                simulationResult: result,
+                currentTime: 0
+            });
+            expect(rec.texts.join(' ')).toContain(text);
+            if (params.wavelength > 550) expect(rec.texts).not.toContain('k=1');
+            else expect(rec.texts.join(' ')).toContain('0.520 mrad/nm');
+        }
     });
 
     it('polarization-malus: 双片级联 I = I₀·cos²(θ₁−θ₀)·cos²(θ₂−θ₁) 与独立复算一致, multi_scan 逐点吻合', () => {

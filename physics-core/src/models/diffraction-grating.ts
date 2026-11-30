@@ -49,13 +49,15 @@ export class DiffractionGratingModel extends PhysicsModelBase {
         const a = c.slitWidth * 1e-6; // m
         const lambda = c.wavelength * 1e-9; // m;
         const kMax = c.orderMax;
+        const wavelengthOverPeriod = c.wavelength / (c.gratingConstant * 1000);
+        const firstOrderAngle = wavelengthOverPeriod < 1 ? Math.asin(wavelengthOverPeriod) : null;
         const N = c.slitCount;
 
         // 各主极大位置 (光栅方程)
         const principalMaxima: Array<{ k: number; thetaDeg: number; x: number }> = [];
         let numVisibleOrders = 0;
         for (let k = 0; k <= kMax; k++) {
-            const sinT = (k * lambda) / d;
+            const sinT = (k * c.wavelength) / (c.gratingConstant * 1000);
             if (Math.abs(sinT) > 1) break;
             const theta = Math.asin(sinT);
             const thetaDeg = (theta * 180) / Math.PI;
@@ -67,18 +69,16 @@ export class DiffractionGratingModel extends PhysicsModelBase {
         // 缺级分析: k = m * (d/a)
         const ratio = d / a;
         const missingOrders: number[] = [];
-        for (let k = 1; k <= kMax; k++) {
-            if (Math.abs(k / ratio - Math.round(k / ratio)) < 1e-6) {
+        for (let k = 1; k < numVisibleOrders; k++) {
+            const envelopeOrder = k / ratio;
+            if (Math.round(envelopeOrder) >= 1 && Math.abs(envelopeOrder - Math.round(envelopeOrder)) < 1e-6) {
                 missingOrders.push(k);
             }
         }
 
         // 衍射图样 I(theta)
         const N_sample = 800;
-        const thetaMax =
-            (Math.max(30, principalMaxima.length > 0 ? principalMaxima[principalMaxima.length - 1]!.thetaDeg + 5 : 30) *
-                Math.PI) /
-            180;
+        const thetaMax = (Math.min(90, Math.max(30, (principalMaxima.at(-1)?.thetaDeg ?? 0) + 5)) * Math.PI) / 180;
         const intensityCurve: ChartSeries = {
             xLabel: '衍射角 theta (度)',
             yLabel: '相对光强 (归一化)',
@@ -103,7 +103,7 @@ export class DiffractionGratingModel extends PhysicsModelBase {
 
             // 多缝干涉峰
             let multiSlit: number;
-            if (Math.abs(beta) < 1e-12) multiSlit = N * N;
+            if (Math.abs(Math.sin(beta)) < 1e-12) multiSlit = N * N;
             else {
                 const ns = Math.sin(N * beta) / Math.sin(beta);
                 multiSlit = ns * ns;
@@ -146,13 +146,6 @@ export class DiffractionGratingModel extends PhysicsModelBase {
                 description: `k=0, theta=0, 所有波长重叠`
             },
             {
-                label: '1 级主极大',
-                t: 0,
-                position: { x: principalMaxima.length > 1 ? principalMaxima[1]!.x : 0, y: 0 },
-                velocity: { x: 0, y: 0 },
-                description: `k=1, theta=${principalMaxima.length > 1 ? principalMaxima[1]!.thetaDeg.toFixed(2) : 0}deg, d*sin(theta)=lambda`
-            },
-            {
                 label: `缺级数=${missingOrders.length}`,
                 t: 0,
                 position: { x: 0, y: 0 },
@@ -161,11 +154,19 @@ export class DiffractionGratingModel extends PhysicsModelBase {
             }
         ];
 
-        // 角色散 D = dθ/dλ = k/(d·cosθ); λ ≥ d 时 cosθ→0 发散, 无有限值。
-        // 显式判空, 避免 sqrt(负数)→NaN 被 toFixed 包成字符串 "NaN" 显示给用户
-        // (NaN 在字符串内, 有限性检查无法拦截)。
-        const dispersionCos = Math.sqrt(Math.max(0, 1 - (lambda / d) ** 2));
-        const dispersionRadPerNm = dispersionCos > 0 ? (1 / (d * dispersionCos)) * 1e-6 : null;
+        if (firstOrderAngle !== null && !missingOrders.includes(1)) {
+            keyframes.splice(1, 0, {
+                label: '1 级主极大',
+                t: 0,
+                position: { x: Math.tan(firstOrderAngle), y: 0 },
+                velocity: { x: 0, y: 0 },
+                description: `k=1, θ=${((firstOrderAngle * 180) / Math.PI).toFixed(2)}°, d·sinθ=λ`
+            });
+        }
+
+        // k=1 的 dθ/dλ 从 rad/m 换算为 rad/nm。
+        const dispersion = firstOrderAngle === null ? null : 1e-9 / (d * Math.cos(firstOrderAngle));
+
         // 缝宽大于光栅常数属非物理组合 (相邻狭缝重叠), 需显式告警
         const slitWidthOverGrating = a > d;
 
@@ -196,18 +197,17 @@ export class DiffractionGratingModel extends PhysicsModelBase {
                 description: '角色散',
                 formula: 'D = dtheta/dlambda = k/(d*cos(theta))',
                 calculation:
-                    dispersionRadPerNm === null
-                        ? // λ ≥ d 时 cos(θ₁) → 0, 角色散发散, 不存在有限的 D 值。
-                          // 此前直接算 sqrt(负数) 得到 NaN, 再 toFixed 成字符串 "NaN" 显示给用户
-                          // —— 由于 NaN 被包进字符串, 有限性检查无法拦截。
-                          `D(k=1): λ=${(lambda * 1e9).toFixed(0)}nm ≥ d=${(d * 1e9).toFixed(0)}nm, 一级谱线不满足 d·sinθ=λ, 角色散发散 (无有限值)`
-                        : `D(k=1) ~ ${dispersionRadPerNm.toFixed(3)} rad/nm`
+                    dispersion !== null
+                        ? `D(k=1) ≈ ${(dispersion * 1000).toFixed(3)} mrad/nm (${dispersion.toExponential(3)} rad/nm)`
+                        : wavelengthOverPeriod === 1
+                          ? 'λ=d，一级方向为 90°，沿光栅面传播，角色散发散'
+                          : 'λ>d，一级主极大不存在，角色散无定义'
             }
         ];
 
         const warnings: string[] = [];
-        if (numVisibleOrders <= 1) warnings.push('仅可见中央主极大, 高级次全缺');
-        if (d / a > 5) warnings.push('d/a 比值过大, 大部分级次缺级');
+        if (numVisibleOrders <= 1) warnings.push('仅可见中央主极大');
+        if (missingOrders.length > 0) warnings.push(`单缝包络使 k=${missingOrders.join('、')} 缺级`);
         if (N < 100) warnings.push('缝数较少, 谱线不够锐利');
         if (slitWidthOverGrating) {
             warnings.push(
@@ -215,10 +215,8 @@ export class DiffractionGratingModel extends PhysicsModelBase {
                     '(相邻狭缝不可能重叠), 请把缝宽调至小于光栅常数'
             );
         }
-        if (dispersionRadPerNm === null) {
-            warnings.push(
-                `波长 λ=${(lambda * 1e9).toFixed(0)}nm ≥ 光栅常数 d=${(d * 1e9).toFixed(0)}nm, 一级主极大不存在 (sinθ=λ/d>1), 角色散发散`
-            );
+        if (dispersion === null) {
+            warnings.push(wavelengthOverPeriod === 1 ? '一级方向为 90°，角色散发散' : 'λ>d，一级主极大不存在');
         }
 
         return {
@@ -238,10 +236,19 @@ export class DiffractionGratingModel extends PhysicsModelBase {
                     ratioDA: parseFloat(ratio.toFixed(3)),
                     orderMax: numVisibleOrders - 1,
                     N: N,
-                    missingOrderCount: missingOrders.length
+                    missingOrderCount: missingOrders.length,
+                    ...(dispersion !== null && firstOrderAngle !== null
+                        ? {
+                              firstOrderAngleDeg: (firstOrderAngle * 180) / Math.PI,
+                              dispersionRadPerNm: dispersion,
+                              dispersionMradPerNm: 1000 * dispersion
+                          }
+                        : {})
                 },
                 flags: {
-                    hasMissingOrders: missingOrders.length > 0
+                    hasMissingOrders: missingOrders.length > 0,
+                    hasFirstOrder: firstOrderAngle !== null,
+                    ...Object.fromEntries(missingOrders.map(k => [`missingOrder${k}`, true]))
                 },
                 rangeCheck: { withinRange: warnings.length === 0, warnings }
             },

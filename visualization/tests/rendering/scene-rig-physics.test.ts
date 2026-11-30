@@ -36,6 +36,11 @@ import {
     formatResistance
 } from '../../src/components/simulation3d/rigs/resistanceLawRig';
 import { resistanceLawReadouts, drawResistanceLawScene } from '../../src/rendering/resistanceLawScenes';
+import { radiationDeflectionRig } from '../../src/components/simulation3d/rigs/radiationDeflectionRig';
+import { drawRadiationDeflectionScene } from '../../src/rendering/nuclearRadiationScenes';
+import { drawDecayStatisticsScene } from '../../src/rendering/nuclearScenes';
+import { emWaveRig } from '../../src/components/simulation3d/rigs/emWaveRig';
+import { drawEmWaveCommunicationScene } from '../../src/rendering/emWaveScenes';
 import { createRecordingCanvas } from '../utils/canvasMock';
 import { opticsRig, opticsRigReadouts } from '../../src/components/simulation3d/rigs/opticsRig';
 import { photoelectricRig, photoelectricRigReadouts } from '../../src/components/simulation3d/rigs/photoelectricRig';
@@ -795,20 +800,58 @@ describe('#159 F-A3 盖革计数器: 计数率读引擎 charts', () => {
 });
 
 describe('#159 F-A3 衰变统计: 直方图读引擎 charts', () => {
-    it('λ=50、σ≈7.07、maxBin=74', () => {
+    it('λ=50、σ≈7.07，峰值为实际直方图的最大频数', () => {
         const { result } = simulate('decay-statistics');
         const r = decayStatsReadouts(result);
         expect(r.lambda).toBeCloseTo(50, 6);
         expect(r.sigma).toBeCloseTo(7.0711, 3);
-        expect(r.maxBin).toBeCloseTo(74, 6);
+        expect(r.maxBin).toBe(Math.max(...(chartsOf(result, 'decay-statistics')?.x_t?.points ?? []).map(p => p.y)));
         expect(r.bins).toBeGreaterThan(0);
     });
-    it('rig 柱数 = 引擎直方图 bin 数', () => {
-        const { params, result } = simulate('decay-statistics');
-        const built = decayStatisticsRig.buildEquipment(new THREE.Scene(), params, result);
+    it('在现有 rig 随试验次数和均值重绘真实频数，并在 2D 显示', () => {
+        const scene = getSceneSync('decay-statistics')!;
+        const built = decayStatisticsRig.buildEquipment(new THREE.Scene(), {}, null);
         const h = built.handles as DecayStatsHandles;
         expect(decayStatisticsRig.ownParticles).toBe(true);
-        expect(h.bars.length).toBe(decayStatsReadouts(result).bins);
+        const shapes: number[][] = [];
+        for (const params of [
+            { nTrials: 100, meanCount: 50 },
+            { nTrials: 5000, meanCount: 50 },
+            { nTrials: 1000, meanCount: 200 },
+            { nTrials: 1000, meanCount: 50 }
+        ]) {
+            const { result, error } = runSceneSimulation(scene, params);
+            expect(error).toBeNull();
+            const points = result ? (chartsOf(result, 'decay-statistics')?.x_t?.points ?? []) : [];
+            expect(points.length).toBeGreaterThan(0);
+            const peak = Math.max(...points.map(({ y }) => y));
+            decayStatisticsRig.updateEquipment(built.handles, params, result);
+            expect(decayStatsReadouts(result).nTrials).toBe(params.nTrials);
+            expect(h.bars.length).toBeGreaterThanOrEqual(points.length);
+            expect(h.bars.filter(bar => bar.visible)).toHaveLength(points.filter(({ y }) => y > 0).length);
+            for (const [i, point] of points.entries()) {
+                expect(h.bars[i]!.scale.y).toBeCloseTo((1.3 * point.y) / peak, 7);
+            }
+            const rec = createRecordingCanvas();
+            drawDecayStatisticsScene({
+                ctx: rec.ctx,
+                width: 900,
+                height: 600,
+                isDark: true,
+                params: {},
+                simulationResult: result,
+                currentTime: 0
+            });
+            expect(rec.texts.join(' ')).toContain(`n 试验 = ${params.nTrials}`);
+            const bars = rec
+                .filter('fillRect')
+                .filter(
+                    ({ args }) => args.every(arg => typeof arg === 'number') && args[2] === (722 / points.length) * 0.8
+                );
+            expect(bars.length).toBe(points.filter(({ y }) => y > 0).length);
+            shapes.push(h.bars.map(bar => bar.scale.y));
+        }
+        expect(shapes[0]).not.toEqual(shapes[1]);
     });
 });
 
@@ -2294,4 +2337,80 @@ describe('#177 牛顿第三定律: 2D/3D 消费双体轨迹, 自由双体内力�
         expect(c.texts.some(t => t.includes('共同加速'))).toBe(false);
         expect(c.texts.some(t => t.includes('a_A=5.00'))).toBe(true);
     });
+});
+
+it('#185 2D 与 3D 使用同一条引擎径迹，变更 α/β/γ 后更新几何', () => {
+    const scene = getSceneSync('radiation-deflection')!;
+    const rig = radiationDeflectionRig.buildEquipment(new THREE.Scene(), {}, null);
+    const { curve } = rig.handles as { curve: THREE.Line };
+    let alphaVisualRadius = 0;
+
+    for (const particleType of [0, 1, 2]) {
+        const params = { particleType, Bfield: 0.5, particleEnergy: 5 };
+        const { result, error } = runSceneSimulation(scene, params);
+        expect(error).toBeNull();
+        expect(result).not.toBeNull();
+        const track = result!.trajectories[0]!;
+        const end = track.at(-1)!.position;
+        const direction = Math.sign(end.y);
+        const r = result!.diagnostics.maxValues.r!;
+
+        radiationDeflectionRig.updateEquipment(rig.handles, params, result);
+        const positions = curve.geometry.getAttribute('position');
+        expect(positions.count).toBe(track.length);
+        expect(positions.getX(positions.count - 1)).toBeGreaterThan(positions.getX(0));
+        const displacement = positions.getY(positions.count - 1) - positions.getY(0);
+        expect(Math.sign(displacement)).toBe(direction === 0 ? 0 : -direction);
+        if (particleType === 0) alphaVisualRadius = Math.abs(displacement);
+        if (particleType === 1) {
+            const alphaRadius = result!.diagnostics.maxValues.alphaRadius!;
+            expect(Math.abs(displacement) / alphaVisualRadius).toBeCloseTo(r / alphaRadius, 5);
+        }
+
+        const rec = createRecordingCanvas();
+        drawRadiationDeflectionScene({
+            ctx: rec.ctx,
+            width: 900,
+            height: 600,
+            isDark: true,
+            params,
+            simulationResult: result,
+            currentTime: track.at(-1)!.t
+        });
+        expect(rec.texts.join(' ')).toContain(particleType === 2 ? '∞(不偏)' : `${r.toExponential(2)} m`);
+        const marker = rec.filter('arc').find(({ args }) => args[2] === 5);
+        const pathEnd = rec.filter('lineTo').at(-1);
+        expect(marker?.args.slice(0, 2)).toEqual(pathEnd?.args);
+        expect(Math.sign(Number(marker?.args[1]) - 305)).toBe(direction);
+    }
+});
+
+// appended from PR #219 (#187)
+it('#187 电磁波场景的 3D 频率和波长、2D 过调幅读数来自引擎', () => {
+    const scene = getSceneSync('em-wave-communication')!;
+    const initial = emWaveRig.buildEquipment(new THREE.Scene(), { carrierFreq: 2 }, null);
+    const handles = initial.handles as { frequencyMHz: number; wavelengthM: number };
+    expect(handles.frequencyMHz).toBe(2);
+    for (const params of [
+        { carrierFreq: 1, modulationIndex: 0.8 },
+        { carrierFreq: 100, modulationIndex: 2 }
+    ]) {
+        const { result, error } = runSceneSimulation(scene, params);
+        expect(error).toBeNull();
+        emWaveRig.updateEquipment(initial.handles, { carrierFreq: 2 }, result);
+        expect(handles.frequencyMHz).toBe(params.carrierFreq);
+        expect(handles.wavelengthM).toBeCloseTo(299792458 / (params.carrierFreq * 1e6), 7);
+        const rec = createRecordingCanvas();
+        drawEmWaveCommunicationScene({
+            ctx: rec.ctx,
+            width: 900,
+            height: 600,
+            isDark: true,
+            params: {},
+            simulationResult: result,
+            currentTime: 0
+        });
+        expect(rec.texts.some(text => text.includes('过调幅'))).toBe(params.modulationIndex > 1);
+        expect(rec.texts.join(' ')).toContain('sinω');
+    }
 });

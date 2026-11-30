@@ -212,7 +212,7 @@ export function drawElectrostaticInductionScene(opts: ElectromagnetismSceneOptio
     const qFarUc = engMax?.qFar_uC ?? engMax?.qFar ?? qFarFallback;
     const netChargeUc = engMax?.netCharge_uC ?? qNearUc + qFarUc;
     const thetaDeg = engMax?.theta_deg ?? (180 / Math.PI) * Math.atan(1.2 * Math.abs(qNearUc));
-    const thetaRad = (clamp(thetaDeg, 0, 89) * Math.PI) / 180;
+    const halfAngleRad = (thetaDeg * Math.PI) / 360;
 
     const conductorY = height * 0.46;
     const aLeft = width * 0.42;
@@ -235,7 +235,14 @@ export function drawElectrostaticInductionScene(opts: ElectromagnetismSceneOptio
     }
     // 外部带电体 C
     const cX = aLeft - Math.max(Math.min(distanceAC * 1.8, width * 0.25), 44);
-    drawChargeSymbol(ctx, cX, conductorY, 20, qSign, isDark);
+    if (qSign !== 0) {
+        drawChargeSymbol(ctx, cX, conductorY, 20, qSign, isDark);
+    } else {
+        ctx.beginPath();
+        ctx.arc(cX, conductorY, 17, 0, Math.PI * 2);
+        ctx.fillStyle = mutedColor(isDark);
+        ctx.fill();
+    }
 
     const sym = (v: number) => (v > 1e-9 ? '+' : v < -1e-9 ? '−' : '0');
     const col = (v: number) => (v > 1e-9 ? RED : v < -1e-9 ? BLUE : mutedColor(isDark));
@@ -257,7 +264,7 @@ export function drawElectrostaticInductionScene(opts: ElectromagnetismSceneOptio
         for (const dir of [-1, 1]) {
             ctx.beginPath();
             ctx.moveTo(pivotX, pivotY);
-            ctx.lineTo(pivotX + dir * Math.sin(thetaRad) * foilLen, pivotY + Math.cos(thetaRad) * foilLen);
+            ctx.lineTo(pivotX + dir * Math.sin(halfAngleRad) * foilLen, pivotY + Math.cos(halfAngleRad) * foilLen);
             ctx.stroke();
         }
     }

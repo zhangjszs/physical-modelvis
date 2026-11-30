@@ -1,3 +1,5 @@
+import { em_wave_communicationScene } from '../src/scenes/scenes/electromagnetism/em-wave-communication';
+import { runSceneSimulation } from '../src/adapters/physicsCoreAdapter';
 import { describe, expect, it } from 'vitest';
 import {
     buildFullExport,
@@ -129,6 +131,28 @@ describe('buildFullExport', () => {
         expect(csv).toContain('# model: projectile');
         expect(csv).toContain('# === 轨迹数据 ===');
         expect(csv).toContain('time (s),body1 x (m)');
+    });
+    it('#187 导出的短窗保留 100 MHz 的完整时间精度和长窗峰谷配对', () => {
+        const { result, error } = runSceneSimulation(em_wave_communicationScene, { carrierFreq: 100 });
+        expect(error).toBeNull();
+        expect(result).not.toBeNull();
+        const csv = buildFullExport(result!, '电磁波发射接收');
+        const blocks = csv.split('\n\n');
+        const short =
+            blocks
+                .find(block => block.startsWith('# wave_t '))
+                ?.split('\n')
+                .slice(2) ?? [];
+        const long =
+            blocks
+                .find(block => block.startsWith('# envelope_t '))
+                ?.split('\n')
+                .slice(2) ?? [];
+        const seconds = short.map(row => Number(row.split(',')[0]));
+        expect(seconds).toEqual(result!.charts.wave_t!.points.map(({ x }) => x));
+        expect(new Set(seconds).size).toBe(801);
+        expect(long.length).toBeLessThanOrEqual(1600);
+        expect(long.slice(0, 2)).toEqual(['0,1', '0,-1']);
     });
 });
 

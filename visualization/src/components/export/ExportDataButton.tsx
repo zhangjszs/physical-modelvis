@@ -23,7 +23,7 @@ export function ExportDataButton() {
 
     const exportCharts = () => {
         if (!simulationResult) return;
-        const csv = chartsToCsv(simulationResult.charts);
+        const csv = chartsToCsv(simulationResult.charts, simulationResult.meta.model === 'em-wave-communication');
         if (!csv) return;
         downloadCsv(`${currentScene}_charts.csv`, csv);
         setOpen(false);
@@ -32,7 +32,7 @@ export function ExportDataButton() {
     const exportAll = () => {
         if (!simulationResult) return;
         const trajCsv = trajectoriesToCsv(simulationResult.trajectories);
-        const chartCsv = chartsToCsv(simulationResult.charts);
+        const chartCsv = chartsToCsv(simulationResult.charts, simulationResult.meta.model === 'em-wave-communication');
         const sections = [
             `# ${currentScene} 仿真数据导出`,
             `# model: ${simulationResult.meta.model}`,

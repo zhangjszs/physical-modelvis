@@ -218,8 +218,13 @@ describe('E9: ThinFilmModel', () => {
             expect(flags?.isDestructive).toBe(false);
             expect(maxValues.r1s! * maxValues.r2s!).toBeGreaterThan(0);
             expect(maxValues.r1p! * maxValues.r2p!).toBeLessThan(0);
+            expect(maxValues.sPhaseShiftRad).toBe(0);
+            expect(maxValues.pPhaseShiftRad).toBe(Math.PI);
+            expect(maxValues.relativePhaseShiftRad).toBeUndefined();
             expect(maxValues.Rnorm).toBeCloseTo((maxValues.Rs! + maxValues.Rp!) / 2, 12);
             expect(result.explanation.summary).toContain('s/p 相长条件不同');
+            expect(result.explanation.summary).toContain('Δ_prop=');
+            expect(result.explanation.summary).not.toContain('m=');
         }
         expect(thinner.diagnostics.maxValues.Rnorm).toBeCloseTo(0.6541, 5);
         expect(thicker.diagnostics.maxValues.Rnorm).toBeCloseTo(0.56959, 5);

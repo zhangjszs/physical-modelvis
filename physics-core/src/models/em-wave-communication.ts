@@ -94,37 +94,42 @@ export class EMWaveCommunicationModel extends PhysicsModelBase {
             const t = (tCarrierMax * i) / Ncarrier;
             const v = Vc * Math.sin(2 * Math.PI * fc * t);
             carrierWave.points.push({
-                x: parseFloat((t * 1e6).toFixed(3)),
-                y: parseFloat(v.toFixed(4))
+                x: t * 1e6,
+                y: v
             });
         }
 
         // ===== 已调制波形 (显示 fmCyclesShown 个音频周期) =====
         const fmCyclesShown = 3;
         const tModMax = fmCyclesShown / fm;
-        const Nmod = 800;
+        const carrierToAudioRatio = fc / fm;
+        const highestRelevantFrequency = fc + (isAM ? 1 : beta + 1) * fm;
+        const minimumIntervals = Math.ceil(10 * highestRelevantFrequency * tModMax);
+        const usedPeakEnvelope = minimumIntervals > 1999;
+        const intervals = Math.ceil(3 * carrierToAudioRatio * 16);
+        const modIntervals = usedPeakEnvelope ? 799 : Math.min(1999, Math.max(400, intervals, minimumIntervals));
+        const modSampleRateHz = modIntervals / tModMax;
         const modTitle = isAM ? 'AM 调制信号' : 'FM 调制信号';
         const modulatedSignal: ChartSeries = {
             xLabel: '时间 t (ms)',
-            yLabel: modTitle + ' (V)',
+            yLabel: modTitle + (usedPeakEnvelope ? ' · 抗混叠峰谷包络 (V)' : ' (V)'),
             xUnit: 'ms',
             yUnit: 'V',
             points: []
         };
-        for (let i = 0; i <= Nmod; i++) {
-            const t = (tModMax * i) / Nmod;
-            let v: number;
-            if (isAM) {
-                // AM: V(t) = Vc * (1 + m * sin(2*pi*fm*t)) * sin(2*pi*fc*t)
-                v = Vc * (1 + beta * Math.sin(2 * Math.PI * fm * t)) * Math.sin(2 * Math.PI * fc * t);
+        for (let i = 0; i <= modIntervals; i++) {
+            const t = (tModMax * i) / modIntervals;
+            const x = t * 1e3;
+            const audio = Math.sin(2 * Math.PI * fm * t);
+            const carrierPhase = 2 * Math.PI * fc * t;
+            const amplitude = isAM ? Vc * (1 + beta * audio) : Vc;
+            if (usedPeakEnvelope) {
+                const peak = Math.abs(amplitude);
+                modulatedSignal.points.push({ x, y: peak }, { x, y: -peak });
             } else {
-                // FM: V(t) = Vc * sin(2*pi*fc*t + beta * sin(2*pi*fm*t))
-                v = Vc * Math.sin(2 * Math.PI * fc * t + beta * Math.sin(2 * Math.PI * fm * t));
+                const phase = isAM ? carrierPhase : carrierPhase + beta * audio;
+                modulatedSignal.points.push({ x, y: amplitude * Math.sin(phase) });
             }
-            modulatedSignal.points.push({
-                x: parseFloat((t * 1e3).toFixed(4)),
-                y: parseFloat(v.toFixed(4))
-            });
         }
 
         // ===== 解调信号 (包络 / 鉴频输出) =====
@@ -147,7 +152,7 @@ export class EMWaveCommunicationModel extends PhysicsModelBase {
                 v = Vc * beta * Math.cos(2 * Math.PI * fm * t);
             }
             demodulatedSignal.points.push({
-                x: parseFloat((t * 1e3).toFixed(4)),
+                x: t * 1e3,
                 y: parseFloat(v.toFixed(4))
             });
         }
@@ -170,7 +175,7 @@ export class EMWaveCommunicationModel extends PhysicsModelBase {
             //    -> f_inst = fc + beta*fm*cos(2*pi*fm*t)
             const fInst = isFM ? fc + beta * fm * Math.cos(2 * Math.PI * fm * t) : fc;
             instFreqCurve.points.push({
-                x: parseFloat((t * 1e3).toFixed(4)),
+                x: t * 1e3,
                 y: parseFloat(fInst.toFixed(3))
             });
         }
@@ -224,6 +229,7 @@ export class EMWaveCommunicationModel extends PhysicsModelBase {
         if (fc <= 10 * fm) {
             warnings.push('载波频率应远大于音频频率 (建议 fc > 10*fm), 否则波形难以分辨');
         }
+        if (usedPeakEnvelope) warnings.push('载波相对音频较快，长时间窗显示抗混叠峰谷包络');
         if (isAM && beta > 1) {
             warnings.push('AM 调制指数 m>1 导致过调幅失真, 建议 0<m<=1');
         }
@@ -285,10 +291,13 @@ export class EMWaveCommunicationModel extends PhysicsModelBase {
                     carrierAmplitude_V: Vc,
                     distance_m: dist,
                     travelTime_us: parseFloat((travelTime * 1e6).toFixed(3)),
-                    waveLength_m: parseFloat((SPEED_OF_LIGHT / fc).toFixed(3)),
+                    waveLength_m: SPEED_OF_LIGHT / fc,
+                    carrierToAudioRatio,
+                    modSampleRateHz,
                     modTypeFlag: isAM ? 1 : isFM ? 2 : 0
                 },
-                rangeCheck: { withinRange: warnings.length === 0, warnings }
+                flags: { usedPeakEnvelope, nyquistSatisfied: !usedPeakEnvelope },
+                rangeCheck: { withinRange: warnings.length === (usedPeakEnvelope ? 1 : 0), warnings }
             },
             explanation: {
                 summary: `${isAM ? 'AM' : 'FM'} 调制电磁波: 载波 fc=${fc} Hz, 音频 fm=${fm} Hz, 调制指数=${beta}, 距离=${dist} m, 传播时延=${(travelTime * 1e6).toFixed(3)} us`,
