@@ -35,7 +35,7 @@ jobs:
             QA_BASE: http://localhost:5199/
             QA_OUT: qa-sweep.json
         steps:
-            - uses: actions/checkout@v5
+            - uses: actions/checkout@v7
 
             - uses: actions/setup-node@v5
               with:
