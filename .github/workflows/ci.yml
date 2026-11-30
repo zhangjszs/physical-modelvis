@@ -71,7 +71,19 @@ jobs:
         run: node scripts/check-publish-dryrun.mjs
 
       - name: 安装 Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: |
+          for delay in 0 5 10 20; do
+            if [ "$delay" -gt 0 ]; then
+              echo "Chromium 安装失败，${delay} 秒后重试"
+              sleep "$delay"
+            fi
+            if npx playwright install --with-deps chromium; then
+              exit 0
+            else
+              status=$?
+            fi
+          done
+          exit "$status"
 
       - name: 启动生产构建 preview 服务（后台）
         run: nohup npx vite preview --port 4173 --strictPort > /tmp/vite-preview.log 2>&1 &
