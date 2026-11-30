@@ -1,11 +1,11 @@
 # PhysVis 后续工作计划 (plan.md)
 
-> 汇总当前进行中的工作、阶段 3 渲染迁移、3D 修复交接、以及全部长期优化项的推进计划。
+> 保留阶段 3 渲染迁移、3D 修复交接和长期优化的阶段记录。当前派单与验收以 GitHub 上的原 Issue 为准，[.agent/TASKS.md](../.agent/TASKS.md) 镜像批次队列。
 > 关联文档:`docs/rendering-physics-audit.md`(渲染迁移审计)、`docs/archive/3D_VERIFICATION_HANDOFF.md`(3D 修复交接)、`docs/archive/3D_RENDERING_FIXES_SUMMARY.md`(3D 前序修复)。
 
 ---
 
-## 0. 当前状态快照 (2026-10-25 更新)
+## 0. 阶段状态快照 (2026-10-25，测试统计行随门禁更新)
 
 - 分支 main,工作树干净,全部已 push
 - 阶段 A-D、E-1/4/5/6 全部完成并已提交(详见下方各阶段 ✅)
@@ -36,13 +36,13 @@
 
 ---
 
-## 阶段 A:第 2 批迁移收尾 — 验证 + 提交(立即)
+## 阶段 A：第 2 批迁移收尾（历史执行清单）
 
 1. 重跑 physics-core 全量测试(`cd physics-core && npx.cmd vitest run`), 确认与 README 顶部测试数行一致(数字以 `npm run count` 实跑为准)
 2. 重新 build core(`cd physics-core && npm run build`),再跑 visualization 全量测试
 3. `npx.cmd prettier --write` + `npx.cmd eslint` 检查所有改动文件
 4. 更新 README 测试数 + `docs/rendering-physics-audit.md` 迁移进展表
-5. 走代码审查(AGENTS.md 清单)→ `npm run precheck` → 提交
+5. 自审变更，执行 `npm run precheck` 后提交
    - 建议 commit:`refactor(render): 阶段 3 第 2 批迁移 — 力学剩余 + 波形类读引擎结果 (含机械波干涉符号 bug 修复)`
 
 ---
@@ -162,9 +162,6 @@ A 类剩余 11 场景评估: 4 需迁移 (light-control-switch / moon-earth-test
 
 ---
 
-## 验证与提交约定(每项任务通用)
+## 现行交付规范
 
-- 门禁:`npm run precheck`(build:core → typecheck → lint → format:check → test → count:check → selfcheck);pre-push 钩子强制,不要 `--no-verify`
-- PowerShell:`npx.cmd`;改 physics-core 后先 `cd physics-core && npm run build` 再跑可视化测试
-- 提交格式:`<type>(<scope>): <概述>` + 详细要点;type 常用 fix/feat/refactor/test/docs/chore
-- 代码审查:按 AGENTS.md 7 维度清单,commit 前必做
+本地门禁与工程契约见 [AGENTS.md](../AGENTS.md)，提交、跟踪与验收见 [协作工作流](WORKFLOW.md)。
