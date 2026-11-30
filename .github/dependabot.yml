@@ -4,6 +4,9 @@ version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/"
+    # Version updates only: allow time for compromised releases to be withdrawn.
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "monday"
@@ -23,6 +26,9 @@ updates:
           - "patch"
   - package-ecosystem: "github-actions"
     directory: "/"
+    # Version updates only: allow time for compromised releases to be withdrawn.
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "monday"

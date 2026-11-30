@@ -16,9 +16,11 @@ jobs:
     env:
       SMOKE_BROWSER_CHANNEL: ""
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 26
           cache: npm
@@ -172,8 +174,18 @@ jobs:
         run: tail -60 /tmp/vite-preview.log || true
 
       - name: 上传构建产物
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: visualization-dist
           path: visualization/dist
           retention-days: 7
+
+  deploy:
+    # Only publish the exact artifact that passed all CI gates on main.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: ci
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: $/.github/workflows/deploy.yml
