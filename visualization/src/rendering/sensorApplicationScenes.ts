@@ -406,105 +406,70 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
     ctx.textAlign = 'left';
     ctx.fillText('LDR 分压电路', circX, circY + 6);
 
-    // 电源
-    const powX = circX + 20;
-    const powY = circY + 30;
+    // 图中的串联通路与引擎同向：+E → R_fix → V_B → R_LDR → GND。
+    const railY = circY + 54;
+    const supplyX = circX + 22;
+    const fixedX = circX + 80;
+    const nodeX = circX + 142;
+    const ldrX = circX + 204;
+    const groundX = circX + 256;
+    const groundY = railY + 34;
+    const resistorHalfWidth = 22;
+    const baseY = circY + 107;
+
     ctx.fillStyle = '#22c55e';
     ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(`+${Esupply}V`, powX, powY);
-    ctx.strokeStyle = '#22c55e';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(powX + 6, powY + 6);
-    ctx.lineTo(powX + 6, powY + 50);
-    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillText(`+${Esupply}V`, supplyX, railY - 23);
 
-    // LDR 符号 (右上)
-    const ldrX2 = circX + circW * 0.7;
-    const ldrY2 = circY + 40;
     ctx.strokeStyle = isDark ? '#e2e8f0' : '#1e293b';
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(ldrX2 - 24, ldrY2 - 14, 48, 28);
-    ctx.beginPath();
-    ctx.moveTo(ldrX2 - 10, ldrY2 - 14);
-    ctx.lineTo(ldrX2 - 6, ldrY2 - 8);
-    ctx.lineTo(ldrX2 - 14, ldrY2);
-    ctx.lineTo(ldrX2 - 6, ldrY2 + 8);
-    ctx.lineTo(ldrX2 - 10, ldrY2 + 14);
-    ctx.stroke();
-    // 光箭头
-    for (let ai = 0; ai < 2; ai++) {
-        drawArrow(ctx, ldrX2 - 26 + ai * 10, ldrY2 - 24 - ai * 8, ldrX2 - 22 + ai * 10, ldrY2 - 28 - ai * 8, '#fbbf24');
+    ctx.strokeRect(fixedX - resistorHalfWidth, railY - 10, 2 * resistorHalfWidth, 20);
+    ctx.strokeRect(ldrX - resistorHalfWidth, railY - 10, 2 * resistorHalfWidth, 20);
+    for (const offset of [-10, 4]) {
+        drawArrow(ctx, ldrX + offset - 8, railY - 32, ldrX + offset, railY - 14, '#fbbf24');
     }
+
     ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
     ctx.font = '10px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`LDR`, ldrX2, ldrY2 + 26);
-    ctx.fillText(`R=${Rldr >= 1e3 ? (Rldr / 1e3).toFixed(0) + 'k' : Rldr.toFixed(0)}`, ldrX2, ldrY2 + 38);
+    ctx.fillText('R_fix', fixedX, railY + 24);
+    ctx.fillText(`R=${Rfix >= 1e3 ? (Rfix / 1e3).toFixed(0) + 'k' : Rfix} Ω`, fixedX, railY + 37);
+    ctx.fillText('LDR', ldrX, railY + 24);
+    ctx.fillText(`R=${Rldr >= 1e3 ? (Rldr / 1e3).toFixed(0) + 'k' : Rldr.toFixed(0)} Ω`, ldrX, railY + 37);
 
-    // R_fix (右下)
-    const rfixX2 = ldrX2;
-    const rfixY2 = ldrY2 + 70;
-    ctx.strokeStyle = isDark ? '#e2e8f0' : '#1e293b';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(rfixX2 - 24, rfixY2 - 10, 48, 20);
-    ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
-    ctx.font = '10px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(`R_fix`, rfixX2, rfixY2 + 22);
-    ctx.fillText(`${Rfix >= 1e3 ? (Rfix / 1e3).toFixed(0) + 'k' : Rfix}`, rfixX2, rfixY2 + 34);
-
-    // LDR 和 Rfix 之间连线 (V_cc 采样点)
     ctx.strokeStyle = isDark ? '#cbd5e1' : '#475569';
     ctx.lineWidth = 1.2;
-    // 上: 电源 +Esupply 到 LDR
     ctx.beginPath();
-    ctx.moveTo(powX + 6, powY + 6);
-    ctx.lineTo(powX + 6, ldrY2);
-    ctx.lineTo(ldrX2 - 24, ldrY2);
-    ctx.stroke();
-    // LDR 到 Rfix
-    ctx.beginPath();
-    ctx.moveTo(ldrX2 + 24, ldrY2);
-    ctx.lineTo(ldrX2 + 60, ldrY2);
-    ctx.lineTo(rfixX2 + 60, rfixY2);
-    ctx.lineTo(rfixX2 + 24, rfixY2);
-    ctx.stroke();
-    // Rfix 到 GND
-    ctx.beginPath();
-    ctx.moveTo(rfixX2 - 24, rfixY2);
-    ctx.lineTo(rfixX2 - 60, rfixY2);
-    ctx.lineTo(powX + 6, rfixY2);
-    ctx.lineTo(powX + 6, powY + 50);
-    ctx.stroke();
-    // GND 符号
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(powX + 1, powY + 50);
-    ctx.lineTo(powX + 11, powY + 50);
-    ctx.moveTo(powX + 3, powY + 54);
-    ctx.lineTo(powX + 9, powY + 54);
-    ctx.moveTo(powX + 5, powY + 58);
-    ctx.lineTo(powX + 7, powY + 58);
+    ctx.moveTo(supplyX, railY - 18);
+    ctx.lineTo(supplyX, railY);
+    ctx.lineTo(fixedX - resistorHalfWidth, railY);
+    ctx.moveTo(fixedX + resistorHalfWidth, railY);
+    ctx.lineTo(ldrX - resistorHalfWidth, railY);
+    ctx.moveTo(ldrX + resistorHalfWidth, railY);
+    ctx.lineTo(groundX, railY);
+    ctx.lineTo(groundX, groundY);
+    ctx.moveTo(groundX - 9, groundY);
+    ctx.lineTo(groundX + 9, groundY);
+    ctx.moveTo(groundX - 6, groundY + 4);
+    ctx.lineTo(groundX + 6, groundY + 4);
+    ctx.moveTo(groundX - 3, groundY + 8);
+    ctx.lineTo(groundX + 3, groundY + 8);
+    ctx.moveTo(nodeX, railY);
+    ctx.lineTo(nodeX, baseY);
     ctx.stroke();
 
-    // V_cc 采样点
-    const vccX = (ldrX2 + 60 + rfixX2 + 60) / 2;
-    const vccY = rfixY2 + 24;
     ctx.fillStyle = '#fbbf24';
     ctx.beginPath();
-    ctx.arc(vccX, vccY, 4, 0, Math.PI * 2);
+    ctx.arc(nodeX, railY, 4, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 11px monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText(`V_B = ${V_B.toFixed(2)} V`, vccX + 10, vccY);
+    ctx.textAlign = 'center';
+    ctx.fillText(`V_B = ${V_B.toFixed(2)} V`, nodeX, railY - 23);
 
-    // 三极管示意
-    const trX = vccX + 100;
-    const trY = vccY - 18;
+    // 三极管示意，基极从分压节点引入
+    const trX = nodeX;
+    const trY = baseY - 16;
     ctx.strokeStyle = transistorOn ? '#10b981' : '#94a3b8';
     ctx.lineWidth = 1.5;
     // NPN 三极管符号
