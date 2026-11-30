@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useSimulationStore } from '../../store/simulationStore';
 import { extractGraphSeries } from '../../adapters/simulationResultAdapter';
-import type { GraphType } from '../../types/visualization';
+import type { GraphSeries, GraphType } from '../../types/visualization';
 import { getThemeTokens } from '../../utils/themeTokens';
 import { PanelSection } from '../common/PanelSection';
 import {
@@ -51,6 +51,31 @@ function isTimeBasedChart(graphType: GraphType): boolean {
     return graphType !== 'F_theta' && graphType !== 'f_N';
 }
 
+/** 仅在显示时舍入，保留足以区分微秒级采样的有效位数。 */
+function formatTimeCoordinate(time: number): string {
+    return String(Number(time.toPrecision(12)));
+}
+
+/** 在本次运行覆盖的横坐标范围内取值。 */
+function interpolateSeriesValue(data: GraphSeries['data'], t: number): number | null {
+    const first = data[0];
+    const last = data.at(-1);
+    if (!first || !last || t < first.t || t > last.t) return null;
+
+    let lo = 0;
+    let hi = data.length - 1;
+    while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (data[mid]!.t < t) lo = mid + 1;
+        else hi = mid;
+    }
+    const right = data[lo]!;
+    if (right.t === t) return right.value;
+    const left = data[lo - 1]!;
+    const ratio = (t - left.t) / (right.t - left.t);
+    return left.value + ratio * (right.value - left.value);
+}
+
 export function GraphPanel() {
     const simulationResult = useSimulationStore(s => s.simulationResult);
     const selectedGraph = useSimulationStore(s => s.selectedGraph);
@@ -72,7 +97,7 @@ export function GraphPanel() {
                 if (!entry.result) return null; // 失败变体无图表数据
                 const series = extractGraphSeries(entry.result, selectedGraph);
                 const s = series[0];
-                if (!s) return null;
+                if (!s?.data.length) return null;
                 return {
                     paramValue: entry.paramValue,
                     color: entry.color,
@@ -105,7 +130,7 @@ export function GraphPanel() {
         const tSet = new Set<number>();
         for (const s of compareSeries) {
             for (const p of s.data) {
-                tSet.add(parseFloat(p.t.toFixed(4)));
+                tSet.add(p.t);
             }
         }
         const tArray = Array.from(tSet).sort((a, b) => a - b);
@@ -113,22 +138,9 @@ export function GraphPanel() {
         const dataKeys = compareSeries.map((_s, i) => `s${i}`);
         // 构建扁平行: { t, s0: v0, s1: v1, ... }
         const rows = tArray.map(t => {
-            const row: Record<string, number> = { t };
+            const row: Record<string, number | null> = { t };
             compareSeries.forEach((s, i) => {
-                // 线性插值: 找到 t 在 s.data 中的位置
-                let lo = 0;
-                let hi = s.data.length - 1;
-                while (lo < hi) {
-                    const mid = (lo + hi) >> 1;
-                    if (s.data[mid]!.t < t) lo = mid + 1;
-                    else hi = mid;
-                }
-                const p0 = s.data[lo]!;
-                const prevIdx = Math.max(0, lo - 1);
-                const p1 = s.data[prevIdx]!;
-                const dt = p0.t - p1.t;
-                const frac = dt === 0 ? 0 : (t - p1.t) / dt;
-                row[dataKeys[i]!] = p1.value + frac * (p0.value - p1.value);
+                row[dataKeys[i]!] = interpolateSeriesValue(s.data, t);
             });
             return row;
         });
@@ -139,6 +151,13 @@ export function GraphPanel() {
     const gridColor = tokens.chartGrid;
     const xAxisCfg = X_AXIS_CONFIG[selectedGraph];
     const showTimeRefLine = isTimeBasedChart(selectedGraph);
+    const timeAxis = showTimeRefLine
+        ? { type: 'number' as const, domain: ['dataMin', 'dataMax'], tickFormatter: formatTimeCoordinate }
+        : {};
+    const formatLabel = (label: number | string) => {
+        const value = showTimeRefLine && typeof label === 'number' ? formatTimeCoordinate(label) : label;
+        return `${xAxisCfg.label} = ${value} ${xAxisCfg.unit}`;
+    };
 
     // 根据当前场景筛选可用的图表选项
     const availableOptions = GRAPH_OPTIONS.filter(opt => {
@@ -158,12 +177,6 @@ export function GraphPanel() {
         // 其他场景隐藏第三章专用图表
         return opt.key !== 'F_theta' && opt.key !== 'f_N' && opt.key !== 'F_t';
     });
-
-    // 单仿真模式数据
-    const singleData = useMemo(
-        () => currentSeries?.data.map(d => ({ t: parseFloat(d.t.toFixed(4)), value: d.value })) ?? [],
-        [currentSeries]
-    );
 
     // ↓↓↓ 空态与早退统一放在全部 hook 之后 (见上方 series 处的说明) ↓↓↓
     if (!simulationResult && !inCompareMode) {
@@ -195,6 +208,7 @@ export function GraphPanel() {
                         <LineChart data={compareData} margin={{ top: 8, right: 16, left: 8, bottom: 8 }}>
                             <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
                             <XAxis
+                                {...timeAxis}
                                 dataKey="t"
                                 stroke={axisColor}
                                 tick={{ fontSize: 11 }}
@@ -229,12 +243,12 @@ export function GraphPanel() {
                                     `${value.toFixed(4)} ${compareSeries[0]?.unit ?? ''}`,
                                     name
                                 ]}
-                                labelFormatter={label => `${xAxisCfg.label} = ${label} ${xAxisCfg.unit}`}
+                                labelFormatter={formatLabel}
                             />
                             <Legend />
                             {showTimeRefLine && (
                                 <ReferenceLine
-                                    x={parseFloat(currentTime.toFixed(4))}
+                                    x={currentTime}
                                     stroke={tokens.chartMarker}
                                     strokeWidth={2}
                                     strokeDasharray="4 4"
@@ -255,9 +269,10 @@ export function GraphPanel() {
                             ))}
                         </LineChart>
                     ) : (
-                        <LineChart data={singleData} margin={{ top: 8, right: 16, left: 8, bottom: 8 }}>
+                        <LineChart data={currentSeries!.data} margin={{ top: 8, right: 16, left: 8, bottom: 8 }}>
                             <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
                             <XAxis
+                                {...timeAxis}
                                 dataKey="t"
                                 stroke={axisColor}
                                 tick={{ fontSize: 11 }}
@@ -292,12 +307,12 @@ export function GraphPanel() {
                                     `${value.toFixed(4)} ${currentSeries!.unit}`,
                                     currentSeries!.label
                                 ]}
-                                labelFormatter={label => `${xAxisCfg.label} = ${label} ${xAxisCfg.unit}`}
+                                labelFormatter={formatLabel}
                             />
                             <Legend />
                             {showTimeRefLine && (
                                 <ReferenceLine
-                                    x={parseFloat(currentTime.toFixed(4))}
+                                    x={currentTime}
                                     stroke={tokens.chartMarker}
                                     strokeWidth={2}
                                     strokeDasharray="4 4"
