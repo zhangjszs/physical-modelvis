@@ -47,14 +47,14 @@ describe('E12: DiffractionGratingModel', () => {
         const kMax = r.diagnostics.maxValues.orderMax as number;
         expect(kMax).toBeLessThanOrEqual(4);
     });
-    it('缺级检测: d/a=2 => k=2,4,6 缺级', () => {
+    it('缺级检测: d/a=2 => 可见范围内只有 k=2,4 缺级', () => {
         const r = model.solve(
             makeProblemPartial('diffraction-grating', {
                 diffractionGrating: { gratingConstant: 2, slitWidth: 1, wavelength: 500, orderMax: 5, slitCount: 1000 }
             })
         );
         expect(r.diagnostics.flags?.hasMissingOrders).toBe(true);
-        expect(r.diagnostics.maxValues.missingOrderCount).toBeGreaterThan(0);
+        expect(r.diagnostics.maxValues.missingOrderCount).toBe(2);
     });
     it('衍射图生成', () => {
         const r = model.solve(
@@ -64,12 +64,30 @@ describe('E12: DiffractionGratingModel', () => {
         );
         expect(r.charts.grating_intensity!.points.length).toBeGreaterThan(200);
     });
-    it('角色散大于 0', () => {
-        const r = model.solve(
-            makeProblemPartial('diffraction-grating', {
-                diffractionGrating: { gratingConstant: 3, slitWidth: 1, wavelength: 500, orderMax: 2, slitCount: 1000 }
-            })
-        );
-        expect(r.explanation.summary).toContain('d=');
+    it('一级角色散按 nm 换算，临界角趋于 90°，超界不输出色散', () => {
+        const solve = (gratingConstant: number, wavelength: number, slitWidth = 0.5) =>
+            model.solve(
+                makeProblemPartial('diffraction-grating', {
+                    diffractionGrating: { gratingConstant, slitWidth, wavelength, orderMax: 10, slitCount: 1000 }
+                })
+            );
+
+        const normal = solve(2, 550);
+        const theta = Math.asin(0.55 / 2);
+        const dispersion = 1e-9 / (2e-6 * Math.cos(theta));
+        expect(normal.diagnostics.maxValues.dispersionRadPerNm).toBeCloseTo(dispersion, 12);
+        expect(normal.diagnostics.maxValues.dispersionMradPerNm).toBeCloseTo(1000 * dispersion, 10);
+        expect(normal.diagnostics.maxValues.firstOrderAngleDeg).toBeCloseTo((theta * 180) / Math.PI, 8);
+        const near = solve(0.7, 699);
+        expect(near.diagnostics.maxValues.dispersionMradPerNm).toBeGreaterThan(dispersion * 1000);
+        for (const wavelength of [700, 701]) {
+            const edge = solve(0.7, wavelength);
+            expect(edge.diagnostics.flags?.hasFirstOrder).toBe(false);
+            expect(edge.diagnostics.maxValues.dispersionRadPerNm).toBeUndefined();
+            expect(edge.keyframes.some(k => k.label === '1 级主极大')).toBe(false);
+        }
+        const sparse = solve(3, 600);
+        expect(sparse.diagnostics.maxValues.missingOrderCount).toBe(0);
+        expect(sparse.warnings.join(' ')).not.toContain('大部分级次缺级');
     });
 });

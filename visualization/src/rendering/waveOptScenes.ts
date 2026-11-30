@@ -879,7 +879,15 @@ export function drawDiffractionGratingScene(o: WaveOptSceneOptions) {
     const lambda = lambdaNm * 1e-9;
     // 可见级次 k_max 读引擎 maxValues.orderMax (#62: 引擎按 |sinθ|≤1 截断, 与 floor(d/λ) 同式);
     // 主极大射线 θ_k = asin(kλ/d) 与引擎 principalMaxima 逐字同式, 作为示意图保留自绘。
-    const mvGrating = simulationResult?.diagnostics?.maxValues as { orderMax?: number } | undefined;
+    const mvGrating = simulationResult?.diagnostics.maxValues;
+    const gratingFlags = simulationResult?.diagnostics.flags;
+    const ratio = lambdaNm / (dUm * 1000);
+    const firstOrder =
+        (gratingFlags?.hasFirstOrder ?? ratio < 1)
+            ? (mvGrating?.firstOrderAngleDeg ?? (Math.asin(ratio) * 180) / Math.PI)
+            : null;
+    const dispersion =
+        mvGrating?.dispersionMradPerNm ?? (ratio < 1 ? 1e-6 / (d * Math.sqrt(1 - ratio ** 2)) : undefined);
     const kMax = mvGrating?.orderMax ?? Math.min(orderMax, Math.floor(d / lambda));
 
     const cx = w * 0.5;
@@ -891,12 +899,10 @@ export function drawDiffractionGratingScene(o: WaveOptSceneOptions) {
     // 入射光
     drawArrow(ctx, cx - 120, cy, cx, cy, ORANGE, '');
 
-    const rows: Array<{ k: number; theta: number }> = [];
     for (let k = -kMax; k <= kMax; k++) {
-        const sinT = (k * lambda) / d;
-        if (Math.abs(sinT) > 1) continue;
+        const sinT = k * ratio;
+        if (Math.abs(sinT) >= 1 || gratingFlags?.[`missingOrder${Math.abs(k)}`]) continue;
         const theta = Math.asin(sinT);
-        rows.push({ k, theta });
         const ex = cx + Math.sin(theta) * fanLen * 1.7;
         const ey = cy + Math.cos(theta) * fanLen * 1.7;
         const bright = k === 0 ? 255 : clamp(255 - Math.abs(k) * 40, 90, 255);
@@ -910,7 +916,6 @@ export function drawDiffractionGratingScene(o: WaveOptSceneOptions) {
         ctx.font = '12px sans-serif';
         ctx.fillText(`k=${k}`, ex + 4, ey);
     }
-    const firstOrder = (lambda / d) * (180 / Math.PI);
     drawHud(
         ctx,
         isDark,
@@ -934,7 +939,15 @@ export function drawDiffractionGratingScene(o: WaveOptSceneOptions) {
             boxH: 70
         }
     );
-    drawSubtitle(ctx, `d·sinθ = kλ  →  ±1 级 θ ≈ ${firstOrder.toFixed(1)}°  (N=${N} 谱线越锐)`, 20, h - 20, isDark);
+    const firstOrderLabel =
+        firstOrder === null
+            ? ratio === 1
+                ? '一级方向沿光栅面（90°）'
+                : '一级主极大不存在'
+            : `±1 级 θ=${firstOrder.toFixed(2)}°`;
+    const dispersionLabel = dispersion === undefined ? '' : ` | D₁=${dispersion.toFixed(3)} mrad/nm`;
+    const missingLabel = mvGrating?.missingOrderCount ? ` | 缺级 ${mvGrating.missingOrderCount} 个` : '';
+    drawSubtitle(ctx, `d·sinθ = kλ | ${firstOrderLabel}${dispersionLabel}${missingLabel}`, 20, h - 20, isDark);
 }
 
 // ========== 10. 偏振光 (马吕斯定律) ==========
