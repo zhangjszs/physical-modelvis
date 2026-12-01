@@ -183,7 +183,7 @@ export const curveConditionRig: SceneRig = {
         }
 
         if (h.ruleLabel) {
-            let desc = '';
+            let desc: string;
             if (angleDeg < 90) {
                 desc = '夹角为锐角: 切向加速度与速度同向，速率增大';
             } else if (angleDeg > 90) {

@@ -136,7 +136,7 @@ async function scanCanvas(page) {
                 reports.push({ index: i, reason: 'zero-size', w: c.width, h: c.height });
                 return;
             }
-            let ctx = null;
+            let ctx;
             try {
                 ctx = c.getContext('2d');
             } catch {
@@ -873,7 +873,7 @@ async function clickScene(page, name) {
     if (!SKIP_OCR) {
         current = '(ocr-panel)';
         const ocrBefore = logs.length;
-        let overlayAppeared = false;
+        let overlayAppeared;
         let titleOk = false;
         let healthShown = false;
         let closed = false;

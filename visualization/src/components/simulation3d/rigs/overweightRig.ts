@@ -287,7 +287,7 @@ export const overweightRig: SceneRig = {
 
         // 模拟电梯往复升降运动
         // 向上运动模式从低位升向高位，向下模式从高位降向低位
-        let elevY = 0.4;
+        let elevY: number;
         if (mode === 0 || mode === 1) {
             // 向上运动
             elevY = 0.3 + Math.min(0.9, (time % 4) * 0.3);

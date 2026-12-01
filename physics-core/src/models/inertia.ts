@@ -80,16 +80,16 @@ export class InertiaModel extends PhysicsModelBase {
         // 重力加速度方向: y 轴向上为正 (物理坐标系), 重力 a_y = -g
         const gravity = { x: 0, y: -g };
 
-        let trajTop: TrajectoryPoint[] = [];
-        let trajBottom: TrajectoryPoint[] = [];
-        let keyframes: Keyframe[] = [];
-        let v_t_points: Array<{ x: number; y: number }> = [];
-        let x_t_points: Array<{ x: number; y: number }> = [];
-        let summary = '';
-        let steps: ExplanationStep[] = [];
-        let formulas: FormulaUsage[] = [];
-        let inertiaPreserveTime = 0; // 惯性保持时间 (上方/被研究物体保持原状态的持续时间)
-        let finalVelocity = 0;
+        let trajTop: TrajectoryPoint[];
+        let trajBottom: TrajectoryPoint[];
+        let keyframes: Keyframe[];
+        let v_t_points: Array<{ x: number; y: number }>;
+        let x_t_points: Array<{ x: number; y: number }>;
+        let summary: string;
+        let steps: ExplanationStep[];
+        let formulas: FormulaUsage[];
+        let inertiaPreserveTime: number; // 惯性保持时间 (上方/被研究物体保持原状态的持续时间)
+        let finalVelocity: number;
 
         if (mode === 'stroke') {
             // === 棋子叠放打击 ===
