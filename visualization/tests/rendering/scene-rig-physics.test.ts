@@ -41,6 +41,8 @@ import { drawRadiationDeflectionScene } from '../../src/rendering/nuclearRadiati
 import { drawDecayStatisticsScene } from '../../src/rendering/nuclearScenes';
 import { emWaveRig } from '../../src/components/simulation3d/rigs/emWaveRig';
 import { drawEmWaveCommunicationScene } from '../../src/rendering/emWaveScenes';
+import { centrifugalRig } from '../../src/components/simulation3d/rigs/centrifugalRig';
+import { drawCentrifugalScene } from '../../src/rendering/chapter5Scenes';
 import { createRecordingCanvas } from '../utils/canvasMock';
 import { opticsRig, opticsRigReadouts } from '../../src/components/simulation3d/rigs/opticsRig';
 import { photoelectricRig, photoelectricRigReadouts } from '../../src/components/simulation3d/rigs/photoelectricRig';
@@ -2412,5 +2414,40 @@ it('#187 电磁波场景的 3D 频率和波长、2D 过调幅读数来自引擎'
         });
         expect(rec.texts.some(text => text.includes('过调幅'))).toBe(params.modulationIndex > 1);
         expect(rec.texts.join(' ')).toContain('sinω');
+    }
+});
+
+it('#193 离心物块在 Canvas 和 Three.js 中跟踪同一条切线', () => {
+    const scene = getSceneSync('centrifugal')!;
+    const params = { mass: 1, radius: 0.3, angularSpeed: 5, frictionCoeff: 0.5, duration: 3 };
+    const { result } = runSceneSimulation(scene, params);
+    expect(result).not.toBeNull();
+    const { group, handles } = centrifugalRig.buildEquipment(new THREE.Scene(), params, result);
+    const block = group.getObjectByName('centrifugal-block');
+    expect(block).toBeDefined();
+
+    for (const time of [0, 0.75, 3]) {
+        centrifugalRig.onAnimate?.(handles, { time, ballPos: new THREE.Vector3(), params, result });
+        expect(block!.position.x).toBeCloseTo(0.3);
+        expect(block!.position.z).toBeCloseTo(-1.5 * time);
+        const { ctx, calls } = createRecordingCanvas({ width: 800, height: 600 });
+        drawCentrifugalScene({
+            ctx,
+            width: 800,
+            height: 600,
+            isDark: true,
+            params,
+            currentTime: time,
+            simulationResult: result
+        });
+        const disk = calls.find(call => call.name === 'arc');
+        const label = calls.find(call => call.name === 'fillText' && call.args[0] === '1kg');
+        expect(disk).toBeDefined();
+        expect(label).toBeDefined();
+        const cx = Number(disk?.args[0]);
+        const cy = Number(disk?.args[1]);
+        const radius = Number(disk?.args[2]);
+        expect((Number(label!.args[1]) - cx) / radius).toBeCloseTo(0.3);
+        expect((Number(label!.args[2]) - cy) / radius).toBeCloseTo(1.5 * time);
     }
 });
