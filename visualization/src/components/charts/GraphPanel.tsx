@@ -51,9 +51,13 @@ function isTimeBasedChart(graphType: GraphType): boolean {
     return graphType !== 'F_theta' && graphType !== 'f_N';
 }
 
-/** 仅在显示时舍入，保留足以区分微秒级采样的有效位数。 */
-function formatTimeCoordinate(time: number): string {
-    return String(Number(time.toPrecision(12)));
+/** 12 位有效数字足以区分当前类别轴的采样点，并消除浮点运算长尾。 */
+function roundXAxisCoordinate(value: number): number {
+    return Number(value.toPrecision(12));
+}
+
+function formatXAxisCoordinate(value: number): string {
+    return String(roundXAxisCoordinate(value));
 }
 
 /** 在本次运行覆盖的横坐标范围内取值。 */
@@ -88,6 +92,7 @@ export function GraphPanel() {
     const compareMode = useSimulationStore(s => s.compareMode);
     const compareResults = useSimulationStore(s => s.compareResults);
     const tokens = getThemeTokens(theme);
+    const showTimeRefLine = isTimeBasedChart(selectedGraph);
 
     // 对比模式: 从 compareResults 提取所有序列
     const compareSeries = useMemo(() => {
@@ -103,11 +108,14 @@ export function GraphPanel() {
                     color: entry.color,
                     label: s.label,
                     unit: s.unit,
-                    data: s.data
+                    // 类别值在归并及插值前统一精度，时间轴始终用原始采样时刻。
+                    data: showTimeRefLine
+                        ? s.data
+                        : s.data.map(point => ({ ...point, t: roundXAxisCoordinate(point.t) }))
                 };
             })
             .filter((s): s is NonNullable<typeof s> => s !== null);
-    }, [compareMode, compareResults, selectedGraph]);
+    }, [compareMode, compareResults, selectedGraph, showTimeRefLine]);
 
     const inCompareMode = compareMode && compareSeries.length > 0;
 
@@ -150,12 +158,9 @@ export function GraphPanel() {
     const axisColor = tokens.chartAxis;
     const gridColor = tokens.chartGrid;
     const xAxisCfg = X_AXIS_CONFIG[selectedGraph];
-    const showTimeRefLine = isTimeBasedChart(selectedGraph);
-    const timeAxis = showTimeRefLine
-        ? { type: 'number' as const, domain: ['dataMin', 'dataMax'], tickFormatter: formatTimeCoordinate }
-        : {};
+    const timeAxis = showTimeRefLine ? { type: 'number' as const, domain: ['dataMin', 'dataMax'] } : {};
     const formatLabel = (label: unknown) => {
-        const value = showTimeRefLine && typeof label === 'number' ? formatTimeCoordinate(label) : String(label ?? '');
+        const value = typeof label === 'number' ? formatXAxisCoordinate(label) : String(label ?? '');
         return `${xAxisCfg.label} = ${value} ${xAxisCfg.unit}`;
     };
 
@@ -222,6 +227,7 @@ export function GraphPanel() {
                                 {...timeAxis}
                                 dataKey="t"
                                 stroke={axisColor}
+                                tickFormatter={formatXAxisCoordinate}
                                 tick={{ fontSize: 11 }}
                                 label={{
                                     value: `${xAxisCfg.label} (${xAxisCfg.unit})`,
@@ -286,6 +292,7 @@ export function GraphPanel() {
                                 {...timeAxis}
                                 dataKey="t"
                                 stroke={axisColor}
+                                tickFormatter={formatXAxisCoordinate}
                                 tick={{ fontSize: 11 }}
                                 label={{
                                     value: `${xAxisCfg.label} (${xAxisCfg.unit})`,

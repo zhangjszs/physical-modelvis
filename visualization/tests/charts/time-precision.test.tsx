@@ -2,6 +2,7 @@ import { act, cleanup, render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { runSceneSimulation } from '../../src/adapters/physicsCoreAdapter';
+import { extractGraphSeries } from '../../src/adapters/simulationResultAdapter';
 import { GraphPanel } from '../../src/components/charts/GraphPanel';
 import { em_combinedScene } from '../../src/scenes/scenes/electromagnetism/em-combined';
 import { force_compositionScene } from '../../src/scenes/scenes/mechanics/force-composition';
@@ -11,7 +12,9 @@ import type { SceneConfig } from '../../src/types/visualization';
 
 const chart = vi.hoisted(() => ({
     line: vi.fn<(props: { data: Array<Record<string, number | null>> }) => void>(),
-    axis: vi.fn<(props: { type?: string; label: { value: string } }) => void>(),
+    axis: vi.fn<
+        (props: { type?: string; label: { value: string }; tickFormatter?: (value: number) => string }) => void
+    >(),
     cursor: vi.fn<(props: { x: number }) => void>(),
     tooltip: vi.fn<(props: { labelFormatter: (label: number) => string }) => void>()
 }));
@@ -100,13 +103,68 @@ it('#211 对比保留原始网格，并按覆盖区间内真实时刻插值', ()
 });
 
 it.each([
-    [force_compositionScene, 'F_theta', 'θ (°)'],
-    [sliding_frictionScene, 'f_N', 'N (N)']
-] as const)('#211 %s 保留非时间轴标签与类别语义', (scene, selectedGraph, label) => {
-    useSimulationStore.setState({ currentScene: scene.id, simulationResult: solve(scene), selectedGraph });
+    [force_compositionScene, 'F_theta', 'θ (°)', 13, '6.5', 'θ = 6.5 °'],
+    [sliding_frictionScene, 'f_N', 'N (N)', 5, '0.49', 'N = 0.49 N']
+] as const)('#211 %s 的单组类别轴刻度和提示去除浮点长尾', (scene, selectedGraph, label, index, tick, tooltip) => {
+    const result = solve(scene);
+    const sample = extractGraphSeries(result, selectedGraph)[0]!.data[index]!;
+    useSimulationStore.setState({ currentScene: scene.id, simulationResult: result, selectedGraph });
     render(<GraphPanel />);
     expect(chart.line.mock.lastCall?.[0].data.length).toBeGreaterThan(1);
-    expect(chart.axis.mock.lastCall?.[0].label.value).toBe(label);
-    expect(chart.axis.mock.lastCall?.[0].type ?? 'category').toBe('category');
+    const axis = chart.axis.mock.lastCall?.[0];
+    expect(axis?.label.value).toBe(label);
+    expect(axis?.type ?? 'category').toBe('category');
+    expect(chart.tooltip.mock.lastCall?.[0].labelFormatter(sample.t)).toBe(tooltip);
+    expect(axis?.tickFormatter?.(sample.t)).toBe(tick);
+    expect(chart.cursor).not.toHaveBeenCalled();
+});
+
+it('#211 f–N 对比的 1 kg 和 3 kg 共享同一正压力类别', () => {
+    const lighter = solve(sliding_frictionScene, { mass: 1 });
+    const heavier = solve(sliding_frictionScene, { mass: 3 });
+    const lighterSample = extractGraphSeries(lighter, 'f_N')[0]!.data[3]!;
+    const heavierSample = extractGraphSeries(heavier, 'f_N')[0]!.data[1]!;
+    useSimulationStore.setState({
+        currentScene: sliding_frictionScene.id,
+        selectedGraph: 'f_N',
+        simulationResult: lighter,
+        compareMode: true,
+        compareResults: [
+            { paramValue: 1, result: lighter, color: 'blue' },
+            { paramValue: 3, result: heavier, color: 'red' }
+        ]
+    });
+    render(<GraphPanel />);
+    const rows = chart.line.mock.lastCall?.[0].data;
+    expect(rows).toHaveLength(335);
+    expect(rows?.slice(0, 5).map(row => row['t'])).toEqual([0, 0.098, 0.196, 0.294, 0.392]);
+    expect(rows?.[3]).toEqual({ t: 0.294, s0: lighterSample.value, s1: heavierSample.value });
+    expect(rows?.[1]?.['s1']).toBeCloseTo(0.0294, 12);
+    expect(rows?.at(-1)?.['s0']).toBeNull();
+    expect(chart.tooltip.mock.lastCall?.[0].labelFormatter(0.294)).toBe('N = 0.294 N');
+    expect(chart.cursor).not.toHaveBeenCalled();
+});
+
+it('#211 F–θ 对比按夹角对齐合力，保留类别轴端点', () => {
+    const first = solve(force_compositionScene, { f1: 3 });
+    const second = solve(force_compositionScene, { f1: 4 });
+    useSimulationStore.setState({
+        currentScene: force_compositionScene.id,
+        selectedGraph: 'F_theta',
+        simulationResult: first,
+        compareMode: true,
+        compareResults: [
+            { paramValue: 3, result: first, color: 'blue' },
+            { paramValue: 4, result: second, color: 'red' }
+        ]
+    });
+    render(<GraphPanel />);
+    const rows = chart.line.mock.lastCall?.[0].data;
+    expect(rows?.map(row => row['t'])).toEqual(Array.from({ length: 361 }, (_, index) => index / 2));
+    expect(rows?.[180]?.['s0']).toBeCloseTo(5, 14);
+    expect(rows?.[180]?.['s1']).toBeCloseTo(Math.hypot(4, 4), 14);
+    expect(rows?.at(-1)?.['s0']).toBeCloseTo(1, 14);
+    expect(rows?.at(-1)?.['s1']).toBeCloseTo(0, 14);
+    expect(chart.tooltip.mock.lastCall?.[0].labelFormatter(6.5)).toBe('θ = 6.5 °');
     expect(chart.cursor).not.toHaveBeenCalled();
 });
