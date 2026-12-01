@@ -1,3 +1,5 @@
+import { melting_curveScene } from '../../src/scenes/scenes/thermodynamics/melting-curve';
+import { drawMeltingCurveScene } from '../../src/rendering/solidLiquidScenes';
 /**
  * 渲染单一真源契约 — 迁移后的场景, 渲染层必须消费引擎结果
  *
@@ -1778,4 +1780,44 @@ describe('L1-migration: 渲染单一真源契约 (M3 批次 5: 电路 + 测量�
         expect(fn, '读数读引擎 reading').toContain('mvMicro?.reading');
         expect(fn, '千分尺示意性质有注释记录').toContain('示意');
     });
+});
+
+it('#192 熔化 Canvas 用秒制播放位置选择分钟曲线，恒温平台坐标有限', () => {
+    const full = runSceneSimulation(melting_curveScene, {});
+    const plateauScene = {
+        ...melting_curveScene,
+        buildProblem: () => {
+            const problem = melting_curveScene.buildProblem({ duration: 5 });
+            const constraints = problem.constraints?.meltingCurve;
+            if (!constraints) throw new Error('缺少熔化约束');
+            return {
+                ...problem,
+                constraints: {
+                    ...problem.constraints,
+                    meltingCurve: { ...constraints, initialTemp: constraints.meltingPoint }
+                }
+            };
+        }
+    };
+    const plateau = runSceneSimulation(plateauScene, {});
+    expect(full.result).not.toBeNull();
+    expect(plateau.result).not.toBeNull();
+
+    for (const { result, currentTime, label } of [
+        { result: full.result, currentTime: 600, label: '10.0 min' },
+        { result: plateau.result, currentTime: 300, label: '5.0 min' }
+    ]) {
+        const { ctx, calls, texts } = createRecordingCanvas({ width: 720, height: 560 });
+        drawMeltingCurveScene({
+            ctx,
+            width: 720,
+            height: 560,
+            isDark: true,
+            params: {},
+            simulationResult: result,
+            currentTime
+        });
+        expect(texts.some(text => text.includes(label))).toBe(true);
+        expect(calls.every(call => call.args.every(arg => typeof arg !== 'number' || Number.isFinite(arg)))).toBe(true);
+    }
 });
