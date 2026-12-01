@@ -87,7 +87,7 @@ export function InspectorPanel({ onRunSimulation, onScheduleSimulation }: Inspec
                     </div>
 
                     {activeTab === 'script' ? (
-                        <ClassroomScriptPanel key={currentScene} />
+                        <ClassroomScriptPanel key={currentScene} onRunSimulation={onRunSimulation} />
                     ) : (
                         <>
                             <ParameterPanel

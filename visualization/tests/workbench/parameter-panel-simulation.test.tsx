@@ -4,6 +4,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { runSceneSimulation } from '../../src/adapters/physicsCoreAdapter';
 import { WorkbenchScene } from '../../src/components/workbench/WorkbenchScene';
 import { em_combinedScene } from '../../src/scenes/scenes/electromagnetism/em-combined';
+import { simple_pendulumScene } from '../../src/scenes/scenes/mechanics/simple-pendulum';
+import { interferenceScene } from '../../src/scenes/scenes/optics/interference';
+import { getClassroomScript } from '../../src/scenes/classroomScripts';
 import { useSimulationStore } from '../../src/store/simulationStore';
 
 vi.mock('../../src/adapters/physicsCoreAdapter', () => ({ runSceneSimulation: vi.fn() }));
@@ -87,4 +90,76 @@ it('#224 工作台整体卸载会取消待运行任务', () => {
     view.unmount();
     advance(150);
     expect(mockRun).not.toHaveBeenCalled();
+});
+
+function selectPresetScene(liveUpdate: boolean) {
+    const scene = { ...interferenceScene, liveUpdate };
+    useSimulationStore.setState({
+        currentScene: scene.id,
+        parametersSceneId: scene.id,
+        parameters: { wavelength: 600 },
+        scenes: [scene]
+    });
+    render(<WorkbenchScene />);
+    mockRun.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: /参数调试/ }));
+    return scene;
+}
+
+it('#224 连续点击真实预设后收起面板，最后一组参数在 150 ms 发布', () => {
+    const scene = selectPresetScene(true);
+    fireEvent.click(screen.getByRole('button', { name: '红光' }));
+    advance(41);
+    fireEvent.click(screen.getByRole('button', { name: '蓝光' }));
+    fireEvent.click(screen.getByRole('button', { name: '收起实验面板' }));
+    advance(149);
+    expect(mockRun).not.toHaveBeenCalled();
+
+    advance(1);
+    expect(mockRun).toHaveBeenCalledExactlyOnceWith(scene, scene.presets?.find(p => p.id === 'blue-light')?.parameters);
+});
+
+it('#224 手动模式应用预设后等待运行按钮', () => {
+    const scene = selectPresetScene(false);
+    fireEvent.click(screen.getByRole('button', { name: '红光' }));
+    advance(150);
+    expect(mockRun).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: '运行仿真' }));
+    expect(mockRun).toHaveBeenCalledExactlyOnceWith(scene, scene.presets?.find(p => p.id === 'red-light')?.parameters);
+});
+
+it('#224 切教案保留待运行改参，主动载入教案例程仍立即求解并播放', () => {
+    const scene = simple_pendulumScene;
+    useSimulationStore.setState({
+        currentScene: scene.id,
+        parametersSceneId: scene.id,
+        parameters: { length: 1 },
+        scenes: [scene]
+    });
+    render(<WorkbenchScene />);
+    mockRun.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: /参数调试/ }));
+    const changeLength = (length: number) => {
+        fireEvent.change(screen.getByRole('spinbutton', { name: /摆长.*数值输入/ }), {
+            target: { value: String(length) }
+        });
+    };
+    changeLength(2);
+    fireEvent.click(screen.getByRole('button', { name: /课堂教案/ }));
+    advance(149);
+    expect(mockRun).not.toHaveBeenCalled();
+    advance(1);
+    expect(mockRun).toHaveBeenCalledExactlyOnceWith(scene, { length: 2 });
+
+    fireEvent.click(screen.getByRole('button', { name: /参数调试/ }));
+    changeLength(1.5);
+    fireEvent.click(screen.getByRole('button', { name: /课堂教案/ }));
+    fireEvent.click(screen.getByRole('button', { name: /下一步：进入启发演示/ }));
+    mockRun.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: /一键载入黄金参数并播放/ }));
+    expect(mockRun).toHaveBeenCalledExactlyOnceWith(scene, getClassroomScript(scene.id)?.demoParams);
+    expect(useSimulationStore.getState().isPlaying).toBe(true);
+    advance(150);
+    expect(mockRun).toHaveBeenCalledTimes(1);
 });
