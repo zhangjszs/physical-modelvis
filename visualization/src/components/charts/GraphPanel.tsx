@@ -174,21 +174,32 @@ export function GraphPanel() {
         );
     }
 
-    if (!inCompareMode && !currentSeries) return null;
+    const graphTabs = (
+        <div className="graph-tabs">
+            {availableOptions.map(opt => (
+                <button
+                    key={opt.key}
+                    className={`btn btn-sm ${selectedGraph === opt.key ? 'active' : ''}`}
+                    onClick={() => setSelectedGraph(opt.key)}
+                >
+                    {opt.label}
+                </button>
+            ))}
+        </div>
+    );
+
+    if (!inCompareMode && !currentSeries) {
+        return (
+            <div className="graph-panel">
+                {graphTabs}
+                <div className="empty-state">当前结果无可用曲线</div>
+            </div>
+        );
+    }
 
     return (
         <div className="graph-panel">
-            <div className="graph-tabs">
-                {availableOptions.map(opt => (
-                    <button
-                        key={opt.key}
-                        className={`btn btn-sm ${selectedGraph === opt.key ? 'active' : ''}`}
-                        onClick={() => setSelectedGraph(opt.key)}
-                    >
-                        {opt.label}
-                    </button>
-                ))}
-            </div>
+            {graphTabs}
             <div className="graph-container">
                 <ResponsiveContainer width="100%" aspect={2.5}>
                     {inCompareMode ? (

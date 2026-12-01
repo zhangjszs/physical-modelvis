@@ -144,7 +144,7 @@ function updateWaveLine(h: WaveHandles, view: WaveMediumView, gain: number): voi
     const last = pts[pts.length - 1]!;
     arr[w++] = worldX(last.x, h.xCenter);
     arr[w++] = BASE_Y + last.yUp * gain;
-    arr[w++] = 0;
+    arr[w] = 0;
     attr.needsUpdate = true;
     h.waveLine.geometry.computeBoundingSphere();
 }

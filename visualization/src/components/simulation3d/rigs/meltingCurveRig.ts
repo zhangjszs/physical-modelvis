@@ -213,7 +213,7 @@ export const meltingCurveRig: SceneRig = {
         const isNonCrystal = Math.round(num(ctx.params['medium'], 0)) === 1;
 
         // 晶体有平台：前 20% 固态升温，20%~70% 固液共存 (熔化平台)，70%~100% 液态升温
-        let meltRatio = 0;
+        let meltRatio: number;
         if (isNonCrystal) {
             meltRatio = cycle; // 非晶体连续软化熔化
         } else {

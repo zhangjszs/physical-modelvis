@@ -4,6 +4,9 @@ version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/"
+    # Version updates only: allow time for compromised releases to be withdrawn.
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "monday"
@@ -14,6 +17,15 @@ updates:
       prefix: "chore"
       include: "scope"
     groups:
+      eslint-toolchain:
+        applies-to: "version-updates"
+        patterns:
+          - "eslint"
+          - "@eslint/js"
+        update-types:
+          - "major"
+          - "minor"
+          - "patch"
       minor-and-patch:
         applies-to: "version-updates"
         patterns:
@@ -23,6 +35,9 @@ updates:
           - "patch"
   - package-ecosystem: "github-actions"
     directory: "/"
+    # Version updates only: allow time for compromised releases to be withdrawn.
+    cooldown:
+      default-days: 7
     schedule:
       interval: "weekly"
       day: "monday"

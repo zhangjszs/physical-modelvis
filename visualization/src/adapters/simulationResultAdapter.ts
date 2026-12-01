@@ -1,4 +1,4 @@
-import type { SimulationResult, ChartSeries } from 'physics-core';
+import { getChart, type SimulationResult, type ChartSeries } from 'physics-core';
 import type { GraphSeries, GraphType } from '../types/visualization';
 
 /** 从 SimulationResult 提取曲线数据 */
@@ -85,35 +85,27 @@ export function extractGraphSeries(result: SimulationResult, graphType: GraphTyp
                     color: '#f59e0b'
                 }
             ];
-        case 'p_t':
-            return [
-                {
-                    label: '动量',
-                    data: trajectory.map(p => {
-                        const mass = 1; // 从 result 元数据无法直接获取，使用默认值
-                        const speed = Math.sqrt(p.velocity.x ** 2 + p.velocity.y ** 2);
-                        return { t: p.t, value: mass * speed };
-                    }),
-                    unit: 'kg·m/s',
-                    color: '#a855f7'
-                }
-            ];
-        case 'F_t':
-            // 第三章: 优先使用 physics-core 返回的 F_t ChartSeries (牛顿第三定律)
-            if (result.charts.F_t) {
-                return [chartSeriesToGraphSeries(result.charts.F_t, 'F', '#ef4444')];
-            }
-            return [
-                {
-                    label: '合力',
-                    data: trajectory.map(p => ({
-                        t: p.t,
-                        value: p.acceleration ? Math.sqrt(p.acceleration.x ** 2 + p.acceleration.y ** 2) : 0
-                    })),
-                    unit: 'N',
-                    color: '#ef4444'
-                }
-            ];
+        case 'p_t': {
+            const model = result.meta?.model;
+            // p_t 在永动机模型表示功，只有已知的动量模型可用此键。
+            if (model !== 'collision-elastic' && model !== 'collision-inelastic' && model !== 'momentum') return [];
+            const momentum = getChart(result, model, 'p_t');
+            if (!momentum?.points.length) return [];
+            const label = model === 'momentum' ? momentum.yLabel : '总动量';
+            return [chartSeriesToGraphSeries(momentum, label, '#a855f7')];
+        }
+        case 'F_t': {
+            const model = result.meta?.model;
+            if (
+                model !== 'uniform-circular-motion' &&
+                model !== 'newton-second-law' &&
+                model !== 'newton-third-law' &&
+                model !== 'momentum'
+            )
+                return [];
+            const force = getChart(result, model, 'F_t');
+            return force?.points.length ? [chartSeriesToGraphSeries(force, 'F', '#ef4444')] : [];
+        }
         case 'F_theta':
             // 第三章: 力的合成 — 合力随夹角变化曲线
             if (result.charts.F_theta) {

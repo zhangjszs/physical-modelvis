@@ -1,61 +1,45 @@
 # TASKS
 
-> 2026-11-29 GitHub Issues 镜像。当前队列 8 项，M11 5 / 13，开放单合计 30。每项以 Issue 正文及最新 Planner 评论为准。
+> 2026-12-01 · D83。GitHub Issues 镜像，开放单 19 项。本轮 8 项，按表中顺序。每项以前置和原 Issue 最新验收细则为准。
 
-## 验收与执行门槛
+## 本轮执行队列
 
-- [#205](https://github.com/zhangjszs/physical-modelvis/issues/205) · done，已[独立验收](https://github.com/zhangjszs/physical-modelvis/issues/205#issuecomment-7257969201)。[PR #207](https://github.com/zhangjszs/physical-modelvis/pull/207) 合入 `ce9cc0f`。独立门禁结果为 3,275 测试、11 层自检及 #177 两条回归通过。 [主分支 Node 26 CI](https://github.com/zhangjszs/physical-modelvis/actions/runs/46277001951) 已通过，含四项生产预览浏览器探针。[Pages 部署](https://github.com/zhangjszs/physical-modelvis/actions/runs/46277427893) 已在同一提交成功。
-- [#204](https://github.com/zhangjszs/physical-modelvis/issues/204) · done。D80 的 Owner 授权答复已关闭。
-- 队列按顺序执行，#205 主干门禁验收是 Wave 2/3 的共同前置。每单运行表中专项和 `npm run precheck`，记录真实画面/交互证据。新增测试需 `npm run count:sync`。每单在同一 Issue 回写，不开重复工单。
+每项运行专项与 `npm run precheck`。引擎改动先运行 `npm run build:core` 再运行前端测试。测试增减运行 `npm run count:sync`。前端 rig/单一真源专项为 `npm exec -w visualization -- vitest run tests/rendering/rigs-build.test.ts tests/rendering/scene-rig-physics.test.ts tests/accuracy/single-source-contract.test.ts`，按本表补对应场景断言。真实视口记录操作、状态、读数或几何与 PR head。
 
-## M11 执行队列
-
-> [Milestone 5](https://github.com/zhangjszs/physical-modelvis/milestone/5)。8 项均开放，`priority:P1`、`ready-for-agent`。前四单为验收返工。
-
-| 顺序与任务 | 问题与反例 | 范围、依赖与验收 | 必跑专项 |
+| 顺序与任务 | 问题与证据 | 范围、依赖与验收 | 必跑专项 |
 | --- | --- | --- | --- |
-| 1. [#179](https://github.com/zhangjszs/physical-modelvis/issues/179) 光控开关分压线路 · [验收细则](https://github.com/zhangjszs/physical-modelvis/issues/179#issuecomment-7257914749) | 2D 电源/地复用端点且 LDR、定值电阻接反。暗态图示约 0.119 V，求解器为 11.881 V。 | 2D 接线与真实采样节点遵循 D69。检查暗亮边界及 2D/3D 灯、三极管状态与引擎一致。 | `light-control-switch.test.ts`、`m11-wave2-physics.test.ts`。浏览器拖动照度。 |
-| 2. [#180](https://github.com/zhangjszs/physical-modelvis/issues/180) 静电感应箔片张角 · [验收细则](https://github.com/zhangjszs/physical-modelvis/issues/180#issuecomment-7257918200) | 近距强电荷时报告 89.52°，3D 两叶夹角 179.04°，播放仍改变张角。 | 2D/3D 两叶夹角等于模型张角。播放同源。零电量无正电符号。保留电荷守恒。 | `electrostatic-models.test.ts`、`m11-wave2-physics.test.ts`。浏览器播放核查。 |
-| 3. [#181](https://github.com/zhangjszs/physical-modelvis/issues/181) 双缝薄片位置与屏幕相位 · [验收细则](https://github.com/zhangjszs/physical-modelvis/issues/181#issuecomment-7257921212) | 薄片位于缝后且 3D 覆盖两缝。极限输入的理论位移 7.895 个间距，3D 实画 3.765 个。 | 按 D70 只拦光源至一缝的路径。在大平移时按可见极值保持周期相位与条纹轴向。 | `interference.test.ts`、`m11-wave2-physics.test.ts`。核查无薄片、常用与 150 mm 大位移在两个视口的几何。 |
-| 4. [#182](https://github.com/zhangjszs/physical-modelvis/issues/182) 薄膜斜入射相位、光路与强度 · [验收细则](https://github.com/zhangjszs/physical-modelvis/issues/182#issuecomment-7257925443) | 默认材料在 89° 时引擎 R=90.41%，2D 中央条纹用 3.96%。播放抹平 3D 强度差，斜入射相长相消还会标反。 | 斜入射 s/p 标签、曲线、2D/3D 反射方向及播放亮度同源，保留正入射和等折射率极限。依赖 #181 合入，共用波动光学 rig。 | `thin-film.test.ts`、`m11-wave2-physics.test.ts`、`single-source-contract.test.ts`。浏览器核查斜入射与暗反射。 |
-| 5. [#185](https://github.com/zhangjszs/physical-modelvis/issues/185) β 射线磁场偏转 · [验收细则](https://github.com/zhangjszs/physical-modelvis/issues/185#issuecomment-7241637908) | 5 MeV、0.5 T 默认 β 的 51 个轨迹点停在原点，非相对论速度为 1.326×10⁹ m/s。 | 按相对论动量、绝对电荷求有限半径，速度小于 c。α/β 同向入射而偏转相反，γ 走直线，2D/3D 接引擎轨迹。 | 放射线专项引擎与 rig 测试。浏览器切换 α/β/γ。 |
-| 6. [#186](https://github.com/zhangjszs/physical-modelvis/issues/186) 衰变次数与抽样鲁棒性 · [验收细则](https://github.com/zhangjszs/physical-modelvis/issues/186#issuecomment-7241638749) | nTrials=100/5000 均只抽 1000 次。λ=800/1000 均得均值 730.268，分布失真。 | 频数严格合计到 nTrials，固定种子前缀可复现，支持 λ≤1000 并校验独立均值和方差。2D/3D 柱高随数据更新。 | 衰变模型与 3D 直方图专项。复核 100/1000/5000 次与高 λ。 |
-| 7. [#188](https://github.com/zhangjszs/physical-modelvis/issues/188) 光栅色散单位和可见缺级 · [验收细则](https://github.com/zhangjszs/physical-modelvis/issues/188#issuecomment-7241639526) | 默认误报 0.520 rad/nm，应为约 0.520 mrad/nm。 | 使用真实色散单位和缺级条件，区分 λ→d 和一级极大不存在的输入。2D 用真实一级角。共享 3D 映射归 M12 #202。 | 光栅模型和 2D 渲染专项。核查默认、临界和不同级次。 |
-| 8. [#187](https://github.com/zhangjszs/physical-modelvis/issues/187) AM 双时间窗采样与读数 · [验收细则](https://github.com/zhangjszs/physical-modelvis/issues/187#issuecomment-7241640337) · [时间精度补充](https://github.com/zhangjszs/physical-modelvis/issues/187#issuecomment-7257932305) | 默认长窗采样率 266.7 kHz 对 1 MHz 载波混叠。100 MHz 短窗 801 点量化为 41 个横坐标。 | 短窗保留四周期和原始时间精度。长窗按采样条件或抗混叠有界包络输出。CSV 与 3D 频率/波长一致，2D 保持 #20。 | 电磁波专项、CSV、单一真源测试。覆盖频率比、m=0.01/0.8/1/2 和 m=0 拒绝、浏览器 3D。 |
+| 1. [#211](https://github.com/zhangjszs/physical-modelvis/issues/211) 短时曲线和对比提示 | 实际电磁复合场 0.01 s，1440 px 窗口的图表绘图区约 402 px。悬停提示由 0 跳到 20 µs，10 µs 无法命中。f-N 提示出现 2.5480000000000005 N。 | 接续 PR #223。曲线、对比网格和播放游标保留 1001 个原始时间。在 1440 px 的实际抽屉上，通过可重复操作分别读取 10/20 µs。覆盖对比状态、不同采样率、0.1 s 对照和 F-θ/f-N 的提示格式。保持引擎采样，基于本轮 #210 图表缺测合入状态复验。 | npm exec -w visualization -- vitest run tests/charts。Chromium 1440 px 实际抽屉，对照 1920 px，记录访问两个样本的操作与提示。 |
+| 2. [#224](https://github.com/zhangjszs/physical-modelvis/issues/224) 同场景预设的实时求解 | 390×844 双缝干涉点击「红光」并立即收起，λ=650 nm 在约 3 ms 求解。重置 λ=600 nm 在约 151 ms 求解。现 head 普通连续改参已经正常。 | 接续 PR #228。将同场景预设纳入与改参、重置相同的 150 ms 最新输入队列。验证收起/切教案、连续动作、切场/退出、立即运行和手动模式。保住课堂脚本主动加载场景的既有行为。 | npm exec -w visualization -- vitest run tests/workbench tests/rendering/number-field.test.tsx。Chromium 390×844 覆盖双缝干涉预设、电磁复合场改参和切教案。 |
+| 3. [#193](https://github.com/zhangjszs/physical-modelvis/issues/193) 离心释放和能量 | 默认 1.125 J 在 200 个样本时增至 328.106 J，在 1000 个样本时增至 330.584 J。采样数为 1 时结论又不同。 | 先独立确定释放时刻。默认 (m r ω²=7.5 N) 超过静摩擦上限 4.9 N，采用滑动后忽略平面内作用力的教学近似，释放后沿切线、恒速、动能 1.125 J。临界等号走圆周分支。覆盖 1/200/1000 样本、时间零与释放前后。2D/3D 走引擎帧，前置为本轮 #208 合入。 | npm exec -w physics-core -- vitest run tests/unit/centrifugal.test.ts。引擎重建后前端 rig/单一真源专项。Chromium 对照两个视图的物体坐标。 |
+| 4. [#194](https://github.com/zhangjszs/physical-modelvis/issues/194) 绝热压缩比与不变量量纲 | 压缩比 1/3/9/20/30 的 p–V 曲线全部结束在 0.246 L、63915.98 kPa。默认初态 24.622 L、101.3 kPa 时不变量约 8984 kPa·L^γ，现值约 0.57。 | 曲线从 V1 到 V1/r，P2=P1·r^γ，关键帧、温度序列和 CSV 同一终点。r=1 无压缩，r=30 边界有限。核对轴名、yUnit 及按所标单位独立计算的不变量。 | npm exec -w physics-core -- vitest run tests/unit/adiabatic-compression.test.ts。引擎重建后 npm exec -w visualization -- vitest run tests/exportCsv.test.ts。在工作台用「导出数据 → 图表数据 CSV」核对 r=3/9/20。 |
+| 5. [#192](https://github.com/zhangjszs/physical-modelvis/issues/192) 熔化平台与秒/分钟 | 默认 t=0/10/20 min 的温度为 0/50/100°C，液相比例恒为 1，关键帧却报 960 s 熔化结束。 | 默认晶体先升温、平台温度等于 Tm 且液相比例由 0 到 1，再继续升温。事件只落在有效时段。覆盖初温等于 Tm、短时只含平台、默认和非晶对照，画布坐标有限，600 s 游标与读数为 10 min。 | npm exec -w physics-core -- vitest run tests/unit/melting-curve.test.ts。引擎重建后前端单一真源/Canvas 回归。实际 2D 播放、跳转与关键帧。 |
+| 6. [#195](https://github.com/zhangjszs/physical-modelvis/issues/195) 巴尔末谱线关键帧与说明 | maxN=6 时 Hα 对应 n=6→2、410.2 nm，Hδ 对应 n=3→2、656.3 nm，说明仍有未插值模板。 | Hα–Hδ 按 n=3/4/5/6 → 2，波长从 656.3 nm 到 410.2 nm，短谱列保持对应。说明使用实际跃迁数据，保住其他谱系和能级。 | npm exec -w physics-core -- vitest run tests/unit/bohr.test.ts。引擎重建后实际浏览器核对玻尔模型的关键帧和说明文字。 |
+| 7. [#196](https://github.com/zhangjszs/physical-modelvis/issues/196) 宇宙射线高度响应 | 空气模式 1499 m→1500 m，通量从 1.7495 降至 1.50。30000 m 达 267723451.44。 | 明确通量代表的粒子/量与单位，给出可追溯的大气模型或数据。按该范围核对 0、1499/1500/1501、15000、30000 m，连续、有限和合理量级，所选屏蔽语义保持一致，画面使用引擎读数。 | npm exec -w physics-core -- vitest run tests/unit/cosmic-ray.test.ts。引擎重建后实际场景滑动海拔和切换屏蔽。 |
+| 8. [#197](https://github.com/zhangjszs/physical-modelvis/issues/197) 三个 3D 场景误绑 | 全息被绑到折射盘，磁控报警用通用电路，电流磁效应用与导线/线圈无关的场架。 | 沿现有场景契约落实三套正确设备与引擎输入。全息角度/波长改变条纹。磁控门窗随距离越过闭合和释放阈值。电流磁效应覆盖导线/线圈及电流方向翻转。逐景留证并保护原三个通用 rig 的真实调用方。 | npm exec -w physics-core -- vitest run tests/unit/hologram.test.ts tests/unit/security-alarm.test.ts tests/unit/current-magnetic-field.test.ts。前端 rig/单一真源专项及 Chromium 三景控制操作。 |
 
-## M12 后继队列
+## 独立验收已关闭
 
-> [Milestone 6](https://github.com/zhangjszs/physical-modelvis/milestone/6) · 12 项开放，均为 `priority:P2` 待排。D75 规定在 M11 13/13 关闭后启动。前三项为下一批候选顺序。
+- M11 剩余八项均已收口，里程碑 13/13。基线共 311 项定向复测。六个新合入 PR 的累计专项 24 个核心、185 个前端，集成树 [c4e33c3](https://github.com/zhangjszs/physical-modelvis/commit/c4e33c3fb5d62c79223a776eaaa80271aea02d33) 的全量测试为 3,296 项。[集成 CI](https://github.com/zhangjszs/physical-modelvis/actions/runs/46458901066)（通过）。同一运行的 Pages 部署成功。生产预览四项浏览器探针通过。独立复测线上抽屉与 320/390 px 3D 工具通过。
+- #205 与 #204 沿用 D82 已关闭结果。
 
-| Issue | 工作 | 证据与验收方向 |
+| Issue | PR、交付与合入 | 核查证据 |
 | --- | --- | --- |
-| [#193](https://github.com/zhangjszs/physical-modelvis/issues/193) | 离心滑动与能量 | 默认动能 1.125→328.106 J。独立切线解核对临界衔接、光滑面速度/动能守恒与实际 2D/3D 位置。采样时刻先做验收，非采样边界与 #208 有关。 |
-| [#194](https://github.com/zhangjszs/physical-modelvis/issues/194) | 绝热压缩与量纲 | r=9 的关键帧 2.736 L、2,195.58 kPa，曲线却固定到 0.246 L、63,915.98 kPa。核对 r=1/9/20/30 的终点以及 pV^γ 数值、轴名和单位。 |
-| [#192](https://github.com/zhangjszs/physical-modelvis/issues/192) | 熔化平台与播放时间 | 默认液相比例一直为 1，温度无平台。核对平台上的相分数、关键帧确在显示范围内及 2D 秒到分钟转换。 |
-| [#195](https://github.com/zhangjszs/physical-modelvis/issues/195) | 玻尔巴尔末谱线排序 | 确认 Hα–Hδ 与实际波长和说明插值对应。 |
-| [#196](https://github.com/zhangjszs/physical-modelvis/issues/196) | 宇宙射线通量 | 校验 1,500 m 连续性及 30 km 有界性，场景与 #185 分开。 |
-| [#197](https://github.com/zhangjszs/physical-modelvis/issues/197) | 三场景 3D rig 误绑 | 逐景核对器材与控件是否匹配真实模型。 |
-| [#198](https://github.com/zhangjszs/physical-modelvis/issues/198) | 静电屏蔽控件 | 依赖 #180 的共享 rig 验收。 |
-| [#199](https://github.com/zhangjszs/physical-modelvis/issues/199) | 电路阻值和内阻 | 跟随 #179 的电路语义复验，按场景别名和引擎真源更新。 |
-| [#200](https://github.com/zhangjszs/physical-modelvis/issues/200) | 电容器面积与介质板 | 统一 m² 语义，补 epsilonR 联动和工程比例。 |
-| [#201](https://github.com/zhangjszs/physical-modelvis/issues/201) | 多普勒 2D 参数 | 对齐 sourceFreq/soundSpeed 及引擎数据。 |
-| [#202](https://github.com/zhangjszs/physical-modelvis/issues/202) | 波动光学 rig 参数 | 依赖 #181/#182/#188 的共享 rig 和光栅验收。 |
-| [#203](https://github.com/zhangjszs/physical-modelvis/issues/203) | 3D 参数与低压半径 | 逐一核对霍尔效应、双摆、滑摩与电子衍射。 |
+| [#179](https://github.com/zhangjszs/physical-modelvis/issues/179) | [PR #213](https://github.com/zhangjszs/physical-modelvis/pull/213) · `dbc366c` → `0311062` | 光控线路按实际分压节点连接。0/0.5/5/20/1000 lx 的 2D 与 3D 状态专项通过。 |
+| [#180](https://github.com/zhangjszs/physical-modelvis/issues/180) | [PR #214](https://github.com/zhangjszs/physical-modelvis/pull/214) · `6025b8d` → `c26665c` | 电荷守恒，正/负/零电荷的两箔片张角与播放使用引擎数据。 |
+| [#181](https://github.com/zhangjszs/physical-modelvis/issues/181) | [PR #215](https://github.com/zhangjszs/physical-modelvis/pull/215) · `c0bf2f6` → `cfe98ac` | 只截一缝入射路径。条纹横移保持间距，极值维持可见相位。 |
+| [#185](https://github.com/zhangjszs/physical-modelvis/issues/185) | [PR #216](https://github.com/zhangjszs/physical-modelvis/pull/216) · `a3977f9` → `9de296c` | 相对论速度与 α/β/γ 切换径迹通过引擎、Canvas 和 Three.js 专项。 |
+| [#186](https://github.com/zhangjszs/physical-modelvis/issues/186) | [PR #217](https://github.com/zhangjszs/physical-modelvis/pull/217) · `8be890f` → `4768588` | 试验频数、种子复现、高 λ 与实际 3D 直方图读数通过。 |
+| [#188](https://github.com/zhangjszs/physical-modelvis/issues/188) | [PR #218](https://github.com/zhangjszs/physical-modelvis/pull/218) · `76ad63f` → `4c977ad` | 色散单位与 λ=d 掠射、λ>d 缺级通过。#202 跟踪共用 rig 的其他映射。 |
+| [#187](https://github.com/zhangjszs/physical-modelvis/issues/187) | [PR #219](https://github.com/zhangjszs/physical-modelvis/pull/219) · `bb25193` → `d1ef37f` | AM 两个时间窗、CSV 原始时间坐标、3D 频率与 2D 过调幅通过。 |
+| [#182](https://github.com/zhangjszs/physical-modelvis/issues/182) | [PR #220](https://github.com/zhangjszs/physical-modelvis/pull/220) · `68a548bd` → `d2db600` | 核心 11 项、前端 97 项。Chromium 实测斜入射 Canvas/WebGL，Three.js 播放中保留 R 差异和近零反射。 |
+| [#208](https://github.com/zhangjszs/physical-modelvis/issues/208) | [PR #221](https://github.com/zhangjszs/physical-modelvis/pull/221) · `e6087a34` → `1756398` | 逐轨时间戳、末区间、碰撞前后和定位/单步守卫通过。1.5 s 两轨分别在 2.5 / 6 m。 |
+| [#209](https://github.com/zhangjszs/physical-modelvis/issues/209) | [PR #222](https://github.com/zhangjszs/physical-modelvis/pull/222) · `62627e16` → `c363547` | 过底点向悬点投影、静止释放、阻尼和偏置悬点差分通过，前端 a-t 读取二维加速度。 |
+| [#167](https://github.com/zhangjszs/physical-modelvis/issues/167) | [PR #225](https://github.com/zhangjszs/physical-modelvis/pull/225) · `cc311fc2` → `6e09b70` | D71 两处安装步骤注入六个场景，退避 5/10/20 s，最后退出码原样返回。 |
+| [#210](https://github.com/zhangjszs/physical-modelvis/issues/210) | [PR #226](https://github.com/zhangjszs/physical-modelvis/pull/226) · `884b9ea0` → `605fe7a` | F-t 符号、单位和零值，动量按引擎曲线和对象语义，缺测和切场通过。 |
+| [#227](https://github.com/zhangjszs/physical-modelvis/issues/227) | [PR #229](https://github.com/zhangjszs/physical-modelvis/pull/229) · `dbedd849` → `5dc28b9` | 320/390 px 真实点击相机和开关尺并拖动，标准桌面布局与抽屉探针通过。 |
 
-## 架构审计待排
+## 其余开放单
 
-| Issue | 状态 | 当前边界 |
-| --- | --- | --- |
-| [#208](https://github.com/zhangjszs/physical-modelvis/issues/208) 跨场景回放插值 | P2，待排 | 下界夹取、末区间、第二轨按独立时间戳。保护碰撞跳变与手动单步语义。 |
-| [#209](https://github.com/zhangjszs/physical-modelvis/issues/209) 单摆二维总加速度 | P2，待排 | 用过底点的向心投影和邻点速度差分，复核实际 a-t。 |
-| [#211](https://github.com/zhangjszs/physical-modelvis/issues/211) 电磁复合场图表时间精度 | P2，待排 | 0.01 s 时横坐标从 1001 个缩为 101 个。负责 GraphPanel。#187 负责 AM 引擎序列。 |
-| [#210](https://github.com/zhangjszs/physical-modelvis/issues/210) 动量和力曲线量纲 | P3，待排 | 先确认可达的实际入口，再验证质量关联和缺测，保留引擎已有 F_t。 |
-| [#212](https://github.com/zhangjszs/physical-modelvis/issues/212) 单摆只读数据源 RFC | P2 / needs-info | 非采样时刻依赖 #208。总加速度待 #209。待 Owner 确认 Scientific Graphics 纵切范围与实施窗口。 |
-
-## 后置产品、工程维护与冻结
-
-- [#191](https://github.com/zhangjszs/physical-modelvis/issues/191) · P2、blocked。M11/M12 收口后做组合实验台可控放置。
-- [#171](https://github.com/zhangjszs/physical-modelvis/issues/171) · P2、blocked。#191 后做 Sandbox M0 共享器材与平抛纵切。
-- [#189](https://github.com/zhangjszs/physical-modelvis/issues/189) · P2、blocked。#171 后推进工作台改版，合入前需 Owner 预览。
-- [#167](https://github.com/zhangjszs/physical-modelvis/issues/167) · P3、待排。D71 的 CI 与 QA Chromium 安装步骤退避重试。
-- [#44](https://github.com/zhangjszs/physical-modelvis/issues/44) · P2、blocked、parked。按 D44 冻结 React 19。
+- M12 后续批次 [#198](https://github.com/zhangjszs/physical-modelvis/issues/198)、[#199](https://github.com/zhangjszs/physical-modelvis/issues/199)、[#200](https://github.com/zhangjszs/physical-modelvis/issues/200)、[#201](https://github.com/zhangjszs/physical-modelvis/issues/201)、[#202](https://github.com/zhangjszs/physical-modelvis/issues/202)、[#203](https://github.com/zhangjszs/physical-modelvis/issues/203)。#198 需分清金属内部和空腔。当前 E=500 V/m 时接地使引擎外侧探针降为零，且腔电荷 0/5 μC 的剖面相同。后续另回归 #180。#199 核对三种电路的阻值与内阻。#200 统一面积单位与介电响应。#201 核对 2D 多普勒的真实控制名。#202 核查波动光学的剩余 rig 映射。#203 按四场景分别验收。
+- [#212](https://github.com/zhangjszs/physical-modelvis/issues/212) · needs-info。Scientific Graphics 只读单摆纵切窗口与对外范围待 Owner 决定。
+- [#191](https://github.com/zhangjszs/physical-modelvis/issues/191) → [#171](https://github.com/zhangjszs/physical-modelvis/issues/171) → [#189](https://github.com/zhangjszs/physical-modelvis/issues/189) · blocked。M12 收口后按 D75 顺序，#189 合入前安排 Owner 预览。[#44](https://github.com/zhangjszs/physical-modelvis/issues/44) 按 D44 保持 blocked/parked。

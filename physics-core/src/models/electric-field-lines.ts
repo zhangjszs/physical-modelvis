@@ -122,7 +122,7 @@ export class ElectricFieldLinesModel extends PhysicsModelBase {
         const maxLength = c.maxLength ?? 6;
         const lineCount = c.lineCount ?? 16;
 
-        let fieldLines: Array<FieldLine> = [];
+        let fieldLines: Array<FieldLine>;
         let plates: { top: number; bottom: number; left: number; right: number } | undefined = undefined;
         let plateField: number | undefined = undefined;
 

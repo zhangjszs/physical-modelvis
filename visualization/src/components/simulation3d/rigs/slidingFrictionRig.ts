@@ -231,7 +231,7 @@ export const slidingFrictionRig: SceneRig = {
 
         // 根据 μ 动态切换台面材质外观
         const surfMat = h.surfaceMatMesh.material as THREE.MeshStandardMaterial;
-        let surfaceName = '光滑木板';
+        let surfaceName: string;
         if (mu < 0.15) {
             // 特氟龙 / 冰面
             surfMat.color.setHex(0xe0f2fe);

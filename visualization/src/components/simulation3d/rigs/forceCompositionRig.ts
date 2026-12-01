@@ -7,7 +7,7 @@ import type { SimulationResult } from 'physics-core';
 import { SceneRig } from '../EquipmentStage';
 import { createSpringScale } from '../equipment/springScale';
 import { makeBox, makeCylinder, makeTextSprite } from '../primitives';
-import { findFrameIndex, interpolateFrame } from '../../../utils/frameUtils';
+import { getFrame } from '../../../utils/frameUtils';
 import { num, setLabel } from './params';
 
 const WORLD_SCALE = 0.16;
@@ -216,20 +216,11 @@ function updateForceComp(
     let sweepDeg = angleDeg;
     let resMag = 0;
     let resDirRad = 0;
-    let engineFrame: { position: { x: number; y: number }; velocity: { x: number; y: number } } | null = null;
-    if (result && currentTime !== null) {
-        const traj = result.trajectories[0] ?? [];
-        if (traj.length > 0) {
-            const idx = findFrameIndex(result.trajectories, currentTime);
-            const p0 = traj[idx];
-            const p1 = traj[Math.min(idx + 1, traj.length - 1)];
-            if (p0) {
-                engineFrame = p1 ? interpolateFrame(p0, p1, currentTime) : p0;
-                sweepDeg = engineFrame.velocity.x; // 引擎: velocity.x = 当前扫掠夹角(°)
-                resMag = engineFrame.velocity.y; // 引擎: velocity.y = 合力大小(N)
-                resDirRad = Math.atan2(engineFrame.position.y, engineFrame.position.x);
-            }
-        }
+    const engineFrame = currentTime === null ? null : getFrame(result, currentTime);
+    if (engineFrame) {
+        sweepDeg = engineFrame.velocity.x; // 引擎: velocity.x = 当前扫掠夹角(°)
+        resMag = engineFrame.velocity.y; // 引擎: velocity.y = 合力大小(N)
+        resDirRad = Math.atan2(engineFrame.position.y, engineFrame.position.x);
     }
     if (!engineFrame) {
         // 无引擎结果: 按指定夹角静态求解
