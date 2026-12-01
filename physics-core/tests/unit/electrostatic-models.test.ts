@@ -229,6 +229,55 @@ describe('必修三 §12 静电学 Model 集成测试', () => {
             const r = model.solve(problem);
             expect(r.diagnostics.maxValues.thetaGrounded).toBe(0);
         });
+        it('#198 接地时壳外电场仍存在且不降为零，金属壁恒为零', () => {
+            const r = model.solve(makeShieldingOver(true, 500, 0));
+            const pts = r.charts['field_section']?.points ?? [];
+            const leftOuter = pts.filter(p => p.x < 0);
+            const rightOuter = pts.filter(p => p.x > 5);
+            expect(leftOuter.length).toBeGreaterThan(0);
+            expect(rightOuter.length).toBeGreaterThan(0);
+            for (const p of [...leftOuter, ...rightOuter]) {
+                expect(p.y).toBeGreaterThan(400);
+            }
+            const metalWall = pts.filter(p => (p.x >= 0 && p.x <= 1) || (p.x >= 4 && p.x <= 5));
+            for (const p of metalWall) {
+                expect(p.y).toBe(0);
+            }
+        });
+        it('#198 分清金属壁与空腔：腔内电荷在空腔产生非零场且金属壁仍严格为零', () => {
+            const q0 = model.solve(makeShieldingOver(true, 500, 0));
+            const q5Grounded = model.solve(makeShieldingOver(true, 500, 5));
+            const q5Ungrounded = model.solve(makeShieldingOver(false, 500, 5));
+
+            const pts0 = q0.charts['field_section']?.points ?? [];
+            const pts5G = q5Grounded.charts['field_section']?.points ?? [];
+            const pts5U = q5Ungrounded.charts['field_section']?.points ?? [];
+
+            const cav0 = pts0.filter(p => p.x > 1 && p.x < 4);
+            const cav5G = pts5G.filter(p => p.x > 1 && p.x < 4);
+            expect(cav0.every(p => p.y === 0)).toBe(true);
+            expect(cav5G.some(p => p.y > 100)).toBe(true);
+
+            // 金属壁 [0, 1] 与 [4, 5] 在有空腔电荷时依然严格 E = 0
+            for (const p of pts5G.filter(pt => (pt.x >= 0 && pt.x <= 1) || (pt.x >= 4 && pt.x <= 5))) {
+                expect(p.y).toBe(0);
+            }
+            for (const p of pts5U.filter(pt => (pt.x >= 0 && pt.x <= 1) || (pt.x >= 4 && pt.x <= 5))) {
+                expect(p.y).toBe(0);
+            }
+
+            // 接地时内电荷对外屏蔽：壳外剖面与 q=0 相同；未接地时壳外右侧场强显著高于接地态
+            const right0 = pts0.find(p => p.x > 5.5)!;
+            const right5G = pts5G.find(p => p.x > 5.5)!;
+            const right5U = pts5U.find(p => p.x > 5.5)!;
+            expect(right5G.y).toBeCloseTo(right0.y, 6);
+            expect(right5U.y).toBeGreaterThan(right5G.y + 50);
+            expect(q5Grounded.diagnostics.maxValues.qOuterMuC).toBe(0);
+            expect(q5Ungrounded.diagnostics.maxValues.qOuterMuC).toBe(5);
+            expect(q5Ungrounded.diagnostics.maxValues.thetaEffective).toBeGreaterThan(
+                model.solve(makeShieldingOver(false, 500, 0)).diagnostics.maxValues.thetaEffective
+            );
+        });
     });
 
     describe('FaradayCupModel', () => {

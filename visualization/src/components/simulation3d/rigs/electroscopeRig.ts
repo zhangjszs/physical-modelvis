@@ -21,6 +21,9 @@ interface ElectroscopeHandles {
     chargedRod: THREE.Group;
     rodGlow: THREE.Mesh;
     faradayCage: THREE.Mesh;
+    groundWireGroup: THREE.Group;
+    cavityChargeOrb: THREE.Mesh;
+    extFieldGroup: THREE.Group;
     statusLabel: THREE.Sprite;
     dataLabel: THREE.Sprite;
     charge: number;
@@ -31,6 +34,15 @@ interface ElectroscopeHandles {
         qNear_uC: number;
         qFar_uC: number;
         thetaDeg: number;
+    };
+    /** 静电屏蔽模式下的只读快照 (供单测与 2D/3D 同源校验) */
+    shieldingState?: {
+        externalField: number;
+        cavityCharge: number;
+        isGrounded: boolean;
+        thetaDeg: number;
+        qInnerMuC: number;
+        qOuterMuC: number;
     };
 }
 
@@ -133,6 +145,58 @@ export const electroscopeRig: SceneRig = {
         faradayCage.visible = false;
         group.add(faradayCage);
 
+        // 6b. 接地导线与接地符号 (仅静电屏蔽接地态显示)
+        const groundWireGroup = new THREE.Group();
+        const wireVert = makeCylinder(0.014, 0.72, 0x10b981, 0.3, 0.5);
+        wireVert.position.set(0.75, 0.44, 0);
+        groundWireGroup.add(wireVert);
+        const wireHoriz = makeCylinder(0.014, 0.14, 0x10b981, 0.3, 0.5);
+        wireHoriz.rotation.z = Math.PI / 2;
+        wireHoriz.position.set(0.69, 0.8, 0);
+        groundWireGroup.add(wireHoriz);
+        for (let i = 0; i < 3; i++) {
+            const bar = makeBox(0.24 - i * 0.07, 0.02, 0.04, 0x10b981, 0.3, 0.4);
+            bar.position.set(0.75, 0.11 - i * 0.035, 0);
+            groundWireGroup.add(bar);
+        }
+        groundWireGroup.visible = false;
+        group.add(groundWireGroup);
+
+        // 6c. 空腔内部带电小球 (仅静电屏蔽且 cavityCharge > 0 时显示)
+        const cavityChargeOrb = makeSphere(0.075, 0xef4444, {
+            emissive: 0xef4444,
+            emissiveIntensity: 0.7,
+            roughness: 0.25
+        });
+        cavityChargeOrb.position.set(0, 0.95, 0.22);
+        cavityChargeOrb.visible = false;
+        group.add(cavityChargeOrb);
+
+        // 6d. 外部均匀电场示意箭头组 (位于金属网罩外侧左右两端)
+        const extFieldGroup = new THREE.Group();
+        const fieldMat = new THREE.MeshStandardMaterial({
+            color: 0x38bdf8,
+            emissive: 0x0284c7,
+            emissiveIntensity: 0.45,
+            roughness: 0.3
+        });
+        const ys = [0.65, 1.05, 1.45];
+        for (const y of ys) {
+            for (const xBase of [-1.02, 1.02]) {
+                const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.32, 12), fieldMat);
+                shaft.rotation.z = -Math.PI / 2;
+                shaft.position.set(xBase, y, 0);
+                extFieldGroup.add(shaft);
+
+                const head = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.09, 12), fieldMat);
+                head.rotation.z = -Math.PI / 2;
+                head.position.set(xBase + 0.19, y, 0);
+                extFieldGroup.add(head);
+            }
+        }
+        extFieldGroup.visible = false;
+        group.add(extFieldGroup);
+
         // 7. 原理与数据 HUD
         const statusLabel = makeTextSprite('验电器静电实验', '#0f172a', 24, { x: 1.5, y: 0.28 });
         statusLabel.position.set(0, 2.05, 0);
@@ -152,6 +216,9 @@ export const electroscopeRig: SceneRig = {
             chargedRod,
             rodGlow,
             faradayCage,
+            groundWireGroup,
+            cavityChargeOrb,
+            extFieldGroup,
             statusLabel,
             dataLabel,
             charge: 5,
@@ -168,6 +235,82 @@ export const electroscopeRig: SceneRig = {
         const mv = result?.diagnostics?.maxValues as Record<string, number> | undefined;
         const isInduction =
             'distanceAC' in params || (mv !== undefined && 'qNear_uC' in mv && 'qFar_uC' in mv && 'theta_deg' in mv);
+        const isShielding =
+            !isInduction &&
+            ('externalField' in params ||
+                'cavityCharge' in params ||
+                'isGrounded' in params ||
+                result?.meta?.model === 'electrostatic-shielding');
+
+        if (isShielding) {
+            h.inductionState = undefined;
+            const externalField = num(params['externalField'] ?? mv?.E, 500);
+            const cavityCharge = num(params['cavityCharge'] ?? mv?.cavityChargeMuC, 0);
+            const isGrounded =
+                mv?.isGrounded !== undefined ? mv.isGrounded >= 0.5 : num(params['isGrounded'], 1) >= 0.5;
+
+            const thetaUngrounded = mv?.thetaUngrounded ?? Math.min(80, externalField * 0.08 + cavityCharge * 6);
+            const thetaDeg = mv?.thetaEffective ?? (isGrounded ? 0 : thetaUngrounded);
+            const qInnerMuC = mv?.qInnerMuC ?? (cavityCharge === 0 ? 0 : -cavityCharge);
+            const qOuterMuC = mv?.qOuterMuC ?? (isGrounded ? 0 : cavityCharge);
+            const halfAngleRad = (thetaDeg * Math.PI) / 360;
+
+            h.charge = qOuterMuC;
+            h.shielded = isGrounded;
+            h.faradayCage.visible = true;
+            const cageMat = h.faradayCage.material as THREE.MeshStandardMaterial;
+            cageMat.color.setHex(isGrounded ? 0x10b981 : 0x94a3b8);
+
+            h.chargedRod.visible = false;
+            h.groundWireGroup.visible = isGrounded;
+            h.cavityChargeOrb.visible = cavityCharge > 0;
+            if (cavityCharge > 0) {
+                const orbScale = THREE.MathUtils.clamp(0.75 + cavityCharge * 0.08, 0.75, 1.55);
+                h.cavityChargeOrb.scale.setScalar(orbScale);
+            }
+
+            // 外电场在接地与未接地时均存在于金属壳外侧，仅随 externalField 大小缩放/显隐
+            h.extFieldGroup.visible = externalField > 0;
+            if (externalField > 0) {
+                const fieldScale = THREE.MathUtils.clamp(0.55 + (externalField / 1000) * 0.75, 0.55, 1.3);
+                h.extFieldGroup.scale.set(fieldScale, 1, 1);
+            }
+
+            h.targetAngle = halfAngleRad;
+            h.foilL.rotation.z = halfAngleRad;
+            h.foilR.rotation.z = -halfAngleRad;
+            h.shieldingState = {
+                externalField,
+                cavityCharge,
+                isGrounded,
+                thetaDeg,
+                qInnerMuC,
+                qOuterMuC
+            };
+
+            if (h.statusLabel) {
+                const statusText = isGrounded
+                    ? `🛡️ 接地法拉第笼：金属壁 E=0 | 腔内${cavityCharge > 0 ? '有电荷场(对外屏蔽)' : 'E=0'} | q_外=0`
+                    : `⚡ 未接地金属壳：金属壁 E=0 | 外表面感应 q_外=${qOuterMuC > 0 ? '+' : ''}${qOuterMuC.toFixed(1)}μC`;
+                updateTextSprite(h.statusLabel, statusText, isGrounded ? '#059669' : '#0f172a', 20);
+            }
+            if (h.dataLabel) {
+                updateTextSprite(
+                    h.dataLabel,
+                    `E_外=${externalField.toFixed(0)}V/m | q_腔=${cavityCharge.toFixed(1)}μC | 接地=${isGrounded ? '是' : '否'} | θ=${thetaDeg.toFixed(1)}°`,
+                    '#2563eb',
+                    19
+                );
+            }
+            return;
+        }
+
+        h.shieldingState = undefined;
+        h.groundWireGroup.visible = false;
+        h.cavityChargeOrb.visible = false;
+        h.extFieldGroup.visible = false;
+        h.chargedRod.visible = true;
+        (h.faradayCage.material as THREE.MeshStandardMaterial).color.setHex(0x94a3b8);
 
         if (isInduction) {
             const chargeC = num(params['chargeC'] ?? mv?.chargeC, 1);
@@ -260,7 +403,7 @@ export const electroscopeRig: SceneRig = {
 
     onAnimate(handles, ctx) {
         const h = handles as ElectroscopeHandles;
-        if (!h.foilL || !h.foilR || h.inductionState) return;
+        if (!h.foilL || !h.foilR || h.inductionState || h.shieldingState) return;
 
         const { time } = ctx;
         if (!h.shielded && h.targetAngle > 1e-4) {
