@@ -1,3 +1,4 @@
+import { hologramRig } from '../hologramRig';
 /**
  * 振动/波/光学 rig 包 — 选必一
  * 机械波/声波/折射/全反射/偏振/干涉/衍射/振动/共振
@@ -22,7 +23,7 @@ export default {
     refraction: opticsRig,
     'total-internal-reflection': opticsRig,
     'polarization-malus': polarizationRig,
-    hologram: opticsRig,
+    hologram: hologramRig,
     interference: waveOpticsRig,
     'water-diffraction': waveOpticsRig,
     'sound-interference': soundInterferenceRig,

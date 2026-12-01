@@ -1,9 +1,9 @@
+import { currentMagneticRig } from '../currentMagneticRig';
 /**
  * 电磁学 rig 包 — 必修三
  * 电场/磁场/电路/电磁感应/电磁波
  */
 import type { SceneRig } from '../../EquipmentStage';
-import { fieldRig } from '../fieldRig';
 import { efieldLinesRig } from '../efieldLinesRig';
 import { coulombRig } from '../coulombRig';
 import { circuitRig } from '../circuitRig';
@@ -33,7 +33,7 @@ export default {
     'electrostatic-shielding': electroscopeRig,
     'coulomb-force-explore': coulombRig,
     'ampere-force': ampereForceRig,
-    'current-magnetic': fieldRig,
+    'current-magnetic': currentMagneticRig,
     'em-induction': emInductionRig,
     'em-wave-communication': emWaveRig,
     'em-wave-hertz': emWaveRig
