@@ -3,6 +3,34 @@ import type { PhysicsProblem } from '../types/problem.js';
 import type { SimulationResult, TrajectoryPoint, ChartSeries } from '../types/result.js';
 import type { ParameterSpec } from '../types/common.js';
 
+// CAPRICE98: Boezio et al., Phys. Rev. D 67, 072003 (2003), doi:10.1103/PhysRevD.67.072003.
+// 高度与总垂直通量取 Telescope: Earth 图 4.14(b) 的约数（图中对 CAPRICE98 动量谱积分）。
+// https://inspirehep.net/files/e55b79098ac034f09e47b5c2c0f5db96#page=73
+// 用海平面拟合值 1 归一，线性连接测点，演示上限外沿用最后一个测点。
+const ALTITUDE_FLUX: ReadonlyArray<readonly [meters: number, flux: number]> = [
+    [0, 1],
+    [3200, 2.4],
+    [6300, 4.6],
+    [9100, 7.1],
+    [14300, 8.5],
+    [16000, 7.0],
+    [20900, 6.6],
+    [25600, 5.8],
+    [30100, 1.85]
+];
+const FLUX_UNIT = 'cm⁻²·min⁻¹';
+
+function verticalMuonFlux(altitude: number): number {
+    for (let i = 1; i < ALTITUDE_FLUX.length; i++) {
+        const [height, flux] = ALTITUDE_FLUX[i];
+        if (altitude <= height) {
+            const [previousHeight, previousFlux] = ALTITUDE_FLUX[i - 1];
+            return previousFlux + ((flux - previousFlux) * (altitude - previousHeight)) / (height - previousHeight);
+        }
+    }
+    return ALTITUDE_FLUX[ALTITUDE_FLUX.length - 1][1];
+}
+
 /**
  * 宇宙射线模型 — 选必三 第五章 (μ 子计数率 vs 高度/屏蔽)
  */
@@ -11,7 +39,7 @@ export class CosmicRayModel extends PhysicsModelBase {
     readonly version = '1.0.0';
     readonly description = 'μ 子计数率 vs 海拔高度 / 屏蔽材料';
     readonly modelType = 'cosmic-ray' as const;
-    readonly assumptions = ['海平面率 ~1 cm^-2 min^-1', '各向同性'];
+    readonly assumptions = ['近垂直的大气 μ⁺ 与 μ⁻ 通量，海平面取约 1 cm⁻²·min⁻¹', '屏蔽采用演示用指数透射系数'];
     readonly applicableRange = 'h: 0-30000 m; thickness: 0-200 cm';
     readonly errorSources = ['太阳活动', '气象变化'];
     readonly requiredParameters: ParameterSpec[] = [
@@ -26,26 +54,30 @@ export class CosmicRayModel extends PhysicsModelBase {
             mode = c.shieldingMode,
             thick = c.shieldThickness ?? 50;
 
-        const rateSeaLevel = 1.0; // per cm² per min
-        const hScale = 1500; // 大气标高 (m)
-        const rateAtAlt = rateSeaLevel * (h < hScale ? 1 + (h / 1000) * 0.5 : Math.exp((h - hScale) / hScale) * 1.5);
+        const rateAtAlt = verticalMuonFlux(h);
 
-        let mu = 0.05;
-        if (mode === 'lead') mu = 1.2;
-        else if (mode === 'water') mu = 0.1;
-        const rateShielded = rateAtAlt * Math.exp((-mu * thick) / 10);
+        // 有效衰减系数 (cm⁻¹)，维持空气、铅和水原有的演示透射关系。
+        const mu = mode === 'lead' ? 0.12 : mode === 'water' ? 0.01 : 0.005;
+        const transmission = Math.exp(-mu * thick);
+        const rateShielded = rateAtAlt * transmission;
 
-        const x_t: ChartSeries = { xLabel: '海拔 (m)', yLabel: '相对计数率', xUnit: 'm', yUnit: '', points: [] };
+        const x_t: ChartSeries = {
+            xLabel: '海拔 (m)',
+            yLabel: '垂直 μ 子通量',
+            xUnit: 'm',
+            yUnit: FLUX_UNIT,
+            points: []
+        };
         const y_t: ChartSeries = { xLabel: '屏蔽厚度 (cm)', yLabel: '透射率', xUnit: 'cm', yUnit: '', points: [] };
         const trajectory: TrajectoryPoint[] = [];
 
-        for (let hi = 0; hi <= 30000; hi += 1000) {
-            const rateHi =
-                rateSeaLevel * (hi < hScale ? 1 + (hi / 1000) * 0.5 : Math.exp((hi - hScale) / hScale) * 1.5);
-            x_t.points.push({ x: hi, y: parseFloat((rateHi / rateSeaLevel).toFixed(3)) });
+        const heights = new Set(Array.from({ length: 31 }, (_, i) => i * 1000));
+        for (const [height] of ALTITUDE_FLUX) if (height < 30000) heights.add(height);
+        for (const height of [...heights].sort((a, b) => a - b)) {
+            x_t.points.push({ x: height, y: verticalMuonFlux(height) });
         }
         for (let ti = 0; ti <= 200; ti += 5) {
-            const trans = Math.exp((-mu * ti) / 10);
+            const trans = Math.exp(-mu * ti);
             y_t.points.push({ x: ti, y: parseFloat(trans.toFixed(4)) });
             if (ti < 50) trajectory.push({ t: ti * 0.01, position: { x: ti, y: trans }, velocity: { x: 0, y: 0 } });
         }
@@ -59,23 +91,23 @@ export class CosmicRayModel extends PhysicsModelBase {
                     t: 0,
                     position: { x: h, y: rateAtAlt },
                     velocity: { x: 0, y: 0 },
-                    description: `h=${h}m, rate=${rateAtAlt.toFixed(2)}`
+                    description: `海拔 ${h} m，垂直 μ 子通量 ${rateAtAlt.toFixed(2)} ${FLUX_UNIT}`
                 }
             ],
             charts: { x_t, y_t },
             diagnostics: {
                 conservedQuantities: [],
-                maxValues: { h, rateAtAlt, rateShielded, mu },
+                maxValues: { h, rateAtAlt, rateShielded, mu, transmission },
                 rangeCheck: { withinRange: true, warnings: [] }
             },
             explanation: {
-                summary: `宇宙射线: h=${h}m, rate=${rateAtAlt.toFixed(2)}, shield=${mode}(${thick}cm), trans=${((rateShielded / rateAtAlt) * 100).toFixed(1)}%`,
+                summary: `海拔 ${h} m，μ 子通量 ${rateAtAlt.toFixed(2)} ${FLUX_UNIT}；屏蔽 (${thick} cm) 后 ${rateShielded.toFixed(2)} ${FLUX_UNIT}`,
                 steps: [
                     {
                         order: 1,
-                        description: '高度关系',
-                        formula: 'I(h) ∝ exp(h/h_scale)',
-                        result: `h_scale=${hScale}m`
+                        description: 'CAPRICE98 大气 μ 子通量随高度变化',
+                        formula: '相邻高度的通量作线性插值',
+                        result: '取近垂直 μ⁺ 与 μ⁻ 总通量，海平面约 1 cm⁻²·min⁻¹'
                     },
                     { order: 2, description: '屏蔽衰减', formula: 'I = I0·exp(-μx)', result: `μ=${mu} cm⁻¹` }
                 ],
