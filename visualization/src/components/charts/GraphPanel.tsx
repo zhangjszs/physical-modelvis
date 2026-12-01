@@ -236,9 +236,9 @@ export function GraphPanel() {
                                     color: tokens.tooltipText,
                                     fontSize: 12
                                 }}
-                                formatter={(value: number, name: string) => [
-                                    `${value.toFixed(4)} ${compareSeries[0]?.unit ?? ''}`,
-                                    name
+                                formatter={(value, name): [string, string] => [
+                                    `${typeof value === 'number' ? value.toFixed(4) : String(value ?? '')} ${compareSeries[0]?.unit ?? ''}`,
+                                    String(name ?? '')
                                 ]}
                                 labelFormatter={label => `${xAxisCfg.label} = ${label} ${xAxisCfg.unit}`}
                             />
@@ -299,8 +299,8 @@ export function GraphPanel() {
                                     color: tokens.tooltipText,
                                     fontSize: 12
                                 }}
-                                formatter={(value: number) => [
-                                    `${value.toFixed(4)} ${currentSeries!.unit}`,
+                                formatter={(value): [string, string] => [
+                                    `${typeof value === 'number' ? value.toFixed(4) : String(value ?? '')} ${currentSeries!.unit}`,
                                     currentSeries!.label
                                 ]}
                                 labelFormatter={label => `${xAxisCfg.label} = ${label} ${xAxisCfg.unit}`}
