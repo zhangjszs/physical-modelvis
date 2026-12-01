@@ -113,7 +113,7 @@ export function GraphPanel() {
 
     // 单仿真模式: 提取序列
     // 注意: 本组件内**所有 hook 必须在任何早退 return 之前**调用完。
-    // 以前空态判断 (`if (!simulationResult && !inCompareMode) return …`) 写在下面三个 useMemo 之前,
+    // 以前空态判断 (`if (!simulationResult && !inCompareMode) return …`) 写在下面的 useMemo 之前,
     // 而切场景瞬间 store 会把 simulationResult 置 null → 那一帧少调 3 个 hook → React 报
     // "Rendered fewer hooks than expected", 曲线区被 ErrorBoundary 接成粘滞的「图表加载失败」,
     // 只能刷新页面才能恢复。空态判断已下移到全部 hook 之后。
@@ -154,8 +154,8 @@ export function GraphPanel() {
     const timeAxis = showTimeRefLine
         ? { type: 'number' as const, domain: ['dataMin', 'dataMax'], tickFormatter: formatTimeCoordinate }
         : {};
-    const formatLabel = (label: number | string) => {
-        const value = showTimeRefLine && typeof label === 'number' ? formatTimeCoordinate(label) : label;
+    const formatLabel = (label: unknown) => {
+        const value = showTimeRefLine && typeof label === 'number' ? formatTimeCoordinate(label) : String(label ?? '');
         return `${xAxisCfg.label} = ${value} ${xAxisCfg.unit}`;
     };
 
@@ -187,21 +187,32 @@ export function GraphPanel() {
         );
     }
 
-    if (!inCompareMode && !currentSeries) return null;
+    const graphTabs = (
+        <div className="graph-tabs">
+            {availableOptions.map(opt => (
+                <button
+                    key={opt.key}
+                    className={`btn btn-sm ${selectedGraph === opt.key ? 'active' : ''}`}
+                    onClick={() => setSelectedGraph(opt.key)}
+                >
+                    {opt.label}
+                </button>
+            ))}
+        </div>
+    );
+
+    if (!inCompareMode && !currentSeries) {
+        return (
+            <div className="graph-panel">
+                {graphTabs}
+                <div className="empty-state">当前结果无可用曲线</div>
+            </div>
+        );
+    }
 
     return (
         <div className="graph-panel">
-            <div className="graph-tabs">
-                {availableOptions.map(opt => (
-                    <button
-                        key={opt.key}
-                        className={`btn btn-sm ${selectedGraph === opt.key ? 'active' : ''}`}
-                        onClick={() => setSelectedGraph(opt.key)}
-                    >
-                        {opt.label}
-                    </button>
-                ))}
-            </div>
+            {graphTabs}
             <div className="graph-container">
                 <ResponsiveContainer width="100%" aspect={2.5}>
                     {inCompareMode ? (
@@ -239,9 +250,9 @@ export function GraphPanel() {
                                     color: tokens.tooltipText,
                                     fontSize: 12
                                 }}
-                                formatter={(value: number, name: string) => [
-                                    `${value.toFixed(4)} ${compareSeries[0]?.unit ?? ''}`,
-                                    name
+                                formatter={(value, name): [string, string] => [
+                                    `${typeof value === 'number' ? value.toFixed(4) : String(value ?? '')} ${compareSeries[0]?.unit ?? ''}`,
+                                    String(name ?? '')
                                 ]}
                                 labelFormatter={formatLabel}
                             />
@@ -303,8 +314,8 @@ export function GraphPanel() {
                                     color: tokens.tooltipText,
                                     fontSize: 12
                                 }}
-                                formatter={(value: number) => [
-                                    `${value.toFixed(4)} ${currentSeries!.unit}`,
+                                formatter={(value): [string, string] => [
+                                    `${typeof value === 'number' ? value.toFixed(4) : String(value ?? '')} ${currentSeries!.unit}`,
                                     currentSeries!.label
                                 ]}
                                 labelFormatter={formatLabel}

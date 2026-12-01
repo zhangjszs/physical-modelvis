@@ -1,9 +1,12 @@
-import type { TrajectoryPoint } from 'physics-core';
+import type { SimulationResult, TrajectoryPoint } from 'physics-core';
 
-/** 根据时间查找最近的帧索引 */
+/** 查找首轨上首个不早于目标时刻的样本，末端夹取；用于定位和单步。 */
 export function findFrameIndex(trajectories: TrajectoryPoint[][], t: number): number {
-    if (!trajectories[0] || trajectories[0].length === 0) return 0;
     const points = trajectories[0];
+    return points?.length ? findSampleIndex(points, t) : 0;
+}
+
+function findSampleIndex(points: TrajectoryPoint[], t: number): number {
     let lo = 0;
     let hi = points.length - 1;
     while (lo < hi) {
@@ -44,6 +47,42 @@ export function interpolateFrame(p0: TrajectoryPoint, p1: TrajectoryPoint, t: nu
                 ? p0.potentialEnergy + alpha * (p1.potentialEnergy - p0.potentialEnergy)
                 : p0.potentialEnergy
     };
+}
+
+/**
+ * 按各轨时间戳获取播放帧。越界时返回端点；重复时刻精确命中首个样本，
+ * 刚越过时从最后一个同时间样本插值。缺轨或非有限时刻返回 null。
+ */
+export function getFrame(result: SimulationResult | null, t: number, trajectoryIndex = 0): TrajectoryPoint | null {
+    const points = result?.trajectories[trajectoryIndex];
+    if (!points?.length || !Number.isFinite(t)) return null;
+
+    const rightIndex = findSampleIndex(points, t);
+    const right = points[rightIndex]!;
+    if (rightIndex === 0 || t >= right.t) return right;
+
+    const left = points[rightIndex - 1]!;
+    const model = result?.meta?.model;
+    const impactTime =
+        model === 'collision-elastic' || model === 'collision-inelastic'
+            ? result?.diagnostics?.maxValues['collisionTime']
+            : undefined;
+    if (impactTime !== undefined && left.t < impactTime && impactTime <= right.t) {
+        // 碰撞模型在接触两侧都作匀速运动。用对应的引擎样本延伸到接触点，
+        // 保留速度和动能的跳变，接触时刻取碰后状态，与模型一致。
+        const side = t < impactTime ? left : right;
+        const elapsed = t - side.t;
+        return {
+            ...side,
+            t,
+            position: {
+                x: side.position.x + side.velocity.x * elapsed,
+                y: side.position.y + side.velocity.y * elapsed
+            }
+        };
+    }
+
+    return interpolateFrame(left, right, t);
 }
 
 /** 获取总时长 */
