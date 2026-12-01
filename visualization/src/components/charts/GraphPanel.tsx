@@ -174,21 +174,32 @@ export function GraphPanel() {
         );
     }
 
-    if (!inCompareMode && !currentSeries) return null;
+    const graphTabs = (
+        <div className="graph-tabs">
+            {availableOptions.map(opt => (
+                <button
+                    key={opt.key}
+                    className={`btn btn-sm ${selectedGraph === opt.key ? 'active' : ''}`}
+                    onClick={() => setSelectedGraph(opt.key)}
+                >
+                    {opt.label}
+                </button>
+            ))}
+        </div>
+    );
+
+    if (!inCompareMode && !currentSeries) {
+        return (
+            <div className="graph-panel">
+                {graphTabs}
+                <div className="empty-state">当前结果无可用曲线</div>
+            </div>
+        );
+    }
 
     return (
         <div className="graph-panel">
-            <div className="graph-tabs">
-                {availableOptions.map(opt => (
-                    <button
-                        key={opt.key}
-                        className={`btn btn-sm ${selectedGraph === opt.key ? 'active' : ''}`}
-                        onClick={() => setSelectedGraph(opt.key)}
-                    >
-                        {opt.label}
-                    </button>
-                ))}
-            </div>
+            {graphTabs}
             <div className="graph-container">
                 <ResponsiveContainer width="100%" aspect={2.5}>
                     {inCompareMode ? (
@@ -225,9 +236,9 @@ export function GraphPanel() {
                                     color: tokens.tooltipText,
                                     fontSize: 12
                                 }}
-                                formatter={(value: number, name: string) => [
-                                    `${value.toFixed(4)} ${compareSeries[0]?.unit ?? ''}`,
-                                    name
+                                formatter={(value, name): [string, string] => [
+                                    `${typeof value === 'number' ? value.toFixed(4) : String(value ?? '')} ${compareSeries[0]?.unit ?? ''}`,
+                                    String(name ?? '')
                                 ]}
                                 labelFormatter={label => `${xAxisCfg.label} = ${label} ${xAxisCfg.unit}`}
                             />
@@ -288,8 +299,8 @@ export function GraphPanel() {
                                     color: tokens.tooltipText,
                                     fontSize: 12
                                 }}
-                                formatter={(value: number) => [
-                                    `${value.toFixed(4)} ${currentSeries!.unit}`,
+                                formatter={(value): [string, string] => [
+                                    `${typeof value === 'number' ? value.toFixed(4) : String(value ?? '')} ${currentSeries!.unit}`,
                                     currentSeries!.label
                                 ]}
                                 labelFormatter={label => `${xAxisCfg.label} = ${label} ${xAxisCfg.unit}`}

@@ -552,35 +552,19 @@ export function drawThinFilmScene(o: WaveOptSceneOptions) {
     const { ctx, width: w, height: h, isDark, params, simulationResult } = o;
     clearScene(ctx, w, h, isDark);
     drawTitle(ctx, '薄膜干涉', w, isDark, { size: 20, y: 32 });
+    ctx.textAlign = 'left';
 
-    // 修复 #182: 正确读取场景参数 refIndex / subsIndex / incAngle 并优先消费引擎 Fresnel 复振幅结果
-    const nFilm = params.refIndex ?? params.refractiveIndex ?? 1.38;
-    const nSub = params.subsIndex ?? 1.5;
-    const thickness = params.thickness ?? 300;
-    const lambda = params.wavelength ?? 550;
-    const incAngle = params.incAngle ?? 0;
+    const mv = simulationResult?.diagnostics.maxValues;
+    const flags = simulationResult?.diagnostics.flags;
+    const thicknessScan = simulationResult ? chartsOf(simulationResult, 'thin-film')?.thickness_scan : undefined;
+    const nFilm = mv?.n ?? params.refIndex ?? params.refractiveIndex ?? 1.38;
+    const nSub = mv?.nSub ?? params.subsIndex ?? 1.5;
+    const thickness = mv?.d ?? params.thickness ?? 300;
+    const lambda = mv?.lambda ?? params.wavelength ?? 550;
+    const thetaDeg = mv?.thetaDeg ?? params.incAngle ?? 0;
 
-    const mv = simulationResult?.diagnostics?.maxValues as
-        | {
-              Rnorm?: number;
-              delta?: number;
-              m?: number;
-              r1?: number;
-              r2?: number;
-              cosT?: number;
-          }
-        | undefined;
-    const flags = simulationResult?.diagnostics?.flags as
-        | {
-              hasRelativeHalfWave?: boolean;
-              isSingleInterface?: boolean;
-              isConstructive?: boolean;
-              isDestructive?: boolean;
-          }
-        | undefined;
-
-    const thetaRad = (incAngle * Math.PI) / 180;
-    const sinT = Math.min(0.9999, Math.sin(thetaRad) / Math.max(1, nFilm));
+    const thetaRad = (thetaDeg * Math.PI) / 180;
+    const sinT = Math.min(1, Math.sin(thetaRad) / Math.max(1, nFilm));
     const cosT = mv?.cosT ?? Math.sqrt(Math.max(0, 1 - sinT * sinT));
     const r1 = mv?.r1 ?? (1 - nFilm) / (1 + nFilm);
     const r2 = mv?.r2 ?? (nFilm - nSub) / (nFilm + nSub);
@@ -597,15 +581,19 @@ export function drawThinFilmScene(o: WaveOptSceneOptions) {
     const Rnorm = mv?.Rnorm ?? evalR(thickness);
     const verdict = isSingleInterface
         ? '单界面反射'
-        : flags?.isConstructive
-          ? '相长 (反射增强)'
-          : flags?.isDestructive
-            ? '相消 (增透减弱)'
-            : '过渡态';
+        : flags?.polarizationPhaseDiffers
+          ? 's/p 相长条件不同'
+          : flags?.isConstructive
+            ? '相长 (反射增强)'
+            : flags?.isDestructive
+              ? '相消 (增透减弱)'
+              : '过渡态';
 
     // 薄膜截面
     const filmTop = h * 0.35;
-    const filmBottom = h * 0.55;
+    const filmSlope = sinT / Math.max(1e-6, cosT);
+    const filmDepth = Math.min(h * 0.2, (w * 0.16) / Math.max(1e-6, filmSlope));
+    const filmBottom = filmTop + filmDepth;
     const filmGrad = ctx.createLinearGradient(0, filmTop, 0, filmBottom);
     filmGrad.addColorStop(0, isDark ? 'rgba(56,189,248,0.3)' : 'rgba(56,189,248,0.2)');
     filmGrad.addColorStop(1, isDark ? 'rgba(14,165,233,0.3)' : 'rgba(14,165,233,0.2)');
@@ -622,47 +610,51 @@ export function drawThinFilmScene(o: WaveOptSceneOptions) {
     ctx.fillText(`薄膜 n=${nFilm.toFixed(2)}`, 50, (filmTop + filmBottom) / 2);
     ctx.fillText(`基片 n_s=${nSub.toFixed(2)}${Math.abs(nSub - 1) < 1e-3 ? ' (空气)' : ''}`, 50, filmBottom + 20);
 
-    // 入射光线 (三条)
-    const incidentX = w * 0.25;
-    const ang = Math.PI / 6;
-    const rayLen = 80;
-    for (const off of [-30, 0, 30]) {
-        const startY = filmTop - rayLen + off;
-        const endY = filmTop + off;
-        const endX = incidentX + (endY - startY) * Math.cos(ang);
-        ctx.strokeStyle = isDark ? '#fbbf24' : '#d97706';
-        ctx.lineWidth = 2;
+    // 入射和两条出射光共用空气中的入射角，膜内按折射角传播。
+    const entryX = w * 0.43;
+    const rayLength = Math.min(w * 0.2, h * 0.17);
+    const rayX = rayLength * Math.sin(thetaRad);
+    const rayY = rayLength * Math.cos(thetaRad);
+    const bottomX = entryX + filmDepth * filmSlope;
+    const exitX = bottomX + filmDepth * filmSlope;
+    const rayColor = isDark ? '#fbbf24' : '#d97706';
+    ctx.strokeStyle = rayColor;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(entryX - rayX, filmTop - rayY);
+    ctx.lineTo(entryX, filmTop);
+    ctx.stroke();
+
+    if (Math.max(Math.abs(r1), Math.abs(mv?.r1p ?? r1)) > 1e-12) {
+        ctx.strokeStyle = isDark ? '#f97316' : '#ea580c';
         ctx.beginPath();
-        ctx.moveTo(incidentX, startY);
-        ctx.lineTo(endX, endY);
+        ctx.moveTo(entryX, filmTop);
+        ctx.lineTo(entryX + rayX, filmTop - rayY);
         ctx.stroke();
     }
-
-    // 反射光 1 (上表面)
-    ctx.strokeStyle = isDark ? '#f97316' : '#ea580c';
-    ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(incidentX + 30, filmTop - 30);
-    ctx.lineTo(incidentX + 30 + 50, filmTop - 30 - 50);
-    ctx.stroke();
-
-    // 反射光 2 (下表面)
-    ctx.strokeStyle = isDark ? '#a3e635' : '#65a30d';
-    ctx.beginPath();
-    ctx.moveTo(incidentX + 30, filmBottom + 30);
-    ctx.lineTo(incidentX + 30 + 50, filmBottom + 30 + 50);
-    ctx.stroke();
-    ctx.setLineDash([]);
+    if (Math.max(Math.abs(r2), Math.abs(mv?.r2p ?? r2)) > 1e-12) {
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = isDark ? '#a3e635' : '#65a30d';
+        ctx.beginPath();
+        ctx.moveTo(entryX, filmTop);
+        ctx.lineTo(bottomX, filmBottom);
+        ctx.lineTo(exitX, filmTop);
+        ctx.lineTo(exitX + rayX, filmTop - rayY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
 
     // 动态相对半波损失标注 (随 hasRelativeHalfWave 切换，不再无条件写半波损失)
     ctx.fillStyle = hasRelativeHalfWave ? (isDark ? '#fbbf24' : '#d97706') : isDark ? '#38bdf8' : '#0284c7';
     ctx.font = '11px sans-serif';
     const phaseBadge = isSingleInterface
         ? '单界面反射 (无双光束干涉)'
-        : hasRelativeHalfWave
-          ? '有相对半波损失 +λ/2 (r₁·r₂ < 0)'
-          : '无相对半波损失 (r₁·r₂ > 0，两界面同相变)';
-    ctx.fillText(phaseBadge, incidentX + 35, filmTop - 38);
+        : flags?.polarizationPhaseDiffers
+          ? `s/p 反射相位不同（s: ${flags.sHalfWave ? 'π' : '0'}，p: ${flags.pHalfWave ? 'π' : '0'}）`
+          : hasRelativeHalfWave
+            ? '有相对半波损失 +λ/2 (r₁·r₂ < 0)'
+            : '无相对半波损失 (r₁·r₂ > 0，两界面同相变)';
+    ctx.fillText(phaseBadge, 40, filmTop - rayLength - 10);
 
     // 等厚条纹 (按两界面真实 Fresnel Airy 反射率绘制)
     const stripeY = h * 0.7;
@@ -670,27 +662,27 @@ export function drawThinFilmScene(o: WaveOptSceneOptions) {
     ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
     ctx.fillText('等厚干涉条纹 (俯视 · Airy 反射率)', 40, stripeY - 10);
     const stripeW = w - 80;
-    const stripeH = 40;
-    const rMaxRef = Math.max(0.08, Math.pow((Math.abs(r1) + Math.abs(r2)) / (1 + Math.abs(r1 * r2)), 2));
+    const stripeH = Math.min(40, h * 0.1);
     for (let i = 0; i < stripeW; i += 2) {
         const t = Math.max(0, thickness + (i / stripeW - 0.5) * 300);
-        const Ri = evalR(t);
-        const I = clamp(Ri / rMaxRef, 0, 1);
-        const r = Math.floor(200 * I + 55);
-        const g = Math.floor(180 * I + 40);
-        const b = Math.floor(60 * I + 80);
+        const containsCenter = i <= stripeW / 2 && stripeW / 2 < i + 2;
+        const reflectance = containsCenter ? Rnorm : thicknessScan ? interpSeries(thicknessScan, t) : evalR(t);
+        const intensity = clamp(reflectance, 0, 1);
+        const r = Math.round(255 * intensity);
+        const g = Math.round(220 * intensity);
+        const b = Math.round(116 * intensity);
         ctx.fillStyle = `rgb(${r},${g},${b})`;
-        ctx.fillRect(40 + i, stripeY, 2, stripeH);
+        ctx.fillRect(40 + i, stripeY, Math.min(2, stripeW - i), stripeH);
     }
 
-    const formulaStr = hasRelativeHalfWave ? 'Δ=2nd·cosθ_t+λ/2' : 'Δ=2nd·cosθ_t';
-    drawSubtitle(
-        ctx,
-        `n=${nFilm.toFixed(2)} n_s=${nSub.toFixed(2)} d=${thickness}nm λ=${lambda}nm ${formulaStr}=${delta.toFixed(1)}nm R=${(Rnorm * 100).toFixed(2)}% (${verdict})`,
-        20,
-        h - 20,
-        isDark
-    );
+    const formulaStr = flags?.polarizationPhaseDiffers
+        ? 'Δ_prop=2nd·cosθ_t'
+        : hasRelativeHalfWave
+          ? 'Δ=2nd·cosθ_t+λ/2'
+          : 'Δ=2nd·cosθ_t';
+    drawSubtitle(ctx, `d=${thickness}nm · λ=${lambda}nm · θ=${thetaDeg}°`, 26, h - 42, isDark);
+    drawSubtitle(ctx, `${formulaStr}=${delta.toFixed(1)}nm`, 26, h - 26, isDark);
+    drawSubtitle(ctx, `R=${(Rnorm * 100).toFixed(2)}% (${verdict})`, 26, h - 10, isDark);
 }
 
 // ========== 7. 光的折射 (Snell 定律) ==========

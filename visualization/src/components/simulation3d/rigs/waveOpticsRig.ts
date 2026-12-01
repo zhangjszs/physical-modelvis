@@ -6,17 +6,36 @@
  * 3. diffraction-grating (衍射光栅)：锐利极窄的主极大明线光谱
  * 4. water-diffraction (水波槽衍射与干涉)：浅水水波槽 + 振动驱动头 + 障碍物狭缝 + 扩散圆形水波
  * 5. sound-interference (双声源相干叠加)：双相干扬声器 + 干涉极大极小声场节点
- * 6. thin-film (薄膜干涉)：劈尖薄膜 / 肥皂膜等厚水平干涉条纹
+ * 6. thin-film (薄膜干涉)：独立的薄膜反射光路与膜厚扫描
  */
 import * as THREE from 'three';
-import { SceneRig } from '../EquipmentStage';
-import { makeBox, makeCylinder, makeLine, makeTextSprite, updateTextSprite } from '../primitives';
-import { num } from './params';
+import { chartsOf } from 'physics-core';
+import { interpSeries } from '../../../rendering/renderingUtils';
+import type { SceneRig } from '../EquipmentStage';
+import {
+    makeBox,
+    makeCylinder,
+    makeLabelSprite,
+    makeLine,
+    makeTextPanelSprite,
+    makeTextSprite,
+    updateTextSprite
+} from '../primitives';
+import { num, setLabel, STAGE_CENTER_X } from './params';
 
 const WORLD_SCALE = 0.16;
 const INTERFERENCE_SLIT_Y = 0.065;
 const INTERFERENCE_HALF_SCREEN = 0.39;
 const INTERFERENCE_HALF_WINDOW_ORDERS = 2.5;
+
+/** 波动光学示意光束的波段颜色。 */
+function visibleLightColor(wavelength: number): number {
+    if (wavelength < 450) return 0x8b5cf6;
+    if (wavelength < 490) return 0x3b82f6;
+    if (wavelength < 560) return 0x22c55e;
+    if (wavelength < 590) return 0xeab308;
+    return 0xef4444;
+}
 
 interface WaveOpticsHandles {
     rootGroup: THREE.Group;
@@ -44,14 +63,6 @@ interface WaveOpticsHandles {
         filmShiftOrders: number;
         hasFilm: boolean;
         shiftY: number;
-    };
-    /** 薄膜干涉状态快照 (#182, 供 2D/3D 同源校验) */
-    thinFilmState?: {
-        Rnorm: number;
-        hasRelativeHalfWave: boolean;
-        isSingleInterface: boolean;
-        isConstructive: boolean;
-        isDestructive: boolean;
     };
 }
 
@@ -231,17 +242,7 @@ export const waveOpticsRig: SceneRig = {
         const mv = result?.diagnostics?.maxValues as Record<string, number> | undefined;
         const wavelength = num(params['wavelength'] ?? params['lambda'], 632.8); // nm
 
-        // 光源波长对应的可见光颜色
-        let lightColor = 0xef4444; // 632.8nm 红光
-        if (wavelength < 450)
-            lightColor = 0x8b5cf6; // 紫光
-        else if (wavelength < 490)
-            lightColor = 0x3b82f6; // 蓝光
-        else if (wavelength < 560)
-            lightColor = 0x22c55e; // 绿光
-        else if (wavelength < 590)
-            lightColor = 0xeab308; // 黄光
-        else lightColor = 0xef4444; // 红光
+        const lightColor = visibleLightColor(wavelength);
 
         h.rayLines.forEach(line => {
             (line.material as THREE.LineBasicMaterial).color.setHex(lightColor);
@@ -310,94 +311,8 @@ export const waveOpticsRig: SceneRig = {
             return;
         }
 
-        // #182 thin-film 薄膜干涉 (Fresnel 复振幅与相对半波损失) 专用消费引擎分支
-        const isThinFilm =
-            'refIndex' in params ||
-            'subsIndex' in params ||
-            (mv !== undefined && 'Rnorm' in mv && 'r1' in mv && 'r2' in mv);
-        if (isThinFilm) {
-            const flags = result?.diagnostics?.flags as
-                | {
-                      hasRelativeHalfWave?: boolean;
-                      isSingleInterface?: boolean;
-                      isConstructive?: boolean;
-                      isDestructive?: boolean;
-                  }
-                | undefined;
-            const nFilm = num(params['refIndex'] ?? mv?.n, 1.38);
-            const nSub = num(params['subsIndex'] ?? mv?.nSub, 1.5);
-            const thickness = num(params['thickness'] ?? mv?.d, 300);
-            const r1 = mv?.r1 ?? (1 - nFilm) / (1 + nFilm);
-            const r2 = mv?.r2 ?? (nFilm - nSub) / (nFilm + nSub);
-            const isSingleInterface = flags?.isSingleInterface ?? (Math.abs(r1) < 1e-12 || Math.abs(r2) < 1e-12);
-            const hasRelativeHalfWave = flags?.hasRelativeHalfWave ?? (!isSingleInterface && r1 * r2 < 0);
-            const cosT = mv?.cosT ?? 1;
-            const phiFallback = (4 * Math.PI * nFilm * thickness * cosT) / wavelength;
-            const c = Math.cos(phiFallback);
-            const rFallback =
-                (r1 * r1 + r2 * r2 + 2 * r1 * r2 * c) / Math.max(1e-12, 1 + r1 * r1 * r2 * r2 + 2 * r1 * r2 * c);
-            const Rnorm = THREE.MathUtils.clamp(mv?.Rnorm ?? rFallback, 0, 1);
-            const isConstructive = flags?.isConstructive ?? false;
-            const isDestructive = flags?.isDestructive ?? false;
-
-            h.wavelength = wavelength;
-            h.sceneType = 'thin-film';
-            h.filmSlab.visible = false;
-            h.interferenceState = undefined;
-            h.thinFilmState = {
-                Rnorm,
-                hasRelativeHalfWave,
-                isSingleInterface,
-                isConstructive,
-                isDestructive
-            };
-
-            const visualSpacing = 0.045;
-            const baseOpacity = THREE.MathUtils.clamp(0.25 + Rnorm * 2.5, 0.2, 0.95);
-            h.fringeGroup.children.forEach((child, idx) => {
-                const i = idx - 7;
-                const mesh = child as THREE.Mesh;
-                mesh.position.y = i * visualSpacing;
-                mesh.visible = true;
-                const mat = mesh.material as THREE.MeshBasicMaterial;
-                mat.color.setHex(lightColor);
-                mat.opacity = baseOpacity * (1 - Math.abs(i) * 0.05);
-            });
-
-            const phaseText = isSingleInterface
-                ? '单界面反射'
-                : hasRelativeHalfWave
-                  ? '有相对半波损失 (+λ/2)'
-                  : '无相对半波损失 (0)';
-            const verdict = isSingleInterface
-                ? '单界面反射'
-                : isConstructive
-                  ? '相长 (反射增强)'
-                  : isDestructive
-                    ? '相消 (增透减弱)'
-                    : '过渡态';
-            if (h.statusLabel) {
-                updateTextSprite(
-                    h.statusLabel,
-                    `薄膜干涉 (1→${nFilm.toFixed(2)}→${nSub.toFixed(2)}) | d=${thickness.toFixed(0)}nm | ${phaseText}`,
-                    '#0f172a',
-                    20
-                );
-            }
-            if (h.formulaLabel) {
-                updateTextSprite(
-                    h.formulaLabel,
-                    `Airy 反射率 R=${(Rnorm * 100).toFixed(2)}% | ${verdict} (r₁=${r1.toFixed(2)}, r₂=${r2.toFixed(2)})`,
-                    '#2563eb',
-                    19
-                );
-            }
-            return;
-        }
-
         h.filmSlab.visible = false;
         h.interferenceState = undefined;
-        h.thinFilmState = undefined;
         const slitWidth = num(params['slitWidth'] ?? params['slitDist'] ?? params['spacing'] ?? params['d'], 0.15); // mm
         const distance = num(params['distance'] ?? params['L'], 1.5); // m
 
@@ -464,4 +379,144 @@ export const waveOpticsRig: SceneRig = {
     getOrigin(_params) {
         return new THREE.Vector3(0, 0.65, 0);
     }
+};
+
+const FILM_SURFACE_Y = 0.55;
+const FILM_RAY_Z = 0.36;
+const FILM_BEAM_LENGTH = 0.88;
+const FILM_SCAN_HALF_SPAN_NM = 150;
+const FILM_SCAN_HALF_STRIPS = 7;
+
+interface ThinFilmHandles {
+    incident: THREE.Line<THREE.BufferGeometry, THREE.LineBasicMaterial>;
+    reflected: THREE.Line<THREE.BufferGeometry, THREE.LineBasicMaterial>;
+    strips: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[];
+    setupLabel: THREE.Sprite;
+    reflectionLabel: THREE.Sprite;
+}
+
+/** 复用光线顶点缓冲。箭尖指向光传播方向，正入射时也能辨别往返。 */
+function aimFilmRay(ray: ThinFilmHandles['incident'], start: THREE.Vector3, end: THREE.Vector3): void {
+    const tip = end.clone().lerp(start, 0.09);
+    const side = new THREE.Vector3(start.y - end.y, end.x - start.x, 0).normalize().multiplyScalar(0.035);
+    const points = [start, end, tip.clone().add(side), end, tip.sub(side)];
+    const positions = ray.geometry.getAttribute('position');
+    points.forEach(({ x, y, z }, i) => positions.setXYZ(i, x, y, z));
+    positions.needsUpdate = true;
+    ray.geometry.computeBoundingSphere();
+}
+
+/** 薄膜是静态光学实验，膜厚扫描与合成反射光共用同一份引擎结果。 */
+export const thinFilmRig: SceneRig = {
+    ownParticles: true,
+    framing: () => ({
+        position: [STAGE_CENTER_X + 2, 1.9, 4.1],
+        target: [STAGE_CENTER_X, 0.82, 0],
+        distance: 4.7
+    }),
+
+    buildEquipment(scene, params, result) {
+        const group = new THREE.Group();
+        group.position.x = STAGE_CENTER_X;
+
+        // 示意厚度放大，入射角以膜上表面法线为准。
+        const substrate = makeBox(2, 0.41, 0.7, 0x334155, 0.8, 0.1);
+        substrate.position.y = 0.205;
+        const film = makeBox(2, 0.14, 0.7, 0x155e75, 0.4, 0.2);
+        film.position.y = FILM_SURFACE_Y - 0.07;
+        const hit = new THREE.Vector3(0, FILM_SURFACE_Y, FILM_RAY_Z);
+        const normal = makeLine([hit, hit.clone().add(new THREE.Vector3(0, 0.94, 0))], 0x64748b, 0.6);
+        const incident = new THREE.Line(
+            new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(15), 3)),
+            new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, depthWrite: false })
+        );
+        incident.name = '入射光';
+        const reflected = new THREE.Line(incident.geometry.clone(), incident.material.clone());
+        reflected.name = '合成反射光';
+        reflected.renderOrder = 1;
+
+        const scan = new THREE.Group();
+        scan.name = '膜厚扫描';
+        scan.position.set(0, 0.22, FILM_RAY_Z);
+        const background = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.76, 0.18),
+            new THREE.MeshBasicMaterial({ color: 0x080c12 })
+        );
+        background.position.z = -0.004;
+        const strips = Array.from({ length: FILM_SCAN_HALF_STRIPS * 2 + 1 }, (_, i) => {
+            const strip = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.115, 0.16),
+                new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false })
+            );
+            strip.position.x = (i - FILM_SCAN_HALF_STRIPS) * 0.115;
+            return strip;
+        });
+        scan.add(...strips, background);
+        const scanLabel = makeTextPanelSprite(['膜厚扫描 · 中心为当前膜厚'], {
+            fontSize: 20,
+            worldHeight: 0.17,
+            padding: 6
+        });
+        scanLabel.position.set(0, 0.085, 0.5);
+        scanLabel.material.depthTest = false;
+
+        const setupLabel = makeLabelSprite('薄膜干涉', '#0f172a', 22, 0.11);
+        setupLabel.position.set(0, 1.8, FILM_RAY_Z);
+        const reflectionLabel = makeLabelSprite('等待仿真结果', '#2563eb', 22, 0.11);
+        reflectionLabel.name = '薄膜反射读数';
+        reflectionLabel.position.set(0, 1.58, FILM_RAY_Z);
+        group.add(substrate, film, normal, incident, reflected, scan, scanLabel, setupLabel, reflectionLabel);
+        scene.add(group);
+
+        const handles: ThinFilmHandles = { incident, reflected, strips, setupLabel, reflectionLabel };
+        this.updateEquipment(handles, params, result);
+        return { group, handles };
+    },
+
+    updateEquipment(handles, params, result) {
+        const { incident, reflected, strips, setupLabel, reflectionLabel } = handles as ThinFilmHandles;
+        const mv = result?.diagnostics.maxValues;
+        const flags = result?.diagnostics.flags;
+        const thetaDeg = num(mv?.thetaDeg ?? params.incAngle, 0);
+        const theta = THREE.MathUtils.degToRad(thetaDeg);
+        const thickness = num(mv?.d ?? params.thickness, 300);
+        const wavelength = num(mv?.lambda ?? params.wavelength, 550);
+        const hit = new THREE.Vector3(0, FILM_SURFACE_Y, FILM_RAY_Z);
+        const dx = FILM_BEAM_LENGTH * Math.sin(theta);
+        const dy = FILM_BEAM_LENGTH * Math.cos(theta);
+        aimFilmRay(incident, hit.clone().add(new THREE.Vector3(-dx, dy, 0)), hit);
+        aimFilmRay(reflected, hit, hit.clone().add(new THREE.Vector3(dx, dy, 0)));
+
+        const R = mv?.Rnorm;
+        const lightColor = visibleLightColor(wavelength);
+        reflected.visible = R !== undefined && R > 0;
+        reflected.material.color.setHex(lightColor);
+        reflected.material.opacity = R ?? 0;
+        const scan = result ? chartsOf(result, 'thin-film')?.thickness_scan : undefined;
+        strips.forEach((strip, i) => {
+            const offset = ((i - FILM_SCAN_HALF_STRIPS) / FILM_SCAN_HALF_STRIPS) * FILM_SCAN_HALF_SPAN_NM;
+            const sample = offset === 0 ? R : scan && interpSeries(scan, Math.max(0, thickness + offset));
+            strip.visible = sample !== undefined;
+            strip.material.color.setHex(lightColor);
+            strip.material.opacity = sample ?? 0;
+        });
+
+        const phase = flags?.isSingleInterface
+            ? '单界面反射'
+            : flags?.polarizationPhaseDiffers
+              ? `s 相位 ${flags.sHalfWave ? 'π' : '0'} · p 相位 ${flags.pHalfWave ? 'π' : '0'}`
+              : flags?.hasRelativeHalfWave
+                ? '有相对半波损失'
+                : '无相对半波损失';
+        const extremum = flags?.isConstructive ? ' · 相长' : flags?.isDestructive ? ' · 相消' : '';
+        setLabel(setupLabel, `薄膜干涉 · θ=${thetaDeg}° · d=${thickness} nm`);
+        setLabel(
+            reflectionLabel,
+            R === undefined ? '等待仿真结果' : `R=${(R * 100).toFixed(2)}% · ${phase}${extremum}`,
+            '#2563eb'
+        );
+    },
+
+    getVisualPosition: () => new THREE.Vector3(STAGE_CENTER_X, FILM_SURFACE_Y, FILM_RAY_Z),
+    getOrigin: () => new THREE.Vector3(STAGE_CENTER_X, FILM_SURFACE_Y, FILM_RAY_Z)
 };

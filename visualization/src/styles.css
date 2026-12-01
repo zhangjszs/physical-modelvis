@@ -2085,6 +2085,7 @@ body {
     transition: all 0.15s ease;
 }
 .stage-viewport {
+    container-type: inline-size;
     flex: 1;
     min-height: 0;
     /*
@@ -3123,6 +3124,13 @@ body {
     gap: 8px;
     pointer-events: all;
     z-index: 30;
+}
+
+/* 窄舞台中为可换行的视角预设留出上排，测量工具使用下一排。 */
+@container (max-width: 600px) {
+    .measurement-toolbar {
+        top: 64px;
+    }
 }
 
 .tool-btn {
