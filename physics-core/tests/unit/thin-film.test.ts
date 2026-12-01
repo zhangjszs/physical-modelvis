@@ -202,4 +202,31 @@ describe('E9: ThinFilmModel', () => {
             }
         }
     });
+    it('#182 斜入射时 s/p 相位分歧不沿用正入射相长相消标签', () => {
+        const solve = (thickness: number) =>
+            model.solve(
+                makeProblemPartial('thin-film', {
+                    thinFilm: { thickness, refIndex: 2.39, wavelength: 550, incidentAngle: 85, substrateIndex: 4 }
+                })
+            );
+        const thicker = solve(130);
+        const thinner = solve(60);
+        for (const result of [thinner, thicker]) {
+            const { flags, maxValues } = result.diagnostics;
+            expect(flags?.polarizationPhaseDiffers).toBe(true);
+            expect(flags?.isConstructive).toBe(false);
+            expect(flags?.isDestructive).toBe(false);
+            expect(maxValues.r1s! * maxValues.r2s!).toBeGreaterThan(0);
+            expect(maxValues.r1p! * maxValues.r2p!).toBeLessThan(0);
+            expect(maxValues.sPhaseShiftRad).toBe(0);
+            expect(maxValues.pPhaseShiftRad).toBe(Math.PI);
+            expect(maxValues.relativePhaseShiftRad).toBeUndefined();
+            expect(maxValues.Rnorm).toBeCloseTo((maxValues.Rs! + maxValues.Rp!) / 2, 12);
+            expect(result.explanation.summary).toContain('s/p 相长条件不同');
+            expect(result.explanation.summary).toContain('Δ_prop=');
+            expect(result.explanation.summary).not.toContain('m=');
+        }
+        expect(thinner.diagnostics.maxValues.Rnorm).toBeCloseTo(0.6541, 5);
+        expect(thicker.diagnostics.maxValues.Rnorm).toBeCloseTo(0.56959, 5);
+    });
 });

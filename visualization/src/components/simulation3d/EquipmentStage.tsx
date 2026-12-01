@@ -17,7 +17,7 @@ import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { useSimulationStore } from '../../store/simulationStore';
-import { findFrameIndex, getPlaybackDuration, interpolateFrame } from '../../utils/frameUtils';
+import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
 import { resolveStage3DBackground } from '../../utils/themeTokens';
 import {
     createEnvironment,
@@ -532,19 +532,14 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                 handles.controls.update();
                 if (animating || dirtyRef.current) {
                     dirtyRef.current = false;
-                    const idx = findFrameIndex(simulationResult.trajectories, now);
                     // 逐物体更新球位置 (多体场景: 每轨迹一个球)
                     // rig 自绘质点的场景 (ownParticles): 舞台不生成/更新默认球, 由 rig 自己消费引擎结果
                     let primaryBallPos: THREE.Vector3 | null = null;
                     let primaryVelocity: { x: number; y: number } | undefined;
                     if (!ownsParticles) {
                         for (let i = 0; i < handles.balls.length; i++) {
-                            const points = simulationResult.trajectories[i] ?? [];
-                            if (points.length === 0) continue;
-                            const p0 = points[idx];
-                            const p1 = points[Math.min(idx + 1, points.length - 1)];
-                            if (!p0 || !p1) continue;
-                            const frame = interpolateFrame(p0, p1, now);
+                            const frame = getFrame(simulationResult, now, i);
+                            if (!frame) continue;
                             let ballPos: THREE.Vector3;
                             try {
                                 ballPos = rig.getVisualPosition(frame.position, params, simulationResult);

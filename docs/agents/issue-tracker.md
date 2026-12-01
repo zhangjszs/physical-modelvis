@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+Use GitHub Issues for work that needs ongoing tracking. Search for an existing issue first. Use `gh` or the available GitHub connector within the task’s authorization. Follow [the collaboration workflow](../WORKFLOW.md) for dispatch, independent acceptance and closure.
 
 ## Conventions
 
@@ -27,7 +27,7 @@ GitHub shares one number space across issues and PRs, so a bare `#42` may be eit
 
 ## When a skill says "publish to the issue tracker"
 
-Create a GitHub issue.
+Create or update the relevant GitHub issue when the user has authorized publication.
 
 ## When a skill says "fetch the relevant ticket"
 

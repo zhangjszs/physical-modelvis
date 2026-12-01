@@ -3,10 +3,8 @@
 > 面向高中物理教学的交互式可视化仿真平台。采用双层解耦架构：零依赖 TypeScript 物理引擎（`physics-core`）+ React 18 / Three.js 3D / Canvas 2D 互动课堂工作台（`visualization`）。
 
 [![CI](https://github.com/zhangjszs/physical-modelvis/actions/workflows/ci.yml/badge.svg)](https://github.com/zhangjszs/physical-modelvis/actions/workflows/ci.yml)
-[![Deploy](https://github.com/zhangjszs/physical-modelvis/actions/workflows/deploy.yml/badge.svg)](https://zhangjszs.github.io/physical-modelvis/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://zhangjszs.github.io/physical-modelvis/)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-brightgreen.svg)](package.json)
 
 ---
 
@@ -17,7 +15,7 @@
 | **教材实验覆盖** | **176 个实验** | 覆盖人教版高中物理全套 6 册教材 / 27 章教学体系 |
 | **可视化场景** | **123 个场景** | 覆盖力学、电磁学、热学、光学、近代物理五大板块 |
 | **物理仿真模型** | **113 个模型** | 自研核心库，解析解为主，电磁复合场采用 Boris 数值积分 |
-| **自动化测试** | **全量通过** | core 1237 / viz 2048 / 总计 3285 <!-- test-count --> |
+| **自动化测试** | **全量通过** | core 1240 / viz 2061 / 总计 3301 <!-- test-count --> |
 | **首屏加载体积** | **≤ 70 kB gzip** | 生产入口 chunks 深度精简，路由与 3D 实验器材按需懒加载 |
 
 ---
@@ -149,7 +147,7 @@ physical_modelvis/
 
 ### 前置环境
 
-- **Node.js**：`>= 20.0.0`（CI 环境基于 Node 24 验证）
+- 使用与 CI 一致的 Node.js 版本，见 [mise.toml](mise.toml)。
 - **包管理器**：`npm`（采用 npm workspaces 集中管理依赖）
 
 ### 安装与构建
@@ -160,7 +158,7 @@ git clone https://github.com/zhangjszs/physical-modelvis.git
 cd physical-modelvis
 
 # 2. 一键安装全项目依赖 (根目录 + physics-core + visualization)
-npm install
+npm ci
 
 # 3. 编译物理引擎产物 (前端通过 file:../physics-core 引用其 dist 产物)
 npm run build:core
@@ -175,7 +173,7 @@ cd visualization
 npm run dev
 ```
 
-启动后在浏览器中打开：`http://localhost:5173`。
+启动后在浏览器中打开 `http://localhost:3000/`。
 
 *(可选)* 启动 AI 拍照解题代理后端：
 
@@ -191,8 +189,8 @@ npm run server:dev
 
 | 操作 | 命令 | 说明 |
 | :--- | :--- | :--- |
-| **本地全量门禁** | `npm run precheck` | 运行构建 $\rightarrow$ 类型检查 $\rightarrow$ 代码规范 $\rightarrow$ 测试 $\rightarrow$ 体积检查 $\rightarrow$ 物理自检 |
-| **运行所有测试** | `npm test` | 并行执行 `physics-core` 与 `visualization` 全量单元测试 |
+| **本地全量门禁** | `npm run precheck` | Husky 推送门禁使用的检查入口，步骤见 [package.json](package.json) |
+| **运行所有测试** | `npm test` | 依次执行 `physics-core` 与 `visualization` 测试 |
 | **TypeScript 检查** | `npm run typecheck` | 执行前后端及 OCR 代理的完整静态类型检查 |
 | **11 层物理自检** | `npm run selfcheck` | 验证物理守恒律、数值无 NaN/Inf、模型参数范围与渲染源单一性 |
 | **代码格式检查** | `npm run format:check` | 校验全库代码是否符合 Prettier 规范 |
@@ -207,29 +205,14 @@ npm run server:dev
 <!-- test-count -->
 
 ```
-physics-core:   1237 tests passed (130 files)
-visualization:  2048 tests passed (83 files)
-Total:          3285 tests passed
+physics-core:   1240 tests passed (130 files)
+visualization:  2061 tests passed (85 files)
+Total:          3301 tests passed
 ```
 
-### CI 流水线守卫矩阵（9 道防御环节）
+### CI 与部署
 
-每次 Push 或 Pull Request 均须在 GitHub Actions CI 流水线上依次通过以下自动化关卡：
-
-1. **TypeScript 严格类型检查**：跨模块验证引擎与前端类型系统（含 OCR 服务），无类型隐式降级；
-2. **ESLint 静态代码分析**：基于 `@typescript-eslint/recommended` 规范，杜绝冗余引用与逻辑隐患；
-3. **Prettier 格式规范验证**：统一代码排版风格；
-4. **测试断言空转扫描**：执行 `sweep-swallowed-assertions.mjs`，确保测试用例不存在吞没异常或伪绿灯现象；
-5. **双引擎单元测试**：运行 2963 项单元测试与 L1 解析解差分测试；
-6. **文档与测试数量单一真源校验**：自动核验 `README.md` 与 `docs/plan.md` 中的测试统计数值；
-7. **11 层物理与契约自检（Self-Check）**：
-   - **L0–L6**：模型基类规范、唯一性注册、参数与求解器映射；
-   - **L8**：Boris 算法在多维电磁场中的积分收敛性与数值正确性；
-   - **L9**：跨场景参数扰动与边界鲁棒性扫描（全量场景 `solveProblem` 零 `NaN` / 零 `Infinity`）；
-   - **L10**：计算输出完整性检查；
-   - **L11**：渲染层物理常量单一真源契约审计；
-8. **首屏包体积门禁**：构建产物入口 chunks gzip 严格限制在 $\le 70\text{ kB}$，防范依赖膨胀；
-9. **4 组 Playwright Headless 浏览器探针**：在生产构建 Preview 环境下执行首帧性能、双视口遮挡、Portal 主题继承与导学流程冒烟测试。
+[CI](.github/workflows/ci.yml) 检查推送和 PR 到 `main` 的提交，包含 [11 层物理自检](docs/self-check-loop.md)、包体积及发布 dry-run 门禁，并在生产预览中运行 Playwright 浏览器探针。`main` 推送的 CI 通过后，Pages 使用同次运行的前端构建产物发布。各阶段可在同一 CI 运行中查看。
 
 ---
 
@@ -259,7 +242,7 @@ Total:          3285 tests passed
 - 🛠 **物理仿真开发指南**：[docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md)
 - 📌 **版本更新记录**：[CHANGELOG.md](CHANGELOG.md)
 
-欢迎提交 Issue 与 Pull Request。提交 PR 前请在本地运行 `npm run precheck`，确保所有门禁全绿。
+提交改动和报告需跟踪的问题前，请查阅[贡献指南](CONTRIBUTING.md)。主干交付与 PR 的适用条件见[研发工作流](docs/WORKFLOW.md)。
 
 ---
 
