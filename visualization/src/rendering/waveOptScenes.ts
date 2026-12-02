@@ -358,27 +358,35 @@ export function drawDopplerScene(o: WaveOptSceneOptions) {
     clearScene(ctx, w, h, isDark);
     drawTitle(ctx, '多普勒效应', w, isDark, { size: 20, y: 32 });
 
-    const vSource = params.sourceSpeed ?? 50;
-    const vWave = params.waveSpeed ?? 340;
-    const f0 = params.frequency ?? 1;
+    const mv = simulationResult?.diagnostics?.maxValues as Record<string, number> | undefined;
+    const vSource = mv?.vs ?? params.sourceSpeed ?? 30;
+    const vWave = Math.max(1, mv?.v ?? params.soundSpeed ?? params.waveSpeed ?? 340);
+    const f0 = Math.max(1, mv?.f0 ?? params.sourceFreq ?? params.frequency ?? 500);
     // 前 (θ=0°) / 后 (θ=180°) 观察者读数消费引擎 (#62): 从 fprime_vs_theta 扫描曲线插值,
-    // 与场景 dirAngle 参数无关地给出两个方向的确定值; 波前圆推进为装饰示意 (引擎无逐时波前输出)。
-    // 无引擎结果回退同式自算 f' = f·v/(v ∓ v_s) (即引擎公式取 cosθ=±1)。
+    // 与场景 dirAngle 参数无关地给出两个方向的确定值; 无引擎结果回退同式自算 f' = f·v/(v ∓ v_s)。
     const thetaScan = simulationResult ? chartsOf(simulationResult, 'doppler')?.fprime_vs_theta : undefined;
     const maxRadius = Math.max(w, h);
-    const cx = ((vSource * t) % (w + 200)) - 100;
+    const visScale = 0.45;
+    const travelSpan = Math.max(120, w - 200);
+    const cx = 100 + ((vSource * visScale * t) % travelSpan);
     const cy = h / 2;
 
-    // 多个波前圆
-    const period = 1 / f0;
+    // 多个波前圆：发射节奏随 sourceFreq 单调变化，波前半径与发射点位移严格保持 v_s / v_wave 马赫比
+    const visFreq = 1.2 * Math.sqrt(f0 / 500);
+    const visPeriod = 1 / visFreq;
     const numWaves = 8;
+    const tVis = t + visPeriod * 3;
+    const latestIdx = Math.floor(tVis / visPeriod);
     for (let n = 0; n < numWaves; n++) {
-        const tEmit = t - n * period;
+        const tEmit = (latestIdx - n) * visPeriod;
         if (tEmit < 0) continue;
-        const r = vWave * tEmit * 0.5;
+        const age = tVis - tEmit;
+        const r = vWave * age * visScale;
         if (r <= 0 || r > maxRadius) continue;
-        const emitX = ((vSource * tEmit) % (w + 200)) - 100;
-        ctx.strokeStyle = isDark ? `rgba(56,189,248,${1 - n * 0.12})` : `rgba(2,132,199,${1 - n * 0.12})`;
+        const emitX = cx - vSource * visScale * age;
+        ctx.strokeStyle = isDark
+            ? `rgba(56,189,248,${Math.max(0.15, 1 - n * 0.11)})`
+            : `rgba(2,132,199,${Math.max(0.15, 1 - n * 0.11)})`;
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(emitX, cy, r, 0, 2 * Math.PI);
@@ -408,14 +416,20 @@ export function drawDopplerScene(o: WaveOptSceneOptions) {
         ctx.fill();
         const dir = obs.x > cx ? 1 : -1;
         const engF = interpSeries(thetaScan, dir === 1 ? 0 : 180);
-        const fObs = Number.isFinite(engF) ? engF : (f0 * vWave) / (vWave - dir * vSource);
+        const fObs = Number.isFinite(engF) ? engF : (f0 * vWave) / Math.max(1e-6, vWave - dir * vSource);
         ctx.fillStyle = isDark ? '#f1f5f9' : '#1e293b';
         ctx.font = '12px sans-serif';
-        ctx.fillText(`${obs.label}: f'=${fObs.toFixed(2)}`, obs.x - 30, cy + 24);
+        ctx.fillText(`${obs.label}: f'=${fObs.toFixed(2)} Hz`, obs.x - 42, cy + 24);
     }
 
     // HUD
-    drawSubtitle(ctx, `f₀=${f0}Hz v_s=${vSource}m/s v=${vWave}m/s 蓝移(前) f'>f₀ / 红移(后) f'<f₀`, 20, h - 20, isDark);
+    drawSubtitle(
+        ctx,
+        `f₀=${f0.toFixed(0)}Hz v_s=${vSource.toFixed(0)}m/s v=${vWave.toFixed(0)}m/s 蓝移(前) f'>f₀ / 红移(后) f'<f₀`,
+        20,
+        h - 20,
+        isDark
+    );
 }
 
 // ========== 4. 双缝干涉 ==========
