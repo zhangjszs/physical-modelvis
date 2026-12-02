@@ -415,7 +415,7 @@ export function drawDopplerScene(o: WaveOptSceneOptions) {
         ctx.arc(obs.x, cy, 6, 0, 2 * Math.PI);
         ctx.fill();
         const dir = obs.x > cx ? 1 : -1;
-        const engF = interpSeries(thetaScan, dir === 1 ? 0 : 180);
+        const engF = thetaScan ? interpSeries(thetaScan, dir === 1 ? 0 : 180) : Number.NaN;
         const fObs = Number.isFinite(engF) ? engF : (f0 * vWave) / Math.max(1e-6, vWave - dir * vSource);
         ctx.fillStyle = isDark ? '#f1f5f9' : '#1e293b';
         ctx.font = '12px sans-serif';
