@@ -8,6 +8,7 @@ import { dopplerRig } from '../dopplerRig';
 import { opticsRig } from '../opticsRig';
 import { polarizationRig } from '../polarizationRig';
 import { thinFilmRig, waveOpticsRig } from '../waveOpticsRig';
+import { waterDiffractionRig } from '../waterDiffractionRig';
 import { soundInterferenceRig } from '../soundInterferenceRig';
 import { vibrationRig } from '../vibrationRig';
 import { collisionRig } from '../collisionRig';
@@ -24,7 +25,7 @@ export default {
     'polarization-malus': polarizationRig,
     hologram: opticsRig,
     interference: waveOpticsRig,
-    'water-diffraction': waveOpticsRig,
+    'water-diffraction': waterDiffractionRig,
     'sound-interference': soundInterferenceRig,
     'single-slit': waveOpticsRig,
     'diffraction-grating': waveOpticsRig,
