@@ -5,6 +5,8 @@
  * 悬线随动与小角度简谐摆动、相位差与周期比 T₁/T₂ = √(L₁/L₂) 实时对比 HUD。
  */
 import * as THREE from 'three';
+import { chartsOf, PHYSICS_CONSTANTS } from 'physics-core';
+import { interpSeries } from '../../../rendering/renderingUtils';
 import { SceneRig } from '../EquipmentStage';
 import { makeBox, makeCylinder, makeSphere, makeTextSprite, updateTextSprite } from '../primitives';
 import { num } from './params';
@@ -27,13 +29,17 @@ interface DoublePendulumHandles {
     angle2: number;
     phaseDiff: number;
     g: number;
+    T1: number;
+    T2: number;
+    omega1: number;
+    omega2: number;
 }
 
 export const doublePendulumRig: SceneRig = {
     worldScale: WORLD_SCALE,
     clampToGround: true,
 
-    buildEquipment(scene, params) {
+    buildEquipment(scene, params, result) {
         const group = new THREE.Group();
 
         // 1. 龙门式实验吊架 (高 2.4m, 跨度 2.2m)
@@ -127,21 +133,27 @@ export const doublePendulumRig: SceneRig = {
             angle1: 10,
             angle2: 10,
             phaseDiff: 0,
-            g: 9.8
+            g: PHYSICS_CONSTANTS.g.value,
+            T1: 2.0,
+            T2: 1.4,
+            omega1: 3.13,
+            omega2: 4.43
         };
 
-        this.updateEquipment(handles, params);
+        this.updateEquipment(handles, params, result);
         return { group, handles };
     },
 
-    updateEquipment(handles, params) {
+    updateEquipment(handles, params, result) {
         const h = handles as DoublePendulumHandles;
-        const length1 = num(params['length1'], 1.0);
-        const length2 = num(params['length2'], 0.5);
+        const mv = result?.diagnostics?.maxValues as Record<string, number> | undefined;
+        const length1 = Math.max(0.05, num(params['length1'], 1.0));
+        const length2 = Math.max(0.05, num(params['length2'], 0.5));
         const angle1 = num(params['angle1'], 10);
         const angle2 = num(params['angle2'], 10);
         const phaseDiff = num(params['phaseDiff'], 0);
-        const g = num(params['g'], 9.8);
+        // 场景参数名为 gravity，兼容旧别名 g
+        const g = Math.max(0.1, num(params['gravity'] ?? params['g'], PHYSICS_CONSTANTS.g.value));
 
         h.length1 = length1;
         h.length2 = length2;
@@ -166,21 +178,40 @@ export const doublePendulumRig: SceneRig = {
         s2Pos.setXYZ(1, 0, -visL2, 0);
         s2Pos.needsUpdate = true;
 
-        // 周期计算
-        const T1 = 2 * Math.PI * Math.sqrt(length1 / g);
-        const T2 = 2 * Math.PI * Math.sqrt(length2 / g);
+        // 优先消费引擎周期与角频率，无结果时按 T = 2π√(L/g) 兜底
+        const omega1 = mv?.omega1 ?? Math.sqrt(g / length1);
+        const omega2 = mv?.omega2 ?? Math.sqrt(g / length2);
+        const T1 = mv?.T1 ?? (2 * Math.PI) / omega1;
+        const T2 = mv?.T2 ?? (2 * Math.PI) / omega2;
+        h.omega1 = omega1;
+        h.omega2 = omega2;
+        h.T1 = T1;
+        h.T2 = T2;
+
+        // 初始姿态同步
+        const c = result ? chartsOf(result, 'double-pendulum') : undefined;
+        const th1Deg0 = interpSeries(c?.theta_t, 0);
+        const th2Deg0 = interpSeries(c?.y_t, 0);
+        h.pendGroup1.rotation.z =
+            th1Deg0 !== undefined && Number.isFinite(th1Deg0)
+                ? THREE.MathUtils.degToRad(th1Deg0)
+                : THREE.MathUtils.degToRad(angle1);
+        h.pendGroup2.rotation.z =
+            th2Deg0 !== undefined && Number.isFinite(th2Deg0)
+                ? THREE.MathUtils.degToRad(th2Deg0)
+                : THREE.MathUtils.degToRad(angle2) * Math.cos(THREE.MathUtils.degToRad(phaseDiff));
 
         if (h.statusLabel) {
             updateTextSprite(
                 h.statusLabel,
-                `双单摆对比：摆1 (L₁=${length1.toFixed(2)}m) vs 摆2 (L₂=${length2.toFixed(2)}m)`,
+                `双单摆对比：摆1 (L₁=${length1.toFixed(2)}m) vs 摆2 (L₂=${length2.toFixed(2)}m) | g=${g.toFixed(1)}m/s²`,
                 '#0f172a',
-                22
+                21
             );
         }
 
         if (h.dataLabel) {
-            const ratio = (T1 / T2).toFixed(2);
+            const ratio = (mv?.periodRatio ?? T1 / T2).toFixed(2);
             updateTextSprite(
                 h.dataLabel,
                 `周期 T₁=${T1.toFixed(2)}s | 周期 T₂=${T2.toFixed(2)}s | 周期比 T₁/T₂ = ${ratio} (符合 √(L₁/L₂))`,
@@ -194,21 +225,29 @@ export const doublePendulumRig: SceneRig = {
         const h = handles as DoublePendulumHandles;
         if (!h.pendGroup1 || !h.pendGroup2) return;
 
-        const { time } = ctx;
-        const g = h.g;
-        const omega1 = Math.sqrt(g / Math.max(0.05, h.length1));
-        const omega2 = Math.sqrt(g / Math.max(0.05, h.length2));
+        const { time, result } = ctx;
+        const c = result ? chartsOf(result, 'double-pendulum') : undefined;
+        const engTh1Deg = interpSeries(c?.theta_t, time);
+        const engTh2Deg = interpSeries(c?.y_t, time);
 
-        const rad1 = (h.angle1 * Math.PI) / 180;
-        const rad2 = (h.angle2 * Math.PI) / 180;
-        const phi = (h.phaseDiff * Math.PI) / 180;
+        if (
+            engTh1Deg !== undefined &&
+            engTh2Deg !== undefined &&
+            Number.isFinite(engTh1Deg) &&
+            Number.isFinite(engTh2Deg)
+        ) {
+            h.pendGroup1.rotation.z = THREE.MathUtils.degToRad(engTh1Deg);
+            h.pendGroup2.rotation.z = THREE.MathUtils.degToRad(engTh2Deg);
+            return;
+        }
 
-        // 简谐摆动：θ(t) = θ₀ * cos(ωt + φ)
-        const theta1 = rad1 * Math.cos(omega1 * time);
-        const theta2 = rad2 * Math.cos(omega2 * time + phi);
+        const rad1 = THREE.MathUtils.degToRad(h.angle1);
+        const rad2 = THREE.MathUtils.degToRad(h.angle2);
+        const phi = THREE.MathUtils.degToRad(h.phaseDiff);
 
-        h.pendGroup1.rotation.z = theta1;
-        h.pendGroup2.rotation.z = theta2;
+        // 无引擎结果兜底：θ(t) = θ₀ * cos(ωt + φ)
+        h.pendGroup1.rotation.z = rad1 * Math.cos(h.omega1 * time);
+        h.pendGroup2.rotation.z = rad2 * Math.cos(h.omega2 * time + phi);
     },
 
     getVisualPosition(pos, _params) {
