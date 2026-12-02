@@ -3,6 +3,7 @@ import { useSimulationStore } from '../store/simulationStore';
 import { OCRPanel } from '../components/ocr/OCRPanel';
 import { GuidancePanel } from '../components/guidance/GuidancePanel';
 import { PanelSection } from '../components/common/PanelSection';
+import { connectPhysVisLabOS, isLabOSEmbed } from '../integrations/lab-os.mjs';
 
 // WorkbenchScene 静态导入会把整条 2D 渲染链 + physics-core 求解器拖进首屏
 // (SimulationCanvas / rendering / runSceneSimulation ≈ 300+ kB), 用 lazy 隔离;
@@ -15,7 +16,26 @@ const LazyCompositionLab = lazy(() =>
     import('../components/composition/CompositionLab').then(m => ({ default: m.CompositionLab }))
 );
 
+// Suspense 完成挂载且场景配置就绪后才发送 APP_READY；不控制仿真时间轴。
+function LabOSBridge() {
+    const initialized = useSimulationStore(s => s.scenes.length > 0);
+    useEffect(() => {
+        if (!initialized) return;
+        const bridge = connectPhysVisLabOS({
+            onTheme: theme => {
+                const state = useSimulationStore.getState();
+                if (state.theme !== theme) state.toggleTheme();
+            }
+        });
+        if (!bridge.connected) return;
+        bridge.ready();
+        return () => bridge.dispose();
+    }, [initialized]);
+    return null;
+}
+
 export function App() {
+    const embedded = isLabOSEmbed();
     const errorMessage = useSimulationStore(s => s.errorMessage);
     const theme = useSimulationStore(s => s.theme);
     const appMode = useSimulationStore(s => s.appMode);
@@ -53,7 +73,7 @@ export function App() {
                     >
                         {appMode === 'composition-lab' ? '📚 教材实验' : '🧪 组合实验台'}
                     </button>
-                    <OCRPanel />
+                    {!embedded && <OCRPanel />}
                     <GuidancePanel />
                     <button className="btn btn-sm" onClick={toggleTheme}>
                         {theme === 'dark' ? '☀ 浅色' : '🌙 深色'}
@@ -87,6 +107,7 @@ export function App() {
                     ) : (
                         <LazyWorkbenchScene />
                     )}
+                    {embedded && <LabOSBridge />}
                 </Suspense>
             </main>
 

@@ -54,6 +54,9 @@ jobs:
         run: npm test
         working-directory: visualization
 
+      - name: Lab OS Bridge v1 独立单元测试
+        run: npm run test:bridge
+
       - name: 测试数与文档一致性校验
         run: node scripts/count-tests.mjs --check --from-report
 
@@ -191,6 +194,13 @@ jobs:
           name: visualization-dist
           path: visualization/dist
           retention-days: 7
+
+      # Pages 子路径产物已上传；根路径验证不覆盖已上传产物。
+      - name: 独立静态托管根路径构建与响应头检查
+        run: |
+          env -u VITE_BASE_PATH npm run build:viz
+          cmp visualization/public/_headers visualization/dist/_headers
+          grep -F 'src="/assets/' visualization/dist/index.html
 
   deploy:
     # Only publish the exact artifact that passed all CI gates on main.
