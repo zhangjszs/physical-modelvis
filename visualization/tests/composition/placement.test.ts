@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SOURCE_DEFAULTS } from '../../src/store/compositionStore';
 import {
+    alignDrop,
     autoSlot,
     footprintOf,
     sourceAt,
@@ -40,4 +41,20 @@ describe('composition placement', () => {
             others.push(sourceAt(charge, p));
         }
     });
+});
+
+it('rejects positive-volume overlap of plates even when neither center is inside the other', () => {
+    const plate = SOURCE_DEFAULTS['charged-plate'].source;
+    expect(validateDrop(sourceAt(plate, { x: 0.6, y: 0, z: 0.4 }), [plate]).level).toBe('invalid');
+    expect(validateDrop(sourceAt(plate, { x: 1, y: 0, z: 0.4 }), [plate]).level).toBe('valid');
+    expect(validateDrop(sourceAt(plate, { x: 0, y: 0.03, z: 0.4 }), [plate]).level).toBe('warning');
+});
+
+it('snaps a nearby axis when safe, but never collapses distinct charges', () => {
+    const a = sourceAt(charge, { x: 0.15, y: 0.05, z: 0.15 });
+    const alignment = alignDrop(a, [charge]);
+    expect(alignment.drop.position).toEqual({ x: 0.15, y: 0, z: 0.15 });
+    expect(alignment.guides).toEqual([{ axis: 'y', coordinate: 0 }]);
+    const close = sourceAt(charge, { x: 0.05, y: 0, z: 0.15 });
+    expect(alignDrop(close, [charge]).drop.position).toEqual(sourcePosition(close));
 });

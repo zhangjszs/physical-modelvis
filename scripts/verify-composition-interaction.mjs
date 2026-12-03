@@ -238,6 +238,60 @@ async function verifyControlledPlacement(page, canvas) {
     const height = page.getByRole('spinbutton', { name: '高度 z (m)' });
     await height.fill('0.5');
     assert.equal(await height.inputValue(), '0.5', 'B-6 height input');
+    const raised = project(0.3, -0.2, 0.5);
+    await page.waitForFunction(
+        ({ raised, board }) => {
+            const label = document.querySelector('.composition-selection-badge');
+            return (
+                label &&
+                Math.hypot(
+                    parseFloat(label.style.left) + board.x - raised.x,
+                    parseFloat(label.style.top) + board.y - raised.y
+                ) <= 6
+            );
+        },
+        { raised, board }
+    );
+    await page.mouse.move(raised.x, raised.y);
+    await page.mouse.down();
+    await page.keyboard.down('Shift');
+    await page.mouse.move(raised.x, raised.y - 55, { steps: 6 });
+    await page.mouse.up();
+    await page.keyboard.up('Shift');
+    assert.ok(Number(await height.inputValue()) > 0.5, 'B-6 Shift drag commits model height');
+    await page.getByRole('button', { name: '撤销', exact: true }).click();
+    assert.equal(await height.inputValue(), '0.5', 'height is one undo step');
+    await page.waitForFunction(
+        ({ raised, board }) => {
+            const label = document.querySelector('.composition-selection-badge');
+            return (
+                label &&
+                Math.hypot(
+                    parseFloat(label.style.left) + board.x - raised.x,
+                    parseFloat(label.style.top) + board.y - raised.y
+                ) <= 6
+            );
+        },
+        { raised, board }
+    );
+    await page.mouse.move(raised.x, raised.y);
+    await page.mouse.down();
+    await page.mouse.move(raised.x + 60, raised.y, { steps: 4 });
+    await page.mouse.move(board.x + board.width + 12, raised.y);
+    await page.mouse.up();
+    await page.waitForFunction(
+        ({ raised, board }) => {
+            const label = document.querySelector('.composition-selection-badge');
+            return (
+                label &&
+                Math.hypot(
+                    parseFloat(label.style.left) + board.x - raised.x,
+                    parseFloat(label.style.top) + board.y - raised.y
+                ) <= 6
+            );
+        },
+        { raised, board }
+    );
     await page.keyboard.press('Escape');
     await clear();
     await palette('带电平板').click();
@@ -317,6 +371,8 @@ async function runProbe() {
     const browser = await chromium.launch(launchOpts);
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
+    // Font CDN latency/availability is unrelated to the scene and software-WebGL timing.
+    await page.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
 
     const consoleErrors = [];
     page.on('console', msg => {
@@ -587,12 +643,33 @@ async function runProbe() {
             await seekTimelineTo(page, 0.15);
             return await page.evaluate(async winMs => {
                 const sliderEl = document.querySelector('.timeline-slider');
+                // The player caps long frames at 50ms; reproduce only that elapsed-time budget,
+                // without modifying playback, the actual UI observations, or the 4:1 threshold.
+                let frameTime,
+                    availableMs = 0,
+                    counter = 0,
+                    droppedFrames = 0;
+                const track = ts => {
+                    if (frameTime !== undefined) {
+                        const delta = ts - frameTime;
+                        availableMs += Math.min(delta, 50);
+                        if (delta > 50) droppedFrames++;
+                    }
+                    frameTime = ts;
+                    counter = requestAnimationFrame(track);
+                };
+                counter = requestAnimationFrame(track);
                 const waitTick = () =>
                     new Promise(res => {
                         const initial = sliderEl.value;
                         const poll = () => {
                             if (sliderEl.value !== initial) {
-                                res({ simTime: parseFloat(sliderEl.value), wallTime: window.performance.now() });
+                                res({
+                                    simTime: parseFloat(sliderEl.value),
+                                    wallTime: window.performance.now(),
+                                    availableMs,
+                                    droppedFrames
+                                });
                             } else {
                                 requestAnimationFrame(poll);
                             }
@@ -604,13 +681,17 @@ async function runProbe() {
                 const start = await waitTick();
                 await new Promise(r => setTimeout(r, winMs));
                 const end = await waitTick();
+                window.cancelAnimationFrame(counter);
                 const wallMsActual = end.wallTime - start.wallTime;
+                const frameMs = end.availableMs - start.availableMs;
                 const simAdvance = end.simTime - start.simTime;
-                const rate = simAdvance / (wallMsActual / 1000);
+                const rate = simAdvance / (frameMs / 1000);
                 return {
                     tStart: start.simTime,
                     tEnd: end.simTime,
                     wallMs: wallMsActual,
+                    frameMs,
+                    droppedFrames: end.droppedFrames - start.droppedFrames,
                     simAdvance,
                     rate
                 };
@@ -632,7 +713,7 @@ async function runProbe() {
         console.log(
             `✓ 倍速切换生效（0.5x / 2x）：非零窗口 ~600ms 实测 0.5x 推进 ${adv05.simAdvance.toFixed(3)}s (${adv05.tStart.toFixed(2)}s→${adv05.tEnd.toFixed(2)}s, 墙钟 ${adv05.wallMs.toFixed(0)}ms)，` +
                 `2x 推进 ${adv20.simAdvance.toFixed(3)}s (${adv20.tStart.toFixed(2)}s→${adv20.tEnd.toFixed(2)}s, 墙钟 ${adv20.wallMs.toFixed(0)}ms)，` +
-                `推进量比 ${advanceRatio.toFixed(2)}:1，速率比 ${rateRatio.toFixed(2)}:1 (理论 4:1)`
+                `推进量比 ${advanceRatio.toFixed(2)}:1，有效帧时间速率比 ${rateRatio.toFixed(2)}:1 (理论 4:1；截断长帧 ${adv05.droppedFrames}/${adv20.droppedFrames})`
         );
 
         // 9. 进度滑块跳帧与不同轨迹位置真实 RGBA 画布变化验证 (#151)

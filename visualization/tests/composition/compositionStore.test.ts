@@ -449,3 +449,14 @@ describe('structural placement history', () => {
         expect(store().redoStack).toEqual([]);
     });
 });
+
+it('does not let redo overwrite a new particle edit', () => {
+    const store = useCompositionStore.getState;
+    store().resetLab();
+    store().addSource('point-charge');
+    store().undo();
+    store().setParticle({ mass: 1e-7 });
+    store().redo();
+    expect(store().sources).toHaveLength(0);
+    expect(store().particle.mass).toBe(1e-7);
+});

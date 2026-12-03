@@ -21,7 +21,7 @@ import { makeArrow, makeLine, disposeObject } from '../simulation3d/primitives';
 import { applyShadowQuality } from '../simulation3d/shadowQuality';
 import { physicsToWorld, worldToPhysics, snapVector } from '../../utils/compositionCoords';
 import { syncStageTrajectoryResult } from './stageTrajectory';
-import { sourceAt, sourcePosition, validateDrop } from './placement';
+import { alignDrop, sourceAt, sourcePosition } from './placement';
 
 /**
  * CompositionStage — 组合实验台的 3D 交互舞台 (L4) + 场线渲染 (L5)。
@@ -321,7 +321,18 @@ export function CompositionStage({
             dirtyRef.current = true;
         };
         reconcile();
-        const unsubscribeStore = useCompositionStore.subscribe(reconcile);
+        const unsubscribeStore = useCompositionStore.subscribe((state, prev) => {
+            reconcile();
+            if (
+                state.sources.length === prev.sources.length + 1 &&
+                state.selectedId &&
+                !prev.sources.some(p => p.id === state.selectedId) &&
+                typeof badge.animate === 'function' &&
+                !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+            ) {
+                badge.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 220 });
+            }
+        });
 
         // --- 轨迹重建 ---
         let trajectory: TrajectoryPoint3D[] = [];
@@ -453,7 +464,8 @@ export function CompositionStage({
 
         const sourceAtScreenPoint = (event: PointerEvent): PickCandidate[] => {
             const stack = raycastPickStack();
-            if (stack.length || event.pointerType !== 'touch') return stack;
+            if (stack.length) return stack;
+            const tolerance = event.pointerType === 'touch' ? 24 : 12;
             const rect = renderer.domElement.getBoundingClientRect();
             const sources = useCompositionStore.getState().sources;
             let nearest: PickCandidate | undefined;
@@ -465,7 +477,7 @@ export function CompositionStage({
                     rect.left + ((p.x + 1) * rect.width) / 2 - event.clientX,
                     rect.top + ((1 - p.y) * rect.height) / 2 - event.clientY
                 );
-                if (p.z >= -1 && p.z <= 1 && distance <= 24 && (!nearest || distance < nearest.distance)) {
+                if (p.z >= -1 && p.z <= 1 && distance <= tolerance && (!nearest || distance < nearest.distance)) {
                     nearest = { id: placed.id, kind: placed.source.kind, insertionIndex, isContainer: false, distance };
                 }
             });
@@ -615,6 +627,46 @@ export function CompositionStage({
             }
         };
 
+        const inCanvas = (event: PointerEvent) => {
+            const rect = renderer.domElement.getBoundingClientRect();
+            return (
+                event.clientX >= rect.left &&
+                event.clientX < rect.right &&
+                event.clientY >= rect.top &&
+                event.clientY < rect.bottom
+            );
+        };
+        const guides = (['x', 'y'] as const).map(axis => ({
+            axis,
+            line: makeLine([new THREE.Vector3(), new THREE.Vector3()], 0x0284c7, 0.8)
+        }));
+        for (const { line } of guides) {
+            line.visible = false;
+            scene.add(line);
+        }
+        const updateGuides = (position: Vector3D, references: ReturnType<typeof alignDrop>['guides']) => {
+            for (const { axis, line } of guides) {
+                const guide = references.find(ref => ref.axis === axis);
+                line.visible = Boolean(guide);
+                if (!guide) continue;
+                const p1 =
+                    axis === 'x'
+                        ? { ...position, x: guide.coordinate, y: position.y - 0.45 }
+                        : { ...position, x: position.x - 0.45, y: guide.coordinate };
+                const p2 = axis === 'x' ? { ...p1, y: position.y + 0.45 } : { ...p1, x: position.x + 0.45 };
+                const a = physicsToWorld(p1),
+                    b = physicsToWorld(p2);
+                const attribute = line.geometry.getAttribute('position');
+                attribute.setXYZ(0, a.x, a.y, a.z);
+                attribute.setXYZ(1, b.x, b.y, b.z);
+                attribute.needsUpdate = true;
+                line.geometry.computeBoundingSphere();
+            }
+        };
+        const hideGuides = () =>
+            guides.forEach(({ line }) => {
+                line.visible = false;
+            });
         const onPointerMove = (event: PointerEvent) => {
             if (pendingDrag !== null) {
                 if (pendingDrag.pointerId !== event.pointerId) return;
@@ -631,12 +683,25 @@ export function CompositionStage({
                     pendingDrag.started = true;
                     clearHold();
                 }
+                if (!inCanvas(event)) {
+                    dragPreview = null;
+                    hideGuides();
+                    const original = physicsToWorld(pendingDrag.origin);
+                    meshes.get(pendingDrag.id)?.position.set(original.x, original.y, original.z);
+                    showPlacementHint('松手取消：已离开舞台', 'invalid');
+                    scheduleFieldLines();
+                    dirtyRef.current = true;
+                    return;
+                }
                 const placed = useCompositionStore.getState().sources.find(p => p.id === pendingDrag?.id);
                 if (!placed) return;
                 setPointerNdc(event);
                 raycaster.setFromCamera(pointer, camera);
                 const hitPoint = new THREE.Vector3();
-                if (!raycaster.ray.intersectPlane(dragPlane, hitPoint)) return;
+                if (!raycaster.ray.intersectPlane(dragPlane, hitPoint)) {
+                    dragPreview = null;
+                    return;
+                }
                 const planar = worldToPhysics(hitPoint.add(pendingDrag.offset));
                 const origin = physicsToWorld(pendingDrag.origin);
                 const cameraDistance = camera.position.distanceTo(new THREE.Vector3(origin.x, origin.y, origin.z));
@@ -653,7 +718,9 @@ export function CompositionStage({
                     .getState()
                     .sources.filter(p => p.id !== placed.id)
                     .map(p => p.source);
-                const candidate = validateDrop(sourceAt(placed.source, snapVector(physics)), otherSources);
+                const plan = alignDrop(sourceAt(placed.source, snapVector(physics)), otherSources);
+                const candidate = plan.drop;
+                updateGuides(candidate.position, plan.guides);
                 const previous = dragPreview?.position;
                 dragPreview = { position: candidate.position, valid: candidate.level !== 'invalid' };
                 const mesh = meshes.get(placed.id);
@@ -677,8 +744,11 @@ export function CompositionStage({
             if (pendingDrag?.pointerId !== event.pointerId) return;
             clearHold();
             const pending = pendingDrag;
+            // Raycast on release too: pointer capture can deliver the final event outside the stage.
+            if (pending.started) onPointerMove(event);
             const preview = dragPreview;
             dragPreview = null;
+            hideGuides();
             placementHint.hidden = true;
             const wasDrag = pending?.started ?? false;
             pendingDrag = null;
@@ -743,6 +813,7 @@ export function CompositionStage({
                 disposeObject(ghost);
                 ghost = null;
             }
+            hideGuides();
             placementHint.hidden = true;
             dirtyRef.current = true;
         };
@@ -755,14 +826,9 @@ export function CompositionStage({
         };
         const palettePreview = (event: PointerEvent) => {
             if (!palette) return null;
-            const rect = renderer.domElement.getBoundingClientRect();
-            if (
-                event.clientX < rect.left ||
-                event.clientX >= rect.right ||
-                event.clientY < rect.top ||
-                event.clientY >= rect.bottom
-            ) {
+            if (!inCanvas(event)) {
                 if (ghost) ghost.visible = false;
+                hideGuides();
                 placementHint.hidden = true;
                 return null;
             }
@@ -773,10 +839,11 @@ export function CompositionStage({
             const hit = raycaster.ray.intersectPlane(palettePlane, new THREE.Vector3());
             if (!hit) return null;
             const p = snapVector(worldToPhysics(hit));
-            const drop = validateDrop(
+            const { drop, guides: references } = alignDrop(
                 sourceAt(source, p),
                 useCompositionStore.getState().sources.map(item => item.source)
             );
+            updateGuides(drop.position, references);
             if (!ghost) {
                 ghost = makeSourceMesh({ id: 'placement-ghost', source });
                 ghost.traverse(child => {
@@ -828,6 +895,7 @@ export function CompositionStage({
             if (!pending) return;
             pendingDrag = null;
             dragPreview = null;
+            hideGuides();
             clearHold();
             controls.enabled = true;
             placementHint.hidden = true;
@@ -854,6 +922,9 @@ export function CompositionStage({
         };
         const focusTarget = new THREE.Vector3();
         let focusing = false;
+        const loseDragCapture = (event: PointerEvent) => {
+            if (pendingDrag?.pointerId === event.pointerId) cancelDrag();
+        };
         controlsRef.current = {
             startPalette(kind, event) {
                 if (event.button !== 0 || !event.isPrimary || pendingDrag) return;
@@ -879,6 +950,7 @@ export function CompositionStage({
         window.addEventListener('blur', cancelInteraction);
         window.addEventListener('keydown', cancelWithEsc);
         renderer.domElement.addEventListener('contextmenu', contextCancel);
+        renderer.domElement.addEventListener('lostpointercapture', loseDragCapture);
         renderer.domElement.addEventListener('pointerdown', onPointerDown);
         renderer.domElement.addEventListener('pointermove', onPointerMove);
         renderer.domElement.addEventListener('pointerup', onPointerUp);
@@ -961,8 +1033,13 @@ export function CompositionStage({
             window.removeEventListener('blur', cancelInteraction);
             window.removeEventListener('keydown', cancelWithEsc);
             renderer.domElement.removeEventListener('contextmenu', contextCancel);
+            renderer.domElement.removeEventListener('lostpointercapture', loseDragCapture);
             clearHold();
             clearGhost();
+            for (const { line } of guides) {
+                scene.remove(line);
+                disposeObject(line);
+            }
             placementHint.remove();
             pickMenu.remove();
             controlsRef.current = null;

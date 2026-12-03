@@ -280,7 +280,7 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
             const placed = s.sources.find(p => p.id === id);
             if (!placed) return s;
             const cur = sourcePosition(placed.source);
-            const nextPos = snapVector(position);
+            const nextPos = position;
             if (cur.x === nextPos.x && cur.y === nextPos.y && cur.z === nextPos.z) return s;
             const source = sourceAt(placed.source, nextPos);
             const drop = validateDrop(
@@ -344,6 +344,7 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
                     return { ...p, source: { ...p.source, [key]: { ...p.source[key], ...patch } } as FieldSource };
                 }),
                 activeTemplateId: null,
+                redoStack: [],
                 fieldLineRevision: s.fieldLineRevision + 1
             };
             return { ...next, ...recompute({ ...get(), ...next } as CompositionState) };
@@ -370,7 +371,11 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
 
     setParticle: patch => {
         set(s => {
-            const next: Partial<CompositionState> = { particle: { ...s.particle, ...patch }, activeTemplateId: null };
+            const next: Partial<CompositionState> = {
+                particle: { ...s.particle, ...patch },
+                activeTemplateId: null,
+                redoStack: []
+            };
             return { ...next, ...recompute({ ...get(), ...next } as CompositionState) };
         });
     },
@@ -380,19 +385,20 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
             set({
                 activeTemplateId: null,
                 result: null,
+                redoStack: [],
                 validationMessage: '仿真时长必须为大于 0 的有限数值'
             });
             return;
         }
         set(() => {
-            const next: Partial<CompositionState> = { duration, activeTemplateId: null };
+            const next: Partial<CompositionState> = { duration, activeTemplateId: null, redoStack: [] };
             return { ...next, ...recompute({ ...get(), ...next } as CompositionState) };
         });
     },
 
-    toggleElectricFieldLines: () => set(s => ({ showElectricFieldLines: !s.showElectricFieldLines })),
-    toggleMagneticFieldLines: () => set(s => ({ showMagneticFieldLines: !s.showMagneticFieldLines })),
-    setFieldLineDensity: density => set({ fieldLineDensity: clampFieldLineDensity(density) }),
+    toggleElectricFieldLines: () => set(s => ({ showElectricFieldLines: !s.showElectricFieldLines, redoStack: [] })),
+    toggleMagneticFieldLines: () => set(s => ({ showMagneticFieldLines: !s.showMagneticFieldLines, redoStack: [] })),
+    setFieldLineDensity: density => set({ fieldLineDensity: clampFieldLineDensity(density), redoStack: [] }),
 
     loadTemplate: id => {
         const template = getCompositionTemplate(id);
