@@ -136,10 +136,7 @@ export const waterDiffractionRig: SceneRig = {
 
         // 6. 右侧远端挡板上的引擎衍射强度剖面曲线
         const profileLine = makeLine(
-            [
-                new THREE.Vector3(STAGE_CENTER_X + 1.32, WATER_Y + 0.05, -0.75),
-                new THREE.Vector3(STAGE_CENTER_X + 1.32, WATER_Y + 0.05, 0.75)
-            ],
+            [new THREE.Vector3(0, WATER_Y + 0.05, -0.75), new THREE.Vector3(0, WATER_Y + 0.05, 0.75)],
             0x22c55e,
             0.95
         );
@@ -201,6 +198,9 @@ export const waterDiffractionRig: SceneRig = {
             arc.position.y = WATER_Y + 0.02 * ampScale;
         });
 
+        // Map the 5–200 cm screen setting to reachable positions inside the schematic tank.
+        const screenFraction = THREE.MathUtils.clamp((r.screenDistCm - 5) / 195, 0, 1);
+        h.profileLine.position.x = BARRIER_X + THREE.MathUtils.lerp(0.24, 1.72, screenFraction);
         // 更新远端挡板强度剖面 (消费引擎 charts.intensity_angle)
         const intensityChart = result ? chartsOf(result, 'water-diffraction')?.intensity_angle : undefined;
         if (intensityChart && intensityChart.points.length >= 2) {
@@ -209,7 +209,7 @@ export const waterDiffractionRig: SceneRig = {
             const worldPts = pts.map(p => {
                 const z = THREE.MathUtils.clamp((p.x / 90) * 0.78, -0.78, 0.78);
                 const y = WATER_Y + 0.05 + (Math.max(0, p.y) / maxY) * 0.42;
-                return new THREE.Vector3(STAGE_CENTER_X + 1.32, y, z);
+                return new THREE.Vector3(0, y, z);
             });
             h.profileLine.geometry.dispose();
             h.profileLine.geometry = new THREE.BufferGeometry().setFromPoints(worldPts);

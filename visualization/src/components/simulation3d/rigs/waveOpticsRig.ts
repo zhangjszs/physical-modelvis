@@ -211,7 +211,9 @@ export const waveOpticsRig: SceneRig = {
         const fringeGroup = new THREE.Group();
         fringeGroup.position.set(1.216, 0.65, 0);
 
-        for (let i = -7; i <= 7; i++) {
+        const mv = result?.diagnostics?.maxValues;
+        const halfStripCount = 'gratingConst' in params || (mv && 'dUm' in mv && 'aUm' in mv) ? 10 : 7;
+        for (let i = -halfStripCount; i <= halfStripCount; i++) {
             const fringeGeo = new THREE.BoxGeometry(0.005, 0.03, 0.65);
             const fringeMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.8 });
             const fringe = new THREE.Mesh(fringeGeo, fringeMat);
@@ -343,9 +345,13 @@ export const waveOpticsRig: SceneRig = {
             const aUm = Math.max(0.05, num(mv?.aUm ?? params['slitWidth'], 1));
             const lambdaNm = Math.max(1, num(mv?.lambdaNm ?? params['wavelength'], 550));
             const sinTheta1 = lambdaNm / (dUm * 1000);
-            const hasFirstOrder = flags?.hasFirstOrder !== undefined ? Boolean(flags.hasFirstOrder) : sinTheta1 < 1;
-            const visibleMaxOrder =
-                mv?.orderMax !== undefined ? Math.max(0, Math.round(mv.orderMax)) : Math.floor((dUm * 1000) / lambdaNm);
+            const centerIndex = Math.floor(h.fringeGroup.children.length / 2);
+            // The forward-facing receiver cannot intercept a grazing (90°) order.
+            const forwardLimit = Math.ceil((dUm * 1000) / lambdaNm) - 1;
+            const requestedMaxOrder = Math.round(num(mv?.orderMax ?? params['orderMax'], 5));
+            const visibleMaxOrder = Math.max(0, Math.min(centerIndex, requestedMaxOrder, forwardLimit));
+            const hasFirstOrder =
+                visibleMaxOrder > 0 && (flags?.hasFirstOrder === undefined || Boolean(flags.hasFirstOrder));
             const firstOrderAngleDeg =
                 mv?.firstOrderAngleDeg !== undefined
                     ? mv.firstOrderAngleDeg
@@ -375,10 +381,14 @@ export const waveOpticsRig: SceneRig = {
             };
 
             h.fringeGroup.children.forEach((child, idx) => {
-                const k = idx - 7;
+                const k = idx - centerIndex;
                 const absK = Math.abs(k);
-                const sinThetaK = k * sinTheta1;
-                const isMissing = absK > 0 && Boolean(flags?.[`missingOrder${absK}`]);
+                const sinThetaK = (k * lambdaNm) / (dUm * 1000);
+                const envelopeOrder = (absK * aUm) / dUm;
+                const nearestEnvelopeOrder = Math.round(envelopeOrder);
+                const isMissing = flags
+                    ? Boolean(flags[`missingOrder${absK}`])
+                    : nearestEnvelopeOrder >= 1 && Math.abs(envelopeOrder - nearestEnvelopeOrder) < 1e-6;
                 const mesh = child as THREE.Mesh;
                 mesh.scale.y = 0.42;
                 const show = absK <= visibleMaxOrder && Math.abs(sinThetaK) < 1 && !isMissing;

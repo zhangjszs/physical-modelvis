@@ -93,8 +93,9 @@ describe('#202 waveOpticsRig 参数映射、光栅 μm 量纲与水波槽独立 
         expect(h.gratingState?.dispersionMradPerNm).toBeCloseTo(mvDefault.dispersionMradPerNm ?? 0, 4);
 
         // k=1 可见，k=2 因 d/a=2 缺级隐藏
-        const meshK1 = h.fringeGroup.children[8] as THREE.Mesh;
-        const meshK2 = h.fringeGroup.children[9] as THREE.Mesh;
+        const centerIndex = Math.floor(h.fringeGroup.children.length / 2);
+        const meshK1 = h.fringeGroup.children[centerIndex + 1] as THREE.Mesh;
+        const meshK2 = h.fringeGroup.children[centerIndex + 2] as THREE.Mesh;
         expect(meshK1.visible).toBe(true);
         expect(meshK2.visible).toBe(false);
         const yK1_d2 = meshK1.position.y;
@@ -104,7 +105,7 @@ describe('#202 waveOpticsRig 参数映射、光栅 μm 量纲与水波槽独立 
         const simWide = runSceneSimulation(sc, pWide);
         waveOpticsRig.updateEquipment(h, pWide, simWide.result);
         expect(h.gratingState?.dUm).toBeCloseTo(4, 6);
-        expect((h.fringeGroup.children[8] as THREE.Mesh).position.y).toBeLessThan(yK1_d2);
+        expect(meshK1.position.y).toBeLessThan(yK1_d2);
 
         // λ > d (700 nm > 0.6 μm)：无一级主极大，仅 0 级可见
         const pNoFirst = {
@@ -118,8 +119,20 @@ describe('#202 waveOpticsRig 参数映射、光栅 μm 量纲与水波槽独立 
         const simNoFirst = runSceneSimulation(sc, pNoFirst);
         waveOpticsRig.updateEquipment(h, pNoFirst, simNoFirst.result);
         expect(h.gratingState?.hasFirstOrder).toBe(false);
-        expect((h.fringeGroup.children[7] as THREE.Mesh).visible).toBe(true);
-        expect((h.fringeGroup.children[8] as THREE.Mesh).visible).toBe(false);
+        expect(h.fringeGroup.children[centerIndex]!.visible).toBe(true);
+        expect(meshK1.visible).toBe(false);
+
+        // 用户可选 10 级，屏幕两侧都不应丢失 8–10 级。
+        const pMany = { ...pDefault, gratingConst: 10, slitWidth: 0.2, wavelength: 400, orderMax: 10 };
+        const simMany = runSceneSimulation(sc, pMany);
+        expect(simMany.error).toBeNull();
+        waveOpticsRig.updateEquipment(h, pMany, simMany.result);
+        expect(h.fringeGroup.children.filter(child => child.visible)).toHaveLength(21);
+
+        // 引擎首帧未到时仍遵从级次上限和缺级约束。
+        waveOpticsRig.updateEquipment(h, { ...pDefault, orderMax: 2 }, null);
+        expect(h.fringeGroup.children.filter(child => child.visible)).toHaveLength(3);
+        expect(meshK2.visible).toBe(false);
     });
 
     it('water-diffraction 路由至独立水波槽 3D Rig，采用厘米量纲并随 slitWidth / wavelength 联动', async () => {
@@ -152,6 +165,15 @@ describe('#202 waveOpticsRig 参数映射、光栅 μm 量纲与水波槽独立 
         expect(h.readouts.ratio).toBeCloseTo(7.5, 4);
         expect(h.slitGapWorld).toBeGreaterThan(narrowGap);
         expect(h.spreadAngleRad).toBeLessThan(narrowSpread);
+
+        const firstProfileX = h.profileLine.position.x + h.profileLine.geometry.getAttribute('position').getX(0);
+        const pFar = { ...pWide, screenDist: 150 };
+        const simFar = runSceneSimulation(sc, pFar);
+        expect(simFar.error).toBeNull();
+        waterDiffractionRig.updateEquipment(h, pFar, simFar.result);
+        const farProfileX = h.profileLine.position.x + h.profileLine.geometry.getAttribute('position').getX(0);
+        expect(h.readouts.screenDistCm).toBeCloseTo(150, 6);
+        expect(farProfileX).toBeGreaterThan(firstProfileX);
 
         // 动画帧推进不抛错且保持有限坐标
         waterDiffractionRig.onAnimate?.(h, {
