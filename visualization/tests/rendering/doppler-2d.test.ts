@@ -90,5 +90,28 @@ describe('#201 doppler-effect 2D 渲染器读取 sourceFreq / soundSpeed 并与�
         expect(textsFallback).toContain('f₀=1200Hz');
         expect(textsFallback).toContain('v=380m/s');
         expect(textsFallback).toContain(`f'=${expectedFront} Hz`);
+
+        // 声源超声速且向后观察时，后方仍可计算，前方不能用 ε 伪造有限频率。
+        const pSonic = { soundSpeed: 300, sourceFreq: 600, sourceSpeed: 310, dirAngle: 180, duration: 10 };
+        const simSonic = runSceneSimulation(sc, pSonic);
+        expect(simSonic.error).toBeNull();
+        for (const result of [simSonic.result, null]) {
+            const recSonic = createRecordingCanvas();
+            drawDopplerScene({
+                ctx: recSonic.ctx,
+                width: 800,
+                height: 500,
+                isDark: false,
+                params: pSonic,
+                currentTime: 0.2,
+                simulationResult: result
+            });
+            const texts = recSonic
+                .filter('fillText')
+                .map(c => String(c.args[0] ?? ''))
+                .join(' | ');
+            expect(texts).toContain('前: 公式不适用');
+            expect(texts).toContain("后: f'=295.08 Hz");
+        }
     });
 });

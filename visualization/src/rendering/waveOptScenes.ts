@@ -415,17 +415,26 @@ export function drawDopplerScene(o: WaveOptSceneOptions) {
         ctx.arc(obs.x, cy, 6, 0, 2 * Math.PI);
         ctx.fill();
         const dir = obs.x > cx ? 1 : -1;
-        const engF = thetaScan ? interpSeries(thetaScan, dir === 1 ? 0 : 180) : Number.NaN;
-        const fObs = Number.isFinite(engF) ? engF : (f0 * vWave) / Math.max(1e-6, vWave - dir * vSource);
+        const denom = vWave - dir * vSource;
+        const engF = thetaScan?.points.length ? interpSeries(thetaScan, dir === 1 ? 0 : 180) : Number.NaN;
+        // 引擎亚音速公式在分母非正或过近于零时不适用，图表的断点不是可用频率。
+        const reading =
+            denom > 1e-6 ? `f'=${(Number.isFinite(engF) ? engF : (f0 * vWave) / denom).toFixed(2)} Hz` : '公式不适用';
         ctx.fillStyle = isDark ? '#f1f5f9' : '#1e293b';
         ctx.font = '12px sans-serif';
-        ctx.fillText(`${obs.label}: f'=${fObs.toFixed(2)} Hz`, obs.x - 42, cy + 24);
+        ctx.fillText(`${obs.label}: ${reading}`, obs.x - 42, cy + 24);
     }
 
     // HUD
+    const shiftNote =
+        vWave - vSource <= 1e-6
+            ? '声速边界：前方经典公式不适用'
+            : vSource === 0
+              ? '静止声源 f′=f₀'
+              : "蓝移(前) f'>f₀ / 红移(后) f'<f₀";
     drawSubtitle(
         ctx,
-        `f₀=${f0.toFixed(0)}Hz v_s=${vSource.toFixed(0)}m/s v=${vWave.toFixed(0)}m/s 蓝移(前) f'>f₀ / 红移(后) f'<f₀`,
+        `f₀=${f0.toFixed(0)}Hz v_s=${vSource.toFixed(0)}m/s v=${vWave.toFixed(0)}m/s ${shiftNote}`,
         20,
         h - 20,
         isDark
