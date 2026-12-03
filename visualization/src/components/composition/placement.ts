@@ -39,30 +39,41 @@ const cross = (a: Triple, b: Triple): Triple => [
     a[0] * b[1] - a[1] * b[0]
 ];
 
-/** Local mesh basis from +world Z to the plate normal, same shortest arc as Three.js. */
-function plateBasis(normal: Vector3D) {
-    const length = Math.hypot(...values(normal));
+/** Shortest-arc orientation used by sourceMeshes: boxes start along local +Y or +Z. */
+function boxBasis(direction: Vector3D, localAxis: 'y' | 'z') {
+    const length = Math.hypot(...values(direction));
     if (length <= EPS || !Number.isFinite(length)) return null;
-    const r = 1 - normal.y / length;
-    if (r < EPS)
-        return [
-            [-1, 0, 0],
-            [0, 1, 0],
-            [0, 0, -1]
-        ] as const;
-    const x = -normal.z / length;
-    const y = normal.x / length;
-    const inv = 2 / (x * x + y * y + r * r);
+    const tx = direction.x / length,
+        ty = direction.z / length,
+        tz = -direction.y / length;
+    const r = 1 + (localAxis === 'y' ? ty : tz);
+    if (r < EPS) {
+        return localAxis === 'y'
+            ? ([
+                  [-1, 0, 0],
+                  [0, -1, 0],
+                  [0, 0, 1]
+              ] as const)
+            : ([
+                  [-1, 0, 0],
+                  [0, 1, 0],
+                  [0, 0, -1]
+              ] as const);
+    }
+    const x = localAxis === 'y' ? tz : -ty;
+    const y = localAxis === 'y' ? 0 : tx;
+    const z = localAxis === 'y' ? -tx : 0;
+    const inv = 2 / (x * x + y * y + z * z + r * r);
     return [
-        [1 - inv * y * y, inv * x * y, inv * y * r],
-        [inv * x * y, 1 - inv * x * x, -inv * x * r],
-        [-inv * y * r, inv * x * r, 1 - inv * (x * x + y * y)]
+        [1 - inv * (y * y + z * z), inv * (x * y - z * r), inv * (x * z + y * r)],
+        [inv * (x * y + z * r), 1 - inv * (x * x + z * z), inv * (y * z - x * r)],
+        [inv * (x * z - y * r), inv * (y * z + x * r), 1 - inv * (x * x + y * y)]
     ] as const;
 }
 
 function solidBox(source: FieldSource) {
     if (source.kind !== 'charged-plate' && source.kind !== 'bar-magnet') return null;
-    const basis = plateBasis(source.kind === 'charged-plate' ? source.normal : source.direction);
+    const basis = source.kind === 'charged-plate' ? boxBasis(source.normal, 'z') : boxBasis(source.direction, 'y');
     if (!basis) return null;
     const axis = ([0, 1, 2] as const).map((i): Triple => [basis[0][i], basis[1][i], basis[2][i]]);
     const half =
@@ -112,7 +123,7 @@ export function footprintOf(source: FieldSource): Vector3D | null {
     if (length <= EPS || !Number.isFinite(length)) return null;
     const [nx, ny, nz] = [axis.x / length, axis.y / length, axis.z / length] as const;
     if (source.kind === 'charged-plate') {
-        const basis = plateBasis(source.normal);
+        const basis = boxBasis(source.normal, 'z');
         if (!basis) return null;
         const extent = (row: readonly [number, number, number]) =>
             Math.abs(row[0]) * PLATE_HALF[0] + Math.abs(row[1]) * PLATE_HALF[1] + Math.abs(row[2]) * PLATE_HALF[2];
@@ -127,7 +138,7 @@ export function footprintOf(source: FieldSource): Vector3D | null {
     if (source.kind === 'bar-magnet') {
         const { length: size = 0.2 } = source;
         if (size <= 0 || !Number.isFinite(size)) return null;
-        const basis = plateBasis(source.direction);
+        const basis = boxBasis(source.direction, 'y');
         if (!basis) return null;
         const extent = (row: readonly [number, number, number]) =>
             Math.abs(row[0]) * 0.025 + (Math.abs(row[1]) * Math.max(0.08, size)) / 2 + Math.abs(row[2]) * 0.02;

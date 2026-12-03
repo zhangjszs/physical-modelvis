@@ -19,9 +19,9 @@ import {
 } from './picking';
 import { makeArrow, makeLine, disposeObject } from '../simulation3d/primitives';
 import { applyShadowQuality } from '../simulation3d/shadowQuality';
-import { physicsToWorld, worldToPhysics, snapVector } from '../../utils/compositionCoords';
+import { physicsToWorld, worldToPhysics, snapToStep, snapVector } from '../../utils/compositionCoords';
 import { syncStageTrajectoryResult } from './stageTrajectory';
-import { alignDrop, sourceAt, sourcePosition } from './placement';
+import { alignDrop, sourceAt, sourcePosition, validateDrop } from './placement';
 
 /**
  * CompositionStage — 组合实验台的 3D 交互舞台 (L4) + 场线渲染 (L5)。
@@ -718,7 +718,15 @@ export function CompositionStage({
                     .getState()
                     .sources.filter(p => p.id !== placed.id)
                     .map(p => p.source);
-                const plan = alignDrop(sourceAt(placed.source, snapVector(physics)), otherSources);
+                const plan = event.shiftKey
+                    ? {
+                          drop: validateDrop(
+                              sourceAt(placed.source, { ...physics, z: snapToStep(physics.z) }),
+                              otherSources
+                          ),
+                          guides: []
+                      }
+                    : alignDrop(sourceAt(placed.source, snapVector(physics)), otherSources);
                 const candidate = plan.drop;
                 updateGuides(candidate.position, plan.guides);
                 const previous = dragPreview?.position;

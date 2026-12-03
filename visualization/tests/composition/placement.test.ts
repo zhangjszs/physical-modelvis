@@ -58,3 +58,10 @@ it('snaps a nearby axis when safe, but never collapses distinct charges', () => 
     const close = sourceAt(charge, { x: 0.05, y: 0, z: 0.15 });
     expect(alignDrop(close, [charge]).drop.position).toEqual(sourcePosition(close));
 });
+
+it('matches a bar magnet’s long rendered axis rather than treating the plate normal as its axis', () => {
+    const magnet = SOURCE_DEFAULTS['bar-magnet'].source;
+    expect(footprintOf(magnet)).toEqual({ x: 0.025, y: 0.1, z: 0.02 });
+    expect(validateDrop(sourceAt(charge, { x: 0, y: 0.05, z: 0.15 }), [magnet]).level).toBe('invalid');
+    expect(validateDrop(sourceAt(charge, { x: 0, y: 0, z: 0.2 }), [magnet]).level).toBe('warning');
+});

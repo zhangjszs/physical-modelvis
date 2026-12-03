@@ -238,6 +238,11 @@ async function verifyControlledPlacement(page, canvas) {
     const height = page.getByRole('spinbutton', { name: '高度 z (m)' });
     await height.fill('0.5');
     assert.equal(await height.inputValue(), '0.5', 'B-6 height input');
+    // Nearby second charge would pull X by 0.05 m if vertical dragging ran horizontal alignment.
+    assert.equal(await startDrop('点电荷', project(0.35, 0.05, 0.15)), 'valid');
+    await page.mouse.up();
+    await height.fill('0.55');
+    await inputs.first().click();
     const raised = project(0.3, -0.2, 0.5);
     await page.waitForFunction(
         ({ raised, board }) => {
@@ -258,7 +263,22 @@ async function verifyControlledPlacement(page, canvas) {
     await page.mouse.move(raised.x, raised.y - 55, { steps: 6 });
     await page.mouse.up();
     await page.keyboard.up('Shift');
-    assert.ok(Number(await height.inputValue()) > 0.5, 'B-6 Shift drag commits model height');
+    const dragHeight = Number(await height.inputValue());
+    assert.ok(dragHeight > 0.5, 'B-6 Shift drag commits model height');
+    const exactVertical = project(0.3, -0.2, dragHeight);
+    await page.waitForFunction(
+        ({ exactVertical, board }) => {
+            const label = document.querySelector('.composition-selection-badge');
+            return (
+                label &&
+                Math.hypot(
+                    parseFloat(label.style.left) + board.x - exactVertical.x,
+                    parseFloat(label.style.top) + board.y - exactVertical.y
+                ) < 3
+            );
+        },
+        { exactVertical, board }
+    );
     await page.getByRole('button', { name: '撤销', exact: true }).click();
     assert.equal(await height.inputValue(), '0.5', 'height is one undo step');
     await page.waitForFunction(
