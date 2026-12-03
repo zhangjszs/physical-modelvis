@@ -1,4 +1,4 @@
-import { lazy, useState } from 'react';
+import { lazy, useEffect, useRef, useState } from 'react';
 import { useSimulationStore } from '../../store/simulationStore';
 import { LazyPanel } from '../common/LazyPanel';
 import { OverlayDrawer } from '../common/OverlayDrawer';
@@ -12,6 +12,8 @@ import { useSceneSimulation } from './useSceneSimulation';
 import { useCompareSimulations } from './useCompareSimulations';
 import { hasSceneRig } from '../simulation3d/rigs';
 
+const NARROW_DIRECTORY_QUERY = '(max-width: 820px)';
+
 const FormulaPanel = lazy(() => import('../formula/FormulaPanel').then(m => ({ default: m.FormulaPanel })));
 
 /**
@@ -23,6 +25,24 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
     const scenes = useSimulationStore(s => s.scenes);
     const [formulaOpen, setFormulaOpen] = useState(false);
     const [dataOpen, setDataOpen] = useState(false);
+    const [narrow, setNarrow] = useState(
+        () => typeof window !== 'undefined' && window.matchMedia?.(NARROW_DIRECTORY_QUERY).matches === true
+    );
+    const [directoryOpen, setDirectoryOpen] = useState(false);
+    const directoryTrigger = useRef<HTMLButtonElement>(null);
+    const closeDirectory = () => setDirectoryOpen(false);
+
+    useEffect(() => {
+        const media = window.matchMedia?.(NARROW_DIRECTORY_QUERY);
+        if (!media) return;
+        const sync = () => {
+            setNarrow(media.matches);
+            if (!media.matches) setDirectoryOpen(false);
+        };
+        sync();
+        media.addEventListener('change', sync);
+        return () => media.removeEventListener('change', sync);
+    }, []);
 
     const [renderMode, setRenderMode] = useState<'3d' | '2d'>('3d');
     const is3DScene = hasSceneRig(currentScene);
@@ -33,15 +53,31 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
 
     return (
         <div className="classroom-scene">
-            <aside className="classroom-directory">
-                <TextbookDirectory />
-            </aside>
+            {!narrow && (
+                <aside className="classroom-directory">
+                    <TextbookDirectory />
+                </aside>
+            )}
 
             <main className="classroom-stage">
                 <div className="stage-toolbar">
-                    <div>
-                        <div className="stage-kicker">课堂演示模式</div>
-                        <h2>{scene?.name ?? '物理实验'}</h2>
+                    <div className="stage-heading">
+                        <div>
+                            <div className="stage-kicker">课堂演示模式</div>
+                            <h2>{scene?.name ?? '物理实验'}</h2>
+                        </div>
+                        {narrow && (
+                            <button
+                                ref={directoryTrigger}
+                                type="button"
+                                className="btn btn-sm directory-drawer-trigger"
+                                aria-haspopup="dialog"
+                                aria-expanded={directoryOpen}
+                                onClick={() => setDirectoryOpen(true)}
+                            >
+                                实验目录
+                            </button>
+                        )}
                     </div>
                     <div className="stage-actions">
                         {currentScene === 'projectile' && onAssembleProjectile && (
@@ -86,6 +122,20 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
             </main>
 
             <InspectorPanel onRunSimulation={runSimulation} onScheduleSimulation={scheduleSimulation} />
+
+            <OverlayDrawer
+                open={narrow && directoryOpen}
+                onClose={closeDirectory}
+                triggerRef={directoryTrigger}
+                title="实验目录"
+                overlayClassName="formula-drawer-overlay directory-drawer-overlay"
+                panelClassName="directory-drawer-panel"
+                headerClassName="formula-drawer-head"
+                closeClassName="btn btn-sm"
+                closeAriaLabel="关闭实验目录"
+            >
+                <TextbookDirectory onSelect={closeDirectory} />
+            </OverlayDrawer>
 
             <OverlayDrawer
                 open={formulaOpen}

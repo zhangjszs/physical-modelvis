@@ -28,7 +28,6 @@ export function App() {
     const toggleTheme = useSimulationStore(s => s.toggleTheme);
     const ensureScenesLoaded = useSimulationStore(s => s.ensureScenesLoaded);
     const setAppMode = useSimulationStore(s => s.setAppMode);
-    const [sidebarOpen, setSidebarOpen] = useState(false);
     const [projectileSandbox, setProjectileSandbox] = useState(false);
     const assembleProjectile = () => {
         setProjectileSandbox(true);
@@ -47,7 +46,7 @@ export function App() {
     }, [theme]);
 
     return (
-        <div className={`app ${theme} ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
+        <div className={`app ${theme}`}>
             <header className="top-bar classroom-top-bar">
                 <div className="top-bar-left">
                     <svg className="world-engine-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
@@ -114,16 +113,6 @@ export function App() {
                     )}
                 </Suspense>
             </main>
-
-            <button
-                type="button"
-                className="sidebar-toggle"
-                aria-expanded={sidebarOpen}
-                onClick={() => setSidebarOpen(prev => !prev)}
-                aria-label={sidebarOpen ? '收起面板' : '展开面板'}
-            >
-                {sidebarOpen ? 'x' : '☰'}
-            </button>
         </div>
     );
 }
