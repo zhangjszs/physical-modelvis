@@ -41,8 +41,11 @@ describe('G23: CosmicRay', () => {
         expect(flux(1499)).toBeLessThan(flux(1500));
         expect(flux(15000)).toBeGreaterThan(7);
         expect(flux(15000)).toBeLessThan(9);
-        expect(flux(30000)).toBeGreaterThan(1);
-        expect(flux(30000)).toBeLessThan(3);
+        // CAPRICE98 积分图 4.14(b) 的高空锚点约为 25.6 km / 5.8、35.4 km / 4.8。
+        // 30 km 位于其间，不能突然出现图中没有的跌落。
+        expect(flux(30000)).toBeGreaterThan(5);
+        expect(flux(30000)).toBeLessThan(5.8);
+        expect(flux(30000)).toBeLessThan(flux(15000));
         const chart = solve(15000).charts.x_t!;
         expect(chart.yUnit).toBe('cm⁻²·min⁻¹');
         expect(chart.points.at(-1)).toEqual({ x: 30000, y: flux(30000) });

@@ -6,17 +6,18 @@ import type { ParameterSpec } from '../types/common.js';
 // CAPRICE98: Boezio et al., Phys. Rev. D 67, 072003 (2003), doi:10.1103/PhysRevD.67.072003.
 // 高度与总垂直通量取 Telescope: Earth 图 4.14(b) 的约数（图中对 CAPRICE98 动量谱积分）。
 // https://inspirehep.net/files/e55b79098ac034f09e47b5c2c0f5db96#page=73
-// 用海平面拟合值 1 归一，线性连接测点，演示上限外沿用最后一个测点。
+// 海平面采用拟合外推值 1，测点间线性插值；图的 35.4 km 锚点用于描述演示上限 30 km。
 const ALTITUDE_FLUX: ReadonlyArray<readonly [meters: number, flux: number]> = [
     [0, 1],
     [3200, 2.4],
     [6300, 4.6],
     [9100, 7.1],
+    [13100, 8.0],
     [14300, 8.5],
     [16000, 7.0],
     [20900, 6.6],
     [25600, 5.8],
-    [30100, 1.85]
+    [35400, 4.8]
 ];
 const FLUX_UNIT = 'cm⁻²·min⁻¹';
 
