@@ -91,6 +91,22 @@ describe('#203 四个 3D Rig / 引擎细节修复回归', () => {
         const expectedRad2 = THREE.MathUtils.degToRad(interpSeries(c?.y_t, tSample) ?? 0);
         expect(h.pendGroup1.rotation.z).toBeCloseTo(expectedRad1, 5);
         expect(h.pendGroup2.rotation.z).toBeCloseTo(expectedRad2, 5);
+
+        const fallback = doublePendulumRig.buildEquipment(new THREE.Scene(), params, null).handles as typeof h;
+        const radians = THREE.MathUtils.degToRad;
+        expect(fallback.pendGroup1.rotation.z).toBeCloseTo(radians(12), 5);
+        expect(fallback.pendGroup2.rotation.z).toBeCloseTo(0, 5);
+        doublePendulumRig.onAnimate?.(fallback, {
+            time: tSample,
+            ballPos: new THREE.Vector3(),
+            params,
+            result: null
+        });
+        expect(fallback.pendGroup1.rotation.z).toBeCloseTo(radians(12) * Math.cos(4 * tSample), 5);
+        expect(fallback.pendGroup2.rotation.z).toBeCloseTo(
+            radians(8) * Math.cos(Math.sqrt(32) * tSample + Math.PI / 2),
+            5
+        );
     });
 
     it('sliding-friction 3D slidingFrictionRig 加速模式对齐引擎 1.5f 且拉力箭头严格长于摩擦力箭头', () => {
@@ -146,6 +162,10 @@ describe('#203 四个 3D Rig / 引擎细节修复回归', () => {
 
         const engineRingsHigh = chartsOf(simHigh.result!, 'electron-diffraction')?.y_t?.points.map(p => p.y) ?? [];
         expect(h.ringRadiiCm).toEqual(engineRingsHigh);
+        expect(engineRingsHigh).toHaveLength(4);
+        expect(h.rings.filter(ring => ring.visible)).toHaveLength(4);
+        electronDiffractionRig.updateEquipment(h, pHigh, null);
+        expect(h.rings.filter(ring => ring.visible)).toHaveLength(4);
         const r0High = (h.rings[0]!.geometry.getAttribute('position') as THREE.BufferAttribute).getY(0);
         expect(r0High).toBeLessThan(r0Low);
         expect(r0High).toBeGreaterThan(0);

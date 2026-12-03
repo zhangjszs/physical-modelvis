@@ -190,16 +190,14 @@ export const doublePendulumRig: SceneRig = {
 
         // 初始姿态同步
         const c = result ? chartsOf(result, 'double-pendulum') : undefined;
-        const th1Deg0 = interpSeries(c?.theta_t, 0);
-        const th2Deg0 = interpSeries(c?.y_t, 0);
-        h.pendGroup1.rotation.z =
-            th1Deg0 !== undefined && Number.isFinite(th1Deg0)
-                ? THREE.MathUtils.degToRad(th1Deg0)
-                : THREE.MathUtils.degToRad(angle1);
-        h.pendGroup2.rotation.z =
-            th2Deg0 !== undefined && Number.isFinite(th2Deg0)
-                ? THREE.MathUtils.degToRad(th2Deg0)
-                : THREE.MathUtils.degToRad(angle2) * Math.cos(THREE.MathUtils.degToRad(phaseDiff));
+        const th1Deg0 = c?.theta_t?.points.length ? interpSeries(c.theta_t, 0) : Number.NaN;
+        const th2Deg0 = c?.y_t?.points.length ? interpSeries(c.y_t, 0) : Number.NaN;
+        h.pendGroup1.rotation.z = Number.isFinite(th1Deg0)
+            ? THREE.MathUtils.degToRad(th1Deg0)
+            : THREE.MathUtils.degToRad(angle1);
+        h.pendGroup2.rotation.z = Number.isFinite(th2Deg0)
+            ? THREE.MathUtils.degToRad(th2Deg0)
+            : THREE.MathUtils.degToRad(angle2) * Math.cos(THREE.MathUtils.degToRad(phaseDiff));
 
         if (h.statusLabel) {
             updateTextSprite(
@@ -227,15 +225,10 @@ export const doublePendulumRig: SceneRig = {
 
         const { time, result } = ctx;
         const c = result ? chartsOf(result, 'double-pendulum') : undefined;
-        const engTh1Deg = interpSeries(c?.theta_t, time);
-        const engTh2Deg = interpSeries(c?.y_t, time);
+        const engTh1Deg = c?.theta_t?.points.length ? interpSeries(c.theta_t, time) : Number.NaN;
+        const engTh2Deg = c?.y_t?.points.length ? interpSeries(c.y_t, time) : Number.NaN;
 
-        if (
-            engTh1Deg !== undefined &&
-            engTh2Deg !== undefined &&
-            Number.isFinite(engTh1Deg) &&
-            Number.isFinite(engTh2Deg)
-        ) {
+        if (Number.isFinite(engTh1Deg) && Number.isFinite(engTh2Deg)) {
             h.pendGroup1.rotation.z = THREE.MathUtils.degToRad(engTh1Deg);
             h.pendGroup2.rotation.z = THREE.MathUtils.degToRad(engTh2Deg);
             return;

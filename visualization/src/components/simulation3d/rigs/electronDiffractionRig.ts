@@ -10,6 +10,7 @@ import { makeBox, makeCylinder, makeSphere, makeLine, makeTextSprite, updateText
 import { num } from './params';
 
 const WORLD_SCALE = 0.16;
+const EXPECTED_RING_ORDER_COUNT = 4; // 引擎计算 1–4 级
 
 function ringLine(radius: number, color: number): THREE.Line {
     const pts = Array.from({ length: 49 }, (_, i) => {
@@ -59,7 +60,7 @@ export const electronDiffractionRig: SceneRig = {
         screen.position.set(screenX, cy, 0);
 
         const rings: THREE.Line[] = [];
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < EXPECTED_RING_ORDER_COUNT; i++) {
             const ring = ringLine(0.3 + i * 0.22, i === 0 ? 0xef4444 : i === 1 ? 0x22c55e : 0x3b82f6);
             ring.position.set(screenX, cy, 0);
             group.add(ring);
@@ -116,7 +117,7 @@ function updateElectronDiffraction(
         ringRadiiCm = engineRingChart.points.map(p => p.y).filter(y => Number.isFinite(y) && y > 0);
     } else {
         ringRadiiCm = [];
-        for (let n = 1; n <= 3; n++) {
+        for (let n = 1; n <= EXPECTED_RING_ORDER_COUNT; n++) {
             const sinT = (n * lambdaNm) / (2 * dNm);
             if (sinT < Math.SQRT1_2 - 1e-6) {
                 const r = 50 * Math.tan(2 * Math.asin(sinT));
