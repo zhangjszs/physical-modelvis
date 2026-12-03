@@ -12,7 +12,7 @@ import { PanelSection } from '../common/PanelSection';
  * - 键盘: Tab 聚焦列表容器, ↑/↓ 移动焦点行, Enter 选中, Delete 删除 (A-7)
  * - 可读命名 (S-8): 「点电荷 #3」, 不展示内部完整 id
  */
-export function CompositionOutliner() {
+export function CompositionOutliner({ onFocus }: { onFocus?: (id: string) => void }) {
     const sources = useCompositionStore(s => s.sources);
     const selectedId = useCompositionStore(s => s.selectedId);
     const hoverId = useCompositionStore(s => s.hoverId);
@@ -81,6 +81,7 @@ export function CompositionOutliner() {
                                 setFocusIndex(i);
                                 select(placed.id);
                             }}
+                            onDoubleClick={() => onFocus?.(placed.id)}
                             onMouseEnter={() => setHover(placed.id)}
                             onMouseLeave={() => setHover(null)}
                         >

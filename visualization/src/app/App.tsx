@@ -16,20 +16,47 @@ const LazyCompositionLab = lazy(() =>
     import('../components/composition/CompositionLab').then(m => ({ default: m.CompositionLab }))
 );
 
-// Suspense 完成挂载且场景配置就绪后才发送 APP_READY；不控制仿真时间轴。
+const LazyProjectileSandbox = lazy(() =>
+    import('../components/composition/projectile/ProjectileSandbox').then(m => ({ default: m.ProjectileSandbox }))
+);
+
+// 场景配置及 Suspense 内容就绪后连接；可见性仅为提示，不控制仿真时间轴。
 function LabOSBridge() {
     const initialized = useSimulationStore(s => s.scenes.length > 0);
     useEffect(() => {
         if (!initialized) return;
-        const bridge = connectPhysVisLabOS({
-            onTheme: theme => {
-                const state = useSimulationStore.getState();
-                if (state.theme !== theme) state.toggleTheme();
-            }
-        });
-        if (!bridge.connected) return;
-        bridge.ready();
-        return () => bridge.dispose();
+        let bridge: ReturnType<typeof connectPhysVisLabOS> | undefined;
+        const dispose = () => {
+            bridge?.dispose();
+            bridge = undefined;
+            delete document.documentElement.dataset.labOsVisible;
+            delete document.documentElement.dataset.labOsFocused;
+        };
+        const connect = () => {
+            if (bridge) return;
+            bridge = connectPhysVisLabOS({
+                onTheme: theme => {
+                    const state = useSimulationStore.getState();
+                    if (state.theme !== theme) state.toggleTheme();
+                },
+                onVisibility: ({ visible, focused }) => {
+                    document.documentElement.dataset.labOsVisible = String(visible);
+                    document.documentElement.dataset.labOsFocused = String(focused);
+                }
+            });
+            bridge.ready();
+        };
+        const resume = (event: PageTransitionEvent) => {
+            if (event.persisted) connect();
+        };
+        connect();
+        window.addEventListener('pagehide', dispose);
+        window.addEventListener('pageshow', resume);
+        return () => {
+            window.removeEventListener('pagehide', dispose);
+            window.removeEventListener('pageshow', resume);
+            dispose();
+        };
     }, [initialized]);
     return null;
 }
@@ -45,6 +72,11 @@ export function App() {
     const ensureScenesLoaded = useSimulationStore(s => s.ensureScenesLoaded);
     const setAppMode = useSimulationStore(s => s.setAppMode);
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [projectileSandbox, setProjectileSandbox] = useState(false);
+    const assembleProjectile = () => {
+        setProjectileSandbox(true);
+        setAppMode('composition-lab');
+    };
 
     // 挂载即预载全部场景配置(懒加载领域 chunk)
     useEffect(() => {
@@ -69,7 +101,10 @@ export function App() {
                 <div className="top-bar-right">
                     <button
                         className="btn btn-sm"
-                        onClick={() => setAppMode(appMode === 'composition-lab' ? 'scenes' : 'composition-lab')}
+                        onClick={() => {
+                            setProjectileSandbox(false);
+                            setAppMode(appMode === 'composition-lab' ? 'scenes' : 'composition-lab');
+                        }}
                     >
                         {appMode === 'composition-lab' ? '📚 教材实验' : '🧪 组合实验台'}
                     </button>
@@ -103,9 +138,16 @@ export function App() {
                     }
                 >
                     {appMode === 'composition-lab' ? (
-                        <LazyCompositionLab onExit={() => setAppMode('scenes')} />
+                        projectileSandbox ? (
+                            <LazyProjectileSandbox onReturn={() => setProjectileSandbox(false)} />
+                        ) : (
+                            <LazyCompositionLab
+                                onExit={() => setAppMode('scenes')}
+                                onAssembleProjectile={assembleProjectile}
+                            />
+                        )
                     ) : (
-                        <LazyWorkbenchScene />
+                        <LazyWorkbenchScene onAssembleProjectile={assembleProjectile} />
                     )}
                     {embedded && <LabOSBridge />}
                 </Suspense>

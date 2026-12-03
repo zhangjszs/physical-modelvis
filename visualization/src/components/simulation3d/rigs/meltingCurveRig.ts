@@ -3,7 +3,9 @@
  * 探究晶体 (有固定熔点/温度平台/固液共存) 与非晶体 (无固定熔点/连续软化) 熔化规律
  */
 import * as THREE from 'three';
-import { SceneRig } from '../EquipmentStage';
+import { chartsOf } from 'physics-core';
+import { interpSeries } from '../../../rendering/renderingUtils';
+import type { SceneRig } from '../EquipmentStage';
 import { makeBox, makeCylinder, makeSphere, makeTextSprite } from '../primitives';
 import { num, setLabel } from './params';
 
@@ -19,7 +21,11 @@ interface MeltHandles {
 
 export const meltingCurveRig: SceneRig = {
     worldScale: WORLD_SCALE,
-    clampToGround: true,
+    ownParticles: true,
+
+    framing() {
+        return { position: [4, 3, 5], target: [0, 1.3, 0] };
+    },
 
     buildEquipment(_scene, params) {
         const group = new THREE.Group();
@@ -208,25 +214,18 @@ export const meltingCurveRig: SceneRig = {
         const flicker = 1.0 + Math.sin(ctx.time * 18.0) * 0.08 + Math.cos(ctx.time * 26.0) * 0.05;
         h.flame.scale.set(flicker, flicker * 1.1, flicker);
 
-        // 固液相变动态演示
-        const cycle = (ctx.time % 6.0) / 6.0;
-        const isNonCrystal = Math.round(num(ctx.params['medium'], 0)) === 1;
-
-        // 晶体有平台：前 20% 固态升温，20%~70% 固液共存 (熔化平台)，70%~100% 液态升温
-        let meltRatio = 0;
-        if (isNonCrystal) {
-            meltRatio = cycle; // 非晶体连续软化熔化
-        } else {
-            if (cycle < 0.2) meltRatio = 0;
-            else if (cycle < 0.75) meltRatio = (cycle - 0.2) / 0.55;
-            else meltRatio = 1.0;
-        }
-
+        const charts = ctx.result ? chartsOf(ctx.result, 'melting-curve') : undefined;
+        const tMin = ctx.time / 60;
+        const meltRatio = interpSeries(charts?.v_t, tMin);
+        h.sampleSolid.visible = meltRatio < 1;
         h.sampleSolid.scale.set(1.0 - meltRatio * 0.8, 1.0 - meltRatio * 0.85, 1.0 - meltRatio * 0.8);
         (h.sampleLiquid.material as THREE.MeshPhysicalMaterial).opacity = meltRatio * 0.8;
 
-        // 温度计液柱随温度升高
-        const tHeight = 0.2 + cycle * 0.65;
+        const curve = charts?.x_t;
+        const initial = curve?.points[0]?.y ?? 0;
+        const final = curve?.points.at(-1)?.y ?? initial;
+        const progress = curve ? (interpSeries(curve, tMin) - initial) / Math.max(1, final - initial) : 0;
+        const tHeight = 0.2 + progress * 0.65;
         h.thermometerMercury.scale.y = tHeight / 0.5;
         h.thermometerMercury.position.y = 1.05 + tHeight / 2;
     },

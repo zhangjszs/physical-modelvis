@@ -7,24 +7,34 @@
  * 静电计指针偏转示数、动态电场线组与电容公式 C = εS/(4πkd) 实时 HUD。
  */
 import * as THREE from 'three';
+import { PHYSICS_CONSTANTS } from 'physics-core';
 import { SceneRig } from '../EquipmentStage';
 import { makeBox, makeCylinder, makeTextSprite, updateTextSprite } from '../primitives';
 import { num } from './params';
 
 const WORLD_SCALE = 0.16;
 
+function formatCapacitance(farads: number): string {
+    if (farads >= 1e-6) return `${(farads * 1e6).toFixed(2)} μF`;
+    if (farads >= 1e-9) return `${(farads * 1e9).toFixed(2)} nF`;
+    return `${(farads * 1e12).toFixed(2)} pF`;
+}
+
 interface CapacitorHandles {
     rootGroup: THREE.Group;
     plateFixed: THREE.Mesh;
     plateMoving: THREE.Group; // 可沿滑轨沿 X 轴平移的活动负极板总成
+    plateNeg: THREE.Mesh; // 活动负极板本体（随面积缩放）
     dielectricSlab: THREE.Mesh; // 插入极板间的有机玻璃介质板
     meterNeedle: THREE.Mesh; // 静电计偏转指针
     fieldArrows: THREE.ArrowHelper[];
     statusLabel: THREE.Sprite;
     formulaLabel: THREE.Sprite;
     distanceMm: number;
+    areaM2: number;
     areaCm2: number;
     dielectricConstant: number;
+    capacitanceF: number;
     voltage: number;
 }
 
@@ -32,7 +42,7 @@ export const capacitorRig: SceneRig = {
     worldScale: WORLD_SCALE,
     clampToGround: true,
 
-    buildEquipment(scene, params) {
+    buildEquipment(scene, params, result) {
         const group = new THREE.Group();
 
         // 1. 绝缘基座与双不锈钢导轨滑床 (长 3.2m, 宽 0.8m)
@@ -168,50 +178,83 @@ export const capacitorRig: SceneRig = {
             rootGroup: group,
             plateFixed,
             plateMoving,
+            plateNeg,
             dielectricSlab,
             meterNeedle,
             fieldArrows,
             statusLabel,
             formulaLabel,
-            distanceMm: 10,
+            distanceMm: 1,
+            areaM2: 0.01,
             areaCm2: 100,
-            dielectricConstant: 1,
+            dielectricConstant: 3,
+            capacitanceF: 2.656e-10,
             voltage: 100
         };
 
-        this.updateEquipment(handles, params);
+        this.updateEquipment(handles, params, result);
         return { group, handles };
     },
 
-    updateEquipment(handles, params) {
+    updateEquipment(handles, params, result) {
         const h = handles as CapacitorHandles;
-        // 支持两种场景参数格式：
-        // parallel-plate-capacitor: distance (mm), area (cm²), dielectric / eps
-        // capacitor-charge: emf (V), capacitance (μF)
-        const distMm = num(params['distance'] ?? params['d'] ?? 10, 10);
-        const areaCm2 = num(params['area'] ?? params['S'] ?? 100, 100);
-        const eps = num(params['dielectric'] ?? params['eps'] ?? params['dielectricConstant'] ?? 1, 1);
-        const emf = num(params['emf'] ?? params['voltage'] ?? 100, 100);
+        const mv = result?.diagnostics?.maxValues as Record<string, number> | undefined;
+
+        // 区分 parallel-plate-capacitor 的 area (m²) 与旧别名 S (cm²)，并优先消费引擎 diagnostics.maxValues
+        const distMm =
+            mv?.distance !== undefined ? mv.distance * 1000 : Math.max(0.01, num(params['distance'] ?? params['d'], 1));
+        const areaM2 =
+            mv?.area !== undefined
+                ? mv.area
+                : 'area' in params
+                  ? Math.max(1e-6, num(params['area'], 0.01))
+                  : 'S' in params
+                    ? Math.max(1e-6, num(params['S'], 100) * 1e-4)
+                    : 0.01;
+        const areaCm2 = areaM2 * 1e4;
+        const eps = Math.max(
+            1,
+            num(
+                mv?.epsilonR ??
+                    params['epsilonR'] ??
+                    params['dielectric'] ??
+                    params['eps'] ??
+                    params['dielectricConstant'],
+                1
+            )
+        );
+        const emf = num(mv?.emf ?? params['emf'] ?? params['voltage'], 100);
+
+        const eps0 = PHYSICS_CONSTANTS.epsilon0.value;
+        const capacitanceF =
+            mv?.baseCapacitance ??
+            ('capacitance' in params
+                ? Math.max(1e-12, num(params['capacitance'], 100) * 1e-6)
+                : (eps * eps0 * areaM2) / Math.max(1e-6, distMm * 1e-3));
 
         h.distanceMm = distMm;
+        h.areaM2 = areaM2;
         h.areaCm2 = areaCm2;
         h.dielectricConstant = eps;
+        h.capacitanceF = capacitanceF;
 
-        // 电容相对值 C ∝ ε * S / d
-        const C_rel = (eps * areaCm2) / Math.max(1, distMm);
-        // 若固定电荷 Q (断开电源)，则电压 U ∝ 1/C ∝ d / (εS)
-        const U_val = (emf * 10) / Math.max(1, C_rel);
+        // 固定电荷量 Q = 10 nC 时的电势差示意 U = Q / C ∝ d / (εr · S)
+        const qRefC = 1e-8;
+        const U_val = 'capacitance' in params ? emf : qRefC / Math.max(1e-15, capacitanceF);
         h.voltage = U_val;
 
-        // 视觉映射极板间距 (0.2m ~ 1.2m)
-        const visD = THREE.MathUtils.clamp((distMm / 50) * 1.0, 0.25, 1.2);
+        // 视觉映射极板间距 (0.01~10 mm → 0.24~1.20 m) 与极板面积缩放
+        const visD = THREE.MathUtils.clamp(0.24 + (distMm / 10) * 0.96, 0.24, 1.2);
         h.plateMoving.position.x = -0.6 + visD;
+        const areaScale = THREE.MathUtils.clamp(0.65 + 0.35 * Math.sqrt(areaM2 / 0.01), 0.65, 1.35);
+        h.plateFixed.scale.set(1, areaScale, areaScale);
+        h.plateNeg.scale.set(1, areaScale, areaScale);
 
-        // 介质板在 eps > 1 时插入极板之间，否则退移到侧边
-        if (eps > 1.2) {
+        // 介质板在 ε_r > 1.05 时插入极板之间，空气/真空 (ε_r = 1) 隐藏
+        if (eps > 1.05) {
             h.dielectricSlab.visible = true;
             h.dielectricSlab.position.set(-0.6 + visD * 0.5, 1.05, 0);
-            h.dielectricSlab.scale.set(visD * 0.7, 1, 1);
+            h.dielectricSlab.scale.set(visD * 0.7, areaScale, areaScale);
         } else {
             h.dielectricSlab.visible = false;
         }
@@ -223,23 +266,25 @@ export const capacitorRig: SceneRig = {
             arrow.setLength(visD, 0.1, 0.05);
         });
 
-        // 静电计指针偏转角 θ ∝ U
-        const needleAngle = THREE.MathUtils.clamp((U_val / 200) * (Math.PI / 3), 0.08, Math.PI / 3);
+        // 静电计指针偏转角随电势差单调变化 (U 越大偏角越大；C 越大偏角越小)
+        const logU = Math.log10(Math.max(1e-3, U_val));
+        const needleNorm = THREE.MathUtils.clamp((logU + 1) / 5, 0, 1);
+        const needleAngle = 0.08 + needleNorm * (Math.PI / 3 - 0.08);
         h.meterNeedle.rotation.z = -needleAngle;
 
         if (h.statusLabel) {
             updateTextSprite(
                 h.statusLabel,
-                `板间距 d=${distMm}mm | 正对面积 S=${areaCm2}cm² | 相对介电常数 ε_r=${eps.toFixed(1)}`,
+                `板间距 d=${distMm.toFixed(2)}mm | 正对面积 S=${areaCm2.toFixed(1)}cm² (${areaM2.toFixed(4)}m²) | ε_r=${eps.toFixed(1)}`,
                 '#0f172a',
-                22
+                21
             );
         }
 
         if (h.formulaLabel) {
             updateTextSprite(
                 h.formulaLabel,
-                `电容 C ∝ εS/d ⇛ 静电计测得极板电势差 U ∝ d/(εS) (指针偏角 ${((needleAngle * 180) / Math.PI).toFixed(1)}°)`,
+                `电容 C = ε_r·ε₀·S/d = ${formatCapacitance(capacitanceF)} | 静电计偏角 ${((needleAngle * 180) / Math.PI).toFixed(1)}°`,
                 '#2563eb',
                 19
             );

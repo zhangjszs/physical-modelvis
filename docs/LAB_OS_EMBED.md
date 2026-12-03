@@ -15,3 +15,8 @@
 - CI 在上传原 GitHub Pages 子路径构建产物后另跑根路径构建与 _headers 检查，部署仍只使用原上传产物。
 - 独立 Origin、真实 HTTP 响应头、生产浏览器握手、真实主题与独立访问回归均需验收。不得将模拟消息测试视为线上证据。
 - 若懒加载初始化超过宿主八秒超时，或后续导航使会话失效，宿主保留回退与显式重试；不放宽宿主超时或 CSP。实际性能需要生产验收。
+
+## 当前候选验证边界
+- 基于最新 main 保留平抛装配入口；#189 / PR #262 另行保留，其 App.tsx 修改须在未来合入时复核，不在本 PR 引入视觉改版。
+- CI 单独构建 `visualization/dist`（Pages 子路径）与 `visualization/dist-root`（独立根路径），分别上传；Chromium 使用测试路由加载各自真实构建文件、模拟 HTTPS Origin（非网络托管），验证静态资源、APP_READY、明暗主题、可见性提示、OCR 隔离、pagehide 清理和关闭重开。仅通过实际 CI 日志确认结果。正式响应头、独立 HTTPS 及宿主线上握手仍需 Owner 提供并验收。
+- 可见性提示仅记录在 html 的 data-lab-os-visible / data-lab-os-focused 属性，不修改仿真时间轴；卸载/pagehide 清理提示和监听。
