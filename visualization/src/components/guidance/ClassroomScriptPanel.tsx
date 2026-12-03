@@ -13,7 +13,7 @@ const STEPS = [
 
 type StepId = (typeof STEPS)[number]['id'];
 
-export function ClassroomScriptPanel() {
+export function ClassroomScriptPanel({ onRunSimulation }: { onRunSimulation: () => void }) {
     const currentScene = useSimulationStore(s => s.currentScene);
     const applyPreset = useSimulationStore(s => s.applyPreset);
     const play = useSimulationStore(s => s.play);
@@ -37,6 +37,7 @@ export function ClassroomScriptPanel() {
 
     const handleApplyDemo = () => {
         applyPreset(script.demoParams);
+        onRunSimulation();
         play();
     };
 

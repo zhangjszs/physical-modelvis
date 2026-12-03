@@ -50,8 +50,6 @@ export class MeltingCurveModel extends PhysicsModelBase {
         const durationMin = mc.durationMin ?? 20;
         const L = mc.latentHeat ?? 334; // J/g (冰)
 
-        const totalTime = durationMin * 60; // s
-
         // 温度-时间曲线
         const tempCurve: ChartSeries = {
             xLabel: '时间 t (min)',
@@ -77,97 +75,57 @@ export class MeltingCurveModel extends PhysicsModelBase {
             points: []
         };
 
-        const P0 = (rate / 60) * 10; // 加热功率 (W, 模拟值)
-        const tMeltDuration = mode === 'crystal' ? L / P0 : 0; // 相变时间
+        const P0 = (rate / 60) * 10; // 示例装置的等效热容量为 10 J/K，样品为 1 g
+        const meltsDuringHeating = mode === 'crystal' && T0 <= Tm;
+        const meltStartMin = meltsDuringHeating ? (Tm - T0) / rate : 0;
+        const tMeltDuration = meltsDuringHeating ? L / P0 : 0;
+        const meltEndMin = meltStartMin + tMeltDuration / 60;
 
-        for (let i = 0; i <= sampleCount; i++) {
-            const t = (totalTime * i) / sampleCount;
-            const tMin = t / 60;
-            let T: number;
-            let phase: number;
-
-            if (mode === 'crystal') {
-                if (T0 >= Tm) {
-                    // 已经超过熔点
-                    T = T0 + rate * tMin;
-                    phase = 1;
-                } else if (tMin < (Tm - T0) / rate) {
-                    // 加热到熔点前
-                    T = T0 + rate * tMin;
-                    phase = 0;
-                } else if (tMin < (Tm - T0) / rate + tMeltDuration / 60) {
-                    // 熔化平台
-                    T = Tm;
-                    phase = (tMin - (Tm - T0) / rate) / (tMeltDuration / 60);
-                } else {
-                    // 熔化完成, 继续升温
-                    T = Tm + rate * (tMin - (Tm - T0) / rate - tMeltDuration / 60);
-                    phase = 1;
-                }
-            } else {
-                // 非线性晶体: 连续升温, 带轻微非线性 (模拟软化)
-                T = T0 + rate * tMin + 0.01 * rate * tMin * tMin;
-                phase = Math.min(1, Math.max(0, (T - Tm + 5) / 10)); // 软化区间 ~5°C
+        const sampleAt = (tMin: number) => {
+            if (mode === 'noncrystal') {
+                const temperature = T0 + rate * tMin + 0.01 * rate * tMin * tMin;
+                return { temperature, phase: Math.min(1, Math.max(0, (temperature - Tm + 5) / 10)) };
             }
-
-            tempCurve.points.push({
-                x: parseFloat(tMin.toFixed(4)),
-                y: parseFloat(T.toFixed(4))
-            });
-            powerCurve.points.push({
-                x: parseFloat(tMin.toFixed(4)),
-                y: parseFloat(P0.toFixed(4))
-            });
-            phaseCurve.points.push({
-                x: parseFloat(tMin.toFixed(4)),
-                y: parseFloat(phase.toFixed(4))
-            });
-        }
-
-        // 静态轨迹 (单帧)
-        const trajectory: TrajectoryPoint[] = [
-            {
-                t: 0,
-                position: { x: 0, y: T0 },
-                velocity: { x: 0, y: 0 },
-                kineticEnergy: 0,
-                potentialEnergy: 0
+            if (!meltsDuringHeating) return { temperature: T0 + rate * tMin, phase: 1 };
+            if (tMin < meltStartMin) return { temperature: T0 + rate * tMin, phase: 0 };
+            if (tMin < meltEndMin) {
+                return { temperature: Tm, phase: (tMin - meltStartMin) / (tMeltDuration / 60) };
             }
-        ];
+            return { temperature: Tm + rate * (tMin - meltEndMin), phase: 1 };
+        };
 
-        const keyframes: Keyframe[] = [
-            {
-                label: '起始',
-                t: 0,
-                position: { x: 0, y: T0 },
-                velocity: { x: 0, y: 0 },
-                description: `T₀=${T0}°C, 加热速率 ${rate}°C/min`
-            },
-            {
-                label: mode === 'crystal' ? '熔点' : '软化点',
-                t: mode === 'crystal' ? ((Tm - T0) / rate) * 60 : totalTime / 2,
-                position: {
-                    x:
-                        mode === 'crystal'
-                            ? parseFloat(((Tm - T0) / rate).toFixed(2))
-                            : parseFloat((durationMin / 2).toFixed(2)),
-                    y: mode === 'crystal' ? Tm : parseFloat((T0 + (rate * durationMin) / 2).toFixed(2))
-                },
-                velocity: { x: 0, y: 0 },
-                description:
-                    mode === 'crystal'
-                        ? `晶体平台: T_m=${Tm}°C, 相变潜热 L=${L}J/g`
-                        : `非晶体: 软化区间 T≈${Tm - 5}~${Tm + 5}°C`
-            }
-        ];
-
-        if (mode === 'crystal') {
+        const times = new Set(Array.from({ length: sampleCount + 1 }, (_, i) => (durationMin * i) / sampleCount));
+        const keyframes: Keyframe[] = [];
+        const addEvent = (label: string, tMin: number, description: string) => {
+            if (tMin < 0 || tMin > durationMin) return;
+            times.add(tMin);
             keyframes.push({
-                label: '完全熔化',
-                t: parseFloat((totalTime * 0.8).toFixed(1)),
-                position: { x: parseFloat((durationMin * 0.8).toFixed(2)), y: parseFloat((Tm + 10).toFixed(1)) },
+                label,
+                t: tMin * 60,
+                position: { x: tMin, y: sampleAt(tMin).temperature },
                 velocity: { x: 0, y: 0 },
-                description: `熔化完成, 液相继续升温, L=${L}J/g`
+                description
+            });
+        };
+
+        addEvent('起始', 0, `T₀=${T0}°C, 加热速率 ${rate}°C/min`);
+        if (meltsDuringHeating) {
+            addEvent('开始熔化', meltStartMin, `T_m=${Tm}°C，开始吸收熔化潜热`);
+            addEvent('完全熔化', meltEndMin, `T_m=${Tm}°C，液相分数达到 100%`);
+        }
+        addEvent('结束', durationMin, `T=${sampleAt(durationMin).temperature.toFixed(1)}°C`);
+
+        // 样品固定在容器内，轨迹只承载工作台秒制播放时钟。
+        const trajectory: TrajectoryPoint[] = [];
+        for (const tMin of [...times].sort((a, b) => a - b)) {
+            const { temperature, phase } = sampleAt(tMin);
+            tempCurve.points.push({ x: tMin, y: temperature });
+            powerCurve.points.push({ x: tMin, y: P0 });
+            phaseCurve.points.push({ x: tMin, y: phase });
+            trajectory.push({
+                t: tMin * 60,
+                position: { x: 0, y: 0 },
+                velocity: { x: 0, y: 0 }
             });
         }
 
@@ -213,6 +171,8 @@ export class MeltingCurveModel extends PhysicsModelBase {
                     latentHeat: L,
                     heatingPower: P0,
                     tMeltDuration,
+                    meltStartMin: meltsDuringHeating ? meltStartMin : -1,
+                    meltEndMin: meltsDuringHeating ? meltEndMin : -1,
                     finalTemp: tempCurve.points[tempCurve.points.length - 1].y,
                     finalPhase: phaseCurve.points[phaseCurve.points.length - 1].y
                 },

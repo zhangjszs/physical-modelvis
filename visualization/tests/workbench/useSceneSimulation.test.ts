@@ -80,24 +80,32 @@ describe('useSceneSimulation', () => {
         expect(mockRun).toHaveBeenCalledTimes(1);
     });
 
-    // 回归 (QA 巡检第 8 轮): ParameterPanel 用 150ms debounce 延迟调用 onRunSimulation(),
-    // 定时器拿到的是“创建它那一帧”的 runSimulation 身份。旧实现从渲染期闭包读 parameters,
-    // 于是每次重算用的都是上一个参数值 → 用户看到“改完参数结果滞后一步，必须再改一次才刷新”。
-    it('回归: 用旧一帧的 runSimulation 身份重算, 也必须用最新参数', () => {
+    it('#224 立即运行清除待执行的实时仿真', () => {
+        vi.useFakeTimers();
+        try {
+            mockRun.mockReturnValue({ result: okResult, error: null });
+            const { result } = renderHook(() => useSceneSimulation());
+            mockRun.mockClear();
+            act(() => {
+                const { scheduleSimulation, runSimulation } = result.current;
+                scheduleSimulation();
+                runSimulation();
+                vi.advanceTimersByTime(150);
+            });
+            expect(mockRun).toHaveBeenCalledExactlyOnceWith(expect.anything(), { angle: 45 });
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it('回归: 旧闭包调用 runSimulation 时仍取最新参数', () => {
         mockRun.mockReturnValue({ result: okResult, error: null });
         const { result } = renderHook(() => useSceneSimulation());
-        const staleRun = result.current.runSimulation; // debounce 捕获的就是这个旧身份
-
-        act(() => {
-            useSimulationStore.getState().setParameter('angle', 60);
-        });
+        const staleRun = result.current.runSimulation;
+        act(() => useSimulationStore.getState().setParameter('angle', 60));
         mockRun.mockClear();
-
-        act(() => {
-            staleRun();
-        });
-        const passedParams = mockRun.mock.calls[0]![1];
-        expect(passedParams, '重算用的是过期参数 → 结果会滞后一步').toMatchObject({ angle: 60 });
+        act(() => staleRun());
+        expect(mockRun.mock.calls[0]![1]).toMatchObject({ angle: 60 });
     });
 
     it('回归: 连续两次修改参数, 第二次重算必须反映第二次的值', () => {

@@ -1,10 +1,11 @@
 /**
  * 宇宙射线 rig — 原初宇宙线 → 大气簇射 → 屏蔽层 → 地面探测器
- * 屏蔽材料: 0=空气(透明) 1=铅(灰) 2=水(蓝); 海拔越高次级粒子越多
+ * 屏蔽材料: 0=空气(透明) 1=铅(灰) 2=水(蓝); 标牌显示引擎的垂直 μ 子通量
  * 用于 cosmic-ray
  */
 import * as THREE from 'three';
-import { SceneRig } from '../EquipmentStage';
+import type { SimulationResult } from 'physics-core';
+import type { SceneRig } from '../EquipmentStage';
 import { makeBox, makeLine, makeArrow, makeTextSprite } from '../primitives';
 import { num } from './params';
 
@@ -21,7 +22,7 @@ const SHIELD_OPACITY = [0.06, 0.82, 0.5];
 export const cosmicRayRig: SceneRig = {
     worldScale: WORLD_SCALE,
 
-    buildEquipment(scene, params) {
+    buildEquipment(scene, params, result) {
         const group = new THREE.Group();
 
         // 原初宇宙线 (顶部入射)
@@ -54,19 +55,19 @@ export const cosmicRayRig: SceneRig = {
         detector.position.set(0, 0.15, 0);
         group.add(detector);
 
-        const label = makeTextSprite('空气屏蔽', '#334155', 26, { x: 1.1, y: 0.22 });
+        const label = makeTextSprite('空气屏蔽', '#334155', 26, { x: 2.65, y: 0.45 });
         label.position.set(2.6, 1.0, 0);
         group.add(label);
 
         scene.add(group);
 
         const handles: CosmicHandles = { shielding, label };
-        updateCosmic(handles, params);
+        updateCosmic(handles, params, result);
         return { group, handles: { shielding, label } };
     },
 
-    updateEquipment(handles, params) {
-        updateCosmic(handles as CosmicHandles, params);
+    updateEquipment(handles, params, result) {
+        updateCosmic(handles as CosmicHandles, params, result);
     },
 
     getVisualPosition(pos) {
@@ -78,15 +79,19 @@ export const cosmicRayRig: SceneRig = {
     }
 };
 
-function updateCosmic(h: CosmicHandles, params: Record<string, number>): void {
+function updateCosmic(h: CosmicHandles, params: Record<string, number>, result?: SimulationResult | null): void {
     const mode = Math.round(num(params['shieldingMode'], 0));
-    const alt = num(params['altitude'], 0);
+    const readouts = result?.diagnostics?.maxValues;
+    const alt = readouts?.h ?? num(params['altitude'], 0);
     const mat = h.shielding.material as THREE.MeshStandardMaterial;
     mat.color.setHex(SHIELD_COLOR[mode] ?? 0x93c5fd);
     mat.transparent = true;
     mat.opacity = SHIELD_OPACITY[mode] ?? 0.06;
     const name = mode === 1 ? '铅屏蔽' : mode === 2 ? '水屏蔽' : '空气屏蔽';
-    const txt = `${name}  海拔 ${Math.round(alt)} m`;
+    const txt =
+        readouts?.rateShielded === undefined
+            ? `${name}  海拔 ${Math.round(alt)} m`
+            : `${name} ${Math.round(alt)} m | μ ${readouts.rateShielded.toFixed(2)} cm⁻²·min⁻¹`;
     const canvas = (h.label.material as THREE.SpriteMaterial).map?.image as HTMLCanvasElement | undefined;
     if (canvas) {
         const ctx = canvas.getContext('2d')!;

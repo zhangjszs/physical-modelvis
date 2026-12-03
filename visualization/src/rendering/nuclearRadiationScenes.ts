@@ -276,14 +276,15 @@ export function drawRadiationDeflectionScene(o: ModernSceneOptions): void {
 }
 
 export function drawCosmicRayScene(o: ModernSceneOptions): void {
-    const { ctx, width: w, height: h, isDark, params } = o;
+    const { ctx, width: w, height: h, isDark, params, simulationResult } = o;
     clearScene(ctx, w, h, isDark);
     drawTitle(ctx, '宇宙射线 — 大气簇射与屏蔽衰减', w, isDark, { size: 18, y: 28 });
 
-    const alt = params['altitude'] ?? 0; // m
+    const readouts = simulationResult?.diagnostics?.maxValues;
+    const charts = simulationResult ? chartsOf(simulationResult, 'cosmic-ray') : undefined;
+    const alt = readouts?.h ?? params['altitude'] ?? 0;
     const sm = params['shieldingMode'] ?? 0;
     const shieldName = sm === 1 ? '铅屏蔽' : sm === 2 ? '水屏蔽' : '空气';
-    const lambdaEff = sm === 1 ? 0.2 : sm === 2 ? 1.5 : 8.0; // km (示意衰减长度)
     const top = 60,
         bot = h - 50;
     const atmH = bot - top;
@@ -353,7 +354,7 @@ export function drawCosmicRayScene(o: ModernSceneOptions): void {
         ctx.textAlign = 'left';
     }
 
-    // 右: 通量衰减曲线 N = N₀·e^(−d/λ)
+    // 右：屏蔽层厚度与透射率
     const plotX = w * 0.62,
         plotY = 70,
         plotW = w - plotX - 30,
@@ -368,19 +369,17 @@ export function drawCosmicRayScene(o: ModernSceneOptions): void {
     ctx.strokeStyle = COL.orange;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
-    for (let i = 0; i <= 100; i++) {
-        const d = (i / 100) * 30; // km
-        const N = Math.exp(-d / lambdaEff);
-        const x = plotX + (d / 30) * plotW;
-        const y = plotY + plotH - N * plotH;
-        if (i === 0) ctx.moveTo(x, y);
+    charts?.y_t?.points.forEach((point, index) => {
+        const x = plotX + (point.x / 200) * plotW;
+        const y = plotY + plotH - point.y * plotH;
+        if (index === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
-    }
+    });
     ctx.stroke();
     ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
     ctx.font = '11px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('μ 子通量 N(d) = N₀·e^(−d/λ)', plotX + plotW / 2, plotY + plotH + 34);
+    ctx.fillText('μ 子透射率 / 屏蔽厚度 (0–200 cm)', plotX + plotW / 2, plotY + plotH + 34);
     ctx.textAlign = 'left';
 
     drawHud(
@@ -389,7 +388,14 @@ export function drawCosmicRayScene(o: ModernSceneOptions): void {
         [
             { label: '海拔', value: `${alt} m` },
             { label: '屏蔽', value: shieldName },
-            { label: 'λ_eff', value: `${lambdaEff} km` }
+            {
+                label: '垂直 μ 子',
+                value: readouts?.rateAtAlt === undefined ? '—' : `${readouts.rateAtAlt.toFixed(2)} cm⁻²·min⁻¹`
+            },
+            {
+                label: '屏蔽后',
+                value: readouts?.rateShielded === undefined ? '—' : `${readouts.rateShielded.toFixed(2)} cm⁻²·min⁻¹`
+            }
         ],
         { boxW: 230, lineH: 16 }
     );
