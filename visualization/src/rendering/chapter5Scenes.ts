@@ -777,15 +777,18 @@ export function drawCentrifugalScene(opts: MechanicsSceneOptions): void {
     const mu = params['frictionCoeff'] ?? 0.5;
     const g = G_ACCELERATION;
 
-    const omegaCrit = Math.sqrt((mu * g) / Math.max(0.01, radius));
-    const isSliding = omega > omegaCrit;
-    const Fneeded = mass * omega * omega * radius;
-    const Fmax = mu * mass * g;
+    const diagnostics = simulationResult?.diagnostics?.maxValues;
+    const omegaCrit = diagnostics?.omegaCrit ?? Math.sqrt((mu * g) / Math.max(0.01, radius));
+    const isSliding = diagnostics?.slipStartT === undefined ? omega > omegaCrit : diagnostics.slipStartT >= 0;
+    const Fneeded = diagnostics?.F_required ?? mass * omega * omega * radius;
+    const Fmax = diagnostics?.F_fricMax ?? mu * mass * g;
 
     // 布局：俯视图转盘
     const cx = width * 0.45;
-    const cy = height * 0.5;
-    const R = Math.min(width, height) * 0.25;
+    const cy = height * 0.38;
+    const endpoint = simulationResult?.trajectories[0]?.at(-1)?.position;
+    // 以同一比例绘制半径为 1 m 的转盘与物块，留足切线行程。
+    const R = Math.min(Math.min(width, height) * 0.25, (height * 0.43) / Math.max(1, endpoint?.y ?? 0));
 
     drawTitle(ctx, `离心现象: F需=mω²r vs F实=μmg`, width, isDark);
 
@@ -820,31 +823,19 @@ export function drawCentrifugalScene(opts: MechanicsSceneOptions): void {
     ctx.arc(cx, cy, 5, 0, Math.PI * 2);
     ctx.fill();
 
-    // 物块位置
-    const rPx = (radius / Math.max(0.01, 1)) * R;
-    let blockAngle: number;
-    if (isSliding && simulationResult) {
-        const f = getFrame(simulationResult, currentTime);
-        if (f) {
-            blockAngle = Math.atan2(f.position.y, f.position.x);
-        } else {
-            blockAngle = phase;
-        }
-    } else {
-        blockAngle = phase;
-    }
-    const blockR = isSliding ? Math.min(rPx + currentTime * 20, R * 1.5) : rPx;
-    const bx = cx + blockR * Math.cos(blockAngle);
-    const by = cy + blockR * Math.sin(blockAngle);
+    // 物块位置采用引擎帧，空结果时保留转盘示意。
+    const frame = getFrame(simulationResult, currentTime);
+    const bx = cx + (frame?.position.x ?? radius * Math.cos(phase)) * R;
+    const by = cy + (frame?.position.y ?? radius * Math.sin(phase)) * R;
 
     // 物块
     drawBlock(ctx, bx, by, 30, 30, isSliding ? RED : BLUE, isDark, `${mass}kg`);
 
     // 向心力箭头
-    if (!isSliding) {
-        const fDirX = (cx - bx) / rPx;
-        const fDirY = (cy - by) / rPx;
-        drawArrow(ctx, bx, by, bx + fDirX * 50, by + fDirY * 50, GREEN, 'f=μmg');
+    if (!isSliding && Fneeded > 0) {
+        const distance = Math.hypot(cx - bx, cy - by);
+        if (distance > 0)
+            drawArrow(ctx, bx, by, bx + ((cx - bx) / distance) * 50, by + ((cy - by) / distance) * 50, GREEN, 'fₛ');
     }
 
     // 临界条件标注
@@ -854,7 +845,7 @@ export function drawCentrifugalScene(opts: MechanicsSceneOptions): void {
     ctx.fillText(
         isSliding
             ? `ω=${omega.toFixed(1)} > ω临界=${omegaCrit.toFixed(1)} → 离心滑出！`
-            : `ω=${omega.toFixed(1)} < ω临界=${omegaCrit.toFixed(1)} → 随盘转动`,
+            : `ω=${omega.toFixed(1)} ≤ ω临界=${omegaCrit.toFixed(1)} → 随盘转动`,
         width / 2,
         height * 0.14
     );

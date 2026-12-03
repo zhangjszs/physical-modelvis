@@ -61,14 +61,14 @@ export const melting_curveScene: SceneConfig = {
             title: '熔化/凝固曲线 (T-t)',
             model: 'melting-curve',
             bodies: [
-                { id: 'sample', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }
+                { id: 'sample', mass: { value: 0.001, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }
             ],
             constraints: {
                 meltingCurve: {
                     mode: medium,
                     meltingPoint,
                     heatingRate,
-                    initialTemp: 0,
+                    initialTemp: meltingPoint - 10,
                     durationMin,
                     sampleCount: 200,
                     latentHeat: 334

@@ -116,12 +116,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     applyPreset: parameters => {
-        set(s => ({
-            parameters: { ...parameters },
-            currentTime: 0,
-            currentFrameIndex: 0,
-            sceneLoadVersion: s.sceneLoadVersion + 1
-        }));
+        set({ parameters: { ...parameters } });
     },
 
     setSimulationResult: result => {

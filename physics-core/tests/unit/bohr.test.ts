@@ -85,4 +85,35 @@ describe('BohrModel', () => {
         expect(r.explanation.summary).toContain('巴尔末');
         expect(r.explanation.summary).toContain('nm');
     });
+
+    it.each([3, 4, 6, 10])('maxN=%i 的巴尔末名称对应固定的上能级', maxN => {
+        const result = model.solve(makeProblem({ series: 'Balmer', maxN }));
+        const lines = [
+            ['Hα', 3, 656.3],
+            ['Hβ', 4, 486.2],
+            ['Hγ', 5, 434.1],
+            ['Hδ', 6, 410.2]
+        ] as const;
+        const expected = lines.filter(([, n]) => n <= maxN);
+        expect(result.keyframes).toHaveLength(expected.length);
+        expected.forEach(([label, upper, wavelength], index) => {
+            const frame = result.keyframes[index];
+            expect(frame.label).toBe(label);
+            expect(frame.position.x).toBe(upper);
+            expect(frame.description).toContain(`n=${upper}→2`);
+            expect(result.charts.y_t!.points[index].y).toBeCloseTo(wavelength, 0);
+        });
+        expect(result.explanation.steps[1].description).toBe('n=3→2 发射光子');
+        expect(result.explanation.steps[1].calculation).toContain('656.');
+    });
+
+    it.each([
+        ['Lyman', 3, 'n=2→1 发射光子'],
+        ['Paschen', 5, 'n=4→3 发射光子'],
+        ['Paschen', 3, '当前线系没有可用跃迁']
+    ] as const)('%s maxN=%i 使用选定线系的实际跃迁说明', (series, maxN, description) => {
+        const result = model.solve(makeProblem({ series, maxN }));
+        expect(result.explanation.steps[1].description).toBe(description);
+        expect(result.charts.x_t!.points).toHaveLength(maxN);
+    });
 });

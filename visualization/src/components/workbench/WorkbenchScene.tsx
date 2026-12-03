@@ -28,7 +28,7 @@ export function WorkbenchScene() {
     const is3DScene = hasSceneRig(currentScene);
 
     const scene = scenes.find(s => s.id === currentScene);
-    const { runSimulation } = useSceneSimulation();
+    const { runSimulation, scheduleSimulation } = useSceneSimulation();
     useCompareSimulations();
 
     return (
@@ -80,7 +80,7 @@ export function WorkbenchScene() {
                 {dataOpen && <DataDrawer onClose={() => setDataOpen(false)} />}
             </main>
 
-            <InspectorPanel onRunSimulation={runSimulation} />
+            <InspectorPanel onRunSimulation={runSimulation} onScheduleSimulation={scheduleSimulation} />
 
             <OverlayDrawer
                 open={formulaOpen}

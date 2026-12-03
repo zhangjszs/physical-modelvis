@@ -22,7 +22,8 @@ import {
     drawEmptyState,
     seededRand,
     drawMiniChart,
-    drawThermalArrow
+    drawThermalArrow,
+    interpSeries
 } from './renderingUtils';
 
 export interface ThermalSceneOptions {
@@ -39,10 +40,12 @@ export function drawMeltingCurveScene(o: ThermalSceneOptions): void {
     const { ctx, width: w, height: h, isDark, params, simulationResult, currentTime } = o;
     clearScene(ctx, w, h, isDark);
 
-    const isNonCrystal = (params['medium'] ?? 0) === 1;
-    const Tm = params['meltingPoint'] ?? 50;
-    const heatRate = params['heatingRate'] ?? 5;
-    const durationMin = params['duration'] ?? 20;
+    const diagnostics = simulationResult?.diagnostics.maxValues;
+    const isNonCrystal =
+        diagnostics?.modeCode === undefined ? (params['medium'] ?? 0) === 1 : diagnostics.modeCode === 0;
+    const Tm = diagnostics?.meltingPoint ?? params['meltingPoint'] ?? 0;
+    const heatRate = diagnostics?.heatingRate ?? params['heatingRate'] ?? 5;
+    const durationMin = diagnostics?.durationMin ?? params['duration'] ?? 20;
 
     drawTitle(ctx, isNonCrystal ? '非晶体熔化 (连续软化)' : '晶体熔化/凝固曲线 (T-t)', w, isDark, { size: 18, y: 28 });
 
@@ -68,14 +71,15 @@ export function drawMeltingCurveScene(o: ThermalSceneOptions): void {
     let Tmax = Math.max(Tm + 30, heatRate * durationMin);
 
     // 从 simulationResult 获取数据
-    const chart = simulationResult?.charts?.x_t;
+    const charts = simulationResult ? chartsOf(simulationResult, 'melting-curve') : undefined;
+    const chart = charts?.x_t;
     let dataPoints: Array<{ t: number; T: number }> = [];
     if (chart && chart.points.length > 0) {
         dataPoints = chart.points.map(p => ({ t: p.x, T: p.y }));
         const allT = dataPoints.map(p => p.T);
         Tmin = Math.min(...allT);
         Tmax = Math.max(...allT);
-        const pad = (Tmax - Tmin) * 0.1;
+        const pad = Math.max(1, (Tmax - Tmin) * 0.1);
         Tmin -= pad;
         Tmax += pad;
     } else {
@@ -99,7 +103,7 @@ export function drawMeltingCurveScene(o: ThermalSceneOptions): void {
         }
     }
 
-    const sx = (tv: number) => chartX + ((tv - tMin) / (tMax - tMin)) * chartW;
+    const sx = (tv: number) => chartX + ((tv - tMin) / Math.max(Number.EPSILON, tMax - tMin)) * chartW;
     const sy = (Tv: number) => chartY + chartH - ((Tv - Tmin) / (Tmax - Tmin)) * chartH;
 
     // 轴
@@ -141,10 +145,10 @@ export function drawMeltingCurveScene(o: ThermalSceneOptions): void {
     // 平台段阴影 (仅晶体)
     if (!isNonCrystal && dataPoints.length > 0) {
         // 找到平台段 (T ≈ Tm)
-        const platPoints = dataPoints.filter(p => Math.abs(p.T - Tm) < 1.0);
-        if (platPoints.length > 1) {
-            const tStart = platPoints[0]!.t;
-            const tEnd = platPoints[platPoints.length - 1]!.t;
+        const plateau = diagnostics ? [] : dataPoints.filter(p => Math.abs(p.T - Tm) < 1.0);
+        const tStart = diagnostics?.meltStartMin ?? plateau[0]?.t ?? -1;
+        const tEnd = Math.min(tMax, diagnostics?.meltEndMin ?? plateau.at(-1)?.t ?? -1);
+        if (tStart >= 0 && tEnd > tStart) {
             const xStart = sx(tStart);
             const xEnd = sx(tEnd);
             ctx.fillStyle = 'rgba(59,130,246,0.18)';
@@ -181,7 +185,7 @@ export function drawMeltingCurveScene(o: ThermalSceneOptions): void {
     ctx.stroke();
 
     // 当前时间指示
-    const curT = currentTime % (tMax + 1);
+    const curT = Math.max(tMin, Math.min(tMax, currentTime / 60));
     const curX = sx(curT);
     if (curX >= chartX && curX <= chartX + chartW) {
         ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.5)' : 'rgba(100,116,139,0.4)';
@@ -291,7 +295,13 @@ export function drawMeltingCurveScene(o: ThermalSceneOptions): void {
         ctx,
         isDark,
         [
-            { label: 't', value: `${(currentTime % (tMax + 1)).toFixed(1)} min` },
+            { label: 't', value: `${curT.toFixed(1)} min` },
+            ...(chart?.points.length
+                ? [
+                      { label: 'T', value: `${interpSeries(chart, curT).toFixed(1)} °C` },
+                      { label: '液相', value: `${(interpSeries(charts?.v_t, curT) * 100).toFixed(0)}%` }
+                  ]
+                : []),
             { label: 'Tm', value: `${Tm} °C` },
             { label: 'rate', value: `${heatRate} °C/min` },
             { label: 'type', value: isNonCrystal ? '非晶体' : '晶体' }

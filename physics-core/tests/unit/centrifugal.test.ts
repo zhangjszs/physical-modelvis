@@ -132,7 +132,7 @@ describe('CentrifugalModel', () => {
     it('离心时关键点包含 "开始滑动"', () => {
         const res = model.solve(makeProblem({ angularSpeed: 5 }));
         const labels = res.keyframes.map(k => k.label);
-        expect(labels).toContain('开始滑动 (临界)');
+        expect(labels).toContain('开始滑动');
     });
 
     it('不离心时关键点包含 1/4 周等', () => {
@@ -156,14 +156,32 @@ describe('CentrifugalModel', () => {
         }
     });
 
-    it('受力分析图包含 4 个力', () => {
-        const res = model.solve(makeProblem());
-        const fd = res.charts.force_diagram!;
-        expect(fd.forces.length).toBe(4);
-        const hasFriction = fd.forces.some(f => f.name.includes('摩擦'));
-        const hasRequired = fd.forces.some(f => f.name.includes('需'));
-        expect(hasFriction).toBe(true);
-        expect(hasRequired).toBe(true);
+    it.each([1, 200, 1000])('超过临界时从 t=0 释放并沿切线恒速 (样本数 %i)', sampleCount => {
+        const res = model.solve(
+            makeProblem({ radius: 0.3, angularSpeed: 5, frictionCoeff: 0.5, duration: 3, sampleCount })
+        );
+        expect(res.diagnostics.maxValues.slipStartT).toBe(0);
+        expect(res.keyframes.find(frame => frame.label === '开始滑动')?.t).toBe(0);
+        expect(res.trajectories[0]?.at(-1)?.position).toEqual({ x: 0.3, y: 4.5 });
+        for (const frame of res.trajectories[0]) {
+            expect(frame.position.x).toBeCloseTo(0.3);
+            expect(frame.position.y).toBeCloseTo(1.5 * frame.t);
+            expect(frame.velocity).toEqual({ x: 0, y: 1.5 });
+            expect(frame.acceleration).toEqual({ x: 0, y: 0 });
+            expect(frame.kineticEnergy).toBeCloseTo(1.125, 12);
+        }
+        expect(res.charts.force_diagram?.netForce).toEqual({ x: 0, y: 0 });
+    });
+
+    it('临界等号随盘转动，紧邻临界的超速才释放', () => {
+        const r = 0.3;
+        const omegaCrit = Math.sqrt((0.5 * 9.8) / r);
+        const critical = model.solve(makeProblem({ radius: r, frictionCoeff: 0.5, angularSpeed: omegaCrit }));
+        const over = model.solve(makeProblem({ radius: r, frictionCoeff: 0.5, angularSpeed: omegaCrit * (1 + 1e-8) }));
+        expect(critical.diagnostics.maxValues.slipStartT).toBe(-1);
+        expect(critical.trajectories[0]?.[0]?.acceleration?.x).toBeCloseTo(-4.9);
+        expect(critical.charts.force_diagram?.netForce.x).toBeCloseTo(-4.9);
+        expect(over.diagnostics.maxValues.slipStartT).toBe(0);
     });
 
     it('conservedQuantities 在不离心时包含圆周运动守恒量', () => {
