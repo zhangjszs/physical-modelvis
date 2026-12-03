@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { getSceneSync, loadAllScenes } from '../../src/scenes/sceneRegistry';
 import { runSceneSimulation } from '../../src/adapters/physicsCoreAdapter';
 import { circuitRig } from '../../src/components/simulation3d/rigs/circuitRig';
+import { getPlaybackDuration } from '../../src/utils/frameUtils';
 
 interface CircuitHandlesView {
     emf: number;
@@ -58,7 +59,7 @@ describe('#199 circuitRig: circuit / load-voltage / bulb-vi 阻值、内阻与�
         const sc = getSceneSync('load-voltage')!;
         expect(sc).toBeDefined();
 
-        const params = { emf: 12, internalResistance: 2, loadRMin: 1, loadRMax: 10, duration: 5 };
+        const params = { emf: 12, internalResistance: 2, loadRMin: 1, loadRMax: 10, duration: 10 };
         const sim = runSceneSimulation(sc, params);
         expect(sim.error).toBeNull();
 
@@ -82,7 +83,12 @@ describe('#199 circuitRig: circuit / load-voltage / bulb-vi 阻值、内阻与�
         expect(uStart).toBeCloseTo(4, 2);
         expect(iStart).toBeCloseTo(4, 2);
 
-        circuitRig.onAnimate?.(h, { time: 2.5, ballPos: new THREE.Vector3(), params, result: sim.result });
+        circuitRig.onAnimate?.(h, {
+            time: params.duration / 2,
+            ballPos: new THREE.Vector3(),
+            params,
+            result: sim.result
+        });
         const rMid = h.loadR;
         const uMid = h.voltageU;
         const xMid = h.sliderMesh.position.x;
@@ -90,8 +96,10 @@ describe('#199 circuitRig: circuit / load-voltage / bulb-vi 阻值、内阻与�
         expect(uMid).toBeGreaterThan(uStart);
         expect(xMid).toBeGreaterThan(xStart);
 
-        circuitRig.onAnimate?.(h, { time: 5, ballPos: new THREE.Vector3(), params, result: sim.result });
+        const playbackEnd = getPlaybackDuration(sim.result!.trajectories);
+        circuitRig.onAnimate?.(h, { time: playbackEnd, ballPos: new THREE.Vector3(), params, result: sim.result });
         expect(h.loadR).toBeCloseTo(10000, 1);
+        expect(playbackEnd).toBe(params.duration);
         expect(h.voltageU).toBeGreaterThan(uMid);
         expect(h.currentI).toBeLessThan(iStart);
         expect(h.sliderMesh.position.x).toBeGreaterThan(xMid);
