@@ -18,7 +18,7 @@ const FormulaPanel = lazy(() => import('../formula/FormulaPanel').then(m => ({ d
  * 课堂演示工作台 — 所有场景的统一入口。
  * 壳组件只做布局编排；仿真/对比/3D 逻辑由 hooks 提供。
  */
-export function WorkbenchScene() {
+export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?: () => void }) {
     const currentScene = useSimulationStore(s => s.currentScene);
     const scenes = useSimulationStore(s => s.scenes);
     const [formulaOpen, setFormulaOpen] = useState(false);
@@ -44,6 +44,11 @@ export function WorkbenchScene() {
                         <h2>{scene?.name ?? '物理实验'}</h2>
                     </div>
                     <div className="stage-actions">
+                        {currentScene === 'projectile' && onAssembleProjectile && (
+                            <button type="button" className="btn btn-sm" onClick={onAssembleProjectile}>
+                                在沙盒装配平抛
+                            </button>
+                        )}
                         {is3DScene && (
                             <div className="segmented-switch" aria-label="演示维度切换">
                                 <button

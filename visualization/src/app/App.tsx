@@ -15,6 +15,10 @@ const LazyCompositionLab = lazy(() =>
     import('../components/composition/CompositionLab').then(m => ({ default: m.CompositionLab }))
 );
 
+const LazyProjectileSandbox = lazy(() =>
+    import('../components/composition/projectile/ProjectileSandbox').then(m => ({ default: m.ProjectileSandbox }))
+);
+
 export function App() {
     const errorMessage = useSimulationStore(s => s.errorMessage);
     const theme = useSimulationStore(s => s.theme);
@@ -25,6 +29,11 @@ export function App() {
     const ensureScenesLoaded = useSimulationStore(s => s.ensureScenesLoaded);
     const setAppMode = useSimulationStore(s => s.setAppMode);
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [projectileSandbox, setProjectileSandbox] = useState(false);
+    const assembleProjectile = () => {
+        setProjectileSandbox(true);
+        setAppMode('composition-lab');
+    };
 
     // 挂载即预载全部场景配置(懒加载领域 chunk)
     useEffect(() => {
@@ -49,7 +58,10 @@ export function App() {
                 <div className="top-bar-right">
                     <button
                         className="btn btn-sm"
-                        onClick={() => setAppMode(appMode === 'composition-lab' ? 'scenes' : 'composition-lab')}
+                        onClick={() => {
+                            setProjectileSandbox(false);
+                            setAppMode(appMode === 'composition-lab' ? 'scenes' : 'composition-lab');
+                        }}
                     >
                         {appMode === 'composition-lab' ? '📚 教材实验' : '🧪 组合实验台'}
                     </button>
@@ -83,9 +95,16 @@ export function App() {
                     }
                 >
                     {appMode === 'composition-lab' ? (
-                        <LazyCompositionLab onExit={() => setAppMode('scenes')} />
+                        projectileSandbox ? (
+                            <LazyProjectileSandbox onReturn={() => setProjectileSandbox(false)} />
+                        ) : (
+                            <LazyCompositionLab
+                                onExit={() => setAppMode('scenes')}
+                                onAssembleProjectile={assembleProjectile}
+                            />
+                        )
                     ) : (
-                        <LazyWorkbenchScene />
+                        <LazyWorkbenchScene onAssembleProjectile={assembleProjectile} />
                     )}
                 </Suspense>
             </main>

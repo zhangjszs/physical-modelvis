@@ -3537,3 +3537,65 @@ body {
     max-height: min(10rem, 50%);
     overflow-y: auto;
 }
+
+/* M0 sandbox is an isolated presentation of the existing projectile engine. */
+.projectile-sandbox {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+}
+.projectile-sandbox-plot {
+    display: block;
+    width: 100%;
+    min-height: 15rem;
+    height: min(50vh, 33rem);
+    color: var(--text);
+    background: var(--bg2);
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+}
+.projectile-sandbox-plot g[role='button'] {
+    cursor: pointer;
+}
+.projectile-ground,
+.projectile-ruler,
+.projectile-launcher {
+    stroke: currentColor;
+    stroke-width: 2;
+}
+.projectile-trajectory {
+    fill: none;
+    stroke: #38bdf8;
+    stroke-width: 2;
+}
+.projectile-ball {
+    fill: #f59e0b;
+}
+.projectile-sandbox-reading,
+.projectile-sandbox-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.projectile-sandbox-reading label {
+    display: flex;
+    flex: 1;
+    gap: 0.5rem;
+    min-width: 10rem;
+}
+.projectile-sandbox-reading input {
+    flex: 1;
+    min-width: 4rem;
+}
+.projectile-sandbox-metrics dd {
+    margin: 0;
+    font-weight: 600;
+}
+@media (max-width: 800px) {
+    .projectile-sandbox {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .projectile-sandbox > .inspector-panel {
+        display: block;
+        position: static;
+    }
+}
