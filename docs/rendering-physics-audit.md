@@ -658,7 +658,7 @@ grep -oE "scene\('[a-z0-9-]+'\)" visualization/tests/accuracy/single-source-cont
 | heat-transfer | ambientTemp/initialTemp K、time s; materialType='copper'(引擎) | 一致 |
 | diffusion | temperature K、particleCount 无量纲; gridSize=1e-6 m 硬编码 | 一致 |
 | brownian-motion | liquidTemp K、duration s; **particleRadius 1 μm→1e-6 m**、**fluidViscosity 1 cP→0.001 Pa·s**(×1e-3) | 换算✓ |
-| melting-curve | meltingPoint °C、heatingRate °C/min、duration min(→timeConfig 1200 s ×60) ✓; latentHeat=334 J/kg(冰)✓ | 换算✓ |
+| melting-curve | meltingPoint °C、heatingRate °C/min、duration min(→timeConfig 1200 s ×60) ✓; latentHeat=334 J/g（冰，即 334 kJ/kg）✓ | 换算✓ |
 | surface-tension | sliderLength **4 cm→0.04 m**、temperature °C 换算✓; **但 σ_水取值三方不一致 + 渲染自算**(见 F3) | **F3** |
 | liquid-mixing | volumeWater/Alcohol mL 同单位 | 一致 |
 | perpetuum-mobile | hotTemp/coldTemp K 同单位 | 一致 |
