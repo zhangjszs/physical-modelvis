@@ -50,9 +50,15 @@ export function App() {
         <div className={`app ${theme} ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
             <header className="top-bar classroom-top-bar">
                 <div className="top-bar-left">
-                    <div>
+                    <svg className="world-engine-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                        <path d="M20 4 35 12v16L20 36 5 28V12Z M5 12l15 8 15-8M20 20v16" />
+                        <circle cx="20" cy="20" r="2.5" />
+                    </svg>
+                    <div className="world-engine-brand">
+                        <p className="world-engine-wordmark" aria-hidden="true">
+                            PHYSVIS <span>//</span> WORLD ENGINE
+                        </p>
                         <h1 className="app-title">物理教学可视化平台</h1>
-                        <p className="app-subtitle">课堂 3D 演示台 · 教材实验目录 · 参数检查器</p>
                     </div>
                 </div>
                 <div className="top-bar-right">
@@ -74,9 +80,9 @@ export function App() {
             </header>
 
             {errorMessage && (
-                <div className="error-banner">
+                <div className="error-banner" role="alert">
                     <span>{errorMessage}</span>
-                    <button className="error-close" onClick={() => setErrorMessage(null)}>
+                    <button className="error-close" aria-label="关闭错误提示" onClick={() => setErrorMessage(null)}>
                         x
                     </button>
                 </div>
@@ -110,7 +116,9 @@ export function App() {
             </main>
 
             <button
+                type="button"
                 className="sidebar-toggle"
+                aria-expanded={sidebarOpen}
                 onClick={() => setSidebarOpen(prev => !prev)}
                 aria-label={sidebarOpen ? '收起面板' : '展开面板'}
             >
