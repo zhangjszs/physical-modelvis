@@ -108,7 +108,13 @@ function UniformFieldZoneEditor(props: { id: string; source: UniformFieldZone })
     );
 }
 
-export function CompositionLab({ onExit }: { onExit: () => void }) {
+export function CompositionLab({
+    onExit,
+    onAssembleProjectile
+}: {
+    onExit: () => void;
+    onAssembleProjectile?: () => void;
+}) {
     const stageControls = useRef<CompositionStageControls | null>(null);
     const sources = useCompositionStore(s => s.sources);
     const placeSource = useCompositionStore(s => s.placeSource);
@@ -155,6 +161,11 @@ export function CompositionLab({ onExit }: { onExit: () => void }) {
                     <button className="btn btn-sm btn-block" onClick={onExit}>
                         ← 返回教材实验目录
                     </button>
+                    {onAssembleProjectile && (
+                        <button type="button" className="btn btn-sm btn-block" onClick={onAssembleProjectile}>
+                            装配平抛实验
+                        </button>
+                    )}
                     <div className="composition-palette-grid">
                         {PALETTE.map(item => (
                             <button
