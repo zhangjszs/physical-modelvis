@@ -209,6 +209,7 @@ async function verifyControlledPlacement(page, canvas) {
         return { x: board.x + ((v.x + 1) * board.width) / 2, y: board.y + ((1 - v.y) * board.height) / 2 };
     };
     const startDrop = async (type, p) => {
+        await palette(type).scrollIntoViewIfNeeded();
         const button = await palette(type).boundingBox();
         assert.ok(button);
         await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
