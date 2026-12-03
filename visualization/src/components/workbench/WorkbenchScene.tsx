@@ -30,6 +30,8 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
     );
     const [directoryOpen, setDirectoryOpen] = useState(false);
     const directoryTrigger = useRef<HTMLButtonElement>(null);
+    const desktopDirectory = useRef<HTMLElement>(null);
+    const transferDirectoryFocus = useRef(false);
     const closeDirectory = () => setDirectoryOpen(false);
 
     useEffect(() => {
@@ -37,12 +39,22 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
         if (!media) return;
         const sync = () => {
             setNarrow(media.matches);
-            if (!media.matches) setDirectoryOpen(false);
+            if (!media.matches) {
+                transferDirectoryFocus.current = Boolean(document.activeElement?.closest('.directory-drawer-panel'));
+                setDirectoryOpen(false);
+            }
         };
         sync();
         media.addEventListener('change', sync);
         return () => media.removeEventListener('change', sync);
     }, []);
+
+    useEffect(() => {
+        if (!narrow && transferDirectoryFocus.current) {
+            transferDirectoryFocus.current = false;
+            desktopDirectory.current?.querySelector('input')?.focus();
+        }
+    }, [narrow]);
 
     const [renderMode, setRenderMode] = useState<'3d' | '2d'>('3d');
     const is3DScene = hasSceneRig(currentScene);
@@ -54,7 +66,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
     return (
         <div className="classroom-scene">
             {!narrow && (
-                <aside className="classroom-directory">
+                <aside className="classroom-directory" ref={desktopDirectory}>
                     <TextbookDirectory />
                 </aside>
             )}

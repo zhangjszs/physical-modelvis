@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { OverlayDrawer } from '../../src/components/common/OverlayDrawer';
 import { TextbookDirectory } from '../../src/components/workbench/TextbookDirectory';
 import { simple_pendulumScene } from '../../src/scenes/scenes/mechanics/simple-pendulum';
 import { useSimulationStore } from '../../src/store/simulationStore';
@@ -73,6 +74,24 @@ describe('textbook directory shortcuts', () => {
         chooseBySearch(ids[1]);
         expect(screen.getByText('目录已关闭')).toBeTruthy();
         expect(readSaved().recent).toEqual([ids[1]]);
+    });
+
+    it('traps Tab in the real drawer without targeting collapsed chapter contents', () => {
+        render(
+            <OverlayDrawer open onClose={vi.fn()} title="实验目录" closeAriaLabel="关闭实验目录">
+                <details>
+                    <summary>最后一章</summary>
+                    <button type="button">未展开实验</button>
+                </details>
+            </OverlayDrawer>
+        );
+        const close = screen.getByRole('button', { name: '关闭实验目录' });
+        const last = screen.getByText('最后一章');
+        expect(document.activeElement).toBe(close);
+        fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+        expect(document.activeElement).toBe(last);
+        fireEvent.keyDown(last, { key: 'Tab' });
+        expect(document.activeElement).toBe(close);
     });
 
     it('ignores corrupted storage and unavailable storage without preventing a selection', () => {
