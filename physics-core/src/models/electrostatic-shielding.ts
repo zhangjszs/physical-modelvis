@@ -7,8 +7,8 @@ import { PhysicsModelBase } from './base.js';
  * 静电屏蔽模型 — 必修三 第十二章
  *
  * 导体内电场强度处处为零 (静电平衡条件).
- *   接地: 外部电场不影响内部, 箔片张角 = 0
- *   不接地: 外部电场在导体外表面感应电荷, 箔片张角 ∝ externalField
+ *   封闭空腔在两种状态下都隔绝外场，腔内电荷仍可在腔内产生电场。
+ *   本教学装置中，接地后验电器箔片闭合；未接地时用外场和腔内电荷示意张角变化。
  *
  * 扫描 externalField: 0 → E_max 得到 E-θ 曲线 (接地 vs 不接地对比)
  */
@@ -21,7 +21,7 @@ export class ElectrostaticShieldingModel extends PhysicsModelBase {
         '导体处于静电平衡状态',
         '导体内部电场严格为零',
         '接地时导体电势为零 (大地为电荷库)',
-        '箔片张角正比于净电荷量'
+        '箔片张角与电场剖面使用教学近似；剖面只用于比较不同区域的相对场强'
     ];
     readonly applicableRange = 'externalField: 0 – 1000 V/m; cavityCharge: 0 – 10 μC';
     readonly errorSources = ['实际导体有电阻, 静电平衡需要时间', '边缘效应导致局部电场非零', '接地电阻不理想'];
@@ -58,7 +58,7 @@ export class ElectrostaticShieldingModel extends PhysicsModelBase {
         const wallRightOuter = 5;
         const cavityCenter = 2.5;
 
-        // 感应电荷（高斯定理）：空腔内电荷 q 在内壁感应 -q；未接地时外壁带 +q，接地时外壁净电荷入地为 0
+        // 感应电荷（高斯定理）：空腔内电荷 q 在内壁感应 -q；未接地时外壁带 +q，接地时腔内电荷引起的外壁净电荷贡献为 0（不表示外场未引起表面电荷重分布）
         const qInnerMuC = cavityChargeMuC === 0 ? 0 : -cavityChargeMuC;
         const qOuterMuC = isGrounded ? 0 : cavityChargeMuC;
 
@@ -81,7 +81,7 @@ export class ElectrostaticShieldingModel extends PhysicsModelBase {
             })
         };
 
-        // 沿 x 轴（-2 ~ 8 cm）电场强度剖面：
+        // 沿 x 轴（-2 ~ 8 cm）的相对场强示意：各项按教学刻度混合，并非求解边界条件得到的 V/m。
         // 1) 金属壁 [0, 1] 与 [4, 5]：静电平衡，E 严格为 0
         // 2) 空腔 (1, 4)：外场被完全屏蔽；仅由空腔电荷产生非零软化库仑场
         // 3) 壳外 x < 0 或 x > 5：外电场始终存在（接地不消除外部电场）；
@@ -106,9 +106,9 @@ export class ElectrostaticShieldingModel extends PhysicsModelBase {
         let cavityFieldPeak = 0;
         const field_section: ChartSeries = {
             xLabel: '位置 x (cm)',
-            yLabel: '电场强度 E (V/m)',
+            yLabel: '相对场强（示意）',
             xUnit: 'cm',
-            yUnit: 'V/m',
+            yUnit: '相对单位',
             points: Array.from({ length: sampleCount + 1 }, (_, i) => {
                 const x = (i / sampleCount) * 10 - 2; // -2 ~ 8 cm
                 let E_eff: number;
@@ -148,7 +148,7 @@ export class ElectrostaticShieldingModel extends PhysicsModelBase {
                 velocity: { x: 0, y: 0 },
                 description: isGrounded
                     ? `导体接地, 金属壁 E=0, 腔内电荷=${cavityChargeMuC}μC 对外完全屏蔽, 箔片张角=0°`
-                    : `导体未接地, 外表面感应电荷=${qOuterMuC.toFixed(1)}μC, 箔片张角=${thetaUngrounded.toFixed(1)}°`
+                    : `导体未接地, 腔内电荷引起的外壁净电荷=${qOuterMuC.toFixed(1)}μC, 箔片张角=${thetaUngrounded.toFixed(1)}°`
             }
         ];
 
@@ -171,8 +171,8 @@ export class ElectrostaticShieldingModel extends PhysicsModelBase {
             {
                 order: 4,
                 description: '空腔内部电荷影响',
-                formula: 'q_内壁 = -q_腔, q_外壁 = (接地 ? 0 : +q_腔)',
-                result: `q_腔=${cavityChargeMuC} μC, q_内壁=${qInnerMuC} μC, q_外壁=${qOuterMuC} μC`
+                formula: 'q_内壁 = -q_腔, q_外壁（腔电荷贡献） = (接地 ? 0 : +q_腔)',
+                result: `q_腔=${cavityChargeMuC} μC, q_内壁=${qInnerMuC} μC, q_外壁（腔电荷贡献）=${qOuterMuC} μC`
             }
         ];
 
@@ -203,7 +203,7 @@ export class ElectrostaticShieldingModel extends PhysicsModelBase {
                 steps,
                 formulas: [
                     { name: '静电平衡', formula: 'E_金属壁 = 0', variables: { E: { value: E, unit: 'V/m' } } },
-                    { name: '接地屏蔽', formula: '接地 → φ=0, q_外壁=0', variables: {} }
+                    { name: '接地屏蔽', formula: '接地 → φ=0, q_外壁（腔电荷贡献）=0', variables: {} }
                 ]
             },
             errors: [],

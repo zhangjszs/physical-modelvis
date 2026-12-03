@@ -290,8 +290,8 @@ export const electroscopeRig: SceneRig = {
 
             if (h.statusLabel) {
                 const statusText = isGrounded
-                    ? `🛡️ 接地法拉第笼：金属壁 E=0 | 腔内${cavityCharge > 0 ? '有电荷场(对外屏蔽)' : 'E=0'} | q_外=0`
-                    : `⚡ 未接地金属壳：金属壁 E=0 | 外表面感应 q_外=${qOuterMuC > 0 ? '+' : ''}${qOuterMuC.toFixed(1)}μC`;
+                    ? `🛡️ 接地法拉第笼：金属壁 E=0 | 腔内${cavityCharge > 0 ? '有电荷场(对外屏蔽)' : 'E=0'} | 腔电荷对 q_外 贡献为零`
+                    : `⚡ 未接地金属壳：金属壁 E=0 | 腔电荷引起的外壁净电荷=${qOuterMuC > 0 ? '+' : ''}${qOuterMuC.toFixed(1)}μC`;
                 updateTextSprite(h.statusLabel, statusText, isGrounded ? '#059669' : '#0f172a', 20);
             }
             if (h.dataLabel) {

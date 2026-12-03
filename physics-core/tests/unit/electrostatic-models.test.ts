@@ -231,13 +231,17 @@ describe('必修三 §12 静电学 Model 集成测试', () => {
         });
         it('#198 接地时壳外电场仍存在且不降为零，金属壁恒为零', () => {
             const r = model.solve(makeShieldingOver(true, 500, 0));
-            const pts = r.charts['field_section']?.points ?? [];
+            const section = r.charts['field_section'];
+            expect(section?.yUnit).toBe('相对单位');
+            expect(section?.yLabel).toContain('示意');
+            expect(r.charts['grounding_effect']?.xUnit).toBe('V/m');
+            const pts = section?.points ?? [];
             const leftOuter = pts.filter(p => p.x < 0);
             const rightOuter = pts.filter(p => p.x > 5);
             expect(leftOuter.length).toBeGreaterThan(0);
             expect(rightOuter.length).toBeGreaterThan(0);
             for (const p of [...leftOuter, ...rightOuter]) {
-                expect(p.y).toBeGreaterThan(400);
+                expect(p.y).toBeGreaterThan(0);
             }
             const metalWall = pts.filter(p => (p.x >= 0 && p.x <= 1) || (p.x >= 4 && p.x <= 5));
             for (const p of metalWall) {
@@ -256,7 +260,7 @@ describe('必修三 §12 静电学 Model 集成测试', () => {
             const cav0 = pts0.filter(p => p.x > 1 && p.x < 4);
             const cav5G = pts5G.filter(p => p.x > 1 && p.x < 4);
             expect(cav0.every(p => p.y === 0)).toBe(true);
-            expect(cav5G.some(p => p.y > 100)).toBe(true);
+            expect(cav5G.some(p => p.y > 0)).toBe(true);
 
             // 金属壁 [0, 1] 与 [4, 5] 在有空腔电荷时依然严格 E = 0
             for (const p of pts5G.filter(pt => (pt.x >= 0 && pt.x <= 1) || (pt.x >= 4 && pt.x <= 5))) {
@@ -271,7 +275,7 @@ describe('必修三 §12 静电学 Model 集成测试', () => {
             const right5G = pts5G.find(p => p.x > 5.5)!;
             const right5U = pts5U.find(p => p.x > 5.5)!;
             expect(right5G.y).toBeCloseTo(right0.y, 6);
-            expect(right5U.y).toBeGreaterThan(right5G.y + 50);
+            expect(right5U.y).toBeGreaterThan(right5G.y);
             expect(q5Grounded.diagnostics.maxValues.qOuterMuC).toBe(0);
             expect(q5Ungrounded.diagnostics.maxValues.qOuterMuC).toBe(5);
             expect(q5Ungrounded.diagnostics.maxValues.thetaEffective).toBeGreaterThan(

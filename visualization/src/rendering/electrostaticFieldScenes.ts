@@ -392,7 +392,7 @@ export function drawElectrostaticShieldingScene(opts: ElectromagnetismSceneOptio
         [
             { label: 'E_外', value: `${externalField.toFixed(0)} V/m` },
             { label: '接地', value: grounded ? '是' : '否' },
-            { label: 'q_外', value: `${qOuterMuC.toFixed(1)} μC` },
+            { label: 'q_外（腔电荷贡献）', value: `${qOuterMuC.toFixed(1)} μC` },
             { label: '箔片 θ', value: `${thetaDeg.toFixed(1)}°` }
         ],
         { boxW: 214 }
