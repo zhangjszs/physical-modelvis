@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import type { TrajectoryPoint3D } from 'physics-core';
-import { useCompositionStore } from '../../store/compositionStore';
+import type { TrajectoryPoint3D, Vector3D } from 'physics-core';
+import { SOURCE_DEFAULTS, useCompositionStore, type SourceKind } from '../../store/compositionStore';
 import { makeSourceMesh, updateSourceMesh } from './sourceMeshes';
 import { buildFieldLines, fieldArrowPlacements, effectiveFieldLineDensity } from './fieldLines';
 import type { FieldKind } from './fieldLineSeeds';
@@ -21,6 +21,7 @@ import { makeArrow, makeLine, disposeObject } from '../simulation3d/primitives';
 import { applyShadowQuality } from '../simulation3d/shadowQuality';
 import { physicsToWorld, worldToPhysics, snapVector } from '../../utils/compositionCoords';
 import { syncStageTrajectoryResult } from './stageTrajectory';
+import { sourceAt, sourcePosition, validateDrop } from './placement';
 
 /**
  * CompositionStage — 组合实验台的 3D 交互舞台 (L4) + 场线渲染 (L5)。
@@ -35,7 +36,7 @@ import { syncStageTrajectoryResult } from './stageTrajectory';
  *   (4 px 阈值区分点击/拖拽 — 纯点击不移动不重仿真; 水平面投影 + 0.05m 网格吸附,
  *   拖拽平面高度取器材组原点, 不取命中子网格), 悬停 grab 光标 + 轻量高亮,
  *   选中态 = 自发光 + BoxHelper 包围盒 + DOM 名称徽标 (与器材列表行同步)。
- *   拖拽期间关闭 OrbitControls, 松手 commit 重仿真。
+ *   拖拽期间关闭 OrbitControls 并在舞台局部预览，松手一次写入器材位置并重仿真。
  */
 
 /** 电场线 / 磁场线色系 (与轨迹蓝、器材色区分) */
@@ -59,8 +60,9 @@ interface PendingDrag {
     readonly id: string;
     readonly startX: number;
     readonly startY: number;
-    /** 拖拽平面的世界高度 = 器材组原点 y (A-5: 不取命中子网格的世界坐标) */
-    readonly planeY: number;
+    readonly pointerId: number;
+    readonly origin: Vector3D;
+    readonly offset: THREE.Vector3;
     /** 同点重复点击暂不切换, 原地松手再循环到下一候选 (防止想拖动已选器材时先切走) */
     readonly cycleOnClick: boolean;
     /** 是否已跨过阈值进入真实拖拽 (只有真实拖拽松手才 commit) */
@@ -69,7 +71,19 @@ interface PendingDrag {
 
 const SPEED_OPTIONS = [0.25, 0.5, 1, 1.5, 2] as const;
 
-export function CompositionStage() {
+export interface CompositionStageControls {
+    startPalette: (kind: SourceKind, event: PointerEvent) => void;
+    consumePaletteClick: () => boolean;
+    focusSource: (id: string) => void;
+}
+
+export function CompositionStage({
+    controlsRef: externalControls
+}: {
+    controlsRef?: MutableRefObject<CompositionStageControls | null>;
+}) {
+    const localControls = useRef<CompositionStageControls | null>(null);
+    const controlsRef = externalControls ?? localControls;
     const containerRef = useRef<HTMLDivElement | null>(null);
 
     const [isPlaying, setIsPlaying] = useState(true);
@@ -144,6 +158,7 @@ export function CompositionStage() {
         // 拖拽状态提前声明 — rebuildFieldLines 需要它判断拖拽期密度封顶 (#93),
         // 初始重建发生在下方赋值之前, 不可放到拖拽段再声明 (TDZ)
         let pendingDrag: PendingDrag | null = null;
+        let dragPreview: { position: Vector3D; valid: boolean } | null = null;
 
         const rebuildFieldLines = () => {
             for (const child of [...fieldLinesGroup.children]) {
@@ -155,7 +170,9 @@ export function CompositionStage() {
             // 拖拽中封顶 1× (#93 性能护栏): 2× 重场景全量重追踪约 260ms (Node 实测),
             // 连续指针事件会持续过载; 松手后 onPointerUp 恢复配置档位。
             const density = effectiveFieldLineDensity(fieldLineDensity, pendingDrag !== null);
-            const sourceList = sources.map(p => p.source);
+            const sourceList = sources.map(p =>
+                pendingDrag?.id === p.id && dragPreview ? sourceAt(p.source, dragPreview.position) : p.source
+            );
             const kinds: FieldKind[] = [];
             if (showElectricFieldLines) kinds.push('electric');
             if (showMagneticFieldLines) kinds.push('magnetic');
@@ -434,12 +451,86 @@ export function CompositionStage() {
             return buildPickStack(toPickHits(hits), useCompositionStore.getState().sources);
         };
 
+        const sourceAtScreenPoint = (event: PointerEvent): PickCandidate[] => {
+            const stack = raycastPickStack();
+            if (stack.length || event.pointerType !== 'touch') return stack;
+            const rect = renderer.domElement.getBoundingClientRect();
+            const sources = useCompositionStore.getState().sources;
+            let nearest: PickCandidate | undefined;
+            sources.forEach((placed, insertionIndex) => {
+                const mesh = meshes.get(placed.id);
+                if (!mesh) return;
+                const p = mesh.position.clone().project(camera);
+                const distance = Math.hypot(
+                    rect.left + ((p.x + 1) * rect.width) / 2 - event.clientX,
+                    rect.top + ((1 - p.y) * rect.height) / 2 - event.clientY
+                );
+                if (p.z >= -1 && p.z <= 1 && distance <= 24 && (!nearest || distance < nearest.distance)) {
+                    nearest = { id: placed.id, kind: placed.source.kind, insertionIndex, isContainer: false, distance };
+                }
+            });
+            return nearest ? [nearest] : [];
+        };
+        const placementHint = document.createElement('div');
+        placementHint.className = 'composition-placement-hint';
+        placementHint.setAttribute('role', 'status');
+        placementHint.hidden = true;
+        container.append(placementHint);
+        const showPlacementHint = (text: string, level: string) => {
+            if (placementHint.textContent !== text) placementHint.textContent = text;
+            placementHint.dataset.level = level;
+            placementHint.hidden = false;
+        };
+        const pickMenu = document.createElement('div');
+        pickMenu.className = 'composition-pick-menu';
+        pickMenu.setAttribute('role', 'group');
+        pickMenu.setAttribute('aria-label', '重叠器材');
+        pickMenu.hidden = true;
+        container.append(pickMenu);
+        const closeMenu = () => {
+            pickMenu.hidden = true;
+            pickMenu.replaceChildren();
+        };
+        const openMenu = (event: PointerEvent, stack: PickCandidate[]) => {
+            if (stack.length < 2) return;
+            const rect = container.getBoundingClientRect();
+            pickMenu.style.left = `${Math.max(0, Math.min(event.clientX - rect.left, rect.width - 160))}px`;
+            pickMenu.style.top = `${Math.max(0, Math.min(event.clientY - rect.top, rect.height - 120))}px`;
+            const sources = useCompositionStore.getState().sources;
+            pickMenu.replaceChildren();
+            for (const item of stack) {
+                const source = sources.find(p => p.id === item.id);
+                if (!source) continue;
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'btn btn-sm';
+                button.textContent = sourceDisplayName(source);
+                button.addEventListener('click', () => {
+                    useCompositionStore.getState().select(item.id);
+                    closeMenu();
+                });
+                pickMenu.append(button);
+            }
+            pickMenu.hidden = false;
+            pickMenu.querySelector('button')?.focus();
+        };
+
+        let longPress: number | undefined;
+        const clearHold = () => {
+            if (longPress !== undefined) window.clearTimeout(longPress);
+            longPress = undefined;
+        };
         const onPointerDown = (event: PointerEvent) => {
             // 只响应主键/触摸: 右键平移、滚轮缩放留给 OrbitControls (提示文案 §4.3.6)
-            if (event.button !== 0) return;
+            if (event.button !== 0 || pendingDrag) return;
+            closeMenu();
             setPointerNdc(event);
             raycaster.setFromCamera(pointer, camera);
-            const stack = raycastPickStack();
+            const stack = sourceAtScreenPoint(event);
+            if (event.altKey && stack.length > 1) {
+                openMenu(event, stack);
+                return;
+            }
             const decision = decidePointerDownPick(
                 stack,
                 { x: event.clientX, y: event.clientY },
@@ -465,20 +556,34 @@ export function CompositionStage() {
             }
             // 拖拽平面高度取器材组原点 (A-5): 命中子网格 (磁铁半段/盒箭头) 带局部偏移, 会造成首帧高度跳变
             const mesh = meshes.get(activeId);
-            const planeY = mesh !== undefined ? mesh.position.y : 0;
+            const placed = useCompositionStore.getState().sources.find(p => p.id === activeId);
+            if (!mesh || !placed) return;
+            const planeY = mesh.position.y;
+            dragPlane.constant = -planeY;
+            const start = raycaster.ray.intersectPlane(dragPlane, new THREE.Vector3());
             pendingDrag = {
                 id: activeId,
                 startX: event.clientX,
                 startY: event.clientY,
-                planeY,
+                pointerId: event.pointerId,
+                origin: sourcePosition(placed.source),
+                offset: start ? mesh.position.clone().sub(start) : new THREE.Vector3(),
                 cycleOnClick,
                 started: false
             };
-            dragPlane.constant = -planeY;
             // 命中器材即抢占本轮指针 (纯点击也短暂禁 OrbitControls, 松手恢复);
             // 空白处不抢占 → 左键旋转视角
             controls.enabled = false;
             renderer.domElement.setPointerCapture(event.pointerId);
+            if (event.pointerType === 'touch' && stack.length > 1) {
+                longPress = window.setTimeout(() => {
+                    pendingDrag = null;
+                    controls.enabled = true;
+                    if (renderer.domElement.hasPointerCapture(event.pointerId))
+                        renderer.domElement.releasePointerCapture(event.pointerId);
+                    openMenu(event, stack);
+                }, 500);
+            }
         };
 
         // hover 反馈 (S-6): rAF 合并每帧最多一次射线检测; 不与拖拽同时跑 (§6.3)
@@ -512,6 +617,7 @@ export function CompositionStage() {
 
         const onPointerMove = (event: PointerEvent) => {
             if (pendingDrag !== null) {
+                if (pendingDrag.pointerId !== event.pointerId) return;
                 if (!pendingDrag.started) {
                     // 4 px 阈值内视为纯点击: 不移动、不重仿真 (S-5 / A-4)
                     if (
@@ -523,13 +629,44 @@ export function CompositionStage() {
                         return;
                     }
                     pendingDrag.started = true;
+                    clearHold();
                 }
+                const placed = useCompositionStore.getState().sources.find(p => p.id === pendingDrag?.id);
+                if (!placed) return;
                 setPointerNdc(event);
                 raycaster.setFromCamera(pointer, camera);
                 const hitPoint = new THREE.Vector3();
                 if (!raycaster.ray.intersectPlane(dragPlane, hitPoint)) return;
-                const physics = worldToPhysics({ x: hitPoint.x, y: pendingDrag.planeY, z: hitPoint.z });
-                useCompositionStore.getState().moveSource(pendingDrag.id, snapVector(physics));
+                const planar = worldToPhysics(hitPoint.add(pendingDrag.offset));
+                const origin = physicsToWorld(pendingDrag.origin);
+                const cameraDistance = camera.position.distanceTo(new THREE.Vector3(origin.x, origin.y, origin.z));
+                const metersPerPixel =
+                    (2 * cameraDistance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) /
+                    Math.max(1, renderer.domElement.clientHeight);
+                const physics = event.shiftKey
+                    ? {
+                          ...pendingDrag.origin,
+                          z: Math.max(0, pendingDrag.origin.z + (pendingDrag.startY - event.clientY) * metersPerPixel)
+                      }
+                    : planar;
+                const otherSources = useCompositionStore
+                    .getState()
+                    .sources.filter(p => p.id !== placed.id)
+                    .map(p => p.source);
+                const candidate = validateDrop(sourceAt(placed.source, snapVector(physics)), otherSources);
+                const previous = dragPreview?.position;
+                dragPreview = { position: candidate.position, valid: candidate.level !== 'invalid' };
+                const mesh = meshes.get(placed.id);
+                const point = physicsToWorld(candidate.position);
+                mesh?.position.set(point.x, point.y, point.z);
+                showPlacementHint(candidate.reason, candidate.level);
+                if (
+                    !previous ||
+                    previous.x !== candidate.position.x ||
+                    previous.y !== candidate.position.y ||
+                    previous.z !== candidate.position.z
+                )
+                    scheduleFieldLines();
                 dirtyRef.current = true;
             } else {
                 scheduleHover(event);
@@ -537,7 +674,12 @@ export function CompositionStage() {
         };
 
         const onPointerUp = (event: PointerEvent) => {
+            if (pendingDrag?.pointerId !== event.pointerId) return;
+            clearHold();
             const pending = pendingDrag;
+            const preview = dragPreview;
+            dragPreview = null;
+            placementHint.hidden = true;
             const wasDrag = pending?.started ?? false;
             pendingDrag = null;
             controls.enabled = true;
@@ -545,7 +687,10 @@ export function CompositionStage() {
             if (wasDrag) {
                 pickCycle = null;
                 lastPickCount = null;
-                useCompositionStore.getState().commit();
+                const before = physicsToWorld(pending.origin);
+                meshes.get(pending.id)?.position.set(before.x, before.y, before.z);
+                if (preview?.valid) useCompositionStore.getState().placeSource(pending.id, preview.position);
+                scheduleFieldLines();
                 // 拖拽期间密度封顶 1× 时, 松手立即全量重建恢复配置档位 (#93)
                 if (useCompositionStore.getState().fieldLineDensity > 1) {
                     if (fieldLineTimer !== null) {
@@ -582,6 +727,158 @@ export function CompositionStage() {
             dirtyRef.current = true;
         };
 
+        let palette: { kind: SourceKind; event: PointerEvent; started: boolean } | null = null;
+        let cancelPaletteClick = false;
+        let ghost: THREE.Group | null = null;
+        const palettePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0));
+        const tint = (color: number) => {
+            ghost?.traverse(child => {
+                if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshBasicMaterial)
+                    child.material.color.setHex(color);
+            });
+        };
+        const clearGhost = () => {
+            if (ghost) {
+                scene.remove(ghost);
+                disposeObject(ghost);
+                ghost = null;
+            }
+            placementHint.hidden = true;
+            dirtyRef.current = true;
+        };
+        const finishPalette = () => {
+            if (!palette) return;
+            cancelPaletteClick = palette.started;
+            palette = null;
+            controls.enabled = true;
+            clearGhost();
+        };
+        const palettePreview = (event: PointerEvent) => {
+            if (!palette) return null;
+            const rect = renderer.domElement.getBoundingClientRect();
+            if (
+                event.clientX < rect.left ||
+                event.clientX >= rect.right ||
+                event.clientY < rect.top ||
+                event.clientY >= rect.bottom
+            ) {
+                if (ghost) ghost.visible = false;
+                placementHint.hidden = true;
+                return null;
+            }
+            const { source, height } = SOURCE_DEFAULTS[palette.kind];
+            palettePlane.constant = -height;
+            setPointerNdc(event);
+            raycaster.setFromCamera(pointer, camera);
+            const hit = raycaster.ray.intersectPlane(palettePlane, new THREE.Vector3());
+            if (!hit) return null;
+            const p = snapVector(worldToPhysics(hit));
+            const drop = validateDrop(
+                sourceAt(source, p),
+                useCompositionStore.getState().sources.map(item => item.source)
+            );
+            if (!ghost) {
+                ghost = makeSourceMesh({ id: 'placement-ghost', source });
+                ghost.traverse(child => {
+                    if (!(child instanceof THREE.Mesh)) return;
+                    const materials = Array.isArray(child.material) ? child.material : [child.material];
+                    materials.forEach(m => m.dispose());
+                    child.material = new THREE.MeshBasicMaterial({
+                        transparent: true,
+                        opacity: 0.55,
+                        depthWrite: false
+                    });
+                    child.castShadow = false;
+                    child.receiveShadow = false;
+                });
+                scene.add(ghost);
+            }
+            ghost.visible = true;
+            const w = physicsToWorld(drop.position);
+            ghost.position.set(w.x, w.y, w.z);
+            tint(drop.level === 'valid' ? 0x16a34a : drop.level === 'warning' ? 0xeab308 : 0xdc2626);
+            showPlacementHint(drop.reason, drop.level);
+            dirtyRef.current = true;
+            return drop;
+        };
+        const paletteMove = (event: PointerEvent) => {
+            if (!palette || event.pointerId !== palette.event.pointerId) return;
+            if (!palette.started) {
+                if (
+                    !movedPastThreshold(
+                        { x: palette.event.clientX, y: palette.event.clientY },
+                        { x: event.clientX, y: event.clientY }
+                    )
+                )
+                    return;
+                palette.started = true;
+                controls.enabled = false;
+            }
+            palettePreview(event);
+        };
+        const paletteUp = (event: PointerEvent) => {
+            if (!palette || event.pointerId !== palette.event.pointerId) return;
+            const kind = palette.kind;
+            const drop = palette.started ? palettePreview(event) : null;
+            finishPalette();
+            if (drop && drop.level !== 'invalid') useCompositionStore.getState().addSource(kind, drop.position);
+        };
+        const cancelDrag = () => {
+            const pending = pendingDrag;
+            if (!pending) return;
+            pendingDrag = null;
+            dragPreview = null;
+            clearHold();
+            controls.enabled = true;
+            placementHint.hidden = true;
+            const p = physicsToWorld(pending.origin);
+            meshes.get(pending.id)?.position.set(p.x, p.y, p.z);
+            if (renderer.domElement.hasPointerCapture(pending.pointerId))
+                renderer.domElement.releasePointerCapture(pending.pointerId);
+            scheduleFieldLines();
+            dirtyRef.current = true;
+        };
+        const cancelInteraction = () => {
+            finishPalette();
+            cancelDrag();
+            closeMenu();
+        };
+        const cancelWithEsc = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') cancelInteraction();
+        };
+        const contextCancel = (event: MouseEvent) => {
+            if (palette?.started) {
+                event.preventDefault();
+                finishPalette();
+            }
+        };
+        const focusTarget = new THREE.Vector3();
+        let focusing = false;
+        controlsRef.current = {
+            startPalette(kind, event) {
+                if (event.button !== 0 || !event.isPrimary || pendingDrag) return;
+                cancelPaletteClick = false;
+                palette = { kind, event, started: false };
+            },
+            consumePaletteClick() {
+                const value = cancelPaletteClick;
+                cancelPaletteClick = false;
+                return value;
+            },
+            focusSource(id) {
+                const mesh = meshes.get(id);
+                if (!mesh) return;
+                focusTarget.copy(mesh.position);
+                focusing = true;
+                dirtyRef.current = true;
+            }
+        };
+        window.addEventListener('pointermove', paletteMove);
+        window.addEventListener('pointerup', paletteUp);
+        window.addEventListener('pointercancel', cancelInteraction);
+        window.addEventListener('blur', cancelInteraction);
+        window.addEventListener('keydown', cancelWithEsc);
+        renderer.domElement.addEventListener('contextmenu', contextCancel);
         renderer.domElement.addEventListener('pointerdown', onPointerDown);
         renderer.domElement.addEventListener('pointermove', onPointerMove);
         renderer.domElement.addEventListener('pointerup', onPointerUp);
@@ -608,6 +905,17 @@ export function CompositionStage() {
         const tick = (ts: number) => {
             const dt = Math.min((ts - lastTs) / 1000, 0.05);
             lastTs = ts;
+            if (focusing) {
+                const delta = focusTarget.clone().sub(controls.target);
+                if (delta.lengthSq() < 1e-6) {
+                    focusing = false;
+                } else {
+                    delta.multiplyScalar(1 - Math.exp(-dt * 12));
+                    camera.position.add(delta);
+                    controls.target.add(delta);
+                    dirtyRef.current = true;
+                }
+            }
             controls.update();
 
             // 选中反馈跟随 (相机转动/拖拽移动时): 包围盒 + 名称徽标 (成本一次 AABB + 一次投影)
@@ -647,6 +955,17 @@ export function CompositionStage() {
             unsubscribeStore();
             unsubscribeResult();
             unsubscribeFieldLines();
+            window.removeEventListener('pointermove', paletteMove);
+            window.removeEventListener('pointerup', paletteUp);
+            window.removeEventListener('pointercancel', cancelInteraction);
+            window.removeEventListener('blur', cancelInteraction);
+            window.removeEventListener('keydown', cancelWithEsc);
+            renderer.domElement.removeEventListener('contextmenu', contextCancel);
+            clearHold();
+            clearGhost();
+            placementHint.remove();
+            pickMenu.remove();
+            controlsRef.current = null;
             renderer.domElement.removeEventListener('pointerdown', onPointerDown);
             renderer.domElement.removeEventListener('pointermove', onPointerMove);
             renderer.domElement.removeEventListener('pointerup', onPointerUp);
@@ -665,7 +984,7 @@ export function CompositionStage() {
             renderer.dispose();
             renderer.domElement.remove();
         };
-    }, []);
+    }, [controlsRef]);
 
     const togglePlay = () => {
         setIsPlaying(prev => {
@@ -704,7 +1023,15 @@ export function CompositionStage() {
                 }
             }
 
-            if (e.code === 'Space' || e.key === ' ') {
+            if (e.defaultPrevented) return;
+            if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'z') {
+                e.preventDefault();
+                if (e.shiftKey) useCompositionStore.getState().redo();
+                else useCompositionStore.getState().undo();
+            } else if (!e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'f') {
+                const { selectedId } = useCompositionStore.getState();
+                if (selectedId) controlsRef.current?.focusSource(selectedId);
+            } else if (e.code === 'Space' || e.key === ' ') {
                 e.preventDefault();
                 if ((useCompositionStore.getState().result?.trajectory.length ?? 0) > 1) {
                     togglePlay();
@@ -720,7 +1047,7 @@ export function CompositionStage() {
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, []);
+    }, [controlsRef]);
 
     return (
         <div className="composition-stage" style={{ width: '100%', height: '100%', position: 'relative' }}>

@@ -338,7 +338,7 @@ describe('compositionStore 组合实验台状态', () => {
         expect(placed.id).toBe('point-charge-1');
         expect(placed.source.kind).toBe('point-charge');
         if (placed.source.kind === 'point-charge') {
-            expect(placed.source.position.x).toBeCloseTo(-0.27, 6);
+            expect(placed.source.position).toEqual({ x: 0, y: 0, z: 0.15 });
         }
     });
 
@@ -407,5 +407,45 @@ describe('compositionStore 组合实验台状态', () => {
         } finally {
             spy.mockRestore();
         }
+    });
+});
+
+describe('structural placement history', () => {
+    beforeEach(() => {
+        useCompositionStore.getState().resetLab();
+        useCompositionStore.setState({ undoStack: [], redoStack: [] });
+    });
+
+    it('retains 20 distinct placements and restores their ids, selection and positions', () => {
+        const store = useCompositionStore.getState;
+        for (let i = 0; i < 20; i++) store().addSource('point-charge');
+        expect(store().sources).toHaveLength(20);
+        const snapshot = store().sources;
+        const selected = store().selectedId;
+        expect(store().undoStack.every(layout => !('result' in layout))).toBe(true);
+        for (let i = 0; i < 20; i++) store().undo();
+        expect(store().sources).toEqual([]);
+        for (let i = 0; i < 20; i++) store().redo();
+        expect(store().sources).toEqual(snapshot);
+        expect(store().selectedId).toBe(selected);
+    });
+
+    it('commits a height change once, skips no-ops, and restores on undo', () => {
+        const store = useCompositionStore.getState;
+        store().addSource('point-charge');
+        const id = store().selectedId!;
+        const previousSources = store().sources;
+        const previousResult = store().result;
+        const revision = store().fieldLineRevision;
+        store().placeSource(id, { x: 0, y: 0, z: 0.5 });
+        expect(store().fieldLineRevision).toBe(revision + 1);
+        expect(store().result).not.toBe(previousResult);
+        store().placeSource(id, { x: 0, y: 0, z: 0.5 });
+        expect(store().fieldLineRevision).toBe(revision + 1);
+        expect(store().undoStack).toHaveLength(2);
+        store().undo();
+        expect(store().sources).toEqual(previousSources);
+        store().placeSource(id, { x: 0, y: 0, z: 0.6 });
+        expect(store().redoStack).toEqual([]);
     });
 });

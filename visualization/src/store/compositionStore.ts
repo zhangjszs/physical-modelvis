@@ -4,6 +4,7 @@ import { simulateComposition, validateComposition } from 'physics-core';
 import { snapVector } from '../utils/compositionCoords';
 import { FIELD_LINE_DENSITY, clampFieldLineDensity } from '../components/composition/fieldLineSeeds';
 import { getCompositionTemplate } from '../components/composition/compositionTemplates';
+import { autoSlot, sourceAt, sourcePosition, validateDrop } from '../components/composition/placement';
 /**
  * 组合实验台状态 (L4) — 器材布置 + 粒子 + 自动重仿真。
  *
@@ -84,6 +85,50 @@ const SAMPLE_COUNT_DEFAULT = 800;
 
 let nextId = 1;
 
+type Layout = Pick<
+    CompositionState,
+    | 'sources'
+    | 'selectedId'
+    | 'particle'
+    | 'duration'
+    | 'sampleCount'
+    | 'showElectricFieldLines'
+    | 'showMagneticFieldLines'
+    | 'fieldLineDensity'
+    | 'activeTemplateId'
+>;
+
+const HISTORY_LIMIT = 50;
+
+function layoutOf(s: CompositionState): Layout {
+    const {
+        sources,
+        selectedId,
+        particle,
+        duration,
+        sampleCount,
+        showElectricFieldLines,
+        showMagneticFieldLines,
+        fieldLineDensity,
+        activeTemplateId
+    } = s;
+    return {
+        sources,
+        selectedId,
+        particle,
+        duration,
+        sampleCount,
+        showElectricFieldLines,
+        showMagneticFieldLines,
+        fieldLineDensity,
+        activeTemplateId
+    };
+}
+
+function remember(s: CompositionState): Pick<CompositionState, 'undoStack' | 'redoStack'> {
+    return { undoStack: [...s.undoStack.slice(1 - HISTORY_LIMIT), layoutOf(s)], redoStack: [] };
+}
+
 interface CompositionState {
     sources: PlacedSource[];
     selectedId: string | null;
@@ -111,7 +156,13 @@ interface CompositionState {
     /** sources 发生变化即自增 — 渲染层据此节流重建场线 */
     fieldLineRevision: number;
 
+    undoStack: Layout[];
+    redoStack: Layout[];
+    placementNotice: string | null;
+    undo: () => void;
+    redo: () => void;
     addSource: (kind: SourceKind, position?: Vector3D) => void;
+    placeSource: (id: string, position: Vector3D) => void;
     /** 拖拽中更新位置 (吸附后), 不触发重仿真 */
     moveSource: (id: string, position: Vector3D) => void;
     /** 拖拽结束/外部修改后重仿真 */
@@ -167,22 +218,85 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
     fieldLineDensity: FIELD_LINE_DENSITY.default,
     fieldLineRevision: 0,
     activeTemplateId: null,
+    undoStack: [],
+    redoStack: [],
+    placementNotice: null,
+
+    undo: () =>
+        set(s => {
+            const layout = s.undoStack.at(-1);
+            if (!layout) return s;
+            return {
+                ...layout,
+                undoStack: s.undoStack.slice(0, -1),
+                redoStack: [...s.redoStack, layoutOf(s)],
+                hoverId: null,
+                placementNotice: null,
+                fieldLineRevision: s.fieldLineRevision + 1,
+                ...recompute({ ...s, ...layout })
+            };
+        }),
+
+    redo: () =>
+        set(s => {
+            const layout = s.redoStack.at(-1);
+            if (!layout) return s;
+            return {
+                ...layout,
+                redoStack: s.redoStack.slice(0, -1),
+                undoStack: [...s.undoStack.slice(1 - HISTORY_LIMIT), layoutOf(s)],
+                hoverId: null,
+                placementNotice: null,
+                fieldLineRevision: s.fieldLineRevision + 1,
+                ...recompute({ ...s, ...layout })
+            };
+        }),
 
     addSource: (kind, position) => {
-        const def = SOURCE_DEFAULTS[kind];
-        const pos = position ?? { x: -0.4 + ((nextId * 0.13) % 0.8), y: 0, z: def.height };
-        const id = `${kind}-${nextId++}`;
-        const placed = applyPosition(def.source, pos);
         set(s => {
-            const next: Partial<CompositionState> = {
-                sources: [...s.sources, { id, source: placed }],
+            const source = SOURCE_DEFAULTS[kind].source;
+            const others = s.sources.map(p => p.source);
+            const drop = position ? validateDrop(sourceAt(source, position), others) : autoSlot(source, others);
+            if (!drop || drop.level === 'invalid')
+                return { placementNotice: drop?.reason ?? '附近没有可用位置，请拖入空位' };
+            let id: string;
+            do {
+                id = `${kind}-${nextId++}`;
+            } while (s.sources.some(p => p.id === id));
+            const next = {
+                ...remember(s),
+                sources: [...s.sources, { id, source: sourceAt(source, drop.position) }],
                 selectedId: id,
                 activeTemplateId: null,
-                fieldLineRevision: s.fieldLineRevision + 1
+                fieldLineRevision: s.fieldLineRevision + 1,
+                placementNotice: drop.level === 'warning' ? drop.reason : null
             };
-            return { ...next, ...recompute({ ...get(), ...next } as CompositionState) };
+            return { ...next, ...recompute({ ...s, ...next }) };
         });
     },
+
+    placeSource: (id, position) =>
+        set(s => {
+            const placed = s.sources.find(p => p.id === id);
+            if (!placed) return s;
+            const cur = sourcePosition(placed.source);
+            const nextPos = snapVector(position);
+            if (cur.x === nextPos.x && cur.y === nextPos.y && cur.z === nextPos.z) return s;
+            const source = sourceAt(placed.source, nextPos);
+            const drop = validateDrop(
+                source,
+                s.sources.filter(p => p.id !== id).map(p => p.source)
+            );
+            if (drop.level === 'invalid') return { placementNotice: drop.reason };
+            const next = {
+                ...remember(s),
+                sources: s.sources.map(p => (p.id === id ? { id, source } : p)),
+                activeTemplateId: null,
+                fieldLineRevision: s.fieldLineRevision + 1,
+                placementNotice: drop.level === 'warning' ? drop.reason : null
+            };
+            return { ...next, ...recompute({ ...s, ...next }) };
+        }),
 
     moveSource: (id, position) => {
         set(s => {
@@ -190,10 +304,10 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
             let changed = false;
             const sources = s.sources.map(p => {
                 if (p.id !== id) return p;
-                const cur = getSourcePosition(p.source);
+                const cur = sourcePosition(p.source);
                 if (cur.x === nextPos.x && cur.y === nextPos.y && cur.z === nextPos.z) return p;
                 changed = true;
-                return { ...p, source: applyPosition(p.source, nextPos) };
+                return { ...p, source: sourceAt(p.source, nextPos) };
             });
             if (!changed) return s;
             return {
@@ -208,7 +322,10 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
 
     updateSourceParams: (id, patch) => {
         set(s => {
+            if (!s.sources.some(p => p.id === id)) return s;
+            const orientation = ['axis', 'normal', 'direction'].some(key => key in patch);
             const next: Partial<CompositionState> = {
+                ...(orientation ? remember(s) : { redoStack: [] }),
                 sources: s.sources.map(p =>
                     p.id === id ? { ...p, source: { ...p.source, ...patch } as FieldSource } : p
                 ),
@@ -235,7 +352,9 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
 
     removeSource: id => {
         set(s => {
+            if (!s.sources.some(p => p.id === id)) return s;
             const next: Partial<CompositionState> = {
+                ...remember(s),
                 sources: s.sources.filter(p => p.id !== id),
                 selectedId: s.selectedId === id ? null : s.selectedId,
                 hoverId: s.hoverId === id ? null : s.hoverId,
@@ -284,6 +403,7 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
                 source: JSON.parse(JSON.stringify(src))
             }));
             const next: Partial<CompositionState> = {
+                ...remember(s),
                 sources: placedSources,
                 selectedId: null,
                 activeTemplateId: template.id,
@@ -305,6 +425,8 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
     resetLab: () => {
         nextId = 1;
         set(s => ({
+            ...(s.sources.length > 0 ? remember(s) : {}),
+            placementNotice: null,
             sources: [],
             selectedId: null,
             hoverId: null,
@@ -317,35 +439,3 @@ export const useCompositionStore = create<CompositionState>((set, get) => ({
         }));
     }
 }));
-
-/** 把新位置写进场源对应的位置字段 (kind 决定字段名), 方向字段保持不变 */
-function getSourcePosition(source: FieldSource): Vector3D {
-    switch (source.kind) {
-        case 'point-charge':
-            return source.position;
-        case 'straight-wire':
-            return source.point;
-        case 'charged-plate':
-        case 'circular-coil':
-        case 'bar-magnet':
-        case 'uniform-field-zone':
-            return source.center;
-    }
-}
-
-function applyPosition(source: FieldSource, position: Vector3D): FieldSource {
-    switch (source.kind) {
-        case 'point-charge':
-            return { ...source, position };
-        case 'charged-plate':
-            return { ...source, center: position };
-        case 'straight-wire':
-            return { ...source, point: position };
-        case 'circular-coil':
-            return { ...source, center: position };
-        case 'bar-magnet':
-            return { ...source, center: position };
-        case 'uniform-field-zone':
-            return { ...source, center: position };
-    }
-}

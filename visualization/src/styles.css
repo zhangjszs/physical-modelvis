@@ -3495,3 +3495,45 @@ body {
     font-weight: 700;
     font-size: 12px;
 }
+
+/* Composition placement: overlays do not participate in the stage's layout. */
+.composition-palette-grid .btn {
+    touch-action: none;
+}
+.composition-history-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-block-start: 0.5rem;
+}
+.composition-placement-hint,
+.composition-pick-menu {
+    position: absolute;
+    z-index: 6;
+    border: 1px solid #64748b;
+    border-radius: 0.375rem;
+    padding: 0.25rem 0.5rem;
+    color: #f8fafc;
+    background: #0f172a;
+}
+.composition-placement-hint {
+    top: 0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    white-space: nowrap;
+}
+.composition-placement-hint[data-level='valid'] {
+    border-color: #4ade80;
+}
+.composition-placement-hint[data-level='warning'] {
+    border-color: #fde047;
+}
+.composition-placement-hint[data-level='invalid'] {
+    border-color: #f87171;
+}
+.composition-pick-menu:not([hidden]) {
+    display: grid;
+    gap: 0.25rem;
+    max-height: min(10rem, 50%);
+    overflow-y: auto;
+}
