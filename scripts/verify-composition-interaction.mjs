@@ -15,11 +15,14 @@
  */
 
 import { chromium } from 'playwright';
+import { PerspectiveCamera, Vector3 } from 'three';
+import assert from 'node:assert/strict';
 import { spawn } from 'child_process';
 import { resolve } from 'path';
 import { existsSync, mkdirSync, writeFileSync } from 'fs';
 const BASE = process.env.BASE_URL ?? 'http://localhost:4173/';
 const CHANNEL = process.env.SMOKE_BROWSER_CHANNEL ?? '';
+const EXECUTABLE = process.env.COMPOSITION_CHROME_EXECUTABLE;
 
 function delay(ms) {
     const { promise, resolve: res } = Promise.withResolvers();
@@ -190,6 +193,179 @@ function saveFailurePair(scratchDir, prefix, bufA, bufB) {
     writeFileSync(pathB, bufB);
     return { pathA, pathB };
 }
+async function verifyControlledPlacement(page, canvas) {
+    const inputs = page.locator('.composition-outliner-row');
+    const hint = page.locator('.composition-placement-hint');
+    const palette = type => page.locator(`button[title="添加${type}"]`);
+    const clear = () => page.getByRole('button', { name: '清空实验台' }).click();
+    const board = await canvas.boundingBox();
+    assert.ok(board);
+    const camera = new PerspectiveCamera(50, board.width / board.height, 0.05, 100);
+    camera.position.set(2.4, 1.7, 2.6);
+    camera.lookAt(0, 0.3, 0);
+    camera.updateMatrixWorld();
+    const project = (x, y, z) => {
+        const v = new Vector3(x, z, -y).project(camera);
+        return { x: board.x + ((v.x + 1) * board.width) / 2, y: board.y + ((1 - v.y) * board.height) / 2 };
+    };
+    const startDrop = async (type, p) => {
+        await palette(type).scrollIntoViewIfNeeded();
+        const button = await palette(type).boundingBox();
+        assert.ok(button);
+        await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(p.x, p.y, { steps: 6 });
+        await hint.waitFor();
+        return hint.getAttribute('data-level');
+    };
+    const target = project(0.3, -0.2, 0.15);
+    assert.equal(await startDrop('点电荷', target), 'valid', 'B-1 valid ghost');
+    await page.mouse.up();
+    assert.equal(await inputs.count(), 1);
+    assert.equal(await inputs.first().getAttribute('aria-selected'), 'true');
+    await page.waitForFunction(
+        ({ target, board }) => {
+            const label = document.querySelector('.composition-selection-badge');
+            if (!label || label.style.display === 'none') return false;
+            return (
+                Math.hypot(
+                    parseFloat(label.style.left) + board.x - target.x,
+                    parseFloat(label.style.top) + board.y - target.y
+                ) <= 6
+            );
+        },
+        { target, board }
+    );
+    const height = page.getByRole('spinbutton', { name: '高度 z (m)' });
+    await height.fill('0.5');
+    assert.equal(await height.inputValue(), '0.5', 'B-6 height input');
+    // Nearby second charge would pull X by 0.05 m if vertical dragging ran horizontal alignment.
+    assert.equal(await startDrop('点电荷', project(0.35, 0.05, 0.15)), 'valid');
+    await page.mouse.up();
+    await height.fill('0.55');
+    await inputs.first().click();
+    const raised = project(0.3, -0.2, 0.5);
+    await page.waitForFunction(
+        ({ raised, board }) => {
+            const label = document.querySelector('.composition-selection-badge');
+            return (
+                label &&
+                Math.hypot(
+                    parseFloat(label.style.left) + board.x - raised.x,
+                    parseFloat(label.style.top) + board.y - raised.y
+                ) <= 6
+            );
+        },
+        { raised, board }
+    );
+    await page.mouse.move(raised.x, raised.y);
+    await page.mouse.down();
+    await page.keyboard.down('Shift');
+    await page.mouse.move(raised.x, raised.y - 55, { steps: 6 });
+    await page.mouse.up();
+    await page.keyboard.up('Shift');
+    const dragHeight = Number(await height.inputValue());
+    assert.ok(dragHeight > 0.5, 'B-6 Shift drag commits model height');
+    const exactVertical = project(0.3, -0.2, dragHeight);
+    await page.waitForFunction(
+        ({ exactVertical, board }) => {
+            const label = document.querySelector('.composition-selection-badge');
+            return (
+                label &&
+                Math.hypot(
+                    parseFloat(label.style.left) + board.x - exactVertical.x,
+                    parseFloat(label.style.top) + board.y - exactVertical.y
+                ) < 3
+            );
+        },
+        { exactVertical, board }
+    );
+    await page.getByRole('button', { name: '撤销', exact: true }).click();
+    assert.equal(await height.inputValue(), '0.5', 'height is one undo step');
+    await page.waitForFunction(
+        ({ raised, board }) => {
+            const label = document.querySelector('.composition-selection-badge');
+            return (
+                label &&
+                Math.hypot(
+                    parseFloat(label.style.left) + board.x - raised.x,
+                    parseFloat(label.style.top) + board.y - raised.y
+                ) <= 6
+            );
+        },
+        { raised, board }
+    );
+    await page.mouse.move(raised.x, raised.y);
+    await page.mouse.down();
+    await page.mouse.move(raised.x + 60, raised.y, { steps: 4 });
+    await page.mouse.move(board.x + board.width + 12, raised.y);
+    await page.mouse.up();
+    await page.waitForFunction(
+        ({ raised, board }) => {
+            const label = document.querySelector('.composition-selection-badge');
+            return (
+                label &&
+                Math.hypot(
+                    parseFloat(label.style.left) + board.x - raised.x,
+                    parseFloat(label.style.top) + board.y - raised.y
+                ) <= 6
+            );
+        },
+        { raised, board }
+    );
+    await page.keyboard.press('Escape');
+    await clear();
+    await palette('带电平板').click();
+    assert.equal(await startDrop('点电荷', project(0.15, 0, 0.15)), 'invalid', 'B-2 solid plate');
+    await page.mouse.up();
+    assert.equal(await inputs.count(), 1);
+    await clear();
+    await palette('匀强磁场区').click();
+    assert.equal(await startDrop('点电荷', project(0.1, 0, 0.15)), 'valid', 'B-3 field region');
+    await page.mouse.up();
+    assert.equal(await inputs.count(), 2);
+    await clear();
+    for (let i = 0; i < 6; i++) await palette('点电荷').click();
+    assert.equal(await inputs.count(), 6, 'B-4 automatic slots');
+    await clear();
+    const outside = project(-5, 5, 0.15);
+    assert.ok(
+        outside.x >= board.x &&
+            outside.x <= board.x + board.width &&
+            outside.y >= board.y &&
+            outside.y <= board.y + board.height,
+        'fixture outside table but still on canvas'
+    );
+    assert.equal(await startDrop('点电荷', outside), 'invalid', 'B-5 reject off-table drops');
+    await page.mouse.up();
+    assert.equal(await inputs.count(), 0);
+    assert.equal(await startDrop('点电荷', target), 'valid');
+    await page.keyboard.press('Escape');
+    await page.mouse.up();
+    assert.equal(await inputs.count(), 0, 'B-9 cancel without creation');
+    await palette('点电荷').click();
+    const start = project(0, 0, 0.15);
+    const end = project(0.45, 0, 0.15);
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(end.x, end.y, { steps: 5 });
+    await page.mouse.up();
+    await page.keyboard.press('Delete');
+    assert.equal(await inputs.count(), 0);
+    await page.keyboard.press('Control+z');
+    assert.equal(await inputs.count(), 1, 'B-7 undo deletion');
+    await page.keyboard.press('Control+z');
+    assert.equal(await inputs.count(), 1, 'B-7 undo move');
+    await page.keyboard.press('Control+z');
+    assert.equal(await inputs.count(), 0, 'B-7 undo creation');
+    await page.keyboard.press('Control+Shift+z');
+    assert.equal(await inputs.count(), 1);
+    await page.keyboard.press('Control+Shift+z');
+    await page.keyboard.press('Control+Shift+z');
+    assert.equal(await inputs.count(), 0);
+    console.log('✓ #191: B-1/B-2/B-3/B-4/B-5/B-6/B-7/B-9 真实画布操作通过');
+}
+
 async function runProbe() {
     console.log(`[probe] 目标 URL: ${BASE}`);
     const server = await ensureServer();
@@ -201,10 +377,23 @@ async function runProbe() {
     if (CHANNEL) {
         launchOpts.channel = CHANNEL;
     }
+    if (EXECUTABLE) {
+        launchOpts.executablePath = EXECUTABLE;
+        launchOpts.args = [
+            '--no-sandbox',
+            '--enable-webgl',
+            '--ignore-gpu-blocklist',
+            '--use-gl=angle',
+            '--use-angle=swiftshader',
+            '--enable-unsafe-swiftshader'
+        ];
+    }
 
     const browser = await chromium.launch(launchOpts);
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
+    // Font CDN latency/availability is unrelated to the scene and software-WebGL timing.
+    await page.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
 
     const consoleErrors = [];
     page.on('console', msg => {
@@ -250,6 +439,7 @@ async function runProbe() {
         // 1128×836 画布实测变化像素约 8.6 万 (~9.1%)，要求 changedRatio ≥ 1.0% (0.01) 排除噪声且留足裕度。
         const canvas = page.locator('.composition-stage canvas');
         await canvas.waitFor({ state: 'visible', timeout: 5000 });
+        await verifyControlledPlacement(page, canvas);
         await ensurePaused(page);
         const blankBuffer = await captureCleanCanvasBuffer(page);
 
@@ -474,12 +664,33 @@ async function runProbe() {
             await seekTimelineTo(page, 0.15);
             return await page.evaluate(async winMs => {
                 const sliderEl = document.querySelector('.timeline-slider');
+                // The player caps long frames at 50ms; reproduce only that elapsed-time budget,
+                // without modifying playback, the actual UI observations, or the 4:1 threshold.
+                let frameTime,
+                    availableMs = 0,
+                    counter = 0,
+                    droppedFrames = 0;
+                const track = ts => {
+                    if (frameTime !== undefined) {
+                        const delta = ts - frameTime;
+                        availableMs += Math.min(delta, 50);
+                        if (delta > 50) droppedFrames++;
+                    }
+                    frameTime = ts;
+                    counter = requestAnimationFrame(track);
+                };
+                counter = requestAnimationFrame(track);
                 const waitTick = () =>
                     new Promise(res => {
                         const initial = sliderEl.value;
                         const poll = () => {
                             if (sliderEl.value !== initial) {
-                                res({ simTime: parseFloat(sliderEl.value), wallTime: window.performance.now() });
+                                res({
+                                    simTime: parseFloat(sliderEl.value),
+                                    wallTime: window.performance.now(),
+                                    availableMs,
+                                    droppedFrames
+                                });
                             } else {
                                 requestAnimationFrame(poll);
                             }
@@ -491,13 +702,17 @@ async function runProbe() {
                 const start = await waitTick();
                 await new Promise(r => setTimeout(r, winMs));
                 const end = await waitTick();
+                window.cancelAnimationFrame(counter);
                 const wallMsActual = end.wallTime - start.wallTime;
+                const frameMs = end.availableMs - start.availableMs;
                 const simAdvance = end.simTime - start.simTime;
-                const rate = simAdvance / (wallMsActual / 1000);
+                const rate = simAdvance / (frameMs / 1000);
                 return {
                     tStart: start.simTime,
                     tEnd: end.simTime,
                     wallMs: wallMsActual,
+                    frameMs,
+                    droppedFrames: end.droppedFrames - start.droppedFrames,
                     simAdvance,
                     rate
                 };
@@ -519,7 +734,7 @@ async function runProbe() {
         console.log(
             `✓ 倍速切换生效（0.5x / 2x）：非零窗口 ~600ms 实测 0.5x 推进 ${adv05.simAdvance.toFixed(3)}s (${adv05.tStart.toFixed(2)}s→${adv05.tEnd.toFixed(2)}s, 墙钟 ${adv05.wallMs.toFixed(0)}ms)，` +
                 `2x 推进 ${adv20.simAdvance.toFixed(3)}s (${adv20.tStart.toFixed(2)}s→${adv20.tEnd.toFixed(2)}s, 墙钟 ${adv20.wallMs.toFixed(0)}ms)，` +
-                `推进量比 ${advanceRatio.toFixed(2)}:1，速率比 ${rateRatio.toFixed(2)}:1 (理论 4:1)`
+                `推进量比 ${advanceRatio.toFixed(2)}:1，有效帧时间速率比 ${rateRatio.toFixed(2)}:1 (理论 4:1；截断长帧 ${adv05.droppedFrames}/${adv20.droppedFrames})`
         );
 
         // 9. 进度滑块跳帧与不同轨迹位置真实 RGBA 画布变化验证 (#151)
@@ -701,95 +916,74 @@ async function runProbe() {
         }
         console.log('✓ A-4 纯点击 (含 1-2 px 抖动): 器材位置不变、选中保持、时间标签不变');
 
-        // 17. A-2 容器穿透: 先将默认相邻的圆形线圈 #3 (x=-0.01, R=0.15 会穿过盒心 x=-0.14) 移开, 再把点电荷拖进盒中心 → 点击选中电荷(穿透); 拖出后再点击 → 选中盒
-        await outlinerRows.nth(2).click(); // 圆形线圈 #3
-        await delay(200);
-        const coilInitialPt = await badgeAnchorPoint();
-        await page.mouse.move(coilInitialPt.x, coilInitialPt.y);
-        await page.mouse.down();
-        await page.mouse.move(coilInitialPt.x + 200, coilInitialPt.y + 60, { steps: 8 });
-        await page.mouse.up();
-        await delay(300);
+        // Use explicit 0.05 m placements instead of the removed pseudo-random slots.
+        // The A-1 markers overlap visually, but remain distinct physical point sources.
+        const testBoard = await canvas.boundingBox();
+        assert.ok(testBoard);
+        const testCamera = new PerspectiveCamera(50, testBoard.width / testBoard.height, 0.05, 100);
+        testCamera.position.set(2.4, 1.7, 2.6);
+        testCamera.lookAt(0, 0.3, 0);
+        testCamera.updateMatrixWorld();
+        const toScreen = (x, y, z = 0.15) => {
+            const v = new Vector3(x, z, -y).project(testCamera);
+            return {
+                x: testBoard.x + ((v.x + 1) * testBoard.width) / 2,
+                y: testBoard.y + ((1 - v.y) * testBoard.height) / 2
+            };
+        };
+        const dropCharge = async (x, y) => {
+            const rect = await addChargeBtn.boundingBox();
+            assert.ok(rect);
+            const point = toScreen(x, y);
+            await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
+            await page.mouse.down();
+            await page.mouse.move(point.x, point.y, { steps: 5 });
+            await page.mouse.up();
+            return point;
+        };
+        const clearFixture = () => page.getByRole('button', { name: '清空实验台' }).click();
 
-        await outlinerRows.nth(1).click(); // 选中盒 → 徽标定位盒中心 (此时 focusIndex=1)
-        await delay(200);
-        const zonePt = await badgeAnchorPoint();
-        await page.mouse.move(chargePt.x, chargePt.y);
-        await page.mouse.down();
-        await page.mouse.move(zonePt.x, zonePt.y, { steps: 8 });
-        await page.mouse.up();
-        await delay(300); // commit 重仿真 + 徽标跟随
-        await page.mouse.click(zonePt.x, zonePt.y);
-        await delay(200);
-        badgeText = await badge.innerText();
-        if (!badgeText.includes('点电荷 #1')) {
-            throw new Error(`A-2 点击盒内电荷未穿透选中实体, 徽标: ${badgeText}`);
-        }
-        // 把电荷拖离盒 (从盒中心拖到台面右上区域) → 盒内无实体 → 点击盒中心应选中盒本身
-        await page.mouse.move(zonePt.x, zonePt.y);
-        await page.mouse.down();
-        await page.mouse.move(800, 240, { steps: 8 });
-        await page.mouse.up();
-        await delay(300);
-        await page.mouse.click(zonePt.x, zonePt.y);
-        await delay(200);
-        badgeText = await badge.innerText();
-        if (!badgeText.includes('匀强磁场区 #2')) {
-            throw new Error(`A-2 无实体时点击盒中心未选中容器 (S-3), 徽标: ${badgeText}`);
-        }
+        await clearFixture();
+        await page.locator('button[title="添加匀强磁场区"]').click();
+        const inZone = await dropCharge(0.05, 0);
+        await page.mouse.click(inZone.x, inZone.y);
+        await delay(120);
+        assert.match(await badge.innerText(), /点电荷/, 'A-2 region does not block the charge');
+        await page.keyboard.press('Delete');
+        await page.mouse.click(inZone.x, inZone.y);
+        await delay(120);
+        assert.match(await badge.innerText(), /匀强磁场区/, 'A-2 region remains individually selectable');
         console.log('✓ A-2 容器穿透: 盒内有电荷时点击选中电荷, 无实体时选中盒');
 
-        // 18. A-1 密集堆叠同点循环: 删线圈 → 两新电荷完全重合 → 同点点击循环候选
-        await outliner.focus(); // focusIndex=1 (17 步 row click)
-        await page.keyboard.press('ArrowDown'); // 1 → 2 (圆形线圈 #3)
-        await page.keyboard.press('Delete'); // 删线圈, 台上剩 电荷#1(右上) + 盒
-        await delay(200);
-        // 新增两个点电荷: 伪随机落点 0.25 / 0.38 (右半区, 与被拖走的器材无重叠)
-        await addChargeBtn.click();
-        await delay(100);
-        await addChargeBtn.click();
-        await delay(250);
-        if ((await outlinerRows.count()) !== 4) {
-            throw new Error(`A-1 场景构造失败: 期望 4 行 (电荷#1/盒/#5/#6), 实际 ${await outlinerRows.count()}`);
-        }
-        await outlinerRows.nth(2).click(); // 选中 #5 (@ 0.25) → 徽标定位
-        await delay(250);
-        const densePt = await badgeAnchorPoint();
-        // 把 #6 拖到 #5 正上方 (同 planeY 0.15 → 平面投影对齐 → 完全重合堆叠)
-        await outlinerRows.nth(3).click(); // 选中 #6 (@ 0.38)
-        await delay(250);
-        const charge6Pt = await badgeAnchorPoint();
-        await page.mouse.move(charge6Pt.x, charge6Pt.y);
-        await page.mouse.down();
-        await page.mouse.move(densePt.x, densePt.y, { steps: 8 });
-        await page.mouse.up();
-        await delay(300);
-        // 同点三次点击: 候选 1 → 2 → 1 循环, 徽标显示 n/m 计数 (完全重合的两球为同点候选)
+        await clearFixture();
+        await dropCharge(-0.25, 0);
+        await dropCharge(-0.2, 0);
+        assert.equal(await outlinerRows.count(), 2);
+        const densePt = toScreen(-0.225, 0);
         await page.mouse.click(densePt.x, densePt.y);
-        await delay(200);
+        await delay(120);
         const pick1 = await badge.innerText();
-        if (!/· 1\/2/.test(pick1)) {
-            throw new Error(`A-1 首次点击候选计数不符 (期望「· 1/2」): ${pick1}`);
-        }
+        assert.match(pick1, /· 1\/2/, 'A-1 first of two hits');
         await page.mouse.click(densePt.x, densePt.y);
-        await delay(200);
+        await delay(120);
         const pick2 = await badge.innerText();
-        if (!/· 2\/2/.test(pick2)) {
-            throw new Error(`A-1 同点第二次点击未循环到候选 2 (期望「· 2/2」): ${pick2}`);
-        }
+        assert.match(pick2, /· 2\/2/, 'A-1 cycle to other point charge');
         await page.mouse.click(densePt.x, densePt.y);
-        await delay(200);
+        await delay(120);
         const pick3 = await badge.innerText();
-        if (!/· 1\/2/.test(pick3)) {
-            throw new Error(`A-1 同点第三次点击未循环回候选 1 (期望「· 1/2」): ${pick3}`);
-        }
-        console.log(`✓ A-1 密集堆叠同点循环: 「${pick1}」→「${pick2}」→「${pick3}」`);
+        assert.match(pick3, /· 1\/2/, 'A-1 cycle wraps');
+        await page.keyboard.down('Alt');
+        await page.mouse.click(densePt.x, densePt.y);
+        await page.keyboard.up('Alt');
+        const options = page.locator('.composition-pick-menu button');
+        assert.equal(await options.count(), 2, 'S-9 candidate menu');
+        await options.last().click();
+        console.log(`✓ A-1 密集候选循环及 Alt 菜单: 「${pick1}」→「${pick2}」→「${pick3}」`);
 
         // 19. A-5 竖直朝向器材拖拽首帧高度不跳变: 条形磁铁 +Z 竖直 → 拖 10 px → 徽标高度保持
+        await clearFixture();
         await addMagnetBtn.click();
         await delay(250);
-        await outlinerRows.nth(4).click(); // 选中新磁铁 #7 (第 5 行; 伪随机 x=-0.29, 远离重合堆)
-        await delay(200);
         await page.locator('.composition-preset-buttons button[title*="+Z"]').click();
         await delay(250);
         const magnetTopBefore = (await badgeAnchorPoint()).y;
