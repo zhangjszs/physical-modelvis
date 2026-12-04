@@ -16,7 +16,7 @@ npm run dev -w visualization
 
 ## 提交改动
 
-- 常规修改在有明确推送授权且分支规则允许时直接交付到 `main`。需要独立审查的变更按[研发工作流](./docs/WORKFLOW.md)提 PR。外部贡献者可使用 fork 提交 PR。
+- 个人维护默认基于最新 `main`，在适用验证通过后直接快进推送并核对 CI。PR 可用于留证或协作，不为个人开发强制建 PR 或等待独立 Review。外部贡献者可使用 fork 提交 PR；详见[研发工作流](./docs/WORKFLOW.md)。
 - 提交前按改动范围运行相关检查并自审 diff。推送前须通过 `npm run precheck`，正常推送由 Husky 自动执行。使用 PR 时填写[模板](./.github/PULL_REQUEST_TEMPLATE.md)并提供本次改动的验证证据。
 - 需要持续跟踪的问题先搜索现有 GitHub Issues，再按[对应模板](./.github/ISSUE_TEMPLATE/)提供复现条件、预期与实际行为或待决事项。
 
