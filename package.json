@@ -18,6 +18,7 @@
   "scripts": {
     "prepare": "husky",
     "test": "cd physics-core && npm test && cd ../visualization && npm test",
+    "test:bridge": "node --test visualization/tests/integrations/bridge-v1.node.mjs",
     "test:core": "cd physics-core && npm test",
     "test:viz": "cd visualization && npm test",
     "test:smoke:3d": "node scripts/verify-3d-smoke.cjs",
@@ -40,7 +41,7 @@
     "check:bundle": "node scripts/check-bundle-size.mjs",
     "check:publish": "node scripts/check-publish-dryrun.mjs",
     "verify:3d": "cd visualization && npx vitest run tests/rendering/equipment-stage.test.tsx tests/rendering/rigs-build.test.ts",
-    "precheck": "npm run build:core && npm run typecheck && npm run lint && npm run format:check && npm run sweep:test && npm test && npm run count:check && npm run build:viz && npm run check:bundle && npm run check:publish && npm run selfcheck"
+    "precheck": "npm run build:core && npm run typecheck && npm run lint && npm run format:check && npm run sweep:test && npm test && npm run test:bridge && npm run count:check && npm run build:viz && npm run check:bundle && npm run check:publish && npm run selfcheck"
   },
   "keywords": [
     "physics",

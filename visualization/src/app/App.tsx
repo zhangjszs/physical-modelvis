@@ -3,6 +3,7 @@ import { useSimulationStore } from '../store/simulationStore';
 import { OCRPanel } from '../components/ocr/OCRPanel';
 import { GuidancePanel } from '../components/guidance/GuidancePanel';
 import { PanelSection } from '../components/common/PanelSection';
+import { connectPhysVisLabOS, isLabOSEmbed } from '../integrations/lab-os.mjs';
 
 // WorkbenchScene 静态导入会把整条 2D 渲染链 + physics-core 求解器拖进首屏
 // (SimulationCanvas / rendering / runSceneSimulation ≈ 300+ kB), 用 lazy 隔离;
@@ -19,7 +20,49 @@ const LazyProjectileSandbox = lazy(() =>
     import('../components/composition/projectile/ProjectileSandbox').then(m => ({ default: m.ProjectileSandbox }))
 );
 
+// 场景配置及 Suspense 内容就绪后连接；可见性仅为提示，不控制仿真时间轴。
+function LabOSBridge() {
+    const initialized = useSimulationStore(s => s.scenes.length > 0);
+    useEffect(() => {
+        if (!initialized) return;
+        let bridge: ReturnType<typeof connectPhysVisLabOS> | undefined;
+        const dispose = () => {
+            bridge?.dispose();
+            bridge = undefined;
+            delete document.documentElement.dataset.labOsVisible;
+            delete document.documentElement.dataset.labOsFocused;
+        };
+        const connect = () => {
+            if (bridge) return;
+            bridge = connectPhysVisLabOS({
+                onTheme: theme => {
+                    const state = useSimulationStore.getState();
+                    if (state.theme !== theme) state.toggleTheme();
+                },
+                onVisibility: ({ visible, focused }) => {
+                    document.documentElement.dataset.labOsVisible = String(visible);
+                    document.documentElement.dataset.labOsFocused = String(focused);
+                }
+            });
+            bridge.ready();
+        };
+        const resume = (event: PageTransitionEvent) => {
+            if (event.persisted) connect();
+        };
+        connect();
+        window.addEventListener('pagehide', dispose);
+        window.addEventListener('pageshow', resume);
+        return () => {
+            window.removeEventListener('pagehide', dispose);
+            window.removeEventListener('pageshow', resume);
+            dispose();
+        };
+    }, [initialized]);
+    return null;
+}
+
 export function App() {
+    const embedded = isLabOSEmbed();
     const errorMessage = useSimulationStore(s => s.errorMessage);
     const theme = useSimulationStore(s => s.theme);
     const appMode = useSimulationStore(s => s.appMode);
@@ -70,7 +113,7 @@ export function App() {
                     >
                         {appMode === 'composition-lab' ? '📚 教材实验' : '🧪 组合实验台'}
                     </button>
-                    <OCRPanel />
+                    {!embedded && <OCRPanel />}
                     <GuidancePanel />
                     <button className="btn btn-sm" onClick={toggleTheme}>
                         {theme === 'dark' ? '☀ 浅色' : '🌙 深色'}
@@ -111,6 +154,7 @@ export function App() {
                     ) : (
                         <LazyWorkbenchScene onAssembleProjectile={assembleProjectile} />
                     )}
+                    {embedded && <LabOSBridge />}
                 </Suspense>
             </main>
         </div>
