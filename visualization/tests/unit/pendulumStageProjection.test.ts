@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pendulumStagePoint } from '../../src/components/simulation3d/pendulumStageProjection';
+import { pendulumStagePoint, pendulumVelocityArrow } from '../../src/components/simulation3d/pendulumStageProjection';
 
 describe('单摆 3D 读数锚点', () => {
     it('maps normalized device coordinates to CSS pixels independently of device pixel ratio', () => {
@@ -13,5 +13,18 @@ describe('单摆 3D 读数锚点', () => {
         expect(pendulumStagePoint({ ...center, z: -1.01 }, true, 400, 300)).toBeNull();
         expect(pendulumStagePoint({ ...center, y: NaN }, true, 400, 300)).toBeNull();
         expect(pendulumStagePoint(center, true, 0, 300)).toBeNull();
+    });
+});
+
+describe('单摆屏幕速度矢量', () => {
+    const origin = { x: 100, y: 100 };
+    it('separates screen direction from speed and caps the visual length', () => {
+        expect(pendulumVelocityArrow(origin, { x: -4, y: 0 }, 1)).toMatch(/^M 100.00 100.00 L 68.00 100.00/);
+        expect(pendulumVelocityArrow(origin, { x: 0, y: 4 }, 8)).toMatch(/^M 100.00 100.00 L 100.00 172.00/);
+    });
+    it('does not draw at rest, with invalid speed or when viewed along its own direction', () => {
+        expect(pendulumVelocityArrow(origin, { x: 20, y: 0 }, 0)).toBeNull();
+        expect(pendulumVelocityArrow(origin, { x: 20, y: 0 }, NaN)).toBeNull();
+        expect(pendulumVelocityArrow(origin, { x: 0.001, y: -0.001 }, 5)).toBeNull();
     });
 });

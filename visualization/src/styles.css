@@ -2214,6 +2214,17 @@ body {
     stroke-width: 2px;
     stroke-dasharray: 3 2;
 }
+.pendulum-stage-velocity {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.pendulum-stage-velocity-key {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+}
 .pendulum-stage-readout-panel {
     position: absolute;
     left: 12px;

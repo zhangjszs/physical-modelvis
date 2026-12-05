@@ -12,7 +12,12 @@
  *   - getOrigin(params)             → 轨迹起点（发射口 / 释放点）
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { pendulumStagePoint } from './pendulumStageProjection';
+import {
+    PENDULUM_VELOCITY_MAX_PX,
+    PENDULUM_VELOCITY_PX_PER_MPS,
+    pendulumStagePoint,
+    pendulumVelocityArrow
+} from './pendulumStageProjection';
 import { measurePendulumPeriod } from '../../rendering/pendulumMetrics';
 import { computeAutoFraming } from './autoFraming';
 import * as THREE from 'three';
@@ -178,10 +183,10 @@ const BALL_COLORS = [0x2563eb, 0xdc2626, 0x16a34a] as const;
 export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, caption }: EquipmentStageProps) {
     const overlayRef = useRef<HTMLDivElement>(null);
     const anchorRef = useRef<SVGCircleElement>(null);
+    const velocityArrowRef = useRef<SVGPathElement>(null);
     const angleReadoutRef = useRef<HTMLSpanElement>(null);
     const speedReadoutRef = useRef<HTMLSpanElement>(null);
     const overlaySize = useRef({ width: 0, height: 0 });
-    const previousReadoutAt = useRef(-Infinity);
     const handlesRef = useRef<StageHandles | null>(null);
     const lastTimeRef = useRef(0);
     /** autoAnimate rig 的演示时钟（与仿真时间轴解耦） */
@@ -190,7 +195,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     // 用 ref 保存 rAF 循环需要读取的最新值，避免 effect 依赖 currentTime 导致每帧重建循环
     const currentTimeRef = useRef(0);
     const parametersRef = useRef<Record<string, number>>({});
-    const visibleLayersRef = useRef<{ trajectory: boolean; axes: boolean }>({ trajectory: true, axes: true });
+    const visibleLayersRef = useRef({ trajectory: true, axes: true, velocityVector: true });
     const initialViewRef = useRef<{
         pos: [number, number, number];
         target: [number, number, number];
@@ -679,40 +684,67 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     const anchor = anchorRef.current;
                     if (overlay && anchor) {
                         let point: ReturnType<typeof pendulumStagePoint> = null;
+                        let velocityArrow: string | null = null;
                         const readable = activePendulum ? readPendulumFrame(simulationResult, now) : null;
                         if (readable?.channels.position.kind === 'value' && primaryBallPos) {
                             handles.camera.updateMatrixWorld();
                             const inFront =
                                 primaryBallPos.clone().applyMatrix4(handles.camera.matrixWorldInverse).z < 0;
                             const { width, height } = overlaySize.current;
-                            point = pendulumStagePoint(
-                                primaryBallPos.clone().project(handles.camera),
-                                inFront,
-                                width,
-                                height
-                            );
+                            const bobNdc = primaryBallPos.clone().project(handles.camera);
+                            point = pendulumStagePoint(bobNdc, inFront, width, height);
+                            const velocity = readable.channels.velocity;
+                            if (point && layers.velocityVector && velocity.kind === 'value') {
+                                const { x, y } = velocity.value;
+                                const speed = Math.hypot(x, y);
+                                if (Number.isFinite(speed) && speed > 0) {
+                                    // The pendulum rig maps its canonical x/y to 3D x/y, one world unit per meter.
+                                    // Project a 2-cm direction probe; use the actual physical speed for CSS arrow length.
+                                    const tipWorld = primaryBallPos
+                                        .clone()
+                                        .add(new THREE.Vector3((x / speed) * 0.02, (y / speed) * 0.02, 0));
+                                    if (tipWorld.clone().applyMatrix4(handles.camera.matrixWorldInverse).z < 0) {
+                                        const tipNdc = tipWorld.project(handles.camera);
+                                        velocityArrow = pendulumVelocityArrow(
+                                            point,
+                                            {
+                                                x: ((tipNdc.x - bobNdc.x) * width) / 2,
+                                                y: ((bobNdc.y - tipNdc.y) * height) / 2
+                                            },
+                                            speed
+                                        );
+                                    }
+                                }
+                            }
                         }
                         anchor.style.display = point ? '' : 'none';
                         if (point) {
                             anchor.setAttribute('cx', point.x.toFixed(2));
                             anchor.setAttribute('cy', point.y.toFixed(2));
                         }
+                        // Update numeric text from exactly the same frame as the arrow. Only write
+                        // when the displayed digits change; this uses no React state or layout reads.
                         if (readable?.channels.position.kind === 'value') {
-                            if (overlay.hidden || !animating || timestamp - previousReadoutAt.current >= 125) {
-                                previousReadoutAt.current = timestamp;
-                                const { angle, velocity } = readable.channels;
-                                const angleText =
-                                    angle.kind === 'value' ? `${((angle.value * 180) / Math.PI).toFixed(1)}°` : '—';
-                                const speedText =
-                                    velocity.kind === 'value'
-                                        ? `${Math.hypot(velocity.value.x, velocity.value.y).toFixed(2)} m/s`
-                                        : '—';
-                                if (angleReadoutRef.current && angleReadoutRef.current.textContent !== angleText) {
-                                    angleReadoutRef.current.textContent = angleText;
-                                }
-                                if (speedReadoutRef.current && speedReadoutRef.current.textContent !== speedText) {
-                                    speedReadoutRef.current.textContent = speedText;
-                                }
+                            const { angle, velocity } = readable.channels;
+                            const angleText =
+                                angle.kind === 'value' ? `${((angle.value * 180) / Math.PI).toFixed(1)}°` : '—';
+                            const speedText =
+                                velocity.kind === 'value'
+                                    ? `${Math.hypot(velocity.value.x, velocity.value.y).toFixed(2)} m/s`
+                                    : '—';
+                            if (angleReadoutRef.current && angleReadoutRef.current.textContent !== angleText) {
+                                angleReadoutRef.current.textContent = angleText;
+                            }
+                            if (speedReadoutRef.current && speedReadoutRef.current.textContent !== speedText) {
+                                speedReadoutRef.current.textContent = speedText;
+                            }
+                        }
+                        const arrow = velocityArrowRef.current;
+                        if (arrow) {
+                            if (velocityArrow && arrow.getAttribute('d') !== velocityArrow) {
+                                arrow.setAttribute('d', velocityArrow);
+                            } else if (!velocityArrow && arrow.hasAttribute('d')) {
+                                arrow.removeAttribute('d');
                             }
                         }
                         overlay.hidden = readable?.channels.position.kind !== 'value';
@@ -770,6 +802,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                 <div className="pendulum-stage-readout" ref={overlayRef} hidden>
                     <svg className="pendulum-stage-anchor" aria-hidden="true">
                         <circle ref={anchorRef} r={8} />
+                        <path ref={velocityArrowRef} className="pendulum-stage-velocity" />
                     </svg>
                     <div className="pendulum-stage-readout-panel" role="group" aria-label="3D 单摆读数" tabIndex={0}>
                         {recording && <span>合成回放</span>}
@@ -781,6 +814,12 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                         <span>
                             速度 <span ref={speedReadoutRef}>—</span>
                         </span>
+                        {visibleLayers.velocityVector && (
+                            <span className="pendulum-stage-velocity-key">
+                                箭头为速度投影方向：1 m/s 对应 {PENDULUM_VELOCITY_PX_PER_MPS} px，最长{' '}
+                                {PENDULUM_VELOCITY_MAX_PX} px
+                            </span>
+                        )}
                     </div>
                 </div>
             )}
