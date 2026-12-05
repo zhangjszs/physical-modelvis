@@ -23,6 +23,7 @@ export function useSceneSimulation(): { runSimulation: () => void; scheduleSimul
     const setExperimentData = useSimulationStore(s => s.setExperimentData);
 
     const scene = scenes.find(s => s.id === currentScene);
+    const recorded = useSimulationStore(s => s.recordedPendulum !== null);
     const pendingSimulation = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const cancelScheduledSimulation = useCallback(() => {
@@ -30,7 +31,7 @@ export function useSceneSimulation(): { runSimulation: () => void; scheduleSimul
         pendingSimulation.current = null;
     }, []);
 
-    useEffect(() => cancelScheduledSimulation, [cancelScheduledSimulation]);
+    useEffect(() => cancelScheduledSimulation, [cancelScheduledSimulation, recorded]);
 
     // 初始化默认参数
     useEffect(() => {
@@ -42,7 +43,13 @@ export function useSceneSimulation(): { runSimulation: () => void; scheduleSimul
     // 即时运行使用最新参数，并取代尚未执行的实时更新。
     const runSimulation = useCallback(() => {
         cancelScheduledSimulation();
-        const { currentScene: activeSceneId, parameters: liveParams, scenes } = useSimulationStore.getState();
+        const {
+            recordedPendulum,
+            currentScene: activeSceneId,
+            parameters: liveParams,
+            scenes
+        } = useSimulationStore.getState();
+        if (recordedPendulum) return;
         const activeScene = scenes.find(s => s.id === activeSceneId);
         if (!activeScene) return;
         const currentParams = Object.keys(liveParams).length > 0 ? liveParams : getDefaultParams(activeSceneId);

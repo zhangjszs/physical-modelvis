@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { SimulationResult } from 'physics-core';
 import { createPendulumSession, PENDULUM_BOB } from '../scientific/pendulumProvider';
-import type { PendulumRead } from '../scientific/pendulumProvider';
+import type { PendulumRead, PendulumSource } from '../scientific/pendulumProvider';
 import { createPhysicsPendulumSource } from '../scientific/physicsPendulumSource';
 import { createPendulumTimeline } from '../scientific/pendulumTimeline';
 import type { SimulationState, VisibleLayers, GraphType } from '../types/visualization';
@@ -9,7 +9,7 @@ import { loadAllScenes, getDefaultParams } from '../scenes/sceneRegistry';
 import { getPlaybackDuration, findFrameIndex } from '../utils/frameUtils';
 
 // 出现回归时可用 VITE_PENDULUM_TIMELINE=off 构建退回旧播放路径。
-const enablePendulumTimeline = import.meta.env.VITE_PENDULUM_TIMELINE !== 'off';
+export const enablePendulumTimeline = import.meta.env.VITE_PENDULUM_TIMELINE !== 'off';
 const pendulumTimeline = createPendulumTimeline({
     nowMs: () => performance.now(),
     request: callback => requestAnimationFrame(callback),
@@ -19,6 +19,8 @@ let pendulumResult: SimulationResult | null = null;
 const pendulumSession = createPendulumSession();
 type PendulumFrame = Extract<PendulumRead, { kind: 'frame' }>;
 let sharedPendulumFrame: PendulumFrame | null = null;
+let beforeDemo: Pick<SimulationState, 'simulationResult' | 'parameters' | 'selectedGraph' | 'currentTime'> | null =
+    null;
 
 /** 一次采样供所有视图读取；拒绝旧渲染闭包或不同时间的请求。 */
 export function readPendulumFrame(result: SimulationResult | null, timeS: number): PendulumFrame | null {
@@ -48,6 +50,15 @@ function clearPendulumPlayback() {
     pendulumResult = null;
     sharedPendulumFrame = null;
     pendulumTimeline.clearRun();
+    pendulumSession.clear();
+}
+
+function startPendulum(result: SimulationResult, source: PendulumSource, samples: readonly number[], rate: number) {
+    const runId = pendulumSession.beginRun();
+    if (!pendulumTimeline.loadRun(runId, samples) || !pendulumSession.publish(runId, source)) return false;
+    pendulumTimeline.setRate(rate);
+    pendulumResult = result;
+    return true;
 }
 
 const DEFAULT_LAYERS: VisibleLayers = {
@@ -87,6 +98,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     sceneLoadVersion: 0,
     scenes: [],
     simulationResult: null,
+    recordedPendulum: null,
     currentTime: 0,
     currentFrameIndex: 0,
     isPlaying: false,
@@ -103,6 +115,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     compareResults: [],
 
     setAppMode: mode => {
+        if (mode !== 'scenes' && get().recordedPendulum) get().leaveRecordedPendulum();
         if (mode !== 'scenes' && ownsPendulumPlayback(get().simulationResult)) {
             pendulumTimeline.pause();
         }
@@ -111,6 +124,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
 
     setScene: sceneId => {
         clearPendulumPlayback();
+        beforeDemo = null;
         const defaults = getDefaultParams(sceneId);
         set(s => ({
             currentScene: sceneId,
@@ -121,6 +135,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
             currentTime: 0,
             currentFrameIndex: 0,
             simulationResult: null,
+            recordedPendulum: null,
             errorMessage: null,
             experimentData: null,
             selectedGraph: getDefaultGraphForScene(sceneId)
@@ -129,6 +144,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
 
     setSceneWithParameters: (sceneId, parameters) => {
         clearPendulumPlayback();
+        beforeDemo = null;
         set(s => ({
             currentScene: sceneId,
             parameters: { ...parameters },
@@ -138,6 +154,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
             currentTime: 0,
             currentFrameIndex: 0,
             simulationResult: null,
+            recordedPendulum: null,
             errorMessage: null,
             experimentData: null,
             selectedGraph: getDefaultGraphForScene(sceneId)
@@ -172,23 +189,22 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     setSimulationResult: result => {
-        clearPendulumPlayback();
         const old = get();
+        if (old.recordedPendulum) return;
+        clearPendulumPlayback();
         const source =
             enablePendulumTimeline && old.currentScene === 'simple-pendulum' && old.appMode === 'scenes'
                 ? createPhysicsPendulumSource(result)
                 : null;
-        const runId = source ? pendulumSession.beginRun() : 0;
         if (
             source &&
-            pendulumTimeline.loadRun(
-                runId,
-                result.trajectories[0]!.map(point => point.t)
-            ) &&
-            pendulumSession.publish(runId, source)
+            startPendulum(
+                result,
+                source,
+                result.trajectories[0]!.map(point => point.t),
+                old.playbackSpeed
+            )
         ) {
-            pendulumTimeline.setRate(old.playbackSpeed);
-            pendulumResult = result;
             const timeS = pendulumTimeline.view.getSnapshot()!.timeS;
             set({
                 simulationResult: result,
@@ -208,6 +224,58 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
             errorMessage: null,
             experimentData: null
         });
+    },
+
+    enterRecordedPendulum: demo => {
+        const old = get();
+        if (
+            !enablePendulumTimeline ||
+            old.currentScene !== 'simple-pendulum' ||
+            old.appMode !== 'scenes' ||
+            old.recordedPendulum
+        )
+            return false;
+        // 本入口只接受已通过 CSV 校验的固定演示数据。
+        if (!old.simulationResult) return false;
+        beforeDemo = {
+            simulationResult: old.simulationResult,
+            currentTime: old.currentTime,
+            parameters: old.parameters,
+            selectedGraph: old.selectedGraph
+        };
+        clearPendulumPlayback();
+        if (!startPendulum(demo.result, demo.source, demo.sampleTimesS, old.playbackSpeed)) {
+            beforeDemo = null;
+            old.setSimulationResult(old.simulationResult);
+            return false;
+        }
+        set({
+            recordedPendulum: demo,
+            simulationResult: demo.result,
+            parameters: { length: 1, mass: 1, g: 9.80665 },
+            currentTime: demo.source.windowS[0],
+            currentFrameIndex: 0,
+            isPlaying: false,
+            errorMessage: null
+        });
+        return true;
+    },
+
+    leaveRecordedPendulum: () => {
+        const restore = beforeDemo;
+        beforeDemo = null;
+        if (!restore) return;
+        clearPendulumPlayback();
+        set({
+            recordedPendulum: null,
+            parameters: restore.parameters,
+            selectedGraph: restore.selectedGraph,
+            isPlaying: false
+        });
+        if (restore.simulationResult) {
+            get().setSimulationResult(restore.simulationResult);
+            get().setCurrentTime(restore.currentTime);
+        }
     },
 
     setExperimentData: data => {

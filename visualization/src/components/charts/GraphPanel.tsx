@@ -82,6 +82,7 @@ function interpolateSeriesValue(data: GraphSeries['data'], t: number): number | 
 
 export function GraphPanel() {
     const simulationResult = useSimulationStore(s => s.simulationResult);
+    const recorded = useSimulationStore(s => s.recordedPendulum);
     const selectedGraph = useSimulationStore(s => s.selectedGraph);
     const currentScene = useSimulationStore(s => s.currentScene);
     const theme = useSimulationStore(s => s.theme);
@@ -93,7 +94,7 @@ export function GraphPanel() {
     const compareMode = useSimulationStore(s => s.compareMode);
     const compareResults = useSimulationStore(s => s.compareResults);
     const tokens = getThemeTokens(theme);
-    const showTimeRefLine = isTimeBasedChart(selectedGraph);
+    const showTimeRefLine = Boolean(recorded) || isTimeBasedChart(selectedGraph);
 
     // 对比模式: 从 compareResults 提取所有序列
     const compareSeries = useMemo(() => {
@@ -118,7 +119,7 @@ export function GraphPanel() {
             .filter((s): s is NonNullable<typeof s> => s !== null);
     }, [compareMode, compareResults, selectedGraph, showTimeRefLine]);
 
-    const inCompareMode = compareMode && compareSeries.length > 0;
+    const inCompareMode = !recorded && compareMode && compareSeries.length > 0;
 
     // 单仿真模式: 提取序列
     // 注意: 本组件内**所有 hook 必须在任何早退 return 之前**调用完。
@@ -130,7 +131,9 @@ export function GraphPanel() {
         () => (simulationResult ? extractGraphSeries(simulationResult, selectedGraph) : []),
         [simulationResult, selectedGraph]
     );
-    const currentSeries = series[0];
+    const currentSeries = recorded
+        ? { data: recorded.angle, label: '合成摆角', unit: '°', color: tokens.chartMarker }
+        : series[0];
 
     // 对比模式: 构建合并数据集 (按 t 值对齐, 扁平结构供 Recharts 使用)
     const { compareData, compareDataKeys } = useMemo(() => {
@@ -158,7 +161,7 @@ export function GraphPanel() {
 
     const axisColor = tokens.chartAxis;
     const gridColor = tokens.chartGrid;
-    const xAxisCfg = X_AXIS_CONFIG[selectedGraph];
+    const xAxisCfg = recorded ? { label: 't', unit: 's' } : X_AXIS_CONFIG[selectedGraph];
     const timeAxis = showTimeRefLine ? { type: 'number' as const, domain: ['dataMin', 'dataMax'] } : {};
     const formatLabel = (label: unknown) => {
         const value = typeof label === 'number' ? formatXAxisCoordinate(label) : String(label ?? '');
@@ -168,6 +171,7 @@ export function GraphPanel() {
     // 根据当前场景筛选可用的图表选项
     const availableOptions = GRAPH_OPTIONS.filter(opt => {
         // 第三章场景只显示相关图表
+        if (recorded) return false;
         if (currentScene === 'force-composition') {
             return opt.key === 'F_theta';
         }
@@ -247,6 +251,7 @@ export function GraphPanel() {
                     <span className="time-label">{currentTime.toFixed(2)} s</span>
                 </label>
             )}
+            {recorded && pendulum?.channels.position.kind !== 'value' && <p className="time-label">此时刻无观测数据</p>}
             {pendulum && (
                 <p className="time-label" aria-label="单摆同帧数值">
                     θ ={' '}
@@ -385,6 +390,8 @@ export function GraphPanel() {
                                 strokeWidth={2}
                                 dot={false}
                                 name={currentSeries!.label}
+                                connectNulls={false}
+                                isAnimationActive={!recorded}
                             />
                         </LineChart>
                     )}

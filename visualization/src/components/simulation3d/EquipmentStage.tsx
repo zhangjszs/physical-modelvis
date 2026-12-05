@@ -100,6 +100,8 @@ export interface SceneRig {
             result?: SimulationResult | null;
             /** 引擎当前帧速度 (物理 m/s) —— 速度矢量方向走单一真源 */
             velocity?: { x: number; y: number };
+            recordedSource?: boolean;
+            observationMissing?: boolean;
         }
     ): void;
     /**
@@ -196,6 +198,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     const parameters = useSimulationStore(s => s.parameters);
     const visibleLayers = useSimulationStore(s => s.visibleLayers);
     const simulationResult = useSimulationStore(s => s.simulationResult);
+    const recording = useSimulationStore(s => s.recordedPendulum);
     const isPlaying = useSimulationStore(s => s.isPlaying);
     const theme = useSimulationStore(s => s.theme);
     // action / stable selectors 返回稳定引用, 不会触发重渲染
@@ -491,6 +494,27 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         });
     }, [simulationResult, parameters, visibleLayers.trajectory, rig, ballRadius, ownsParticles]);
 
+    // 成对的独立线段保留观测轨迹，不跨越采集空段。
+    useEffect(() => {
+        const handles = handlesRef.current;
+        if (!handles || !recording || !visibleLayers.trajectory) return;
+        const points = recording.trailPairs.map(point =>
+            rig.getVisualPosition(point.position, parameters, recording.result)
+        );
+        const line = new THREE.LineSegments(
+            new THREE.BufferGeometry().setFromPoints(points),
+            new THREE.LineBasicMaterial({ color: BALL_COLORS[0], transparent: true, opacity: 0.82 })
+        );
+        line.name = 'recorded-pendulum-trail';
+        handles.scene.add(line);
+        dirtyRef.current = true;
+        return () => {
+            handles.scene.remove(line);
+            if (handlesRef.current === handles) disposeObject(line);
+            dirtyRef.current = true;
+        };
+    }, [recording, parameters, visibleLayers.trajectory, rig]);
+
     // —— 4. 动画循环：时间推进 + 球体位置 + 渲染 ——
     // 依赖保持稳定：只在这几个真正会“换场景/换仿真”时重建循环；
     // 播放过程中 currentTime 每帧变化，通过 ref 读取，不触发 effect 重建。
@@ -506,6 +530,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             // 从 ref 读取最新值（避免 effect 依赖 currentTime）
             const activePendulum = ownsPendulumPlayback(simulationResult);
             const now = activePendulum ? useSimulationStore.getState().currentTime : currentTimeRef.current;
+            const recorded = activePendulum ? useSimulationStore.getState().recordedPendulum : null;
             const params = parametersRef.current;
             const layers = visibleLayersRef.current;
             const autoAnimate = Boolean(rig.autoAnimate);
@@ -546,12 +571,12 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                             // 现有 rig 接受引擎 y 向下坐标；Provider 在装配边界转回，不再从原轨道重取。
                             const pos = channels?.position;
                             const vel = channels?.velocity;
-                            const legacy = channels ? null : getFrame(simulationResult, now, i);
+                            const legacy = channels || recorded ? null : getFrame(simulationResult, now, i);
                             const position =
                                 pos?.kind === 'value' ? { x: pos.value.x, y: -pos.value.y } : legacy?.position;
                             const velocity =
                                 vel?.kind === 'value' ? { x: vel.value.x, y: -vel.value.y } : legacy?.velocity;
-                            if (channels) ball.visible = Boolean(position);
+                            if (channels || recorded) ball.visible = Boolean(position);
                             if (!position) continue;
                             let ballPos: THREE.Vector3;
                             try {
@@ -603,7 +628,9 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                                 ballPos,
                                 params,
                                 result: simulationResult,
-                                velocity: primaryVelocity
+                                velocity: primaryVelocity,
+                                recordedSource: Boolean(recorded),
+                                observationMissing: Boolean(recorded && !primaryBallPos)
                             });
                         } catch {
                             // 防御异常不中断循环
@@ -611,15 +638,15 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     }
                     // 图层可见性 (rig 自绘质点的场景: 默认运动证据的可见性归 rig 自己管)
                     if (!ownsParticles) {
-                        handles.trajectory.visible = layers.trajectory;
+                        handles.trajectory.visible = layers.trajectory && !recorded;
                         handles.trajectories.forEach((t, i) => {
-                            t.visible = layers.trajectory && i < simulationResult.trajectories.length;
+                            t.visible = layers.trajectory && !recorded && i < simulationResult.trajectories.length;
                         });
                         handles.ghostBalls.forEach(g => {
-                            g.visible = layers.trajectory;
+                            g.visible = layers.trajectory && !recorded;
                         });
-                        handles.projectionLine.visible = layers.axes;
-                        handles.shadowPlate.visible = layers.trajectory;
+                        handles.projectionLine.visible = layers.axes && (!recorded || Boolean(primaryBallPos));
+                        handles.shadowPlate.visible = layers.trajectory && (!recorded || Boolean(primaryBallPos));
                     }
                     handles.renderer.render(handles.scene, handles.camera);
                 }

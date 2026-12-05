@@ -62,6 +62,10 @@ export function createPendulumSession() {
     return {
         provider,
         beginRun: () => ++latestRequest,
+        clear() {
+            ++latestRequest;
+            current = undefined;
+        },
         publish(runId: number, source: PendulumSource): boolean {
             if (runId === 0 || runId !== latestRequest || runId === current?.descriptor.runId) return false;
             const [first, last] = source.windowS;

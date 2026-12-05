@@ -283,15 +283,19 @@ export function drawEnergyConservationScene(opts: MechanicsSceneOptions): void {
 }
 
 export function drawSimplePendulumScene(
-    opts: MechanicsSceneOptions & { pendulumFrame?: Extract<PendulumRead, { kind: 'frame' }> | null }
+    opts: MechanicsSceneOptions & {
+        pendulumFrame?: Extract<PendulumRead, { kind: 'frame' }> | null;
+        recordedTitle?: string;
+    }
 ): void {
-    const { ctx, width, height, isDark, params, simulationResult, currentTime, pendulumFrame } = opts;
+    const { ctx, width, height, isDark, params, simulationResult, currentTime, pendulumFrame, recordedTitle } = opts;
     const channels = pendulumFrame?.channels;
     const position = channels?.position.kind === 'value' ? channels.position.value : null;
     const velocity = channels?.velocity.kind === 'value' ? channels.velocity.value : null;
     const angle = channels?.angle.kind === 'value' ? channels.angle.value : null;
-    if (channels && !position) {
-        drawEmptyState(ctx, width, height, isDark);
+    if ((recordedTitle || channels) && !position) {
+        if (recordedTitle) drawTitle(ctx, `${currentTime.toFixed(3)} s：此时刻无观测数据`, width, isDark);
+        else drawEmptyState(ctx, width, height, isDark);
         return;
     }
     const L = params['length'] ?? 1.0;
@@ -344,7 +348,12 @@ export function drawSimplePendulumScene(
     const bobY = pivotY + (position ? -scale * position.y : ropeLen * Math.cos(theta));
     const bobR = 18 + mass * 2;
 
-    drawTitle(ctx, `单摆: T = ${T.toFixed(3)}s (${Tsource})  |  2π√(L/g) = ${Tsmall.toFixed(3)}s`, width, isDark);
+    drawTitle(
+        ctx,
+        recordedTitle ?? `单摆: T = ${T.toFixed(3)}s (${Tsource})  |  2π√(L/g) = ${Tsmall.toFixed(3)}s`,
+        width,
+        isDark
+    );
 
     // 支架
     ctx.fillStyle = isDark ? '#475569' : '#94a3b8';
@@ -399,6 +408,15 @@ export function drawSimplePendulumScene(
     ctx.textBaseline = 'middle';
     ctx.fillText(`${mass}kg`, bobX, bobY);
     ctx.textBaseline = 'alphabetic';
+
+    if (recordedTitle) {
+        drawHud(ctx, isDark, [
+            { label: 't', value: `${currentTime.toFixed(3)} s` },
+            { label: 'θ', value: angle === null ? '—' : `${((angle * 180) / Math.PI).toFixed(1)}°` },
+            { label: 'v', value: velocity ? `${Math.hypot(velocity.x, velocity.y).toFixed(2)} m/s` : '—' }
+        ]);
+        return; // 只读源不借用仿真能量、力或周期。
+    }
 
     // 重力箭头
     drawArrow(ctx, bobX + bobR + 8, bobY, bobX + bobR + 8, bobY + 50, RED, 'mg');

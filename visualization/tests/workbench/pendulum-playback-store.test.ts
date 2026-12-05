@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { solveProblem } from 'physics-core';
+import { loadSyntheticPendulumDemo } from '../../src/scientific/fixtures/syntheticPendulum';
 import { simple_pendulumScene } from '../../src/scenes/scenes/mechanics/simple-pendulum';
 import { ownsPendulumPlayback, readPendulumFrame, useSimulationStore } from '../../src/store/simulationStore';
 
@@ -79,6 +80,43 @@ describe('单摆工作台时间所有权', () => {
         expect(replacement.channels.angle).toEqual({ kind: 'value', value: expect.closeTo(-Math.PI / 9, 8) });
         state().setAppMode('composition-lab');
         expect(readPendulumFrame(second, 0)).toBeNull();
+    });
+
+    it('独立 CSV 复用 Provider；跨空段时丢弃旧位置，退出恢复原仿真', () => {
+        state().setScene('simple-pendulum');
+        state().setParameter('angle', 40);
+        const real = solveProblem(simple_pendulumScene.buildProblem({ duration: 3, angle: 40 }));
+        state().setSimulationResult(real);
+        state().setCurrentTime(0.5);
+        const oldFrame = readPendulumFrame(real, 0.5)!;
+        const recording = loadSyntheticPendulumDemo();
+        expect(state().enterRecordedPendulum(recording)).toBe(true);
+        expect(state().simulationResult).toBe(recording.result);
+        expect(state().currentTime).toBe(0);
+        for (const [time, expected] of [
+            [0.9, 'value'],
+            [1.2, 'missing'],
+            [1.5, 'value'],
+            [0.9, 'value']
+        ] as const) {
+            state().setCurrentTime(time);
+            expect(readPendulumFrame(recording.result, time)?.channels.position.kind).toBe(expected);
+        }
+        expect(readPendulumFrame(real, 0.9)).toBeNull();
+        state().setSimulationResult(real);
+        expect(state().simulationResult).toBe(recording.result);
+        state().leaveRecordedPendulum();
+        expect(state()).toMatchObject({
+            recordedPendulum: null,
+            simulationResult: real,
+            parameters: { angle: 40 },
+            currentTime: 0.5
+        });
+        expect(readPendulumFrame(real, 0.5)!.runId).toBeGreaterThan(oldFrame.runId);
+        expect(state().enterRecordedPendulum(recording)).toBe(true);
+        state().setScene('projectile');
+        expect(state().recordedPendulum).toBeNull();
+        expect(readPendulumFrame(recording.result, 0)).toBeNull();
     });
 
     it('没有可播放轨道时完整走旧控制路径', () => {

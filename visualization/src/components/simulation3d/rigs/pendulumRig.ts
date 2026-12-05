@@ -192,6 +192,12 @@ export const pendulumRig: SceneRig = {
 
     onAnimate(handles, ctx) {
         const h = handles as PendulumHandles;
+        const recorded = ctx.recordedSource === true;
+        h.string.visible = !ctx.observationMissing;
+        h.periodLabel.visible = !recorded;
+        h.fieldLabel.visible = !recorded;
+        h.panel.visible = !recorded;
+        if (ctx.observationMissing) return;
         const pivotY = pivotHeight(lengthOf(ctx.params));
 
         // 摆线每帧连到摆球实时球心 (长度恒为 L): 中点定位 + 朝向对齐 + y 向缩放

@@ -1,5 +1,5 @@
 import { lazy, useEffect, useRef, useState } from 'react';
-import { useSimulationStore } from '../../store/simulationStore';
+import { enablePendulumTimeline, useSimulationStore } from '../../store/simulationStore';
 import { LazyPanel } from '../common/LazyPanel';
 import { OverlayDrawer } from '../common/OverlayDrawer';
 import { ExportDataButton } from '../export/ExportDataButton';
@@ -24,6 +24,42 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
     const currentScene = useSimulationStore(s => s.currentScene);
     const scenes = useSimulationStore(s => s.scenes);
     const [formulaOpen, setFormulaOpen] = useState(false);
+    const recorded = useSimulationStore(s => s.recordedPendulum);
+    const ready = useSimulationStore(s => s.simulationResult !== null);
+    const [recordingLoading, setRecordingLoading] = useState(false);
+    const [recordingError, setRecordingError] = useState(false);
+    const recordingRequest = useRef(0);
+    useEffect(
+        () => () => {
+            recordingRequest.current++;
+        },
+        []
+    );
+    const toggleRecording = async () => {
+        const start = useSimulationStore.getState();
+        if (start.recordedPendulum) {
+            start.leaveRecordedPendulum();
+            return;
+        }
+        const request = ++recordingRequest.current;
+        setRecordingLoading(true);
+        setRecordingError(false);
+        try {
+            const { loadSyntheticPendulumDemo } = await import('../../scientific/fixtures/syntheticPendulum');
+            const active = useSimulationStore.getState();
+            if (
+                recordingRequest.current === request &&
+                active.sceneLoadVersion === start.sceneLoadVersion &&
+                active.enterRecordedPendulum(loadSyntheticPendulumDemo())
+            ) {
+                setFormulaOpen(false);
+            }
+        } catch {
+            if (recordingRequest.current === request) setRecordingError(true);
+        } finally {
+            if (recordingRequest.current === request) setRecordingLoading(false);
+        }
+    };
     const [dataOpen, setDataOpen] = useState(false);
     const [narrow, setNarrow] = useState(
         () => typeof window !== 'undefined' && window.matchMedia?.(NARROW_DIRECTORY_QUERY).matches === true
@@ -120,20 +156,38 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                         <button className="btn btn-secondary" onClick={() => setDataOpen(prev => !prev)}>
                             {dataOpen ? '收起数据' : '数据/图像'}
                         </button>
-                        <ExportDataButton />
-                        <button className="btn btn-primary" onClick={() => setFormulaOpen(true)}>
-                            公式推导
-                        </button>
+                        {currentScene === 'simple-pendulum' && enablePendulumTimeline && (
+                            <button
+                                type="button"
+                                className="btn btn-secondary"
+                                onClick={toggleRecording}
+                                disabled={!ready || recordingLoading}
+                            >
+                                {recorded ? '退出 CSV 演示' : '独立 CSV 演示'}
+                            </button>
+                        )}
+                        {!recorded && <ExportDataButton />}
+                        {!recorded && (
+                            <button className="btn btn-primary" onClick={() => setFormulaOpen(true)}>
+                                公式推导
+                            </button>
+                        )}
                     </div>
                 </div>
 
+                {recorded && (
+                    <p className="time-label" aria-label="当前合成数据源">
+                        {recorded.title}（非实测；空段无观测）
+                    </p>
+                )}
+                {recordingError && currentScene === 'simple-pendulum' && <p role="alert">无法加载独立 CSV 演示</p>}
                 <SceneStage renderMode={renderMode} />
                 <PlaybackControls />
 
                 {dataOpen && <DataDrawer onClose={() => setDataOpen(false)} />}
             </main>
 
-            <InspectorPanel onRunSimulation={runSimulation} onScheduleSimulation={scheduleSimulation} />
+            {!recorded && <InspectorPanel onRunSimulation={runSimulation} onScheduleSimulation={scheduleSimulation} />}
 
             <OverlayDrawer
                 open={narrow && directoryOpen}

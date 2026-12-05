@@ -1,3 +1,4 @@
+import type { RecordedPendulumDisplay } from '../scientific/recordedPendulumDisplay';
 import type { SimulationResult, PhysicsProblem, ModelType, Vector2D } from 'physics-core';
 import type { PhotogateMeasurement } from '../utils/photogate';
 
@@ -113,6 +114,7 @@ export interface SimulationState {
     /** 已加载的场景配置(懒加载后缓存),未就绪时为空数组 */
     scenes: SceneConfig[];
     simulationResult: SimulationResult | null;
+    recordedPendulum: RecordedPendulumDisplay | null;
     currentTime: number;
     currentFrameIndex: number;
     isPlaying: boolean;
@@ -138,6 +140,8 @@ export interface SimulationState {
     setParameter: (name: string, value: number) => void;
     applyPreset: (parameters: Record<string, number>) => void;
     setSimulationResult: (result: SimulationResult) => void;
+    enterRecordedPendulum: (demo: RecordedPendulumDisplay) => boolean;
+    leaveRecordedPendulum: () => void;
     setExperimentData: (data: PhotogateMeasurement[] | null) => void;
     setCurrentTime: (t: number) => void;
     play: () => void;
