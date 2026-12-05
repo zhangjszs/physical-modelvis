@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useSimulationStore } from '../../store/simulationStore';
+import { ownsPendulumPlayback, useSimulationStore } from '../../store/simulationStore';
 import { extractGraphSeries } from '../../adapters/simulationResultAdapter';
 import type { GraphSeries, GraphType } from '../../types/visualization';
 import { getThemeTokens } from '../../utils/themeTokens';
@@ -88,6 +88,7 @@ export function GraphPanel() {
     // 高频字段独立订阅: 仅用于 ReferenceLine 位置, 不影响图表数据重建
     const currentTime = useSimulationStore(s => s.currentTime);
     const setSelectedGraph = useSimulationStore(s => s.setSelectedGraph);
+    const setCurrentTime = useSimulationStore(s => s.setCurrentTime);
     // 参数对比实验
     const compareMode = useSimulationStore(s => s.compareMode);
     const compareResults = useSimulationStore(s => s.compareResults);
@@ -192,6 +193,17 @@ export function GraphPanel() {
         );
     }
 
+    const pendulumTrack = simulationResult?.trajectories[0];
+    const pendulumFirst = pendulumTrack?.[0]?.t;
+    const pendulumLast = pendulumTrack?.at(-1)?.t;
+    const allowPendulumSeek =
+        !inCompareMode &&
+        showTimeRefLine &&
+        ownsPendulumPlayback(simulationResult) &&
+        pendulumFirst !== undefined &&
+        pendulumLast !== undefined &&
+        pendulumFirst < pendulumLast;
+
     const graphTabs = (
         <div className="graph-tabs">
             {availableOptions.map(opt => (
@@ -218,6 +230,22 @@ export function GraphPanel() {
     return (
         <div className="graph-panel">
             {graphTabs}
+            {allowPendulumSeek && (
+                <label className="playback-timeline">
+                    <span className="time-label">曲线时间</span>
+                    <input
+                        className="timeline-slider"
+                        type="range"
+                        aria-label="曲线时间"
+                        min={pendulumFirst}
+                        max={pendulumLast}
+                        step={0.001}
+                        value={currentTime}
+                        onChange={e => setCurrentTime(e.currentTarget.valueAsNumber)}
+                    />
+                    <span className="time-label">{currentTime.toFixed(2)} s</span>
+                </label>
+            )}
             <div className="graph-container">
                 <ResponsiveContainer width="100%" aspect={2.5}>
                     {inCompareMode ? (

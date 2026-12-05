@@ -16,7 +16,7 @@ import { computeAutoFraming } from './autoFraming';
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { useSimulationStore } from '../../store/simulationStore';
+import { ownsPendulumPlayback, useSimulationStore } from '../../store/simulationStore';
 import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
 import { resolveStage3DBackground } from '../../utils/themeTokens';
 import {
@@ -515,7 +515,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                 demoTimeRef.current = isPlaying ? now : demoTimeRef.current + delta;
             }
 
-            if (simulationResult && isPlaying) {
+            if (simulationResult && isPlaying && !ownsPendulumPlayback(simulationResult)) {
                 const total = getPlaybackDuration(simulationResult.trajectories);
                 const next = now + delta * playbackSpeed;
                 if (next >= total) {

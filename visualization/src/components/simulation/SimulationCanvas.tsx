@@ -1,5 +1,5 @@
 import { useRef, useEffect, useCallback } from 'react';
-import { useSimulationStore } from '../../store/simulationStore';
+import { ownsPendulumPlayback, useSimulationStore } from '../../store/simulationStore';
 import { CoordinateTransformer } from '../../rendering/CoordinateTransformer';
 import { CanvasRenderer } from '../../rendering/CanvasRenderer';
 import { setupHiDPICanvas } from '../../rendering/dpr';
@@ -1436,7 +1436,11 @@ export function SimulationCanvas() {
                 fpsRef.current = fpsRef.current === 0 ? instFps : fpsRef.current * 0.9 + instFps * 0.1;
             }
 
-            if (isPlayingRef.current && simulationResultRef.current) {
+            if (
+                isPlayingRef.current &&
+                simulationResultRef.current &&
+                !ownsPendulumPlayback(simulationResultRef.current)
+            ) {
                 const trajectories = simulationResultRef.current.trajectories;
                 const totalDuration = getPlaybackDuration(trajectories);
                 const newTime = currentTimeRef.current + delta * playbackSpeedRef.current;

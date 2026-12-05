@@ -1,7 +1,35 @@
 import { create } from 'zustand';
+import type { SimulationResult } from 'physics-core';
+import { createPendulumTimeline } from '../scientific/pendulumTimeline';
 import type { SimulationState, VisibleLayers, GraphType } from '../types/visualization';
 import { loadAllScenes, getDefaultParams } from '../scenes/sceneRegistry';
 import { getPlaybackDuration, findFrameIndex } from '../utils/frameUtils';
+
+// 出现回归时可用 VITE_PENDULUM_TIMELINE=off 构建退回旧播放路径。
+const enablePendulumTimeline = import.meta.env.VITE_PENDULUM_TIMELINE !== 'off';
+const pendulumTimeline = createPendulumTimeline({
+    nowMs: () => performance.now(),
+    request: callback => requestAnimationFrame(callback),
+    cancel: id => cancelAnimationFrame(id)
+});
+let pendulumResult: SimulationResult | null = null;
+let pendulumRunId = 0;
+
+export function ownsPendulumPlayback(result: SimulationResult | null): boolean {
+    const state = useSimulationStore.getState();
+    return (
+        result !== null &&
+        result === pendulumResult &&
+        state.simulationResult === result &&
+        state.currentScene === 'simple-pendulum' &&
+        state.appMode === 'scenes'
+    );
+}
+
+function clearPendulumPlayback() {
+    pendulumResult = null;
+    pendulumTimeline.clearRun();
+}
 
 const DEFAULT_LAYERS: VisibleLayers = {
     axes: true,
@@ -56,10 +84,14 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     compareResults: [],
 
     setAppMode: mode => {
+        if (mode !== 'scenes' && ownsPendulumPlayback(get().simulationResult)) {
+            pendulumTimeline.pause();
+        }
         set({ appMode: mode });
     },
 
     setScene: sceneId => {
+        clearPendulumPlayback();
         const defaults = getDefaultParams(sceneId);
         set(s => ({
             currentScene: sceneId,
@@ -77,6 +109,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     setSceneWithParameters: (sceneId, parameters) => {
+        clearPendulumPlayback();
         set(s => ({
             currentScene: sceneId,
             parameters: { ...parameters },
@@ -120,6 +153,29 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     setSimulationResult: result => {
+        clearPendulumPlayback();
+        const old = get();
+        if (
+            enablePendulumTimeline &&
+            old.currentScene === 'simple-pendulum' &&
+            old.appMode === 'scenes' &&
+            result.meta.model === 'simple-pendulum' &&
+            pendulumTimeline.loadRun(++pendulumRunId, result.trajectories[0]?.map(point => point.t) ?? [])
+        ) {
+            pendulumTimeline.setRate(old.playbackSpeed);
+            pendulumResult = result;
+            const timeS = pendulumTimeline.view.getSnapshot()!.timeS;
+            set({
+                simulationResult: result,
+                currentTime: timeS,
+                currentFrameIndex: 0,
+                isPlaying: false,
+                errorMessage: null,
+                experimentData: null
+            });
+            if (old.isPlaying) pendulumTimeline.play();
+            return;
+        }
         set({
             simulationResult: result,
             currentTime: 0,
@@ -136,6 +192,10 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     setCurrentTime: t => {
         const { simulationResult } = get();
         if (!simulationResult) return;
+        if (ownsPendulumPlayback(simulationResult)) {
+            pendulumTimeline.seek(t);
+            return;
+        }
         const trajectories = simulationResult.trajectories;
         const totalDuration = getPlaybackDuration(trajectories);
         const clamped = Math.max(0, Math.min(t, totalDuration));
@@ -144,16 +204,33 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
         set({ currentTime: clamped, currentFrameIndex: idx });
     },
 
-    play: () => set({ isPlaying: true }),
-    pause: () => set({ isPlaying: false }),
+    play: () => {
+        if (ownsPendulumPlayback(get().simulationResult)) pendulumTimeline.play();
+        else set({ isPlaying: true });
+    },
+    pause: () => {
+        if (ownsPendulumPlayback(get().simulationResult)) pendulumTimeline.pause();
+        else set({ isPlaying: false });
+    },
 
     reset: () => {
+        const { simulationResult } = get();
+        if (ownsPendulumPlayback(simulationResult)) {
+            pendulumTimeline.pause();
+            const first = simulationResult?.trajectories[0]?.[0]?.t;
+            if (first !== undefined) pendulumTimeline.seek(first);
+            return;
+        }
         set({ currentTime: 0, currentFrameIndex: 0, isPlaying: false });
     },
 
     stepForward: () => {
         const { simulationResult, currentFrameIndex } = get();
         if (!simulationResult) return;
+        if (ownsPendulumPlayback(simulationResult)) {
+            pendulumTimeline.step(1);
+            return;
+        }
         const points = simulationResult.trajectories[0] ?? [];
         const next = Math.min(currentFrameIndex + 1, points.length - 1);
         set({ currentFrameIndex: next, currentTime: points[next]?.t ?? 0 });
@@ -162,12 +239,19 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     stepBackward: () => {
         const { simulationResult, currentFrameIndex } = get();
         if (!simulationResult) return;
+        if (ownsPendulumPlayback(simulationResult)) {
+            pendulumTimeline.step(-1);
+            return;
+        }
         const points = simulationResult.trajectories[0] ?? [];
         const prev = Math.max(currentFrameIndex - 1, 0);
         set({ currentFrameIndex: prev, currentTime: points[prev]?.t ?? 0 });
     },
 
-    setPlaybackSpeed: speed => set({ playbackSpeed: speed }),
+    setPlaybackSpeed: speed => {
+        if (ownsPendulumPlayback(get().simulationResult)) pendulumTimeline.setRate(speed);
+        else set({ playbackSpeed: speed });
+    },
 
     toggleLayer: layer => {
         set(s => ({
@@ -197,3 +281,15 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
 
     setCompareResults: entries => set({ compareResults: entries })
 }));
+
+// 只镜像当前单摆 run，旧动画回调和其他场景不能成为新的时间写入者。
+pendulumTimeline.view.subscribe(() => {
+    const frame = pendulumTimeline.view.getSnapshot();
+    if (!frame || !pendulumResult || !ownsPendulumPlayback(pendulumResult)) return;
+    useSimulationStore.setState({
+        currentTime: frame.timeS,
+        currentFrameIndex: findFrameIndex(pendulumResult.trajectories, frame.timeS),
+        isPlaying: frame.playing,
+        playbackSpeed: frame.rate
+    });
+});
