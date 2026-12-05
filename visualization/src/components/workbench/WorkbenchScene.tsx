@@ -1,4 +1,4 @@
-import { lazy, useEffect, useRef, useState } from 'react';
+import { lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { enablePendulumTimeline, useSimulationStore } from '../../store/simulationStore';
 import { LazyPanel } from '../common/LazyPanel';
 import { OverlayDrawer } from '../common/OverlayDrawer';
@@ -22,6 +22,7 @@ const FormulaPanel = lazy(() => import('../formula/FormulaPanel').then(m => ({ d
  */
 export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?: () => void }) {
     const currentScene = useSimulationStore(s => s.currentScene);
+    const sceneLoadVersion = useSimulationStore(s => s.sceneLoadVersion);
     const scenes = useSimulationStore(s => s.scenes);
     const [formulaOpen, setFormulaOpen] = useState(false);
     const recorded = useSimulationStore(s => s.recordedPendulum);
@@ -35,12 +36,9 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
         },
         []
     );
-    const toggleRecording = async () => {
+    const activateRecording = useCallback(async () => {
         const start = useSimulationStore.getState();
-        if (start.recordedPendulum) {
-            start.leaveRecordedPendulum();
-            return;
-        }
+        if (start.recordedPendulum || start.currentScene !== 'simple-pendulum' || !start.simulationResult) return;
         const request = ++recordingRequest.current;
         setRecordingLoading(true);
         setRecordingError(false);
@@ -59,6 +57,36 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
         } finally {
             if (recordingRequest.current === request) setRecordingLoading(false);
         }
+    }, []);
+    const toggleRecording = () => {
+        const start = useSimulationStore.getState();
+        if (start.recordedPendulum) start.leaveRecordedPendulum();
+        else void activateRecording();
+    };
+
+    const [galleryOpen, setGalleryOpen] = useState(false);
+    const [pendingGalleryRecording, setPendingGalleryRecording] = useState<number | null>(null);
+    const galleryTrigger = useRef<HTMLButtonElement>(null);
+    useEffect(() => {
+        if (pendingGalleryRecording === null) return;
+        if (currentScene !== 'simple-pendulum' || sceneLoadVersion !== pendingGalleryRecording) {
+            setPendingGalleryRecording(null);
+        } else if (ready) {
+            setPendingGalleryRecording(null);
+            void activateRecording();
+        }
+    }, [activateRecording, currentScene, pendingGalleryRecording, ready, sceneLoadVersion]);
+
+    const openGalleryEntry = (recording: boolean) => {
+        if (recording && !enablePendulumTimeline) return;
+        recordingRequest.current++;
+        setRecordingLoading(false);
+        setRecordingError(false);
+        const state = useSimulationStore.getState();
+        if (state.currentScene !== 'simple-pendulum') state.setScene('simple-pendulum');
+        else if (!recording && state.recordedPendulum) state.leaveRecordedPendulum();
+        setPendingGalleryRecording(recording ? useSimulationStore.getState().sceneLoadVersion : null);
+        setGalleryOpen(false);
     };
     const [dataOpen, setDataOpen] = useState(false);
     const [narrow, setNarrow] = useState(
@@ -128,6 +156,16 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                         )}
                     </div>
                     <div className="stage-actions">
+                        <button
+                            ref={galleryTrigger}
+                            className="btn btn-sm"
+                            type="button"
+                            aria-haspopup="dialog"
+                            aria-expanded={galleryOpen}
+                            onClick={() => setGalleryOpen(true)}
+                        >
+                            实验示例
+                        </button>
                         {currentScene === 'projectile' && onAssembleProjectile && (
                             <button type="button" className="btn btn-sm" onClick={onAssembleProjectile}>
                                 在沙盒装配平抛
@@ -188,6 +226,40 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
             </main>
 
             {!recorded && <InspectorPanel onRunSimulation={runSimulation} onScheduleSimulation={scheduleSimulation} />}
+
+            <OverlayDrawer
+                open={galleryOpen}
+                onClose={() => setGalleryOpen(false)}
+                triggerRef={galleryTrigger}
+                title="实验示例"
+                overlayClassName="formula-drawer-overlay"
+                panelClassName="formula-drawer science-gallery-panel"
+                headerClassName="formula-drawer-head"
+                closeClassName="btn btn-sm"
+                closeAriaLabel="关闭实验示例"
+            >
+                <div className="science-gallery-entries">
+                    <section>
+                        <h4>求解器 · 单摆仿真</h4>
+                        <p>可调整摆长和初始角度；图表与摆球读取同一时刻的求解结果。</p>
+                        <button type="button" className="btn btn-primary" onClick={() => openGalleryEntry(false)}>
+                            打开单摆仿真
+                        </button>
+                    </section>
+                    <section>
+                        <h4>独立数据 · 单摆 CSV 回放</h4>
+                        <p>合成样本，非实测。使用同一视图；0.90–1.50 秒之间没有采集点，不跨缺口连线。</p>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={!enablePendulumTimeline}
+                            onClick={() => openGalleryEntry(true)}
+                        >
+                            打开单摆 CSV 回放
+                        </button>
+                    </section>
+                </div>
+            </OverlayDrawer>
 
             <OverlayDrawer
                 open={narrow && directoryOpen}

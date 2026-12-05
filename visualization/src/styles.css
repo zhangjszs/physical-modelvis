@@ -2195,6 +2195,23 @@ body {
     height: 100%;
     display: block;
 }
+.science-gallery-entries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 12px;
+    padding: 16px;
+}
+.science-gallery-entries section {
+    padding: 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+}
+.science-gallery-entries h4 {
+    margin: 0 0 6px;
+}
+.science-gallery-entries p {
+    margin: 0 0 12px;
+}
 .pendulum-stage-readout {
     position: absolute;
     inset: 0;
