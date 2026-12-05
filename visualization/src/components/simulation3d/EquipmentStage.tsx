@@ -815,9 +815,12 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                             速度 <span ref={speedReadoutRef}>—</span>
                         </span>
                         {visibleLayers.velocityVector && (
-                            <span className="pendulum-stage-velocity-key">
-                                箭头为速度投影方向：1 m/s 对应 {PENDULUM_VELOCITY_PX_PER_MPS} px，最长{' '}
-                                {PENDULUM_VELOCITY_MAX_PX} px
+                            <span
+                                className="pendulum-stage-velocity-key"
+                                title="箭头方向为速度在当前视角中的投影"
+                                aria-label={`屏幕速度箭头：每米每秒 ${PENDULUM_VELOCITY_PX_PER_MPS} 像素，最长 ${PENDULUM_VELOCITY_MAX_PX} 像素`}
+                            >
+                                {PENDULUM_VELOCITY_PX_PER_MPS} px/(m/s) · ≤{PENDULUM_VELOCITY_MAX_PX} px
                             </span>
                         )}
                     </div>
