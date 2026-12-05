@@ -11,7 +11,9 @@
  *   - getVisualPosition(pos, params) → 物理坐标 → 3D 坐标
  *   - getOrigin(params)             → 轨迹起点（发射口 / 释放点）
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { pendulumStagePoint } from './pendulumStageProjection';
+import { measurePendulumPeriod } from '../../rendering/pendulumMetrics';
 import { computeAutoFraming } from './autoFraming';
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
@@ -101,6 +103,7 @@ export interface SceneRig {
             /** 引擎当前帧速度 (物理 m/s) —— 速度矢量方向走单一真源 */
             velocity?: { x: number; y: number };
             recordedSource?: boolean;
+            screenReadout?: boolean;
             observationMissing?: boolean;
         }
     ): void;
@@ -173,6 +176,12 @@ const BALL_COLORS = [0x2563eb, 0xdc2626, 0x16a34a] as const;
 // ---------------------------------------------------------------------------
 
 export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, caption }: EquipmentStageProps) {
+    const overlayRef = useRef<HTMLDivElement>(null);
+    const anchorRef = useRef<SVGCircleElement>(null);
+    const angleReadoutRef = useRef<HTMLSpanElement>(null);
+    const speedReadoutRef = useRef<HTMLSpanElement>(null);
+    const overlaySize = useRef({ width: 0, height: 0 });
+    const previousReadoutAt = useRef(-Infinity);
     const handlesRef = useRef<StageHandles | null>(null);
     const lastTimeRef = useRef(0);
     /** autoAnimate rig 的演示时钟（与仿真时间轴解耦） */
@@ -195,10 +204,26 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     const dirtyRef = useRef(true);
 
     const playbackSpeed = useSimulationStore(s => s.playbackSpeed);
-    const parameters = useSimulationStore(s => s.parameters);
+    const requestedParameters = useSimulationStore(s => s.parameters);
     const visibleLayers = useSimulationStore(s => s.visibleLayers);
     const simulationResult = useSimulationStore(s => s.simulationResult);
     const recording = useSimulationStore(s => s.recordedPendulum);
+    const showPendulumReadout = ownsPendulumPlayback(simulationResult);
+    // 只读 UI 和器材用已经发布的摆长；参数滑块防抖期间不能混用新摆长与旧摆球。
+    const pendulumLength = useMemo(() => {
+        const start = showPendulumReadout ? simulationResult?.trajectories[0]?.[0]?.position : null;
+        const length = start ? Math.hypot(start.x, start.y) : NaN;
+        return Number.isFinite(length) && length > 0 ? length : null;
+    }, [showPendulumReadout, simulationResult]);
+    const parameters = useMemo(
+        () => (pendulumLength === null ? requestedParameters : { ...requestedParameters, length: pendulumLength }),
+        [pendulumLength, requestedParameters]
+    );
+    const pendulumPeriod = useMemo(
+        () => (showPendulumReadout && !recording ? measurePendulumPeriod(simulationResult?.trajectories[0]) : null),
+        [showPendulumReadout, recording, simulationResult]
+    );
+
     const isPlaying = useSimulationStore(s => s.isPlaying);
     const theme = useSimulationStore(s => s.theme);
     // action / stable selectors 返回稳定引用, 不会触发重渲染
@@ -335,6 +360,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             // 尺寸调整由 StageRenderer 负责 (renderer.setSize)；这里只同步相机纵横比
             const w = Math.max(1, Math.floor(canvas.clientWidth));
             const h = Math.max(1, Math.floor(canvas.clientHeight));
+            overlaySize.current = { width: w, height: h };
             camera.aspect = w / h;
             camera.updateProjectionMatrix();
             // #111 症状 B：setSize 无条件重置 canvas bitmap（清 buffer），暂停态 dirty
@@ -630,6 +656,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                                 result: simulationResult,
                                 velocity: primaryVelocity,
                                 recordedSource: Boolean(recorded),
+                                screenReadout: activePendulum && overlayRef.current !== null,
                                 observationMissing: Boolean(recorded && !primaryBallPos)
                             });
                         } catch {
@@ -647,6 +674,48 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                         });
                         handles.projectionLine.visible = layers.axes && (!recorded || Boolean(primaryBallPos));
                         handles.shadowPlate.visible = layers.trajectory && (!recorded || Boolean(primaryBallPos));
+                    }
+                    const overlay = overlayRef.current;
+                    const anchor = anchorRef.current;
+                    if (overlay && anchor) {
+                        let point: ReturnType<typeof pendulumStagePoint> = null;
+                        const readable = activePendulum ? readPendulumFrame(simulationResult, now) : null;
+                        if (readable?.channels.position.kind === 'value' && primaryBallPos) {
+                            handles.camera.updateMatrixWorld();
+                            const inFront =
+                                primaryBallPos.clone().applyMatrix4(handles.camera.matrixWorldInverse).z < 0;
+                            const { width, height } = overlaySize.current;
+                            point = pendulumStagePoint(
+                                primaryBallPos.clone().project(handles.camera),
+                                inFront,
+                                width,
+                                height
+                            );
+                        }
+                        anchor.style.display = point ? '' : 'none';
+                        if (point) {
+                            anchor.setAttribute('cx', point.x.toFixed(2));
+                            anchor.setAttribute('cy', point.y.toFixed(2));
+                        }
+                        if (readable?.channels.position.kind === 'value') {
+                            if (overlay.hidden || !animating || timestamp - previousReadoutAt.current >= 125) {
+                                previousReadoutAt.current = timestamp;
+                                const { angle, velocity } = readable.channels;
+                                const angleText =
+                                    angle.kind === 'value' ? `${((angle.value * 180) / Math.PI).toFixed(1)}°` : '—';
+                                const speedText =
+                                    velocity.kind === 'value'
+                                        ? `${Math.hypot(velocity.value.x, velocity.value.y).toFixed(2)} m/s`
+                                        : '—';
+                                if (angleReadoutRef.current && angleReadoutRef.current.textContent !== angleText) {
+                                    angleReadoutRef.current.textContent = angleText;
+                                }
+                                if (speedReadoutRef.current && speedReadoutRef.current.textContent !== speedText) {
+                                    speedReadoutRef.current.textContent = speedText;
+                                }
+                            }
+                        }
+                        overlay.hidden = readable?.channels.position.kind !== 'value';
                     }
                     handles.renderer.render(handles.scene, handles.camera);
                 }
@@ -695,6 +764,24 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                 <div className="stage-caption">
                     <span>{captionText}</span>
                     <em>拖动旋转视角，滚轮缩放，右键平移</em>
+                </div>
+            )}
+            {showPendulumReadout && (
+                <div className="pendulum-stage-readout" ref={overlayRef} hidden>
+                    <svg className="pendulum-stage-anchor" aria-hidden="true">
+                        <circle ref={anchorRef} r={8} />
+                    </svg>
+                    <div className="pendulum-stage-readout-panel" role="group" aria-label="3D 单摆读数" tabIndex={0}>
+                        {recording && <span>合成回放</span>}
+                        <span>摆长 {pendulumLength === null ? '—' : `${pendulumLength.toFixed(2)} m`}</span>
+                        {pendulumPeriod !== null && <span>周期 {pendulumPeriod.toFixed(2)} s（仿真）</span>}
+                        <span>
+                            摆角 <span ref={angleReadoutRef}>—</span>
+                        </span>
+                        <span>
+                            速度 <span ref={speedReadoutRef}>—</span>
+                        </span>
+                    </div>
                 </div>
             )}
             <div className="view-preset-bar" aria-label="视角预设与缩放控制">

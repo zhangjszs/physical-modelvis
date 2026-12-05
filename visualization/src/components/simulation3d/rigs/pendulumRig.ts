@@ -192,11 +192,11 @@ export const pendulumRig: SceneRig = {
 
     onAnimate(handles, ctx) {
         const h = handles as PendulumHandles;
-        const recorded = ctx.recordedSource === true;
+        const useScreenReadout = ctx.recordedSource === true || ctx.screenReadout === true;
         h.string.visible = !ctx.observationMissing;
-        h.periodLabel.visible = !recorded;
-        h.fieldLabel.visible = !recorded;
-        h.panel.visible = !recorded;
+        h.periodLabel.visible = !useScreenReadout;
+        h.fieldLabel.visible = !useScreenReadout;
+        h.panel.visible = !useScreenReadout;
         if (ctx.observationMissing) return;
         const pivotY = pivotHeight(lengthOf(ctx.params));
 
