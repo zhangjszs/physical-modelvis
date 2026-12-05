@@ -37,6 +37,8 @@ const N_ELECTRONS = 6;
 
 interface PhotoHandles {
     tubeHandles: PhototubeHandles;
+    cathodeOutline: THREE.LineSegments;
+    anodeOutline: THREE.LineSegments;
     photons: THREE.Mesh[];
     electrons: THREE.Mesh[];
     beamMaterial: THREE.LineBasicMaterial;
@@ -207,6 +209,19 @@ function framingFor(): SceneFraming {
     };
 }
 
+// Only an illustrative outline; leaves the original component and its emission material unchanged.
+function discoverOutline(part: THREE.Mesh, name: string): THREE.LineSegments {
+    const outline = new THREE.LineSegments(
+        new THREE.EdgesGeometry(part.geometry, 24),
+        new THREE.LineBasicMaterial({ color: 0xfacc15, depthTest: false, depthWrite: false })
+    );
+    outline.name = name;
+    outline.visible = false;
+    outline.renderOrder = 12;
+    part.add(outline);
+    return outline;
+}
+
 export const photoelectricRig: SceneRig = {
     worldScale: 0.16,
     // 引擎轨迹是 (0,0) 占位点 → 舞台不生成默认球/轨迹线/投影线
@@ -298,6 +313,8 @@ export const photoelectricRig: SceneRig = {
 
         const handles: PhotoHandles = {
             tubeHandles,
+            cathodeOutline: discoverOutline(tubeHandles.cathodePlate, 'photoelectric-discover-cathode'),
+            anodeOutline: discoverOutline(tubeHandles.anodeRing, 'photoelectric-discover-anode'),
             photons,
             electrons,
             beamMaterial,
@@ -321,7 +338,9 @@ export const photoelectricRig: SceneRig = {
 
     onAnimate(handles, ctx) {
         const h = handles as PhotoHandles;
-        const { time, params, result } = ctx;
+        const { time, params, result, photoelectricPart } = ctx;
+        h.cathodeOutline.visible = photoelectricPart === 'cathode';
+        h.anodeOutline.visible = photoelectricPart === 'anode';
         const read = photoelectricRigReadouts(result, params, time);
         const [r, g, b] = frequencyToRgb(read.nu);
 

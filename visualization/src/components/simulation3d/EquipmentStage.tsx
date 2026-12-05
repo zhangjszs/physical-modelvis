@@ -19,6 +19,7 @@ import {
     pendulumVelocityArrow
 } from './pendulumStageProjection';
 import { measurePendulumPeriod } from '../../rendering/pendulumMetrics';
+import { PhotoelectricDiscover, type PhotoelectricPart } from './PhotoelectricDiscover';
 import { computeAutoFraming } from './autoFraming';
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
@@ -109,6 +110,7 @@ export interface SceneRig {
             velocity?: { x: number; y: number };
             recordedSource?: boolean;
             screenReadout?: boolean;
+            photoelectricPart?: PhotoelectricPart | null;
             observationMissing?: boolean;
         }
     ): void;
@@ -203,10 +205,17 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     } | null>(null);
 
     const [viewPreset, setViewPreset] = useState<ViewPreset>('default');
+    const [photoelectricPart, setPhotoelectricPart] = useState<PhotoelectricPart | null>(null);
+    const photoelectricPartRef = useRef<PhotoelectricPart | null>(null);
 
     // 按需渲染脏标记 (#79)：暂停期间只有交互(controls change)或 store 状态变化才补一帧,
     // 初始为 true 保证挂载后首帧一定渲染
     const dirtyRef = useRef(true);
+    const selectPhotoelectricPart = (part: PhotoelectricPart | null) => {
+        photoelectricPartRef.current = part;
+        setPhotoelectricPart(part);
+        dirtyRef.current = true;
+    };
 
     const playbackSpeed = useSimulationStore(s => s.playbackSpeed);
     const requestedParameters = useSimulationStore(s => s.parameters);
@@ -662,6 +671,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                                 velocity: primaryVelocity,
                                 recordedSource: Boolean(recorded),
                                 screenReadout: activePendulum && overlayRef.current !== null,
+                                photoelectricPart: photoelectricPartRef.current,
                                 observationMissing: Boolean(recorded && !primaryBallPos)
                             });
                         } catch {
@@ -825,6 +835,13 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                         )}
                     </div>
                 </div>
+            )}
+            {simulationResult?.meta?.model === 'photoelectric' && (
+                <PhotoelectricDiscover
+                    part={photoelectricPart}
+                    onPartChange={selectPhotoelectricPart}
+                    threshold={simulationResult.diagnostics?.maxValues?.['thresholdFrequency_THz']}
+                />
             )}
             <div className="view-preset-bar" aria-label="视角预设与缩放控制">
                 {(Object.keys(VIEW_PRESET_LABEL) as ViewPreset[]).map(p => (
