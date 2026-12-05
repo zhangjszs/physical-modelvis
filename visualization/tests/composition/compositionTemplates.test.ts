@@ -215,6 +215,35 @@ describe('compositionTemplates 预设实验模板 (#101)', () => {
         expect(maxVyErr).toBeLessThan(1e-12);
     });
 
+    it('单一匀强磁场：圆心、半径、速率和无场反例来自独立解析值', () => {
+        const template = getCompositionTemplate('uniform-b-orbit')!;
+        const input = { particle: template.particle, duration: template.duration, sampleCount: template.sampleCount };
+        const magnetic = simulateComposition({ ...input, sources: [...template.sources] });
+        const zero = simulateComposition({ ...input, sources: [] });
+        expect(magnetic.completed && zero.completed).toBe(true);
+        expect(magnetic.trajectory).toHaveLength(401);
+        // qB/m = 2 rad/s，r = v/ω = 0.125 m，正电荷沿 +x 入场、加速度向 -y。
+        expect(magnetic.trajectory[100]!.position.y).toBeLessThan(-0.04);
+        let maxRadiusError = 0;
+        let maxSpeedError = 0;
+        let maxStraightError = 0;
+        for (const sample of magnetic.trajectory) {
+            const { x, y, z } = sample.position;
+            const v = sample.velocity;
+            maxRadiusError = Math.max(maxRadiusError, Math.abs(Math.hypot(x + 0.25, y + 0.125) - 0.125));
+            maxSpeedError = Math.max(maxSpeedError, Math.abs(Math.hypot(v.x, v.y, v.z) - 0.25));
+            expect(z).toBeCloseTo(0.25, 10);
+        }
+        for (const sample of zero.trajectory) {
+            const { x, y, z } = sample.position;
+            maxStraightError = Math.max(maxStraightError, Math.hypot(x - (-0.25 + 0.25 * sample.t), y, z - 0.25));
+        }
+        // 0.005 s 输出间隔的中心位置误差要求 <1 mm；无磁功和零场只容许浮点误差。
+        expect(maxRadiusError).toBeLessThan(1e-3);
+        expect(maxSpeedError).toBeLessThan(1e-10);
+        expect(maxStraightError).toBeLessThan(1e-10);
+    });
+
     it('磁聚焦：线圈轴向非匀强磁场产生径向会聚，束腰束径缩小', () => {
         const tmpl = getCompositionTemplate('magnetic-focusing');
         expect(tmpl).toBeDefined();

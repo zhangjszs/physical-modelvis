@@ -153,6 +153,7 @@ export function CompositionStage({
 
         // 场线组 (L5): 全量重建, sources 变化时清空后按当前开关重画
         const fieldLinesGroup = new THREE.Group();
+        fieldLinesGroup.name = 'composition-field-lines';
         scene.add(fieldLinesGroup);
 
         // 拖拽状态提前声明 — rebuildFieldLines 需要它判断拖拽期密度封顶 (#93),
@@ -209,6 +210,7 @@ export function CompositionStage({
             new THREE.BufferGeometry(),
             new THREE.LineBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.85 })
         );
+        trajectoryLine.name = 'composition-particle-trajectory';
         trajectoryLine.visible = false;
         scene.add(trajectoryLine);
         const particleBall = new THREE.Mesh(
@@ -1179,7 +1181,7 @@ export function CompositionStage({
                     </div>
 
                     <div className="playback-speed">
-                        <span className="speed-label">速度</span>
+                        <span className="speed-label">回放倍速</span>
                         {SPEED_OPTIONS.map(s => (
                             <button
                                 key={s}

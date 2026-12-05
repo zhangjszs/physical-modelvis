@@ -1,0 +1,14 @@
+# Scientific Graphics｜一个月主线冲刺
+
+- 目标窗口：2026-12-05 至 2027-01-05。日期是目标，不等同完成承诺；原 [26 周设计](architecture-review.md) 保留任务范围与边界，不把增强项冒充已交付。
+- 起点：`82500052fd7038d2729bf90aca07e1c7db2ea782`。[#263](https://github.com/zhangjszs/physical-modelvis/issues/263)、[#264](https://github.com/zhangjszs/physical-modelvis/issues/264)、[#267](https://github.com/zhangjszs/physical-modelvis/issues/267)、[#269](https://github.com/zhangjszs/physical-modelvis/issues/269) 已完成核心单摆、独立数据、时间轴、读数和速度矢量；这不是全部场景或真机性能验收。
+- Create 不重做 [#191](https://github.com/zhangjszs/physical-modelvis/issues/191) 的放置/拖放和 [#171](https://github.com/zhangjszs/physical-modelvis/issues/171) 的平抛装配。合成 CSV 标明来源，组合台批量播放不写成实时物理。
+
+| 窗口 | 交付 | 可核对的完成条件 |
+| --- | --- | --- |
+| 12/05–12/11 | Create / Fields 第一条可重复路径（[#272](https://github.com/zhangjszs/physical-modelvis/issues/272)） | 单一匀强磁场示例内能分清场线和粒子轨迹。正反 seek、暂停/续播、相机转动不重复求解或追踪静态场线；真实拖放一次有效松手只提交一次。零场匀速直线、匀强磁场速率与半径、原平抛基准均有证据。 |
+| 12/12–12/18 | 收拢组合台边界；一个 Discover 小专题展开 | 用已有器材选一节光电效应。第一成果只需一个可键盘操作的结构高亮/说明；画面操作前后求解数据一致，区分阈值解释与装置示意。 |
+| 12/19–12/25 | Discover 交付；Gallery 与作者接入示例 | 两个独立数据源的可走通入口、一页作者教程。补未完成的窄屏、单位和缺测验收；记录哪些是真实浏览器观测、哪些不是实体设备。 |
+| 12/26–01/05 | 证据包、门禁和缓冲 | 固定 SHA，完整工程检查、四项浏览器探针和场景巡检；对比包体、播放帧时和资源释放。可重复的操作与数值记录写入交付；Owner 实机体验列作未测而不冒充已过。 |
+
+约束：只做单摆、一个组合台示例、一个 Discover 专题及必要的文档。不为赶时间砍测试、安全或尺寸门禁。固定步进实时求解仍是探索，除非先证明暂停/恢复及不同渲染帧率的一致性；否则交付清晰标注的批量回放。不做引擎重写、全场景迁移、独立发包、正式版本或 WebOS 部署联动。不可完成的事项保留为明确缺口，不以首轮实现代替验收。

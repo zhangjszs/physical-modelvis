@@ -280,7 +280,8 @@ export function CompositionLab({
                         ))}
                     </div>
                     <p className="composition-desc">
-                        场线由场源实时追踪, 拖拽器材时跟手刷新; 线上箭头指示 E/B 方向, 密度档位演示场线疏密。
+                        场线上箭头指示空间中 E/B
+                        的方向，不是粒子的运动方向。蓝色轨迹是粒子随时间的位置，拖动回放游标不会改变场线。
                     </p>
                 </PanelSection>
 
@@ -343,7 +344,7 @@ export function CompositionLab({
                     {!validationMessage && result && (
                         <p className="composition-status-ok">
                             {result.completed
-                                ? `✓ 轨迹求解完成 (${result.trajectory.length} 帧, ${result.stepCount} 步)`
+                                ? `✓ 批量求解完成，可回放样本（${result.trajectory.length} 帧，${result.stepCount} 步）`
                                 : '⚠ 数值发散, 轨迹提前终止'}
                         </p>
                     )}
@@ -357,7 +358,7 @@ export function CompositionLab({
                     {sources.length === 0 && (
                         <p className="composition-empty-hint">
                             从上方器材面板添加场源 (默认 {Object.keys(SOURCE_DEFAULTS).length} 类: 点电荷 / 平板 / 导线
-                            / 线圈 / 条形磁铁 / 匀强磁场区), 引擎将按叠加原理实时合成电磁场并积分粒子轨迹。
+                            / 线圈 / 条形磁铁 / 匀强磁场区), 引擎按叠加原理计算电磁场，再批量积分粒子轨迹。
                         </p>
                     )}
                 </PanelSection>
