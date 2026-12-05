@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ownsPendulumPlayback, useSimulationStore } from '../../store/simulationStore';
+import { ownsPendulumPlayback, readPendulumFrame, useSimulationStore } from '../../store/simulationStore';
 import { extractGraphSeries } from '../../adapters/simulationResultAdapter';
 import type { GraphSeries, GraphType } from '../../types/visualization';
 import { getThemeTokens } from '../../utils/themeTokens';
@@ -204,6 +204,7 @@ export function GraphPanel() {
         pendulumLast !== undefined &&
         pendulumFirst < pendulumLast;
 
+    const pendulum = allowPendulumSeek ? readPendulumFrame(simulationResult, currentTime) : null;
     const graphTabs = (
         <div className="graph-tabs">
             {availableOptions.map(opt => (
@@ -245,6 +246,18 @@ export function GraphPanel() {
                     />
                     <span className="time-label">{currentTime.toFixed(2)} s</span>
                 </label>
+            )}
+            {pendulum && (
+                <p className="time-label" aria-label="单摆同帧数值">
+                    θ ={' '}
+                    {pendulum.channels.angle.kind === 'value'
+                        ? `${((pendulum.channels.angle.value * 180) / Math.PI).toFixed(2)}°`
+                        : '—'}
+                    {' · '}v ={' '}
+                    {pendulum.channels.velocity.kind === 'value'
+                        ? `${Math.hypot(pendulum.channels.velocity.value.x, pendulum.channels.velocity.value.y).toFixed(2)} m/s`
+                        : '—'}
+                </p>
             )}
             <div className="graph-container">
                 <ResponsiveContainer width="100%" aspect={2.5}>

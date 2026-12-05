@@ -8,6 +8,7 @@
  * 设计原则：纯函数 + 屏幕坐标, 零依赖 React/Zustand/CoordinateTransformer
  */
 import type { SimulationResult } from 'physics-core';
+import type { PendulumRead } from '../scientific/pendulumProvider';
 import { G_ACCELERATION } from './constants';
 import { measurePendulumPeriod } from './pendulumMetrics';
 import {
@@ -281,8 +282,18 @@ export function drawEnergyConservationScene(opts: MechanicsSceneOptions): void {
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
-export function drawSimplePendulumScene(opts: MechanicsSceneOptions): void {
-    const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
+export function drawSimplePendulumScene(
+    opts: MechanicsSceneOptions & { pendulumFrame?: Extract<PendulumRead, { kind: 'frame' }> | null }
+): void {
+    const { ctx, width, height, isDark, params, simulationResult, currentTime, pendulumFrame } = opts;
+    const channels = pendulumFrame?.channels;
+    const position = channels?.position.kind === 'value' ? channels.position.value : null;
+    const velocity = channels?.velocity.kind === 'value' ? channels.velocity.value : null;
+    const angle = channels?.angle.kind === 'value' ? channels.angle.value : null;
+    if (channels && !position) {
+        drawEmptyState(ctx, width, height, isDark);
+        return;
+    }
     const L = params['length'] ?? 1.0;
     const angleDeg = params['angle'] ?? 15;
     const mass = params['mass'] ?? 1;
@@ -300,33 +311,37 @@ export function drawSimplePendulumScene(opts: MechanicsSceneOptions): void {
     // 当前摆角: 优先用引擎 theta_t 图表 (Velocity Verlet 非线性, 大角度精确)
     // 引擎图表单位是度; 无引擎结果时回退小角度近似
     const angleRad0 = (angleDeg * Math.PI) / 180;
-    const thetaFromEngine = (() => {
-        const series = simulationResult?.charts?.theta_t;
-        if (!series || !Array.isArray(series.points) || series.points.length < 2) return null;
-        const pts = series.points as Array<{ x: number; y: number }>;
-        if (currentTime <= pts[0]!.x) return (pts[0]!.y * Math.PI) / 180;
-        if (currentTime >= pts[pts.length - 1]!.x) return (pts[pts.length - 1]!.y * Math.PI) / 180;
-        let lo = 0;
-        let hi = pts.length - 1;
-        while (hi - lo > 1) {
-            const mid = (lo + hi) >> 1;
-            if (pts[mid]!.x <= currentTime) lo = mid;
-            else hi = mid;
-        }
-        const frac = (currentTime - pts[lo]!.x) / (pts[hi]!.x - pts[lo]!.x || 1);
-        const deg = pts[lo]!.y + (pts[hi]!.y - pts[lo]!.y) * frac;
-        return (deg * Math.PI) / 180;
-    })();
+    const thetaFromEngine = channels
+        ? angle
+        : (() => {
+              const series = simulationResult?.charts?.theta_t;
+              if (!series || !Array.isArray(series.points) || series.points.length < 2) return null;
+              const pts = series.points as Array<{ x: number; y: number }>;
+              if (currentTime <= pts[0]!.x) return (pts[0]!.y * Math.PI) / 180;
+              if (currentTime >= pts[pts.length - 1]!.x) return (pts[pts.length - 1]!.y * Math.PI) / 180;
+              let lo = 0;
+              let hi = pts.length - 1;
+              while (hi - lo > 1) {
+                  const mid = (lo + hi) >> 1;
+                  if (pts[mid]!.x <= currentTime) lo = mid;
+                  else hi = mid;
+              }
+              const frac = (currentTime - pts[lo]!.x) / (pts[hi]!.x - pts[lo]!.x || 1);
+              const deg = pts[lo]!.y + (pts[hi]!.y - pts[lo]!.y) * frac;
+              return (deg * Math.PI) / 180;
+          })();
     const theta =
         thetaFromEngine ??
+        (position ? Math.atan2(position.x, -position.y) : null) ??
         angleRad0 * Math.cos(omega0 * currentTime) * (damping > 0 ? Math.exp(-damping * currentTime * 0.5) : 1);
 
     // 布局
     const pivotX = width * 0.5;
     const pivotY = 80;
     const ropeLen = Math.min(height * 0.5, L * 180);
-    const bobX = pivotX + ropeLen * Math.sin(theta);
-    const bobY = pivotY + ropeLen * Math.cos(theta);
+    const scale = ropeLen / Math.max(L, Number.EPSILON);
+    const bobX = pivotX + (position ? scale * position.x : ropeLen * Math.sin(theta));
+    const bobY = pivotY + (position ? -scale * position.y : ropeLen * Math.cos(theta));
     const bobR = 18 + mass * 2;
 
     drawTitle(ctx, `单摆: T = ${T.toFixed(3)}s (${Tsource})  |  2π√(L/g) = ${Tsmall.toFixed(3)}s`, width, isDark);
@@ -352,7 +367,7 @@ export function drawSimplePendulumScene(opts: MechanicsSceneOptions): void {
     ctx.stroke();
 
     // 摆角标注弧
-    if (Math.abs(theta) > 0.01) {
+    if ((!channels || angle !== null) && Math.abs(theta) > 0.01) {
         const arcR = 40;
         ctx.strokeStyle = ORANGE;
         ctx.lineWidth = 1.5;
@@ -412,12 +427,14 @@ export function drawSimplePendulumScene(opts: MechanicsSceneOptions): void {
     const PE_engine = energyFromEngine('pe_t');
     const KE_engine = energyFromEngine('ke_t');
     const h = L * (1 - Math.cos(theta));
-    const v = thetaFromEngine
-        ? Math.sqrt(Math.max(0, 2 * g * h))
-        : omega0 *
-          L *
-          Math.abs(Math.sin(omega0 * currentTime)) *
-          (damping > 0 ? Math.exp(-damping * currentTime * 0.5) : 1);
+    const v = velocity
+        ? Math.hypot(velocity.x, velocity.y)
+        : thetaFromEngine
+          ? Math.sqrt(Math.max(0, 2 * g * h))
+          : omega0 *
+            L *
+            Math.abs(Math.sin(omega0 * currentTime)) *
+            (damping > 0 ? Math.exp(-damping * currentTime * 0.5) : 1);
     const KE = KE_engine ?? 0.5 * mass * v * v;
     const PE = PE_engine ?? mass * g * h;
     const totalE = mass * g * L * (1 - Math.cos(angleRad0));
@@ -450,9 +467,9 @@ export function drawSimplePendulumScene(opts: MechanicsSceneOptions): void {
 
     drawHud(ctx, isDark, [
         { label: 't', value: `${currentTime.toFixed(3)} s` },
-        { label: 'θ', value: `${((theta * 180) / Math.PI).toFixed(1)}°` },
+        { label: 'θ', value: channels && angle === null ? '—' : `${((theta * 180) / Math.PI).toFixed(1)}°` },
         { label: 'T', value: `${T.toFixed(3)} s (${Tsource})` },
-        { label: 'v', value: `${v.toFixed(2)} m/s` }
+        { label: 'v', value: channels && !velocity ? '—' : `${v.toFixed(2)} m/s` }
     ]);
     drawInfoBar(
         ctx,

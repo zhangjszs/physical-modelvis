@@ -16,7 +16,7 @@ import { computeAutoFraming } from './autoFraming';
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { ownsPendulumPlayback, useSimulationStore } from '../../store/simulationStore';
+import { ownsPendulumPlayback, readPendulumFrame, useSimulationStore } from '../../store/simulationStore';
 import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
 import { resolveStage3DBackground } from '../../utils/themeTokens';
 import {
@@ -504,7 +504,8 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             lastTimeRef.current = timestamp;
 
             // 从 ref 读取最新值（避免 effect 依赖 currentTime）
-            const now = currentTimeRef.current;
+            const activePendulum = ownsPendulumPlayback(simulationResult);
+            const now = activePendulum ? useSimulationStore.getState().currentTime : currentTimeRef.current;
             const params = parametersRef.current;
             const layers = visibleLayersRef.current;
             const autoAnimate = Boolean(rig.autoAnimate);
@@ -515,7 +516,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                 demoTimeRef.current = isPlaying ? now : demoTimeRef.current + delta;
             }
 
-            if (simulationResult && isPlaying && !ownsPendulumPlayback(simulationResult)) {
+            if (simulationResult && isPlaying && !activePendulum) {
                 const total = getPlaybackDuration(simulationResult.trajectories);
                 const next = now + delta * playbackSpeed;
                 if (next >= total) {
@@ -537,12 +538,24 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     let primaryBallPos: THREE.Vector3 | null = null;
                     let primaryVelocity: { x: number; y: number } | undefined;
                     if (!ownsParticles) {
+                        const pendulum = activePendulum ? readPendulumFrame(simulationResult, now) : null;
                         for (let i = 0; i < handles.balls.length; i++) {
-                            const frame = getFrame(simulationResult, now, i);
-                            if (!frame) continue;
+                            const channels = i === 0 ? pendulum?.channels : undefined;
+                            const ball = handles.balls[i];
+                            if (!ball) continue;
+                            // 现有 rig 接受引擎 y 向下坐标；Provider 在装配边界转回，不再从原轨道重取。
+                            const pos = channels?.position;
+                            const vel = channels?.velocity;
+                            const legacy = channels ? null : getFrame(simulationResult, now, i);
+                            const position =
+                                pos?.kind === 'value' ? { x: pos.value.x, y: -pos.value.y } : legacy?.position;
+                            const velocity =
+                                vel?.kind === 'value' ? { x: vel.value.x, y: -vel.value.y } : legacy?.velocity;
+                            if (channels) ball.visible = Boolean(position);
+                            if (!position) continue;
                             let ballPos: THREE.Vector3;
                             try {
-                                ballPos = rig.getVisualPosition(frame.position, params, simulationResult);
+                                ballPos = rig.getVisualPosition(position, params, simulationResult);
                             } catch (err) {
                                 console.error('[EquipmentStage] getVisualPosition in tick failed:', err);
                                 ballPos = new THREE.Vector3(0, 1, 0);
@@ -550,13 +563,11 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                             if (rig.clampToGround) {
                                 ballPos.y = Math.max(ballRadius, ballPos.y);
                             }
-                            const ball = handles.balls[i];
-                            if (!ball) continue;
                             ball.position.copy(ballPos);
                             ball.rotation.y += delta * 2.4;
                             if (i === 0) {
                                 primaryBallPos = ballPos;
-                                primaryVelocity = frame.velocity;
+                                primaryVelocity = velocity;
                                 // 投影线/阴影跟随主球
                                 handles.shadowPlate.position.set(ballPos.x, 0.028, ballPos.z);
                                 const projPos = handles.projectionLine.geometry.attributes['position'] as

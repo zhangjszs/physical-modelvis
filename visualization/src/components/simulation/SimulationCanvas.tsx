@@ -1,5 +1,5 @@
 import { useRef, useEffect, useCallback } from 'react';
-import { ownsPendulumPlayback, useSimulationStore } from '../../store/simulationStore';
+import { ownsPendulumPlayback, readPendulumFrame, useSimulationStore } from '../../store/simulationStore';
 import { CoordinateTransformer } from '../../rendering/CoordinateTransformer';
 import { CanvasRenderer } from '../../rendering/CanvasRenderer';
 import { setupHiDPICanvas } from '../../rendering/dpr';
@@ -685,7 +685,9 @@ export function SimulationCanvas() {
         if (!canvas || !renderer || !transformer) return;
 
         // 从 ref 读最新时间 — 保证 rAF loop 每帧拿到最新值, 无需把 currentTime 放进 deps
-        const currentTime = currentTimeRef.current;
+        const activePendulum = currentScene === 'simple-pendulum' && ownsPendulumPlayback(simulationResult);
+        const currentTime = activePendulum ? useSimulationStore.getState().currentTime : currentTimeRef.current;
+        const pendulumFrame = activePendulum ? readPendulumFrame(simulationResult, currentTime) : null;
 
         const ctx = canvas.getContext('2d')!;
         const { w: cssW, h: cssH } = logicalSizeRef.current;
@@ -977,7 +979,7 @@ export function SimulationCanvas() {
                     drawCurveVelocityDirectionScene(sceneOpts);
                     break;
                 case 'simple-pendulum':
-                    drawSimplePendulumScene(sceneOpts);
+                    drawSimplePendulumScene({ ...sceneOpts, pendulumFrame });
                     break;
                 case 'energy-conservation':
                     drawEnergyConservationScene(sceneOpts);

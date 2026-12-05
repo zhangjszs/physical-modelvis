@@ -1,5 +1,4 @@
-import { getChart } from 'physics-core';
-import type { ChartSeries, SimulationResult } from 'physics-core';
+import type { ChartSeries, ModelCharts, SimulationResult } from 'physics-core';
 import { getFrame } from '../utils/frameUtils';
 import type { Channel, PendulumSource, PendulumVector } from './pendulumProvider';
 
@@ -49,7 +48,7 @@ export function createPhysicsPendulumSource(
     result: SimulationResult,
     pivot: PendulumVector = { x: 0, y: 0 }
 ): PendulumSource | null {
-    if (result.meta.model !== 'simple-pendulum') return null;
+    if (result.meta?.model !== 'simple-pendulum') return null;
     const { x: pivotX, y: pivotY } = pivot;
     const trajectory = result.trajectories[0];
     const first = trajectory?.[0];
@@ -59,7 +58,9 @@ export function createPhysicsPendulumSource(
 
     // 原生单摆角度与轨道同为固定采样率；间隔达到一个漏样时不连线。
     const maxGapS = trajectory.length === 1 ? 0 : (1.5 * (last.t - first.t)) / (trajectory.length - 1);
-    const readAngle = angleReader(getChart(result, 'simple-pendulum', 'theta_t'), maxGapS);
+    // 已按 model 收窄；只导入类型，不让工作台入口提前加载求解器。
+    const charts = result.charts as ModelCharts<'simple-pendulum'> | undefined;
+    const readAngle = angleReader(charts?.theta_t, maxGapS);
     const snapshot: SimulationResult = {
         meta: result.meta,
         diagnostics: result.diagnostics,

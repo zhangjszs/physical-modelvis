@@ -1,5 +1,8 @@
 import { create } from 'zustand';
 import type { SimulationResult } from 'physics-core';
+import { createPendulumSession, PENDULUM_BOB } from '../scientific/pendulumProvider';
+import type { PendulumRead } from '../scientific/pendulumProvider';
+import { createPhysicsPendulumSource } from '../scientific/physicsPendulumSource';
 import { createPendulumTimeline } from '../scientific/pendulumTimeline';
 import type { SimulationState, VisibleLayers, GraphType } from '../types/visualization';
 import { loadAllScenes, getDefaultParams } from '../scenes/sceneRegistry';
@@ -13,7 +16,22 @@ const pendulumTimeline = createPendulumTimeline({
     cancel: id => cancelAnimationFrame(id)
 });
 let pendulumResult: SimulationResult | null = null;
-let pendulumRunId = 0;
+const pendulumSession = createPendulumSession();
+type PendulumFrame = Extract<PendulumRead, { kind: 'frame' }>;
+let sharedPendulumFrame: PendulumFrame | null = null;
+
+/** 一次采样供所有视图读取；拒绝旧渲染闭包或不同时间的请求。 */
+export function readPendulumFrame(result: SimulationResult | null, timeS: number): PendulumFrame | null {
+    if (!ownsPendulumPlayback(result) || useSimulationStore.getState().currentTime !== timeS) return null;
+    const timeline = pendulumTimeline.view.getSnapshot();
+    if (!timeline || timeline.timeS !== timeS) return null;
+    if (sharedPendulumFrame?.runId === timeline.runId && sharedPendulumFrame.timeS === timeS) {
+        return sharedPendulumFrame;
+    }
+    const read = pendulumSession.provider.read(timeline.runId, PENDULUM_BOB, timeS);
+    sharedPendulumFrame = read.kind === 'frame' ? read : null;
+    return sharedPendulumFrame;
+}
 
 export function ownsPendulumPlayback(result: SimulationResult | null): boolean {
     const state = useSimulationStore.getState();
@@ -28,6 +46,7 @@ export function ownsPendulumPlayback(result: SimulationResult | null): boolean {
 
 function clearPendulumPlayback() {
     pendulumResult = null;
+    sharedPendulumFrame = null;
     pendulumTimeline.clearRun();
 }
 
@@ -155,12 +174,18 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     setSimulationResult: result => {
         clearPendulumPlayback();
         const old = get();
+        const source =
+            enablePendulumTimeline && old.currentScene === 'simple-pendulum' && old.appMode === 'scenes'
+                ? createPhysicsPendulumSource(result)
+                : null;
+        const runId = source ? pendulumSession.beginRun() : 0;
         if (
-            enablePendulumTimeline &&
-            old.currentScene === 'simple-pendulum' &&
-            old.appMode === 'scenes' &&
-            result.meta.model === 'simple-pendulum' &&
-            pendulumTimeline.loadRun(++pendulumRunId, result.trajectories[0]?.map(point => point.t) ?? [])
+            source &&
+            pendulumTimeline.loadRun(
+                runId,
+                result.trajectories[0]!.map(point => point.t)
+            ) &&
+            pendulumSession.publish(runId, source)
         ) {
             pendulumTimeline.setRate(old.playbackSpeed);
             pendulumResult = result;
