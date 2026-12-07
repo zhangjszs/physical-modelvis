@@ -19,6 +19,7 @@ import { EquipmentStage, type SceneRig } from '../../src/components/simulation3d
 import { useSimulationStore } from '../../src/store/simulationStore';
 import { verticalMotionRig } from '../../src/components/simulation3d/rigs/verticalMotionRig';
 import { uniform_acceleratedScene } from '../../src/scenes/scenes/mechanics/uniform-accelerated';
+import { simple_pendulumScene } from '../../src/scenes/scenes/mechanics/simple-pendulum';
 import { runSceneSimulation } from '../../src/adapters/physicsCoreAdapter';
 import type { SimulationResult } from 'physics-core';
 
@@ -308,6 +309,64 @@ describe('暂停时按需渲染 (#79)', () => {
 
         const positions = rig.getVisualPosition.mock.calls.map(([position]) => position.x);
         expect(positions).toEqual([2.5, 6]);
+    });
+
+    it('单摆 HUD 跨帧复用投影向量，读数与速度箭头仍随时间更新', () => {
+        const rig = {
+            ...makeMockRig('pendulum-hud'),
+            framing: () => ({
+                position: [0, 0, 8] as [number, number, number],
+                target: [0, 0, 0] as [number, number, number],
+                distance: 8
+            })
+        };
+        const renderer = makeFakeRenderer();
+        Object.defineProperties(renderer.domElement, {
+            clientWidth: { value: 800 },
+            clientHeight: { value: 600 }
+        });
+        const { result, error } = runSceneSimulation(simple_pendulumScene, {});
+        expect(error).toBeNull();
+        expect(result).not.toBeNull();
+
+        const { appMode, currentScene } = useSimulationStore.getState();
+        const project = vi.spyOn(THREE.Vector3.prototype, 'project');
+        try {
+            useSimulationStore.setState({ appMode: 'scenes', currentScene: 'simple-pendulum' });
+            useSimulationStore.getState().setSimulationResult(result!);
+            useSimulationStore.getState().setCurrentTime(0.35);
+            const { container, unmount } = render(<EquipmentStage rig={rig} renderer={renderer} />);
+            const arrow = container.querySelector('.pendulum-stage-velocity')!;
+            const anchor = container.querySelector('.pendulum-stage-anchor circle')!;
+            const getPosition = () => Number(anchor.getAttribute('cx'));
+            const readSpeed = () => container.querySelector('.pendulum-stage-readout-panel')?.textContent;
+
+            flushFrames(1);
+            const initialProjection = [...project.mock.contexts];
+            const initialArrow = arrow.getAttribute('d');
+            const initialX = getPosition();
+            const initialSpeed = readSpeed();
+            expect(initialProjection).toHaveLength(2);
+            expect(initialProjection[0]).not.toBe(initialProjection[1]);
+            expect(initialArrow).toMatch(/^M /);
+            expect(initialX).toBeGreaterThan(0);
+            expect(initialSpeed).toMatch(/速度 \d+\.\d+ m\/s/);
+
+            project.mockClear();
+            act(() => useSimulationStore.getState().setCurrentTime(0.65));
+            flushFrames(1);
+            expect(project.mock.contexts).toHaveLength(2);
+            expect(project.mock.contexts[0]).toBe(initialProjection[0]);
+            expect(project.mock.contexts[1]).toBe(initialProjection[1]);
+            expect(arrow.getAttribute('d')).toMatch(/^M /);
+            expect(arrow.getAttribute('d')).not.toBe(initialArrow);
+            expect(getPosition()).not.toBe(initialX);
+            expect(readSpeed()).not.toBe(initialSpeed);
+            unmount();
+        } finally {
+            project.mockRestore();
+            useSimulationStore.setState({ appMode, currentScene });
+        }
     });
 
     it('挂载后首帧渲染一次; 暂停且无交互时连续 60 帧 0 次 render', () => {

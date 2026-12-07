@@ -566,6 +566,10 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     // 播放过程中 currentTime 每帧变化，通过 ref 读取，不触发 effect 重建。
     useEffect(() => {
         let running = true;
+        const viewProbe = new THREE.Vector3();
+        const bobNdc = new THREE.Vector3();
+        const tipWorld = new THREE.Vector3();
+        const tipDirection = new THREE.Vector3();
         const tick = (timestamp: number) => {
             if (!running) return;
             const handles = handlesRef.current;
@@ -707,9 +711,9 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                         if (readable?.channels.position.kind === 'value' && primaryBallPos) {
                             handles.camera.updateMatrixWorld();
                             const inFront =
-                                primaryBallPos.clone().applyMatrix4(handles.camera.matrixWorldInverse).z < 0;
+                                viewProbe.copy(primaryBallPos).applyMatrix4(handles.camera.matrixWorldInverse).z < 0;
                             const { width, height } = overlaySize.current;
-                            const bobNdc = primaryBallPos.clone().project(handles.camera);
+                            bobNdc.copy(primaryBallPos).project(handles.camera);
                             point = pendulumStagePoint(bobNdc, inFront, width, height);
                             const velocity = readable.channels.velocity;
                             if (point && layers.velocityVector && velocity.kind === 'value') {
@@ -718,10 +722,11 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                                 if (Number.isFinite(speed) && speed > 0) {
                                     // The pendulum rig maps its canonical x/y to 3D x/y, one world unit per meter.
                                     // Project a 2-cm direction probe; use the actual physical speed for CSS arrow length.
-                                    const tipWorld = primaryBallPos
-                                        .clone()
-                                        .add(new THREE.Vector3((x / speed) * 0.02, (y / speed) * 0.02, 0));
-                                    if (tipWorld.clone().applyMatrix4(handles.camera.matrixWorldInverse).z < 0) {
+                                    tipDirection.set(x / speed, y / speed, 0);
+                                    tipWorld.copy(primaryBallPos).addScaledVector(tipDirection, 0.02);
+                                    if (
+                                        viewProbe.copy(tipWorld).applyMatrix4(handles.camera.matrixWorldInverse).z < 0
+                                    ) {
                                         const tipNdc = tipWorld.project(handles.camera);
                                         velocityArrow = pendulumVelocityArrow(
                                             point,

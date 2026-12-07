@@ -52,6 +52,54 @@ describe('单摆工作台时间所有权', () => {
         expect(jobs.size).toBe(0);
     });
 
+    it('页面隐藏时暂停托管播放，回到前台后不补算旧时钟', () => {
+        let now = 0;
+        let next = 0;
+        let visibility: DocumentVisibilityState = 'visible';
+        const jobs = new Map<number, FrameRequestCallback>();
+        vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => visibility);
+        vi.spyOn(performance, 'now').mockImplementation(() => now);
+        vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+            jobs.set(++next, callback);
+            return next;
+        });
+        vi.stubGlobal('cancelAnimationFrame', (id: number) => jobs.delete(id));
+        const event = () => document.dispatchEvent(new Event('visibilitychange'));
+        const tick = () => {
+            const queued = [...jobs.values()];
+            jobs.clear();
+            queued.forEach(callback => callback(now));
+        };
+
+        state().setScene('simple-pendulum');
+        const result = solveProblem(simple_pendulumScene.buildProblem({ duration: 3 }));
+        state().setSimulationResult(result);
+        expect(ownsPendulumPlayback(result)).toBe(true);
+        state().play();
+        now = 250;
+        tick();
+        expect(state()).toMatchObject({ currentTime: 0.25, isPlaying: true });
+
+        const staleTick = [...jobs.values()][0]!;
+        now += 5000;
+        visibility = 'hidden';
+        event();
+        expect(jobs.size).toBe(0);
+        expect(state()).toMatchObject({ currentTime: 0.25, isPlaying: false });
+
+        now += 5000;
+        visibility = 'visible';
+        event();
+        staleTick(now);
+        expect(jobs.size).toBe(0);
+        expect(state()).toMatchObject({ currentTime: 0.25, isPlaying: false });
+
+        state().play();
+        now += 500;
+        tick();
+        expect(state()).toMatchObject({ currentTime: 0.75, isPlaying: true });
+    });
+
     it('共享物理读数拒绝旧时刻与旧求解结果，坐标采用支点为原点', () => {
         state().setScene('simple-pendulum');
         const solve = (angle: number) => solveProblem(simple_pendulumScene.buildProblem({ duration: 3, angle }));
@@ -125,6 +173,9 @@ describe('单摆工作台时间所有权', () => {
         state().setSimulationResult(invalid);
         expect(ownsPendulumPlayback(invalid)).toBe(false);
         state().play();
+        expect(state().isPlaying).toBe(true);
+        vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+        document.dispatchEvent(new Event('visibilitychange'));
         expect(state().isPlaying).toBe(true);
     });
 });

@@ -54,6 +54,7 @@ export function createPlaybackTimeline(clock: TimelineClock) {
     }
 
     function advance(state: TimelineSnapshot, now: number): number {
+        // 单调时钟按完整经过时间推进；后台间隔由浏览器接线决定是否结算。
         return Math.min(samples.at(-1)!, state.timeS + (Math.max(0, now - lastMs) * state.rate) / 1000);
     }
 
@@ -99,9 +100,9 @@ export function createPlaybackTimeline(clock: TimelineClock) {
             publish(current.runId, current.timeS, current.rate, true);
             schedule();
         },
-        pause() {
+        pause({ settleElapsed = true } = {}) {
             if (!current?.playing) return;
-            const timeS = advance(current, clock.nowMs());
+            const timeS = settleElapsed ? advance(current, clock.nowMs()) : current.timeS;
             cancel();
             publish(current.runId, timeS, current.rate, false);
         },

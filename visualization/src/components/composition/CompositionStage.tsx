@@ -169,12 +169,7 @@ export function CompositionStage({
             const group = fieldGroups[kind];
             for (const child of [...group.children]) {
                 group.remove(child);
-                if (child instanceof THREE.ArrowHelper) {
-                    // Three 的箭头共享几何；局部更新只释放该箭头的私有材质。
-                    for (const material of [child.line.material, child.cone.material].flat()) material.dispose();
-                } else {
-                    disposeObject(child);
-                }
+                disposeObject(child);
             }
             const color = FIELD_LINE_COLORS[kind];
             for (const points of lines) {

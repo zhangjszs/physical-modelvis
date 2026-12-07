@@ -437,7 +437,10 @@ function disposeMaterial(material: THREE.Material): void {
 export function disposeObject(obj: THREE.Object3D): void {
     obj.traverse(child => {
         const drawable = child as THREE.Mesh | THREE.Line | THREE.Sprite;
-        if ('geometry' in drawable && drawable.geometry) drawable.geometry.dispose();
+        // ArrowHelper 的线身和锥头复用 Three.js 的共享几何，只有材质归各实例所有。
+        if (!(child.parent instanceof THREE.ArrowHelper) && 'geometry' in drawable && drawable.geometry) {
+            drawable.geometry.dispose();
+        }
         const material = drawable.material;
         if (Array.isArray(material)) {
             material.forEach(disposeMaterial);

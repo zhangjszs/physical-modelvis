@@ -448,3 +448,16 @@ playbackTimeline.view.subscribe(() => {
         playbackSpeed: frame.rate
     });
 });
+
+if (typeof document !== 'undefined') {
+    const playbackDocument = document;
+    const pauseWhenHidden = () => {
+        const { isPlaying, simulationResult } = useSimulationStore.getState();
+        if (playbackDocument.visibilityState === 'hidden' && isPlaying && ownsManagedPlayback(simulationResult)) {
+            // 保留最后发布的时刻，避免补算隐藏前未执行的动画帧。
+            playbackTimeline.pause({ settleElapsed: false });
+        }
+    };
+    playbackDocument.addEventListener('visibilitychange', pauseWhenHidden);
+    import.meta.hot?.dispose(() => playbackDocument.removeEventListener('visibilitychange', pauseWhenHidden));
+}
