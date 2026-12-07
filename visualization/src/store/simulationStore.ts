@@ -1,114 +1,50 @@
 import { create } from 'zustand';
 import type { SimulationResult, TrajectoryPoint } from 'physics-core';
-import { createPendulumSession, PENDULUM_BOB } from '../scientific/pendulumProvider';
-import type { PendulumChannels, PendulumSource } from '../scientific/pendulumProvider';
 import { createPhysicsPendulumSource } from '../scientific/physicsPendulumSource';
-import { createPlaybackTimeline } from '../scientific/playbackTimeline';
-import { createCurrentFrameReader } from '../scientific/currentFrameReader';
+import { createManagedPlaybackController } from '../scientific/managedPlaybackController';
 import type { SimulationState, VisibleLayers, GraphType } from '../types/visualization';
 import { loadAllScenes, getDefaultParams } from '../scenes/sceneRegistry';
 import { getPlaybackDuration, findFrameIndex, getFrame, MIN_PLAYABLE_DURATION_S } from '../utils/frameUtils';
 
 // 出现回归时可用 VITE_PENDULUM_TIMELINE=off 构建退回旧播放路径。
 export const enablePendulumTimeline = import.meta.env.VITE_PENDULUM_TIMELINE !== 'off';
-const playbackTimeline = createPlaybackTimeline({
-    nowMs: () => performance.now(),
-    request: callback => requestAnimationFrame(callback),
-    cancel: id => cancelAnimationFrame(id)
-});
 export const enableProjectileTimeline = import.meta.env.VITE_PROJECTILE_TIMELINE !== 'off';
-type ManagedScene = 'simple-pendulum' | 'projectile';
-let managedRun: { scene: ManagedScene; result: SimulationResult } | null = null;
-let latestPlaybackId = 0;
-type FramePayload =
-    | {
-          readonly scene: 'simple-pendulum';
-          readonly kind: 'frame';
-          readonly runId: number;
-          readonly timeS: number;
-          readonly channels: PendulumChannels;
-      }
-    | {
-          readonly scene: 'projectile';
-          readonly runId: number;
-          readonly timeS: number;
-          readonly sample: TrajectoryPoint;
-      };
-const currentFrame = createCurrentFrameReader<SimulationResult, FramePayload>();
-const pendulumSession = createPendulumSession();
-let beforeDemo: Pick<SimulationState, 'simulationResult' | 'parameters' | 'selectedGraph' | 'currentTime'> | null =
-    null;
 
-function readManagedFrame(scene: ManagedScene, result: SimulationResult | null, timeS: number) {
-    if (!result || managedRun?.scene !== scene || !ownsManagedPlayback(result)) return null;
-    if (useSimulationStore.getState().currentTime !== timeS) return null;
-    const cursor = playbackTimeline.view.getSnapshot();
-    return cursor ? currentFrame.read(result, cursor, timeS) : null;
-}
+type DemoRestore = Pick<SimulationState, 'simulationResult' | 'parameters' | 'selectedGraph' | 'currentTime'>;
+const managedPlayback = createManagedPlaybackController<SimulationResult, TrajectoryPoint, DemoRestore>({
+    clock: {
+        nowMs: () => performance.now(),
+        request: callback => requestAnimationFrame(callback),
+        cancel: id => cancelAnimationFrame(id)
+    },
+    getState: () => useSimulationStore.getState(),
+    sampleProjectile: (result, timeS) => getFrame(result, timeS),
+    onFrame: (result, frame) =>
+        useSimulationStore.setState({
+            currentTime: frame.timeS,
+            currentFrameIndex: findFrameIndex(result.trajectories, frame.timeS),
+            isPlaying: frame.playing,
+            playbackSpeed: frame.rate
+        })
+});
+const { timeline: playbackTimeline, clear: clearManagedPlayback, start: startManagedPlayback } = managedPlayback;
 
 export function readPendulumFrame(result: SimulationResult | null, timeS: number) {
-    const frame = readManagedFrame('simple-pendulum', result, timeS);
+    const frame = managedPlayback.read('simple-pendulum', result, timeS);
     return frame?.scene === 'simple-pendulum' ? frame : null;
 }
 
 export function ownsManagedPlayback(result: SimulationResult | null): boolean {
-    const state = useSimulationStore.getState();
-    return (
-        result !== null &&
-        result === managedRun?.result &&
-        state.simulationResult === result &&
-        state.currentScene === managedRun.scene &&
-        state.appMode === 'scenes'
-    );
+    return managedPlayback.owns(result);
 }
 
 export function ownsPendulumPlayback(result: SimulationResult | null): boolean {
-    return managedRun?.scene === 'simple-pendulum' && ownsManagedPlayback(result);
+    return managedPlayback.ownsPendulum(result);
 }
 
 export function readProjectileFrame(result: SimulationResult | null, timeS: number) {
-    const frame = readManagedFrame('projectile', result, timeS);
+    const frame = managedPlayback.read('projectile', result, timeS);
     return frame?.scene === 'projectile' ? frame : null;
-}
-
-function clearManagedPlayback() {
-    managedRun = null;
-    currentFrame.clear();
-    playbackTimeline.clearRun();
-    pendulumSession.clear();
-}
-
-function startManagedPlayback(
-    scene: ManagedScene,
-    result: SimulationResult,
-    samples: readonly number[],
-    rate: number,
-    source?: PendulumSource
-) {
-    let pendulumSourceId: number | undefined;
-    if (source) {
-        pendulumSourceId = pendulumSession.beginRun();
-        if (!pendulumSession.publish(pendulumSourceId, source)) return false;
-    }
-    const runId = ++latestPlaybackId;
-    if (!playbackTimeline.loadRun(runId, samples)) {
-        pendulumSession.clear();
-        return false;
-    }
-    playbackTimeline.setRate(rate);
-    const sourceId = pendulumSourceId;
-    currentFrame.bind(runId, result, timeS => {
-        if (scene === 'simple-pendulum') {
-            if (sourceId === undefined) return null;
-            const read = pendulumSession.provider.read(sourceId, PENDULUM_BOB, timeS);
-            return read.kind === 'frame' ? { ...read, scene, runId } : null;
-        }
-        // 引擎轨迹使用 y 向上，不套用单摆坐标转换。
-        const sample = getFrame(result, timeS);
-        return sample ? { scene, runId, timeS, sample } : null;
-    });
-    managedRun = { scene, result };
-    return true;
 }
 
 const DEFAULT_LAYERS: VisibleLayers = {
@@ -173,8 +109,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     setScene: sceneId => {
-        clearManagedPlayback();
-        beforeDemo = null;
+        managedPlayback.resetScene();
         const defaults = getDefaultParams(sceneId);
         set(s => ({
             currentScene: sceneId,
@@ -193,8 +128,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     setSceneWithParameters: (sceneId, parameters) => {
-        clearManagedPlayback();
-        beforeDemo = null;
+        managedPlayback.resetScene();
         set(s => ({
             currentScene: sceneId,
             parameters: { ...parameters },
@@ -298,15 +232,15 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
             return false;
         // 本入口只接受已通过 CSV 校验的固定演示数据。
         if (!old.simulationResult) return false;
-        beforeDemo = {
+        managedPlayback.rememberDemoRestore({
             simulationResult: old.simulationResult,
             currentTime: old.currentTime,
             parameters: old.parameters,
             selectedGraph: old.selectedGraph
-        };
+        });
         clearManagedPlayback();
         if (!startManagedPlayback('simple-pendulum', demo.result, demo.sampleTimesS, old.playbackSpeed, demo.source)) {
-            beforeDemo = null;
+            managedPlayback.takeDemoRestore();
             old.setSimulationResult(old.simulationResult);
             return false;
         }
@@ -323,8 +257,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     leaveRecordedPendulum: () => {
-        const restore = beforeDemo;
-        beforeDemo = null;
+        const restore = managedPlayback.takeDemoRestore();
         if (!restore) return;
         clearManagedPlayback();
         set({
@@ -436,28 +369,5 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     setCompareResults: entries => set({ compareResults: entries })
 }));
 
-// 只镜像当前 run，旧动画回调和其他场景不能成为新的时间写入者。
-playbackTimeline.view.subscribe(() => {
-    const frame = playbackTimeline.view.getSnapshot();
-    const result = managedRun?.result;
-    if (!frame || !result || !ownsManagedPlayback(result)) return;
-    useSimulationStore.setState({
-        currentTime: frame.timeS,
-        currentFrameIndex: findFrameIndex(result.trajectories, frame.timeS),
-        isPlaying: frame.playing,
-        playbackSpeed: frame.rate
-    });
-});
-
-if (typeof document !== 'undefined') {
-    const playbackDocument = document;
-    const pauseWhenHidden = () => {
-        const { isPlaying, simulationResult } = useSimulationStore.getState();
-        if (playbackDocument.visibilityState === 'hidden' && isPlaying && ownsManagedPlayback(simulationResult)) {
-            // 保留最后发布的时刻，避免补算隐藏前未执行的动画帧。
-            playbackTimeline.pause({ settleElapsed: false });
-        }
-    };
-    playbackDocument.addEventListener('visibilitychange', pauseWhenHidden);
-    import.meta.hot?.dispose(() => playbackDocument.removeEventListener('visibilitychange', pauseWhenHidden));
-}
+const unbindVisibility = managedPlayback.bindVisibility(typeof document === 'undefined' ? undefined : document);
+import.meta.hot?.dispose(unbindVisibility);
