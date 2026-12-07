@@ -1,3 +1,5 @@
+import { TRACE_LEGEND, traceSegments } from '../../scientific/traceEvidence';
+import { createStageTraceEvidence } from './stageTraceEvidence';
 import { type OverlayPlacement } from '../../scientific/overlayLayout';
 import { WorldAnchorOverlay, updateWorldAnchorOverlay, type WorldAnchor } from './worldAnchorOverlay';
 import { QUANTITY_SEMANTICS, quantityCssColor, quantityLegend } from '../../scientific/quantitySemantics';
@@ -55,6 +57,8 @@ export interface SceneRig {
     worldScale?: number;
     /** 球的半径，默认 0.22 */
     ballRadius?: number;
+    /** W14 可选：此 Rig 的轨迹坐标可用于 Trail、Path、Strobe。 */
+    scientificTrace?: boolean;
     /** 是否把球体夹高到地面以上（仅抛体/落体/斜面等有地面实验开启，默认 false） */
     clampToGround?: boolean;
     /**
@@ -195,6 +199,7 @@ const BALL_COLORS = [0x2563eb, 0xdc2626, 0x16a34a] as const;
 
 export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, caption }: EquipmentStageProps) {
     const worldAnchorRef = useRef<HTMLDivElement>(null);
+    const traceRef = useRef<ReturnType<typeof createStageTraceEvidence> | null>(null);
     const previousAnchors = useRef<OverlayPlacement[]>([]);
     const overlayRef = useRef<HTMLDivElement>(null);
     const anchorRef = useRef<SVGCircleElement>(null);
@@ -238,7 +243,9 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     const visibleLayers = useSimulationStore(s => s.visibleLayers);
     const simulationResult = useSimulationStore(s => s.simulationResult);
     const recording = useSimulationStore(s => s.recordedPendulum);
-    const showProjectileVelocity = useSimulationStore(s => s.currentScene) === 'projectile';
+    const sceneId = useSimulationStore(s => s.currentScene);
+    const showProjectileVelocity = sceneId === 'projectile';
+    const useScientificTrace = rig.scientificTrace === true;
     const showPendulumReadout = ownsPendulumPlayback(simulationResult);
     // 只读 UI 和器材用已经发布的摆长；参数滑块防抖期间不能混用新摆长与旧摆球。
     const pendulumLength = useMemo(() => {
@@ -597,26 +604,33 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         });
     }, [simulationResult, parameters, visibleLayers.trajectory, rig, ballRadius, ownsParticles]);
 
-    // 成对的独立线段保留观测轨迹，不跨越采集空段。
     useEffect(() => {
         const handles = handlesRef.current;
-        if (!handles || !recording || !visibleLayers.trajectory) return;
-        const points = recording.trailPairs.map(point =>
-            rig.getVisualPosition(point.position, parameters, recording.result)
-        );
-        const line = new THREE.LineSegments(
-            new THREE.BufferGeometry().setFromPoints(points),
-            new THREE.LineBasicMaterial({ color: BALL_COLORS[0], transparent: true, opacity: 0.82 })
-        );
-        line.name = 'recorded-pendulum-trail';
-        handles.scene.add(line);
+        if (!handles || !useScientificTrace || !simulationResult || !visibleLayers.trajectory) return;
+        const samples = recording?.trailPairs ?? simulationResult.trajectories[0];
+        if (!samples?.length) return;
+        const segments = traceSegments(samples, Boolean(recording));
+        if (!segments.length) return;
+        let evidence: ReturnType<typeof createStageTraceEvidence>;
+        try {
+            evidence = createStageTraceEvidence(segments, sample =>
+                rig.getVisualPosition(sample.position, parameters, simulationResult).clone()
+            );
+        } catch (error) {
+            console.error('[EquipmentStage] scientific trace mapping failed:', error);
+            return;
+        }
+        evidence.seek(currentTimeRef.current);
+        traceRef.current = evidence;
+        handles.scene.add(evidence.group);
         dirtyRef.current = true;
         return () => {
-            handles.scene.remove(line);
-            if (handlesRef.current === handles) disposeObject(line);
+            handles.scene.remove(evidence.group);
+            if (handlesRef.current === handles) disposeObject(evidence.group);
+            traceRef.current = null;
             dirtyRef.current = true;
         };
-    }, [recording, parameters, visibleLayers.trajectory, rig]);
+    }, [useScientificTrace, simulationResult, recording, parameters, visibleLayers.trajectory, rig]);
 
     // —— 4. 动画循环：时间推进 + 球体位置 + 渲染 ——
     // 依赖保持稳定：只在这几个真正会“换场景/换仿真”时重建循环；
@@ -750,16 +764,21 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     }
                     // 图层可见性 (rig 自绘质点的场景: 默认运动证据的可见性归 rig 自己管)
                     if (!ownsParticles) {
-                        handles.trajectory.visible = layers.trajectory && !recorded;
+                        handles.trajectory.visible = layers.trajectory && !recorded && !traceRef.current;
                         handles.trajectories.forEach((t, i) => {
-                            t.visible = layers.trajectory && !recorded && i < simulationResult.trajectories.length;
+                            t.visible =
+                                layers.trajectory &&
+                                !recorded &&
+                                !traceRef.current &&
+                                i < simulationResult.trajectories.length;
                         });
                         handles.ghostBalls.forEach(g => {
-                            g.visible = layers.trajectory && !recorded;
+                            g.visible = layers.trajectory && !recorded && !traceRef.current;
                         });
                         handles.projectionLine.visible = layers.axes && (!recorded || Boolean(primaryBallPos));
                         handles.shadowPlate.visible = layers.trajectory && (!recorded || Boolean(primaryBallPos));
                     }
+                    traceRef.current?.seek(now);
                     const overlay = overlayRef.current;
                     const anchor = anchorRef.current;
                     if (overlay && anchor) {
@@ -916,7 +935,8 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     <em>拖动旋转视角，滚轮缩放，右键平移</em>
                 </div>
             )}
-            {(showPendulumReadout || (showProjectileVelocity && visibleLayers.velocityVector)) && (
+            {(showPendulumReadout ||
+                (showProjectileVelocity && (visibleLayers.velocityVector || visibleLayers.trajectory))) && (
                 <div className="pendulum-stage-readout" ref={overlayRef} hidden>
                     <svg className="pendulum-stage-anchor" aria-hidden="true">
                         <circle ref={anchorRef} r={8} />
@@ -946,6 +966,12 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                         <span>
                             速度 <span ref={speedReadoutRef}>—</span>
                         </span>
+                        {visibleLayers.trajectory && (
+                            <span className="pendulum-stage-velocity-key">
+                                {recording ? TRACE_LEGEND.recording : TRACE_LEGEND.engine} · {TRACE_LEGEND.played} ·{' '}
+                                {TRACE_LEGEND.strobe}
+                            </span>
+                        )}
                         {visibleLayers.velocityVector && (
                             <span
                                 className="pendulum-stage-velocity-key"

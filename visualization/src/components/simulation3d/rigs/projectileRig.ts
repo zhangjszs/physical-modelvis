@@ -82,6 +82,7 @@ export function projectileReadouts(
 
 export const projectileRig: SceneRig = {
     worldScale: WORLD_SCALE,
+    scientificTrace: true,
     clampToGround: true,
 
     buildEquipment(scene, _params) {

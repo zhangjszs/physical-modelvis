@@ -696,7 +696,8 @@ export function SimulationCanvas() {
             ? useSimulationStore.getState().currentTime
             : currentTimeRef.current;
         const pendulumFrame = activePendulum ? readPendulumFrame(simulationResult, currentTime) : null;
-        const recordedTitle = activePendulum ? useSimulationStore.getState().recordedPendulum?.title : undefined;
+        const recording = activePendulum ? useSimulationStore.getState().recordedPendulum : null;
+        const recordedTitle = recording?.title;
 
         const ctx = canvas.getContext('2d')!;
         const { w: cssW, h: cssH } = logicalSizeRef.current;
@@ -748,6 +749,8 @@ export function SimulationCanvas() {
                 params: parameters,
                 simulationResult,
                 currentTime,
+                scientificTrace: visibleLayers.trajectory,
+                recordedTracePairs: recording?.trailPairs,
                 projectileSample:
                     currentScene === 'projectile'
                         ? readProjectileFrame(simulationResult, currentTime)?.sample

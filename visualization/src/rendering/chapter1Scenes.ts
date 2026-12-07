@@ -1,3 +1,5 @@
+import { traceSegments } from '../scientific/traceEvidence';
+import { drawTraceEvidence, traceLegendRows } from './drawTraceEvidence';
 import {
     QUANTITY_SEMANTICS,
     quantityColor,
@@ -472,7 +474,9 @@ export function projectileBoardReadouts(
  *   - 最高点处画出水平速度分量 (恒定) 与竖直分量 (此处为零);
  *   - HUD 读 x / y / vx / vy, 信息条读 H_max / R / t_flight (全部来自引擎)。
  */
-export function drawProjectileScene(opts: MechanicsSceneOptions & { projectileSample?: TrajectoryPoint }): void {
+export function drawProjectileScene(
+    opts: MechanicsSceneOptions & { projectileSample?: TrajectoryPoint; scientificTrace?: boolean }
+): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
     const read = projectileBoardReadouts(params, simulationResult, currentTime, opts.projectileSample);
 
@@ -525,19 +529,8 @@ export function drawProjectileScene(opts: MechanicsSceneOptions & { projectileSa
         ctx.fillText(`${m.toFixed(0)}`, ox + 4, py(m) - 3);
     }
 
-    // —— 引擎抛物线 ——
-    if (traj.length > 1) {
-        ctx.strokeStyle = BLUE;
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        traj.forEach((p, i) => {
-            const X = px(p.position.x);
-            const Y = py(p.position.y);
-            if (i === 0) ctx.moveTo(X, Y);
-            else ctx.lineTo(X, Y);
-        });
-        ctx.stroke();
-    }
+    const showTrace = opts.scientificTrace !== false && traj.length > 1;
+    if (showTrace) drawTraceEvidence(ctx, traceSegments(traj), currentTime, px, py, isDark);
 
     // —— 最高点水平虚线 (体现「水平位移与竖直位移同时到达」) ——
     ctx.setLineDash([5, 5]);
@@ -607,6 +600,7 @@ export function drawProjectileScene(opts: MechanicsSceneOptions & { projectileSa
             value: sample ? `${read.vx.toFixed(2)}, ${read.vy.toFixed(2)} ${v.unit}` : '—'
         },
         { label: '速度比例', value: `${pixelsPerMps} px/(m/s) · ≤${maxPixels} px` },
+        ...(showTrace ? traceLegendRows(false) : []),
         ...(sample?.acceleration ? [{ label: quantityLegend('acceleration'), value: '4 px/(m/s²)' }] : [])
     ]);
     drawInfoBar(

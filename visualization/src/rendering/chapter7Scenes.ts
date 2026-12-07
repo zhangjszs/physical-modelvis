@@ -1,3 +1,5 @@
+import { traceSegments, type TraceSample } from '../scientific/traceEvidence';
+import { drawTraceEvidence, traceLegendRows } from './drawTraceEvidence';
 import {
     QUANTITY_SEMANTICS,
     quantityColor,
@@ -291,6 +293,8 @@ export function drawSimplePendulumScene(
     opts: MechanicsSceneOptions & {
         pendulumFrame?: Extract<PendulumRead, { kind: 'frame' }> | null;
         recordedTitle?: string;
+        recordedTracePairs?: readonly TraceSample[];
+        scientificTrace?: boolean;
     }
 ): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime, pendulumFrame, recordedTitle } = opts;
@@ -298,11 +302,6 @@ export function drawSimplePendulumScene(
     const position = channels?.position.kind === 'value' ? channels.position.value : null;
     const velocity = channels?.velocity.kind === 'value' ? channels.velocity.value : null;
     const angle = channels?.angle.kind === 'value' ? channels.angle.value : null;
-    if ((recordedTitle || channels) && !position) {
-        if (recordedTitle) drawTitle(ctx, `${currentTime.toFixed(3)} s：此时刻无观测数据`, width, isDark);
-        else drawEmptyState(ctx, width, height, isDark);
-        return;
-    }
     const L = params['length'] ?? 1.0;
     const angleDeg = params['angle'] ?? 15;
     const mass = params['mass'] ?? 1;
@@ -349,6 +348,25 @@ export function drawSimplePendulumScene(
     const pivotY = 80;
     const ropeLen = Math.min(height * 0.5, L * 180);
     const scale = ropeLen / Math.max(L, Number.EPSILON);
+    const trace = opts.recordedTracePairs ?? simulationResult?.trajectories[0];
+    const showTrace = opts.scientificTrace !== false && Boolean(trace?.length);
+    if (showTrace && trace) {
+        drawTraceEvidence(
+            ctx,
+            traceSegments(trace, Boolean(opts.recordedTracePairs)),
+            currentTime,
+            x => pivotX + x * scale,
+            y => pivotY + y * scale,
+            isDark
+        );
+    }
+    if ((recordedTitle || channels) && !position) {
+        if (recordedTitle) {
+            drawTitle(ctx, `${currentTime.toFixed(3)} s：此时刻无观测数据`, width, isDark);
+            if (showTrace) drawHud(ctx, isDark, traceLegendRows(true));
+        } else drawEmptyState(ctx, width, height, isDark);
+        return;
+    }
     const bobX = pivotX + (position ? scale * position.x : ropeLen * Math.sin(theta));
     const bobY = pivotY + (position ? -scale * position.y : ropeLen * Math.cos(theta));
     const bobR = 18 + mass * 2;
@@ -444,7 +462,8 @@ export function drawSimplePendulumScene(
             { label: 't', value: `${currentTime.toFixed(3)} s` },
             { label: 'θ', value: angle === null ? '—' : `${((angle * 180) / Math.PI).toFixed(1)}°` },
             velocityLegend,
-            scaleLegend
+            scaleLegend,
+            ...(showTrace ? traceLegendRows(true) : [])
         ]);
         return; // 只读源不借用仿真能量、力或周期。
     }
@@ -521,6 +540,7 @@ export function drawSimplePendulumScene(
         { label: 'T', value: `${T.toFixed(3)} s (${Tsource})` },
         velocityLegend,
         scaleLegend,
+        ...(showTrace ? traceLegendRows(false) : []),
         { label: quantityLegend('appliedForce'), value: '仅示意方向' }
     ]);
     drawInfoBar(

@@ -101,6 +101,7 @@ function layoutPanel(panel: THREE.Mesh, sprites: THREE.Sprite[]): void {
 export const pendulumRig: SceneRig = {
     worldScale: SCALE,
     ballRadius: BALL_RADIUS,
+    scientificTrace: true,
     clampToGround: false,
 
     buildEquipment(scene, params, result) {
