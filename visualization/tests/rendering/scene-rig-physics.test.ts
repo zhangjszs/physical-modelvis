@@ -1902,6 +1902,44 @@ describe('#159 高中核心·光电效应: 读数必须来自引擎, 板书必�
         expect(read.cutoffVoltage_V).toBe(0);
     });
 
+    it('W20–22 K/A 拆解只改玻壳：冻结游标时引擎数值和逸出状态逐位不变', () => {
+        const { params, result } = simulate('photoelectric');
+        const rig = photoelectricRig;
+        const built = rig.buildEquipment(new THREE.Scene(), params, result);
+        const bulb = built.group.getObjectByName('photoelectric-glass-envelope') as THREE.Mesh<
+            THREE.SphereGeometry,
+            THREE.MeshPhysicalMaterial
+        >;
+        expect(bulb).toBeDefined();
+        const before = JSON.stringify(result);
+        const read = photoelectricRigReadouts(result, params, 0);
+        const sameFrame = { time: 0, params, result, ballPos: new THREE.Vector3(), physicsPlaying: false };
+        rig.onAnimate!(built.handles, {
+            ...sameFrame,
+            photoelectricPart: 'cathode',
+            displayAnimation: { seconds: 0.5, reveal: 0.5 }
+        });
+        expect(bulb.position.z).toBeCloseTo(0.11);
+        expect(bulb.material.opacity).toBeCloseTo(0.13);
+        rig.onAnimate!(built.handles, {
+            ...sameFrame,
+            photoelectricPart: 'anode',
+            displayAnimation: { seconds: 2, reveal: 1 }
+        });
+        expect(bulb.position.z).toBeCloseTo(0.22);
+        expect(bulb.material.opacity).toBeCloseTo(0.04);
+        expect(photoelectricRigReadouts(result, params, 0)).toStrictEqual(read);
+        expect(JSON.stringify(result)).toBe(before);
+        rig.onAnimate!(built.handles, {
+            ...sameFrame,
+            photoelectricPart: null,
+            displayAnimation: { seconds: 3, reveal: 0 }
+        });
+        expect(bulb.position.z).toBe(0);
+        expect(bulb.material.opacity).toBe(0.22);
+        expect(photoelectricRigReadouts(result, params, 0)).toStrictEqual(read);
+    });
+
     it('2D 板书读数 == 引擎, 且 E_k–ν 与 U_c–ν 两条曲线都取自引擎 charts', () => {
         const { params, result } = simulate('photoelectric');
         const read = photoelectricReadouts(params, result, 0);

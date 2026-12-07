@@ -3,11 +3,12 @@
  * 适用于光电效应、测量普朗克常量、截止电压与饱和电流实验
  */
 import * as THREE from 'three';
-import { makeBox, makeCylinder, makeSphere, makeTextSprite } from '../primitives';
+import { makeBox, makeCylinder, makeTextSprite } from '../primitives';
 
 export interface PhototubeHandles {
     group: THREE.Group;
     lightBeam: THREE.Line;
+    bulb: THREE.Mesh<THREE.SphereGeometry, THREE.MeshPhysicalMaterial>;
     cathodePlate: THREE.Mesh;
     anodeRing: THREE.Mesh;
     readoutLabel: THREE.Sprite;
@@ -49,8 +50,9 @@ export function createPhototube(centerY = 1.3): { group: THREE.Group; handles: P
         side: THREE.DoubleSide,
         ior: 1.48
     });
-    const bulb = makeSphere(0.42, 0xe0f2fe);
-    bulb.material = bulbMat;
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.42, 48, 48), bulbMat);
+    bulb.name = 'photoelectric-glass-envelope';
+    bulb.castShadow = true;
     bulb.position.set(0.1, centerY, 0);
     group.add(bulb);
 
@@ -96,6 +98,7 @@ export function createPhototube(centerY = 1.3): { group: THREE.Group; handles: P
 
     const handles: PhototubeHandles = {
         group,
+        bulb,
         lightBeam,
         cathodePlate,
         anodeRing,

@@ -1,3 +1,4 @@
+import { createAnimationClock } from '../../scientific/animationClock';
 import { TRACE_LEGEND, traceSegments } from '../../scientific/traceEvidence';
 import { createStageTraceEvidence } from './stageTraceEvidence';
 import { type OverlayPlacement } from '../../scientific/overlayLayout';
@@ -73,6 +74,8 @@ export interface SceneRig {
      * 每帧推进 rig 自己的演示时钟并渲染。普通运动场景不要开启。
      */
     autoAnimate?: boolean;
+    /** 展示动画有独立时钟；Rig 的 time 仍是物理游标。 */
+    separateAnimationClock?: boolean;
     /**
      * rig 自己绘制运动质点（可选）。
      *
@@ -118,6 +121,8 @@ export interface SceneRig {
         handles: unknown,
         ctx: {
             time: number;
+            displayAnimation?: ReturnType<ReturnType<typeof createAnimationClock>['tick']>;
+            physicsPlaying?: boolean;
             ballPos: THREE.Vector3;
             params: Record<string, number>;
             result?: SimulationResult | null;
@@ -211,6 +216,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     const lastTimeRef = useRef(0);
     /** autoAnimate rig 的演示时钟（与仿真时间轴解耦） */
     const demoTimeRef = useRef(0);
+    const displayClock = useMemo(createAnimationClock, []);
 
     // 用 ref 保存 rAF 循环需要读取的最新值，避免 effect 依赖 currentTime 导致每帧重建循环
     const currentTimeRef = useRef(0);
@@ -637,6 +643,8 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     // 播放过程中 currentTime 每帧变化，通过 ref 读取，不触发 effect 重建。
     useEffect(() => {
         let running = true;
+        const reduceMotion =
+            typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
         const viewProbe = new THREE.Vector3();
         const bobNdc = new THREE.Vector3();
         const tipWorld = new THREE.Vector3();
@@ -748,7 +756,15 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                                 }
                             }
                             rig.onAnimate(handles.equipmentHandles, {
-                                time: autoAnimate ? demoTimeRef.current : now,
+                                time: autoAnimate && !rig.separateAnimationClock ? demoTimeRef.current : now,
+                                displayAnimation: rig.separateAnimationClock
+                                    ? displayClock.tick(
+                                          timestamp,
+                                          photoelectricPartRef.current !== null,
+                                          reduceMotion?.matches
+                                      )
+                                    : undefined,
+                                physicsPlaying: isPlaying,
                                 ballPos,
                                 params,
                                 result: simulationResult,
@@ -905,7 +921,8 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         rig,
         ballRadius,
         ownsParticles,
-        showProjectileVelocity
+        showProjectileVelocity,
+        displayClock
     ]);
 
     const captionText = caption?.(parameters) ?? '';
