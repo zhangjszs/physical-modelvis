@@ -1,3 +1,5 @@
+import { type OverlayPlacement } from '../../scientific/overlayLayout';
+import { WorldAnchorOverlay, updateWorldAnchorOverlay, type WorldAnchor } from './worldAnchorOverlay';
 import { QUANTITY_SEMANTICS, quantityCssColor, quantityLegend } from '../../scientific/quantitySemantics';
 /**
  * EquipmentStage — 通用 3D 实验舞台
@@ -105,6 +107,8 @@ export interface SceneRig {
     ): THREE.Vector3;
     /** 轨迹起点在 3D 空间的位置（发射口 / 释放点） */
     getOrigin(params: Record<string, number>, result?: SimulationResult | null): THREE.Vector3;
+    /** 可选教学锚点；实物位置由器材 Rig 提供，屏幕标签由舞台布局。 */
+    getOverlayAnchors?(handles: unknown, params: Record<string, number>): readonly WorldAnchor[];
     /** 动画每帧回调 (用于悬绳、弹簧等器材部件实时连接到小球当前位置) */
     onAnimate?(
         handles: unknown,
@@ -190,6 +194,8 @@ const BALL_COLORS = [0x2563eb, 0xdc2626, 0x16a34a] as const;
 // ---------------------------------------------------------------------------
 
 export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, caption }: EquipmentStageProps) {
+    const worldAnchorRef = useRef<HTMLDivElement>(null);
+    const previousAnchors = useRef<OverlayPlacement[]>([]);
     const overlayRef = useRef<HTMLDivElement>(null);
     const anchorRef = useRef<SVGCircleElement>(null);
     const velocityArrowRef = useRef<SVGPathElement>(null);
@@ -373,6 +379,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         controls.addEventListener('start', beginInteraction);
         controls.addEventListener('end', endInteraction);
         controls.addEventListener('change', markDirty);
+        if (rig.getOverlayAnchors) window.addEventListener('scroll', markDirty, true);
         initialViewRef.current = { pos: defaultCamPos, target: defaultTarget, dist: initialFraming?.distance ?? 9.0 };
 
         createEnvironment(scene);
@@ -464,6 +471,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             controls.removeEventListener('start', beginInteraction);
             controls.removeEventListener('end', endInteraction);
             controls.removeEventListener('change', markDirty);
+            if (rig.getOverlayAnchors) window.removeEventListener('scroll', markDirty, true);
             controls.dispose();
             disposeObject(scene);
             handlesRef.current = null;
@@ -619,6 +627,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         const bobNdc = new THREE.Vector3();
         const tipWorld = new THREE.Vector3();
         const tipDirection = new THREE.Vector3();
+        const worldProbe = new THREE.Vector3();
         const tick = (timestamp: number) => {
             if (!running) return;
             const handles = handlesRef.current;
@@ -835,6 +844,27 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                         }
                         overlay.hidden = !positionAvailable || !primaryBallPos;
                     }
+                    const anchorRoot = worldAnchorRef.current;
+                    if (anchorRoot && rig.getOverlayAnchors) {
+                        handles.camera.updateMatrixWorld();
+                        const { width, height } = overlaySize.current;
+                        const anchors = [...rig.getOverlayAnchors(handles.equipmentHandles, params)];
+                        if (activePendulum && primaryBallPos) anchors.unshift({ id: 'bob', point: primaryBallPos });
+                        if (photoelectricPartRef.current === 'anode') anchors.reverse();
+                        previousAnchors.current = updateWorldAnchorOverlay(
+                            anchorRoot,
+                            anchors.map(({ id, point }) => {
+                                worldProbe.set(point.x, point.y, point.z);
+                                const front =
+                                    viewProbe.copy(worldProbe).applyMatrix4(handles.camera.matrixWorldInverse).z < 0;
+                                return {
+                                    id,
+                                    point: pendulumStagePoint(worldProbe.project(handles.camera), front, width, height)
+                                };
+                            }),
+                            previousAnchors.current
+                        );
+                    }
                     handles.renderer.render(handles.scene, handles.camera);
                 }
             }
@@ -929,6 +959,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     </div>
                 </div>
             )}
+            {rig.getOverlayAnchors && <WorldAnchorOverlay rootRef={worldAnchorRef} />}
             {simulationResult?.meta?.model === 'photoelectric' && (
                 <PhotoelectricDiscover
                     part={photoelectricPart}

@@ -3858,3 +3858,31 @@ body {
         min-height: 44px;
     }
 }
+
+/* W13 世界锚点：与 3D 分辨率无关的固定 CSS 字号。 */
+.world-anchor-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+.world-anchor-overlay path {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1px;
+}
+.world-anchor-overlay span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: 72px;
+    height: 24px;
+    line-height: 22px;
+    color: var(--text);
+    background: var(--tooltip-bg);
+    border: 1px solid var(--tooltip-border);
+    border-radius: 4px;
+    text-align: center;
+    font-size: 12px;
+}

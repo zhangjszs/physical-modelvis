@@ -1,23 +1,6 @@
 import { SCIENTIFIC_VELOCITY_SCALE } from '../../scientific/quantitySemantics';
 
-/** Converts a clipped normalized device coordinate to CSS pixels in the stage, not the WebGL buffer. */
-export function pendulumStagePoint(
-    ndc: { x: number; y: number; z: number },
-    inFront: boolean,
-    width: number,
-    height: number
-) {
-    if (
-        !inFront ||
-        !Number.isFinite(width) ||
-        !Number.isFinite(height) ||
-        width <= 0 ||
-        height <= 0 ||
-        ![ndc.x, ndc.y, ndc.z].every(value => Number.isFinite(value) && Math.abs(value) <= 1)
-    )
-        return null;
-    return { x: ((ndc.x + 1) * width) / 2, y: ((1 - ndc.y) * height) / 2 };
-}
+export { projectOverlayPoint as pendulumStagePoint } from '../../scientific/overlayLayout';
 
 export const PENDULUM_VELOCITY_PX_PER_MPS = SCIENTIFIC_VELOCITY_SCALE.pixelsPerMps;
 export const PENDULUM_VELOCITY_MAX_PX = SCIENTIFIC_VELOCITY_SCALE.maxPixels;

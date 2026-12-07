@@ -190,6 +190,10 @@ export const pendulumRig: SceneRig = {
         layoutPanel(h.panel, [h.fieldLabel, h.periodLabel]);
     },
 
+    getOverlayAnchors(_handles, params) {
+        return [{ id: 'pivot', point: { x: STAGE_CENTER_X, y: pivotHeight(lengthOf(params)), z: 0 } }];
+    },
+
     onAnimate(handles, ctx) {
         const h = handles as PendulumHandles;
         const useScreenReadout = ctx.recordedSource === true || ctx.screenReadout === true;

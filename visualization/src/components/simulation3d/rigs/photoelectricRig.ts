@@ -336,6 +336,14 @@ export const photoelectricRig: SceneRig = {
         updateReadout(h, photoelectricRigReadouts(result, params, 0));
     },
 
+    getOverlayAnchors(handles) {
+        const h = handles as PhotoHandles;
+        return [
+            { id: 'cathode', point: h.tubeHandles.cathodePlate.getWorldPosition(new THREE.Vector3()) },
+            { id: 'anode', point: h.tubeHandles.anodeRing.getWorldPosition(new THREE.Vector3()) }
+        ];
+    },
+
     onAnimate(handles, ctx) {
         const h = handles as PhotoHandles;
         const { time, params, result, photoelectricPart } = ctx;
