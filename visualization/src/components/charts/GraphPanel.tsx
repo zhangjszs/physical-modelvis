@@ -1,5 +1,10 @@
 import { useMemo } from 'react';
-import { ownsPendulumPlayback, readPendulumFrame, useSimulationStore } from '../../store/simulationStore';
+import {
+    ownsManagedPlayback,
+    readPendulumFrame,
+    readProjectileFrame,
+    useSimulationStore
+} from '../../store/simulationStore';
 import { extractGraphSeries } from '../../adapters/simulationResultAdapter';
 import type { GraphSeries, GraphType } from '../../types/visualization';
 import { getThemeTokens } from '../../utils/themeTokens';
@@ -197,18 +202,19 @@ export function GraphPanel() {
         );
     }
 
-    const pendulumTrack = simulationResult?.trajectories[0];
-    const pendulumFirst = pendulumTrack?.[0]?.t;
-    const pendulumLast = pendulumTrack?.at(-1)?.t;
-    const allowPendulumSeek =
+    const managedTrack = simulationResult?.trajectories[0];
+    const managedFirst = managedTrack?.[0]?.t;
+    const managedLast = managedTrack?.at(-1)?.t;
+    const allowManagedSeek =
         !inCompareMode &&
         showTimeRefLine &&
-        ownsPendulumPlayback(simulationResult) &&
-        pendulumFirst !== undefined &&
-        pendulumLast !== undefined &&
-        pendulumFirst < pendulumLast;
+        ownsManagedPlayback(simulationResult) &&
+        managedFirst !== undefined &&
+        managedLast !== undefined &&
+        managedFirst < managedLast;
 
-    const pendulum = allowPendulumSeek ? readPendulumFrame(simulationResult, currentTime) : null;
+    const pendulum = allowManagedSeek ? readPendulumFrame(simulationResult, currentTime) : null;
+    const projectile = allowManagedSeek ? readProjectileFrame(simulationResult, currentTime)?.sample : undefined;
     const graphTabs = (
         <div className="graph-tabs">
             {availableOptions.map(opt => (
@@ -235,15 +241,15 @@ export function GraphPanel() {
     return (
         <div className="graph-panel">
             {graphTabs}
-            {allowPendulumSeek && (
+            {allowManagedSeek && (
                 <label className="playback-timeline">
                     <span className="time-label">曲线时间</span>
                     <input
                         className="timeline-slider"
                         type="range"
                         aria-label="曲线时间"
-                        min={pendulumFirst}
-                        max={pendulumLast}
+                        min={managedFirst}
+                        max={managedLast}
                         step={0.001}
                         value={currentTime}
                         onChange={e => setCurrentTime(e.currentTarget.valueAsNumber)}
@@ -262,6 +268,11 @@ export function GraphPanel() {
                     {pendulum.channels.velocity.kind === 'value'
                         ? `${Math.hypot(pendulum.channels.velocity.value.x, pendulum.channels.velocity.value.y).toFixed(2)} m/s`
                         : '—'}
+                </p>
+            )}
+            {projectile && (
+                <p className="time-label" aria-label="抛体同帧数值">
+                    x = {projectile.position.x.toFixed(2)} m · y = {projectile.position.y.toFixed(2)} m
                 </p>
             )}
             <div className="graph-container">

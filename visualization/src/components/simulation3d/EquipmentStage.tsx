@@ -24,7 +24,13 @@ import { computeAutoFraming } from './autoFraming';
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { ownsPendulumPlayback, readPendulumFrame, useSimulationStore } from '../../store/simulationStore';
+import {
+    ownsManagedPlayback,
+    ownsPendulumPlayback,
+    readPendulumFrame,
+    readProjectileFrame,
+    useSimulationStore
+} from '../../store/simulationStore';
 import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
 import { resolveStage3DBackground } from '../../utils/themeTokens';
 import {
@@ -569,7 +575,8 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
 
             // 从 ref 读取最新值（避免 effect 依赖 currentTime）
             const activePendulum = ownsPendulumPlayback(simulationResult);
-            const now = activePendulum ? useSimulationStore.getState().currentTime : currentTimeRef.current;
+            const managed = ownsManagedPlayback(simulationResult);
+            const now = managed ? useSimulationStore.getState().currentTime : currentTimeRef.current;
             const recorded = activePendulum ? useSimulationStore.getState().recordedPendulum : null;
             const params = parametersRef.current;
             const layers = visibleLayersRef.current;
@@ -581,7 +588,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                 demoTimeRef.current = isPlaying ? now : demoTimeRef.current + delta;
             }
 
-            if (simulationResult && isPlaying && !activePendulum) {
+            if (simulationResult && isPlaying && !managed) {
                 const total = getPlaybackDuration(simulationResult.trajectories);
                 const next = now + delta * playbackSpeed;
                 if (next >= total) {
@@ -611,7 +618,8 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                             // 现有 rig 接受引擎 y 向下坐标；Provider 在装配边界转回，不再从原轨道重取。
                             const pos = channels?.position;
                             const vel = channels?.velocity;
-                            const legacy = channels || recorded ? null : getFrame(simulationResult, now, i);
+                            const sample = i === 0 ? readProjectileFrame(simulationResult, now)?.sample : undefined;
+                            const legacy = channels || recorded ? null : (sample ?? getFrame(simulationResult, now, i));
                             const position =
                                 pos?.kind === 'value' ? { x: pos.value.x, y: -pos.value.y } : legacy?.position;
                             const velocity =

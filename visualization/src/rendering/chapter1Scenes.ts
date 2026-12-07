@@ -10,7 +10,7 @@
  *
  * 设计原则：纯函数 + 屏幕坐标, 零依赖 React/Zustand/CoordinateTransformer
  */
-import type { SimulationResult } from 'physics-core';
+import type { SimulationResult, TrajectoryPoint } from 'physics-core';
 import { G_ACCELERATION } from './constants';
 import { getThemeTokens } from '../utils/themeTokens';
 import { woodTexture } from './textureFactory';
@@ -432,10 +432,11 @@ export interface ProjectileBoardReadouts {
 export function projectileBoardReadouts(
     params: Record<string, number>,
     result: SimulationResult | null,
-    currentTime: number
+    currentTime: number,
+    sample?: TrajectoryPoint
 ): ProjectileBoardReadouts {
     const mv = result?.diagnostics?.maxValues as Record<string, number> | undefined;
-    const frame = getFrame(result, currentTime);
+    const frame = sample ?? getFrame(result, currentTime);
     const x = frame ? frame.position.x : 0;
     const y = frame ? frame.position.y : 0;
     const vx = frame ? frame.velocity.x : 0;
@@ -465,9 +466,9 @@ export function projectileBoardReadouts(
  *   - 最高点处画出水平速度分量 (恒定) 与竖直分量 (此处为零);
  *   - HUD 读 x / y / vx / vy, 信息条读 H_max / R / t_flight (全部来自引擎)。
  */
-export function drawProjectileScene(opts: MechanicsSceneOptions): void {
+export function drawProjectileScene(opts: MechanicsSceneOptions & { projectileSample?: TrajectoryPoint }): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
-    const read = projectileBoardReadouts(params, simulationResult, currentTime);
+    const read = projectileBoardReadouts(params, simulationResult, currentTime, opts.projectileSample);
 
     const traj = simulationResult?.trajectories?.[0] ?? [];
     // —— 视野: 包住整条轨迹 (含发射高度) ——

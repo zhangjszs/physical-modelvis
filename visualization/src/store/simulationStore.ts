@@ -1,21 +1,26 @@
 import { create } from 'zustand';
-import type { SimulationResult } from 'physics-core';
+import type { SimulationResult, TrajectoryPoint } from 'physics-core';
 import { createPendulumSession, PENDULUM_BOB } from '../scientific/pendulumProvider';
 import type { PendulumRead, PendulumSource } from '../scientific/pendulumProvider';
 import { createPhysicsPendulumSource } from '../scientific/physicsPendulumSource';
-import { createPendulumTimeline } from '../scientific/pendulumTimeline';
+import { createPlaybackTimeline } from '../scientific/playbackTimeline';
 import type { SimulationState, VisibleLayers, GraphType } from '../types/visualization';
 import { loadAllScenes, getDefaultParams } from '../scenes/sceneRegistry';
-import { getPlaybackDuration, findFrameIndex } from '../utils/frameUtils';
+import { getPlaybackDuration, findFrameIndex, getFrame, MIN_PLAYABLE_DURATION_S } from '../utils/frameUtils';
 
 // 出现回归时可用 VITE_PENDULUM_TIMELINE=off 构建退回旧播放路径。
 export const enablePendulumTimeline = import.meta.env.VITE_PENDULUM_TIMELINE !== 'off';
-const pendulumTimeline = createPendulumTimeline({
+const playbackTimeline = createPlaybackTimeline({
     nowMs: () => performance.now(),
     request: callback => requestAnimationFrame(callback),
     cancel: id => cancelAnimationFrame(id)
 });
-let pendulumResult: SimulationResult | null = null;
+export const enableProjectileTimeline = import.meta.env.VITE_PROJECTILE_TIMELINE !== 'off';
+type ManagedScene = 'simple-pendulum' | 'projectile';
+let managedRun: { scene: ManagedScene; result: SimulationResult; pendulumSourceId?: number } | null = null;
+let latestPlaybackId = 0;
+type ProjectileFrame = { readonly runId: number; readonly timeS: number; readonly sample: TrajectoryPoint };
+let sharedProjectileFrame: ProjectileFrame | null = null;
 const pendulumSession = createPendulumSession();
 type PendulumFrame = Extract<PendulumRead, { kind: 'frame' }>;
 let sharedPendulumFrame: PendulumFrame | null = null;
@@ -25,39 +30,72 @@ let beforeDemo: Pick<SimulationState, 'simulationResult' | 'parameters' | 'selec
 /** 一次采样供所有视图读取；拒绝旧渲染闭包或不同时间的请求。 */
 export function readPendulumFrame(result: SimulationResult | null, timeS: number): PendulumFrame | null {
     if (!ownsPendulumPlayback(result) || useSimulationStore.getState().currentTime !== timeS) return null;
-    const timeline = pendulumTimeline.view.getSnapshot();
+    const timeline = playbackTimeline.view.getSnapshot();
     if (!timeline || timeline.timeS !== timeS) return null;
     if (sharedPendulumFrame?.runId === timeline.runId && sharedPendulumFrame.timeS === timeS) {
         return sharedPendulumFrame;
     }
-    const read = pendulumSession.provider.read(timeline.runId, PENDULUM_BOB, timeS);
-    sharedPendulumFrame = read.kind === 'frame' ? read : null;
+    const sourceId = managedRun?.pendulumSourceId;
+    if (sourceId === undefined) return null;
+    const read = pendulumSession.provider.read(sourceId, PENDULUM_BOB, timeS);
+    sharedPendulumFrame = read.kind === 'frame' ? { ...read, runId: timeline.runId } : null;
     return sharedPendulumFrame;
 }
 
-export function ownsPendulumPlayback(result: SimulationResult | null): boolean {
+export function ownsManagedPlayback(result: SimulationResult | null): boolean {
     const state = useSimulationStore.getState();
     return (
         result !== null &&
-        result === pendulumResult &&
+        result === managedRun?.result &&
         state.simulationResult === result &&
-        state.currentScene === 'simple-pendulum' &&
+        state.currentScene === managedRun.scene &&
         state.appMode === 'scenes'
     );
 }
 
-function clearPendulumPlayback() {
-    pendulumResult = null;
+export function ownsPendulumPlayback(result: SimulationResult | null): boolean {
+    return managedRun?.scene === 'simple-pendulum' && ownsManagedPlayback(result);
+}
+
+export function readProjectileFrame(result: SimulationResult | null, timeS: number): ProjectileFrame | null {
+    if (managedRun?.scene !== 'projectile' || !ownsManagedPlayback(result)) return null;
+    const timeline = playbackTimeline.view.getSnapshot();
+    if (!timeline || timeline.timeS !== timeS || useSimulationStore.getState().currentTime !== timeS) return null;
+    if (sharedProjectileFrame?.runId === timeline.runId && sharedProjectileFrame.timeS === timeS) {
+        return sharedProjectileFrame;
+    }
+    const sample = getFrame(result, timeS);
+    // 引擎轨迹使用 y 向上；2D 板书与 3D rig 保持原有转换，不复用单摆轴向。
+    sharedProjectileFrame = sample ? { runId: timeline.runId, timeS, sample } : null;
+    return sharedProjectileFrame;
+}
+
+function clearManagedPlayback() {
+    managedRun = null;
     sharedPendulumFrame = null;
-    pendulumTimeline.clearRun();
+    sharedProjectileFrame = null;
+    playbackTimeline.clearRun();
     pendulumSession.clear();
 }
 
-function startPendulum(result: SimulationResult, source: PendulumSource, samples: readonly number[], rate: number) {
-    const runId = pendulumSession.beginRun();
-    if (!pendulumTimeline.loadRun(runId, samples) || !pendulumSession.publish(runId, source)) return false;
-    pendulumTimeline.setRate(rate);
-    pendulumResult = result;
+function startManagedPlayback(
+    scene: ManagedScene,
+    result: SimulationResult,
+    samples: readonly number[],
+    rate: number,
+    source?: PendulumSource
+) {
+    let pendulumSourceId: number | undefined;
+    if (source) {
+        pendulumSourceId = pendulumSession.beginRun();
+        if (!pendulumSession.publish(pendulumSourceId, source)) return false;
+    }
+    if (!playbackTimeline.loadRun(++latestPlaybackId, samples)) {
+        pendulumSession.clear();
+        return false;
+    }
+    playbackTimeline.setRate(rate);
+    managedRun = { scene, result, pendulumSourceId };
     return true;
 }
 
@@ -116,14 +154,14 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
 
     setAppMode: mode => {
         if (mode !== 'scenes' && get().recordedPendulum) get().leaveRecordedPendulum();
-        if (mode !== 'scenes' && ownsPendulumPlayback(get().simulationResult)) {
-            pendulumTimeline.pause();
+        if (mode !== 'scenes' && ownsManagedPlayback(get().simulationResult)) {
+            playbackTimeline.pause();
         }
         set({ appMode: mode });
     },
 
     setScene: sceneId => {
-        clearPendulumPlayback();
+        clearManagedPlayback();
         beforeDemo = null;
         const defaults = getDefaultParams(sceneId);
         set(s => ({
@@ -143,7 +181,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     setSceneWithParameters: (sceneId, parameters) => {
-        clearPendulumPlayback();
+        clearManagedPlayback();
         beforeDemo = null;
         set(s => ({
             currentScene: sceneId,
@@ -191,21 +229,32 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     setSimulationResult: result => {
         const old = get();
         if (old.recordedPendulum) return;
-        clearPendulumPlayback();
+        clearManagedPlayback();
         const source =
             enablePendulumTimeline && old.currentScene === 'simple-pendulum' && old.appMode === 'scenes'
                 ? createPhysicsPendulumSource(result)
                 : null;
+        const track = result.trajectories[0];
+        const canPlayProjectile =
+            enableProjectileTimeline &&
+            old.appMode === 'scenes' &&
+            old.currentScene === 'projectile' &&
+            result.meta?.model === 'projectile' &&
+            track &&
+            track.length > 1 &&
+            track[track.length - 1]!.t >= MIN_PLAYABLE_DURATION_S;
         if (
-            source &&
-            startPendulum(
+            track &&
+            (source || canPlayProjectile) &&
+            startManagedPlayback(
+                source ? 'simple-pendulum' : 'projectile',
                 result,
-                source,
-                result.trajectories[0]!.map(point => point.t),
-                old.playbackSpeed
+                track.map(point => point.t),
+                old.playbackSpeed,
+                source ?? undefined
             )
         ) {
-            const timeS = pendulumTimeline.view.getSnapshot()!.timeS;
+            const timeS = playbackTimeline.view.getSnapshot()!.timeS;
             set({
                 simulationResult: result,
                 currentTime: timeS,
@@ -214,7 +263,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
                 errorMessage: null,
                 experimentData: null
             });
-            if (old.isPlaying) pendulumTimeline.play();
+            if (old.isPlaying) playbackTimeline.play();
             return;
         }
         set({
@@ -243,8 +292,8 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
             parameters: old.parameters,
             selectedGraph: old.selectedGraph
         };
-        clearPendulumPlayback();
-        if (!startPendulum(demo.result, demo.source, demo.sampleTimesS, old.playbackSpeed)) {
+        clearManagedPlayback();
+        if (!startManagedPlayback('simple-pendulum', demo.result, demo.sampleTimesS, old.playbackSpeed, demo.source)) {
             beforeDemo = null;
             old.setSimulationResult(old.simulationResult);
             return false;
@@ -265,7 +314,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
         const restore = beforeDemo;
         beforeDemo = null;
         if (!restore) return;
-        clearPendulumPlayback();
+        clearManagedPlayback();
         set({
             recordedPendulum: null,
             parameters: restore.parameters,
@@ -285,8 +334,8 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     setCurrentTime: t => {
         const { simulationResult } = get();
         if (!simulationResult) return;
-        if (ownsPendulumPlayback(simulationResult)) {
-            pendulumTimeline.seek(t);
+        if (ownsManagedPlayback(simulationResult)) {
+            playbackTimeline.seek(t);
             return;
         }
         const trajectories = simulationResult.trajectories;
@@ -298,20 +347,20 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     play: () => {
-        if (ownsPendulumPlayback(get().simulationResult)) pendulumTimeline.play();
+        if (ownsManagedPlayback(get().simulationResult)) playbackTimeline.play();
         else set({ isPlaying: true });
     },
     pause: () => {
-        if (ownsPendulumPlayback(get().simulationResult)) pendulumTimeline.pause();
+        if (ownsManagedPlayback(get().simulationResult)) playbackTimeline.pause();
         else set({ isPlaying: false });
     },
 
     reset: () => {
         const { simulationResult } = get();
-        if (ownsPendulumPlayback(simulationResult)) {
-            pendulumTimeline.pause();
+        if (ownsManagedPlayback(simulationResult)) {
+            playbackTimeline.pause();
             const first = simulationResult?.trajectories[0]?.[0]?.t;
-            if (first !== undefined) pendulumTimeline.seek(first);
+            if (first !== undefined) playbackTimeline.seek(first);
             return;
         }
         set({ currentTime: 0, currentFrameIndex: 0, isPlaying: false });
@@ -320,8 +369,8 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     stepForward: () => {
         const { simulationResult, currentFrameIndex } = get();
         if (!simulationResult) return;
-        if (ownsPendulumPlayback(simulationResult)) {
-            pendulumTimeline.step(1);
+        if (ownsManagedPlayback(simulationResult)) {
+            playbackTimeline.step(1);
             return;
         }
         const points = simulationResult.trajectories[0] ?? [];
@@ -332,8 +381,8 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     stepBackward: () => {
         const { simulationResult, currentFrameIndex } = get();
         if (!simulationResult) return;
-        if (ownsPendulumPlayback(simulationResult)) {
-            pendulumTimeline.step(-1);
+        if (ownsManagedPlayback(simulationResult)) {
+            playbackTimeline.step(-1);
             return;
         }
         const points = simulationResult.trajectories[0] ?? [];
@@ -342,7 +391,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     setPlaybackSpeed: speed => {
-        if (ownsPendulumPlayback(get().simulationResult)) pendulumTimeline.setRate(speed);
+        if (ownsManagedPlayback(get().simulationResult)) playbackTimeline.setRate(speed);
         else set({ playbackSpeed: speed });
     },
 
@@ -375,13 +424,14 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     setCompareResults: entries => set({ compareResults: entries })
 }));
 
-// 只镜像当前单摆 run，旧动画回调和其他场景不能成为新的时间写入者。
-pendulumTimeline.view.subscribe(() => {
-    const frame = pendulumTimeline.view.getSnapshot();
-    if (!frame || !pendulumResult || !ownsPendulumPlayback(pendulumResult)) return;
+// 只镜像当前 run，旧动画回调和其他场景不能成为新的时间写入者。
+playbackTimeline.view.subscribe(() => {
+    const frame = playbackTimeline.view.getSnapshot();
+    const result = managedRun?.result;
+    if (!frame || !result || !ownsManagedPlayback(result)) return;
     useSimulationStore.setState({
         currentTime: frame.timeS,
-        currentFrameIndex: findFrameIndex(pendulumResult.trajectories, frame.timeS),
+        currentFrameIndex: findFrameIndex(result.trajectories, frame.timeS),
         isPlaying: frame.playing,
         playbackSpeed: frame.rate
     });

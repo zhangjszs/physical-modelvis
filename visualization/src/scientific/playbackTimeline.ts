@@ -14,7 +14,7 @@ export interface TimelineSnapshot {
 }
 
 /** 装配层拥有控制权；所有显示组件仅通过 view 读取同一份快照。 */
-export function createPendulumTimeline(clock: TimelineClock) {
+export function createPlaybackTimeline(clock: TimelineClock) {
     let current: TimelineSnapshot | null = null;
     let samples: readonly number[] = [];
     let sequence = 0;

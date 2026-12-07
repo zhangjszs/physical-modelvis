@@ -1,5 +1,11 @@
 import { useRef, useEffect, useCallback } from 'react';
-import { ownsPendulumPlayback, readPendulumFrame, useSimulationStore } from '../../store/simulationStore';
+import {
+    ownsManagedPlayback,
+    ownsPendulumPlayback,
+    readPendulumFrame,
+    readProjectileFrame,
+    useSimulationStore
+} from '../../store/simulationStore';
 import { CoordinateTransformer } from '../../rendering/CoordinateTransformer';
 import { CanvasRenderer } from '../../rendering/CanvasRenderer';
 import { setupHiDPICanvas } from '../../rendering/dpr';
@@ -686,7 +692,9 @@ export function SimulationCanvas() {
 
         // 从 ref 读最新时间 — 保证 rAF loop 每帧拿到最新值, 无需把 currentTime 放进 deps
         const activePendulum = currentScene === 'simple-pendulum' && ownsPendulumPlayback(simulationResult);
-        const currentTime = activePendulum ? useSimulationStore.getState().currentTime : currentTimeRef.current;
+        const currentTime = ownsManagedPlayback(simulationResult)
+            ? useSimulationStore.getState().currentTime
+            : currentTimeRef.current;
         const pendulumFrame = activePendulum ? readPendulumFrame(simulationResult, currentTime) : null;
         const recordedTitle = activePendulum ? useSimulationStore.getState().recordedPendulum?.title : undefined;
 
@@ -739,7 +747,11 @@ export function SimulationCanvas() {
                 isDark,
                 params: parameters,
                 simulationResult,
-                currentTime
+                currentTime,
+                projectileSample:
+                    currentScene === 'projectile'
+                        ? readProjectileFrame(simulationResult, currentTime)?.sample
+                        : undefined
             };
             switch (currentScene) {
                 case 'hooke-law':
@@ -1442,7 +1454,7 @@ export function SimulationCanvas() {
             if (
                 isPlayingRef.current &&
                 simulationResultRef.current &&
-                !ownsPendulumPlayback(simulationResultRef.current)
+                !ownsManagedPlayback(simulationResultRef.current)
             ) {
                 const trajectories = simulationResultRef.current.trajectories;
                 const totalDuration = getPlaybackDuration(trajectories);
