@@ -61,9 +61,10 @@ describe('独立单摆 CSV', () => {
         }
     });
 
-    it('rejects wrong units, duplicate time, and non-finite fields', () => {
+    it('rejects wrong units, duplicate or descending time, and non-finite fields', () => {
         expect(() => parseRecordedPendulum('time_ms,x_m,y_m\n0,0,0\n1,0,0', meta)).toThrow('time_s');
         expect(() => parseRecordedPendulum('time_s,x_m,y_m\n0,0,0\n0,0,0', meta)).toThrow('sample time');
+        expect(() => parseRecordedPendulum('time_s,x_m,y_m\n1,0,0\n0,0,0', meta)).toThrow('sample time');
         expect(() => parseRecordedPendulum('time_s,x_m,y_m\n0,0,0\n1,Infinity,0', meta)).toThrow('number');
     });
 

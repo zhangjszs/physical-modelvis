@@ -39,35 +39,38 @@ describe('PhotoelectricModel', () => {
         expect(nu0).toBeCloseTo(555, -1); // 误差 ±10
     });
 
-    it('ν < ν₀ 时无光电子 (U_c-ν 曲线在极限频率以上才有值)', () => {
-        const r = model.solve(makeProblem({ workFunction: 2.5, freqMinTHz: 100, freqMaxTHz: 500 }));
-        // ν_max = 500 THz, ν₀ ≈ 605 THz → 全为亚阈值, 应该无数据点或全部都是过滤后
-        const chart = r.charts.x_t!;
-        // chart 的点应该全部满足 ν ≥ ν₀; 若 ν₀ > freqMaxTHz，则曲线应为空
-        const nu0 = r.diagnostics.maxValues.thresholdFrequency_THz;
-        if (nu0 > 500) {
-            expect(chart.points.length).toBe(0);
-        } else {
-            // 所有点的 x (THz) 应该 ≥ nu0
-            chart.points.forEach(p => {
-                expect(p.x).toBeGreaterThanOrEqual(nu0 - 0.01);
-            });
-        }
+    // SI 定义值独立于求解器和诊断输出；THz × h/e 得到 V。
+    const voltsPerTHz = (6.62607015e-34 / 1.602176634e-19) * 1e12;
+
+    it('低于极限频率时，两条曲线缺值，而不是把截止电压写成 0', () => {
+        const workFunction = 2.5;
+        const expectedThreshold = workFunction / voltsPerTHz;
+        expect(expectedThreshold).toBeGreaterThan(500);
+        const r = model.solve(makeProblem({ workFunction, freqMinTHz: 100, freqMaxTHz: 500 }));
+        expect(r.diagnostics.maxValues.thresholdFrequency_THz).toBeCloseTo(expectedThreshold, 6);
+        expect(r.charts.x_t).toMatchObject({ xUnit: 'THz', yUnit: 'V', points: [] });
+        expect(r.charts.y_t).toMatchObject({ xUnit: 'THz', yUnit: 'eV', points: [] });
     });
 
-    it('截止电压线性：斜率 = h/e (≈ 4.14×10⁻¹⁵ V·s)', () => {
-        const r = model.solve(makeProblem({ workFunction: 2.0, freqMinTHz: 500, freqMaxTHz: 1500 }));
-        const chart = r.charts.x_t!;
-        // 计算斜率 ΔU_c / Δν
-        if (chart.points.length >= 10) {
-            const p1 = chart.points[1]!,
-                p2 = chart.points[chart.points.length - 2]!;
-            const dUc = p2.y - p1.y;
-            const dNu = (p2.x - p1.x) * 1e12; // THz → Hz
-            const slope = dUc / dNu;
-            // h/e = 6.626e-34 / 1.602e-19 ≈ 4.136e-15
-            expect(slope).toBeCloseTo(4.14e-15, 16);
+    it('超过极限频率时，截止电压与初动能各有读数，且满足 e·U_c = E_k', () => {
+        const workFunction = 2;
+        const min = 500;
+        const max = 1500;
+        const r = model.solve(makeProblem({ workFunction, freqMinTHz: min, freqMaxTHz: max }));
+        const voltage = r.charts.x_t!.points;
+        const energy = r.charts.y_t!.points;
+        expect(voltage).toHaveLength(201);
+        expect(energy).toHaveLength(voltage.length);
+        for (const [i, sample] of voltage.entries()) {
+            const freq = min + (i * (max - min)) / 200;
+            const expected = voltsPerTHz * freq - workFunction;
+            expect(sample.x).toBe(freq);
+            expect(sample.y).toBeGreaterThan(0);
+            expect(sample.y).toBeCloseTo(expected, 4);
+            expect(energy[i]).toEqual(sample);
         }
+        const slope = (voltage.at(-1)!.y - voltage[0]!.y) / (max - min);
+        expect(slope).toBeCloseTo(voltsPerTHz, 6);
     });
 
     it('逸出功越大, 极限频率越高 (正相关)', () => {
