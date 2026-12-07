@@ -1,9 +1,10 @@
 import { create } from 'zustand';
 import type { SimulationResult, TrajectoryPoint } from 'physics-core';
 import { createPendulumSession, PENDULUM_BOB } from '../scientific/pendulumProvider';
-import type { PendulumRead, PendulumSource } from '../scientific/pendulumProvider';
+import type { PendulumChannels, PendulumSource } from '../scientific/pendulumProvider';
 import { createPhysicsPendulumSource } from '../scientific/physicsPendulumSource';
 import { createPlaybackTimeline } from '../scientific/playbackTimeline';
+import { createCurrentFrameReader } from '../scientific/currentFrameReader';
 import type { SimulationState, VisibleLayers, GraphType } from '../types/visualization';
 import { loadAllScenes, getDefaultParams } from '../scenes/sceneRegistry';
 import { getPlaybackDuration, findFrameIndex, getFrame, MIN_PLAYABLE_DURATION_S } from '../utils/frameUtils';
@@ -17,29 +18,37 @@ const playbackTimeline = createPlaybackTimeline({
 });
 export const enableProjectileTimeline = import.meta.env.VITE_PROJECTILE_TIMELINE !== 'off';
 type ManagedScene = 'simple-pendulum' | 'projectile';
-let managedRun: { scene: ManagedScene; result: SimulationResult; pendulumSourceId?: number } | null = null;
+let managedRun: { scene: ManagedScene; result: SimulationResult } | null = null;
 let latestPlaybackId = 0;
-type ProjectileFrame = { readonly runId: number; readonly timeS: number; readonly sample: TrajectoryPoint };
-let sharedProjectileFrame: ProjectileFrame | null = null;
+type FramePayload =
+    | {
+          readonly scene: 'simple-pendulum';
+          readonly kind: 'frame';
+          readonly runId: number;
+          readonly timeS: number;
+          readonly channels: PendulumChannels;
+      }
+    | {
+          readonly scene: 'projectile';
+          readonly runId: number;
+          readonly timeS: number;
+          readonly sample: TrajectoryPoint;
+      };
+const currentFrame = createCurrentFrameReader<SimulationResult, FramePayload>();
 const pendulumSession = createPendulumSession();
-type PendulumFrame = Extract<PendulumRead, { kind: 'frame' }>;
-let sharedPendulumFrame: PendulumFrame | null = null;
 let beforeDemo: Pick<SimulationState, 'simulationResult' | 'parameters' | 'selectedGraph' | 'currentTime'> | null =
     null;
 
-/** 一次采样供所有视图读取；拒绝旧渲染闭包或不同时间的请求。 */
-export function readPendulumFrame(result: SimulationResult | null, timeS: number): PendulumFrame | null {
-    if (!ownsPendulumPlayback(result) || useSimulationStore.getState().currentTime !== timeS) return null;
-    const timeline = playbackTimeline.view.getSnapshot();
-    if (!timeline || timeline.timeS !== timeS) return null;
-    if (sharedPendulumFrame?.runId === timeline.runId && sharedPendulumFrame.timeS === timeS) {
-        return sharedPendulumFrame;
-    }
-    const sourceId = managedRun?.pendulumSourceId;
-    if (sourceId === undefined) return null;
-    const read = pendulumSession.provider.read(sourceId, PENDULUM_BOB, timeS);
-    sharedPendulumFrame = read.kind === 'frame' ? { ...read, runId: timeline.runId } : null;
-    return sharedPendulumFrame;
+function readManagedFrame(scene: ManagedScene, result: SimulationResult | null, timeS: number) {
+    if (!result || managedRun?.scene !== scene || !ownsManagedPlayback(result)) return null;
+    if (useSimulationStore.getState().currentTime !== timeS) return null;
+    const cursor = playbackTimeline.view.getSnapshot();
+    return cursor ? currentFrame.read(result, cursor, timeS) : null;
+}
+
+export function readPendulumFrame(result: SimulationResult | null, timeS: number) {
+    const frame = readManagedFrame('simple-pendulum', result, timeS);
+    return frame?.scene === 'simple-pendulum' ? frame : null;
 }
 
 export function ownsManagedPlayback(result: SimulationResult | null): boolean {
@@ -57,23 +66,14 @@ export function ownsPendulumPlayback(result: SimulationResult | null): boolean {
     return managedRun?.scene === 'simple-pendulum' && ownsManagedPlayback(result);
 }
 
-export function readProjectileFrame(result: SimulationResult | null, timeS: number): ProjectileFrame | null {
-    if (managedRun?.scene !== 'projectile' || !ownsManagedPlayback(result)) return null;
-    const timeline = playbackTimeline.view.getSnapshot();
-    if (!timeline || timeline.timeS !== timeS || useSimulationStore.getState().currentTime !== timeS) return null;
-    if (sharedProjectileFrame?.runId === timeline.runId && sharedProjectileFrame.timeS === timeS) {
-        return sharedProjectileFrame;
-    }
-    const sample = getFrame(result, timeS);
-    // 引擎轨迹使用 y 向上；2D 板书与 3D rig 保持原有转换，不复用单摆轴向。
-    sharedProjectileFrame = sample ? { runId: timeline.runId, timeS, sample } : null;
-    return sharedProjectileFrame;
+export function readProjectileFrame(result: SimulationResult | null, timeS: number) {
+    const frame = readManagedFrame('projectile', result, timeS);
+    return frame?.scene === 'projectile' ? frame : null;
 }
 
 function clearManagedPlayback() {
     managedRun = null;
-    sharedPendulumFrame = null;
-    sharedProjectileFrame = null;
+    currentFrame.clear();
     playbackTimeline.clearRun();
     pendulumSession.clear();
 }
@@ -90,12 +90,24 @@ function startManagedPlayback(
         pendulumSourceId = pendulumSession.beginRun();
         if (!pendulumSession.publish(pendulumSourceId, source)) return false;
     }
-    if (!playbackTimeline.loadRun(++latestPlaybackId, samples)) {
+    const runId = ++latestPlaybackId;
+    if (!playbackTimeline.loadRun(runId, samples)) {
         pendulumSession.clear();
         return false;
     }
     playbackTimeline.setRate(rate);
-    managedRun = { scene, result, pendulumSourceId };
+    const sourceId = pendulumSourceId;
+    currentFrame.bind(runId, result, timeS => {
+        if (scene === 'simple-pendulum') {
+            if (sourceId === undefined) return null;
+            const read = pendulumSession.provider.read(sourceId, PENDULUM_BOB, timeS);
+            return read.kind === 'frame' ? { ...read, scene, runId } : null;
+        }
+        // 引擎轨迹使用 y 向上，不套用单摆坐标转换。
+        const sample = getFrame(result, timeS);
+        return sample ? { scene, runId, timeS, sample } : null;
+    });
+    managedRun = { scene, result };
     return true;
 }
 
