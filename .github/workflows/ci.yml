@@ -184,6 +184,11 @@ jobs:
         env:
           BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
 
+      - name: 科学图形跨场景同帧回归
+        run: node scripts/verify-scientific-playback-smoke.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+
       - name: 输出 preview 服务日志（仅失败时）
         if: failure()
         run: tail -60 /tmp/vite-preview.log || true
