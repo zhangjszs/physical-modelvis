@@ -13,7 +13,7 @@
 | `verify-3d-smoke.cjs` | Playwright | **3D 实验仪器冒烟**：测试 14 个代表性 3D/2D 场景双轮切换与 Rig 渲染稳定性 | 需本地 Dev Server 运行中 |
 | `verify-e1-render-smoke.cjs` | Playwright | **基础 2D 渲染冒烟**：验证抛体、自由落体、机械波、分子扩散、布朗运动真实绘制 | 需本地 Dev Server 运行中 |
 | `verify-guidance-smoke.cjs` | Playwright | **课堂引导系统冒烟**：验证引导面板步进、回退、关闭及场景重定向 | 需本地 Dev Server 运行中 |
-| `verify-scientific-playback-smoke.cjs` | Playwright | **科学图形同帧回归**：平抛数值及切视图、单摆 CSV 缺测与恢复原仿真 | CI 使用生产构建预览；本地指定 `BASE_URL` |
+| `verify-scientific-playback-smoke.cjs` | Playwright | **科学图形同帧回归**：平抛数值及切视图、单摆 CSV 缺测、W15 暗亮同帧与 200% 等效视口（720×450 CSS、DPR 2） | CI 使用生产构建预览；本地指定 `BASE_URL` |
 | `verify-composition-field-playback.cjs` | Playwright | **组合场回放诊断**：观察场线几何与轨迹替换；校验拖游标、环视、拖放与松手 | `BASE_URL` 和 `DIST_DIR` 指向同一份本地生产构建 |
 | `verify-ocr-mount.cjs` | Playwright | **OCR 拍照解题挂载冒烟**：验证入口按钮、弹窗打开、识别状态流转与关闭 | 需本地 Dev Server 运行中 |
 | `verify-3d-scene-switching.js` | 浏览器控制台 | **全量场景切换测试**：零依赖脚本，在浏览器 DevTools 控制台直接执行，全自动化遍历 123 个场景 | 浏览器控制台直接执行 |
@@ -54,6 +54,10 @@ npm run count:sync     # 实跑并回写文档三处标记行
 ### 3. Playwright 自动化冒烟测试
 
 冒烟测试通过无头浏览器模拟真实用户操作，检测 Canvas/Three.js 渲染上下文是否出现未捕获异常。
+
+**W15 单摆生产复演。** 用 `npm run build:viz` 后启动 `npm run -w visualization preview`，再运行 `BASE_URL=http://localhost:4173/ node scripts/verify-scientific-playback-smoke.cjs`；若构建使用子路径，`BASE_URL` 也须带同一子路径。W15 段用 720×450 CSS 视口、DPR 2 模拟 1440×900 在 200% 缩放下的可用空间，不等同于真机或浏览器菜单缩放。输出暗/亮读数、主读数与控件矩形、交集面积和实际 DPR。
+
+修前 `d53ffef` 的同尺寸复现中，读数面板底边为 432 px，压进顶部为 386 px 的播放条；打开数据后舞台仅剩 3 px。探针还检查面板在舞台和工作区的裁切边界，避免只核对视口而漏报。
 
 **运行步骤：**
 1. 先在一个终端启动前端服务：

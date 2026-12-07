@@ -94,6 +94,146 @@ async function runPendulum(page, bar) {
     console.log('单摆：换源、缺测、恢复有效样本、退出恢复原运行通过。');
 }
 
+/** 1440×900 @ 200% 的等效 CSS 空间；不是浏览器菜单缩放或真机试验。 */
+async function runPendulumZoom(browser) {
+    const page = await browser.newPage({ viewport: { width: 720, height: 450 }, deviceScaleFactor: 2 });
+    try {
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+        await page.getByRole('button', { name: '实验目录', exact: true }).click();
+        await page.getByLabel('搜索实验').last().fill('单摆');
+        await page.locator('.directory-scene').filter({ hasText: '单摆 (简谐运动)' }).last().click();
+        await page.getByRole('button', { name: /3D 器材/ }).click();
+
+        const hud = page.getByRole('group', { name: '3D 单摆读数' });
+        await hud.waitFor();
+        const measure = () =>
+            page.evaluate(() => {
+                const rect = selector => {
+                    const el = document.querySelector(selector);
+                    if (!el) return null;
+                    const { left, top, right, bottom } = el.getBoundingClientRect();
+                    return { left, top, right, bottom };
+                };
+                return {
+                    viewport: { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight },
+                    dpr: window.devicePixelRatio,
+                    hud: rect('[aria-label="3D 单摆读数"]'),
+                    stage: rect('.stage-viewport'),
+                    workbench: rect('.classroom-stage'),
+                    cursor: rect('[aria-label="曲线时间"]'),
+                    chartScroller: rect('.classroom-data-drawer'),
+                    blockers: ['.playback-controls', '.classroom-top-bar', '.stage-toolbar', '.view-preset-bar'].map(
+                        selector => ({ selector, rect: rect(selector) })
+                    )
+                };
+            });
+        const contains = (outer, inner) =>
+            inner.left >= outer.left &&
+            inner.top >= outer.top &&
+            inner.right <= outer.right &&
+            inner.bottom <= outer.bottom;
+        const intersection = (a, b) =>
+            Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+            Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        const verifyBoxes = boxes => {
+            assert.equal(boxes.viewport.right, 720);
+            assert.equal(boxes.viewport.bottom, 450);
+            assert.equal(boxes.dpr, 2);
+            assert.ok(
+                boxes.hud && boxes.stage && boxes.hud.right > boxes.hud.left && boxes.hud.bottom > boxes.hud.top,
+                JSON.stringify(boxes)
+            );
+            assert.ok(contains(boxes.viewport, boxes.hud), `读数面板超出视口：${JSON.stringify(boxes)}`);
+            assert.ok(contains(boxes.workbench, boxes.hud), `读数面板被工作区裁切：${JSON.stringify(boxes)}`);
+            assert.ok(contains(boxes.stage, boxes.hud), `读数面板被舞台裁切：${JSON.stringify(boxes)}`);
+            const overlaps = Object.fromEntries(
+                boxes.blockers.map(({ selector, rect }) => {
+                    assert.ok(rect, `缺少布局基准 ${selector}`);
+                    return [selector, intersection(boxes.hud, rect)];
+                })
+            );
+            assert.ok(
+                Object.values(overlaps).every(area => area === 0),
+                `读数面板被控件遮挡：${JSON.stringify({ boxes, overlaps })}`
+            );
+            return overlaps;
+        };
+        const initial = await measure();
+        console.log('W15 初始布局', JSON.stringify({ ...initial, overlaps: verifyBoxes(initial) }));
+
+        await page.getByRole('button', { name: '数据/图像', exact: true }).click();
+        const cursor = page.getByRole('slider', { name: '曲线时间' });
+        const graph = page.getByLabel('单摆同帧数值');
+        const bar = page.locator('.playback-controls input[type=range]');
+        for (const [theme, time] of [
+            ['dark', '1.371'],
+            ['light', '0.731']
+        ]) {
+            if (theme === 'light') await page.getByRole('button', { name: /浅色/ }).click();
+            await page.locator(`.app.${theme}`).waitFor();
+            await cursor.scrollIntoViewIfNeeded();
+            await cursor.fill(time);
+            await graph.waitFor();
+            const values = (hudText, graphText) => {
+                const h = hudText?.match(/摆长\s+(\d+\.\d{2})\s*m.*摆角\s+(-?\d+\.\d)°.*速度\s+(\d+\.\d{2})\s*m\/s/s);
+                const g = graphText?.match(/θ\s*=\s*(-?\d+\.\d{2})°.*v\s*=\s*(\d+\.\d{2})\s*m\/s/s);
+                return h && g
+                    ? {
+                          length: Number(h[1]),
+                          hudAngle: Number(h[2]),
+                          hudSpeed: Number(h[3]),
+                          chartAngle: Number(g[1]),
+                          chartSpeed: Number(g[2])
+                      }
+                    : null;
+            };
+            // 以图表的两位小数对照 HUD 一位小数，容差包括两端各自的显示舍入。
+            const agrees = v => v && Math.abs(v.hudAngle - v.chartAngle) <= 0.05501 && v.hudSpeed === v.chartSpeed;
+            const before = values(await hud.textContent(), await graph.textContent());
+            let numbers = before;
+            for (let frame = 0; frame < 40 && !agrees(numbers); frame++) {
+                await page.evaluate(() => new Promise(resolve => window.requestAnimationFrame(resolve)));
+                numbers = values(await hud.textContent(), await graph.textContent());
+            }
+            assert.ok(agrees(numbers), `图表与 HUD 读数不一致：${JSON.stringify({ theme, time, numbers })}`);
+            assert.equal(numbers.length, 1);
+            assert.ok(numbers.hudSpeed > 0, '非样本时刻读数不得回退到静止值');
+            assert.equal(await bar.inputValue(), time);
+            await page.getByTitle('播放', { exact: true }).waitFor();
+            assert.doesNotMatch(`${await hud.textContent()} ${await graph.textContent()}`, /NaN|undefined/);
+            assert.ok(await cursor.isVisible());
+            assert.equal(
+                await page.locator('.equipment-error:visible, .error-banner:visible, [role=alert]:visible').count(),
+                0
+            );
+            const boxes = await measure();
+            assert.ok(
+                boxes.cursor &&
+                    boxes.chartScroller &&
+                    contains(boxes.viewport, boxes.cursor) &&
+                    contains(boxes.chartScroller, boxes.cursor),
+                `图表游标被裁切：${JSON.stringify(boxes)}`
+            );
+            const overlaps = verifyBoxes(boxes);
+            const digest = async () => [
+                await cursor.inputValue(),
+                await bar.inputValue(),
+                await hud.textContent(),
+                await graph.textContent()
+            ];
+            const stable = await digest();
+            await page.waitForTimeout(250);
+            assert.deepEqual(await digest(), stable, '暂停时读数或时间自行变化');
+            console.log('W15 同帧布局', JSON.stringify({ theme, time, numbers, ...boxes, overlaps }));
+        }
+        assert.deepEqual(errors, [], 'W15 浏览器存在未捕获异常');
+    } finally {
+        await page.close();
+    }
+}
+
 async function main() {
     const browser = await chromium.launch({
         channel: CHANNEL,
@@ -121,6 +261,8 @@ async function main() {
         await runProjectile(page, bar);
         await runPendulum(page, bar);
         assert.deepEqual(errors, [], '浏览器存在未捕获异常');
+        await page.close();
+        await runPendulumZoom(browser);
     } finally {
         await browser.close();
     }

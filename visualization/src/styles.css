@@ -2551,6 +2551,21 @@ body {
         border-top: 1px solid var(--glass-border);
     }
 }
+/* 短视口的 3D 单摆保留完整舞台；数据展开时滚动工作区，不让舞台缩到 HUD 以下。 */
+@media (max-width: 820px) and (max-height: 520px) {
+    .classroom-stage:has(> .stage-viewport .pendulum-stage-readout) {
+        overflow-y: auto;
+    }
+    .stage-viewport:has(.pendulum-stage-readout) {
+        flex: 1 0 192px;
+    }
+    .projectile-3d-stage:has(.pendulum-stage-readout) {
+        min-height: 0;
+    }
+    .classroom-stage:has(> .stage-viewport .pendulum-stage-readout) > .classroom-data-drawer-wrapper {
+        flex-shrink: 0;
+    }
+}
 .stage-caption em {
     color: var(--text3);
     font-size: 12px;
