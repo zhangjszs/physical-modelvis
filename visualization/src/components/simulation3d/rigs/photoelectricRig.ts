@@ -22,6 +22,7 @@
  *       默认球/轨迹线/投影线会在光电管下方留一条无意义的竖线;
  *     - 显式 `framing` —— 旧版依赖轨迹包围盒自动取景, 装置在画面里过小。
  */
+import { localOutlineRecipe, MATERIAL_RECIPES } from '../materialRecipes';
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
 import { getChart, PHYSICS_CONSTANTS } from 'physics-core';
@@ -213,7 +214,7 @@ function framingFor(): SceneFraming {
 function discoverOutline(part: THREE.Mesh, name: string): THREE.LineSegments {
     const outline = new THREE.LineSegments(
         new THREE.EdgesGeometry(part.geometry, 24),
-        new THREE.LineBasicMaterial({ color: 0xfacc15, depthTest: false, depthWrite: false })
+        new THREE.LineBasicMaterial(localOutlineRecipe())
     );
     outline.name = name;
     outline.visible = false;
@@ -351,7 +352,7 @@ export const photoelectricRig: SceneRig = {
         const animationTime = ctx.displayAnimation?.seconds ?? time;
         const reveal = ctx.displayAnimation?.reveal ?? 0;
         h.tubeHandles.bulb.position.z = reveal * 0.22;
-        h.tubeHandles.bulb.material.opacity = 0.22 - reveal * 0.18;
+        h.tubeHandles.bulb.material.opacity = MATERIAL_RECIPES.glass.opacity - reveal * 0.18;
         h.cathodeOutline.visible = photoelectricPart === 'cathode';
         h.anodeOutline.visible = photoelectricPart === 'anode';
         const read = photoelectricRigReadouts(result, params, time);

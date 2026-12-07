@@ -3,14 +3,15 @@
  * 适用于光电效应、测量普朗克常量、截止电压与饱和电流实验
  */
 import * as THREE from 'three';
+import { MATERIAL_RECIPES, surfaceRecipe } from '../materialRecipes';
 import { makeBox, makeCylinder, makeTextSprite } from '../primitives';
 
 export interface PhototubeHandles {
     group: THREE.Group;
     lightBeam: THREE.Line;
     bulb: THREE.Mesh<THREE.SphereGeometry, THREE.MeshPhysicalMaterial>;
-    cathodePlate: THREE.Mesh;
-    anodeRing: THREE.Mesh;
+    cathodePlate: THREE.Mesh<THREE.CylinderGeometry, THREE.MeshStandardMaterial>;
+    anodeRing: THREE.Mesh<THREE.TorusGeometry, THREE.MeshStandardMaterial>;
     readoutLabel: THREE.Sprite;
 }
 
@@ -41,32 +42,27 @@ export function createPhototube(centerY = 1.3): { group: THREE.Group; handles: P
 
     // 3. 真空光电管泡体 (高透球形玻璃泡)
     const bulbMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe0f2fe,
-        transparent: true,
-        opacity: 0.22,
-        roughness: 0.12,
-        transmission: 0,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-        ior: 1.48
+        ...MATERIAL_RECIPES.glass,
+        side: THREE.DoubleSide
     });
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.42, 48, 48), bulbMat);
     bulb.name = 'photoelectric-glass-envelope';
+    // Transparent shell blends after translucent interior without writing to their depth.
+    bulb.renderOrder = 1;
     bulb.castShadow = true;
     bulb.position.set(0.1, centerY, 0);
     group.add(bulb);
 
     // 管座
-    const socket = makeCylinder(0.18, 0.22, 0x0f172a, 0.5, 0.2);
+    const plastic = MATERIAL_RECIPES.plastic;
+    const socket = makeCylinder(0.18, 0.22, plastic.color, plastic.metalness, plastic.roughness);
     socket.position.set(0.1, centerY - 0.42, 0);
     group.add(socket);
 
     // 阴极光电发射板 K (半圆柱金属板，受光照)
     const cathodeGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.36, 32, 1, true, 0, Math.PI);
     const cathodeMat = new THREE.MeshStandardMaterial({
-        color: 0xd97706, // 碱金属镀层质感 (铯/钠)
-        metalness: 0.8,
-        roughness: 0.25,
+        ...surfaceRecipe('metal', { color: 0xd97706, metalness: 0.8, roughness: 0.25 }),
         side: THREE.DoubleSide
     });
     const cathodePlate = new THREE.Mesh(cathodeGeo, cathodeMat);
@@ -77,7 +73,7 @@ export function createPhototube(centerY = 1.3): { group: THREE.Group; handles: P
 
     // 阳极收集环 A (细金属丝圆环)
     const ringGeo = new THREE.TorusGeometry(0.12, 0.008, 16, 48);
-    const ringMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.2 });
+    const ringMat = new THREE.MeshStandardMaterial(surfaceRecipe('metal'));
     const anodeRing = new THREE.Mesh(ringGeo, ringMat);
     anodeRing.rotation.y = Math.PI / 2;
     anodeRing.position.set(-0.05, centerY, 0);
