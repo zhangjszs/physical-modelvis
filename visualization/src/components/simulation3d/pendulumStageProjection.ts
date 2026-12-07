@@ -1,3 +1,5 @@
+import { SCIENTIFIC_VELOCITY_SCALE } from '../../scientific/quantitySemantics';
+
 /** Converts a clipped normalized device coordinate to CSS pixels in the stage, not the WebGL buffer. */
 export function pendulumStagePoint(
     ndc: { x: number; y: number; z: number },
@@ -17,8 +19,8 @@ export function pendulumStagePoint(
     return { x: ((ndc.x + 1) * width) / 2, y: ((1 - ndc.y) * height) / 2 };
 }
 
-export const PENDULUM_VELOCITY_PX_PER_MPS = 32;
-export const PENDULUM_VELOCITY_MAX_PX = 72;
+export const PENDULUM_VELOCITY_PX_PER_MPS = SCIENTIFIC_VELOCITY_SCALE.pixelsPerMps;
+export const PENDULUM_VELOCITY_MAX_PX = SCIENTIFIC_VELOCITY_SCALE.maxPixels;
 
 /** The arrows show projected direction and physical speed, not displacement over a time step. */
 export function pendulumVelocityArrow(

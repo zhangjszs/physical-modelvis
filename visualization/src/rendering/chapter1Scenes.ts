@@ -1,3 +1,9 @@
+import {
+    QUANTITY_SEMANTICS,
+    quantityColor,
+    quantityLegend,
+    SCIENTIFIC_VELOCITY_SCALE
+} from '../scientific/quantitySemantics';
 /**
  * 力学场景渲染模块 — 第一章 运动的描述 / 第二章 匀变速直线运动
  *
@@ -575,19 +581,33 @@ export function drawProjectileScene(opts: MechanicsSceneOptions & { projectileSa
     ctx.arc(bx, by, 13, 0, Math.PI * 2);
     ctx.fill();
 
-    // —— 速度分解 (水平分量恒定 / 竖直分量随时间变) ——
-    // 两分量共用同一比例尺, 合成矢量长度固定 → 箭头不会随速度大小暴涨出画面
-    const vMag = Math.max(1e-6, Math.hypot(read.vx, read.vy));
-    const vScale = 90 / vMag;
-    drawArrow(ctx, bx, by - 26, bx + read.vx * vScale, by - 26, GREEN, 'vx');
-    drawArrow(ctx, bx, by - 26, bx, by - 26 - read.vy * vScale, RED, 'vy');
+    const sample = opts.projectileSample ?? getFrame(simulationResult, currentTime);
+    const v = QUANTITY_SEMANTICS.velocity;
+    const { pixelsPerMps, maxPixels } = SCIENTIFIC_VELOCITY_SCALE;
+    if (sample) {
+        const vScale = Math.min(pixelsPerMps, maxPixels / Math.max(Number.EPSILON, read.v));
+        const color = quantityColor('velocity', isDark);
+        drawArrow(ctx, bx, by - 26, bx + read.vx * vScale, by - 26, color, 'vₓ', { dash: v.dash });
+        drawArrow(ctx, bx, by - 26, bx, by - 26 - read.vy * vScale, color, 'vᵧ', { dash: v.dash });
+        if (sample.acceleration) {
+            const { x, y } = sample.acceleration;
+            const a = QUANTITY_SEMANTICS.acceleration;
+            drawArrow(ctx, bx, by, bx + x * 4, by - y * 4, quantityColor('acceleration', isDark), a.symbol, {
+                dash: a.dash
+            });
+        }
+    }
 
     drawHud(ctx, isDark, [
         { label: 't', value: `${currentTime.toFixed(2)} s` },
         { label: 'x', value: `${read.x.toFixed(2)} m` },
         { label: 'y', value: `${read.y.toFixed(2)} m` },
-        { label: 'vx', value: `${read.vx.toFixed(2)} m/s` },
-        { label: 'vy', value: `${read.vy.toFixed(2)} m/s` }
+        {
+            label: quantityLegend('velocity'),
+            value: sample ? `${read.vx.toFixed(2)}, ${read.vy.toFixed(2)} ${v.unit}` : '—'
+        },
+        { label: '速度比例', value: `${pixelsPerMps} px/(m/s) · ≤${maxPixels} px` },
+        ...(sample?.acceleration ? [{ label: quantityLegend('acceleration'), value: '4 px/(m/s²)' }] : [])
     ]);
     drawInfoBar(
         ctx,

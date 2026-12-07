@@ -1,3 +1,4 @@
+import { QUANTITY_SEMANTICS, quantityCssColor, quantityLegend } from '../../scientific/quantitySemantics';
 /**
  * EquipmentStage — 通用 3D 实验舞台
  *
@@ -231,6 +232,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     const visibleLayers = useSimulationStore(s => s.visibleLayers);
     const simulationResult = useSimulationStore(s => s.simulationResult);
     const recording = useSimulationStore(s => s.recordedPendulum);
+    const showProjectileVelocity = useSimulationStore(s => s.currentScene) === 'projectile';
     const showPendulumReadout = ownsPendulumPlayback(simulationResult);
     // 只读 UI 和器材用已经发布的摆长；参数滑块防抖期间不能混用新摆长与旧摆球。
     const pendulumLength = useMemo(() => {
@@ -755,16 +757,23 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                         let point: ReturnType<typeof pendulumStagePoint> = null;
                         let velocityArrow: string | null = null;
                         const readable = activePendulum ? readPendulumFrame(simulationResult, now) : null;
-                        if (readable?.channels.position.kind === 'value' && primaryBallPos) {
+                        const positionAvailable =
+                            showProjectileVelocity || readable?.channels.position.kind === 'value';
+                        if (positionAvailable && primaryBallPos) {
                             handles.camera.updateMatrixWorld();
                             const inFront =
                                 viewProbe.copy(primaryBallPos).applyMatrix4(handles.camera.matrixWorldInverse).z < 0;
                             const { width, height } = overlaySize.current;
                             bobNdc.copy(primaryBallPos).project(handles.camera);
                             point = pendulumStagePoint(bobNdc, inFront, width, height);
-                            const velocity = readable.channels.velocity;
-                            if (point && layers.velocityVector && velocity.kind === 'value') {
-                                const { x, y } = velocity.value;
+                            const observedVelocity = readable?.channels.velocity;
+                            const velocity = showProjectileVelocity
+                                ? primaryVelocity
+                                : observedVelocity?.kind === 'value'
+                                  ? observedVelocity.value
+                                  : undefined;
+                            if (point && layers.velocityVector && velocity) {
+                                const { x, y } = velocity;
                                 const speed = Math.hypot(x, y);
                                 if (Number.isFinite(speed) && speed > 0) {
                                     // The pendulum rig maps its canonical x/y to 3D x/y, one world unit per meter.
@@ -817,7 +826,14 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                                 arrow.removeAttribute('d');
                             }
                         }
-                        overlay.hidden = readable?.channels.position.kind !== 'value';
+                        if (showProjectileVelocity && speedReadoutRef.current) {
+                            const speedText = primaryVelocity
+                                ? `${Math.hypot(primaryVelocity.x, primaryVelocity.y).toFixed(2)} m/s`
+                                : '—';
+                            if (speedReadoutRef.current.textContent !== speedText)
+                                speedReadoutRef.current.textContent = speedText;
+                        }
+                        overlay.hidden = !positionAvailable || !primaryBallPos;
                     }
                     handles.renderer.render(handles.scene, handles.camera);
                 }
@@ -831,7 +847,17 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             running = false;
             cancelAnimationFrame(animId);
         };
-    }, [simulationResult, isPlaying, playbackSpeed, setCurrentTime, pause, rig, ballRadius, ownsParticles]);
+    }, [
+        simulationResult,
+        isPlaying,
+        playbackSpeed,
+        setCurrentTime,
+        pause,
+        rig,
+        ballRadius,
+        ownsParticles,
+        showProjectileVelocity
+    ]);
 
     const captionText = caption?.(parameters) ?? '';
 
@@ -860,19 +886,33 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     <em>拖动旋转视角，滚轮缩放，右键平移</em>
                 </div>
             )}
-            {showPendulumReadout && (
+            {(showPendulumReadout || (showProjectileVelocity && visibleLayers.velocityVector)) && (
                 <div className="pendulum-stage-readout" ref={overlayRef} hidden>
                     <svg className="pendulum-stage-anchor" aria-hidden="true">
                         <circle ref={anchorRef} r={8} />
-                        <path ref={velocityArrowRef} className="pendulum-stage-velocity" />
+                        <path
+                            ref={velocityArrowRef}
+                            className="pendulum-stage-velocity"
+                            style={{ stroke: quantityCssColor('velocity') }}
+                            strokeDasharray={QUANTITY_SEMANTICS.velocity.dash.join(' ')}
+                        />
                     </svg>
-                    <div className="pendulum-stage-readout-panel" role="group" aria-label="3D 单摆读数" tabIndex={0}>
+                    <div
+                        className="pendulum-stage-readout-panel"
+                        role="group"
+                        aria-label={showPendulumReadout ? '3D 单摆读数' : '3D 抛体速度'}
+                        tabIndex={0}
+                    >
                         {recording && <span>合成回放</span>}
-                        <span>摆长 {pendulumLength === null ? '—' : `${pendulumLength.toFixed(2)} m`}</span>
-                        {pendulumPeriod !== null && <span>周期 {pendulumPeriod.toFixed(2)} s（仿真）</span>}
-                        <span>
-                            摆角 <span ref={angleReadoutRef}>—</span>
-                        </span>
+                        {showPendulumReadout && (
+                            <>
+                                <span>摆长 {pendulumLength === null ? '—' : `${pendulumLength.toFixed(2)} m`}</span>
+                                {pendulumPeriod !== null && <span>周期 {pendulumPeriod.toFixed(2)} s（仿真）</span>}
+                                <span>
+                                    摆角 <span ref={angleReadoutRef}>—</span>
+                                </span>
+                            </>
+                        )}
                         <span>
                             速度 <span ref={speedReadoutRef}>—</span>
                         </span>
@@ -882,7 +922,8 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                                 title="箭头方向为速度在当前视角中的投影"
                                 aria-label={`屏幕速度箭头：每米每秒 ${PENDULUM_VELOCITY_PX_PER_MPS} 像素，最长 ${PENDULUM_VELOCITY_MAX_PX} 像素`}
                             >
-                                {PENDULUM_VELOCITY_PX_PER_MPS} px/(m/s) · ≤{PENDULUM_VELOCITY_MAX_PX} px
+                                {quantityLegend('velocity')} · {PENDULUM_VELOCITY_PX_PER_MPS} px/(m/s) · ≤
+                                {PENDULUM_VELOCITY_MAX_PX} px
                             </span>
                         )}
                     </div>

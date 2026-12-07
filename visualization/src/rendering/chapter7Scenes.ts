@@ -1,4 +1,9 @@
-﻿/**
+import {
+    QUANTITY_SEMANTICS,
+    quantityColor,
+    quantityLegend,
+    SCIENTIFIC_VELOCITY_SCALE
+} from '../scientific/quantitySemantics'; /**
  * 力学场景渲染模块 — 第七章 机械能守恒定律
  *
  * 场景列表：
@@ -409,21 +414,48 @@ export function drawSimplePendulumScene(
     ctx.fillText(`${mass}kg`, bobX, bobY);
     ctx.textBaseline = 'alphabetic';
 
+    // 录制缺测不能借用仿真速度。旧引擎路径仍从同一轨迹帧取速度。
+    const visualVelocity =
+        velocity ?? (!channels && !recordedTitle ? getFrame(simulationResult, currentTime)?.velocity : null);
+    const speed = visualVelocity ? Math.hypot(visualVelocity.x, visualVelocity.y) : null;
+    const { pixelsPerMps, maxPixels } = SCIENTIFIC_VELOCITY_SCALE;
+    if (visualVelocity && speed !== null && speed > 0) {
+        const dy = channels ? -visualVelocity.y : visualVelocity.y;
+        const k = Math.min(pixelsPerMps, maxPixels / speed);
+        drawArrow(
+            ctx,
+            bobX,
+            bobY,
+            bobX + visualVelocity.x * k,
+            bobY + dy * k,
+            quantityColor('velocity', isDark),
+            QUANTITY_SEMANTICS.velocity.symbol,
+            { dash: QUANTITY_SEMANTICS.velocity.dash }
+        );
+    }
+    const velocityLegend = {
+        label: quantityLegend('velocity'),
+        value: speed === null ? '—' : `${speed.toFixed(2)} m/s`
+    };
+    const scaleLegend = { label: '速度比例', value: `${pixelsPerMps} px/(m/s) · ≤${maxPixels} px` };
+
     if (recordedTitle) {
         drawHud(ctx, isDark, [
             { label: 't', value: `${currentTime.toFixed(3)} s` },
             { label: 'θ', value: angle === null ? '—' : `${((angle * 180) / Math.PI).toFixed(1)}°` },
-            { label: 'v', value: velocity ? `${Math.hypot(velocity.x, velocity.y).toFixed(2)} m/s` : '—' }
+            velocityLegend,
+            scaleLegend
         ]);
         return; // 只读源不借用仿真能量、力或周期。
     }
 
-    // 重力箭头
-    drawArrow(ctx, bobX + bobR + 8, bobY, bobX + bobR + 8, bobY + 50, RED, 'mg');
-
-    // 张力箭头（沿摆线向悬点）
+    const force = QUANTITY_SEMANTICS.appliedForce;
+    const forceColor = quantityColor('appliedForce', isDark);
+    drawArrow(ctx, bobX + bobR + 8, bobY, bobX + bobR + 8, bobY + 50, forceColor, 'mg', { dash: force.dash });
     const tensionDir = { x: (pivotX - bobX) / ropeLen, y: (pivotY - bobY) / ropeLen };
-    drawArrow(ctx, bobX, bobY, bobX + tensionDir.x * 50, bobY + tensionDir.y * 50, BLUE, 'T');
+    drawArrow(ctx, bobX, bobY, bobX + tensionDir.x * 50, bobY + tensionDir.y * 50, forceColor, 'T', {
+        dash: force.dash
+    });
 
     // 能量条: 优先用引擎 pe_t/ke_t 图表 (动能=½mv² 机械能守恒精确), 回退原近似
     const energyFromEngine = (key: 'pe_t' | 'ke_t'): number | null => {
@@ -487,7 +519,9 @@ export function drawSimplePendulumScene(
         { label: 't', value: `${currentTime.toFixed(3)} s` },
         { label: 'θ', value: channels && angle === null ? '—' : `${((theta * 180) / Math.PI).toFixed(1)}°` },
         { label: 'T', value: `${T.toFixed(3)} s (${Tsource})` },
-        { label: 'v', value: channels && !velocity ? '—' : `${v.toFixed(2)} m/s` }
+        velocityLegend,
+        scaleLegend,
+        { label: quantityLegend('appliedForce'), value: '仅示意方向' }
     ]);
     drawInfoBar(
         ctx,
