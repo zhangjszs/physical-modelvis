@@ -85,9 +85,10 @@ export const projectileRig: SceneRig = {
     clampToGround: true,
 
     buildEquipment(scene, _params) {
+        const group = new THREE.Group();
         // 发射器
         const { group: launcherGroup, handles: launcherHandles } = createLauncher();
-        scene.add(launcherGroup);
+        group.add(launcherGroup);
 
         // 地面卷尺 (从发射口下方 x=0 铺展到落点后方)
         // 刻度数字由 metersPerUnit 推导 → 与 rig 的 worldScale 同源 (旧实现 5 m/单位 与 6.25 m/单位 打架)
@@ -102,14 +103,12 @@ export const projectileRig: SceneRig = {
 
         // 高度尺
         const { group: heightGroup, handles: heightHandles } = createHeightRuler();
-        scene.add(heightGroup);
+        group.add(heightGroup);
 
         // 落点垫
         const landingPad = createLandingPad();
         landingPad.position.set(6, 0, 0);
-        scene.add(landingPad);
-
-        const group = new THREE.Group(); // 虚拟根（器材已直接挂 scene）
+        group.add(landingPad);
 
         return {
             group,

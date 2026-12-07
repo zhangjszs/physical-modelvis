@@ -20,7 +20,7 @@ import {
 } from './pendulumStageProjection';
 import { measurePendulumPeriod } from '../../rendering/pendulumMetrics';
 import { PhotoelectricDiscover, type PhotoelectricPart } from './PhotoelectricDiscover';
-import { computeAutoFraming } from './autoFraming';
+import { collectFramingBounds, computeAutoFraming } from './autoFraming';
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -211,6 +211,9 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     } | null>(null);
 
     const [viewPreset, setViewPreset] = useState<ViewPreset>('default');
+    const presetRef = useRef<ViewPreset>('default');
+    const manualCameraRef = useRef(false);
+    const autoBoundsRef = useRef<THREE.Box3 | null>(null);
     const [photoelectricPart, setPhotoelectricPart] = useState<PhotoelectricPart | null>(null);
     const photoelectricPartRef = useRef<PhotoelectricPart | null>(null);
 
@@ -267,7 +270,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         if (!handles) return;
         const bgColor = resolveStage3DBackground(theme);
         handles.scene.background = new THREE.Color(bgColor);
-        handles.scene.fog = new THREE.Fog(bgColor, 24, 72);
+        if (handles.scene.fog instanceof THREE.Fog) handles.scene.fog.color.setHex(bgColor);
     }, [theme]);
 
     // 每次 render 把最新值写进 ref，rAF 循环只读 ref
@@ -278,12 +281,59 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     /** rig 自绘质点 → 舞台不生成默认球/轨迹线/残影/投影 */
     const ownsParticles = Boolean(rig.ownParticles);
 
+    function applyView(preset: ViewPreset) {
+        const handles = handlesRef.current;
+        const init = initialViewRef.current;
+        if (!handles || !init) return;
+        const { camera, controls } = handles;
+        const [x, y, z] = init.target;
+        const dist = init.dist;
+        // 先消耗尚未结束的惯性，不能把旧拖动增量带进新预设。
+        const damping = controls.enableDamping;
+        controls.enableDamping = false;
+        controls.update();
+        controls.target.set(x, y, z);
+        if (preset === 'default') camera.position.set(...init.pos);
+        else if (preset === 'side') camera.position.set(x, y, z + dist * 1.15);
+        else if (preset === 'top') camera.position.set(x, y + dist * 1.25, z + 0.001);
+        else camera.position.set(x + dist * 1.1, y + 0.4, z);
+        controls.update();
+        controls.enableDamping = damping;
+        manualCameraRef.current = false;
+        dirtyRef.current = true;
+    }
+
+    function refitCamera() {
+        const handles = handlesRef.current;
+        const bounds = autoBoundsRef.current;
+        if (!handles || !bounds) return;
+        const { camera, controls, scene } = handles;
+        const auto = computeAutoFraming([], { bounds, aspect: camera.aspect, fovDeg: camera.fov, near: camera.near });
+        if (!auto) return;
+        initialViewRef.current = { pos: auto.position, target: auto.target, dist: auto.distance };
+        if (manualCameraRef.current) return;
+
+        // OrbitControls 原上限 80 会把窄屏/大纵深下求出的适配距离夹回视锥内。
+        controls.maxDistance = Math.max(80, auto.distance * 1.25);
+        const radius = bounds.getSize(new THREE.Vector3()).length() / 2;
+        camera.far = Math.max(auto.far, controls.maxDistance + radius + 1);
+        camera.updateProjectionMatrix();
+        if (scene.fog instanceof THREE.Fog) {
+            // 远景剪裁修正后，避免超过旧雾墙的主体仍然不可见。
+            scene.fog.near = Math.max(24, auto.distance + radius);
+            scene.fog.far = Math.max(72, scene.fog.near + 48);
+        }
+        applyView(presetRef.current);
+    }
+
     // —— 1. 初始化：构建环境 + 器材 + 运动证据 ——
     // renderer 由 StageRenderer 注入 (#81)：跨场景复用, 本组件只重建 Scene/Camera/Controls,
     // 卸载时绝不 dispose renderer / forceContextLoss —— 那是每切场景重建上下文的旧病根
     useEffect(() => {
         const canvas = renderer.domElement;
         if (!canvas) return;
+        manualCameraRef.current = false;
+        autoBoundsRef.current = null;
 
         const bgColor = resolveStage3DBackground(theme);
         const scene = new THREE.Scene();
@@ -307,9 +357,19 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         controls.maxPolarAngle = Math.PI * 0.49;
         controls.update();
         // 相机一动 (拖拽/滚轮/阻尼滑行/视角预设/缩放按钮) 就标记需要补帧 —— 暂停时的按需渲染依据
+        let interacting = false;
+        const beginInteraction = () => {
+            interacting = true;
+        };
+        const endInteraction = () => {
+            interacting = false;
+        };
         const markDirty = () => {
+            if (interacting) manualCameraRef.current = true;
             dirtyRef.current = true;
         };
+        controls.addEventListener('start', beginInteraction);
+        controls.addEventListener('end', endInteraction);
         controls.addEventListener('change', markDirty);
         initialViewRef.current = { pos: defaultCamPos, target: defaultTarget, dist: initialFraming?.distance ?? 9.0 };
 
@@ -381,8 +441,12 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             const w = Math.max(1, Math.floor(canvas.clientWidth));
             const h = Math.max(1, Math.floor(canvas.clientHeight));
             overlaySize.current = { width: w, height: h };
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
+            const aspect = w / h;
+            if (camera.aspect !== aspect) {
+                camera.aspect = aspect;
+                camera.updateProjectionMatrix();
+                refitCamera();
+            }
             // #111 症状 B：setSize 无条件重置 canvas bitmap（清 buffer），暂停态 dirty
             // 已消耗时画面空白且永不补帧。canvas 样式 100% 跟随舞台，任何触发布局变化
             // 的 setSize 都会同时触发本回调 → 置脏，下一 tick 补一帧（仍保持 #79 按需语义，
@@ -395,6 +459,8 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
 
         return () => {
             ro.disconnect();
+            controls.removeEventListener('start', beginInteraction);
+            controls.removeEventListener('end', endInteraction);
             controls.removeEventListener('change', markDirty);
             controls.dispose();
             disposeObject(scene);
@@ -411,54 +477,38 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         } catch (err) {
             console.error('[EquipmentStage] updateEquipment failed:', err);
         }
-        // 自定义取景：几何随参数（轨道半径 / 圆周半径）变化时重新取景，
-        // 保证完整轨道始终在视口内居中；普通 rig 不提供 framing，行为不变
+        // 自定义 Rig 始终提供默认视角；改参不会夺回用户已调整的镜头。
         const framing = rig.framing?.(parameters, simulationResult);
         if (framing) {
-            handles.camera.position.set(...framing.position);
-            handles.controls.target.set(...framing.target);
-            handles.controls.update();
             initialViewRef.current = {
                 pos: framing.position,
                 target: framing.target,
                 dist: framing.distance ?? 9.0
             };
-            dirtyRef.current = true;
+            if (!manualCameraRef.current) applyView(presetRef.current);
         }
     }, [parameters, simulationResult, rig]);
 
-    // —— 2.5 视角预设：切换相机位置 ——
-    useEffect(() => {
-        const handles = handlesRef.current;
-        const init = initialViewRef.current;
-        if (!handles || !init) return;
-        const { camera, controls } = handles;
-        const target = init.target;
-        const dist = init.dist;
-
-        if (viewPreset === 'default') {
-            camera.position.set(...init.pos);
-            controls.target.set(...init.target);
-        } else if (viewPreset === 'side') {
-            // 立面正视 (X-Y 平面): 从 +Z 看向 -Z，左为发射点，右为落地垫
-            camera.position.set(target[0], target[1], dist * 1.15);
-            controls.target.set(...target);
-        } else if (viewPreset === 'top') {
-            // 垂直俯视: 从上方直视跑道
-            camera.position.set(target[0], target[1] + dist * 1.25, 0.001);
-            controls.target.set(...target);
-        } else if (viewPreset === 'front') {
-            // 纵深视角: 沿 +X 轴看向发射口
-            camera.position.set(target[0] + dist * 1.1, target[1] + 0.4, 0);
-            controls.target.set(...target);
-        }
-        controls.update();
-    }, [viewPreset]);
+    function selectViewPreset(preset: ViewPreset) {
+        presetRef.current = preset;
+        manualCameraRef.current = false;
+        setViewPreset(preset);
+        if (autoBoundsRef.current) refitCamera();
+        else applyView(preset);
+    }
 
     // —— 3. 仿真结果变化：同步多体球/轨迹线数量 + 重建轨迹线 + 残影 ——
     useEffect(() => {
         const handles = handlesRef.current;
-        if (!handles || !simulationResult) return;
+        if (!handles) return;
+        autoBoundsRef.current = null;
+        if (!simulationResult) {
+            if (!rig.framing && !ownsParticles) {
+                autoBoundsRef.current = collectFramingBounds([], handles.equipmentGroup, ballRadius);
+                refitCamera();
+            }
+            return;
+        }
         // rig 自绘质点 → 舞台不生成默认球/轨迹线 (也不做自动取景, 由 rig.framing 接管)
         if (ownsParticles) return;
         const trajCount = simulationResult.trajectories.length;
@@ -497,7 +547,8 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             const points = simulationResult.trajectories[i] ?? [];
             let visualPoints: THREE.Vector3[];
             try {
-                visualPoints = points.map(p => rig.getVisualPosition(p.position, parameters, simulationResult));
+                // 部分 Rig 复用一个 scratch Vector3，必须在下一次调用前保存独立坐标。
+                visualPoints = points.map(p => rig.getVisualPosition(p.position, parameters, simulationResult).clone());
             } catch (err) {
                 console.error('[EquipmentStage] getVisualPosition failed:', err);
                 return;
@@ -511,19 +562,15 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             visualPointsList.push(visualPoints);
         }
 
-        // 残影覆盖主轨迹 & 动态全景居中（显式 framing 的场景以 rig 给出的取景为准）
-        // #165: 原先只把包围盒写进「默认视角预设」，相机从不实时跟随 —— 参数一变（射程/位移/
-        // 高度大幅增大）主体就飞出画面。现在移动轨迹实时重取景；静态/退化轨迹不接管。
         const mainVisual = visualPointsList[0] ?? [];
-        if (mainVisual.length > 0 && !rig.framing) {
-            const auto = computeAutoFraming(mainVisual);
-            if (auto) {
-                handles.camera.position.set(...auto.position);
-                handles.controls.target.set(...auto.target);
-                handles.controls.update();
-                initialViewRef.current = { pos: auto.position, target: auto.target, dist: auto.distance };
-                dirtyRef.current = true;
-            }
+        if (!rig.framing) {
+            autoBoundsRef.current = collectFramingBounds(
+                visualPointsList,
+                handles.equipmentGroup,
+                ballRadius,
+                rig.clampToGround
+            );
+            refitCamera();
         }
 
         handles.ghostBalls.forEach((ghost, i) => {
@@ -791,6 +838,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     const handleZoomIn = () => {
         const handles = handlesRef.current;
         if (!handles) return;
+        manualCameraRef.current = true;
         handles.controls.dollyIn(1.25);
         handles.controls.update();
     };
@@ -798,18 +846,9 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     const handleZoomOut = () => {
         const handles = handlesRef.current;
         if (!handles) return;
+        manualCameraRef.current = true;
         handles.controls.dollyOut(1.25);
         handles.controls.update();
-    };
-
-    const handleFitAll = () => {
-        const handles = handlesRef.current;
-        const init = initialViewRef.current;
-        if (!handles || !init) return;
-        handles.controls.target.set(...init.target);
-        handles.camera.position.set(...init.pos);
-        handles.controls.update();
-        setViewPreset('default');
     };
 
     // 舞台容器与 canvas 由 StageRenderer 持有；本组件只渲染逐场景的 overlay UI
@@ -862,7 +901,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                         key={p}
                         type="button"
                         className={`view-preset-btn${p === viewPreset ? ' active' : ''}`}
-                        onClick={() => setViewPreset(p)}
+                        onClick={() => selectViewPreset(p)}
                     >
                         {VIEW_PRESET_LABEL[p]}
                     </button>
@@ -890,7 +929,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     type="button"
                     className="view-hud-btn"
                     title="全景自适应居中"
-                    onClick={handleFitAll}
+                    onClick={() => selectViewPreset('default')}
                     aria-label="全景居中"
                 >
                     🎯

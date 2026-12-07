@@ -12,7 +12,7 @@
  * (jsdom 无 WebGL context) 与 OrbitControls。
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, cleanup, act } from '@testing-library/react';
+import { render, cleanup, act, fireEvent } from '@testing-library/react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EquipmentStage, type SceneRig } from '../../src/components/simulation3d/EquipmentStage';
@@ -63,14 +63,14 @@ vi.mock('three/addons/controls/OrbitControls.js', () => {
     const instances: OrbitControlsMock[] = [];
     class OrbitControlsMock {
         static readonly instances = instances;
-        target = { set() {} };
+        target = new THREE.Vector3();
         enableDamping = false;
         dampingFactor = 0;
         minDistance = 0;
         maxDistance = 0;
         maxPolarAngle = 0;
         private listeners = new Map<string, Set<() => void>>();
-        constructor() {
+        constructor(readonly object: THREE.PerspectiveCamera) {
             instances.push(this);
         }
         addEventListener(type: string, cb: () => void) {
@@ -135,7 +135,23 @@ function makeFakeRenderer(): THREE.WebGLRenderer {
     } as unknown as THREE.WebGLRenderer;
 }
 
+function lastControls() {
+    return (
+        OrbitControls as unknown as {
+            instances: Array<{
+                object: THREE.PerspectiveCamera;
+                target: THREE.Vector3;
+                emit: (kind: string) => void;
+            }>;
+        }
+    ).instances.at(-1)!;
+}
+
 class ResizeObserverStub {
+    static last: () => void;
+    constructor(callback: () => void) {
+        ResizeObserverStub.last = callback;
+    }
     observe() {}
     unobserve() {}
     disconnect() {}
@@ -186,6 +202,70 @@ describe('EquipmentStage 行为', () => {
         expect(scenes[scenes.length - 1]).toBe(scene);
         expect((scene.background as THREE.Color).getHex()).toBe(0xf8fafc);
         expect((scene.fog as THREE.Fog).color.getHex()).toBe(0xf8fafc);
+    });
+
+    it('W12 手动拖动后改参不抢控，同一个默认预设可重置到新多轨包围盒', () => {
+        const rig = makeMockRig('multi-track');
+        const point = new THREE.Vector3();
+        rig.getVisualPosition.mockImplementation((p: { x: number; y: number }, params: Record<string, number>) =>
+            point.set(p.x * (params['scale'] ?? 1), p.y, p.x * 2)
+        );
+        const baseline = minimalResult();
+        baseline.trajectories.push(
+            baseline.trajectories[0]!.map(frame => ({
+                ...frame,
+                position: { x: 20 + frame.position.x, y: 3 }
+            }))
+        );
+        useSimulationStore.setState({ simulationResult: baseline });
+        const stage = render(<EquipmentStage rig={rig} renderer={makeFakeRenderer()} />);
+        const controls = lastControls();
+        const { object, target } = controls;
+        expect(target.z).toBeGreaterThan(20);
+        const original = target.x;
+        controls.emit('start');
+        object.position.set(-9, 8, 12);
+        controls.emit('change');
+        controls.emit('end');
+        act(() => useSimulationStore.setState({ theme: 'light', parameters: { scale: 2 } }));
+        expect(object.position.toArray()).toEqual([-9, 8, 12]);
+        expect(target.x).toBe(original);
+
+        fireEvent.click(stage.getByRole('button', { name: '3D透视' }));
+        expect(object.position.toArray()).not.toEqual([-9, 8, 12]);
+        expect(target.x).toBeGreaterThan(original + 9);
+        const reset = target.x;
+        act(() => useSimulationStore.setState({ parameters: { scale: 3 } }));
+        expect(target.x).toBeGreaterThan(reset + 9);
+    });
+
+    it('W12 ResizeObserver 以真实画布纵横比取景，显式 Rig 则保留原位', () => {
+        const renderer = makeFakeRenderer();
+        Object.defineProperties(renderer.domElement, {
+            clientWidth: { value: 1440, configurable: true },
+            clientHeight: { value: 900, configurable: true }
+        });
+        useSimulationStore.setState({ simulationResult: minimalResult() });
+        const rig = makeMockRig('resize');
+        rig.getVisualPosition.mockImplementation((p: { x: number; y: number }) => new THREE.Vector3(p.x * 50, p.y, 0));
+        const stage = render(<EquipmentStage rig={rig} renderer={renderer} />);
+        const original = lastControls().object.position.distanceTo(lastControls().target);
+        Object.defineProperties(renderer.domElement, {
+            clientWidth: { value: 390 },
+            clientHeight: { value: 844 }
+        });
+        act(() => ResizeObserverStub.last());
+        expect(lastControls().object.aspect).toBeCloseTo(390 / 844);
+        expect(lastControls().object.position.distanceTo(lastControls().target)).toBeGreaterThan(original);
+        stage.unmount();
+
+        const custom = makeMockRig('custom');
+        custom.framing = () => ({ position: [5, 8, 12], target: [1, 2, -3] });
+        render(<EquipmentStage rig={custom} renderer={renderer} />);
+        act(() => ResizeObserverStub.last());
+        expect(lastControls().object.aspect).toBeCloseTo(390 / 844);
+        expect(lastControls().object.position.toArray()).toEqual([5, 8, 12]);
+        expect(lastControls().target.toArray()).toEqual([1, 2, -3]);
     });
 
     it('参数变化时 updateEquipment 收到最新参数', () => {
