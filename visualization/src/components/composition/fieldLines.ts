@@ -114,3 +114,60 @@ export function buildFieldLines(
     }
     return lines;
 }
+
+export const FIELD_LINE_KINDS = ['electric', 'magnetic'] as const;
+const SOURCE_FIELD_KIND: Record<FieldSource['kind'], FieldKind> = {
+    'point-charge': 'electric',
+    'charged-plate': 'electric',
+    'straight-wire': 'magnetic',
+    'circular-coil': 'magnetic',
+    'bar-magnet': 'magnetic',
+    'uniform-field-zone': 'magnetic'
+};
+
+export function fieldKindOf(source: FieldSource): FieldKind {
+    return SOURCE_FIELD_KIND[source.kind];
+}
+
+/**
+ * 每个场各自维护一份输入。来源按 store 不可变更新契约比较引用；
+ * 显式关掉某层则释放它，重开时按最新来源追踪，不保留历史几何。
+ */
+export function createFieldLineLayers(
+    replace: (kind: FieldKind, lines: WorldPoint[][]) => void,
+    trace = buildFieldLines
+) {
+    const previous: Partial<Record<FieldKind, { sources: FieldSource[]; density: number }>> = {};
+    return (
+        sources: readonly FieldSource[],
+        visible: Readonly<Record<FieldKind, boolean>>,
+        density: number,
+        dragging: FieldKind | undefined
+    ) => {
+        let changed = false;
+        for (const kind of FIELD_LINE_KINDS) {
+            const before = previous[kind];
+            if (!visible[kind]) {
+                if (before) {
+                    replace(kind, []);
+                    delete previous[kind];
+                    changed = true;
+                }
+                continue;
+            }
+            // 场线只消费本域；电磁叠加仍由粒子求解器处理。
+            const nextSources = sources.filter(source => fieldKindOf(source) === kind);
+            const nextDensity = effectiveFieldLineDensity(density, dragging === kind);
+            if (
+                before?.density === nextDensity &&
+                before.sources.length === nextSources.length &&
+                before.sources.every((source, i) => source === nextSources[i])
+            )
+                continue;
+            replace(kind, trace(nextSources, kind, nextDensity));
+            previous[kind] = { sources: nextSources, density: nextDensity };
+            changed = true;
+        }
+        return changed;
+    };
+}

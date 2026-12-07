@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { TrajectoryPoint3D, Vector3D } from 'physics-core';
 import { SOURCE_DEFAULTS, useCompositionStore, type SourceKind } from '../../store/compositionStore';
 import { makeSourceMesh, updateSourceMesh } from './sourceMeshes';
-import { buildFieldLines, fieldArrowPlacements, effectiveFieldLineDensity } from './fieldLines';
+import { createFieldLineLayers, fieldArrowPlacements, fieldKindOf } from './fieldLines';
 import type { FieldKind } from './fieldLineSeeds';
 import {
     buildPickStack,
@@ -31,7 +31,7 @@ import { alignDrop, sourceAt, sourcePosition, validateDrop } from './placement';
  * - 轨迹线随 result 重建, 粒子小球在 rAF 里沿引擎轨迹循环播放
  * - 场线只依赖 sources, 订阅 fieldLineRevision 后按 100ms 节流重建,
  *   拖拽中实时跟手 (E/B 色系区分; 闭环 3 枚 / 开放线 1 枚方向箭头);
- *   密度档位 #93: 拖拽中封顶 1× 保跟手, 松手恢复配置档 (2× 全量重追踪较贵)
+ *   密度档位 #93: 被拖动的场封顶 1× 保跟手, 松手恢复配置档 (2× 全量重追踪较贵)
  * - 指针交互 (#166 P0): 点击选中 (候选栈 + 同点循环 + 容器穿透), 按住拖动
  *   (4 px 阈值区分点击/拖拽 — 纯点击不移动不重仿真; 水平面投影 + 0.05m 网格吸附,
  *   拖拽平面高度取器材组原点, 不取命中子网格), 悬停 grab 光标 + 轻量高亮,
@@ -151,7 +151,7 @@ export function CompositionStage({
         const sourcesGroup = new THREE.Group();
         scene.add(sourcesGroup);
 
-        // 场线组 (L5): 全量重建, sources 变化时清空后按当前开关重画
+        // 场线组 (L5)：电场、磁场图层独立替换和释放。
         const fieldLinesGroup = new THREE.Group();
         fieldLinesGroup.name = 'composition-field-lines';
         scene.add(fieldLinesGroup);
@@ -161,48 +161,62 @@ export function CompositionStage({
         let pendingDrag: PendingDrag | null = null;
         let dragPreview: { position: Vector3D; valid: boolean } | null = null;
 
-        const rebuildFieldLines = () => {
-            for (const child of [...fieldLinesGroup.children]) {
-                fieldLinesGroup.remove(child);
-                disposeObject(child);
-            }
-            const { sources, showElectricFieldLines, showMagneticFieldLines, fieldLineDensity } =
-                useCompositionStore.getState();
-            // 拖拽中封顶 1× (#93 性能护栏): 2× 重场景全量重追踪约 260ms (Node 实测),
-            // 连续指针事件会持续过载; 松手后 onPointerUp 恢复配置档位。
-            const density = effectiveFieldLineDensity(fieldLineDensity, pendingDrag !== null);
-            const sourceList = sources.map(p =>
-                pendingDrag?.id === p.id && dragPreview ? sourceAt(p.source, dragPreview.position) : p.source
-            );
-            const kinds: FieldKind[] = [];
-            if (showElectricFieldLines) kinds.push('electric');
-            if (showMagneticFieldLines) kinds.push('magnetic');
-            for (const kind of kinds) {
-                const color = FIELD_LINE_COLORS[kind];
-                for (const points of buildFieldLines(sourceList, kind, density)) {
-                    fieldLinesGroup.add(
-                        makeLine(
-                            points.map(p => new THREE.Vector3(p.x, p.y, p.z)),
-                            color,
-                            0.8
-                        )
-                    );
-                    // 箭头 (切向 = 场方向): 闭环 3 枚保持环绕方向一致, 开放线 1 枚 (#93)
-                    for (const placement of fieldArrowPlacements(points)) {
-                        fieldLinesGroup.add(
-                            makeArrow(
-                                new THREE.Vector3(placement.direction.x, placement.direction.y, placement.direction.z),
-                                new THREE.Vector3(placement.position.x, placement.position.y, placement.position.z),
-                                FIELD_ARROW_LENGTH,
-                                color,
-                                FIELD_ARROW_HEAD_LENGTH,
-                                FIELD_ARROW_HEAD_WIDTH
-                            )
-                        );
-                    }
+        const fieldGroups = { electric: new THREE.Group(), magnetic: new THREE.Group() };
+        fieldGroups.electric.name = 'composition-electric-field-lines';
+        fieldGroups.magnetic.name = 'composition-magnetic-field-lines';
+        fieldLinesGroup.add(fieldGroups.electric, fieldGroups.magnetic);
+        const updateFieldLines = createFieldLineLayers((kind, lines) => {
+            const group = fieldGroups[kind];
+            for (const child of [...group.children]) {
+                group.remove(child);
+                if (child instanceof THREE.ArrowHelper) {
+                    // Three 的箭头共享几何；局部更新只释放该箭头的私有材质。
+                    for (const material of [child.line.material, child.cone.material].flat()) material.dispose();
+                } else {
+                    disposeObject(child);
                 }
             }
-            dirtyRef.current = true;
+            const color = FIELD_LINE_COLORS[kind];
+            for (const points of lines) {
+                group.add(
+                    makeLine(
+                        points.map(p => new THREE.Vector3(p.x, p.y, p.z)),
+                        color,
+                        0.8
+                    )
+                );
+                for (const placement of fieldArrowPlacements(points)) {
+                    group.add(
+                        makeArrow(
+                            new THREE.Vector3(placement.direction.x, placement.direction.y, placement.direction.z),
+                            new THREE.Vector3(placement.position.x, placement.position.y, placement.position.z),
+                            FIELD_ARROW_LENGTH,
+                            color,
+                            FIELD_ARROW_HEAD_LENGTH,
+                            FIELD_ARROW_HEAD_WIDTH
+                        )
+                    );
+                }
+            }
+        });
+        const rebuildFieldLines = () => {
+            const { sources, showElectricFieldLines, showMagneticFieldLines, fieldLineDensity } =
+                useCompositionStore.getState();
+            const dragId = pendingDrag?.started ? pendingDrag.id : undefined;
+            const dragged = sources.find(source => source.id === dragId);
+            const sourceList = sources.map(p =>
+                p === dragged && dragPreview ? sourceAt(p.source, dragPreview.position) : p.source
+            );
+            // #93：封顶只影响正在被拖动的场，松手后恢复原密度。
+            if (
+                updateFieldLines(
+                    sourceList,
+                    { electric: showElectricFieldLines, magnetic: showMagneticFieldLines },
+                    fieldLineDensity,
+                    dragged ? fieldKindOf(dragged.source) : undefined
+                )
+            )
+                dirtyRef.current = true;
         };
 
         // 轨迹线 + 粒子小球 (有引擎结果时可见)
