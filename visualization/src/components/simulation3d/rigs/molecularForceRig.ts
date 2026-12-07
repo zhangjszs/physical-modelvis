@@ -8,6 +8,7 @@ import { makeCylinder, makeSphere, makeLine, makeArrow, makeTextSprite } from '.
 import { num, setLabel } from './params';
 
 const WORLD_SCALE = 0.16;
+const CURVE_SEGMENTS = 36;
 
 /** LJ 力 F(r) = 24ε/r · [2(σ/r)^12 − (σ/r)^6] (正=斥, 负=引) */
 function ljForce(r: number, eps: number, sig: number): number {
@@ -110,8 +111,8 @@ export const molecularForceRig: SceneRig = {
         );
         group.add(axisY);
 
-        // F-r 连续折线 (初始预置 2 个点防崩溃)
-        const initPts = [new THREE.Vector3(0.4, cy - 0.45, 0), new THREE.Vector3(2.2, cy - 0.45, 0)];
+        // 固定 37 点容量；setFromPoints 不会扩容已存在的 position 属性。
+        const initPts = Array.from({ length: CURVE_SEGMENTS + 1 }, () => new THREE.Vector3());
         const curve = makeLine(initPts, 0x0284c7, 0.95);
         group.add(curve);
 
@@ -184,18 +185,19 @@ function updateMol(h: MolHandles, params: Record<string, number>): void {
     const sig = num(params['sigma'], 0.34); // nm
     const r0 = sig * Math.pow(2, 1 / 6); // 平衡间距
 
-    // 重新绘制 F-r 理论曲线采样点 (40 点)
+    // 原地更新整条 F-r 曲线，避免调参时重建 GPU 缓冲区。
     const cy = 1.35;
-    const pts: THREE.Vector3[] = [];
-    for (let i = 0; i <= 36; i++) {
-        const rNorm = 0.88 + (i / 36) * 1.5; // r / r0
+    const positions = h.curve.geometry.getAttribute('position');
+    for (let i = 0; i <= CURVE_SEGMENTS; i++) {
+        const rNorm = 0.88 + (i / CURVE_SEGMENTS) * 1.5; // r / σ
         const rVal = rNorm * sig;
         const F = ljForce(rVal, eps, sig);
         const chartX = 0.4 + (rNorm / 2.5) * 1.8;
         const chartY = cy - 0.45 + Math.max(-0.45, Math.min(0.5, F * 0.08));
-        pts.push(new THREE.Vector3(chartX, chartY, 0));
+        positions.setXYZ(i, chartX, chartY, 0);
     }
-    h.curve.geometry.setFromPoints(pts);
+    positions.needsUpdate = true;
+    h.curve.geometry.computeBoundingSphere();
 
     setLabel(
         h.label,
