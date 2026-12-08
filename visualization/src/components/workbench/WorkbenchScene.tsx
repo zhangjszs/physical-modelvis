@@ -16,6 +16,25 @@ import { hasSceneRig } from '../simulation3d/rigs';
 const NARROW_DIRECTORY_QUERY = '(max-width: 820px)';
 
 const FormulaPanel = lazy(() => import('../formula/FormulaPanel').then(m => ({ default: m.FormulaPanel })));
+const DenseSeriesPreview = lazy(() => import('./DenseSeriesPreview'));
+
+function DenseSeriesEntry() {
+    const [active, setActive] = useState(false);
+    return (
+        <section>
+            <h4>曲线采样 · 高密合成数据</h4>
+            {active ? (
+                <LazyPanel label="高密曲线">
+                    <DenseSeriesPreview />
+                </LazyPanel>
+            ) : (
+                <button type="button" className="btn btn-secondary" onClick={() => setActive(true)}>
+                    打开高密曲线验证
+                </button>
+            )}
+        </section>
+    );
+}
 
 /**
  * 课堂演示工作台 — 所有场景的统一入口。
@@ -260,6 +279,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                             打开单摆 CSV 回放
                         </button>
                     </section>
+                    <DenseSeriesEntry />
                 </div>
             </OverlayDrawer>
 
