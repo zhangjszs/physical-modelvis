@@ -1,4 +1,5 @@
 import { getChart, type SimulationResult, type ChartSeries } from 'physics-core';
+import { collisionEventTime, findFrameIndex, getFrame } from '../utils/frameUtils';
 import type { GraphSeries, GraphType } from '../types/visualization';
 
 /** 从 SimulationResult 提取曲线数据 */
@@ -25,15 +26,23 @@ export function extractGraphSeries(result: SimulationResult, graphType: GraphTyp
                     color: '#22c55e'
                 }
             ];
-        case 'vx_t':
+        case 'vx_t': {
+            const data = trajectory.map(p => ({ t: p.t, value: p.velocity.x }));
+            const eventS = collisionEventTime(result);
+            if (eventS !== undefined) {
+                const index = findFrameIndex(result.trajectories, eventS);
+                const frame = getFrame(result, eventS);
+                if (frame && data[index]?.t !== eventS) data.splice(index, 0, { t: eventS, value: frame.velocity.x });
+            }
             return [
                 {
                     label: 'vx',
-                    data: trajectory.map(p => ({ t: p.t, value: p.velocity.x })),
+                    data,
                     unit: 'm/s',
                     color: '#3b82f6'
                 }
             ];
+        }
         case 'vy_t':
             return [
                 {

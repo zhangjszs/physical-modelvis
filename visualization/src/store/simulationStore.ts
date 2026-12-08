@@ -4,14 +4,26 @@ import { createPhysicsPendulumSource } from '../scientific/physicsPendulumSource
 import { createManagedPlaybackController } from '../scientific/managedPlaybackController';
 import type { SimulationState, VisibleLayers, GraphType } from '../types/visualization';
 import { loadAllScenes, getDefaultParams } from '../scenes/sceneRegistry';
-import { getPlaybackDuration, findFrameIndex, getFrame, MIN_PLAYABLE_DURATION_S } from '../utils/frameUtils';
+import {
+    getPlaybackDuration,
+    findFrameIndex,
+    collisionEventTime,
+    getFrame,
+    MIN_PLAYABLE_DURATION_S
+} from '../utils/frameUtils';
 
 // 出现回归时可用 VITE_PENDULUM_TIMELINE=off 构建退回旧播放路径。
 export const enablePendulumTimeline = import.meta.env.VITE_PENDULUM_TIMELINE !== 'off';
+export const enableCollisionTimeline = import.meta.env.VITE_COLLISION_TIMELINE !== 'off';
 export const enableProjectileTimeline = import.meta.env.VITE_PROJECTILE_TIMELINE !== 'off';
 
 type DemoRestore = Pick<SimulationState, 'simulationResult' | 'parameters' | 'selectedGraph' | 'currentTime'>;
-const managedPlayback = createManagedPlaybackController<SimulationResult, TrajectoryPoint, DemoRestore>({
+const managedPlayback = createManagedPlaybackController<
+    SimulationResult,
+    TrajectoryPoint,
+    DemoRestore,
+    readonly [TrajectoryPoint, TrajectoryPoint]
+>({
     clock: {
         nowMs: () => performance.now(),
         request: callback => requestAnimationFrame(callback),
@@ -19,6 +31,11 @@ const managedPlayback = createManagedPlaybackController<SimulationResult, Trajec
     },
     getState: () => useSimulationStore.getState(),
     sampleProjectile: (result, timeS) => getFrame(result, timeS),
+    sampleCollision: (result, timeS) => {
+        const first = getFrame(result, timeS, 0);
+        const second = getFrame(result, timeS, 1);
+        return first && second ? [first, second] : null;
+    },
     onFrame: (result, frame) =>
         useSimulationStore.setState({
             currentTime: frame.timeS,
@@ -45,6 +62,11 @@ export function ownsPendulumPlayback(result: SimulationResult | null): boolean {
 export function readProjectileFrame(result: SimulationResult | null, timeS: number) {
     const frame = managedPlayback.read('projectile', result, timeS);
     return frame?.scene === 'projectile' ? frame : null;
+}
+
+export function readCollisionFrame(result: SimulationResult | null, timeS: number) {
+    const frame = managedPlayback.read('collision', result, timeS);
+    return frame?.scene === 'collision' ? frame.samples : null;
 }
 
 const DEFAULT_LAYERS: VisibleLayers = {
@@ -189,13 +211,25 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
             track &&
             track.length > 1 &&
             track[track.length - 1]!.t >= MIN_PLAYABLE_DURATION_S;
+        const canPlayCollision =
+            enableCollisionTimeline &&
+            old.appMode === 'scenes' &&
+            old.currentScene === 'collision' &&
+            (result.meta?.model === 'collision-elastic' || result.meta?.model === 'collision-inelastic') &&
+            (result.trajectories[1]?.length ?? 0) > 1 &&
+            (track?.length ?? 0) > 1;
+        const collisionTime = canPlayCollision ? collisionEventTime(result) : undefined;
+        const times = track?.map(point => point.t) ?? [];
+        if (collisionTime !== undefined && !times.includes(collisionTime)) {
+            times.splice(findFrameIndex(result.trajectories, collisionTime), 0, collisionTime);
+        }
         if (
             track &&
-            (source || canPlayProjectile) &&
+            (source || canPlayProjectile || canPlayCollision) &&
             startManagedPlayback(
-                source ? 'simple-pendulum' : 'projectile',
+                source ? 'simple-pendulum' : canPlayCollision ? 'collision' : 'projectile',
                 result,
-                track.map(point => point.t),
+                times,
                 old.playbackSpeed,
                 source ?? undefined
             )

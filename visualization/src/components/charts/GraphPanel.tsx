@@ -3,6 +3,7 @@ import {
     ownsManagedPlayback,
     readPendulumFrame,
     readProjectileFrame,
+    readCollisionFrame,
     useSimulationStore
 } from '../../store/simulationStore';
 import { extractGraphSeries } from '../../adapters/simulationResultAdapter';
@@ -215,6 +216,7 @@ export function GraphPanel() {
 
     const pendulum = allowManagedSeek ? readPendulumFrame(simulationResult, currentTime) : null;
     const projectile = allowManagedSeek ? readProjectileFrame(simulationResult, currentTime)?.sample : undefined;
+    const collision = allowManagedSeek ? readCollisionFrame(simulationResult, currentTime) : null;
     const graphTabs = (
         <div className="graph-tabs">
             {availableOptions.map(opt => (
@@ -273,6 +275,11 @@ export function GraphPanel() {
             {projectile && (
                 <p className="time-label" aria-label="抛体同帧数值">
                     x = {projectile.position.x.toFixed(2)} m · y = {projectile.position.y.toFixed(2)} m
+                </p>
+            )}
+            {collision && (
+                <p className="time-label" aria-label="碰撞同帧数值">
+                    v₁ = {collision[0].velocity.x.toFixed(2)} m/s · v₂ = {collision[1].velocity.x.toFixed(2)} m/s
                 </p>
             )}
             <div className="graph-container">
@@ -395,7 +402,9 @@ export function GraphPanel() {
                                 />
                             )}
                             <Line
-                                type="monotone"
+                                type={
+                                    currentScene === 'collision' && selectedGraph === 'vx_t' ? 'stepAfter' : 'monotone'
+                                }
                                 dataKey="value"
                                 stroke={currentSeries!.color}
                                 strokeWidth={2}

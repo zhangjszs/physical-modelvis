@@ -1324,15 +1324,16 @@ export interface CollisionReadouts {
 export function collisionReadouts(
     params: Record<string, number>,
     result: SimulationResult | null,
-    currentTime: number
+    currentTime: number,
+    samples?: readonly [TrajectoryPoint, TrajectoryPoint] | null
 ): CollisionReadouts {
     const m1 = params['m1'] ?? 1;
     const m2 = params['m2'] ?? 1;
     const v1 = params['v1'] ?? 5;
     const v2 = params['v2'] ?? 0;
     const e = params['e'] ?? 1;
-    const f1 = getFrame(result, currentTime, 0);
-    const f2 = getFrame(result, currentTime, 1);
+    const f1 = samples?.[0] ?? getFrame(result, currentTime, 0);
+    const f2 = samples?.[1] ?? getFrame(result, currentTime, 1);
     const v1Now = f1 ? f1.velocity.x : v1;
     const v2Now = f2 ? f2.velocity.x : v2;
     const pBefore = m1 * v1 + m2 * v2;
@@ -1361,9 +1362,11 @@ export function collisionReadouts(
 /**
  * 碰撞板书 — 导轨 + 两个方块 (引擎位置) + 速度矢量 + 动量守恒读数
  */
-export function drawCollisionScene(opts: MechanicsSceneOptions): void {
+export function drawCollisionScene(
+    opts: MechanicsSceneOptions & { collisionSamples?: readonly [TrajectoryPoint, TrajectoryPoint] | null }
+): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
-    const read = collisionReadouts(params, simulationResult, currentTime);
+    const read = collisionReadouts(params, simulationResult, currentTime, opts.collisionSamples);
     const tokens = getThemeTokens(isDark);
 
     // —— 屏幕映射: 由引擎轨迹包围盒决定, 导轨与方块同源 ——
@@ -1408,8 +1411,8 @@ export function drawCollisionScene(opts: MechanicsSceneOptions): void {
     }
 
     // —— 两个方块 (引擎位置) ——
-    const f1 = getFrame(simulationResult, currentTime, 0);
-    const f2 = getFrame(simulationResult, currentTime, 1);
+    const f1 = opts.collisionSamples?.[0] ?? getFrame(simulationResult, currentTime, 0);
+    const f2 = opts.collisionSamples?.[1] ?? getFrame(simulationResult, currentTime, 1);
     const blockW = 44;
     const blockH = 34;
     const drawBox = (x: number, color: string, label: string) => {

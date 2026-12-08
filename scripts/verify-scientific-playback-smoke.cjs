@@ -64,6 +64,50 @@ async function runProjectile(page, bar) {
     console.log('抛体：独立数值基准、2D→3D→2D、双向游标和单步通过。');
 }
 
+async function runCollision(page, bar) {
+    await page.getByLabel('搜索实验').last().fill('碰撞');
+    await page
+        .locator('.directory-scene')
+        .filter({ has: page.getByText('碰撞', { exact: true }) })
+        .last()
+        .click();
+    const params = page.getByRole('button', { name: /参数调试/ });
+    const input = page.getByRole('spinbutton', { name: /物体2初速度/ });
+    if (!(await input.isVisible())) await params.click();
+    const data = page.getByRole('button', { name: '数据/图像', exact: true });
+    if (await data.isVisible()) await data.click();
+    const cursor = page.getByLabel('曲线时间');
+    const readout = page.getByLabel('碰撞同帧数值');
+    const before = /v₁ = 5.00 m\/s · v₂ = -5.00 m\/s/;
+    const after = /v₁ = -5.00 m\/s · v₂ = 5.00 m\/s/;
+    // A: verify the real edit + publication, not just the value in the number field.
+    await readout.filter({ hasText: 'v₁ = 5.00 m/s · v₂ = 0.00 m/s' }).waitFor();
+    assert.equal(Number(await bar.inputValue()), 0);
+    await input.fill('-5');
+    assert.equal(await page.getByRole('slider', { name: /物体2初速度/ }).inputValue(), '-5');
+    await readout.filter({ hasText: before }).waitFor();
+    assert.equal(Number(await bar.inputValue()), 0);
+    console.log('碰撞 A：参数 v₂=-5 已提交；新运行 t=0 从 +5/0 更新为 +5/-5 m/s。');
+    // B: seek only after the new run was observed.
+    await cursor.fill('0.399');
+    assert.match(await readout.textContent(), before);
+    await cursor.fill('0.4');
+    assert.equal(Number(await bar.inputValue()), 0.4);
+    assert.match(await readout.textContent(), after);
+    await page.getByRole('button', { name: /3D 器材/ }).click();
+    await page.waitForFunction(() =>
+        [...document.querySelectorAll('.stage-viewport canvas')].some(canvas => window.renderedStages.has(canvas))
+    );
+    assert.match(await readout.textContent(), after);
+    await page.getByTitle('后退一步', { exact: true }).click();
+    assert.ok(Number(await cursor.inputValue()) < 0.4);
+    assert.match(await readout.textContent(), before);
+    await page.getByTitle('前进一步', { exact: true }).click();
+    assert.equal(Number(await cursor.inputValue()), 0.4);
+    assert.match(await readout.textContent(), after);
+    console.log('碰撞：t=0.399 s 时 v₁/v₂=+5/-5 m/s；t=0.400 s 时为 -5/+5 m/s；3D 切换与回退/前进单步通过。');
+}
+
 async function runPendulum(page, bar) {
     await page.getByLabel('搜索实验').last().fill('单摆');
     await page.locator('.directory-scene').filter({ hasText: '单摆 (简谐运动)' }).last().click();
@@ -259,6 +303,7 @@ async function main() {
         await page.goto(BASE, { waitUntil: 'domcontentloaded' });
         const bar = page.locator('.playback-controls input[type=range]');
         await runProjectile(page, bar);
+        await runCollision(page, bar);
         await runPendulum(page, bar);
         assert.deepEqual(errors, [], '浏览器存在未捕获异常');
         await page.close();

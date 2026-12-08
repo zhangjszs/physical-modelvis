@@ -4,8 +4,8 @@ import type { PendulumChannels, PendulumSource } from './pendulumProvider';
 import { createPlaybackTimeline } from './playbackTimeline';
 import type { TimelineClock, TimelineSnapshot } from './playbackTimeline';
 
-type ManagedScene = 'simple-pendulum' | 'projectile';
-type Frame<Sample> =
+type ManagedScene = 'simple-pendulum' | 'projectile' | 'collision';
+type Frame<Sample, Collision> =
     | {
           readonly scene: 'simple-pendulum';
           readonly kind: 'frame';
@@ -18,6 +18,12 @@ type Frame<Sample> =
           readonly runId: number;
           readonly timeS: number;
           readonly sample: Sample;
+      }
+    | {
+          readonly scene: 'collision';
+          readonly runId: number;
+          readonly timeS: number;
+          readonly samples: Collision;
       };
 
 interface PlaybackState<Result> {
@@ -35,19 +41,21 @@ interface VisibilitySource {
 }
 
 /** 托管运行的唯一装配点；时钟、宿主状态与引擎采样均由外部注入。 */
-export function createManagedPlaybackController<Result extends object, Sample, Restore>({
+export function createManagedPlaybackController<Result extends object, Sample, Restore, Collision = never>({
     clock,
     getState,
     sampleProjectile,
+    sampleCollision,
     onFrame
 }: {
     clock: TimelineClock;
     getState: () => PlaybackState<Result>;
     sampleProjectile: (result: Result, timeS: number) => Sample | null | undefined;
+    sampleCollision?: (result: Result, timeS: number) => Collision | null;
     onFrame: (result: Result, frame: TimelineSnapshot) => void;
 }) {
     const timeline = createPlaybackTimeline(clock);
-    const currentFrame = createCurrentFrameReader<Result, Frame<Sample>>();
+    const currentFrame = createCurrentFrameReader<Result, Frame<Sample, Collision>>();
     const pendulumSession = createPendulumSession();
     let latestRunId = 0;
     let active: { scene: ManagedScene; result: Result; runId: number } | null = null;
@@ -111,6 +119,10 @@ export function createManagedPlaybackController<Result extends object, Sample, R
                     if (sourceId === undefined) return null;
                     const read = pendulumSession.provider.read(sourceId, PENDULUM_BOB, timeS);
                     return read.kind === 'frame' ? { ...read, scene, runId } : null;
+                }
+                if (scene === 'collision') {
+                    const samples = sampleCollision?.(result, timeS);
+                    return samples == null ? null : { scene, runId, timeS, samples };
                 }
                 // 平抛直接读取引擎坐标，不使用单摆坐标转换。
                 const sample = sampleProjectile(result, timeS);

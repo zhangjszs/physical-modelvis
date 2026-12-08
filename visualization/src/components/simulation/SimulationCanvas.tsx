@@ -3,6 +3,7 @@ import {
     ownsManagedPlayback,
     ownsPendulumPlayback,
     readPendulumFrame,
+    readCollisionFrame,
     readProjectileFrame,
     useSimulationStore
 } from '../../store/simulationStore';
@@ -751,6 +752,8 @@ export function SimulationCanvas() {
                 currentTime,
                 scientificTrace: visibleLayers.trajectory,
                 recordedTracePairs: recording?.trailPairs,
+                collisionSamples:
+                    currentScene === 'collision' ? readCollisionFrame(simulationResult, currentTime) : null,
                 projectileSample:
                     currentScene === 'projectile'
                         ? readProjectileFrame(simulationResult, currentTime)?.sample

@@ -34,6 +34,7 @@ import {
     ownsManagedPlayback,
     ownsPendulumPlayback,
     readPendulumFrame,
+    readCollisionFrame,
     readProjectileFrame,
     useSimulationStore
 } from '../../store/simulationStore';
@@ -702,7 +703,9 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                             // 现有 rig 接受引擎 y 向下坐标；Provider 在装配边界转回，不再从原轨道重取。
                             const pos = channels?.position;
                             const vel = channels?.velocity;
-                            const sample = i === 0 ? readProjectileFrame(simulationResult, now)?.sample : undefined;
+                            const sample =
+                                readCollisionFrame(simulationResult, now)?.[i] ??
+                                (i === 0 ? readProjectileFrame(simulationResult, now)?.sample : undefined);
                             const legacy = channels || recorded ? null : (sample ?? getFrame(simulationResult, now, i));
                             const position =
                                 pos?.kind === 'value' ? { x: pos.value.x, y: -pos.value.y } : legacy?.position;
