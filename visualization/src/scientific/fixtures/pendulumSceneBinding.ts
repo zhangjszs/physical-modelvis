@@ -1,6 +1,6 @@
 import type { ChannelBinding, StaticSceneBinding } from '../sceneBindingSchema';
 
-// Companion static example; the live pendulum still uses its existing imperative Rig.
+// Read-only Gallery binding; the live pendulum still uses its existing imperative Rig.
 export const pendulumExampleChannels = [
     { id: 'bob.position', kind: 'vec2', unit: 'm' },
     { id: 'bob.angle', kind: 'scalar', unit: 'rad' }
@@ -9,7 +9,7 @@ export const pendulumExampleChannels = [
 export const pendulumSceneBinding = {
     version: 1,
     id: 'pendulum-explore',
-    frame: 'pendulum-local-y-down',
+    frame: 'pivot-x-right-y-up',
     entities: [
         { id: 'stand', asset: 'apparatus.pendulum' },
         { id: 'bob', parent: 'stand', position: pendulumExampleChannels[0] }

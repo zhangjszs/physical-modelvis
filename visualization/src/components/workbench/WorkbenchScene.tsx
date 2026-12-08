@@ -10,6 +10,7 @@ import { InspectorPanel } from './InspectorPanel';
 import { DataDrawer } from './DataDrawer';
 import { useSceneSimulation } from './useSceneSimulation';
 import { useCompareSimulations } from './useCompareSimulations';
+import { CurrentPendulumBindingPreview } from './PendulumBindingPreview';
 import { hasSceneRig } from '../simulation3d/rigs';
 
 const NARROW_DIRECTORY_QUERY = '(max-width: 820px)';
@@ -239,6 +240,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                 closeAriaLabel="关闭实验示例"
             >
                 <div className="science-gallery-entries">
+                    {galleryOpen && currentScene === 'simple-pendulum' && <CurrentPendulumBindingPreview />}
                     <section>
                         <h4>求解器 · 单摆仿真</h4>
                         <p>可调整摆长和初始角度；图表与摆球读取同一时刻的求解结果。</p>

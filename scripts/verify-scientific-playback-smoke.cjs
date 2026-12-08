@@ -108,6 +108,19 @@ async function runCollision(page, bar) {
     console.log('碰撞：t=0.399 s 时 v₁/v₂=+5/-5 m/s；t=0.400 s 时为 -5/+5 m/s；3D 切换与回退/前进单步通过。');
 }
 
+async function checkGalleryBinding(page, source, hasPosition) {
+    await page.getByRole('button', { name: '实验示例', exact: true }).click();
+    const preview = page.getByRole('region', { name: '单摆静态绑定预览' });
+    await preview.getByRole('heading', { name: new RegExp(source) }).waitFor();
+    const angle = preview.getByLabel('绑定摆角');
+    if (hasPosition) assert.match(await angle.textContent(), /摆角：-?\d+\.\d{2}°/);
+    else {
+        assert.equal(await angle.count(), 0);
+        await preview.getByText(/没有可用的摆球位置/).waitFor();
+    }
+    await page.getByRole('button', { name: '关闭实验示例' }).click();
+}
+
 async function runPendulum(page, bar) {
     await page.getByLabel('搜索实验').last().fill('单摆');
     await page.locator('.directory-scene').filter({ hasText: '单摆 (简谐运动)' }).last().click();
@@ -117,6 +130,7 @@ async function runPendulum(page, bar) {
     await pendulum.waitFor();
     await bar.fill('0.5');
     const before = await pendulum.textContent();
+    await checkGalleryBinding(page, '求解器', true);
 
     await page.getByRole('button', { name: '独立 CSV 演示' }).click();
     const marker = page.getByLabel('当前合成数据源');
@@ -125,8 +139,10 @@ async function runPendulum(page, bar) {
     await bar.fill('0.9');
     await gap.waitFor({ state: 'hidden' });
     assert.notEqual(await pendulum.textContent(), before);
+    await checkGalleryBinding(page, '合成 CSV', true);
     await bar.fill('1.2');
     await gap.waitFor();
+    await checkGalleryBinding(page, '合成 CSV', false);
     assert.match(await pendulum.textContent(), /θ\s*=\s*—.*v\s*=\s*—/);
     await bar.fill('1.5');
     await gap.waitFor({ state: 'hidden' });
