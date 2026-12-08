@@ -39,3 +39,5 @@
 | W24 | [作者接入指南](author-quick-start.md)：局部材质、静态绑定校验、场缓存、图表保峰与断线 | 绑定示例不替换命令式 Rig；显示滤波不进入 GraphPanel |
 
 [科学视觉语言与 Discover 生产证据](visual-language-discover-evidence-2026-12.md)保留上一轮固定构建结果；桌面真机 GPU 与实体手机仍使用原验收单。
+
+[离散事件、只读绑定与高密曲线固定构建证据](event-binding-dense-verification-2026-12.md)记录这一轮碰撞、Gallery 与独立曲线的端到端对拍。
