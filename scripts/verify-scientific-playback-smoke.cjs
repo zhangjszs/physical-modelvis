@@ -3,7 +3,7 @@
  * BASE_URL=http://localhost:4173/physical-modelvis/ node scripts/verify-scientific-playback-smoke.cjs
  * Set SMOKE_BROWSER_CHANNEL or BROWSER_EXECUTABLE only to select a local browser.
  */
-/* global window, WebGL2RenderingContext */
+/* global window, CanvasRenderingContext2D, WebGL2RenderingContext */
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
@@ -365,6 +365,106 @@ async function runRecordedPendulumTouch(browser) {
     }
 }
 
+async function runPhotoelectricTouch(browser) {
+    const page = await browser.newPage({
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true
+    });
+    page.setDefaultTimeout(12000);
+    try {
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.addInitScript(() => {
+            // The rig displays these readings as CanvasTexture sprites, not DOM text.
+            const fillText = CanvasRenderingContext2D.prototype.fillText;
+            window.photoelectricReadings = {};
+            CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+                const result = fillText.call(this, text, ...args);
+                if (typeof text !== 'string') return result;
+                if (text.startsWith('入射光 ν =')) window.photoelectricReadings.incident = text;
+                if (text.startsWith('W₀ =') && text.includes('U_c =')) window.photoelectricReadings.threshold = text;
+                if (text.startsWith('ν > ν₀：') || text.startsWith('ν < ν₀：'))
+                    window.photoelectricReadings.emission = text;
+                return result;
+            };
+        });
+        await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+        assert.deepEqual(
+            await page.evaluate(() => [window.innerWidth, window.innerHeight, window.devicePixelRatio]),
+            [390, 844, 2]
+        );
+        await page.getByRole('button', { name: '实验目录', exact: true }).tap();
+        await page.getByLabel('搜索实验').fill('光电效应');
+        await page.locator('.directory-scene').filter({ hasText: '光电效应 (爱因斯坦方程)' }).tap();
+        await page.getByRole('button', { name: /3D 器材/ }).tap();
+
+        const bar = page.locator('.playback-controls input[type=range]');
+        const guide = page.getByRole('region', { name: '光电管部件导览' });
+        const cathode = guide.getByRole('button', { name: '阴极 K' });
+        const anode = guide.getByRole('button', { name: '阳极 A' });
+        const explanation = guide.getByRole('status');
+        await guide.waitFor();
+        await page.waitForFunction(() => window.photoelectricReadings.incident?.includes('700 THz'));
+        await bar.fill('1');
+        await page.waitForFunction(
+            () =>
+                window.photoelectricReadings.incident?.includes('900 THz') &&
+                window.photoelectricReadings.threshold?.includes('U_c = 1.42 V')
+        );
+
+        const read = () => page.evaluate(() => window.photoelectricReadings);
+        const baseline = await read();
+        assert.match(baseline.threshold, /极限频率 ν₀ = 556 THz/);
+        assert.match(baseline.emission, /光电子逸出/);
+        const steps = [];
+        for (const [button, pressed, text] of [
+            [cathode, ['true', 'false'], /阴极受光.*极限频率：556\.1 THz/],
+            [anode, ['false', 'true'], /阳极收集已逸出的电子.*反向电压/],
+            [anode, ['false', 'false'], null]
+        ]) {
+            await button.tap();
+            assert.deepEqual(
+                [await cathode.getAttribute('aria-pressed'), await anode.getAttribute('aria-pressed')],
+                pressed
+            );
+            if (text) {
+                await explanation.waitFor();
+                const content = await explanation.textContent();
+                assert.match(content, text);
+                assert.match(content, /示意位移，不影响物理计算/);
+            } else {
+                await explanation.waitFor({ state: 'hidden' });
+            }
+
+            // Observe across the glass transition, not just before the next animation frame.
+            await page.waitForTimeout(350);
+            assert.equal(Number(await bar.inputValue()), 1, '触控导览不得推进扫频游标');
+            assert.deepEqual(await read(), baseline, '触控导览不得改变标牌读数或逸出状态');
+            const box = await guide.boundingBox();
+            assert.ok(
+                box && box.x >= 0 && box.y >= 0 && box.x + box.width <= 390 && box.y + box.height <= 844,
+                `窄屏导览超出视口：${JSON.stringify(box)}`
+            );
+            const playback = await page.locator('.playback-controls').boundingBox();
+            assert.ok(playback, '缺少播放控制条');
+            assert.ok(
+                box.x + box.width <= playback.x ||
+                    playback.x + playback.width <= box.x ||
+                    box.y + box.height <= playback.y ||
+                    playback.y + playback.height <= box.y,
+                '窄屏导览与播放控制条重叠'
+            );
+            steps.push({ pressed, box });
+        }
+        assert.deepEqual(errors, [], '光电触控存在未捕获异常');
+        console.log('390×844 触控仿真：光电管 K → A → 清除，1 s 游标与标牌不变', JSON.stringify({ baseline, steps }));
+    } finally {
+        await page.close();
+    }
+}
+
 async function main() {
     const browser = await chromium.launch({
         channel: CHANNEL,
@@ -396,6 +496,7 @@ async function main() {
         await page.close();
         await runPendulumZoom(browser);
         await runRecordedPendulumTouch(browser);
+        await runPhotoelectricTouch(browser);
     } finally {
         await browser.close();
     }
