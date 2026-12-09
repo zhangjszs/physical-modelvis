@@ -54,6 +54,122 @@ async function observeStage(page, vendor) {
     }, vendor);
 }
 
+async function runTouch(browser, vendor) {
+    const page = await browser.newPage({
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true
+    });
+    page.setDefaultTimeout(16000);
+    try {
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(base.href, { waitUntil: 'domcontentloaded' });
+        assert.deepEqual(
+            await page.evaluate(() => [window.innerWidth, window.innerHeight, window.devicePixelRatio]),
+            [390, 844, 2]
+        );
+        await page
+            .getByRole('button', { name: /组合实验台/ })
+            .first()
+            .tap();
+        await page.getByRole('button', { name: /匀强磁场中的圆周运动/ }).tap();
+        const bar = page.getByRole('slider', { name: '轨迹回放进度' });
+        const canvas = page.locator('.composition-stage canvas');
+        await bar.waitFor();
+        const board = await canvas.boundingBox();
+        const slider = await bar.boundingBox();
+        assert.ok(
+            board &&
+                board.width >= 320 &&
+                board.height >= 240 &&
+                board.x >= 0 &&
+                board.y >= 0 &&
+                board.x + board.width <= 390 &&
+                board.y + board.height <= 844,
+            `窄屏舞台宽度不足或横向裁切：${JSON.stringify(board)}`
+        );
+        assert.ok(
+            slider && slider.width >= 120 && slider.x >= board.x && slider.x + slider.width <= board.x + board.width,
+            `窄屏游标过窄或越出舞台：${JSON.stringify(slider)}`
+        );
+
+        await observeStage(page, vendor);
+        const read = () => page.evaluate(() => window.compositionProbe);
+        const value = async () => Number(await bar.inputValue());
+        const tapSlider = async fraction => {
+            await bar.tap({ position: { x: Math.round(slider.width * fraction), y: Math.floor(slider.height / 2) } });
+        };
+        await tapSlider(0.7);
+        await page.waitForFunction(() => window.compositionProbe.samples > 2 && window.compositionProbe.fieldKey);
+        const forward = await value();
+        assert.ok(forward > 1, `触控游标未向前：${forward}`);
+        const before = await read();
+        await tapSlider(0.15);
+        const backward = await value();
+        assert.ok(backward < forward, `触控游标未返回：${backward}`);
+
+        const play = page.getByRole('button', { name: '播放 (空格)', exact: true });
+        const pause = page.getByRole('button', { name: '暂停 (空格)', exact: true });
+        const waitForProgress = from =>
+            page.waitForFunction(t => {
+                const input = document.querySelector('[aria-label="轨迹回放进度"]');
+                return input && Math.abs(Number(input.value) - t) > 0.05;
+            }, from);
+        await play.tap();
+        await waitForProgress(backward);
+        await pause.tap();
+        const paused = await value();
+        await settleFieldUpdates(page);
+        assert.equal(await value(), paused, '暂停后游标自行推进');
+
+        // Native Chromium touch input exercises OrbitControls; mouse emulation does not cover this path.
+        const touch = await page.context().newCDPSession(page);
+        const x = Math.round(board.x + 32);
+        const y = Math.round(board.y + 85);
+        await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        for (let i = 1; i <= 5; i++) {
+            await touch.send('Input.dispatchTouchEvent', {
+                type: 'touchMove',
+                touchPoints: [{ x: x + i * 9, y: y + i * 3 }]
+            });
+        }
+        await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await page.waitForFunction(
+            camera => window.compositionProbe.camera.some((x, i) => x !== camera[i]),
+            before.camera
+        );
+        assert.equal(await value(), paused, '转动视角不应推进暂停的游标');
+
+        await play.tap();
+        await waitForProgress(paused);
+        await pause.tap();
+        const resumed = await value();
+        await settleFieldUpdates(page);
+        const after = await read();
+        assert.equal(after.fieldChanges, before.fieldChanges, '触控操作重建了静态磁场线');
+        assert.deepEqual(after.trajectoryIds, before.trajectoryIds, '触控操作替换了批量轨迹');
+        assert.deepEqual(errors, [], '组合台窄屏触控存在未捕获异常');
+        console.log(
+            '390×844 触控仿真：组合场回放、暂停恢复及环视',
+            JSON.stringify({
+                boardWidth: board.width,
+                sliderWidth: slider.width,
+                samples: before.samples,
+                forward,
+                backward,
+                paused,
+                resumed,
+                fieldRebuilds: after.fieldChanges - before.fieldChanges,
+                trajectoryReplacements: after.trajectoryIds.length - before.trajectoryIds.length
+            })
+        );
+    } finally {
+        await page.close();
+    }
+}
+
 async function main() {
     const vendors = readdirSync(join(dist, 'assets')).filter(name => /^vendor-three-[\w-]+\.js$/.test(name));
     assert.equal(vendors.length, 1, '需提供启用独立 Three chunk 的生产构建目录');
@@ -133,6 +249,8 @@ async function main() {
                 trajectoryReplacementsOnDrag: after.trajectoryIds.length - before.trajectoryIds.length
             })
         );
+        await page.close();
+        await runTouch(browser, new URL(`assets/${vendors[0]}`, base).href);
     } finally {
         await browser.close();
     }
