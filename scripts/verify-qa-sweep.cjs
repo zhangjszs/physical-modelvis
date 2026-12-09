@@ -405,7 +405,6 @@ async function checkTimelineFollowsTime(page) {
 async function checkPlayback(page, findings) {
     const initial = await readPlayback(page);
     const play = page.locator('.playback-controls button[title="播放"]');
-    const pause = page.locator('.playback-controls button[title="暂停"]');
     const reset = page.locator('.playback-controls button[title="重置"]');
     if (initial?.skip) return { verdict: 'skip', reason: initial.skip };
     if (!initial || !(await play.isEnabled({ timeout: 1500 }).catch(() => false)) || !(await reset.count())) {
@@ -434,7 +433,14 @@ async function checkPlayback(page, findings) {
     runningErrors.forEach(h =>
         findings.push({ level: 'WARN', kind: 'text-anomaly-during-play', text: `${h.token} :: ${h.around}` })
     );
-    if (await pause.count()) await pause.click({ timeout: 2000 });
+    // 短时场景可能恰好播到末尾；在同一浏览器任务里检查并触发暂停，
+    // 避免 Playwright 等待一个已经从「暂停」变回「播放」的按钮。
+    const pauseRequested = await page.evaluate(() => {
+        const button = document.querySelector('.playback-controls button[title="暂停"]:enabled');
+        if (!button) return false;
+        button.click();
+        return true;
+    });
     const played = await readPlayback(page);
     await page.waitForTimeout(150);
     const paused = await readPlayback(page);
@@ -446,13 +452,21 @@ async function checkPlayback(page, findings) {
     endHits.forEach(h =>
         findings.push({ level: 'WARN', kind: 'text-anomaly-at-end', text: `${h.token} :: ${h.around}` })
     );
-    const playPassed = progressed && playbackMatchesLabel(played) && played.time === paused?.time;
+    const stoppedAtEnd = !pauseRequested && Math.abs((played?.time ?? NaN) - initial.max) <= 0.001;
+    const playPassed =
+        progressed && playbackMatchesLabel(played) && played.time === paused?.time && (pauseRequested || stoppedAtEnd);
     const endPassed = playbackMatchesLabel(end) && Math.abs(end.time - initial.max) <= 0.001;
     if (!playPassed) findings.push({ level: 'WARN', kind: 'playback', text: '播放未推进、未暂停或读数不一致' });
     if (!endPassed) findings.push({ level: 'WARN', kind: 'playback-seek-end', text: '拖到末尾后时间或读数不一致' });
     return {
         verdict: playPassed && endPassed ? 'pass' : 'fail',
-        play: { ok: playPassed, from: start?.time, to: played?.time, pausedAt: paused?.time },
+        play: {
+            ok: playPassed,
+            from: start?.time,
+            to: played?.time,
+            pausedAt: paused?.time,
+            stop: pauseRequested ? 'paused' : stoppedAtEnd ? 'ended' : 'unexpected'
+        },
         seekEnd: { ok: endPassed, target: initial.max, actual: end?.time }
     };
 }
