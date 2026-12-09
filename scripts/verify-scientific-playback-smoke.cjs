@@ -294,6 +294,77 @@ async function runPendulumZoom(browser) {
     }
 }
 
+/** touch-enabled Chromium only; explicit range values keep the CSV check reproducible. */
+async function runRecordedPendulumTouch(browser) {
+    const page = await browser.newPage({
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true
+    });
+    page.setDefaultTimeout(12000);
+    try {
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+        assert.deepEqual(
+            await page.evaluate(() => [window.innerWidth, window.innerHeight, window.devicePixelRatio]),
+            [390, 844, 2]
+        );
+        await page.getByRole('button', { name: '实验目录', exact: true }).tap();
+        await page.getByLabel('搜索实验').fill('单摆');
+        await page.locator('.directory-scene').filter({ hasText: '单摆 (简谐运动)' }).tap();
+        await page.getByRole('button', { name: /3D 器材/ }).tap();
+
+        const bar = page.locator('.playback-controls input[type=range]');
+        const enter = page.getByRole('button', { name: '独立 CSV 演示' });
+        const source = page.getByLabel('当前合成数据源');
+        const hud = page.getByRole('group', { name: '3D 单摆读数' });
+        const graph = page.getByLabel('单摆同帧数值');
+        const cursor = page.getByRole('slider', { name: '曲线时间' });
+        const gap = page.getByText('此时刻无观测数据', { exact: true });
+
+        await hud.waitFor();
+        await bar.fill('0.5');
+        await enter.tap();
+        await source.waitFor();
+        assert.match(await source.textContent(), /非实测/);
+        await page.getByRole('button', { name: '数据/图像', exact: true }).tap();
+        const results = [];
+        for (const [time, value] of [
+            ['0.9', /θ = -8\.15° · v = 0\.15 m\/s/],
+            ['1.2', /θ = — · v = —/],
+            ['1.5', /θ = -0\.13° · v = 0\.47 m\/s/],
+            ['1.2', /θ = — · v = —/],
+            ['0.9', /θ = -8\.15° · v = 0\.15 m\/s/]
+        ]) {
+            await cursor.fill(time);
+            const missing = time === '1.2';
+            await gap.waitFor({ state: missing ? 'visible' : 'hidden' });
+            await hud.waitFor({ state: missing ? 'hidden' : 'visible' });
+            await page.waitForFunction(expected => {
+                const arrow = document.querySelector('.pendulum-stage-velocity');
+                return Boolean(arrow) && arrow.hasAttribute('d') === expected;
+            }, !missing);
+            assert.equal(await bar.inputValue(), time);
+            const reading = await graph.textContent();
+            assert.match(reading, value);
+            results.push({ time, reading, hudVisible: !missing, velocityArrow: !missing });
+        }
+
+        const curve = page.locator('.graph-panel path.recharts-line-curve');
+        await curve.waitFor();
+        assert.equal((String(await curve.getAttribute('d')).match(/M/g) || []).length, 2, 'CSV 缺段不应连线');
+        await page.getByRole('button', { name: '退出 CSV 演示' }).tap();
+        await source.waitFor({ state: 'hidden' });
+        assert.equal(await bar.inputValue(), '0.5');
+        assert.deepEqual(errors, [], '触控窄视口存在未捕获异常');
+        console.log('390×844 触控仿真：正反向 CSV 缺测、图表断线及恢复求解器', JSON.stringify(results));
+    } finally {
+        await page.close();
+    }
+}
+
 async function main() {
     const browser = await chromium.launch({
         channel: CHANNEL,
@@ -324,6 +395,7 @@ async function main() {
         assert.deepEqual(errors, [], '浏览器存在未捕获异常');
         await page.close();
         await runPendulumZoom(browser);
+        await runRecordedPendulumTouch(browser);
     } finally {
         await browser.close();
     }

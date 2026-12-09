@@ -13,7 +13,7 @@
 | `verify-3d-smoke.cjs` | Playwright | **3D 实验仪器冒烟**：测试 14 个代表性 3D/2D 场景双轮切换与 Rig 渲染稳定性 | 需本地 Dev Server 运行中 |
 | `verify-e1-render-smoke.cjs` | Playwright | **基础 2D 渲染冒烟**：验证抛体、自由落体、机械波、分子扩散、布朗运动真实绘制 | 需本地 Dev Server 运行中 |
 | `verify-guidance-smoke.cjs` | Playwright | **课堂引导系统冒烟**：验证引导面板步进、回退、关闭及场景重定向 | 需本地 Dev Server 运行中 |
-| `verify-scientific-playback-smoke.cjs` | Playwright | **科学图形同帧回归**：平抛数值及切视图、单摆 CSV 缺测、W15 暗亮同帧与 200% 等效视口（720×450 CSS、DPR 2） | CI 使用生产构建预览；本地指定 `BASE_URL` |
+| `verify-scientific-playback-smoke.cjs` | Playwright | **科学图形同帧回归**：平抛数值及切视图、单摆 CSV 缺测、W15 暗亮同帧与 200% 等效视口（720×450 CSS、DPR 2）、390×844 触控仿真 | CI 使用生产构建预览；本地指定 `BASE_URL` |
 | `verify-stage-lifecycle.cjs` | Playwright | **20 轮单摆 ↔ 平抛**：每次等待目标 3D 读数和实际绘制，检查单一 Canvas、复用上下文及 2D 退出回收 | 生产预览；本地指定 `BASE_URL` |
 | `verify-composition-field-playback.cjs` | Playwright | **组合场回放诊断**：观察场线几何与轨迹替换；校验拖游标、环视、拖放与松手 | `BASE_URL` 和 `DIST_DIR` 指向同一份本地生产构建 |
 | `verify-dense-series.cjs` | Playwright | **高密曲线对拍**：独立 SVG 中的峰谷、缺测断线、原始游标和按需加载 | 本地生产预览，指定 `BASE_URL` |
@@ -57,7 +57,7 @@ npm run count:sync     # 实跑并回写文档三处标记行
 
 冒烟测试通过无头浏览器模拟真实用户操作，检测 Canvas/Three.js 渲染上下文是否出现未捕获异常。
 
-**W15 单摆生产复演。** 用 `npm run build:viz` 后启动 `npm run -w visualization preview`，再运行 `BASE_URL=http://localhost:4173/ node scripts/verify-scientific-playback-smoke.cjs`；若构建使用子路径，`BASE_URL` 也须带同一子路径。W15 段用 720×450 CSS 视口、DPR 2 模拟 1440×900 在 200% 缩放下的可用空间，不等同于真机或浏览器菜单缩放。输出暗/亮读数、主读数与控件矩形、交集面积和实际 DPR。
+**W15 单摆生产复演。** 用 `npm run build:viz` 后启动 `npm run -w visualization preview`，再运行 `BASE_URL=http://localhost:4173/ node scripts/verify-scientific-playback-smoke.cjs`；若构建使用子路径，`BASE_URL` 也须带同一子路径。W15 段用 720×450 CSS 视口、DPR 2 模拟 1440×900 在 200% 缩放下的可用空间，不等同于真机或浏览器菜单缩放。输出暗/亮读数、主读数与控件矩形、交集面积和实际 DPR。另在 390×844、DPR 2 的 Chromium 触控仿真下点击进入／退出 CSV 示例，对精确设置的正向与反向游标校验读数、缺测时隐藏的 HUD 和速度箭头、图表断线；不替代实体手机。
 
 修前 `d53ffef` 的同尺寸复现中，读数面板底边为 432 px，压进顶部为 386 px 的播放条；打开数据后舞台仅剩 3 px。探针还检查面板在舞台和工作区的裁切边界，避免只核对视口而漏报。
 
