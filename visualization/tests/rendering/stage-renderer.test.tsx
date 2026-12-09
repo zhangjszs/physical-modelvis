@@ -4,7 +4,7 @@
  * StageRenderer 把 renderer/canvas 从按场景 remount 的 EquipmentStage 提升为常驻拥有者:
  *   1. 挂载即创建 renderer 并把 canvas 放进 .stage-canvas-host, children 收到该实例;
  *   2. 卸载时 dispose + forceContextLoss (全应用唯一做上下文销毁的地方);
- *   3. children 重渲染 (等价场景切换) 不重建 renderer/canvas —— 上下文跨场景常驻的直接证据。
+ *   3. 旧器材卸载并等待下一场景时不重建 renderer/canvas —— 上下文跨场景常驻的直接证据。
  * three 的 WebGLRenderer 在本文件 mock (jsdom 无 WebGL)。
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -74,7 +74,7 @@ describe('StageRenderer 契约 (#81)', () => {
         expect(lossSpy).toHaveBeenCalledTimes(1);
     });
 
-    it('children 重渲染 (等价场景切换) 不重建 renderer/canvas', () => {
+    it('旧器材卸载并等待下一场景时不重建 renderer/canvas', () => {
         const seen: THREE.WebGLRenderer[] = [];
         const { rerender, container } = render(
             <StageRenderer>
@@ -84,6 +84,12 @@ describe('StageRenderer 契约 (#81)', () => {
                 }}
             </StageRenderer>
         );
+        const canvas = container.querySelector('.stage-canvas-host canvas');
+        expect(canvas).not.toBeNull();
+        rerender(<StageRenderer>{() => <div data-loading />}</StageRenderer>);
+        expect(container.querySelector('[data-scene]')).toBeNull();
+        expect(container.querySelector('[data-loading]')).not.toBeNull();
+        expect(container.querySelector('.stage-canvas-host canvas')).toBe(canvas);
         rerender(
             <StageRenderer>
                 {r => {
@@ -96,6 +102,7 @@ describe('StageRenderer 契约 (#81)', () => {
         expect(seen.length).toBe(2);
         expect(seen[1]).toBe(seen[0]);
         const canvases = container.querySelectorAll('.stage-canvas-host canvas');
-        expect(canvases.length).toBe(1);
+        expect(canvases).toHaveLength(1);
+        expect(canvases[0]).toBe(canvas);
     });
 });

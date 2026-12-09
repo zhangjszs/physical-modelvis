@@ -102,8 +102,11 @@ async function main() {
         const initial = await open(pendulum, { created: 0, draws: 0 });
         let before = initial;
         for (let i = 0; i < cycles; i++) {
-            before = await open(projectile, before);
-            before = await open(pendulum, before);
+            for (const scene of [projectile, pendulum]) {
+                before = await open(scene, before);
+                assert.equal(before.created, initial.created, `第 ${i + 1} 轮 ${scene[1]}：3D 切场不应重建上下文`);
+                assert.equal(before.lost, initial.lost, `第 ${i + 1} 轮 ${scene[1]}：3D 切场不应销毁上下文`);
+            }
         }
         await page.getByRole('button', { name: /2D 板书/ }).click();
         const handle = await page.waitForFunction(() => {
@@ -112,6 +115,7 @@ async function main() {
         });
         const after2D = await handle.jsonValue();
         await handle.dispose();
+        assert.equal(after2D.lost, before.lost + 1, '退出 3D 时应恰好释放当前上下文');
         assert.equal(after2D.created, after2D.lost, '退出 3D 后仍有未释放的已绘制上下文');
         assert.equal(after2D.lostWhileMounted, 0);
         assert.deepEqual(errors, []);

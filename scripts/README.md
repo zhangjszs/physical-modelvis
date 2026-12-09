@@ -14,7 +14,7 @@
 | `verify-e1-render-smoke.cjs` | Playwright | **基础 2D 渲染冒烟**：验证抛体、自由落体、机械波、分子扩散、布朗运动真实绘制 | 需本地 Dev Server 运行中 |
 | `verify-guidance-smoke.cjs` | Playwright | **课堂引导系统冒烟**：验证引导面板步进、回退、关闭及场景重定向 | 需本地 Dev Server 运行中 |
 | `verify-scientific-playback-smoke.cjs` | Playwright | **科学图形同帧回归**：平抛数值及切视图、单摆 CSV 缺测、W15 暗亮同帧与 200% 等效视口（720×450 CSS、DPR 2） | CI 使用生产构建预览；本地指定 `BASE_URL` |
-| `verify-stage-lifecycle.cjs` | Playwright | **20 轮单摆 ↔ 平抛**：每次等待目标 3D 读数和实际绘制，检查单一 Canvas、已绘制上下文回收和 2D 退出 | 生产预览；本地指定 `BASE_URL` |
+| `verify-stage-lifecycle.cjs` | Playwright | **20 轮单摆 ↔ 平抛**：每次等待目标 3D 读数和实际绘制，检查单一 Canvas、复用上下文及 2D 退出回收 | 生产预览；本地指定 `BASE_URL` |
 | `verify-composition-field-playback.cjs` | Playwright | **组合场回放诊断**：观察场线几何与轨迹替换；校验拖游标、环视、拖放与松手 | `BASE_URL` 和 `DIST_DIR` 指向同一份本地生产构建 |
 | `verify-dense-series.cjs` | Playwright | **高密曲线对拍**：独立 SVG 中的峰谷、缺测断线、原始游标和按需加载 | 本地生产预览，指定 `BASE_URL` |
 | `verify-ocr-mount.cjs` | Playwright | **OCR 拍照解题挂载冒烟**：验证入口按钮、弹窗打开、识别状态流转与关闭 | 需本地 Dev Server 运行中 |
@@ -100,4 +100,4 @@ npm run count:sync     # 实跑并回写文档三处标记行
 BASE_URL=http://127.0.0.1:4173/physical-modelvis/ node scripts/verify-stage-lifecycle.cjs
 ```
 
-可用 `BROWSER_EXECUTABLE` 指定 Chromium。输出 JSON 包含每次切换中实际绘制过的 WebGL2 上下文累计数、已经离开 DOM 且收到丢失事件的上下文数量和舞台 Canvas 数。切回 2D 后不应有仍存活的已绘制 3D 上下文；主动卸载与舞台仍挂载时的意外丢失分别记录。这是资源生命周期软件回归，不测显存，也不能代替桌面 GPU 或实体手机验收。
+可用 `BROWSER_EXECUTABLE` 指定 Chromium。输出 JSON 包含每次切换中实际绘制过的 WebGL2 上下文累计数、已经离开 DOM 且收到丢失事件的上下文数量和舞台 Canvas 数。两种 3D 场景间切换时，上下文创建与丢失累计数应保持不变；切回 2D 应恰好释放当前一个已绘制的 3D 上下文；主动卸载与舞台仍挂载时的意外丢失分别记录。这是资源生命周期软件回归，不测显存，也不能代替桌面 GPU 或实体手机验收。

@@ -17,6 +17,15 @@ const LazySimulationCanvas = lazy(() =>
     import('../simulation/SimulationCanvas').then(m => ({ default: m.SimulationCanvas }))
 );
 
+function EquipmentLoading() {
+    return (
+        <div className="equipment-loading">
+            <div className="loading-spinner" />
+            <span>加载 3D 实验器材…</span>
+        </div>
+    );
+}
+
 interface SceneStageProps {
     renderMode?: '3d' | '2d';
 }
@@ -51,29 +60,20 @@ export function SceneStage({ renderMode = '3d' }: SceneStageProps) {
                     }
                 >
                     {show3D ? (
-                        rigReady && rig ? (
-                            <Suspense
-                                fallback={
-                                    <div className="equipment-loading">
-                                        <div className="loading-spinner" />
-                                        <span>加载 3D 实验器材…</span>
-                                    </div>
-                                }
-                            >
-                                {/* StageRenderer 不按场景加 key —— renderer/canvas 跨场景常驻 (#81)；
-                                    key 仍留在 EquipmentStage 上, #70 的 remount + sceneId 绑定 rig 语义不变 */}
-                                <LazyStageRenderer>
-                                    {renderer => (
-                                        <LazyEquipmentStage key={currentScene} rig={rig} renderer={renderer} />
-                                    )}
-                                </LazyStageRenderer>
-                            </Suspense>
-                        ) : (
-                            <div className="equipment-loading">
-                                <div className="loading-spinner" />
-                                <span>加载 3D 实验器材…</span>
-                            </div>
-                        )
+                        <Suspense fallback={<EquipmentLoading />}>
+                            {/* 等新 rig 时只卸载器材，不卸载持有 WebGL context 的舞台。 */}
+                            <LazyStageRenderer>
+                                {renderer => (
+                                    <Suspense fallback={<EquipmentLoading />}>
+                                        {rigReady && rig ? (
+                                            <LazyEquipmentStage key={currentScene} rig={rig} renderer={renderer} />
+                                        ) : (
+                                            <EquipmentLoading />
+                                        )}
+                                    </Suspense>
+                                )}
+                            </LazyStageRenderer>
+                        </Suspense>
                     ) : (
                         <Suspense
                             fallback={
