@@ -1,3 +1,4 @@
+/* global window, HTMLCanvasElement */
 /*
  * 全场景 QA 巡检 sweep (Playwright, 只读检查不改代码)
  *
@@ -29,6 +30,8 @@
  *   QA_BASE           dev server 地址 (默认 http://localhost:5199/)
  *   QA_ONLY           只跑名字含该子串的场景 (调试用)
  *   QA_LIMIT          最多跑 N 个场景 (0 = 全部)
+ *   QA_CONTINUOUS     1 = 不刷新页面，并将舞台上下文意外丢失/浏览器上下文耗尽视为失败
+ *   BROWSER_EXECUTABLE 可选：本机 Chromium 可执行文件，默认使用 Playwright 浏览器
  *   QA_SKIP_PARAMS    1 = 跳过参数边界扫描 (最快)
  *   QA_OUT            报告输出路径 (默认 .scratch/qa-sweep.json)
  *   QA_CHANNEL        浏览器渠道: 留空 = Playwright 自带 chromium (跨平台默认);
@@ -78,7 +81,8 @@ const INTERACT_ONLY = process.env.QA_INTERACT_ONLY || '';
 const DRAWER_FALLBACK_RE = /图表加载失败|加载失败/;
 
 /** 每跑 N 个场景重载一次页面, 规避浏览器 WebGL 上下文数量上限造成的假红 */
-const RELOAD_EVERY = 20;
+const CONTINUOUS = process.env.QA_CONTINUOUS === '1';
+const RELOAD_EVERY = CONTINUOUS ? 0 : 20;
 
 const ANOMALY_RE = /\bNaN\b|\bInfinity\b|\bundefined\b/;
 
@@ -429,11 +433,37 @@ async function clickScene(page, name) {
 }
 
 (async () => {
-    const browser = await chromium.launch({ headless: true, ...(CHANNEL ? { channel: CHANNEL } : {}) });
+    const browser = await chromium.launch({
+        headless: true,
+        ...(CHANNEL ? { channel: CHANNEL } : {}),
+        executablePath: process.env.BROWSER_EXECUTABLE || undefined
+    });
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
     let current = '';
     const logs = [];
+    const stageContextFindings = [];
+    let reloads = 0;
+    let documentsLoaded = 0;
+    page.on('domcontentloaded', () => documentsLoaded++);
+    if (CONTINUOUS) {
+        await page.exposeBinding('reportQaStageContextLoss', () => {
+            stageContextFindings.push({ scene: current, kind: 'mounted-context-lost' });
+        });
+        await page.addInitScript(() => {
+            // 脱离 DOM 的 Canvas 主动释放不经过 document，只有还挂在舞台上的丢失才算异常。
+            document.addEventListener(
+                'webglcontextlost',
+                event => {
+                    const target = event.target;
+                    if (target instanceof HTMLCanvasElement && target.matches('.stage-viewport canvas')) {
+                        void window.reportQaStageContextLoss();
+                    }
+                },
+                true
+            );
+        });
+    }
     // 性能双趟期间 (inPerfPass) 的报错单独归档, 不与主巡检 findings 混算
     let inPerfPass = false;
     const perfLogs = [];
@@ -446,6 +476,9 @@ async function clickScene(page, name) {
         });
     });
     page.on('console', m => {
+        if (CONTINUOUS && /too many active webgl contexts/i.test(m.text())) {
+            stageContextFindings.push({ scene: current, kind: 'context-limit-warning', text: m.text() });
+        }
         if (m.type() === 'error')
             (inPerfPass ? perfLogs : logs).push({
                 scene: current,
@@ -474,7 +507,8 @@ async function clickScene(page, name) {
         const findings = [];
         const before = logs.length;
 
-        if (i > 0 && i % RELOAD_EVERY === 0) {
+        if (RELOAD_EVERY > 0 && i > 0 && i % RELOAD_EVERY === 0) {
+            reloads++;
             await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 90000 });
             await page.waitForSelector('.directory-scene', { timeout: 60000 });
             await expandDetails(page);
@@ -960,6 +994,7 @@ async function clickScene(page, name) {
                 base: BASE,
                 at: new Date().toISOString(),
                 strict: STRICT,
+                session: { continuous: CONTINUOUS, reloads, documentsLoaded, stageContextFindings },
                 perf,
                 // #75: checked=false = QA_SKIP_OCR 跳过; state 段缺省 = 入口缺失/未打开; findings 含结构性与 console 错误明细
                 ocr: { checked: !SKIP_OCR, ...(ocr ?? {}), findings: ocrFindings },
@@ -1018,7 +1053,11 @@ async function clickScene(page, name) {
         `口径: QA_STRICT=${STRICT}` +
             (STRICT === 'canvas' ? ' (console 报错与错误提示条已降级为 WARN — 仍上报但不拦截)' : '')
     );
+    const unexpectedNavigation = CONTINUOUS && documentsLoaded !== 1;
+    console.log(
+        `会话: 页面加载 ${documentsLoaded} 次 | 脚本刷新 ${reloads} 次 | WebGL 上下文异常 ${CONTINUOUS ? stageContextFindings.length : '未监测'}`
+    );
     console.log(`报告: ${OUT}`);
     await browser.close();
-    process.exit(errN + perfErrN + ocrErrN > 0 ? 1 : 0);
+    process.exit(errN + perfErrN + ocrErrN + stageContextFindings.length > 0 || unexpectedNavigation ? 1 : 0);
 })();

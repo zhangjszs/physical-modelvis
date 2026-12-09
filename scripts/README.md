@@ -101,3 +101,13 @@ BASE_URL=http://127.0.0.1:4173/physical-modelvis/ node scripts/verify-stage-life
 ```
 
 可用 `BROWSER_EXECUTABLE` 指定 Chromium。输出 JSON 包含每次切换中实际绘制过的 WebGL2 上下文累计数、已经离开 DOM 且收到丢失事件的上下文数量和舞台 Canvas 数。两种 3D 场景间切换时，上下文创建与丢失累计数应保持不变；切回 2D 应恰好释放当前一个已绘制的 3D 上下文；主动卸载与舞台仍挂载时的意外丢失分别记录。这是资源生命周期软件回归，不测显存，也不能代替桌面 GPU 或实体手机验收。
+
+### 6. 123 场景连续巡检（不刷新）
+
+渲染器跨 3D 场景复用后，可对同一份生产预览启用连续会话，避免每 20 个场景的整页刷新清掉累积问题：
+
+```sh
+QA_CONTINUOUS=1 QA_STRICT=error QA_BASE=http://127.0.0.1:4173/physical-modelvis/ node scripts/verify-qa-sweep.cjs
+```
+
+报告应显示 `session.reloads = 0` 且 `session.documentsLoaded = 1`；活跃舞台意外丢失 WebGL 上下文或浏览器报告达到上下文上限时，`session.stageContextFindings` 记录场景并使探针失败。切换到 2D 后主动释放 Canvas 不算异常。默认巡检和 CI 口径不变；这不是显存或真机帧时测量。
