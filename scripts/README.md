@@ -17,7 +17,7 @@
 | `verify-playback-rollback.mjs` | Node.js | **生产回退构建矩阵**：单独禁用单摆、平抛或碰撞的托管时间轴，逐项执行录制源依赖及原有包体门禁 | 先 `npm ci` 和 `npm run build:core`；不覆盖默认 `dist` |
 | `verify-stage-lifecycle.cjs` | Playwright | **20 轮单摆 ↔ 平抛**：每次等待目标 3D 读数和实际绘制，检查单一 Canvas、复用上下文及 2D 退出回收 | 生产预览；本地指定 `BASE_URL` |
 | `verify-composition-field-playback.cjs` | Playwright | **组合场回放诊断**：观察场线几何与轨迹替换；校验桌面游标、环视、拖放与松手，以及 390×844 触控回放、暂停恢复与环视 | `BASE_URL` 和 `DIST_DIR` 指向同一份本地生产构建 |
-| `verify-dense-series.cjs` | Playwright | **高密曲线对拍**：独立 SVG 中的峰谷、缺测断线、原始游标和按需加载 | 本地生产预览，指定 `BASE_URL` |
+| `verify-dense-series.cjs` | Playwright | **高密曲线对拍**：独立 SVG 中的峰谷、缺测断线、原始游标和按需加载 | CI 使用同一生产构建预览；本地指定 `BASE_URL` |
 | `verify-ocr-mount.cjs` | Playwright | **OCR 拍照解题挂载冒烟**：验证入口按钮、弹窗打开、识别状态流转与关闭 | 需本地 Dev Server 运行中 |
 | `verify-3d-scene-switching.js` | 浏览器控制台 | **全量场景切换测试**：零依赖脚本，在浏览器 DevTools 控制台直接执行，全自动化遍历 123 个场景 | 浏览器控制台直接执行 |
 | `capture-screenshots.mjs` | Playwright | **README 界面演示截图一键复采**：自构建生产产物 + 自起停 `vite preview`，采集 6 张关键界面到 `docs/screenshots/`（两遍复采逐字节一致） | 需 playwright 与系统中文字体 |

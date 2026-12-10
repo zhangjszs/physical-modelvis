@@ -192,6 +192,11 @@ jobs:
         env:
           BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
 
+      - name: 高密曲线保峰、断线与按需加载
+        run: node scripts/verify-dense-series.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+
       - name: 输出 preview 服务日志（仅失败时）
         if: failure()
         run: tail -60 /tmp/vite-preview.log || true
