@@ -72,6 +72,9 @@ jobs:
       - name: 首屏包体积门禁 (≤70kB gzip)
         run: node scripts/check-bundle-size.mjs
 
+      - name: 科学播放三种回退构建
+        run: node scripts/verify-playback-rollback.mjs
+
       - name: physics-core 发布 dry-run 门禁 (#107, 不发布/不触网/无 token)
         run: node scripts/check-publish-dryrun.mjs
 

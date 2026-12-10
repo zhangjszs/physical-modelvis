@@ -58,7 +58,7 @@ npm run count:sync     # 实跑并回写文档三处标记行
 
 冒烟测试通过无头浏览器模拟真实用户操作，检测 Canvas/Three.js 渲染上下文是否出现未捕获异常。
 
-**W25–26 回退构建。** 在根目录先运行 `npm ci` 和 `npm run build:core`，再运行 `node scripts/verify-playback-rollback.mjs`。三项分别只关一个开关，各自在临时目录按 `/physical-modelvis/` 构建；不修改默认构建，也不替代 `npm run precheck` 或浏览器验收。播放所有权与旧路径单步另外由 `playback-rollback-store.test.ts` 验证。
+**W25–26 回退构建。** 在根目录先运行 `npm ci` 和 `npm run build:core`，再运行 `node scripts/verify-playback-rollback.mjs`。三项分别只关一个开关，各自在临时目录按 `/physical-modelvis/` 构建；不修改默认构建。主 CI 在默认包体检查之后自动运行同一命令；它不替代 `npm run precheck` 或浏览器验收。播放所有权与旧路径单步另外由 `playback-rollback-store.test.ts` 验证。
 
 **W15 单摆生产复演。** 用 `npm run build:viz` 后启动 `npm run -w visualization preview`，再运行 `BASE_URL=http://localhost:4173/ node scripts/verify-scientific-playback-smoke.cjs`；若构建使用子路径，`BASE_URL` 也须带同一子路径。W15 段用 720×450 CSS 视口、DPR 2 模拟 1440×900 在 200% 缩放下的可用空间，不等同于真机或浏览器菜单缩放。输出暗/亮读数、主读数与控件矩形、交集面积和实际 DPR。另在 390×844、DPR 2 的 Chromium 触控仿真下点击进入／退出 CSV 示例，对精确设置的正向与反向游标校验读数、缺测时隐藏的 HUD 和速度箭头、图表断线；不替代实体手机。
 
