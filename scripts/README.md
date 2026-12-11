@@ -13,7 +13,7 @@
 | `verify-3d-smoke.cjs` | Playwright | **3D 实验仪器冒烟**：测试 14 个代表性 3D/2D 场景双轮切换与 Rig 渲染稳定性 | 需本地 Dev Server 运行中 |
 | `verify-e1-render-smoke.cjs` | Playwright | **基础 2D 渲染冒烟**：验证抛体、自由落体、机械波、分子扩散、布朗运动真实绘制 | 需本地 Dev Server 运行中 |
 | `verify-guidance-smoke.cjs` | Playwright | **课堂引导系统冒烟**：验证引导面板步进、回退、关闭及场景重定向 | 需本地 Dev Server 运行中 |
-| `verify-scientific-playback-smoke.cjs` | Playwright | **科学图形同帧回归**：平抛数值及切视图、单摆 CSV 缺测、W15 暗亮同帧与 200% 等效视口（720×450 CSS、DPR 2）、390×844 单摆与光电管触控仿真 | CI 使用生产构建预览；本地指定 `BASE_URL` |
+| `verify-scientific-playback-smoke.cjs` | Playwright | **科学图形同帧回归**：平抛数值及切视图、单摆 CSV 缺测、W23 Gallery 两源与录制分包失败回退、W15 暗亮同帧与 200% 等效视口（720×450 CSS、DPR 2）、390×844 单摆与光电管触控仿真 | CI 使用生产构建预览；本地指定 `BASE_URL` |
 | `verify-playback-rollback.mjs` | Node.js | **生产回退构建矩阵**：单独禁用单摆、平抛或碰撞的托管时间轴，逐项执行录制源依赖及原有包体门禁 | 先 `npm ci` 和 `npm run build:core`；不覆盖默认 `dist` |
 | `verify-stage-lifecycle.cjs` | Playwright | **20 轮单摆 ↔ 平抛**：每次等待目标 3D 读数和实际绘制，检查单一 Canvas、复用上下文及 2D 退出回收 | 生产预览；本地指定 `BASE_URL` |
 | `verify-composition-field-playback.cjs` | Playwright | **组合场回放诊断**：观察场线几何与轨迹替换；校验桌面游标、环视、拖放与松手，以及 390×844 触控回放、暂停恢复与环视 | `BASE_URL` 和 `DIST_DIR` 指向同一份本地生产构建 |

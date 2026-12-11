@@ -9,6 +9,7 @@ const { chromium } = require('playwright');
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:4173/';
 const CHANNEL = process.env.SMOKE_BROWSER_CHANNEL || undefined;
+const RECORDED_CHUNK = /\/assets\/syntheticPendulum-[^/]+\.js$/;
 
 async function assertProjectilePosition(readout, time) {
     const text = await readout.textContent();
@@ -121,9 +122,13 @@ async function checkGalleryBinding(page, source, hasPosition) {
     await page.getByRole('button', { name: '关闭实验示例' }).click();
 }
 
-async function runPendulum(page, bar) {
-    await page.getByLabel('搜索实验').last().fill('单摆');
-    await page.locator('.directory-scene').filter({ hasText: '单摆 (简谐运动)' }).last().click();
+async function openGalleryChoice(page, name) {
+    await page.getByRole('button', { name: '实验示例', exact: true }).click();
+    await page.getByRole('button', { name, exact: true }).click();
+}
+
+async function runPendulum(page, bar, recordedRequests) {
+    await openGalleryChoice(page, '打开单摆仿真');
     const openData = page.getByRole('button', { name: '数据/图像', exact: true });
     if (await openData.isVisible()) await openData.click();
     const pendulum = page.getByLabel('单摆同帧数值');
@@ -131,10 +136,13 @@ async function runPendulum(page, bar) {
     await bar.fill('0.5');
     const before = await pendulum.textContent();
     await checkGalleryBinding(page, '求解器', true);
+    assert.equal(recordedRequests.length, 0, '冷启动、打开 Gallery 或进入求解器不得请求录制源');
 
-    await page.getByRole('button', { name: '独立 CSV 演示' }).click();
+    await openGalleryChoice(page, '打开单摆 CSV 回放');
     const marker = page.getByLabel('当前合成数据源');
     await marker.waitFor();
+    assert.match(await marker.textContent(), /非实测/);
+    assert.equal(recordedRequests.length, 1, 'Gallery 回放应按需请求一次独立录制源');
     const gap = page.getByText('此时刻无观测数据', { exact: true });
     await bar.fill('0.9');
     await gap.waitFor({ state: 'hidden' });
@@ -151,7 +159,40 @@ async function runPendulum(page, bar) {
     await marker.waitFor({ state: 'hidden' });
     assert.equal(await bar.inputValue(), '0.5');
     assert.equal(await pendulum.textContent(), before);
-    console.log('单摆：换源、缺测、恢复有效样本、退出恢复原运行通过。');
+    assert.equal(recordedRequests.length, 1, '恢复求解器不应再次请求录制源');
+    console.log('单摆 Gallery：求解器不请求 CSV；回放只请求一次；缺测、恢复有效样本、退出恢复原运行通过。');
+}
+
+async function runGalleryLoadFailure(browser) {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    page.setDefaultTimeout(12000);
+    try {
+        const errors = [];
+        let failures = 0;
+        page.on('pageerror', error => errors.push(error.message));
+        await page.route(RECORDED_CHUNK, route => {
+            failures++;
+            return route.abort('failed');
+        });
+        await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+        await openGalleryChoice(page, '打开单摆 CSV 回放');
+        const error = page.getByRole('alert').filter({ hasText: '无法加载独立 CSV 演示' });
+        await error.waitFor();
+        assert.equal(failures, 1);
+        assert.equal(await page.getByLabel('当前合成数据源').count(), 0, '加载失败不得进入录制回放状态');
+
+        await openGalleryChoice(page, '打开单摆仿真');
+        await error.waitFor({ state: 'hidden' });
+        const openData = page.getByRole('button', { name: '数据/图像', exact: true });
+        if (await openData.isVisible()) await openData.click();
+        await page.locator('.playback-controls input[type=range]').fill('0.5');
+        await checkGalleryBinding(page, '求解器', true);
+        assert.equal(failures, 1, '退出错误状态后不应偷偷重试录制源');
+        assert.deepEqual(errors, [], '录制源不可用不应造成未捕获异常');
+        console.log('单摆 Gallery 负例：录制分包失败有明确提示；可回到求解器并读取有效绑定。');
+    } finally {
+        await page.close();
+    }
 }
 
 /** 1440×900 @ 200% 的等效 CSS 空间；不是浏览器菜单缩放或真机试验。 */
@@ -487,13 +528,18 @@ async function main() {
                 };
             }
         });
+        const recordedRequests = [];
+        page.on('request', request => {
+            if (RECORDED_CHUNK.test(request.url())) recordedRequests.push(request.url());
+        });
         await page.goto(BASE, { waitUntil: 'domcontentloaded' });
         const bar = page.locator('.playback-controls input[type=range]');
         await runProjectile(page, bar);
         await runCollision(page, bar);
-        await runPendulum(page, bar);
+        await runPendulum(page, bar, recordedRequests);
         assert.deepEqual(errors, [], '浏览器存在未捕获异常');
         await page.close();
+        await runGalleryLoadFailure(browser);
         await runPendulumZoom(browser);
         await runRecordedPendulumTouch(browser);
         await runPhotoelectricTouch(browser);
