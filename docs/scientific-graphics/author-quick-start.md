@@ -14,9 +14,37 @@
 3. 用 [Provider](../../visualization/src/scientific/pendulumProvider.ts) 暴露有界只读帧。替换来源时发布新 run ID，过期帧丢弃；[Timeline](../../visualization/src/scientific/playbackTimeline.ts) 负责唯一时钟。不要把 UI 的 rAF 又变成第二个推进者。
 4. 真实零与缺失不同：零保留；空字段或区间断点返回缺失，不跨段插值；元数据单位错误则拒绝输入。不要用趋势平均、临近帧或默认物理常数填充缺测数值。
 
+## 最小迁移示例：单摆的独立数据
+
+以 [CSV 样本](../../visualization/src/scientific/fixtures/synthetic-pendulum.csv)与[加载器](../../visualization/src/scientific/fixtures/syntheticPendulum.ts)为模板。替换样本时，同时更新来源、许可和 `maxGapS`；先由 `parseRecordedPendulum` 校验并生成 `PendulumSource`，再由 `createRecordedPendulumDisplay` 装配现有舞台需要的显示数据。当前 Gallery 示例要求每个实际采样点都有位置和速度；采样点之间可以有缺口。位置与速度不完整时不要补零让该示例通过。
+
+供 UI 读取的静态标注从[单摆声明示例](../../visualization/src/scientific/fixtures/pendulumSceneBinding.ts)复制：`bob.position` 是主通道（`vec2`、m），`bob.angle` 是可选通道（`scalar`、rad）。缺主位置拒绝运行；缺摆角只隐藏标注并说明原因。这个绑定不替代现有 Rig，也不改变 CSV 游标的取值。若迁移到新的录制入口，同步更新 [构建依赖检查的入口](../../visualization/vite.config.ts)，确保新入口的运行时导入链不经过 `physics-core`。录制模块独立于求解器，不代表整个工作台不下载引擎。
+
 ## 提交前验收
 
-从仓库根目录运行 `npm ci`、`npm run build:core` 与 `npm run precheck`。修改适配器时至少复跑 `cd visualization && npx vitest run tests/unit/recordedPendulumSource.test.ts tests/workbench/pendulum-playback-store.test.ts`；用同一时间点比较图表与摆球，再测试缺测、换场后旧数据不落入新场景、退出恢复、键盘与触摸。记录精确 SHA、视口、定量结果及未做的真机检查。
+从干净检出的仓库根目录开始，Node 版本与 [CI](../../.github/workflows/ci.yml) 对齐。以下为 POSIX shell 命令（Windows 可在 WSL 运行）；若已备好兼容的 Chromium，可跳过浏览器安装并在运行探针时设置 `BROWSER_EXECUTABLE`。
+
+```sh
+git rev-parse HEAD
+npm ci
+VITE_BASE_PATH=/physical-modelvis/ npm run precheck
+npm exec -w visualization -- vitest run \
+  tests/unit/recordedPendulumSource.test.ts \
+  tests/unit/recorded-source-boundary.test.ts \
+  tests/unit/scene-binding-schema.test.ts \
+  tests/workbench/pendulum-playback-store.test.ts \
+  tests/workbench/pendulum-binding-preview.test.tsx
+npx playwright install chromium
+VITE_BASE_PATH=/physical-modelvis/ npm run -w visualization preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+保持 preview 运行，在另一个仓库根目录终端用同一产物复跑：
+
+```sh
+BASE_URL=http://127.0.0.1:4173/physical-modelvis/ node scripts/verify-scientific-playback-smoke.cjs
+```
+
+验收时记录提交 SHA、视口和关键读数。浏览器需验证求解器不下载录制分包、打开回放才下载、加载失败可回到求解器，以及缺测断线和退出后恢复原运行。再核对静态绑定的主／辅通道、旧运行丢弃、2D/3D 与图表同帧。Chromium 触控仿真不代表已做实体手机或 GPU 测量。
 
 回退时可用 `VITE_PENDULUM_TIMELINE=off` 构建：CSV 入口禁用，单摆走旧路径。若只是撤下入口，保留数据来源说明与已有回归，不发布新版本，也不调整生产安全策略。
 
