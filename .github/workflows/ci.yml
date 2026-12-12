@@ -197,6 +197,13 @@ jobs:
         env:
           BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
 
+      - name: 科学图形 20 轮三维切场资源回收（系统字体）
+        timeout-minutes: 4
+        run: node scripts/verify-stage-lifecycle.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+          STAGE_LIFECYCLE_FONT_MODE: system
+
       - name: 输出 preview 服务日志（仅失败时）
         if: failure()
         run: tail -60 /tmp/vite-preview.log || true
