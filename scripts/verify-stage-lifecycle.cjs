@@ -7,18 +7,32 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const base = process.env.BASE_URL ?? 'http://localhost:4173/';
+const fontMode = process.env.STAGE_LIFECYCLE_FONT_MODE ?? 'network';
+const interStylesheet = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap';
 const cycles = 20;
 const viewport = { width: 1440, height: 900 };
 const pendulum = ['单摆', '单摆 (简谐运动)', '3D 单摆读数'];
 const projectile = ['抛体运动', '抛体运动 (平抛+斜抛)', '3D 抛体速度'];
 
 async function main() {
+    assert.ok(fontMode === 'network' || fontMode === 'system', 'STAGE_LIFECYCLE_FONT_MODE must be network or system');
     const browser = await chromium.launch({
         executablePath: process.env.BROWSER_EXECUTABLE || undefined,
         channel: process.env.SMOKE_BROWSER_CHANNEL || undefined
     });
     try {
         const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+        let fontResponses = 0;
+        if (fontMode === 'system') {
+            await page.route(
+                url => url.href === interStylesheet,
+                async route => {
+                    assert.equal(route.request().resourceType(), 'stylesheet');
+                    fontResponses++;
+                    await route.fulfill({ status: 200, contentType: 'text/css', body: '/* system font fallback */' });
+                }
+            );
+        }
         const errors = [];
         const samples = [];
         page.on('pageerror', error => errors.push(error.message));
@@ -76,6 +90,9 @@ async function main() {
         });
 
         await page.goto(base, { waitUntil: 'domcontentloaded' });
+        if (fontMode === 'system') {
+            assert.equal(fontResponses, 1, 'Expected exactly one Inter stylesheet substitution');
+        }
 
         async function open([query, title, readout], previous) {
             await page.getByLabel('搜索实验').last().fill(query);
@@ -119,7 +136,18 @@ async function main() {
         assert.equal(after2D.created, after2D.lost, '退出 3D 后仍有未释放的已绘制上下文');
         assert.equal(after2D.lostWhileMounted, 0);
         assert.deepEqual(errors, []);
-        console.log(JSON.stringify({ browser: browser.version(), viewport, cycles, initial, after2D, samples }));
+        console.log(
+            JSON.stringify({
+                browser: browser.version(),
+                viewport,
+                cycles,
+                fontMode,
+                fontResponses,
+                initial,
+                after2D,
+                samples
+            })
+        );
     } finally {
         await browser.close();
     }

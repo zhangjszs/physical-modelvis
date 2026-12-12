@@ -105,6 +105,12 @@ npm run count:sync     # 实跑并回写文档三处标记行
 BASE_URL=http://127.0.0.1:4173/physical-modelvis/ node scripts/verify-stage-lifecycle.cjs
 ```
 
+若环境无法访问 Inter 外部样式表，可单独复跑资源生命周期：给同一命令加
+`STAGE_LIFECYCLE_FONT_MODE=system`。它只在探针浏览器内用空 CSS 替换当前页面的
+Inter 样式表，要求恰好命中一次，并在 JSON 中记录 `fontMode` 与 `fontResponses`。
+仍严格检查所有浏览器错误、上下文计数与绘制；默认联网模式不变。此模式不验证外部字体、
+字体版式或真机 GPU 帧时。
+
 可用 `BROWSER_EXECUTABLE` 指定 Chromium。输出 JSON 包含每次切换中实际绘制过的 WebGL2 上下文累计数、已经离开 DOM 且收到丢失事件的上下文数量和舞台 Canvas 数。两种 3D 场景间切换时，上下文创建与丢失累计数应保持不变；切回 2D 应恰好释放当前一个已绘制的 3D 上下文；主动卸载与舞台仍挂载时的意外丢失分别记录。这是资源生命周期软件回归，不测显存，也不能代替桌面 GPU 或实体手机验收。
 
 ### 6. 123 场景连续巡检（不刷新）
