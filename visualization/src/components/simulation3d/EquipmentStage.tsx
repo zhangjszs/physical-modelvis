@@ -18,6 +18,7 @@ import { QUANTITY_SEMANTICS, quantityCssColor, quantityLegend } from '../../scie
  *   - getOrigin(params)             → 轨迹起点（发射口 / 释放点）
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
     PENDULUM_VELOCITY_MAX_PX,
     PENDULUM_VELOCITY_PX_PER_MPS,
@@ -162,6 +163,7 @@ interface EquipmentStageProps {
     cameraTarget?: [number, number, number];
     /** 舞台说明文字 */
     caption?: (params: Record<string, number>) => string;
+    readoutDock?: HTMLElement | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -203,11 +205,19 @@ const BALL_COLORS = [0x2563eb, 0xdc2626, 0x16a34a] as const;
 // 组件
 // ---------------------------------------------------------------------------
 
-export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, caption }: EquipmentStageProps) {
+export function EquipmentStage({
+    rig,
+    renderer,
+    cameraPosition,
+    cameraTarget,
+    caption,
+    readoutDock
+}: EquipmentStageProps) {
     const worldAnchorRef = useRef<HTMLDivElement>(null);
     const traceRef = useRef<ReturnType<typeof createStageTraceEvidence> | null>(null);
     const previousAnchors = useRef<OverlayPlacement[]>([]);
     const overlayRef = useRef<HTMLDivElement>(null);
+    const readoutRef = useRef<HTMLDivElement>(null);
     const anchorRef = useRef<SVGCircleElement>(null);
     const velocityArrowRef = useRef<SVGPathElement>(null);
     const angleReadoutRef = useRef<HTMLSpanElement>(null);
@@ -239,6 +249,10 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     // 按需渲染脏标记 (#79)：暂停期间只有交互(controls change)或 store 状态变化才补一帧,
     // 初始为 true 保证挂载后首帧一定渲染
     const dirtyRef = useRef(true);
+    // A responsive move remounts the same panel; refresh its text even if paused.
+    useEffect(() => {
+        dirtyRef.current = true;
+    }, [readoutDock]);
     const selectPhotoelectricPart = (part: PhotoelectricPart | null) => {
         photoelectricPartRef.current = part;
         setPhotoelectricPart(part);
@@ -880,7 +894,9 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                             if (speedReadoutRef.current.textContent !== speedText)
                                 speedReadoutRef.current.textContent = speedText;
                         }
-                        overlay.hidden = !positionAvailable || !primaryBallPos;
+                        const hidden = !positionAvailable || !primaryBallPos;
+                        overlay.hidden = hidden;
+                        if (readoutRef.current) readoutRef.current.hidden = hidden;
                     }
                     const anchorRoot = worldAnchorRef.current;
                     if (anchorRoot && rig.getOverlayAnchors) {
@@ -946,6 +962,47 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         handles.controls.update();
     };
 
+    const readout = (
+        <div
+            className="pendulum-stage-readout-panel"
+            ref={readoutRef}
+            hidden
+            role="group"
+            aria-label={showPendulumReadout ? '3D 单摆读数' : '3D 抛体速度'}
+            tabIndex={0}
+        >
+            {recording && <span>合成回放</span>}
+            {showPendulumReadout && (
+                <>
+                    <span>摆长 {pendulumLength === null ? '—' : `${pendulumLength.toFixed(2)} m`}</span>
+                    {pendulumPeriod !== null && <span>周期 {pendulumPeriod.toFixed(2)} s（仿真）</span>}
+                    <span>
+                        摆角 <span ref={angleReadoutRef}>—</span>
+                    </span>
+                </>
+            )}
+            <span>
+                速度 <span ref={speedReadoutRef}>—</span>
+            </span>
+            {visibleLayers.trajectory && (
+                <span className="pendulum-stage-velocity-key">
+                    {recording ? TRACE_LEGEND.recording : TRACE_LEGEND.engine} · {TRACE_LEGEND.played} ·{' '}
+                    {TRACE_LEGEND.strobe}
+                </span>
+            )}
+            {visibleLayers.velocityVector && (
+                <span
+                    className="pendulum-stage-velocity-key"
+                    title="箭头方向为速度在当前视角中的投影"
+                    aria-label={`屏幕速度箭头：每米每秒 ${PENDULUM_VELOCITY_PX_PER_MPS} 像素，最长 ${PENDULUM_VELOCITY_MAX_PX} 像素`}
+                >
+                    {quantityLegend('velocity')} · {PENDULUM_VELOCITY_PX_PER_MPS} px/(m/s) · ≤{PENDULUM_VELOCITY_MAX_PX}{' '}
+                    px
+                </span>
+            )}
+        </div>
+    );
+
     // 舞台容器与 canvas 由 StageRenderer 持有；本组件只渲染逐场景的 overlay UI
     return (
         <>
@@ -967,42 +1024,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                             strokeDasharray={QUANTITY_SEMANTICS.velocity.dash.join(' ')}
                         />
                     </svg>
-                    <div
-                        className="pendulum-stage-readout-panel"
-                        role="group"
-                        aria-label={showPendulumReadout ? '3D 单摆读数' : '3D 抛体速度'}
-                        tabIndex={0}
-                    >
-                        {recording && <span>合成回放</span>}
-                        {showPendulumReadout && (
-                            <>
-                                <span>摆长 {pendulumLength === null ? '—' : `${pendulumLength.toFixed(2)} m`}</span>
-                                {pendulumPeriod !== null && <span>周期 {pendulumPeriod.toFixed(2)} s（仿真）</span>}
-                                <span>
-                                    摆角 <span ref={angleReadoutRef}>—</span>
-                                </span>
-                            </>
-                        )}
-                        <span>
-                            速度 <span ref={speedReadoutRef}>—</span>
-                        </span>
-                        {visibleLayers.trajectory && (
-                            <span className="pendulum-stage-velocity-key">
-                                {recording ? TRACE_LEGEND.recording : TRACE_LEGEND.engine} · {TRACE_LEGEND.played} ·{' '}
-                                {TRACE_LEGEND.strobe}
-                            </span>
-                        )}
-                        {visibleLayers.velocityVector && (
-                            <span
-                                className="pendulum-stage-velocity-key"
-                                title="箭头方向为速度在当前视角中的投影"
-                                aria-label={`屏幕速度箭头：每米每秒 ${PENDULUM_VELOCITY_PX_PER_MPS} 像素，最长 ${PENDULUM_VELOCITY_MAX_PX} 像素`}
-                            >
-                                {quantityLegend('velocity')} · {PENDULUM_VELOCITY_PX_PER_MPS} px/(m/s) · ≤
-                                {PENDULUM_VELOCITY_MAX_PX} px
-                            </span>
-                        )}
-                    </div>
+                    {readoutDock ? createPortal(readout, readoutDock) : readout}
                 </div>
             )}
             {rig.getOverlayAnchors && <WorldAnchorOverlay rootRef={worldAnchorRef} />}

@@ -2258,6 +2258,24 @@ body {
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
 }
+.pendulum-stage-readout-panel[hidden],
+.pendulum-readout-dock:not(:has(.pendulum-stage-readout-panel:not([hidden]))) {
+    display: none;
+}
+.pendulum-readout-dock {
+    flex: none;
+}
+.pendulum-readout-dock > .pendulum-stage-readout-panel {
+    position: static;
+    max-width: 100%;
+    gap: 2px 8px;
+    padding: 4px 8px;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+}
+.pendulum-readout-dock .pendulum-stage-velocity-key {
+    flex-basis: auto;
+}
 .pendulum-stage-readout-panel:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
@@ -2563,6 +2581,10 @@ body {
     }
     .projectile-3d-stage:has(.pendulum-stage-readout) {
         min-height: 0;
+    }
+    /* Separating the card leaves more unoccluded canvas even with a shorter stage. */
+    .classroom-stage:has(> .pendulum-readout-dock:not(:empty)) > .stage-viewport {
+        flex-basis: 147px;
     }
     .stage-viewport > .canvas-wrapper--pendulum {
         height: 100%;

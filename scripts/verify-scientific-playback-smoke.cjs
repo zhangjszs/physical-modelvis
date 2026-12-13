@@ -222,6 +222,7 @@ async function runPendulumZoom(browser) {
                     dpr: window.devicePixelRatio,
                     hud: rect('[aria-label="3D 单摆读数"]'),
                     stage: rect('.stage-viewport'),
+                    dock: rect('.pendulum-readout-dock'),
                     workbench: rect('.classroom-stage'),
                     cursor: rect('[aria-label="曲线时间"]'),
                     chartScroller: rect('.classroom-data-drawer'),
@@ -248,7 +249,8 @@ async function runPendulumZoom(browser) {
             );
             assert.ok(contains(boxes.viewport, boxes.hud), `读数面板超出视口：${JSON.stringify(boxes)}`);
             assert.ok(contains(boxes.workbench, boxes.hud), `读数面板被工作区裁切：${JSON.stringify(boxes)}`);
-            assert.ok(contains(boxes.stage, boxes.hud), `读数面板被舞台裁切：${JSON.stringify(boxes)}`);
+            assert.equal(intersection(boxes.stage, boxes.hud), 0, `读数卡盖住舞台：${JSON.stringify(boxes)}`);
+            assert.ok(boxes.dock && contains(boxes.dock, boxes.hud), '读数卡未完整停靠在舞台外');
             const overlaps = Object.fromEntries(
                 boxes.blockers.map(({ selector, rect }) => {
                     assert.ok(rect, `缺少布局基准 ${selector}`);
@@ -329,6 +331,19 @@ async function runPendulumZoom(browser) {
             assert.deepEqual(await digest(), stable, '暂停时读数或时间自行变化');
             console.log('W15 同帧布局', JSON.stringify({ theme, time, numbers, ...boxes, overlaps }));
         }
+        await page.getByRole('button', { name: '收起数据抽屉' }).click();
+        const readoutAtCompact = await hud.textContent();
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await page.locator('.stage-viewport').getByRole('group', { name: '3D 单摆读数' }).waitFor();
+        assert.equal(await hud.count(), 1);
+        assert.equal(await hud.textContent(), readoutAtCompact);
+        assert.equal(await bar.inputValue(), '0.731');
+        await page.setViewportSize({ width: 720, height: 450 });
+        await page.locator('.pendulum-readout-dock').getByRole('group', { name: '3D 单摆读数' }).waitFor();
+        assert.equal(await hud.count(), 1);
+        assert.equal(await hud.textContent(), readoutAtCompact);
+        assert.equal(await bar.inputValue(), '0.731');
+        console.log('W15 紧凑↔宽屏：读数卡位置切换，唯一读数和暂停游标保持。');
         assert.deepEqual(errors, [], 'W15 浏览器存在未捕获异常');
     } finally {
         await page.close();
@@ -459,6 +474,11 @@ async function runPendulumVisualLimits(browser) {
             assert.ok(!before.equals(after), '暂停环视未改变舞台图像');
             assert.deepEqual(await digest(), stable, '暂停环视改变了游标或读数');
             const rect = await hud.boundingBox();
+            const stage = await page.locator('.stage-viewport').boundingBox();
+            assert.ok(
+                rect && stage && rect.y >= stage.y + stage.height - 0.1,
+                `暂停环视后读数卡盖住舞台：${JSON.stringify({ rect, stage })}`
+            );
             assert.ok(rect && rect.x >= 0 && rect.y >= 0 && rect.x + rect.width <= 720 && rect.y + rect.height <= 450);
             await data.click();
             const graph = page.getByLabel('单摆同帧数值');

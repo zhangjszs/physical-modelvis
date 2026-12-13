@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ErrorBoundary } from '../common/ErrorBoundary';
 import { useSceneRig } from './useSceneRig';
 import { useSimulationStore } from '../../store/simulationStore';
@@ -32,12 +32,23 @@ interface SceneStageProps {
 
 /** 舞台视口：3D 器材装载（支持 3D/2D 模式切换与失败回退 2D Canvas） */
 export function SceneStage({ renderMode = '3d' }: SceneStageProps) {
+    const [compact, setCompact] = useState(false);
+    const [readoutDock, setReadoutDock] = useState<HTMLDivElement | null>(null);
+    useEffect(() => {
+        const query = window.matchMedia?.('(max-width: 820px) and (max-height: 520px)');
+        if (!query) return;
+        const update = () => setCompact(query.matches);
+        update();
+        query.addEventListener?.('change', update);
+        return () => query.removeEventListener?.('change', update);
+    }, []);
     const currentScene = useSimulationStore(s => s.currentScene);
     const { rig, rigReady, rigError, is3DScene } = useSceneRig(currentScene);
     // rig 加载失败时必须真的回退 2D Canvas, 否则下方那句「已回退 2D 画面」只是空承诺,
     // 用户会对着永久 spinner 什么也做不了
     const show3D = is3DScene && renderMode === '3d' && !rigError;
 
+    const dockPendulum = show3D && compact && currentScene === 'simple-pendulum';
     return (
         <>
             <div className="stage-viewport">
@@ -66,7 +77,12 @@ export function SceneStage({ renderMode = '3d' }: SceneStageProps) {
                                 {renderer => (
                                     <Suspense fallback={<EquipmentLoading />}>
                                         {rigReady && rig ? (
-                                            <LazyEquipmentStage key={currentScene} rig={rig} renderer={renderer} />
+                                            <LazyEquipmentStage
+                                                key={currentScene}
+                                                rig={rig}
+                                                renderer={renderer}
+                                                readoutDock={dockPendulum ? readoutDock : null}
+                                            />
                                         ) : (
                                             <EquipmentLoading />
                                         )}
@@ -91,6 +107,7 @@ export function SceneStage({ renderMode = '3d' }: SceneStageProps) {
                 {/* 交互测量工具箱 (尺子 + 光电门，在 3D 实验舞台中可自由拖拽取用) */}
                 {show3D && <MeasurementToolbox />}
             </div>
+            {dockPendulum && <div className="pendulum-readout-dock" ref={setReadoutDock} />}
             {rigError && (
                 <div className="equipment-error" role="alert">
                     ⚠ {rigError}
