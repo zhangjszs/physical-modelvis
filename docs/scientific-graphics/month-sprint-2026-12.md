@@ -45,3 +45,5 @@
 [科学视觉语言与 Discover 生产证据](visual-language-discover-evidence-2026-12.md)保留上一轮固定构建结果；桌面真机 GPU 与实体手机仍使用原验收单。
 
 [离散事件、只读绑定与高密曲线固定构建证据](event-binding-dense-verification-2026-12.md)记录这一轮碰撞、Gallery 与独立曲线的端到端对拍。
+
+[W15 参数极值与灰阶验收](visual-limits-w15-2026-12.md)记录暂停环视、同帧读数和仍待修的窄视口构图。

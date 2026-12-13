@@ -335,6 +335,135 @@ async function runPendulumZoom(browser) {
     }
 }
 
+async function runPendulumVisualLimits(browser) {
+    const page = await browser.newPage({ viewport: { width: 720, height: 450 }, deviceScaleFactor: 2 });
+    page.setDefaultTimeout(10000);
+    try {
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.addInitScript(() => {
+            window.w15CanvasText = new Set();
+            window.w15VectorDashes = {};
+            const proto = CanvasRenderingContext2D.prototype;
+            const fillText = proto.fillText;
+            const stroke = proto.stroke;
+            const lastDash = new WeakMap();
+            proto.fillText = function (text, ...args) {
+                const legend = /^(速度 v（m\/s，实线）|分力 F（N，点划线）)/.exec(text);
+                if (legend) window.w15CanvasText.add(legend[0]);
+                if (text === 'v' || text === 'mg') window.w15VectorDashes[text] = lastDash.get(this);
+                return fillText.call(this, text, ...args);
+            };
+            proto.stroke = function (...args) {
+                lastDash.set(this, this.getLineDash().join(','));
+                return stroke.apply(this, args);
+            };
+        });
+        await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+        await openGalleryChoice(page, '打开单摆仿真');
+        await page.getByRole('button', { name: /3D 器材/ }).click();
+        const hud = page.getByRole('group', { name: '3D 单摆读数' });
+        const bar = page.locator('.playback-controls input[type=range]');
+        const graphic = page.locator('.stage-viewport canvas');
+        const data = page.getByRole('button', { name: '数据/图像', exact: true });
+        const time = '0.731';
+        const digest = async () => [await bar.inputValue(), await hud.innerText()];
+        const screenshotDir = process.env.W15_SCREENSHOT_DIR;
+        for (const [theme, length, angle] of [
+            ['dark', '0.2', '1'],
+            ['light', '5', '80']
+        ]) {
+            if (theme === 'light') await page.getByRole('button', { name: /浅色/ }).click();
+            const inspector = page.getByRole('button', { name: '展开实验面板' });
+            if (await inspector.isVisible()) await inspector.click();
+            await page.getByRole('button', { name: /参数调试/ }).click();
+            for (const [name, value] of [
+                [/摆长/, length],
+                [/初始摆角/, angle]
+            ]) {
+                const input = page.getByRole('spinbutton', { name });
+                assert.equal(Number(await input.getAttribute(theme === 'dark' ? 'min' : 'max')), Number(value));
+                await input.fill(value);
+                await input.press('Tab');
+                assert.equal(Number(await input.inputValue()), Number(value));
+            }
+            await page.getByRole('button', { name: '收起实验面板' }).click();
+            await bar.fill('0');
+            await page.waitForFunction(
+                ([length, angle]) => {
+                    const text = document.querySelector('[aria-label="3D 单摆读数"]')?.textContent;
+                    return text?.includes('摆长 ' + length + ' m') && text.includes('摆角 ' + angle + '°');
+                },
+                [Number(length).toFixed(2), Number(angle).toFixed(1)]
+            );
+            await bar.fill(time);
+            await page.waitForFunction(angle => {
+                const text = document.querySelector('[aria-label="3D 单摆读数"]')?.textContent;
+                return text && !text.includes('摆角 ' + angle + '°');
+            }, Number(angle).toFixed(1));
+            const stable = await digest();
+            assert.equal(stable[0], time);
+            await page.getByTitle('播放', { exact: true }).waitFor();
+            const before = await graphic.screenshot();
+            if (screenshotDir) await page.screenshot({ path: screenshotDir + '/' + theme + '-before.png' });
+            const box = await graphic.boundingBox();
+            assert.ok(box);
+            const x = Math.round(box.x + box.width * 0.3);
+            const y = Math.round(box.y + box.height * 0.44);
+            await page.mouse.move(x, y);
+            await page.mouse.down();
+            await page.mouse.move(x + 60, y + 25, { steps: 5 });
+            await page.mouse.up();
+            await page.mouse.move(0, 0);
+            const after = await graphic.screenshot();
+            assert.ok(!before.equals(after), '暂停环视未改变舞台图像');
+            assert.deepEqual(await digest(), stable, '暂停环视改变了游标或读数');
+            const rect = await hud.boundingBox();
+            assert.ok(rect && rect.x >= 0 && rect.y >= 0 && rect.x + rect.width <= 720 && rect.y + rect.height <= 450);
+            await data.click();
+            const graph = page.getByLabel('单摆同帧数值');
+            await graph.waitFor();
+            const actual = (await graph.innerText()).match(/θ\s*=\s*(-?\d+\.\d{2})°.*v\s*=\s*(\d+\.\d{2})\s*m\/s/s);
+            const expected = stable[1].match(
+                /摆长\s+(\d+\.\d{2})\s*m.*摆角\s+(-?\d+\.\d)°.*速度\s+(\d+\.\d{2})\s*m\/s/s
+            );
+            assert.ok(actual && expected, JSON.stringify({ stable, graph: await graph.innerText() }));
+            assert.equal(Number(expected[1]), Number(length));
+            assert.ok(Math.abs(Number(actual[1]) - Number(expected[2])) <= 0.05501);
+            assert.equal(Number(actual[2]), Number(expected[3]));
+            assert.equal(await page.getByRole('slider', { name: '曲线时间' }).inputValue(), time);
+            if (screenshotDir) await page.screenshot({ path: screenshotDir + '/' + theme + '-after.png' });
+            console.log(
+                'W15 极值/暂停环视',
+                JSON.stringify({ theme, length, angle, time, hud: expected.slice(1), chart: actual.slice(1), rect })
+            );
+            await page.getByRole('button', { name: '收起数据抽屉' }).click();
+        }
+        await page.getByRole('button', { name: /2D 板书/ }).click();
+        await page.addStyleTag({ content: '.app { filter: grayscale(1); }' });
+        await page.waitForFunction(() => {
+            const texts = window.w15CanvasText;
+            const dashes = window.w15VectorDashes;
+            return (
+                texts.has('速度 v（m/s，实线）') &&
+                texts.has('分力 F（N，点划线）') &&
+                dashes.v === '' &&
+                dashes.mg === '8,3,1,3'
+            );
+        });
+        const semantics = await page.evaluate(() => ({
+            filter: window.getComputedStyle(document.querySelector('.app')).filter,
+            legends: [...window.w15CanvasText],
+            dashes: window.w15VectorDashes
+        }));
+        assert.equal(semantics.filter, 'grayscale(1)');
+        if (screenshotDir) await page.screenshot({ path: screenshotDir + '/light-2d-grayscale.png' });
+        console.log('W15 灰阶板书', JSON.stringify(semantics));
+        assert.deepEqual(errors, [], 'W15 极值存在未捕获异常');
+    } finally {
+        await page.close();
+    }
+}
 /** touch-enabled Chromium only; explicit range values keep the CSV check reproducible. */
 async function runRecordedPendulumTouch(browser) {
     const page = await browser.newPage({
@@ -541,6 +670,7 @@ async function main() {
         await page.close();
         await runGalleryLoadFailure(browser);
         await runPendulumZoom(browser);
+        await runPendulumVisualLimits(browser);
         await runRecordedPendulumTouch(browser);
         await runPhotoelectricTouch(browser);
     } finally {
