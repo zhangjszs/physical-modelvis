@@ -28,16 +28,26 @@ function EquipmentLoading() {
 
 interface SceneStageProps {
     renderMode?: '3d' | '2d';
+    dataOpen?: boolean;
 }
 
 /** 舞台视口：3D 器材装载（支持 3D/2D 模式切换与失败回退 2D Canvas） */
-export function SceneStage({ renderMode = '3d' }: SceneStageProps) {
+export function SceneStage({ renderMode = '3d', dataOpen = false }: SceneStageProps) {
     const [compact, setCompact] = useState(false);
+    const [portrait, setPortrait] = useState(false);
     const [readoutDock, setReadoutDock] = useState<HTMLDivElement | null>(null);
     useEffect(() => {
         const query = window.matchMedia?.('(max-width: 820px) and (max-height: 520px)');
         if (!query) return;
         const update = () => setCompact(query.matches);
+        update();
+        query.addEventListener?.('change', update);
+        return () => query.removeEventListener?.('change', update);
+    }, []);
+    useEffect(() => {
+        const query = window.matchMedia?.('(max-width: 480px) and (min-height: 521px)');
+        if (!query) return;
+        const update = () => setPortrait(query.matches);
         update();
         query.addEventListener?.('change', update);
         return () => query.removeEventListener?.('change', update);
@@ -48,7 +58,7 @@ export function SceneStage({ renderMode = '3d' }: SceneStageProps) {
     // 用户会对着永久 spinner 什么也做不了
     const show3D = is3DScene && renderMode === '3d' && !rigError;
 
-    const dockPendulum = show3D && compact && currentScene === 'simple-pendulum';
+    const dockPendulum = show3D && (compact || (portrait && dataOpen)) && currentScene === 'simple-pendulum';
     return (
         <>
             <div className="stage-viewport">

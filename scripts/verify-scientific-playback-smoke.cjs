@@ -535,6 +535,116 @@ async function runPendulumVisualLimits(browser) {
         await page.close();
     }
 }
+/** The live long pendulum must not be clipped by the portrait data drawer. */
+async function runLivePendulumPortrait(browser) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    page.setDefaultTimeout(12000);
+    try {
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+        await page.getByRole('button', { name: '实验目录', exact: true }).click();
+        await page.getByLabel('搜索实验').fill('单摆');
+        await page.locator('.directory-scene').filter({ hasText: '单摆 (简谐运动)' }).click();
+        await page.getByRole('button', { name: /3D 器材/ }).click();
+        const inspector = page.getByRole('button', { name: '展开实验面板' });
+        if (await inspector.isVisible()) await inspector.click();
+        await page.getByRole('button', { name: /参数调试/ }).click();
+        for (const [name, value] of [
+            [/摆长/, '5'],
+            [/初始摆角/, '80']
+        ]) {
+            const input = page.getByRole('spinbutton', { name });
+            await input.fill(value);
+            await input.press('Tab');
+            assert.equal(Number(await input.inputValue()), Number(value));
+        }
+        await page.getByRole('button', { name: '收起实验面板' }).click();
+        const hud = page.getByRole('group', { name: '3D 单摆读数' });
+        const bar = page.locator('.playback-controls input[type=range]');
+        await bar.fill('0');
+        await page.waitForFunction(() => {
+            const text = document.querySelector('[aria-label="3D 单摆读数"]')?.textContent;
+            return text?.includes('摆长 5.00 m') && text.includes('摆角 80.0°');
+        });
+        await bar.fill('0.731');
+        await page.waitForFunction(() =>
+            document.querySelector('[aria-label="3D 单摆读数"]')?.textContent?.includes('摆角 51.1°')
+        );
+        await page.getByTitle('播放', { exact: true }).waitFor();
+        const stable = await hud.innerText();
+        assert.match(stable, /速度 6\.67 m\/s/);
+        const checkLayout = async (label, chart) => {
+            const graph = page.getByLabel('单摆同帧数值');
+            if (chart) await graph.waitFor();
+            const sample = await page.evaluate(() => {
+                const rect = selector => document.querySelector(selector)?.getBoundingClientRect().toJSON();
+                return {
+                    viewport: [window.innerWidth, window.innerHeight, window.devicePixelRatio],
+                    stage: rect('.stage-viewport'),
+                    canvas: rect('.stage-viewport canvas'),
+                    hud: rect('[aria-label="3D 单摆读数"]'),
+                    bob: rect('.pendulum-stage-anchor circle'),
+                    dock: rect('.pendulum-readout-dock'),
+                    controls: ['.stage-toolbar', '.view-preset-bar', '.playback-controls'].map(rect)
+                };
+            });
+            const contains = (outer, inner) =>
+                inner &&
+                inner.width > 0 &&
+                inner.height > 0 &&
+                inner.left >= outer.left &&
+                inner.right <= outer.right &&
+                inner.top >= outer.top &&
+                inner.bottom <= outer.bottom;
+            const overlaps = (a, b) =>
+                Math.min(a.right, b.right) > Math.max(a.left, b.left) &&
+                Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top);
+            const { stage, canvas, hud: panel, bob, dock, controls } = sample;
+            console.log('W15 竖屏长摆', JSON.stringify({ label, ...sample }));
+            assert.deepEqual(sample.viewport, [390, 844, 2]);
+            assert.ok(contains(stage, canvas), '画布被竖屏舞台裁切');
+            assert.ok(contains(stage, bob), '摆球锚点超出舞台');
+            assert.ok(contains(chart ? dock : stage, panel), '读数超出相应容器');
+            if (chart) assert.ok(!overlaps(stage, panel), '读数卡盖住舞台');
+            assert.ok(!overlaps(panel, bob), '读数遮挡摆球锚点');
+            assert.ok(controls.every(rect => rect && !overlaps(rect, panel) && !overlaps(rect, bob)));
+            assert.equal(await bar.inputValue(), '0.731');
+            assert.equal(await hud.innerText(), stable);
+            if (chart) {
+                const cursor = page.getByRole('slider', { name: '曲线时间' });
+                await cursor.scrollIntoViewIfNeeded();
+                assert.equal(await cursor.inputValue(), '0.731');
+                assert.match(await graph.innerText(), /θ = 51\.15° · v = 6\.67 m\/s/);
+            }
+        };
+        const data = page.getByRole('button', { name: '数据/图像', exact: true });
+        const close = page.getByRole('button', { name: '收起数据抽屉' });
+        await checkLayout('默认/关', false);
+        await data.click();
+        await checkLayout('默认/开', true);
+        await close.click();
+        const canvas = page.locator('.stage-viewport canvas');
+        const before = await canvas.screenshot();
+        const box = await canvas.boundingBox();
+        assert.ok(box);
+        const x = box.x + box.width * 0.3;
+        const y = box.y + box.height * 0.42;
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + 45, y + 20, { steps: 6 });
+        await page.mouse.up();
+        await page.mouse.move(0, 0);
+        assert.ok(!before.equals(await canvas.screenshot()), '暂停环视未重绘');
+        await checkLayout('环视/关', false);
+        await data.click();
+        await checkLayout('环视/开', true);
+        assert.deepEqual(errors, []);
+    } finally {
+        await page.close();
+    }
+}
+
 /** touch-enabled Chromium only; explicit range values keep the CSV check reproducible. */
 async function runRecordedPendulumTouch(browser) {
     const page = await browser.newPage({
@@ -742,6 +852,7 @@ async function main() {
         await runGalleryLoadFailure(browser);
         await runPendulumZoom(browser);
         await runPendulumVisualLimits(browser);
+        await runLivePendulumPortrait(browser);
         await runRecordedPendulumTouch(browser);
         await runPhotoelectricTouch(browser);
     } finally {

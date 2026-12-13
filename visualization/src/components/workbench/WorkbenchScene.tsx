@@ -239,7 +239,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                     </p>
                 )}
                 {recordingError && currentScene === 'simple-pendulum' && <p role="alert">无法加载独立 CSV 演示</p>}
-                <SceneStage renderMode={renderMode} />
+                <SceneStage renderMode={renderMode} dataOpen={dataOpen} />
                 <PlaybackControls />
 
                 {dataOpen && <DataDrawer onClose={() => setDataOpen(false)} />}
