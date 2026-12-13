@@ -346,7 +346,10 @@ export function drawSimplePendulumScene(
     // 布局
     const pivotX = width * 0.5;
     const pivotY = 80;
-    const ropeLen = Math.min(height * 0.5, L * 180);
+    const bobR = 18 + mass * 2;
+    // 屏幕缩放以最低点的摆球外缘为界；物理长度、当前位置与速度标尺不变。
+    const bottomClearance = Math.max(1, height - pivotY - bobR - 8);
+    const ropeLen = Math.min(height * 0.5, L * 180, bottomClearance);
     const scale = ropeLen / Math.max(L, Number.EPSILON);
     const trace = opts.recordedTracePairs ?? simulationResult?.trajectories[0];
     const showTrace = opts.scientificTrace !== false && Boolean(trace?.length);
@@ -369,7 +372,6 @@ export function drawSimplePendulumScene(
     }
     const bobX = pivotX + (position ? scale * position.x : ropeLen * Math.sin(theta));
     const bobY = pivotY + (position ? -scale * position.y : ropeLen * Math.cos(theta));
-    const bobR = 18 + mass * 2;
 
     drawTitle(
         ctx,

@@ -348,10 +348,33 @@ async function runPendulumVisualLimits(browser) {
             const fillText = proto.fillText;
             const stroke = proto.stroke;
             const lastDash = new WeakMap();
+            const lastArc = new WeakMap();
+            const pendulumBob = new WeakMap();
+            const arc = proto.arc;
+            proto.arc = function (x, y, radius, ...args) {
+                lastArc.set(this, { x, y, radius });
+                return arc.call(this, x, y, radius, ...args);
+            };
             proto.fillText = function (text, ...args) {
                 const legend = /^(速度 v（m\/s，实线）|分力 F（N，点划线）)/.exec(text);
                 if (legend) window.w15CanvasText.add(legend[0]);
                 if (text === 'v' || text === 'mg') window.w15VectorDashes[text] = lastDash.get(this);
+                if (text === '1kg') pendulumBob.set(this, lastArc.get(this));
+                const bob = pendulumBob.get(this);
+                if (bob && /^t = \d+\.\d{3} s$/.test(text)) {
+                    const { a, d } = this.getTransform();
+                    const canvas = this.canvas.getBoundingClientRect();
+                    const stage = this.canvas.closest('.stage-viewport').getBoundingClientRect();
+                    const height = this.canvas.height / d;
+                    const visibleHeight = Math.min(height, ((stage.bottom - canvas.top) / canvas.height) * height);
+                    window.w15Bob = {
+                        ...bob,
+                        time: Number(text.slice(4, -2)),
+                        width: this.canvas.width / a,
+                        height,
+                        visibleHeight
+                    };
+                }
                 return fillText.call(this, text, ...args);
             };
             proto.stroke = function (...args) {
@@ -369,6 +392,23 @@ async function runPendulumVisualLimits(browser) {
         const time = '0.731';
         const digest = async () => [await bar.inputValue(), await hud.innerText()];
         const screenshotDir = process.env.W15_SCREENSHOT_DIR;
+        const checkBob = async (t, nearBottom = false) => {
+            await bar.fill(t);
+            await page.waitForFunction(t => window.w15Bob?.time === Number(t), t);
+            const bob = await page.evaluate(() => window.w15Bob);
+            const bottomMargin = bob.visibleHeight - bob.y - bob.radius;
+            console.log('W15 2D 摆球边界', JSON.stringify({ ...bob, bottomMargin }));
+            assert.equal(bob.radius, 20, '默认质量的摆球未被观测到');
+            assert.equal(await bar.inputValue(), t);
+            if (nearBottom) assert.ok(Math.abs(bob.x - bob.width / 2) < 6, '回归样本不在最低点附近');
+            assert.ok(
+                bob.x - bob.radius >= 0 &&
+                    bob.x + bob.radius <= bob.width &&
+                    bob.y - bob.radius >= 0 &&
+                    bottomMargin >= 7.5,
+                '2D 摆球超出安全区：' + JSON.stringify(bob)
+            );
+        };
         for (const [theme, length, angle] of [
             ['dark', '0.2', '1'],
             ['light', '5', '80']
@@ -438,8 +478,19 @@ async function runPendulumVisualLimits(browser) {
                 JSON.stringify({ theme, length, angle, time, hud: expected.slice(1), chart: actual.slice(1), rect })
             );
             await page.getByRole('button', { name: '收起数据抽屉' }).click();
+            await page.evaluate(() => {
+                window.w15Bob = null;
+            });
+            await page.getByRole('button', { name: /2D 板书/ }).click();
+            await checkBob(time);
+            if (theme === 'dark') {
+                await page.getByRole('button', { name: /3D 器材/ }).click();
+            } else {
+                // 已核对该极值预设的实测周期约 5.105 s；四分之一周期近最低点。
+                await checkBob('1.276', true);
+                await checkBob(time);
+            }
         }
-        await page.getByRole('button', { name: /2D 板书/ }).click();
         await page.addStyleTag({ content: '.app { filter: grayscale(1); }' });
         await page.waitForFunction(() => {
             const texts = window.w15CanvasText;

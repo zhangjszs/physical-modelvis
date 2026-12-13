@@ -605,7 +605,12 @@ export function SimulationCanvas() {
             const dpr = setupHiDPICanvas(canvas, cssW, cssH);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             transformerRef.current = new CoordinateTransformer(cssW, cssH);
-            rendererRef.current = new CanvasRenderer(ctx, transformerRef.current, visibleLayers, isDark);
+            rendererRef.current = new CanvasRenderer(
+                ctx,
+                transformerRef.current,
+                useSimulationStore.getState().visibleLayers,
+                isDarkRef.current
+            );
             rendererRef.current.setDpr(dpr);
             if (is3DScene) {
                 rendererRef.current.set3DEnabled(true, cssW, cssH);
@@ -613,7 +618,16 @@ export function SimulationCanvas() {
         };
         resize();
         window.addEventListener('resize', resize);
-        return () => window.removeEventListener('resize', resize);
+        // 单摆窄屏舞台会随抽屉改变尺寸，不一定触发 window resize。
+        const observer =
+            currentScene === 'simple-pendulum' && typeof ResizeObserver !== 'undefined'
+                ? new ResizeObserver(resize)
+                : null;
+        if (canvas.parentElement) observer?.observe(canvas.parentElement);
+        return () => {
+            window.removeEventListener('resize', resize);
+            observer?.disconnect();
+        };
     }, [currentScene]);
 
     useEffect(() => {
@@ -1631,7 +1645,11 @@ export function SimulationCanvas() {
     }, [simulationResult, pause, setCurrentTime]);
 
     return (
-        <div className="canvas-wrapper">
+        <div
+            className={
+                currentScene === 'simple-pendulum' ? 'canvas-wrapper canvas-wrapper--pendulum' : 'canvas-wrapper'
+            }
+        >
             <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
         </div>
     );
