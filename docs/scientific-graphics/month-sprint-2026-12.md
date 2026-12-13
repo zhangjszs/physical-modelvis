@@ -27,6 +27,8 @@
 
 生产预览可用 [组合场回放探针](../../scripts/verify-composition-field-playback.cjs) 复跑：用 `BASE_URL` 和 `DIST_DIR` 指向同一份构建，观察匀强磁场示例的场线几何和轨迹替换。该探针验证回放与交互，不替代真机帧时或实际 GPU 验收。
 
+[快速续播触控诊断](composition-touch-activation-2026-12.md)区分了生产预览中的失效与无应用依赖的浏览器对照；实体手机仍待复演。
+
 ## W19｜独立固定步长夹具
 
 [调度夹具](../../visualization/src/scientific/fixedStepFixture.ts) 使用整数微秒累加、固定 `dt` 和每帧步数上限；暂停保留不足一步的余量，恢复不补算后台时间。超预算的完整步明确返回为 `droppedUs`，不在后续帧追补。[单测](../../visualization/tests/unit/fixedStepFixture.test.ts) 用独立恒加速度样例验证 30／60／144 FPS 与不均匀帧间隔在同一物理时刻严格一致。该夹具未接生产组合台，Boris 轨迹仍是批量回放。
