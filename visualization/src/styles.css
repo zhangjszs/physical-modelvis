@@ -3930,6 +3930,13 @@ body {
     .directory-drawer-trigger {
         min-height: 44px;
     }
+    .inspector-reopen-slot:empty {
+        display: none;
+    }
+    .inspector-reopen-slot .inspector-reopen-btn {
+        display: inline-flex;
+        min-height: 44px;
+    }
 }
 
 /* W13 世界锚点：与 3D 分辨率无关的固定 CSS 字号。 */

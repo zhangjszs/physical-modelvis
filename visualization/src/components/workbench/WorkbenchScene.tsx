@@ -113,6 +113,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
         () => typeof window !== 'undefined' && window.matchMedia?.(NARROW_DIRECTORY_QUERY).matches === true
     );
     const [directoryOpen, setDirectoryOpen] = useState(false);
+    const [inspectorReopenHost, setInspectorReopenHost] = useState<HTMLSpanElement | null>(null);
     const directoryTrigger = useRef<HTMLButtonElement>(null);
     const desktopDirectory = useRef<HTMLElement>(null);
     const transferDirectoryFocus = useRef(false);
@@ -174,6 +175,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                                 实验目录
                             </button>
                         )}
+                        {narrow && !recorded && <span className="inspector-reopen-slot" ref={setInspectorReopenHost} />}
                     </div>
                     <div className="stage-actions">
                         <button
@@ -245,7 +247,13 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                 {dataOpen && <DataDrawer onClose={() => setDataOpen(false)} />}
             </main>
 
-            {!recorded && <InspectorPanel onRunSimulation={runSimulation} onScheduleSimulation={scheduleSimulation} />}
+            {!recorded && (
+                <InspectorPanel
+                    onRunSimulation={runSimulation}
+                    onScheduleSimulation={scheduleSimulation}
+                    reopenHost={narrow ? inspectorReopenHost : null}
+                />
+            )}
 
             <OverlayDrawer
                 open={galleryOpen}

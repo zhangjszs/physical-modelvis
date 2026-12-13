@@ -350,6 +350,54 @@ async function runPendulumZoom(browser) {
     }
 }
 
+/** CSS space recorded by the Owner at native 200% browser zoom. */
+async function runCameraResetCompact(browser) {
+    const page = await browser.newPage({ viewport: { width: 720, height: 406 }, deviceScaleFactor: 2 });
+    page.setDefaultTimeout(12000);
+    try {
+        await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+        await openGalleryChoice(page, '打开单摆仿真');
+        await page.getByRole('button', { name: /3D 器材/ }).click();
+        const reset = page.getByRole('button', { name: '全景居中', exact: true });
+        await reset.waitFor();
+        for (const theme of ['dark', 'light']) {
+            if (theme === 'light') await page.getByRole('button', { name: /浅色/ }).click();
+            await page.locator('.app.' + theme).waitFor();
+            const sample = await reset.evaluate(async button => {
+                const scroller = button.closest('.classroom-stage');
+                scroller.scrollTop = 53;
+                await new Promise(resolve => window.requestAnimationFrame(resolve));
+                const trigger = document.querySelector('.inspector-reopen-btn');
+                const camera = button.getBoundingClientRect();
+                const reopen = trigger?.getBoundingClientRect();
+                const overlap = reopen
+                    ? Math.max(0, Math.min(camera.right, reopen.right) - Math.max(camera.left, reopen.left)) *
+                      Math.max(0, Math.min(camera.bottom, reopen.bottom) - Math.max(camera.top, reopen.top))
+                    : null;
+                const hit = [0.2, 0.5, 0.8].every(x =>
+                    [0.2, 0.5, 0.8].every(y =>
+                        button.contains(
+                            document.elementFromPoint(camera.left + camera.width * x, camera.top + camera.height * y)
+                        )
+                    )
+                );
+                return { scrollTop: scroller.scrollTop, overlap, hit };
+            });
+            assert.ok(sample.scrollTop > 0 && sample.overlap === 0 && sample.hit, JSON.stringify({ theme, ...sample }));
+            await page.getByRole('button', { name: '缩小', exact: true }).focus();
+            await page.keyboard.press('Tab');
+            assert.ok(await reset.evaluate(button => button === document.activeElement));
+            await page.keyboard.press('Enter');
+            await reset.click({ trial: true });
+            console.log('W15 紧凑相机重置', JSON.stringify({ theme, ...sample }));
+        }
+        await page.getByRole('button', { name: '展开实验面板', exact: true }).click();
+        await page.getByRole('button', { name: '收起实验面板', exact: true }).click();
+    } finally {
+        await page.close();
+    }
+}
+
 async function runPendulumVisualLimits(browser) {
     const page = await browser.newPage({ viewport: { width: 720, height: 450 }, deviceScaleFactor: 2 });
     page.setDefaultTimeout(10000);
@@ -851,6 +899,7 @@ async function main() {
         await page.close();
         await runGalleryLoadFailure(browser);
         await runPendulumZoom(browser);
+        await runCameraResetCompact(browser);
         await runPendulumVisualLimits(browser);
         await runLivePendulumPortrait(browser);
         await runRecordedPendulumTouch(browser);
