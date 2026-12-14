@@ -257,6 +257,27 @@ describe('EquipmentStage 行为', () => {
         act(() => ResizeObserverStub.last());
         expect(lastControls().object.aspect).toBeCloseTo(390 / 844);
         expect(lastControls().object.position.distanceTo(lastControls().target)).toBeGreaterThan(original);
+        // 给同一轨迹加上远端纵深，验证预设不会复用斜视距离。
+        rig.getVisualPosition.mockImplementation(
+            (p: { x: number; y: number }) => new THREE.Vector3(p.x, p.y, p.x * 120)
+        );
+        act(() => useSimulationStore.setState({ simulationResult: minimalResult() }));
+        for (const name of ['纵深', '俯视', '立面(X-Y)', '3D透视']) {
+            fireEvent.click(stage.getByRole('button', { name }));
+            const { object: camera, target } = lastControls();
+            camera.lookAt(target);
+            camera.updateMatrixWorld();
+            for (const x of [-0.5, 1.22]) {
+                for (const y of [-0.5, 1.22]) {
+                    for (const z of [-0.5, 120.22]) {
+                        const ndc = new THREE.Vector3(x, y, z).project(camera);
+                        expect(Math.abs(ndc.x), name).toBeLessThanOrEqual(0.900001);
+                        expect(Math.abs(ndc.y), name).toBeLessThanOrEqual(0.900001);
+                        expect(Math.abs(ndc.z), name).toBeLessThan(1);
+                    }
+                }
+            }
+        }
         stage.unmount();
 
         const custom = makeMockRig('custom');

@@ -1,5 +1,7 @@
 import { ArrowHelper, Box3, Mesh, Vector3, type Object3D } from 'three';
 
+export type ViewPreset = 'default' | 'side' | 'top' | 'front';
+
 type FramingPoint = { x: number; y: number; z?: number };
 
 export interface AutoFraming {
@@ -17,12 +19,18 @@ interface FramingOptions {
     padding?: number;
     near?: number;
     far?: number;
+    preset?: ViewPreset;
 }
 
 const MIN_SPAN = 1e-6;
-const VIEW_DIRECTION = new Vector3(0.45, 0.35, 0.85).normalize();
-const VIEW_RIGHT = new Vector3(0, 1, 0).cross(VIEW_DIRECTION).normalize();
-const VIEW_UP = new Vector3().crossVectors(VIEW_DIRECTION, VIEW_RIGHT);
+export const AUTO_FRAMING_MAX_POLAR_ANGLE = Math.PI * 0.49;
+const VIEW_DIRECTIONS: Record<ViewPreset, Vector3> = {
+    default: new Vector3(0.45, 0.35, 0.85).normalize(),
+    // 与 OrbitControls 的俯仰上限一致，避免取景后被再次旋转。
+    side: new Vector3().setFromSphericalCoords(1, AUTO_FRAMING_MAX_POLAR_ANGLE, 0),
+    top: new Vector3().setFromSphericalCoords(1, 0.001, 0),
+    front: new Vector3().setFromSphericalCoords(1, AUTO_FRAMING_MAX_POLAR_ANGLE, Math.PI / 2)
+};
 
 function hasSpan(box: Box3): boolean {
     return !box.isEmpty() && Math.max(box.max.x - box.min.x, box.max.y - box.min.y, box.max.z - box.min.z) >= MIN_SPAN;
@@ -127,22 +135,21 @@ export function computeAutoFraming(points: ReadonlyArray<FramingPoint>, options?
         distance = Math.max(distance, span.x * 0.9, span.y * 1.2);
     }
 
+    const direction = VIEW_DIRECTIONS[options?.preset ?? 'default'];
+    const right = new Vector3(0, 1, 0).cross(direction).normalize();
+    const up = new Vector3().crossVectors(direction, right);
     let backDepth = 0;
     const corner = new Vector3();
     for (const x of [box.min.x, box.max.x]) {
         for (const y of [box.min.y, box.max.y]) {
             for (const z of [box.min.z, box.max.z]) {
                 corner.set(x, y, z).sub(center);
-                const depth = corner.dot(VIEW_DIRECTION);
+                const depth = corner.dot(direction);
                 backDepth = Math.max(backDepth, -depth);
                 distance = Math.max(
                     distance,
                     depth +
-                        Math.max(
-                            near * 1.01,
-                            Math.abs(corner.dot(VIEW_RIGHT)) / slopeX,
-                            Math.abs(corner.dot(VIEW_UP)) / slopeY
-                        )
+                        Math.max(near * 1.01, Math.abs(corner.dot(right)) / slopeX, Math.abs(corner.dot(up)) / slopeY)
                 );
             }
         }
@@ -151,7 +158,7 @@ export function computeAutoFraming(points: ReadonlyArray<FramingPoint>, options?
     if (!Number.isFinite(clipFar)) return null;
     return {
         target: center.toArray(),
-        position: center.clone().addScaledVector(VIEW_DIRECTION, distance).toArray(),
+        position: center.clone().addScaledVector(direction, distance).toArray(),
         distance,
         far: clipFar
     };

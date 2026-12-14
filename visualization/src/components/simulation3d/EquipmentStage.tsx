@@ -27,7 +27,13 @@ import {
 } from './pendulumStageProjection';
 import { measurePendulumPeriod } from '../../rendering/pendulumMetrics';
 import { PhotoelectricDiscover, type PhotoelectricPart } from './PhotoelectricDiscover';
-import { collectFramingBounds, computeAutoFraming } from './autoFraming';
+import {
+    AUTO_FRAMING_MAX_POLAR_ANGLE,
+    collectFramingBounds,
+    computeAutoFraming,
+    type AutoFraming,
+    type ViewPreset
+} from './autoFraming';
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -171,7 +177,7 @@ interface EquipmentStageProps {
 // ---------------------------------------------------------------------------
 
 /** 视角预设: 3D透视 / 立面正视(X-Y) / 垂直俯视 / 纵深视角 */
-export type ViewPreset = 'default' | 'side' | 'top' | 'front';
+export type { ViewPreset } from './autoFraming';
 
 const VIEW_PRESET_LABEL: Record<ViewPreset, string> = {
     default: '3D透视',
@@ -317,19 +323,20 @@ export function EquipmentStage({
     /** rig 自绘质点 → 舞台不生成默认球/轨迹线/残影/投影 */
     const ownsParticles = Boolean(rig.ownParticles);
 
-    function applyView(preset: ViewPreset) {
+    function applyView(preset: ViewPreset, fitted?: AutoFraming) {
         const handles = handlesRef.current;
         const init = initialViewRef.current;
         if (!handles || !init) return;
         const { camera, controls } = handles;
-        const [x, y, z] = init.target;
+        const [x, y, z] = fitted?.target ?? init.target;
         const dist = init.dist;
         // 先消耗尚未结束的惯性，不能把旧拖动增量带进新预设。
         const damping = controls.enableDamping;
         controls.enableDamping = false;
         controls.update();
         controls.target.set(x, y, z);
-        if (preset === 'default') camera.position.set(...init.pos);
+        if (fitted) camera.position.set(...fitted.position);
+        else if (preset === 'default') camera.position.set(...init.pos);
         else if (preset === 'side') camera.position.set(x, y, z + dist * 1.15);
         else if (preset === 'top') camera.position.set(x, y + dist * 1.25, z + 0.001);
         else camera.position.set(x + dist * 1.1, y + 0.4, z);
@@ -344,11 +351,16 @@ export function EquipmentStage({
         const bounds = autoBoundsRef.current;
         if (!handles || !bounds) return;
         const { camera, controls, scene } = handles;
-        const auto = computeAutoFraming([], { bounds, aspect: camera.aspect, fovDeg: camera.fov, near: camera.near });
-        if (!auto) return;
-        initialViewRef.current = { pos: auto.position, target: auto.target, dist: auto.distance };
+        const options = { bounds, aspect: camera.aspect, fovDeg: camera.fov, near: camera.near };
+        const defaultFit = computeAutoFraming([], options);
+        if (!defaultFit) return;
+        // 不把当前教学预设当成无有效包围盒时的默认回退视角。
+        initialViewRef.current = { pos: defaultFit.position, target: defaultFit.target, dist: defaultFit.distance };
         if (manualCameraRef.current) return;
 
+        const preset = presetRef.current;
+        const auto = preset === 'default' ? defaultFit : computeAutoFraming([], { ...options, preset });
+        if (!auto) return;
         // OrbitControls 原上限 80 会把窄屏/大纵深下求出的适配距离夹回视锥内。
         controls.maxDistance = Math.max(80, auto.distance * 1.25);
         const radius = bounds.getSize(new THREE.Vector3()).length() / 2;
@@ -359,7 +371,7 @@ export function EquipmentStage({
             scene.fog.near = Math.max(24, auto.distance + radius);
             scene.fog.far = Math.max(72, scene.fog.near + 48);
         }
-        applyView(presetRef.current);
+        applyView(preset, auto);
     }
 
     // —— 1. 初始化：构建环境 + 器材 + 运动证据 ——
@@ -390,7 +402,7 @@ export function EquipmentStage({
         controls.maxDistance = 80;
         controls.zoomSpeed = 1.2;
         controls.panSpeed = 1.0;
-        controls.maxPolarAngle = Math.PI * 0.49;
+        controls.maxPolarAngle = AUTO_FRAMING_MAX_POLAR_ANGLE;
         controls.update();
         // 相机一动 (拖拽/滚轮/阻尼滑行/视角预设/缩放按钮) 就标记需要补帧 —— 暂停时的按需渲染依据
         let interacting = false;
