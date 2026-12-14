@@ -5,6 +5,7 @@ import { runSceneSimulation } from '../../src/adapters/physicsCoreAdapter';
 import { extractGraphSeries } from '../../src/adapters/simulationResultAdapter';
 import { GraphPanel } from '../../src/components/charts/GraphPanel';
 import { em_combinedScene } from '../../src/scenes/scenes/electromagnetism/em-combined';
+import { collisionScene } from '../../src/scenes/scenes/mechanics/collision';
 import { force_compositionScene } from '../../src/scenes/scenes/mechanics/force-composition';
 import { sliding_frictionScene } from '../../src/scenes/scenes/mechanics/sliding-friction';
 import { useSimulationStore } from '../../src/store/simulationStore';
@@ -12,6 +13,7 @@ import type { SceneConfig } from '../../src/types/visualization';
 
 const chart = vi.hoisted(() => ({
     line: vi.fn<(props: { data: Array<Record<string, number | null>> }) => void>(),
+    curve: vi.fn<(props: { type?: string }) => void>(),
     axis: vi.fn<
         (props: { type?: string; label: { value: string }; tickFormatter?: (value: number) => string }) => void
     >(),
@@ -40,7 +42,10 @@ vi.mock('recharts', () => ({
     YAxis: () => null,
     CartesianGrid: () => null,
     Legend: () => null,
-    Line: () => null
+    Line: (props: Parameters<typeof chart.curve>[0]) => {
+        chart.curve(props);
+        return null;
+    }
 }));
 
 function solve(scene: SceneConfig, parameters: Record<string, number> = {}) {
@@ -100,6 +105,27 @@ it('#211 对比保留原始网格，并按覆盖区间内真实时刻插值', ()
     expect(rows?.[1]?.['s1']).toBe(points[1]!.position.x);
     expect(rows?.[1]?.['s2']).toBeCloseTo((points[0]!.position.x + points[2]!.position.x) / 2, 15);
     expect(rows?.at(-1)?.['s2']).toBeNull();
+});
+
+it('碰撞速度对比用碰前值补齐异步网格，碰撞同刻跳至碰后值', () => {
+    const first = solve(collisionScene, { duration: 3, v1: 5, v2: -5 });
+    const second = solve(collisionScene, { duration: 2.5, v1: 5, v2: -5 });
+    useSimulationStore.setState({
+        currentScene: 'collision',
+        selectedGraph: 'vx_t',
+        compareMode: true,
+        compareResults: [
+            { paramValue: 3, result: first, color: 'blue' },
+            { paramValue: 2.5, result: second, color: 'red' }
+        ],
+        simulationResult: first
+    });
+    render(<GraphPanel />);
+    const rows = chart.line.mock.lastCall?.[0].data;
+    expect(rows?.find(row => row['t'] === 0.399)).toEqual({ t: 0.399, s0: 5, s1: 5 });
+    expect(rows?.find(row => row['t'] === 0.4)).toEqual({ t: 0.4, s0: -5, s1: -5 });
+    expect(rows?.at(-1)).toEqual({ t: 3, s0: -5, s1: null });
+    expect(chart.curve.mock.calls.map(([props]) => props.type)).toEqual(['stepAfter', 'stepAfter']);
 });
 
 it.each([

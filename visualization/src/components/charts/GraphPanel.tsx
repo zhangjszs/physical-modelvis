@@ -67,7 +67,7 @@ function formatXAxisCoordinate(value: number): string {
 }
 
 /** 在本次运行覆盖的横坐标范围内取值。 */
-function interpolateSeriesValue(data: GraphSeries['data'], t: number): number | null {
+function interpolateSeriesValue(data: GraphSeries['data'], t: number, holdLeft: boolean): number | null {
     const first = data[0];
     const last = data.at(-1);
     if (!first || !last || t < first.t || t > last.t) return null;
@@ -82,6 +82,7 @@ function interpolateSeriesValue(data: GraphSeries['data'], t: number): number | 
     const right = data[lo]!;
     if (right.t === t) return right.value;
     const left = data[lo - 1]!;
+    if (holdLeft) return left.value;
     const ratio = (t - left.t) / (right.t - left.t);
     return left.value + ratio * (right.value - left.value);
 }
@@ -101,6 +102,8 @@ export function GraphPanel() {
     const compareResults = useSimulationStore(s => s.compareResults);
     const tokens = getThemeTokens(theme);
     const showTimeRefLine = Boolean(recorded) || isTimeBasedChart(selectedGraph);
+    // 速度在碰撞时刻才跳变；利用适配器插入的精确事件点保持右连续。
+    const stepVelocity = currentScene === 'collision' && selectedGraph === 'vx_t';
 
     // 对比模式: 从 compareResults 提取所有序列
     const compareSeries = useMemo(() => {
@@ -158,12 +161,12 @@ export function GraphPanel() {
         const rows = tArray.map(t => {
             const row: Record<string, number | null> = { t };
             compareSeries.forEach((s, i) => {
-                row[dataKeys[i]!] = interpolateSeriesValue(s.data, t);
+                row[dataKeys[i]!] = interpolateSeriesValue(s.data, t, stepVelocity);
             });
             return row;
         });
         return { compareData: rows, compareDataKeys: dataKeys };
-    }, [inCompareMode, compareSeries]);
+    }, [inCompareMode, compareSeries, stepVelocity]);
 
     const axisColor = tokens.chartAxis;
     const gridColor = tokens.chartGrid;
@@ -339,7 +342,7 @@ export function GraphPanel() {
                             {compareSeries.map((s, i) => (
                                 <Line
                                     key={i}
-                                    type="monotone"
+                                    type={stepVelocity ? 'stepAfter' : 'monotone'}
                                     dataKey={compareDataKeys[i]!}
                                     stroke={s.color}
                                     strokeWidth={2}
@@ -402,9 +405,7 @@ export function GraphPanel() {
                                 />
                             )}
                             <Line
-                                type={
-                                    currentScene === 'collision' && selectedGraph === 'vx_t' ? 'stepAfter' : 'monotone'
-                                }
+                                type={stepVelocity ? 'stepAfter' : 'monotone'}
                                 dataKey="value"
                                 stroke={currentSeries!.color}
                                 strokeWidth={2}
