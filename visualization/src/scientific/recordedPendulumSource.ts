@@ -33,6 +33,14 @@ function interpolate(a: number | null, b: number | null, fraction: number): numb
     return Number.isFinite(value) ? (value === 0 ? 0 : value) : null;
 }
 
+/** Shared by sampling and display; the configured gap limit is inclusive. */
+export function exceedsRecordedGap(leftTimeS: number, rightTimeS: number, maxGapS: number): boolean {
+    // Decimal timestamps can differ by slightly more than the limit in binary.
+    // Bound the roundoff allowance so large timestamps cannot mask a real gap.
+    const roundoff = Math.min(2 * Number.EPSILON * Math.max(rightTimeS, maxGapS), maxGapS * 1e-9);
+    return rightTimeS - leftTimeS - maxGapS > roundoff;
+}
+
 /** Internal fixture format: unquoted CSV, canonical SI headers, blanks mean missing, no inferred units. */
 export function parseRecordedPendulum(csv: string, metadata: RecordedPendulumMetadata) {
     if (
@@ -114,7 +122,7 @@ export function parseRecordedPendulum(csv: string, metadata: RecordedPendulumMet
             }
             const left = samples[lo - 1]!;
             const span = right.timeS - left.timeS;
-            if (span > maxGapS) return empty;
+            if (exceedsRecordedGap(left.timeS, right.timeS, maxGapS)) return empty;
             const f = (timeS - left.timeS) / span;
             const angle =
                 left.theta !== null && right.theta !== null && Math.abs(right.theta - left.theta) < Math.PI

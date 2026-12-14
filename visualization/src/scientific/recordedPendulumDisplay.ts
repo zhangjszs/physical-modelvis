@@ -1,6 +1,6 @@
 import type { SimulationResult, TrajectoryPoint } from 'physics-core';
 import type { PendulumSource } from './pendulumProvider';
-import type { RecordedPendulumMetadata } from './recordedPendulumSource';
+import { exceedsRecordedGap, type RecordedPendulumMetadata } from './recordedPendulumSource';
 
 export interface RecordedPendulumDisplay {
     readonly source: PendulumSource;
@@ -22,7 +22,7 @@ export function createRecordedPendulumDisplay(recording: {
     const angle: RecordedPendulumDisplay['angle'] = [];
     for (const [i, t] of sampleTimesS.entries()) {
         const previous = sampleTimesS[i - 1];
-        if (previous !== undefined && t - previous > metadata.maxGapS) {
+        if (previous !== undefined && exceedsRecordedGap(previous, t, metadata.maxGapS)) {
             angle.push({ t: previous + (t - previous) / 2, value: null });
         }
         const channels = source.readChannels(t);
@@ -41,7 +41,7 @@ export function createRecordedPendulumDisplay(recording: {
     for (let i = 1; i < track.length; i++) {
         const left = track[i - 1]!;
         const right = track[i]!;
-        if (right.t - left.t <= metadata.maxGapS) trailPairs.push(left, right);
+        if (!exceedsRecordedGap(left.t, right.t, metadata.maxGapS)) trailPairs.push(left, right);
     }
     return {
         source,

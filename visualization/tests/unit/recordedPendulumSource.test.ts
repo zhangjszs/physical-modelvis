@@ -3,6 +3,7 @@ import { createPendulumSession, PENDULUM_BOB } from '../../src/scientific/pendul
 import { loadSyntheticPendulum, loadSyntheticPendulumDemo } from '../../src/scientific/fixtures/syntheticPendulum';
 import { parseRecordedPendulum } from '../../src/scientific/recordedPendulumSource';
 import type { RecordedPendulumMetadata } from '../../src/scientific/recordedPendulumSource';
+import { createRecordedPendulumDisplay } from '../../src/scientific/recordedPendulumDisplay';
 
 const meta: RecordedPendulumMetadata = {
     title: 'test fixture',
@@ -59,6 +60,23 @@ describe('独立单摆 CSV', () => {
         for (let i = 0; i < demo.trailPairs.length; i += 2) {
             expect(demo.trailPairs[i + 1]!.t - demo.trailPairs[i]!.t).toBeLessThan(0.2);
         }
+
+        // 0.8 - 0.6 is slightly larger than 0.2 in binary floating point.
+        const recording = parseRecordedPendulum(
+            'time_s,x_m,y_m,vx_m_s,vy_m_s,theta_rad\n0.6,0,-1,0,0,0\n0.8,0.2,-1,0,0,0.2\n1.000001,0.4,-1,0,0,0.4',
+            { ...meta, maxGapS: 0.2 }
+        );
+        expect(recording.source.readChannels(0.7)).toEqual({
+            position: { kind: 'value', value: { x: expect.closeTo(0.1, 12), y: -1 } },
+            velocity: { kind: 'value', value: { x: 0, y: 0 } },
+            angle: { kind: 'value', value: expect.closeTo(0.1, 12) }
+        });
+        expect(recording.source.readChannels(0.9).position.kind).toBe('missing');
+        const boundaryDisplay = createRecordedPendulumDisplay(recording);
+        expect(boundaryDisplay.angle.filter(point => point.value === null)).toEqual([
+            { t: expect.closeTo(0.9000005, 12), value: null }
+        ]);
+        expect(boundaryDisplay.trailPairs.map(point => point.t)).toEqual([0.6, 0.8]);
     });
 
     it('rejects wrong units, duplicate or descending time, and non-finite fields', () => {
