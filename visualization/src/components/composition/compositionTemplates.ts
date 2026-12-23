@@ -139,6 +139,32 @@ export const COMPOSITION_TEMPLATES: readonly CompositionTemplate[] = [
         showMagneticFieldLines: false
     },
     {
+        id: 'uniform-b-orbit',
+        name: '匀强磁场中的圆周运动',
+        icon: '◉',
+        description: '在单一 4 mT 匀强磁场内，对比平直磁场线与弯曲的粒子轨迹。',
+        teachingGoal:
+            '磁场向 +z，正电荷初速度与场垂直。磁力改变速度方向而不做功：速率 0.25 m/s，理论轨道半径 0.125 m。',
+        sources: [
+            {
+                kind: 'uniform-field-zone',
+                field: { x: 0, y: 0, z: 0.004 },
+                center: { x: 0, y: 0, z: 0.25 },
+                size: { x: 1, y: 1, z: 0.5 }
+            }
+        ],
+        particle: {
+            charge: 5e-4,
+            mass: 1e-6,
+            position: { x: -0.25, y: 0, z: 0.25 },
+            velocity: { x: 0.25, y: 0, z: 0 }
+        },
+        duration: 2,
+        sampleCount: 400,
+        showElectricFieldLines: false,
+        showMagneticFieldLines: true
+    },
+    {
         id: 'magnetic-focusing',
         name: '磁聚焦',
         icon: '🧲',

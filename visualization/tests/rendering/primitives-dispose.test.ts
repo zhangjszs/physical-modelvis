@@ -93,16 +93,61 @@ describe('disposeObject 纹理释放 (#79)', () => {
         expect(map.dispose).toHaveBeenCalledTimes(1);
     });
 
-    it('无纹理对象 (纯几何+材质): 不误伤, 正常释放 geometry 与 material', () => {
+    it('ArrowHelper 释放私有材质但保留其他箭头使用的共享几何', () => {
+        const direction = new THREE.Vector3(1, 0, 0);
+        const origin = new THREE.Vector3();
+        const arrow = new THREE.ArrowHelper(direction, origin);
+        const survivingArrow = new THREE.ArrowHelper(direction, origin);
+        const group = new THREE.Group().add(arrow);
+        const lineGeometry = arrow.line.geometry;
+        const coneGeometry = arrow.cone.geometry;
+        expect(lineGeometry).toBe(survivingArrow.line.geometry);
+        expect(coneGeometry).toBe(survivingArrow.cone.geometry);
+        const lineDisposed = vi.fn();
+        const coneDisposed = vi.fn();
+        lineGeometry.addEventListener('dispose', lineDisposed);
+        coneGeometry.addEventListener('dispose', coneDisposed);
+        const spyDispose = (material: THREE.Material | THREE.Material[]) => {
+            if (Array.isArray(material)) throw new Error('ArrowHelper 应使用单个私有材质');
+            return vi.spyOn(material, 'dispose');
+        };
+        const lineMaterial = spyDispose(arrow.line.material);
+        const coneMaterial = spyDispose(arrow.cone.material);
+        const survivingLineMaterial = spyDispose(survivingArrow.line.material);
+        const survivingConeMaterial = spyDispose(survivingArrow.cone.material);
+        try {
+            disposeObject(group);
+
+            expect(lineMaterial).toHaveBeenCalledTimes(1);
+            expect(coneMaterial).toHaveBeenCalledTimes(1);
+            expect(lineDisposed).not.toHaveBeenCalled();
+            expect(coneDisposed).not.toHaveBeenCalled();
+            expect(survivingLineMaterial).not.toHaveBeenCalled();
+            expect(survivingConeMaterial).not.toHaveBeenCalled();
+        } finally {
+            lineGeometry.removeEventListener('dispose', lineDisposed);
+            coneGeometry.removeEventListener('dispose', coneDisposed);
+            disposeObject(survivingArrow);
+        }
+    });
+
+    it('普通 Mesh 与 Line 正常释放几何与材质', () => {
         const material = new THREE.MeshBasicMaterial();
         const matSpy = vi.spyOn(material, 'dispose');
         const geometry = new THREE.BoxGeometry(1, 1, 1);
         const geoSpy = vi.spyOn(geometry, 'dispose');
         const mesh = new THREE.Mesh(geometry, material);
+        const lineGeometry = new THREE.BufferGeometry();
+        const lineMaterial = new THREE.LineBasicMaterial();
+        const lineGeometrySpy = vi.spyOn(lineGeometry, 'dispose');
+        const lineMaterialSpy = vi.spyOn(lineMaterial, 'dispose');
+        const line = new THREE.Line(lineGeometry, lineMaterial);
 
-        disposeObject(mesh);
+        disposeObject(new THREE.Group().add(mesh, line));
 
         expect(geoSpy).toHaveBeenCalledTimes(1);
         expect(matSpy).toHaveBeenCalledTimes(1);
+        expect(lineGeometrySpy).toHaveBeenCalledTimes(1);
+        expect(lineMaterialSpy).toHaveBeenCalledTimes(1);
     });
 });

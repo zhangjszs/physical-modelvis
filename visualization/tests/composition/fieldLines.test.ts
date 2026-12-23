@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import type { FieldSource, Vector3D } from 'physics-core';
 import {
     buildFieldLines,
+    createFieldLineLayers,
     fieldArrowPlacements,
     isClosedLine,
     effectiveFieldLineDensity
@@ -252,5 +253,61 @@ describe('密度倍率与闭环箭头 (#93)', () => {
         expect(effectiveFieldLineDensity(1, true)).toBe(1);
         expect(effectiveFieldLineDensity(2, false)).toBe(2); // 非拖拽原样
         expect(effectiveFieldLineDensity(0.5, false)).toBe(0.5);
+    });
+});
+
+describe('场线图层独立失效', () => {
+    const charge: FieldSource = { kind: 'point-charge', charge: 2e-6, position: ZERO3 };
+    const wire: FieldSource = { kind: 'straight-wire', current: 2, point: ZERO3, direction: { x: 0, y: 1, z: 0 } };
+    const showBoth = { electric: true, magnetic: true };
+
+    it('只重追变化所属的场，混合场输出与原追踪一致', () => {
+        const trace = vi.fn(buildFieldLines);
+        const replace = vi.fn();
+        const sync = createFieldLineLayers(replace, trace);
+        expect(sync([charge, wire], showBoth, 1, undefined)).toBe(true);
+        expect(replace.mock.calls).toEqual([
+            ['electric', buildFieldLines([charge, wire], 'electric', 1)],
+            ['magnetic', buildFieldLines([charge, wire], 'magnetic', 1)]
+        ]);
+        expect(sync([charge, wire], showBoth, 1, undefined)).toBe(false);
+        const moved = { ...charge, position: { x: 0.1, y: 0, z: 0 } };
+        expect(sync([moved, wire], showBoth, 1, undefined)).toBe(true);
+        expect(trace.mock.calls).toEqual([
+            [[charge], 'electric', 1],
+            [[wire], 'magnetic', 1],
+            [[moved], 'electric', 1]
+        ]);
+    });
+
+    it('拖拽密度只限制所在图层；松手恢复，另一层不重追', () => {
+        const trace = vi.fn(() => []);
+        const sync = createFieldLineLayers(vi.fn(), trace);
+        sync([charge, wire], showBoth, 2, undefined);
+        sync([charge, wire], showBoth, 2, 'magnetic');
+        sync([charge, wire], showBoth, 2, undefined);
+        expect(trace.mock.calls).toEqual([
+            [[charge], 'electric', 2],
+            [[wire], 'magnetic', 2],
+            [[wire], 'magnetic', 1],
+            [[wire], 'magnetic', 2]
+        ]);
+    });
+
+    it('关闭仅释放该层；隐藏期间不算，重开消费最新输入', () => {
+        const trace = vi.fn(() => []);
+        const replace = vi.fn();
+        const sync = createFieldLineLayers(replace, trace);
+        const hideElectric = { electric: false, magnetic: true };
+        sync([charge, wire], showBoth, 1, undefined);
+        replace.mockClear();
+        trace.mockClear();
+        expect(sync([charge, wire], hideElectric, 1, undefined)).toBe(true);
+        const changed = { ...charge, charge: 3e-6 };
+        expect(sync([changed, wire], hideElectric, 1, undefined)).toBe(false);
+        expect(replace.mock.calls).toEqual([['electric', []]]);
+        expect(trace).not.toHaveBeenCalled();
+        sync([changed, wire], showBoth, 1, undefined);
+        expect(trace.mock.calls).toEqual([[[changed], 'electric', 1]]);
     });
 });

@@ -123,7 +123,7 @@ heat-direction / adiabatic-compression / energy-transformation / load-voltage / 
 | 场景 | 迁移方式 | 备注 |
 |------|---------|------|
 | `transmission-belt` | **不迁移 (B 类语义)** | 引擎仅输出静态关系 charts (omega_comparison/v_surfaces/r_omega_inverse/gear_ratio), 无逐时轨迹; 转轮动画属渲染层合理示意图 |
-| `projectile-collision` | 读 `diagnostics.maxValues` (OP/OM/ON/tFall/v1After/v2After/pBefore/pAfter) | 碰后速度/动量面板/HUD 不再自算解析公式; 回退保留 |
+| `projectile-collision` | 引擎输出碰后双球平抛轨迹; 2D/3D 位置读 `getFrame(..., 0/1)`; 落点与动量读 `diagnostics.maxValues` (OP/OM/ON/tFall/v1After/v2After/pBefore/pAfter) | 旧引擎只采样入射球未碰撞轨迹, 2D 自算 0.3 s 桌面滑行, 3D 误用水平导轨并丢弃 y. 现改为桌沿碰撞后两球分别落到 OM/ON; 回退保留 |
 | `inertia` | 读引擎双轨迹 `getFrame(sim, t, 0/1)` (上下物体), 像素映射 `x·scale+cx, groundY−y·scale` | 回退原 shake 自算 |
 | `sound-waveform` | 读 `charts.waveform_t` (x 轴 ms), 行波快照等效时移 `t_eng=(t−x/vPx) mod duration` 二分插值, `vPx=ω/k` | 与原 sin(kx−ωt) 恒等; 回退保留 |
 | `mechanical-wave` | tracked 质点 (数量随 λ 自适应, 间距 ≤ λ/8; x=−1..3) 间线性插值驱动画布粒子, `engineCount=trajs.length−1` 去掉末尾 snapshot | **附带修复引擎干涉公式 bug** (见下); 2026-10-26 追加: 原固定 9 点间距 = 0.5 m = 默认 λ → 全部同相 → 波形退化为直线, 改为自适应采样 (λ/4 仍呈尖刺三角波 → λ/8); 回退保留 |
@@ -658,7 +658,7 @@ grep -oE "scene\('[a-z0-9-]+'\)" visualization/tests/accuracy/single-source-cont
 | heat-transfer | ambientTemp/initialTemp K、time s; materialType='copper'(引擎) | 一致 |
 | diffusion | temperature K、particleCount 无量纲; gridSize=1e-6 m 硬编码 | 一致 |
 | brownian-motion | liquidTemp K、duration s; **particleRadius 1 μm→1e-6 m**、**fluidViscosity 1 cP→0.001 Pa·s**(×1e-3) | 换算✓ |
-| melting-curve | meltingPoint °C、heatingRate °C/min、duration min(→timeConfig 1200 s ×60) ✓; latentHeat=334 J/kg(冰)✓ | 换算✓ |
+| melting-curve | meltingPoint °C、heatingRate °C/min、duration min(→timeConfig 1200 s ×60) ✓; latentHeat=334 J/g（冰，即 334 kJ/kg）✓ | 换算✓ |
 | surface-tension | sliderLength **4 cm→0.04 m**、temperature °C 换算✓; **但 σ_水取值三方不一致 + 渲染自算**(见 F3) | **F3** |
 | liquid-mixing | volumeWater/Alcohol mL 同单位 | 一致 |
 | perpetuum-mobile | hotTemp/coldTemp K 同单位 | 一致 |

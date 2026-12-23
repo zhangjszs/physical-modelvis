@@ -169,9 +169,15 @@ export class LoadVoltageModel extends PhysicsModelBase {
             }
         ];
 
-        const trajectory: TrajectoryPoint[] = [
-            { t: 0, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 }, kineticEnergy: 0, potentialEnergy: 0 }
-        ];
+        // The apparatus stays stationary, but the resistance sweep needs the requested playback interval.
+        const initialFrame: TrajectoryPoint = {
+            t: 0,
+            position: { x: 0, y: 0 },
+            velocity: { x: 0, y: 0 },
+            kineticEnergy: 0,
+            potentialEnergy: 0
+        };
+        const trajectory: TrajectoryPoint[] = [initialFrame, { ...initialFrame, t: problem.timeConfig.duration }];
 
         const warnings: string[] = [];
         if (r === 0) warnings.push('内阻为 0, 短路电流无穷大, 图中 R→0 时电流会很大');

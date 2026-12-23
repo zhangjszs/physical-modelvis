@@ -1,6 +1,6 @@
 /**
  * 碰撞与动量守恒 rig — 精密低摩擦碰撞导轨 + 双光电门测速 + 动量守恒标牌
- * 用于 collision、momentum、projectile-collision
+ * 用于 collision、momentum
  */
 import * as THREE from 'three';
 import { PHYSICS_CONSTANTS, type SimulationResult } from 'physics-core';

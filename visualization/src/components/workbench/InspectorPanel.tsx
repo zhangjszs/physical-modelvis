@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useSimulationStore } from '../../store/simulationStore';
 import { ParameterPanel } from '../controls/ParameterPanel';
 import { ComparePanel } from '../controls/ComparePanel';
@@ -9,6 +10,8 @@ import { useSceneRig } from './useSceneRig';
 
 interface InspectorPanelProps {
     onRunSimulation: () => void;
+    onScheduleSimulation: () => void;
+    reopenHost?: HTMLSpanElement | null;
 }
 
 type TabType = 'script' | 'params';
@@ -24,7 +27,7 @@ function isNarrowViewport(): boolean {
 }
 
 /** 检查器侧栏：课堂教案 + 参数面板 + 参数对比 + 图层开关 */
-export function InspectorPanel({ onRunSimulation }: InspectorPanelProps) {
+export function InspectorPanel({ onRunSimulation, onScheduleSimulation, reopenHost }: InspectorPanelProps) {
     const currentScene = useSimulationStore(s => s.currentScene);
     const { is3DScene } = useSceneRig(currentScene);
     const hasScript = Boolean(getClassroomScript(currentScene));
@@ -40,20 +43,25 @@ export function InspectorPanel({ onRunSimulation }: InspectorPanelProps) {
         return () => media.removeEventListener?.('change', onChange);
     }, []);
 
+    const reopenButton = (
+        <button
+            type="button"
+            className="inspector-reopen-btn"
+            onClick={() => setCollapsed(false)}
+            title="展开实验面板"
+            aria-label="展开实验面板"
+        >
+            实验面板
+        </button>
+    );
+    if (collapsed && reopenHost) return createPortal(reopenButton, reopenHost);
+
     const activeTab = hasScript ? tab : 'params';
 
     return (
         <aside className={`classroom-inspector${collapsed ? ' collapsed' : ''}`} aria-label="实验检查器">
             {collapsed ? (
-                <button
-                    type="button"
-                    className="inspector-reopen-btn"
-                    onClick={() => setCollapsed(false)}
-                    title="展开实验面板"
-                    aria-label="展开实验面板"
-                >
-                    实验面板
-                </button>
+                reopenButton
             ) : (
                 <>
                     <div className="inspector-header">
@@ -86,10 +94,13 @@ export function InspectorPanel({ onRunSimulation }: InspectorPanelProps) {
                     </div>
 
                     {activeTab === 'script' ? (
-                        <ClassroomScriptPanel key={currentScene} />
+                        <ClassroomScriptPanel key={currentScene} onRunSimulation={onRunSimulation} />
                     ) : (
                         <>
-                            <ParameterPanel onRunSimulation={onRunSimulation} />
+                            <ParameterPanel
+                                onRunSimulation={onRunSimulation}
+                                onScheduleSimulation={onScheduleSimulation}
+                            />
                             <ComparePanel />
                             <LayerToggle />
                         </>

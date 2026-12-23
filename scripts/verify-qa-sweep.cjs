@@ -1,3 +1,4 @@
+/* global window, HTMLCanvasElement */
 /*
  * 全场景 QA 巡检 sweep (Playwright, 只读检查不改代码)
  *
@@ -29,6 +30,8 @@
  *   QA_BASE           dev server 地址 (默认 http://localhost:5199/)
  *   QA_ONLY           只跑名字含该子串的场景 (调试用)
  *   QA_LIMIT          最多跑 N 个场景 (0 = 全部)
+ *   QA_CONTINUOUS     1 = 不刷新页面，并将舞台上下文意外丢失/浏览器上下文耗尽视为失败
+ *   BROWSER_EXECUTABLE 可选：本机 Chromium 可执行文件，默认使用 Playwright 浏览器
  *   QA_SKIP_PARAMS    1 = 跳过参数边界扫描 (最快)
  *   QA_OUT            报告输出路径 (默认 .scratch/qa-sweep.json)
  *   QA_CHANNEL        浏览器渠道: 留空 = Playwright 自带 chromium (跨平台默认);
@@ -78,7 +81,8 @@ const INTERACT_ONLY = process.env.QA_INTERACT_ONLY || '';
 const DRAWER_FALLBACK_RE = /图表加载失败|加载失败/;
 
 /** 每跑 N 个场景重载一次页面, 规避浏览器 WebGL 上下文数量上限造成的假红 */
-const RELOAD_EVERY = 20;
+const CONTINUOUS = process.env.QA_CONTINUOUS === '1';
+const RELOAD_EVERY = CONTINUOUS ? 0 : 20;
 
 const ANOMALY_RE = /\bNaN\b|\bInfinity\b|\bundefined\b/;
 
@@ -357,48 +361,114 @@ async function checkParamFollowsDiag(page) {
     };
 }
 
-/**
- * 交互后一致性判定 B (#89): 拖时间轴 → 时间读数随动。
- * 受控 input 下「store 卡住」会让滑块与读数一起不变, 因此同时校验:
- * ① 拖拽后滑块值确实离开原位; ② 时间读数与滑块实际位置一致 (容忍 step 吸附)。
- * tSemantics ≠ 真实时间的场景 (#86 设计文档: 48 个 totalDuration=0 的
- * 单点占位/参数扫描场景, 时间轴滑块是扫描轴或无意义) 直接 SKIP ——
- * 判据按现状分层, sweeps 通道上线 (#86 实施单) 后随批次收紧。
- */
+const PLAYBACK_SLIDER = '.playback-controls input.timeline-slider';
+
+async function readPlayback(page) {
+    return page.evaluate(selector => {
+        const slider = document.querySelector(selector);
+        const labels = slider?.parentElement.querySelectorAll('.time-label');
+        if (!slider || labels?.length !== 2) return null;
+        if (slider.disabled) return { skip: '无仿真结果，时间轴禁用' };
+        const max = Number(slider.max);
+        // 值取自工作台控件，可能是物理时长，也可能是静态模型的演示时长。
+        if (!Number.isFinite(max) || max <= 0) return null;
+        return {
+            max,
+            time: Number(slider.value),
+            label: Number.parseFloat(labels[0].textContent)
+        };
+    }, PLAYBACK_SLIDER);
+}
+
+function playbackMatchesLabel(state) {
+    // The label rounds to 0.01 s and the range input snaps to 0.001 s.
+    return Number.isFinite(state?.time) && Math.abs(state.label - state.time) <= 0.005500001;
+}
+
+/** #89: 在抽屉打开时只测工作台主时间轴，不能误取 GraphPanel 同名滑块。 */
 async function checkTimelineFollowsTime(page) {
-    const tl = await sliderMeta(page, '.timeline-slider');
-    if (!tl.length || !tl[0].max || Number(tl[0].max) <= 0) {
-        return { verdict: 'skip', reason: '无有效时间轴' };
-    }
-    const totalDuration = await page.evaluate(() => {
-        const labels = document.querySelectorAll('.time-label');
-        // 第二个 .time-label 是 totalDuration (PlaybackControls 渲染 currentTime + totalDuration)
-        return labels.length >= 2 ? Number.parseFloat(labels[1].textContent) : NaN;
-    });
-    if (!Number.isFinite(totalDuration) || totalDuration <= 0) {
-        return { verdict: 'skip', reason: `无真实时间轴 (totalDuration=${totalDuration}, tSemantics≠时间)` };
-    }
-    const beforeSlider = Number(tl[0].value);
-    const target = beforeSlider < Number(tl[0].max) / 2 ? Number(tl[0].max) : 0;
-    await setSlider(page, '.timeline-slider', 0, target);
+    const before = await readPlayback(page);
+    if (!before) return { verdict: 'fail', reason: '找不到工作台时间轴或主读数' };
+    if (before.skip) return { verdict: 'skip', reason: before.skip };
+    const target = before.time < before.max / 2 ? before.max : 0;
+    await setSlider(page, PLAYBACK_SLIDER, 0, target);
     await page.waitForTimeout(500);
-    const state = await page.evaluate(() => ({
-        slider: Number(document.querySelector('.timeline-slider')?.value),
-        label: Number.parseFloat(document.querySelector('.time-label')?.textContent)
-    }));
-    // 复位到 0, 避免影响后续播放链路判定 (播放从 t0 推进到 t1)
-    await setSlider(page, '.timeline-slider', 0, 0);
+    const after = await readPlayback(page);
+    await setSlider(page, PLAYBACK_SLIDER, 0, 0);
     await page.waitForTimeout(300);
-    const moved = Math.abs(state.slider - beforeSlider) > 1e-6;
-    const consistent =
-        moved &&
-        Number.isFinite(state.label) &&
-        Math.abs(state.label - state.slider) <= Math.max(0.05, Math.abs(state.slider - target) + 0.02);
-    if (!moved) return { verdict: 'fail', reason: `时间轴拖到 ${target} 后滑块值未动 (卡在 ${state.slider})` };
-    if (!consistent) {
-        return { verdict: 'fail', reason: `时间轴在 ${state.slider} 但读数显示 ${state.label}` };
+    if (!playbackMatchesLabel(after) || Math.abs(after.time - target) > 0.001) {
+        return { verdict: 'fail', reason: `主时间轴目标 ${target}，实测 ${after?.time}，读数 ${after?.label}` };
     }
-    return { verdict: 'pass', reason: `时间轴 → 读数随动 (${state.slider})` };
+    return { verdict: 'pass', reason: `时间轴 → 读数随动 (${after.time})` };
+}
+
+async function checkPlayback(page, findings) {
+    const initial = await readPlayback(page);
+    const play = page.locator('.playback-controls button[title="播放"]');
+    const reset = page.locator('.playback-controls button[title="重置"]');
+    if (initial?.skip) return { verdict: 'skip', reason: initial.skip };
+    if (!initial || !(await play.isEnabled({ timeout: 1500 }).catch(() => false)) || !(await reset.count())) {
+        const reason = '找不到可用的主时间轴、播放或重置按钮';
+        findings.push({ level: 'WARN', kind: 'playback', text: reason });
+        return { verdict: 'fail', reason };
+    }
+    await reset.click();
+    const start = await readPlayback(page);
+    await play.click({ timeout: 2000 });
+    const scanAfter = Date.now() + 1600;
+    // 等到第一次实际推进，而非只把「按钮存在」或固定睡眠视作播放证据。
+    const progressed = await page
+        .waitForFunction(
+            ({ selector, from }) => Number(document.querySelector(selector)?.value) > from,
+            { selector: PLAYBACK_SLIDER, from: start?.time ?? 0 },
+            { timeout: 2000 }
+        )
+        .then(
+            () => true,
+            () => false
+        );
+    // 保留既有中段扫描窗口，覆盖只在播放数帧后才出现的异常。
+    await page.waitForTimeout(Math.max(0, scanAfter - Date.now()));
+    const runningErrors = await scanText(page);
+    runningErrors.forEach(h =>
+        findings.push({ level: 'WARN', kind: 'text-anomaly-during-play', text: `${h.token} :: ${h.around}` })
+    );
+    // 短时场景可能恰好播到末尾；在同一浏览器任务里检查并触发暂停，
+    // 避免 Playwright 等待一个已经从「暂停」变回「播放」的按钮。
+    const pauseRequested = await page.evaluate(() => {
+        const button = document.querySelector('.playback-controls button[title="暂停"]:enabled');
+        if (!button) return false;
+        button.click();
+        return true;
+    });
+    const played = await readPlayback(page);
+    await page.waitForTimeout(150);
+    const paused = await readPlayback(page);
+    await reset.click();
+    await setSlider(page, PLAYBACK_SLIDER, 0, initial.max);
+    await page.waitForTimeout(700);
+    const end = await readPlayback(page);
+    const endHits = await scanText(page);
+    endHits.forEach(h =>
+        findings.push({ level: 'WARN', kind: 'text-anomaly-at-end', text: `${h.token} :: ${h.around}` })
+    );
+    const stoppedAtEnd = !pauseRequested && Math.abs((played?.time ?? NaN) - initial.max) <= 0.001;
+    const playPassed =
+        progressed && playbackMatchesLabel(played) && played.time === paused?.time && (pauseRequested || stoppedAtEnd);
+    const endPassed = playbackMatchesLabel(end) && Math.abs(end.time - initial.max) <= 0.001;
+    if (!playPassed) findings.push({ level: 'WARN', kind: 'playback', text: '播放未推进、未暂停或读数不一致' });
+    if (!endPassed) findings.push({ level: 'WARN', kind: 'playback-seek-end', text: '拖到末尾后时间或读数不一致' });
+    return {
+        verdict: playPassed && endPassed ? 'pass' : 'fail',
+        play: {
+            ok: playPassed,
+            from: start?.time,
+            to: played?.time,
+            pausedAt: paused?.time,
+            stop: pauseRequested ? 'paused' : stoppedAtEnd ? 'ended' : 'unexpected'
+        },
+        seekEnd: { ok: endPassed, target: initial.max, actual: end?.time }
+    };
 }
 
 // ---- #90: 共享页面操作 (消除 perfVisit 与主循环的逐字复制) ----
@@ -429,11 +499,37 @@ async function clickScene(page, name) {
 }
 
 (async () => {
-    const browser = await chromium.launch({ headless: true, ...(CHANNEL ? { channel: CHANNEL } : {}) });
+    const browser = await chromium.launch({
+        headless: true,
+        ...(CHANNEL ? { channel: CHANNEL } : {}),
+        executablePath: process.env.BROWSER_EXECUTABLE || undefined
+    });
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
     let current = '';
     const logs = [];
+    const stageContextFindings = [];
+    let reloads = 0;
+    let documentsLoaded = 0;
+    page.on('domcontentloaded', () => documentsLoaded++);
+    if (CONTINUOUS) {
+        await page.exposeBinding('reportQaStageContextLoss', () => {
+            stageContextFindings.push({ scene: current, kind: 'mounted-context-lost' });
+        });
+        await page.addInitScript(() => {
+            // 脱离 DOM 的 Canvas 主动释放不经过 document，只有还挂在舞台上的丢失才算异常。
+            document.addEventListener(
+                'webglcontextlost',
+                event => {
+                    const target = event.target;
+                    if (target instanceof HTMLCanvasElement && target.matches('.stage-viewport canvas')) {
+                        void window.reportQaStageContextLoss();
+                    }
+                },
+                true
+            );
+        });
+    }
     // 性能双趟期间 (inPerfPass) 的报错单独归档, 不与主巡检 findings 混算
     let inPerfPass = false;
     const perfLogs = [];
@@ -446,6 +542,9 @@ async function clickScene(page, name) {
         });
     });
     page.on('console', m => {
+        if (CONTINUOUS && /too many active webgl contexts/i.test(m.text())) {
+            stageContextFindings.push({ scene: current, kind: 'context-limit-warning', text: m.text() });
+        }
         if (m.type() === 'error')
             (inPerfPass ? perfLogs : logs).push({
                 scene: current,
@@ -474,7 +573,8 @@ async function clickScene(page, name) {
         const findings = [];
         const before = logs.length;
 
-        if (i > 0 && i % RELOAD_EVERY === 0) {
+        if (RELOAD_EVERY > 0 && i > 0 && i % RELOAD_EVERY === 0) {
+            reloads++;
             await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 90000 });
             await page.waitForSelector('.directory-scene', { timeout: 60000 });
             await expandDetails(page);
@@ -587,52 +687,8 @@ async function clickScene(page, name) {
             }
         }
 
-        // 2) 播放链路: 时间是否推进
-        const t0 = await page.evaluate(() => {
-            const el = document.querySelector('.timeline-slider');
-            return el ? Number(el.value) : -1;
-        });
-        const played = await page.evaluate(() => {
-            const btn = document.querySelector('.playback-buttons .btn-primary');
-            if (!btn) return false;
-            btn.click();
-            return true;
-        });
-        if (played) {
-            await page.waitForTimeout(1600);
-            const t1 = await page.evaluate(() => {
-                const el = document.querySelector('.timeline-slider');
-                return el ? Number(el.value) : -1;
-            });
-            if (t0 >= 0 && t1 <= t0) {
-                findings.push({ level: 'WARN', kind: 'playback', text: `播放后时间未推进 (${t0} → ${t1})` });
-            }
-            const midHits = await scanText(page);
-            midHits.forEach(h =>
-                findings.push({ level: 'WARN', kind: 'text-anomaly-during-play', text: `${h.token} :: ${h.around}` })
-            );
-            await page.evaluate(() => {
-                const btn = document.querySelector('.playback-buttons .btn-primary');
-                if (btn) btn.click();
-            });
-            await page.evaluate(() => {
-                const btns = [...document.querySelectorAll('.playback-buttons .btn-icon')];
-                const reset = btns.find(b => (b.getAttribute('title') || '').includes('重置'));
-                if (reset) reset.click();
-            });
-            await page.waitForTimeout(300);
-        }
-
-        // 3) 时间轴拖到末尾
-        const tl = await sliderMeta(page, '.timeline-slider');
-        if (tl.length && tl[0].max && Number(tl[0].max) > 0) {
-            await setSlider(page, '.timeline-slider', 0, tl[0].max);
-            await page.waitForTimeout(700);
-            const endHits = await scanText(page);
-            endHits.forEach(h =>
-                findings.push({ level: 'WARN', kind: 'text-anomaly-at-end', text: `${h.token} :: ${h.around}` })
-            );
-        }
+        // 2–3) 播放与末尾拖动：记录实测、跳过或失败，而不把静态场景计为通过。
+        const playback = await checkPlayback(page, findings);
 
         // 4) 参数边界 min / max
         if (!SKIP_PARAMS) {
@@ -679,6 +735,7 @@ async function clickScene(page, name) {
             worst,
             params: (await sliderMeta(page, '.param-slider')).length,
             drawer: drawerInfo,
+            playback,
             findings
         });
         const tag = worst === 'OK' ? '·' : worst === 'WARN' ? '⚠' : '✗';
@@ -960,6 +1017,7 @@ async function clickScene(page, name) {
                 base: BASE,
                 at: new Date().toISOString(),
                 strict: STRICT,
+                session: { continuous: CONTINUOUS, reloads, documentsLoaded, stageContextFindings },
                 perf,
                 // #75: checked=false = QA_SKIP_OCR 跳过; state 段缺省 = 入口缺失/未打开; findings 含结构性与 console 错误明细
                 ocr: { checked: !SKIP_OCR, ...(ocr ?? {}), findings: ocrFindings },
@@ -995,6 +1053,11 @@ async function clickScene(page, name) {
                 : '')
     );
     // #89: 抽屉覆盖与交互后一致性汇总
+    const playbackCounts = { pass: 0, skip: 0, fail: 0 };
+    for (const result of results) if (result.playback) playbackCounts[result.playback.verdict]++;
+    console.log(
+        `播放覆盖: 实测通过 ${playbackCounts.pass} / 不适用 ${playbackCounts.skip} / 失败 ${playbackCounts.fail}`
+    );
     const drawerOpened = results.filter(r => r.drawer && r.drawer.opened).length;
     const drawerSticky = results.filter(r => r.findings.some(f => f.kind === 'drawer-errorboundary')).length;
     const drawerConsole = results.filter(r =>
@@ -1018,7 +1081,11 @@ async function clickScene(page, name) {
         `口径: QA_STRICT=${STRICT}` +
             (STRICT === 'canvas' ? ' (console 报错与错误提示条已降级为 WARN — 仍上报但不拦截)' : '')
     );
+    const unexpectedNavigation = CONTINUOUS && documentsLoaded !== 1;
+    console.log(
+        `会话: 页面加载 ${documentsLoaded} 次 | 脚本刷新 ${reloads} 次 | WebGL 上下文异常 ${CONTINUOUS ? stageContextFindings.length : '未监测'}`
+    );
     console.log(`报告: ${OUT}`);
     await browser.close();
-    process.exit(errN + perfErrN + ocrErrN > 0 ? 1 : 0);
+    process.exit(errN + perfErrN + ocrErrN + stageContextFindings.length > 0 || unexpectedNavigation ? 1 : 0);
 })();

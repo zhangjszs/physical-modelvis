@@ -30,13 +30,16 @@ interface FrictionHandles {
     mass: number;
     g: number;
     f: number;
+    pullForce: number;
+    lenPull: number;
+    lenFriction: number;
 }
 
 export const slidingFrictionRig: SceneRig = {
     worldScale: WORLD_SCALE,
     clampToGround: true,
 
-    buildEquipment(scene, params) {
+    buildEquipment(scene, params, result) {
         const group = new THREE.Group();
 
         // 1. 实验长台 (长 3.6m, 宽 0.8m, 高 0.12m)
@@ -206,16 +209,20 @@ export const slidingFrictionRig: SceneRig = {
             mu: 0.3,
             mass: 1,
             g: 9.8,
-            f: 2.94
+            f: 2.94,
+            pullForce: 2.94,
+            lenPull: 0.2,
+            lenFriction: 0.2
         };
 
-        this.updateEquipment(handles, params);
+        this.updateEquipment(handles, params, result);
         return { group, handles };
     },
 
-    updateEquipment(handles, params) {
+    updateEquipment(handles, params, result) {
         const h = handles as FrictionHandles;
-        const mu = num(params['mu'], 0.3);
+        const mv = result?.diagnostics?.maxValues as Record<string, number> | undefined;
+        const mu = num(mv?.mu ?? params['mu'], 0.3);
         const mass = num(params['mass'], 1);
         const g = num(params['g'], 9.8);
         const uniformMotion = (params['uniformMotion'] ?? 1) === 1;
@@ -224,10 +231,12 @@ export const slidingFrictionRig: SceneRig = {
         h.mass = mass;
         h.g = g;
 
-        // 计算滑动摩擦力 f = μ * N = μ * m * g
-        const N = mass * g;
-        const f = mu * N;
+        // 优先消费引擎 SlidingFrictionModel 的正压力/摩擦力/拉力；无结果时按统一 1.5f 兜底
+        const N = mv?.normalForce ?? mass * g;
+        const f = mv?.frictionForce ?? mu * N;
+        const pullForce = mv?.pullForce ?? (uniformMotion ? f : f * 1.5);
         h.f = f;
+        h.pullForce = pullForce;
 
         // 根据 μ 动态切换台面材质外观
         const surfMat = h.surfaceMatMesh.material as THREE.MeshStandardMaterial;
@@ -260,22 +269,40 @@ export const slidingFrictionRig: SceneRig = {
             child.visible = idx < visibleWeights;
         });
 
-        // 测力计弹簧拉伸量与指针位移 (拉力 F = f)
-        const pullForce = uniformMotion ? f : f * 1.35;
+        // 测力计弹簧拉伸量与指针位移 (消费真实 pullForce)
         const pointerShift = THREE.MathUtils.clamp((pullForce / 30) * 0.18, 0, 0.18);
         h.scalePointer.position.x = 0.18 + pointerShift;
         h.scaleSpring.scale.set(1 + pointerShift * 4, 1, 1);
 
-        // 矢量箭头长度与大小按力动态调整
-        const lenF = Math.max(0.15, Math.min(0.8, pullForce * 0.04));
+        // 拉力与摩擦力箭头按同一比例缩放：匀速等长，加速时 F_拉 = 1.5f 明显长于 f_摩
+        const maxHoriz = Math.max(pullForce, f);
+        let lenPull = 0.15;
+        let lenFriction = 0.15;
+        if (maxHoriz > 1e-6) {
+            const horizScale = Math.min(0.04, 0.85 / maxHoriz);
+            const rawPull = pullForce * horizScale;
+            const rawFric = f * horizScale;
+            // 若两者均较小，按同比例放大到可读下限 0.18，保持 lenPull / lenFriction === pullForce / f
+            const minBoost = maxHoriz * horizScale < 0.18 ? 0.18 / (maxHoriz * horizScale) : 1;
+            lenPull = rawPull * minBoost;
+            lenFriction = rawFric * minBoost;
+        }
+        h.lenPull = lenPull;
+        h.lenFriction = lenFriction;
+
         const lenN = Math.max(0.2, Math.min(0.75, N * 0.035));
-        h.arrowPull.setLength(lenF, 0.12, 0.06);
-        h.arrowFriction.setLength(lenF, 0.12, 0.06);
+        h.arrowPull.setLength(lenPull, 0.12, 0.06);
+        h.arrowFriction.setLength(lenFriction, 0.12, 0.06);
         h.arrowN.setLength(lenN, 0.12, 0.06);
         h.arrowG.setLength(lenN, 0.12, 0.06);
 
         if (h.statusLabel) {
-            updateTextSprite(h.statusLabel, `滑动摩擦实验：${surfaceName} (μ=${mu.toFixed(2)})`, '#0f172a', 24);
+            updateTextSprite(
+                h.statusLabel,
+                `滑动摩擦实验：${surfaceName} (μ=${mu.toFixed(2)}, ${uniformMotion ? '匀速 F=f' : '加速 F=1.5f'})`,
+                '#0f172a',
+                23
+            );
         }
 
         if (h.measureLabel) {

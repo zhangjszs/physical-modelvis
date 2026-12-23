@@ -9,6 +9,8 @@
  * 发光白炽小灯泡、双数字多用电表（电压表 U / 电流表 I）与闭合回路导线。
  */
 import * as THREE from 'three';
+import { chartsOf } from 'physics-core';
+import { interpSeries } from '../../../rendering/renderingUtils';
 import { SceneRig } from '../EquipmentStage';
 import { makeBox, makeCylinder, makeTextSprite, updateTextSprite } from '../primitives';
 import { num } from './params';
@@ -40,6 +42,41 @@ interface CircuitHandles {
         transistorOn: boolean;
         lightOn: boolean;
     };
+    /** 路端电压扫阻模式配置 (供 onAnimate 驱动实时扫阻动画) */
+    loadVoltageSweep?: {
+        emf: number;
+        internalR: number;
+        rMin: number;
+        rMax: number;
+        duration: number;
+        lastRenderedR: number;
+    };
+}
+
+function formatResistance(ohms: number): string {
+    return ohms >= 1000 ? `${(ohms / 1000).toFixed(2)}kΩ` : `${ohms.toFixed(1)}Ω`;
+}
+
+/** 根据 circuit / bulb-vi 场景参数计算等效外电阻 (仅在无 SimulationResult 时兜底) */
+function fallbackEquivalentResistance(params: Record<string, number>): number {
+    if ('r1' in params) {
+        let req = Math.max(0.01, num(params['r1'], 10));
+        if ('r2' in params) {
+            const r2 = Math.max(0.01, num(params['r2'], 10));
+            const r2Series = num(params['r2conn'], 1) >= 0.5;
+            req = r2Series ? req + r2 : 1 / (1 / req + 1 / r2);
+        }
+        const r3 = num(params['r3'], 0);
+        if (r3 > 0) {
+            const r3Series = num(params['r3conn'], 1) >= 0.5;
+            req = r3Series ? req + r3 : 1 / (1 / req + 1 / r3);
+        }
+        return req;
+    }
+    if ('R_bulb' in params) {
+        return Math.max(0.01, num(params['R_bulb'], 10));
+    }
+    return Math.max(0.01, num(params['loadR'] ?? params['R'] ?? params['resistance'], 10.0));
 }
 
 /** 光控开关兜底饱和幂律计算 (仅当外部未传入 SimulationResult 时使用) */
@@ -231,6 +268,7 @@ export const circuitRig: SceneRig = {
             'lightIntensity' in params || (mv !== undefined && 'lightOnFlag' in mv && 'vB' in mv && 'rLdr' in mv);
 
         if (isLightControl) {
+            h.loadVoltageSweep = undefined;
             const fb = fallbackLightControl(params);
             const L = mv?.lightIntensity ?? fb.L;
             const E = mv?.Esupply ?? fb.E;
@@ -285,28 +323,90 @@ export const circuitRig: SceneRig = {
         }
 
         h.lightControlState = undefined;
-        const emf = num(params['emf'] ?? params['voltage'] ?? 12, 12); // V
-        const r = num(params['internalR'] ?? params['r'] ?? 1.0, 1.0); // Ω
-        const R = num(params['loadR'] ?? params['R'] ?? params['resistance'] ?? 10.0, 10.0); // Ω
+        const isLoadVoltage =
+            'loadRMin' in params ||
+            'loadRMax' in params ||
+            (mv !== undefined && 'loadResistanceMin' in mv && 'loadResistanceMax' in mv);
+
+        if (isLoadVoltage) {
+            const emf = num(mv?.emf ?? params['emf'], 12);
+            const r = Math.max(0, num(mv?.internalResistance ?? params['internalResistance'] ?? params['r'], 2));
+            const rMin = Math.max(0.1, num(mv?.loadResistanceMin ?? params['loadRMin'], 1));
+            const rMaxFallback = Math.max(rMin * 1.01, num(params['loadRMax'], 10) * 1000);
+            const rMax = Math.max(rMin * 1.01, num(mv?.loadResistanceMax, rMaxFallback));
+            const duration = Math.max(0.5, num(params['duration'], 5));
+
+            // 初始工作点取对数几何中点 R0 = sqrt(Rmin * Rmax)，与 LoadVoltageModel 对齐
+            const R0 = Math.sqrt(rMin * rMax);
+            const I0 = mv?.operatingCurrent ?? emf / Math.max(0.01, R0 + r);
+            const U0 = mv?.operatingVoltage ?? I0 * R0;
+            const power = I0 * U0;
+
+            h.emf = emf;
+            h.internalR = r;
+            h.loadR = R0;
+            h.currentI = I0;
+            h.voltageU = U0;
+            h.loadVoltageSweep = { emf, internalR: r, rMin, rMax, duration, lastRenderedR: R0 };
+
+            // 几何中点对应滑头中位 (frac = 0.5)
+            h.sliderMesh.position.x = -0.25 + 0.5 * 0.7;
+
+            const glowFactor = THREE.MathUtils.clamp(power / 30, 0.05, 1.8);
+            h.baseEmissiveIntensity = glowFactor;
+            (h.bulbMesh.material as THREE.MeshStandardMaterial).emissiveIntensity = glowFactor;
+            h.bulbGlow.intensity = glowFactor * 5.0;
+
+            if (h.lcdVoltage) {
+                updateTextSprite(h.lcdVoltage, `${U0.toFixed(2)} V`, '#38bdf8', 28);
+            }
+            if (h.lcdCurrent) {
+                updateTextSprite(h.lcdCurrent, `${I0.toFixed(3)} A`, '#4ade80', 28);
+            }
+            if (h.statusLabel) {
+                updateTextSprite(
+                    h.statusLabel,
+                    `路端电压扫阻 E=${emf.toFixed(1)}V | 内阻 r=${r.toFixed(1)}Ω | R=${formatResistance(R0)} (${formatResistance(rMin)}~${formatResistance(rMax)})`,
+                    '#0f172a',
+                    20
+                );
+            }
+            if (h.formulaLabel) {
+                updateTextSprite(
+                    h.formulaLabel,
+                    `I=E/(R+r)=${I0.toFixed(3)}A | U=E-Ir=${U0.toFixed(2)}V | P=${power.toFixed(2)}W`,
+                    '#2563eb',
+                    19
+                );
+            }
+            return;
+        }
+
+        h.loadVoltageSweep = undefined;
+        const emf = num(mv?.emf ?? params['emf'] ?? params['voltage'], 12); // V
+        const r = Math.max(
+            0,
+            num(mv?.internalResistance ?? params['internalResistance'] ?? params['internalR'] ?? params['r'], 1.0)
+        ); // Ω
+        const R = Math.max(0.01, num(mv?.equivalentResistance ?? fallbackEquivalentResistance(params), 10.0)); // Ω
 
         h.emf = emf;
         h.internalR = r;
         h.loadR = R;
 
-        // 闭合电路欧姆定律计算：
-        // I = E / (R + r)
-        // U = I * R = E - I * r
-        const I = emf / Math.max(0.01, R + r);
-        const U = I * R;
+        // 优先消费引擎 CircuitModel 求解结果；无结果时按闭合电路欧姆定律兜底
+        const I = mv?.current ?? emf / Math.max(0.01, R + r);
+        const U = mv?.terminalVoltage ?? I * R;
+        const power = mv?.outputPower ?? I * U;
         h.currentI = I;
         h.voltageU = U;
 
-        // 滑动变阻器滑头位置随 R 变化 (-0.25 到 0.45)
-        const sliderX = THREE.MathUtils.clamp(-0.25 + (R / 30) * 0.7, -0.25, 0.45);
-        h.sliderMesh.position.x = sliderX;
+        // 滑动变阻器滑头位置随 R 对数映射 (0.5 Ω ~ 200 Ω → -0.25 ~ 0.45)，覆盖串并联与灯泡阻值范围
+        const logSpan = Math.log10(400); // log10(200 / 0.5)
+        const sliderFrac = THREE.MathUtils.clamp(Math.log10(Math.max(0.5, R) / 0.5) / logSpan, 0, 1);
+        h.sliderMesh.position.x = -0.25 + sliderFrac * 0.7;
 
         // 小灯泡亮度 ∝ P = I * U
-        const power = I * U;
         const glowFactor = THREE.MathUtils.clamp(power / 30, 0.05, 1.8);
         h.baseEmissiveIntensity = glowFactor;
         (h.bulbMesh.material as THREE.MeshStandardMaterial).emissiveIntensity = glowFactor;
@@ -320,10 +420,11 @@ export const circuitRig: SceneRig = {
             updateTextSprite(h.lcdCurrent, `${I.toFixed(2)} A`, '#4ade80', 28);
         }
 
+        const rLabel = 'R_bulb' in params ? `R₀=${formatResistance(R)}` : `R_eq=${formatResistance(R)}`;
         if (h.statusLabel) {
             updateTextSprite(
                 h.statusLabel,
-                `电源电动势 E=${emf.toFixed(1)}V | 内阻 r=${r.toFixed(1)}Ω | 负载电阻 R=${R.toFixed(1)}Ω`,
+                `电源电动势 E=${emf.toFixed(1)}V | 内阻 r=${r.toFixed(1)}Ω | 负载电阻 ${rLabel}`,
                 '#0f172a',
                 22
             );
@@ -332,7 +433,7 @@ export const circuitRig: SceneRig = {
         if (h.formulaLabel) {
             updateTextSprite(
                 h.formulaLabel,
-                `电流 I=E/(R+r)=${I.toFixed(2)}A | 路端电压 U=E-Ir=${U.toFixed(2)}V (小灯泡电功率 P=${power.toFixed(1)}W)`,
+                `电流 I=E/(R+r)=${I.toFixed(2)}A | 路端电压 U=E-Ir=${U.toFixed(2)}V (功率 P=${power.toFixed(2)}W)`,
                 '#2563eb',
                 19
             );
@@ -343,7 +444,58 @@ export const circuitRig: SceneRig = {
         const h = handles as CircuitHandles;
         if (!h.bulbMesh) return;
 
-        const { time } = ctx;
+        const { time, result } = ctx;
+        if (h.loadVoltageSweep) {
+            const sweep = h.loadVoltageSweep;
+            const frac = THREE.MathUtils.clamp(time / sweep.duration, 0, 1);
+            const R = sweep.rMin * Math.pow(sweep.rMax / sweep.rMin, frac);
+
+            const charts = result ? chartsOf(result, 'load-voltage') : undefined;
+            const engU = interpSeries(charts?.U_R, R);
+            const engI = interpSeries(charts?.I_R, R);
+            const I =
+                engI !== undefined && Number.isFinite(engI) ? engI : sweep.emf / Math.max(0.01, R + sweep.internalR);
+            const U = engU !== undefined && Number.isFinite(engU) ? engU : I * R;
+            const power = I * U;
+
+            h.loadR = R;
+            h.currentI = I;
+            h.voltageU = U;
+            h.sliderMesh.position.x = -0.25 + frac * 0.7;
+
+            const glowFactor = THREE.MathUtils.clamp(power / 30, 0.05, 1.8);
+            h.baseEmissiveIntensity = glowFactor;
+            (h.bulbMesh.material as THREE.MeshStandardMaterial).emissiveIntensity = glowFactor;
+            h.bulbGlow.intensity = glowFactor * 5.0;
+
+            if (Math.abs(R - sweep.lastRenderedR) / Math.max(0.1, sweep.lastRenderedR) > 0.01 || time === 0) {
+                sweep.lastRenderedR = R;
+                if (h.lcdVoltage) {
+                    updateTextSprite(h.lcdVoltage, `${U.toFixed(2)} V`, '#38bdf8', 28);
+                }
+                if (h.lcdCurrent) {
+                    updateTextSprite(h.lcdCurrent, `${I.toFixed(3)} A`, '#4ade80', 28);
+                }
+                if (h.statusLabel) {
+                    updateTextSprite(
+                        h.statusLabel,
+                        `路端电压扫阻 E=${sweep.emf.toFixed(1)}V | 内阻 r=${sweep.internalR.toFixed(1)}Ω | R=${formatResistance(R)}`,
+                        '#0f172a',
+                        21
+                    );
+                }
+                if (h.formulaLabel) {
+                    updateTextSprite(
+                        h.formulaLabel,
+                        `I=E/(R+r)=${I.toFixed(3)}A | U=E-Ir=${U.toFixed(2)}V | P=${power.toFixed(2)}W`,
+                        '#2563eb',
+                        19
+                    );
+                }
+            }
+            return;
+        }
+
         // 电流流动微脉冲律动 (基于基准亮度，熄灯态保持 0)
         const pulse = 1.0 + Math.sin(time * 5) * 0.03;
         (h.bulbMesh.material as THREE.MeshStandardMaterial).emissiveIntensity = h.baseEmissiveIntensity * pulse;

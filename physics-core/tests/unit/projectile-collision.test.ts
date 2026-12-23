@@ -114,6 +114,38 @@ describe('E1: ProjectileCollisionModel', () => {
         expect(step4.calculation).toContain(expectedOMSigned.toFixed(3));
     });
 
+    it('碰后双轨迹从桌沿平抛落地: 等质量弹性交换速度, 反弹时入射球落到负半轴', () => {
+        const equal = model.solve(
+            makeProblemPartial('projectile-collision', {
+                projectileCollision: { m1: 0.1, m2: 0.1, v1Initial: 2, tableHeight: 0.8, restitution: 1, gravity: 9.8 }
+            })
+        );
+        expect(equal.trajectories).toHaveLength(2);
+        const tFall = Math.sqrt((2 * 0.8) / 9.8);
+        const landA = equal.trajectories[0]!.at(-1)!;
+        const landB = equal.trajectories[1]!.at(-1)!;
+        expect(landA.t).toBeCloseTo(tFall, 10);
+        expect(landB.t).toBeCloseTo(tFall, 10);
+        expect(landA.position.x).toBeCloseTo(0, 10);
+        expect(landA.position.y).toBeCloseTo(0, 10);
+        expect(landB.position.x).toBeCloseTo(equal.diagnostics.maxValues.OP as number, 10);
+        expect(landB.position.y).toBeCloseTo(0, 10);
+        expect(equal.trajectories[0]![0]!.position).toEqual({ x: 0, y: 0.8 });
+        expect(equal.trajectories[1]![0]!.velocity.x).toBeCloseTo(2, 10);
+
+        const rebound = model.solve(
+            makeProblemPartial('projectile-collision', {
+                projectileCollision: { m1: 0.1, m2: 0.2, v1Initial: 2, tableHeight: 0.8, restitution: 1, gravity: 9.8 }
+            })
+        );
+        const reboundA = rebound.trajectories[0]!.at(-1)!;
+        const reboundB = rebound.trajectories[1]!.at(-1)!;
+        expect(reboundA.position.x).toBeCloseTo(rebound.diagnostics.maxValues.OM_signed as number, 10);
+        expect(reboundA.position.x).toBeLessThan(0);
+        expect(reboundB.position.x).toBeCloseTo(rebound.diagnostics.maxValues.ON_signed as number, 10);
+        expect(reboundB.position.x).toBeGreaterThan(0);
+    });
+
     it('质量比与恢复系数矩阵 (m₂>m₁ / m₂=m₁ / m₂<m₁, e=0/0.5/1): 动量守恒、动能损失与碰撞文案准确', () => {
         const cases = [
             { m1: 0.1, m2: 0.3, e: 1, expectLabel: '完全弹性' },

@@ -64,6 +64,24 @@ interface WaveOpticsHandles {
         hasFilm: boolean;
         shiftY: number;
     };
+    /** 光栅衍射状态快照 (供 #202/#188 同源校验) */
+    gratingState?: {
+        dUm: number;
+        aUm: number;
+        lambdaNm: number;
+        visibleMaxOrder: number;
+        firstOrderAngleDeg: number | null;
+        dispersionMradPerNm: number | null;
+        hasFirstOrder: boolean;
+    };
+    /** 单缝衍射状态快照 (供 #202 控件联动校验) */
+    singleSlitState?: {
+        aMm: number;
+        lambdaNm: number;
+        screenDistM: number;
+        centralWidthMm: number;
+        x1mm: number;
+    };
 }
 
 export const waveOpticsRig: SceneRig = {
@@ -193,7 +211,9 @@ export const waveOpticsRig: SceneRig = {
         const fringeGroup = new THREE.Group();
         fringeGroup.position.set(1.216, 0.65, 0);
 
-        for (let i = -7; i <= 7; i++) {
+        const mv = result?.diagnostics?.maxValues;
+        const halfStripCount = 'gratingConst' in params || (mv && 'dUm' in mv && 'aUm' in mv) ? 10 : 7;
+        for (let i = -halfStripCount; i <= halfStripCount; i++) {
             const fringeGeo = new THREE.BoxGeometry(0.005, 0.03, 0.65);
             const fringeMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.8 });
             const fringe = new THREE.Mesh(fringeGeo, fringeMat);
@@ -260,6 +280,8 @@ export const waveOpticsRig: SceneRig = {
         for (const line of h.rayLines) line.visible = !isInterference;
         if (!isInterference) h.interferenceState = undefined;
         if (isInterference) {
+            h.gratingState = undefined;
+            h.singleSlitState = undefined;
             const slitSepMm = num(params['slitSep'] ?? mv?.slitSeparationMm, 0.5);
             const screenDistM = num(params['screenDist'] ?? mv?.screenDistanceM, 2.0);
             const filmThicknessUm = num(params['filmThickness'], 0);
@@ -286,6 +308,7 @@ export const waveOpticsRig: SceneRig = {
             h.fringeGroup.children.forEach((child, idx) => {
                 const orderFromNearest = idx - 7 + phaseOrders;
                 const mesh = child as THREE.Mesh;
+                mesh.scale.y = 1;
                 mesh.position.y = orderFromNearest * visualSpacing;
                 mesh.visible = Math.abs(orderFromNearest) <= INTERFERENCE_HALF_WINDOW_ORDERS;
                 const mat = mesh.material as THREE.MeshBasicMaterial;
@@ -313,53 +336,147 @@ export const waveOpticsRig: SceneRig = {
 
         h.filmSlab.visible = false;
         h.interferenceState = undefined;
-        const slitWidth = num(params['slitWidth'] ?? params['slitDist'] ?? params['spacing'] ?? params['d'], 0.15); // mm
-        const distance = num(params['distance'] ?? params['L'], 1.5); // m
+
+        // #202/#188 diffraction-grating 光栅衍射分支：参数单位为 μm（非 mm）且读取 gratingConst
+        const flags = result?.diagnostics?.flags;
+        const isGrating = 'gratingConst' in params || (mv !== undefined && 'dUm' in mv && 'aUm' in mv);
+        if (isGrating) {
+            const dUm = Math.max(0.1, num(mv?.dUm ?? params['gratingConst'], 2));
+            const aUm = Math.max(0.05, num(mv?.aUm ?? params['slitWidth'], 1));
+            const lambdaNm = Math.max(1, num(mv?.lambdaNm ?? params['wavelength'], 550));
+            const sinTheta1 = lambdaNm / (dUm * 1000);
+            const centerIndex = Math.floor(h.fringeGroup.children.length / 2);
+            // The forward-facing receiver cannot intercept a grazing (90°) order.
+            const forwardLimit = Math.ceil((dUm * 1000) / lambdaNm) - 1;
+            const requestedMaxOrder = Math.round(num(mv?.orderMax ?? params['orderMax'], 5));
+            const visibleMaxOrder = Math.max(0, Math.min(centerIndex, requestedMaxOrder, forwardLimit));
+            const hasFirstOrder =
+                visibleMaxOrder > 0 && (flags?.hasFirstOrder === undefined || Boolean(flags.hasFirstOrder));
+            const firstOrderAngleDeg =
+                mv?.firstOrderAngleDeg !== undefined
+                    ? mv.firstOrderAngleDeg
+                    : hasFirstOrder
+                      ? (Math.asin(Math.min(1, sinTheta1)) * 180) / Math.PI
+                      : null;
+            const dispersionMradPerNm =
+                mv?.dispersionMradPerNm !== undefined
+                    ? mv.dispersionMradPerNm
+                    : hasFirstOrder && firstOrderAngleDeg !== null
+                      ? 1e-6 / (dUm * 1e-6 * Math.cos((firstOrderAngleDeg * Math.PI) / 180))
+                      : null;
+
+            h.wavelength = lambdaNm;
+            h.slitWidth = dUm * 1e-3; // 统一记录 mm 量纲 (μm → mm)
+            h.distance = num(params['screenDist'] ?? params['distance'], 1.5);
+            h.sceneType = 'diffraction-grating';
+            h.singleSlitState = undefined;
+            h.gratingState = {
+                dUm,
+                aUm,
+                lambdaNm,
+                visibleMaxOrder,
+                firstOrderAngleDeg,
+                dispersionMradPerNm,
+                hasFirstOrder
+            };
+
+            h.fringeGroup.children.forEach((child, idx) => {
+                const k = idx - centerIndex;
+                const absK = Math.abs(k);
+                const sinThetaK = (k * lambdaNm) / (dUm * 1000);
+                const envelopeOrder = (absK * aUm) / dUm;
+                const nearestEnvelopeOrder = Math.round(envelopeOrder);
+                const isMissing = flags
+                    ? Boolean(flags[`missingOrder${absK}`])
+                    : nearestEnvelopeOrder >= 1 && Math.abs(envelopeOrder - nearestEnvelopeOrder) < 1e-6;
+                const mesh = child as THREE.Mesh;
+                mesh.scale.y = 0.42;
+                const show = absK <= visibleMaxOrder && Math.abs(sinThetaK) < 1 && !isMissing;
+                mesh.visible = show;
+                mesh.position.y = show ? sinThetaK * INTERFERENCE_HALF_SCREEN : 0;
+                const mat = mesh.material as THREE.MeshBasicMaterial;
+                mat.color.setHex(lightColor);
+                mat.opacity = k === 0 ? 0.98 : Math.max(0.45, 0.9 - absK * 0.1);
+            });
+
+            if (h.statusLabel) {
+                updateTextSprite(
+                    h.statusLabel,
+                    `衍射光栅 λ=${lambdaNm.toFixed(0)}nm | d=${dUm.toFixed(2)}μm | a=${aUm.toFixed(2)}μm | 可见级次 0..${visibleMaxOrder}`,
+                    '#0f172a',
+                    20
+                );
+            }
+            if (h.formulaLabel) {
+                const info =
+                    hasFirstOrder && firstOrderAngleDeg !== null && dispersionMradPerNm !== null
+                        ? `d·sinθ=kλ | θ₁=${firstOrderAngleDeg.toFixed(2)}° | 角色散 D=${dispersionMradPerNm.toFixed(3)} mrad/nm`
+                        : `d·sinθ=kλ | λ≥d，无一级主极大 (仅见 0 级中央明纹)`;
+                updateTextSprite(h.formulaLabel, info, '#2563eb', 19);
+            }
+            return;
+        }
+
+        h.gratingState = undefined;
+        const slitWidth = Math.max(
+            0.005,
+            num(
+                mv?.aMm ??
+                    params['slitWidth'] ??
+                    params['slitSep'] ??
+                    params['slitDist'] ??
+                    params['spacing'] ??
+                    params['d'],
+                0.15
+            )
+        ); // mm
+        const distance = Math.max(0.1, num(mv?.L ?? params['screenDist'] ?? params['distance'] ?? params['L'], 1.5)); // m
 
         h.wavelength = wavelength;
         h.slitWidth = slitWidth;
         h.distance = distance;
+        h.sceneType = 'single-slit';
 
-        // 双缝干涉条纹间距公式：Δx = (L / d) * λ
-        // 纳米与毫米换算: Δx (mm) = (L(m) / d(mm)) * λ(nm) * 1e-3
-        const deltaXmm = (distance / Math.max(0.01, slitWidth)) * wavelength * 1e-3;
+        // 单缝衍射第一极小半宽 x1 ≈ (L / a) * λ，中央主极大宽度 Δx = 2 * x1
+        const x1mm = mv?.x1mm ?? (distance / slitWidth) * wavelength * 1e-3;
+        const centralWidthMm = mv?.centralWidthMm ?? 2 * x1mm;
+        h.singleSlitState = { aMm: slitWidth, lambdaNm: wavelength, screenDistM: distance, centralWidthMm, x1mm };
 
-        // 动态排布光屏条纹：间距随 deltaX 动态缩放
-        const visualSpacing = THREE.MathUtils.clamp(deltaXmm * 0.007, 0.018, 0.085);
+        // 动态排布光屏条纹：中央主极大 2 倍宽，两侧次极大按 x1mm 动态缩放
+        const visualSpacing = THREE.MathUtils.clamp(x1mm * 0.006, 0.018, 0.085);
         h.fringeGroup.children.forEach((child, idx) => {
             const i = idx - 7;
             const mesh = child as THREE.Mesh;
-            mesh.position.y = i * visualSpacing;
-            mesh.visible = true;
+            mesh.scale.y = i === 0 ? 1.8 : 0.85;
+            mesh.position.y = i === 0 ? 0 : Math.sign(i) * (Math.abs(i) + 0.35) * visualSpacing;
+            mesh.visible = Math.abs(mesh.position.y) <= INTERFERENCE_HALF_SCREEN + 0.04;
             const mat = mesh.material as THREE.MeshBasicMaterial;
             mat.color.setHex(lightColor);
-            // 单缝衍射模式中央条纹最宽，两侧衰减；双缝干涉模式等间距分布
-            const isCenter = Math.abs(i) <= 1;
-            mat.opacity = isCenter ? 0.95 : Math.max(0.2, 0.85 - Math.abs(i) * 0.08);
+            mat.opacity = i === 0 ? 0.96 : Math.max(0.16, 0.72 / (Math.abs(i) + 0.5));
         });
 
         if (h.statusLabel) {
             updateTextSprite(
                 h.statusLabel,
-                `波长 λ=${wavelength.toFixed(1)}nm | 缝宽/缝距 d=${slitWidth.toFixed(2)}mm | 屏距 L=${distance.toFixed(2)}m`,
+                `单缝衍射 λ=${wavelength.toFixed(0)}nm | 缝宽 a=${slitWidth.toFixed(3)}mm | 屏距 L=${distance.toFixed(2)}m`,
                 '#0f172a',
-                22
+                21
             );
         }
 
         if (h.formulaLabel) {
             updateTextSprite(
                 h.formulaLabel,
-                `条纹间距 Δx = (L/d)·λ = ${deltaXmm.toFixed(2)}mm (波长越长、缝越窄 ⇛ 条纹越宽)`,
+                `中央主极大宽度 Δx = 2(L/a)·λ = ${centralWidthMm.toFixed(2)}mm (x₁=${x1mm.toFixed(2)}mm)`,
                 '#2563eb',
-                20
+                19
             );
         }
     },
 
     onAnimate(handles, ctx) {
         const h = handles as WaveOpticsHandles;
-        if (!h.fringeGroup || h.interferenceState) return;
+        if (!h.fringeGroup || h.interferenceState || h.gratingState) return;
 
         const { time } = ctx;
         // 光强微抖动与干涉斑动态微波动

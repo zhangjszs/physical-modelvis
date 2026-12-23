@@ -18,6 +18,7 @@
   "scripts": {
     "prepare": "husky",
     "test": "cd physics-core && npm test && cd ../visualization && npm test",
+    "test:bridge": "node --test visualization/tests/integrations/bridge-v1.node.mjs",
     "test:core": "cd physics-core && npm test",
     "test:viz": "cd visualization && npm test",
     "test:smoke:3d": "node scripts/verify-3d-smoke.cjs",
@@ -38,9 +39,10 @@
     "count:check": "node scripts/count-tests.mjs --check --from-report",
     "count:sync": "node scripts/count-tests.mjs --write",
     "check:bundle": "node scripts/check-bundle-size.mjs",
+    "check:docs": "node scripts/check-docs-links.mjs",
     "check:publish": "node scripts/check-publish-dryrun.mjs",
     "verify:3d": "cd visualization && npx vitest run tests/rendering/equipment-stage.test.tsx tests/rendering/rigs-build.test.ts",
-    "precheck": "npm run build:core && npm run typecheck && npm run lint && npm run format:check && npm run sweep:test && npm test && npm run count:check && npm run build:viz && npm run check:bundle && npm run check:publish && npm run selfcheck"
+    "precheck": "npm run build:core && npm run typecheck && npm run lint && npm run format:check && npm run check:docs && npm run sweep:test && npm test && npm run test:bridge && npm run count:check && npm run build:viz && npm run check:bundle && npm run check:publish && npm run selfcheck"
   },
   "keywords": [
     "physics",
@@ -64,8 +66,8 @@
     "eslint": "^10.15.0",
     "eslint-plugin-unused-imports": "^4.4.1",
     "husky": "^9.1.7",
-    "playwright": "^1.61.1",
-    "prettier": "^3.8.3",
-    "typescript-eslint": "^8.20.0"
+    "playwright": "^1.65.1",
+    "prettier": "^3.10.1",
+    "typescript-eslint": "^8.74.0"
   }
 }

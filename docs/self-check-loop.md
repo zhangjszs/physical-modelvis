@@ -1,6 +1,6 @@
 # PhysVis 物理自检循环 (Self-Check Loop)
 
-> 确保 physics-core 引擎的 ~100 个物理模型 + visualization 的 92+ SceneConfig 定制正确。
+> 确保 physics-core 引擎的 113 个物理模型 + visualization 的 123 个 SceneConfig 定制正确。
 
 ## 架构
 
@@ -19,13 +19,13 @@ L0 物理常数 → L1 模型验证 → L2 SceneConfig 契约 → L3 渲染器�
 
 ```bash
 # 顺序运行全部 11 层
-npm run self-check
+npm run selfcheck
 
 # 可视化输出 (默认表格)
-npm run self-check -- --verbose
+npm run selfcheck -- --verbose
 
 # JSON 输出
-npm run self-check -- --json
+npm run selfcheck -- --json
 
 # 自定义 run (单层)
 cd physics-core && npm test -- tests/accuracy/fixtures.test.ts

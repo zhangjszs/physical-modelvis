@@ -7,6 +7,7 @@
  * 包含：透明三维空间场腔、正交电场/磁场矢量阵列、霍尔半导体薄片与差分测压探头。
  */
 import * as THREE from 'three';
+import { PHYSICS_CONSTANTS } from 'physics-core';
 import { SceneRig } from '../EquipmentStage';
 import { makeBox, makeCylinder, makeArrow, makeTextSprite, updateTextSprite } from '../primitives';
 import { num } from './params';
@@ -23,13 +24,21 @@ interface FieldHandles {
     Ey: number;
     Bz: number;
     hallVoltage: number;
+    /** 霍尔效应模式只读快照 (供单测与引擎同源校验) */
+    hallState?: {
+        currentA: number;
+        magneticFieldT: number;
+        chargeDensity: number;
+        thicknessM: number;
+        hallVoltageMv: number;
+    };
 }
 
 export const fieldRig: SceneRig = {
     worldScale: WORLD_SCALE,
     clampToGround: true,
 
-    buildEquipment(scene, params) {
+    buildEquipment(scene, params, result) {
         const group = new THREE.Group();
 
         // 1. 三维空间实验底座 (长 3.2m, 宽 1.8m)
@@ -114,12 +123,83 @@ export const fieldRig: SceneRig = {
             hallVoltage: 2.5
         };
 
-        this.updateEquipment(handles, params);
+        this.updateEquipment(handles, params, result);
         return { group, handles };
     },
 
-    updateEquipment(handles, params) {
+    updateEquipment(handles, params, result) {
         const h = handles as FieldHandles;
+        const mv = result?.diagnostics?.maxValues as Record<string, number> | undefined;
+
+        const isHallEffect =
+            'magneticField' in params ||
+            'chargeDensity' in params ||
+            'thickness' in params ||
+            (mv !== undefined && 'hallVoltage_mV' in mv);
+
+        if (isHallEffect) {
+            const currentA = Math.max(0, num(mv?.current_A ?? params['current'] ?? params['I'], 1));
+            const magneticFieldT = num(
+                mv?.magneticField_T ?? params['magneticField'] ?? params['Bz'] ?? params['B'],
+                0.3
+            );
+            const chargeDensity = Math.max(1e15, num(mv?.chargeDensity_m3 ?? params['chargeDensity'], 1e22));
+            const thicknessM = Math.max(1e-7, num(mv?.thickness_m ?? params['thickness'], 0.001));
+            const polaritySign = mv?.polaritySign ?? -1;
+            const hallVoltageMv =
+                mv?.hallVoltage_mV ??
+                ((polaritySign * currentA * magneticFieldT) /
+                    (chargeDensity * PHYSICS_CONSTANTS.e.value * thicknessM)) *
+                    1e3;
+
+            h.Ey = 0;
+            h.Bz = magneticFieldT;
+            h.hallVoltage = hallVoltageMv;
+            h.hallState = { currentA, magneticFieldT, chargeDensity, thicknessM, hallVoltageMv };
+
+            // 磁场矢量随 magneticField 缩放与显隐
+            const absB = Math.abs(magneticFieldT);
+            const hasB = absB > 1e-6;
+            const dirZ = magneticFieldT >= 0 ? 1 : -1;
+            const arrowLen = THREE.MathUtils.clamp((absB / 2) * 0.8, 0.2, 0.95);
+            h.fieldArrows.forEach(arr => {
+                arr.visible = hasB;
+                if (hasB) {
+                    arr.setDirection(new THREE.Vector3(0, 0, dirZ));
+                    arr.setLength(arrowLen, 0.12, 0.06);
+                    arr.setColor(0xf59e0b);
+                }
+            });
+
+            // 霍尔片视觉厚度随 thickness 联动
+            const thickScale = THREE.MathUtils.clamp(thicknessM / 0.001, 0.35, 3.0);
+            h.hallSlab.scale.set(1, 1, thickScale);
+
+            if (h.statusLabel) {
+                updateTextSprite(
+                    h.statusLabel,
+                    `霍尔效应：I=${currentA.toFixed(1)}A | B=${magneticFieldT.toFixed(2)}T | t=${(thicknessM * 1e3).toFixed(2)}mm`,
+                    '#0f172a',
+                    21
+                );
+            }
+            if (h.measureLabel) {
+                updateTextSprite(
+                    h.measureLabel,
+                    `U_H = I·B/(n·q·t) = ${hallVoltageMv.toFixed(3)} mV | n=${chargeDensity.toExponential(1)} m⁻³`,
+                    '#2563eb',
+                    19
+                );
+            }
+            return;
+        }
+
+        h.hallState = undefined;
+        h.hallSlab.scale.set(1, 1, 1);
+        h.fieldArrows.forEach(arr => {
+            arr.visible = true;
+        });
+
         const Ey = num(params['Ey'] ?? params['E'], NaN);
         const Bz = num(params['Bz'] ?? params['B'], NaN);
 
@@ -150,22 +230,22 @@ export const fieldRig: SceneRig = {
             });
         }
 
-        // 霍尔电压计算：U_H ∝ I * B
         const I = num(params['current'] ?? params['I'], 1.0);
         const B = isBField ? Math.abs(Bz) : 0.5;
-        const UH = (I * B * 2.5).toFixed(2);
+        const UH = I * B * 2.5;
+        h.hallVoltage = UH;
 
         if (h.statusLabel) {
             const desc = isEField
                 ? `匀强电场：场强 Ey=${Ey.toFixed(1)}V/m (电场力 F_e = qE)`
                 : isBField
                   ? `匀强磁场：磁感应强度 Bz=${Bz.toFixed(2)}T (洛伦兹力 F_B = qvB)`
-                  : `霍尔效应：载流子偏转产生横向霍尔电势差`;
+                  : `空间电磁场演示`;
             updateTextSprite(h.statusLabel, desc, '#0f172a', 22);
         }
 
         if (h.measureLabel) {
-            updateTextSprite(h.measureLabel, `霍尔传感器输出电压 U_H = ${UH} mV (载流子洛伦兹力平衡)`, '#2563eb', 19);
+            updateTextSprite(h.measureLabel, `传感器参考示数 ${UH.toFixed(2)} mV`, '#2563eb', 19);
         }
     },
 

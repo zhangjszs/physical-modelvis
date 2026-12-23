@@ -6,6 +6,7 @@ const FOCUSABLE_SELECTOR = [
     'input:not([disabled]):not([type="hidden"])',
     'select:not([disabled])',
     'textarea:not([disabled])',
+    'details > summary:first-of-type',
     '[tabindex]:not([tabindex="-1"])'
 ].join(', ');
 
@@ -14,12 +15,29 @@ const FOCUSABLE_SELECTOR = [
  */
 export function getFocusableElements(container: HTMLElement): HTMLElement[] {
     const elements = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+    const displayCache = new Map<HTMLElement, boolean>();
+    const isDisplayed = (el: HTMLElement): boolean => {
+        const cached = displayCache.get(el);
+        if (cached !== undefined) return cached;
+        const visible =
+            window.getComputedStyle(el).display !== 'none' &&
+            (el === container || !(el.parentElement instanceof HTMLElement) || isDisplayed(el.parentElement));
+        displayCache.set(el, visible);
+        return visible;
+    };
     return elements.filter(el => {
-        if (el.getAttribute('tabindex') === '-1') return false;
-        if ((el as HTMLButtonElement).disabled) return false;
-        if (el.getAttribute('aria-hidden') === 'true') return false;
-        if (el.style.display === 'none' || el.style.visibility === 'hidden') return false;
-        return true;
+        if (el.getAttribute('tabindex') === '-1' || (el as HTMLButtonElement).disabled) return false;
+        if (el.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
+        // Closed details expose their first summary, but no focusable body descendants.
+        for (
+            let details = el.parentElement?.closest<HTMLDetailsElement>('details');
+            details;
+            details = details.parentElement?.closest<HTMLDetailsElement>('details')
+        ) {
+            const summary = Array.from(details.children).find(child => child.tagName === 'SUMMARY');
+            if (!details.open && !summary?.contains(el)) return false;
+        }
+        return isDisplayed(el) && window.getComputedStyle(el).visibility === 'visible';
     });
 }
 

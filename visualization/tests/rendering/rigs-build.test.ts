@@ -62,6 +62,23 @@ describe('3D rig 契约: buildEquipment 默认参数不抛错', () => {
         }, 30000);
     }
 
+    it('分子力看板完整绘制 37 个取样点，调参复用同一位置缓冲区', async () => {
+        const rig = (await loadSceneRig('molecular-force'))!;
+        const params = { epsilon: 0.2, sigma: 0.34 };
+        const { group, handles } = rig.buildEquipment(new THREE.Scene(), params);
+        const curve = group.children.filter(child => child instanceof THREE.Line).at(-1)!;
+        const positions = curve.geometry.getAttribute('position');
+        expect(positions.count).toBe(37);
+        expect(positions.getX(36)).toBeGreaterThan(positions.getX(0));
+        expect(positions.getY(0)).toBeGreaterThan(0.9); // 近距离排斥
+        expect(positions.getY(12)).toBeLessThan(0.9); // 远于平衡距离后为吸引
+
+        const attractionBefore = positions.getY(12);
+        rig.updateEquipment(handles, { ...params, epsilon: 1 });
+        expect(curve.geometry.getAttribute('position')).toBe(positions);
+        expect(positions.getY(12)).toBeLessThan(attractionBefore);
+    });
+
     // 共享 rig 的场景对: 同 rig 对象被多个场景复用 (如 collisionRig 用于碰撞/动量/平抛碰撞)。
     // 场景切换瞬间参数会从场景 A 的默认值跳到场景 B 的默认值,
     // rig 必须对"参数差异"健壮 (不能在分支里漏建句柄)。

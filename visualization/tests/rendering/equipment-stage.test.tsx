@@ -12,13 +12,14 @@
  * (jsdom 无 WebGL context) 与 OrbitControls。
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, cleanup, act } from '@testing-library/react';
+import { render, cleanup, act, fireEvent } from '@testing-library/react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EquipmentStage, type SceneRig } from '../../src/components/simulation3d/EquipmentStage';
 import { useSimulationStore } from '../../src/store/simulationStore';
 import { verticalMotionRig } from '../../src/components/simulation3d/rigs/verticalMotionRig';
 import { uniform_acceleratedScene } from '../../src/scenes/scenes/mechanics/uniform-accelerated';
+import { simple_pendulumScene } from '../../src/scenes/scenes/mechanics/simple-pendulum';
 import { runSceneSimulation } from '../../src/adapters/physicsCoreAdapter';
 import type { SimulationResult } from 'physics-core';
 
@@ -62,14 +63,14 @@ vi.mock('three/addons/controls/OrbitControls.js', () => {
     const instances: OrbitControlsMock[] = [];
     class OrbitControlsMock {
         static readonly instances = instances;
-        target = { set() {} };
+        target = new THREE.Vector3();
         enableDamping = false;
         dampingFactor = 0;
         minDistance = 0;
         maxDistance = 0;
         maxPolarAngle = 0;
         private listeners = new Map<string, Set<() => void>>();
-        constructor() {
+        constructor(readonly object: THREE.PerspectiveCamera) {
             instances.push(this);
         }
         addEventListener(type: string, cb: () => void) {
@@ -134,7 +135,23 @@ function makeFakeRenderer(): THREE.WebGLRenderer {
     } as unknown as THREE.WebGLRenderer;
 }
 
+function lastControls() {
+    return (
+        OrbitControls as unknown as {
+            instances: Array<{
+                object: THREE.PerspectiveCamera;
+                target: THREE.Vector3;
+                emit: (kind: string) => void;
+            }>;
+        }
+    ).instances.at(-1)!;
+}
+
 class ResizeObserverStub {
+    static last: () => void;
+    constructor(callback: () => void) {
+        ResizeObserverStub.last = callback;
+    }
     observe() {}
     unobserve() {}
     disconnect() {}
@@ -185,6 +202,91 @@ describe('EquipmentStage 行为', () => {
         expect(scenes[scenes.length - 1]).toBe(scene);
         expect((scene.background as THREE.Color).getHex()).toBe(0xf8fafc);
         expect((scene.fog as THREE.Fog).color.getHex()).toBe(0xf8fafc);
+    });
+
+    it('W12 手动拖动后改参不抢控，同一个默认预设可重置到新多轨包围盒', () => {
+        const rig = makeMockRig('multi-track');
+        const point = new THREE.Vector3();
+        rig.getVisualPosition.mockImplementation((p: { x: number; y: number }, params: Record<string, number>) =>
+            point.set(p.x * (params['scale'] ?? 1), p.y, p.x * 2)
+        );
+        const baseline = minimalResult();
+        baseline.trajectories.push(
+            baseline.trajectories[0]!.map(frame => ({
+                ...frame,
+                position: { x: 20 + frame.position.x, y: 3 }
+            }))
+        );
+        useSimulationStore.setState({ simulationResult: baseline });
+        const stage = render(<EquipmentStage rig={rig} renderer={makeFakeRenderer()} />);
+        const controls = lastControls();
+        const { object, target } = controls;
+        expect(target.z).toBeGreaterThan(20);
+        const original = target.x;
+        controls.emit('start');
+        object.position.set(-9, 8, 12);
+        controls.emit('change');
+        controls.emit('end');
+        act(() => useSimulationStore.setState({ theme: 'light', parameters: { scale: 2 } }));
+        expect(object.position.toArray()).toEqual([-9, 8, 12]);
+        expect(target.x).toBe(original);
+
+        fireEvent.click(stage.getByRole('button', { name: '3D透视' }));
+        expect(object.position.toArray()).not.toEqual([-9, 8, 12]);
+        expect(target.x).toBeGreaterThan(original + 9);
+        const reset = target.x;
+        act(() => useSimulationStore.setState({ parameters: { scale: 3 } }));
+        expect(target.x).toBeGreaterThan(reset + 9);
+    });
+
+    it('W12 ResizeObserver 以真实画布纵横比取景，显式 Rig 则保留原位', () => {
+        const renderer = makeFakeRenderer();
+        Object.defineProperties(renderer.domElement, {
+            clientWidth: { value: 1440, configurable: true },
+            clientHeight: { value: 900, configurable: true }
+        });
+        useSimulationStore.setState({ simulationResult: minimalResult() });
+        const rig = makeMockRig('resize');
+        rig.getVisualPosition.mockImplementation((p: { x: number; y: number }) => new THREE.Vector3(p.x * 50, p.y, 0));
+        const stage = render(<EquipmentStage rig={rig} renderer={renderer} />);
+        const original = lastControls().object.position.distanceTo(lastControls().target);
+        Object.defineProperties(renderer.domElement, {
+            clientWidth: { value: 390 },
+            clientHeight: { value: 844 }
+        });
+        act(() => ResizeObserverStub.last());
+        expect(lastControls().object.aspect).toBeCloseTo(390 / 844);
+        expect(lastControls().object.position.distanceTo(lastControls().target)).toBeGreaterThan(original);
+        // 给同一轨迹加上远端纵深，验证预设不会复用斜视距离。
+        rig.getVisualPosition.mockImplementation(
+            (p: { x: number; y: number }) => new THREE.Vector3(p.x, p.y, p.x * 120)
+        );
+        act(() => useSimulationStore.setState({ simulationResult: minimalResult() }));
+        for (const name of ['纵深', '俯视', '立面(X-Y)', '3D透视']) {
+            fireEvent.click(stage.getByRole('button', { name }));
+            const { object: camera, target } = lastControls();
+            camera.lookAt(target);
+            camera.updateMatrixWorld();
+            for (const x of [-0.5, 1.22]) {
+                for (const y of [-0.5, 1.22]) {
+                    for (const z of [-0.5, 120.22]) {
+                        const ndc = new THREE.Vector3(x, y, z).project(camera);
+                        expect(Math.abs(ndc.x), name).toBeLessThanOrEqual(0.900001);
+                        expect(Math.abs(ndc.y), name).toBeLessThanOrEqual(0.900001);
+                        expect(Math.abs(ndc.z), name).toBeLessThan(1);
+                    }
+                }
+            }
+        }
+        stage.unmount();
+
+        const custom = makeMockRig('custom');
+        custom.framing = () => ({ position: [5, 8, 12], target: [1, 2, -3] });
+        render(<EquipmentStage rig={custom} renderer={renderer} />);
+        act(() => ResizeObserverStub.last());
+        expect(lastControls().object.aspect).toBeCloseTo(390 / 844);
+        expect(lastControls().object.position.toArray()).toEqual([5, 8, 12]);
+        expect(lastControls().target.toArray()).toEqual([1, 2, -3]);
     });
 
     it('参数变化时 updateEquipment 收到最新参数', () => {
@@ -308,6 +410,64 @@ describe('暂停时按需渲染 (#79)', () => {
 
         const positions = rig.getVisualPosition.mock.calls.map(([position]) => position.x);
         expect(positions).toEqual([2.5, 6]);
+    });
+
+    it('单摆 HUD 跨帧复用投影向量，读数与速度箭头仍随时间更新', () => {
+        const rig = {
+            ...makeMockRig('pendulum-hud'),
+            framing: () => ({
+                position: [0, 0, 8] as [number, number, number],
+                target: [0, 0, 0] as [number, number, number],
+                distance: 8
+            })
+        };
+        const renderer = makeFakeRenderer();
+        Object.defineProperties(renderer.domElement, {
+            clientWidth: { value: 800 },
+            clientHeight: { value: 600 }
+        });
+        const { result, error } = runSceneSimulation(simple_pendulumScene, {});
+        expect(error).toBeNull();
+        expect(result).not.toBeNull();
+
+        const { appMode, currentScene } = useSimulationStore.getState();
+        const project = vi.spyOn(THREE.Vector3.prototype, 'project');
+        try {
+            useSimulationStore.setState({ appMode: 'scenes', currentScene: 'simple-pendulum' });
+            useSimulationStore.getState().setSimulationResult(result!);
+            useSimulationStore.getState().setCurrentTime(0.35);
+            const { container, unmount } = render(<EquipmentStage rig={rig} renderer={renderer} />);
+            const arrow = container.querySelector('.pendulum-stage-velocity')!;
+            const anchor = container.querySelector('.pendulum-stage-anchor circle')!;
+            const getPosition = () => Number(anchor.getAttribute('cx'));
+            const readSpeed = () => container.querySelector('.pendulum-stage-readout-panel')?.textContent;
+
+            flushFrames(1);
+            const initialProjection = [...project.mock.contexts];
+            const initialArrow = arrow.getAttribute('d');
+            const initialX = getPosition();
+            const initialSpeed = readSpeed();
+            expect(initialProjection).toHaveLength(2);
+            expect(initialProjection[0]).not.toBe(initialProjection[1]);
+            expect(initialArrow).toMatch(/^M /);
+            expect(initialX).toBeGreaterThan(0);
+            expect(initialSpeed).toMatch(/速度 \d+\.\d+ m\/s/);
+
+            project.mockClear();
+            act(() => useSimulationStore.getState().setCurrentTime(0.65));
+            flushFrames(1);
+            expect(project.mock.contexts).toHaveLength(2);
+            expect(project.mock.contexts[0]).toBe(initialProjection[0]);
+            expect(project.mock.contexts[1]).toBe(initialProjection[1]);
+            expect(arrow.getAttribute('d')).toMatch(/^M /);
+            expect(arrow.getAttribute('d')).not.toBe(initialArrow);
+            expect(getPosition()).not.toBe(initialX);
+            expect(readSpeed()).not.toBe(initialSpeed);
+            unmount();
+        } finally {
+            project.mockRestore();
+            useSimulationStore.setState({ appMode, currentScene });
+        }
     });
 
     it('挂载后首帧渲染一次; 暂停且无交互时连续 60 帧 0 次 render', () => {

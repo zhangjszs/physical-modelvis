@@ -1,7 +1,13 @@
 import { useMemo } from 'react';
-import { useSimulationStore } from '../../store/simulationStore';
+import {
+    ownsManagedPlayback,
+    readPendulumFrame,
+    readProjectileFrame,
+    readCollisionFrame,
+    useSimulationStore
+} from '../../store/simulationStore';
 import { extractGraphSeries } from '../../adapters/simulationResultAdapter';
-import type { GraphType } from '../../types/visualization';
+import type { GraphSeries, GraphType } from '../../types/visualization';
 import { getThemeTokens } from '../../utils/themeTokens';
 import { PanelSection } from '../common/PanelSection';
 import {
@@ -51,18 +57,53 @@ function isTimeBasedChart(graphType: GraphType): boolean {
     return graphType !== 'F_theta' && graphType !== 'f_N';
 }
 
+/** 12 位有效数字足以区分当前类别轴的采样点，并消除浮点运算长尾。 */
+function roundXAxisCoordinate(value: number): number {
+    return Number(value.toPrecision(12));
+}
+
+function formatXAxisCoordinate(value: number): string {
+    return String(roundXAxisCoordinate(value));
+}
+
+/** 在本次运行覆盖的横坐标范围内取值。 */
+function interpolateSeriesValue(data: GraphSeries['data'], t: number, holdLeft: boolean): number | null {
+    const first = data[0];
+    const last = data.at(-1);
+    if (!first || !last || t < first.t || t > last.t) return null;
+
+    let lo = 0;
+    let hi = data.length - 1;
+    while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (data[mid]!.t < t) lo = mid + 1;
+        else hi = mid;
+    }
+    const right = data[lo]!;
+    if (right.t === t) return right.value;
+    const left = data[lo - 1]!;
+    if (holdLeft) return left.value;
+    const ratio = (t - left.t) / (right.t - left.t);
+    return left.value + ratio * (right.value - left.value);
+}
+
 export function GraphPanel() {
     const simulationResult = useSimulationStore(s => s.simulationResult);
+    const recorded = useSimulationStore(s => s.recordedPendulum);
     const selectedGraph = useSimulationStore(s => s.selectedGraph);
     const currentScene = useSimulationStore(s => s.currentScene);
     const theme = useSimulationStore(s => s.theme);
     // 高频字段独立订阅: 仅用于 ReferenceLine 位置, 不影响图表数据重建
     const currentTime = useSimulationStore(s => s.currentTime);
     const setSelectedGraph = useSimulationStore(s => s.setSelectedGraph);
+    const setCurrentTime = useSimulationStore(s => s.setCurrentTime);
     // 参数对比实验
     const compareMode = useSimulationStore(s => s.compareMode);
     const compareResults = useSimulationStore(s => s.compareResults);
     const tokens = getThemeTokens(theme);
+    const showTimeRefLine = Boolean(recorded) || isTimeBasedChart(selectedGraph);
+    // 速度在碰撞时刻才跳变；利用适配器插入的精确事件点保持右连续。
+    const stepVelocity = currentScene === 'collision' && selectedGraph === 'vx_t';
 
     // 对比模式: 从 compareResults 提取所有序列
     const compareSeries = useMemo(() => {
@@ -72,23 +113,26 @@ export function GraphPanel() {
                 if (!entry.result) return null; // 失败变体无图表数据
                 const series = extractGraphSeries(entry.result, selectedGraph);
                 const s = series[0];
-                if (!s) return null;
+                if (!s?.data.length) return null;
                 return {
                     paramValue: entry.paramValue,
                     color: entry.color,
                     label: s.label,
                     unit: s.unit,
-                    data: s.data
+                    // 类别值在归并及插值前统一精度，时间轴始终用原始采样时刻。
+                    data: showTimeRefLine
+                        ? s.data
+                        : s.data.map(point => ({ ...point, t: roundXAxisCoordinate(point.t) }))
                 };
             })
             .filter((s): s is NonNullable<typeof s> => s !== null);
-    }, [compareMode, compareResults, selectedGraph]);
+    }, [compareMode, compareResults, selectedGraph, showTimeRefLine]);
 
-    const inCompareMode = compareMode && compareSeries.length > 0;
+    const inCompareMode = !recorded && compareMode && compareSeries.length > 0;
 
     // 单仿真模式: 提取序列
     // 注意: 本组件内**所有 hook 必须在任何早退 return 之前**调用完。
-    // 以前空态判断 (`if (!simulationResult && !inCompareMode) return …`) 写在下面三个 useMemo 之前,
+    // 以前空态判断 (`if (!simulationResult && !inCompareMode) return …`) 写在下面的 useMemo 之前,
     // 而切场景瞬间 store 会把 simulationResult 置 null → 那一帧少调 3 个 hook → React 报
     // "Rendered fewer hooks than expected", 曲线区被 ErrorBoundary 接成粘滞的「图表加载失败」,
     // 只能刷新页面才能恢复。空态判断已下移到全部 hook 之后。
@@ -96,7 +140,9 @@ export function GraphPanel() {
         () => (simulationResult ? extractGraphSeries(simulationResult, selectedGraph) : []),
         [simulationResult, selectedGraph]
     );
-    const currentSeries = series[0];
+    const currentSeries = recorded
+        ? { data: recorded.angle, label: '合成摆角', unit: '°', color: tokens.chartMarker }
+        : series[0];
 
     // 对比模式: 构建合并数据集 (按 t 值对齐, 扁平结构供 Recharts 使用)
     const { compareData, compareDataKeys } = useMemo(() => {
@@ -105,7 +151,7 @@ export function GraphPanel() {
         const tSet = new Set<number>();
         for (const s of compareSeries) {
             for (const p of s.data) {
-                tSet.add(parseFloat(p.t.toFixed(4)));
+                tSet.add(p.t);
             }
         }
         const tArray = Array.from(tSet).sort((a, b) => a - b);
@@ -113,36 +159,28 @@ export function GraphPanel() {
         const dataKeys = compareSeries.map((_s, i) => `s${i}`);
         // 构建扁平行: { t, s0: v0, s1: v1, ... }
         const rows = tArray.map(t => {
-            const row: Record<string, number> = { t };
+            const row: Record<string, number | null> = { t };
             compareSeries.forEach((s, i) => {
-                // 线性插值: 找到 t 在 s.data 中的位置
-                let lo = 0;
-                let hi = s.data.length - 1;
-                while (lo < hi) {
-                    const mid = (lo + hi) >> 1;
-                    if (s.data[mid]!.t < t) lo = mid + 1;
-                    else hi = mid;
-                }
-                const p0 = s.data[lo]!;
-                const prevIdx = Math.max(0, lo - 1);
-                const p1 = s.data[prevIdx]!;
-                const dt = p0.t - p1.t;
-                const frac = dt === 0 ? 0 : (t - p1.t) / dt;
-                row[dataKeys[i]!] = p1.value + frac * (p0.value - p1.value);
+                row[dataKeys[i]!] = interpolateSeriesValue(s.data, t, stepVelocity);
             });
             return row;
         });
         return { compareData: rows, compareDataKeys: dataKeys };
-    }, [inCompareMode, compareSeries]);
+    }, [inCompareMode, compareSeries, stepVelocity]);
 
     const axisColor = tokens.chartAxis;
     const gridColor = tokens.chartGrid;
-    const xAxisCfg = X_AXIS_CONFIG[selectedGraph];
-    const showTimeRefLine = isTimeBasedChart(selectedGraph);
+    const xAxisCfg = recorded ? { label: 't', unit: 's' } : X_AXIS_CONFIG[selectedGraph];
+    const timeAxis = showTimeRefLine ? { type: 'number' as const, domain: ['dataMin', 'dataMax'] } : {};
+    const formatLabel = (label: unknown) => {
+        const value = typeof label === 'number' ? formatXAxisCoordinate(label) : String(label ?? '');
+        return `${xAxisCfg.label} = ${value} ${xAxisCfg.unit}`;
+    };
 
     // 根据当前场景筛选可用的图表选项
     const availableOptions = GRAPH_OPTIONS.filter(opt => {
         // 第三章场景只显示相关图表
+        if (recorded) return false;
         if (currentScene === 'force-composition') {
             return opt.key === 'F_theta';
         }
@@ -159,12 +197,6 @@ export function GraphPanel() {
         return opt.key !== 'F_theta' && opt.key !== 'f_N' && opt.key !== 'F_t';
     });
 
-    // 单仿真模式数据
-    const singleData = useMemo(
-        () => currentSeries?.data.map(d => ({ t: parseFloat(d.t.toFixed(4)), value: d.value })) ?? [],
-        [currentSeries]
-    );
-
     // ↓↓↓ 空态与早退统一放在全部 hook 之后 (见上方 series 处的说明) ↓↓↓
     if (!simulationResult && !inCompareMode) {
         return (
@@ -174,6 +206,20 @@ export function GraphPanel() {
         );
     }
 
+    const managedTrack = simulationResult?.trajectories[0];
+    const managedFirst = managedTrack?.[0]?.t;
+    const managedLast = managedTrack?.at(-1)?.t;
+    const allowManagedSeek =
+        !inCompareMode &&
+        showTimeRefLine &&
+        ownsManagedPlayback(simulationResult) &&
+        managedFirst !== undefined &&
+        managedLast !== undefined &&
+        managedFirst < managedLast;
+
+    const pendulum = allowManagedSeek ? readPendulumFrame(simulationResult, currentTime) : null;
+    const projectile = allowManagedSeek ? readProjectileFrame(simulationResult, currentTime)?.sample : undefined;
+    const collision = allowManagedSeek ? readCollisionFrame(simulationResult, currentTime) : null;
     const graphTabs = (
         <div className="graph-tabs">
             {availableOptions.map(opt => (
@@ -200,14 +246,55 @@ export function GraphPanel() {
     return (
         <div className="graph-panel">
             {graphTabs}
+            {allowManagedSeek && (
+                <label className="playback-timeline">
+                    <span className="time-label">曲线时间</span>
+                    <input
+                        className="timeline-slider"
+                        type="range"
+                        aria-label="曲线时间"
+                        min={managedFirst}
+                        max={managedLast}
+                        step={0.001}
+                        value={currentTime}
+                        onChange={e => setCurrentTime(e.currentTarget.valueAsNumber)}
+                    />
+                    <span className="time-label">{currentTime.toFixed(2)} s</span>
+                </label>
+            )}
+            {recorded && pendulum?.channels.position.kind !== 'value' && <p className="time-label">此时刻无观测数据</p>}
+            {pendulum && (
+                <p className="time-label" aria-label="单摆同帧数值">
+                    θ ={' '}
+                    {pendulum.channels.angle.kind === 'value'
+                        ? `${((pendulum.channels.angle.value * 180) / Math.PI).toFixed(2)}°`
+                        : '—'}
+                    {' · '}v ={' '}
+                    {pendulum.channels.velocity.kind === 'value'
+                        ? `${Math.hypot(pendulum.channels.velocity.value.x, pendulum.channels.velocity.value.y).toFixed(2)} m/s`
+                        : '—'}
+                </p>
+            )}
+            {projectile && (
+                <p className="time-label" aria-label="抛体同帧数值">
+                    x = {projectile.position.x.toFixed(2)} m · y = {projectile.position.y.toFixed(2)} m
+                </p>
+            )}
+            {collision && (
+                <p className="time-label" aria-label="碰撞同帧数值">
+                    v₁ = {collision[0].velocity.x.toFixed(2)} m/s · v₂ = {collision[1].velocity.x.toFixed(2)} m/s
+                </p>
+            )}
             <div className="graph-container">
                 <ResponsiveContainer width="100%" aspect={2.5}>
                     {inCompareMode ? (
                         <LineChart data={compareData} margin={{ top: 8, right: 16, left: 8, bottom: 8 }}>
                             <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
                             <XAxis
+                                {...timeAxis}
                                 dataKey="t"
                                 stroke={axisColor}
+                                tickFormatter={formatXAxisCoordinate}
                                 tick={{ fontSize: 11 }}
                                 label={{
                                     value: `${xAxisCfg.label} (${xAxisCfg.unit})`,
@@ -240,12 +327,12 @@ export function GraphPanel() {
                                     `${typeof value === 'number' ? value.toFixed(4) : String(value ?? '')} ${compareSeries[0]?.unit ?? ''}`,
                                     String(name ?? '')
                                 ]}
-                                labelFormatter={label => `${xAxisCfg.label} = ${label} ${xAxisCfg.unit}`}
+                                labelFormatter={formatLabel}
                             />
                             <Legend />
                             {showTimeRefLine && (
                                 <ReferenceLine
-                                    x={parseFloat(currentTime.toFixed(4))}
+                                    x={currentTime}
                                     stroke={tokens.chartMarker}
                                     strokeWidth={2}
                                     strokeDasharray="4 4"
@@ -255,7 +342,7 @@ export function GraphPanel() {
                             {compareSeries.map((s, i) => (
                                 <Line
                                     key={i}
-                                    type="monotone"
+                                    type={stepVelocity ? 'stepAfter' : 'monotone'}
                                     dataKey={compareDataKeys[i]!}
                                     stroke={s.color}
                                     strokeWidth={2}
@@ -266,11 +353,13 @@ export function GraphPanel() {
                             ))}
                         </LineChart>
                     ) : (
-                        <LineChart data={singleData} margin={{ top: 8, right: 16, left: 8, bottom: 8 }}>
+                        <LineChart data={currentSeries!.data} margin={{ top: 8, right: 16, left: 8, bottom: 8 }}>
                             <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
                             <XAxis
+                                {...timeAxis}
                                 dataKey="t"
                                 stroke={axisColor}
+                                tickFormatter={formatXAxisCoordinate}
                                 tick={{ fontSize: 11 }}
                                 label={{
                                     value: `${xAxisCfg.label} (${xAxisCfg.unit})`,
@@ -303,12 +392,12 @@ export function GraphPanel() {
                                     `${typeof value === 'number' ? value.toFixed(4) : String(value ?? '')} ${currentSeries!.unit}`,
                                     currentSeries!.label
                                 ]}
-                                labelFormatter={label => `${xAxisCfg.label} = ${label} ${xAxisCfg.unit}`}
+                                labelFormatter={formatLabel}
                             />
                             <Legend />
                             {showTimeRefLine && (
                                 <ReferenceLine
-                                    x={parseFloat(currentTime.toFixed(4))}
+                                    x={currentTime}
                                     stroke={tokens.chartMarker}
                                     strokeWidth={2}
                                     strokeDasharray="4 4"
@@ -316,12 +405,14 @@ export function GraphPanel() {
                                 />
                             )}
                             <Line
-                                type="monotone"
+                                type={stepVelocity ? 'stepAfter' : 'monotone'}
                                 dataKey="value"
                                 stroke={currentSeries!.color}
                                 strokeWidth={2}
                                 dot={false}
                                 name={currentSeries!.label}
+                                connectNulls={false}
+                                isAnimationActive={!recorded}
                             />
                         </LineChart>
                     )}

@@ -48,34 +48,62 @@ export class ElectronDiffractionModel extends PhysicsModelBase {
             x_t.points.push({ x: Ui, y: li * 1e9 });
         }
 
+        const warnings: string[] = [];
+        const MAX_SCREEN_RADIUS_CM = 500;
+        const SIN_THETA_FORWARD_LIMIT = Math.SQRT1_2 - 1e-6; // 2θ < 90° 才能投射到前向荧光屏
+        let backscattered = false;
+
         for (let n = 1; n <= 4; n++) {
             const sinT = (n * lam) / (2 * d);
-            let r = 0.5;
-            if (Math.abs(sinT) < 1) {
-                const theta = Math.asin(Math.min(1, Math.abs(sinT)));
-                r = 50 * Math.tan(2 * theta);
-                y_t.points.push({ x: n, y: parseFloat(r.toFixed(3)) });
+            let r = 0;
+            if (sinT >= 1) {
+                if (n === 1) warnings.push('加速电压过低，德布罗意波长超过 2d，不满足布拉格衍射条件 (sinθ ≥ 1)');
+            } else if (sinT >= SIN_THETA_FORWARD_LIMIT) {
+                // 2θ ≥ 90° 属于背向散射，前向荧光屏无法接收到衍射环（避免 tan(2θ) 出现负值或无穷大）
+                backscattered = true;
+            } else {
+                const theta = Math.asin(sinT);
+                const rawR = 50 * Math.tan(2 * theta);
+                if (Number.isFinite(rawR) && rawR > 0) {
+                    r = Math.min(MAX_SCREEN_RADIUS_CM, rawR);
+                    y_t.points.push({ x: n, y: parseFloat(r.toFixed(3)) });
+                }
             }
             trajectory.push({ t: n * 0.1, position: { x: r, y: 0 }, velocity: { x: 0, y: 0 } });
         }
+
+        if (backscattered && y_t.points.length === 0) {
+            warnings.push('加速电压较低，衍射角 2θ ≥ 90°（背向散射），前向荧光屏无可见衍射环');
+        }
+
+        const firstRingRadiusCm = y_t.points[0]?.y ?? 0;
 
         return {
             meta: this.makeMeta('analytical'),
             trajectories: [trajectory],
             keyframes: [
                 {
-                    label: '第一衍射环',
+                    label: y_t.points.length > 0 ? '第一衍射环' : '无前向衍射环',
                     t: 0,
-                    position: { x: 1, y: y_t.points[0]?.y ?? 0.1 },
+                    position: { x: 1, y: firstRingRadiusCm },
                     velocity: { x: 0, y: 0 },
-                    description: `U=${U}V, λ=${(lam * 1e9).toFixed(3)}nm`
+                    description:
+                        y_t.points.length > 0
+                            ? `U=${U}V, λ=${(lam * 1e9).toFixed(3)}nm, r₁=${firstRingRadiusCm.toFixed(3)}cm`
+                            : `U=${U}V, λ=${(lam * 1e9).toFixed(3)}nm (2θ≥90° 或 sinθ≥1，前向屏无环)`
                 }
             ],
             charts: { x_t, y_t },
             diagnostics: {
                 conservedQuantities: [],
-                maxValues: { U, lambdaNm: lam * 1e9, d_nm: d * 1e9 },
-                rangeCheck: { withinRange: true, warnings: [] }
+                maxValues: {
+                    U,
+                    lambdaNm: lam * 1e9,
+                    d_nm: d * 1e9,
+                    firstRingRadiusCm,
+                    visibleRingCount: y_t.points.length
+                },
+                rangeCheck: { withinRange: warnings.length === 0, warnings }
             },
             explanation: {
                 summary: `电子衍射: U=${U}V, λ=${(lam * 1e9).toFixed(3)}nm, d=${(d * 1e9).toFixed(3)}nm`,
@@ -89,8 +117,11 @@ export class ElectronDiffractionModel extends PhysicsModelBase {
                     {
                         order: 2,
                         description: '布拉格条件',
-                        formula: '2d·sinθ = nλ',
-                        result: '衍射环位置由布拉格条件决定'
+                        formula: '2d·sinθ = nλ (前向屏需 2θ < 90°)',
+                        result:
+                            y_t.points.length > 0
+                                ? `前向可见 ${y_t.points.length} 级衍射环，r₁=${firstRingRadiusCm.toFixed(3)} cm`
+                                : '低加速电压下无前向可见衍射环'
                     }
                 ],
                 formulas: [
@@ -102,7 +133,7 @@ export class ElectronDiffractionModel extends PhysicsModelBase {
                 ]
             },
             errors: [],
-            warnings: []
+            warnings
         };
     }
 }

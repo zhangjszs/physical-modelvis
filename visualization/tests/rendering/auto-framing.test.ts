@@ -8,7 +8,8 @@
  *  - 非有限点：忽略；全部非有限 → null。
  */
 import { describe, expect, it } from 'vitest';
-import { computeAutoFraming } from '../../src/components/simulation3d/autoFraming';
+import { Box3, BoxGeometry, GridHelper, Group, Mesh, PerspectiveCamera, Sprite, Vector3 } from 'three';
+import { collectFramingBounds, computeAutoFraming } from '../../src/components/simulation3d/autoFraming';
 
 describe('#165 computeAutoFraming', () => {
     it('水平长轨迹：距离随跨度增长且覆盖包围盒两端', () => {
@@ -72,5 +73,92 @@ describe('#165 computeAutoFraming', () => {
             { x: 0.01, y: 0 }
         ])!;
         expect(f.distance).toBe(5.5);
+    });
+});
+
+function corners(box: Box3): Vector3[] {
+    return [box.min.x, box.max.x].flatMap(x =>
+        [box.min.y, box.max.y].flatMap(y => [box.min.z, box.max.z].map(z => new Vector3(x, y, z)))
+    );
+}
+
+describe('W12 三维取景', () => {
+    it.each([1440 / 900, 390 / 844])('8 角通过真实透视矩阵及裁剪检查：aspect=%s', aspect => {
+        const bounds = new Box3(new Vector3(-12, -5, -120), new Vector3(24, 15, 200));
+        const near = 0.25;
+        const fit = computeAutoFraming([], { bounds, aspect, fovDeg: 45, padding: 0.12, near, far: 40 })!;
+        expect(fit.target).toEqual([6, 5, 40]);
+        expect(fit.far).toBeGreaterThan(150);
+        const camera = new PerspectiveCamera(45, aspect, near, fit.far);
+        camera.position.set(...fit.position);
+        camera.lookAt(...fit.target);
+        camera.updateMatrixWorld();
+        let largestNdc = 0;
+        for (const corner of corners(bounds)) {
+            const depth = -corner.clone().applyMatrix4(camera.matrixWorldInverse).z;
+            expect(depth).toBeGreaterThan(near);
+            expect(depth).toBeLessThan(camera.far);
+            const ndc = corner.project(camera);
+            largestNdc = Math.max(largestNdc, Math.abs(ndc.x), Math.abs(ndc.y));
+            expect(Math.abs(ndc.z)).toBeLessThan(1);
+        }
+        // 恰好触及一条留白边：不是只以球形外接半径保守估算。
+        expect(largestNdc).toBeCloseTo(0.88, 8);
+    });
+
+    it('合并全部轨迹、变换后的器材网格和 clamp 后球外缘；排除背景、标签、网格和隐藏子树', () => {
+        const scene = new Group();
+        const equipment = new Group();
+        equipment.position.set(4, 0, 7);
+        const mesh = new Mesh(new BoxGeometry(2, 4, 6));
+        mesh.rotation.y = Math.PI / 2;
+        equipment.add(mesh);
+        const floor = new Mesh(new BoxGeometry(999, 0.02, 999));
+        floor.userData['excludeFromAutoFraming'] = true;
+        const backdrop = new Mesh(new BoxGeometry(999, 2, 999));
+        const sprite = new Sprite();
+        sprite.position.set(999, 999, 999);
+        const hidden = new Group();
+        hidden.visible = false;
+        hidden.add(new Mesh(new BoxGeometry(999, 999, 999)));
+        equipment.add(floor, sprite, hidden, new GridHelper(999));
+        scene.add(equipment, backdrop);
+        const bounds = collectFramingBounds(
+            [
+                [
+                    { x: 0, y: -2, z: 0 },
+                    { x: 1, y: -2, z: 0 }
+                ],
+                [{ x: 10, y: 1, z: -21 }]
+            ],
+            equipment,
+            0.5,
+            true
+        )!;
+        expect(bounds.min.toArray()).toEqual([-0.5, -2, -21.5]);
+        expect(bounds.max.x).toBe(10.5);
+        expect(bounds.max.y).toBe(2);
+        expect(bounds.max.z).toBeCloseTo(8);
+    });
+
+    it('仅 z 轴有跨度也有效；无有效点和器材跨度仍不接管', () => {
+        expect(
+            computeAutoFraming([
+                { x: 0, y: 0, z: 3 },
+                { x: 0, y: 0, z: 9 }
+            ])?.target[2]
+        ).toBe(6);
+        expect(collectFramingBounds([[{ x: 0, y: 0 }]], new Group(), 0.22)).toBeNull();
+        expect(collectFramingBounds([], new Mesh(new BoxGeometry(1, 1, 1)), 0.22)).not.toBeNull();
+        expect(computeAutoFraming([{ x: 0, y: 0, z: Infinity }], { aspect: 1 })).toBeNull();
+        expect(
+            computeAutoFraming(
+                [
+                    { x: 0, y: 0 },
+                    { x: 2, y: 2 }
+                ],
+                { aspect: 0 }
+            )
+        ).toBeNull();
     });
 });

@@ -14,7 +14,7 @@ import { PHYSICS_CONSTANTS } from '../units/constants.js';
  *   - 压缩比 r = V1/V2
  *
  * 本模型:
- *   - x_t = T 随压缩比 r (1~20) 变化
+ *   - x_t = T 随压缩比 r (1 到选定值) 变化
  *   - y_t = p 随 V 变化 (绝热曲线, 横轴 V 纵轴 p)
  *   - v_t = p·V^gamma 守恒校验曲线 (应为常数)
  */
@@ -56,17 +56,25 @@ export class AdiabaticCompressionModel extends PhysicsModelBase {
         const gamma = c.gamma ?? GAMMA_AIR;
         const r_max = Math.max(1, Math.min(30, c.compressionRatio));
         const T1 = c.initialTemp;
-        const N = Math.max(5, Math.min(80, c.sampleCount ?? 40));
+        const sampleCount = r_max === 1 ? 0 : Math.floor(Math.max(5, Math.min(80, c.sampleCount ?? 40)));
         const n = c.moles ?? 1;
         const V1 = (n * R_GAS * T1) / P1_STD; // m^3, 由理想气体 pV=nRT 推导
 
-        /* ---------- x_t = 温度 vs 压缩比 ---------- */
-        const pointsT: Array<{ x: number; y: number }> = [];
-        for (let i = 0; i <= N; i++) {
-            const r = 1 + ((r_max - 1) * i) / N;
-            const T = T1 * Math.pow(r, gamma - 1);
-            pointsT.push({ x: parseFloat(r.toFixed(3)), y: parseFloat(T.toFixed(2)) });
+        const T2 = T1 * Math.pow(r_max, gamma - 1);
+        const p2 = P1_STD * Math.pow(r_max, gamma);
+        const V2 = V1 / r_max;
+        const pointsT: ChartSeries['points'] = [];
+        const pointsP: ChartSeries['points'] = [];
+        const pointsCheck: ChartSeries['points'] = [];
+        for (let i = 0; i <= sampleCount; i++) {
+            const ratio = i === sampleCount ? r_max : 1 + ((r_max - 1) * i) / sampleCount;
+            const volumeL = (V1 / ratio) * 1e3;
+            const pressureKPa = (P1_STD * Math.pow(ratio, gamma)) / 1e3;
+            pointsT.push({ x: ratio, y: T1 * Math.pow(ratio, gamma - 1) });
+            pointsP.push({ x: volumeL, y: pressureKPa });
+            pointsCheck.push({ x: volumeL, y: pressureKPa * Math.pow(volumeL, gamma) });
         }
+
         const chartT: ChartSeries = {
             xLabel: '压缩比 r = V1/V2',
             yLabel: '温度 T (K)',
@@ -74,15 +82,6 @@ export class AdiabaticCompressionModel extends PhysicsModelBase {
             yUnit: 'K',
             points: pointsT
         };
-
-        /* ---------- y_t = p 随 V 变化的绝热曲线 ---------- */
-        const pointsP: Array<{ x: number; y: number }> = [];
-        for (let i = 0; i <= N; i++) {
-            const frac = 0.01 + 0.99 * (1 - i / N); // V 从 V1 向 V1/20 移动
-            const V = V1 * frac;
-            const p = P1_STD * Math.pow(V1 / V, gamma);
-            pointsP.push({ x: parseFloat((V * 1e3).toFixed(3)), y: parseFloat((p / 1e3).toFixed(2)) });
-        }
         const chartP: ChartSeries = {
             xLabel: '体积 V (L)',
             yLabel: '压强 p (kPa)',
@@ -90,27 +89,14 @@ export class AdiabaticCompressionModel extends PhysicsModelBase {
             yUnit: 'kPa',
             points: pointsP
         };
-
-        /* ---------- v_t = p*V^gamma 校验 ---------- */
-        const pointsCheck: Array<{ x: number; y: number }> = [];
-        for (const p of pointsP) {
-            const V_m3 = p.x / 1e3;
-            const Pa = p.y * 1e3;
-            const Y = Pa * Math.pow(Math.max(V_m3, 1e-9), gamma);
-            pointsCheck.push({ x: p.x, y: parseFloat((Y / 1e3).toFixed(2)) });
-        }
         const chartCheck: ChartSeries = {
             xLabel: '体积 V (L)',
-            yLabel: 'p * V^gamma (kPa . L^gamma)',
+            yLabel: '绝热不变量 p·V^γ (kPa·L^γ)',
             xUnit: 'L',
-            yUnit: 'kPa',
+            yUnit: 'kPa·L^γ',
             points: pointsCheck
         };
 
-        /* ---------- keyframes ---------- */
-        const T2 = T1 * Math.pow(r_max, gamma - 1);
-        const p2 = P1_STD * Math.pow(r_max, gamma);
-        const V2 = V1 / r_max;
         const T_celsius = T2 - 273.15;
         const isIgnition = T2 > 600; // 约 327 °C (柴油自燃点)
 
@@ -197,11 +183,11 @@ export class AdiabaticCompressionModel extends PhysicsModelBase {
                     gamma,
                     compressionRatio: r_max,
                     T1_K: T1,
-                    T2_K: parseFloat(T2.toFixed(2)),
+                    T2_K: T2,
                     p1_Pa: P1_STD,
-                    p2_Pa: parseFloat(p2.toFixed(2)),
-                    V1_L: parseFloat((V1 * 1e3).toFixed(3)),
-                    V2_L: parseFloat((V2 * 1e3).toFixed(4)),
+                    p2_Pa: p2,
+                    V1_L: V1 * 1e3,
+                    V2_L: V2 * 1e3,
                     ignitionPossible: isIgnition ? 1 : 0
                 },
                 rangeCheck: { withinRange: warnings.length === 0, warnings }

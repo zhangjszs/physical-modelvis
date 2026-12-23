@@ -1,3 +1,11 @@
+import { traceSegments } from '../scientific/traceEvidence';
+import { drawTraceEvidence, traceLegendRows } from './drawTraceEvidence';
+import {
+    QUANTITY_SEMANTICS,
+    quantityColor,
+    quantityLegend,
+    SCIENTIFIC_VELOCITY_SCALE
+} from '../scientific/quantitySemantics';
 /**
  * 力学场景渲染模块 — 第一章 运动的描述 / 第二章 匀变速直线运动
  *
@@ -10,7 +18,7 @@
  *
  * 设计原则：纯函数 + 屏幕坐标, 零依赖 React/Zustand/CoordinateTransformer
  */
-import type { SimulationResult } from 'physics-core';
+import type { SimulationResult, TrajectoryPoint } from 'physics-core';
 import { G_ACCELERATION } from './constants';
 import { getThemeTokens } from '../utils/themeTokens';
 import { woodTexture } from './textureFactory';
@@ -432,10 +440,11 @@ export interface ProjectileBoardReadouts {
 export function projectileBoardReadouts(
     params: Record<string, number>,
     result: SimulationResult | null,
-    currentTime: number
+    currentTime: number,
+    sample?: TrajectoryPoint
 ): ProjectileBoardReadouts {
     const mv = result?.diagnostics?.maxValues as Record<string, number> | undefined;
-    const frame = getFrame(result, currentTime);
+    const frame = sample ?? getFrame(result, currentTime);
     const x = frame ? frame.position.x : 0;
     const y = frame ? frame.position.y : 0;
     const vx = frame ? frame.velocity.x : 0;
@@ -465,9 +474,11 @@ export function projectileBoardReadouts(
  *   - 最高点处画出水平速度分量 (恒定) 与竖直分量 (此处为零);
  *   - HUD 读 x / y / vx / vy, 信息条读 H_max / R / t_flight (全部来自引擎)。
  */
-export function drawProjectileScene(opts: MechanicsSceneOptions): void {
+export function drawProjectileScene(
+    opts: MechanicsSceneOptions & { projectileSample?: TrajectoryPoint; scientificTrace?: boolean }
+): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
-    const read = projectileBoardReadouts(params, simulationResult, currentTime);
+    const read = projectileBoardReadouts(params, simulationResult, currentTime, opts.projectileSample);
 
     const traj = simulationResult?.trajectories?.[0] ?? [];
     // —— 视野: 包住整条轨迹 (含发射高度) ——
@@ -518,19 +529,8 @@ export function drawProjectileScene(opts: MechanicsSceneOptions): void {
         ctx.fillText(`${m.toFixed(0)}`, ox + 4, py(m) - 3);
     }
 
-    // —— 引擎抛物线 ——
-    if (traj.length > 1) {
-        ctx.strokeStyle = BLUE;
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        traj.forEach((p, i) => {
-            const X = px(p.position.x);
-            const Y = py(p.position.y);
-            if (i === 0) ctx.moveTo(X, Y);
-            else ctx.lineTo(X, Y);
-        });
-        ctx.stroke();
-    }
+    const showTrace = opts.scientificTrace !== false && traj.length > 1;
+    if (showTrace) drawTraceEvidence(ctx, traceSegments(traj), currentTime, px, py, isDark);
 
     // —— 最高点水平虚线 (体现「水平位移与竖直位移同时到达」) ——
     ctx.setLineDash([5, 5]);
@@ -574,19 +574,34 @@ export function drawProjectileScene(opts: MechanicsSceneOptions): void {
     ctx.arc(bx, by, 13, 0, Math.PI * 2);
     ctx.fill();
 
-    // —— 速度分解 (水平分量恒定 / 竖直分量随时间变) ——
-    // 两分量共用同一比例尺, 合成矢量长度固定 → 箭头不会随速度大小暴涨出画面
-    const vMag = Math.max(1e-6, Math.hypot(read.vx, read.vy));
-    const vScale = 90 / vMag;
-    drawArrow(ctx, bx, by - 26, bx + read.vx * vScale, by - 26, GREEN, 'vx');
-    drawArrow(ctx, bx, by - 26, bx, by - 26 - read.vy * vScale, RED, 'vy');
+    const sample = opts.projectileSample ?? getFrame(simulationResult, currentTime);
+    const v = QUANTITY_SEMANTICS.velocity;
+    const { pixelsPerMps, maxPixels } = SCIENTIFIC_VELOCITY_SCALE;
+    if (sample) {
+        const vScale = Math.min(pixelsPerMps, maxPixels / Math.max(Number.EPSILON, read.v));
+        const color = quantityColor('velocity', isDark);
+        drawArrow(ctx, bx, by - 26, bx + read.vx * vScale, by - 26, color, 'vₓ', { dash: v.dash });
+        drawArrow(ctx, bx, by - 26, bx, by - 26 - read.vy * vScale, color, 'vᵧ', { dash: v.dash });
+        if (sample.acceleration) {
+            const { x, y } = sample.acceleration;
+            const a = QUANTITY_SEMANTICS.acceleration;
+            drawArrow(ctx, bx, by, bx + x * 4, by - y * 4, quantityColor('acceleration', isDark), a.symbol, {
+                dash: a.dash
+            });
+        }
+    }
 
     drawHud(ctx, isDark, [
         { label: 't', value: `${currentTime.toFixed(2)} s` },
         { label: 'x', value: `${read.x.toFixed(2)} m` },
         { label: 'y', value: `${read.y.toFixed(2)} m` },
-        { label: 'vx', value: `${read.vx.toFixed(2)} m/s` },
-        { label: 'vy', value: `${read.vy.toFixed(2)} m/s` }
+        {
+            label: quantityLegend('velocity'),
+            value: sample ? `${read.vx.toFixed(2)}, ${read.vy.toFixed(2)} ${v.unit}` : '—'
+        },
+        { label: '速度比例', value: `${pixelsPerMps} px/(m/s) · ≤${maxPixels} px` },
+        ...(showTrace ? traceLegendRows(false) : []),
+        ...(sample?.acceleration ? [{ label: quantityLegend('acceleration'), value: '4 px/(m/s²)' }] : [])
     ]);
     drawInfoBar(
         ctx,
@@ -1309,15 +1324,16 @@ export interface CollisionReadouts {
 export function collisionReadouts(
     params: Record<string, number>,
     result: SimulationResult | null,
-    currentTime: number
+    currentTime: number,
+    samples?: readonly [TrajectoryPoint, TrajectoryPoint] | null
 ): CollisionReadouts {
     const m1 = params['m1'] ?? 1;
     const m2 = params['m2'] ?? 1;
     const v1 = params['v1'] ?? 5;
     const v2 = params['v2'] ?? 0;
     const e = params['e'] ?? 1;
-    const f1 = getFrame(result, currentTime, 0);
-    const f2 = getFrame(result, currentTime, 1);
+    const f1 = samples?.[0] ?? getFrame(result, currentTime, 0);
+    const f2 = samples?.[1] ?? getFrame(result, currentTime, 1);
     const v1Now = f1 ? f1.velocity.x : v1;
     const v2Now = f2 ? f2.velocity.x : v2;
     const pBefore = m1 * v1 + m2 * v2;
@@ -1346,9 +1362,11 @@ export function collisionReadouts(
 /**
  * 碰撞板书 — 导轨 + 两个方块 (引擎位置) + 速度矢量 + 动量守恒读数
  */
-export function drawCollisionScene(opts: MechanicsSceneOptions): void {
+export function drawCollisionScene(
+    opts: MechanicsSceneOptions & { collisionSamples?: readonly [TrajectoryPoint, TrajectoryPoint] | null }
+): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
-    const read = collisionReadouts(params, simulationResult, currentTime);
+    const read = collisionReadouts(params, simulationResult, currentTime, opts.collisionSamples);
     const tokens = getThemeTokens(isDark);
 
     // —— 屏幕映射: 由引擎轨迹包围盒决定, 导轨与方块同源 ——
@@ -1393,8 +1411,8 @@ export function drawCollisionScene(opts: MechanicsSceneOptions): void {
     }
 
     // —— 两个方块 (引擎位置) ——
-    const f1 = getFrame(simulationResult, currentTime, 0);
-    const f2 = getFrame(simulationResult, currentTime, 1);
+    const f1 = opts.collisionSamples?.[0] ?? getFrame(simulationResult, currentTime, 0);
+    const f2 = opts.collisionSamples?.[1] ?? getFrame(simulationResult, currentTime, 1);
     const blockW = 44;
     const blockH = 34;
     const drawBox = (x: number, color: string, label: string) => {

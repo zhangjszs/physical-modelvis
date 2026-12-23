@@ -1,3 +1,4 @@
+import { hologramRig } from '../hologramRig';
 /**
  * 振动/波/光学 rig 包 — 选必一
  * 机械波/声波/折射/全反射/偏振/干涉/衍射/振动/共振
@@ -8,9 +9,9 @@ import { dopplerRig } from '../dopplerRig';
 import { opticsRig } from '../opticsRig';
 import { polarizationRig } from '../polarizationRig';
 import { thinFilmRig, waveOpticsRig } from '../waveOpticsRig';
+import { waterDiffractionRig } from '../waterDiffractionRig';
 import { soundInterferenceRig } from '../soundInterferenceRig';
 import { vibrationRig } from '../vibrationRig';
-import { collisionRig } from '../collisionRig';
 import { soundWaveformRig } from '../soundWaveformRig';
 import { doublePendulumRig } from '../doublePendulumRig';
 
@@ -22,15 +23,14 @@ export default {
     refraction: opticsRig,
     'total-internal-reflection': opticsRig,
     'polarization-malus': polarizationRig,
-    hologram: opticsRig,
+    hologram: hologramRig,
     interference: waveOpticsRig,
-    'water-diffraction': waveOpticsRig,
+    'water-diffraction': waterDiffractionRig,
     'sound-interference': soundInterferenceRig,
     'single-slit': waveOpticsRig,
     'diffraction-grating': waveOpticsRig,
     'thin-film': thinFilmRig,
     'forced-vibration-freq': vibrationRig,
     'resonance-curve': vibrationRig,
-    'double-pendulum-sync': doublePendulumRig,
-    'projectile-collision': collisionRig
+    'double-pendulum-sync': doublePendulumRig
 } as Record<string, SceneRig>;

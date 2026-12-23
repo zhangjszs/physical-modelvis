@@ -1,3 +1,4 @@
+import { securityAlarmRig } from '../securityAlarmRig';
 /**
  * 电磁感应/传感器 rig 包 — 选必二
  * 安培力/交流电/电磁阻尼/互感/自感/电磁谱/霍尔效应/传感器
@@ -33,6 +34,6 @@ export default {
     thermistor: thermistorRig,
     photoresistor: photoresistorRig,
     'strain-gauge': strainGaugeRig,
-    'security-alarm': circuitRig,
+    'security-alarm': securityAlarmRig,
     'light-control-switch': circuitRig
 } as Record<string, SceneRig>;

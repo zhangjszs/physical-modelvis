@@ -20,12 +20,15 @@ export function PlaybackControls() {
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
-            const tag = (e.target as HTMLElement).tagName;
-            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+            const target = e.target instanceof Element ? e.target : null;
+            const tag = target?.tagName;
+            if (e.defaultPrevented || tag === 'INPUT' || tag === 'TEXTAREA') return;
             if (!simulationResult) return;
 
             switch (e.key) {
                 case ' ':
+                    // 聚焦按钮时保留 Space 的原生激活，不劫持成全局播放。
+                    if (target?.closest('button, summary, [role="button"]')) return;
                     e.preventDefault();
                     if (isPlaying) {
                         pause();

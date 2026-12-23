@@ -267,7 +267,7 @@ export function drawArrow(
     y2: number,
     color: string,
     label?: string,
-    opts?: { headScale?: number }
+    opts?: { headScale?: number; dash?: readonly number[] }
 ): void {
     const dx = x2 - x1;
     const dy = y2 - y1;
@@ -275,6 +275,7 @@ export function drawArrow(
     if (len < 3) return;
     const headScale = opts?.headScale ?? 0.28;
     ctx.save();
+    if (opts?.dash) ctx.setLineDash([...opts.dash]);
     const angle = Math.atan2(dy, dx);
     const head = Math.min(13, len * headScale);
     ctx.strokeStyle = color;
