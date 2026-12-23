@@ -12,7 +12,6 @@ import { thinFilmRig, waveOpticsRig } from '../waveOpticsRig';
 import { waterDiffractionRig } from '../waterDiffractionRig';
 import { soundInterferenceRig } from '../soundInterferenceRig';
 import { vibrationRig } from '../vibrationRig';
-import { collisionRig } from '../collisionRig';
 import { soundWaveformRig } from '../soundWaveformRig';
 import { doublePendulumRig } from '../doublePendulumRig';
 
@@ -33,6 +32,5 @@ export default {
     'thin-film': thinFilmRig,
     'forced-vibration-freq': vibrationRig,
     'resonance-curve': vibrationRig,
-    'double-pendulum-sync': doublePendulumRig,
-    'projectile-collision': collisionRig
+    'double-pendulum-sync': doublePendulumRig
 } as Record<string, SceneRig>;

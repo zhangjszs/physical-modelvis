@@ -93,9 +93,9 @@ export const projectile_collisionScene: SceneConfig = {
         const restitution = params['restitution'] ?? 1;
         const g = params['gravity'] ?? PHYSICS_CONSTANTS.g.value;
         const duration = params['duration'] ?? 5;
-        // 预计算平抛下落时长, 确保动画覆盖完整过程
+        // 时长取碰后平抛落地时间. 默认 5 s 会让落地球在时间轴末段长时间静止.
         const tFall = Math.sqrt((2 * tableHeight) / g);
-        const effDuration = Math.max(duration, tFall * 1.2);
+        const effDuration = duration !== 5 ? Math.max(duration, tFall) : Math.max(1.0, Math.ceil(tFall * 20) / 20);
         return {
             id: `pc-${Date.now()}`,
             title: '平抛碰撞 (验证动量守恒)',

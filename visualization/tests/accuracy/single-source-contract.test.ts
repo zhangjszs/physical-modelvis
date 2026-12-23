@@ -844,6 +844,13 @@ describe('L1-migration: 渲染单一真源契约 (后续迁移场景)', () => {
             // 动量守恒: 速度式与带符号位移式严格同源 (含 m2>m1 反弹场景)
             expect(mv.pBefore).toBeCloseTo(mv.pAfter!, 10);
             expect(p.m1 * mv.OP!).toBeCloseTo(p.m1 * mv.OM_signed! + p.m2 * mv.ON_signed!, 10);
+            expect(result!.trajectories).toHaveLength(2);
+            const landA = result!.trajectories[0]!.at(-1)!;
+            const landB = result!.trajectories[1]!.at(-1)!;
+            expect(landA.position.x).toBeCloseTo(mv.OM_signed!, 8);
+            expect(landB.position.x).toBeCloseTo(mv.ON_signed!, 8);
+            expect(landA.position.y).toBeCloseTo(0, 8);
+            expect(landB.position.y).toBeCloseTo(0, 8);
         };
         // 参数化三组: 全弹性 / 半弹性 / m2>m1 反弹
         verify({ m1: 0.2, m2: 0.1, v1: 2, h: 0.8, e: 1 });
@@ -851,13 +858,21 @@ describe('L1-migration: 渲染单一真源契约 (后续迁移场景)', () => {
         verify({ m1: 0.1, m2: 0.2, v1: 2, h: 0.8, e: 1 });
     });
 
-    it('projectile-collision: 渲染层仍读 diagnostics.maxValues 且保留回退 (源码契约)', () => {
+    it('projectile-collision: 渲染层读引擎双轨迹帧与 maxValues, 并保留回退 (源码契约)', () => {
+        const src = readFileSync(resolve(__dirname, '../../src/rendering/chapter5Scenes.ts'), 'utf-8');
+        const helperStart = src.indexOf('function finiteMax');
+        const drawStart = src.indexOf('export function drawProjectileCollisionScene');
+        expect(helperStart).toBeGreaterThan(-1);
+        expect(drawStart).toBeGreaterThan(helperStart);
+        const helper = src.slice(helperStart, drawStart);
         const fn = renderFn('chapter5Scenes.ts', 'drawProjectileCollisionScene');
-        expect(fn, '读引擎 maxValues').toContain('simulationResult?.diagnostics?.maxValues');
+        expect(helper, '读取引擎 maxValues').toContain('result?.diagnostics?.maxValues');
         for (const key of ['tFall', 'v1After', 'v2After', 'OP', 'OM', 'ON', 'OM_signed', 'ON_signed']) {
-            // `?? ` 一并锁定: 读引擎 + 保留回退, 缺任一侧即红
-            expect(fn, `渲染需消费 maxValues.${key} 并保留回退`).toContain(`maxVals?.${key} ??`);
+            expect(helper, `helper 需消费 maxValues.${key}`).toContain(`finiteMax(result, '${key}')`);
         }
+        expect(fn, '入射球读引擎帧 0').toContain('getFrame(simulationResult, currentTime, 0)');
+        expect(fn, '被撞球读引擎帧 1').toContain('getFrame(simulationResult, currentTime, 1)');
+        expect(fn, '读数走引擎 helper').toContain('readEngineProjectileCollision(params, simulationResult)');
     });
 
     it('bohr-orbit: 引擎能级 E_n=-13.6/n² 与独立复算一致 (半径推导的数据基础)', () => {
