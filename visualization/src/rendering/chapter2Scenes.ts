@@ -449,8 +449,8 @@ export function drawForcedVibrationScene(opts: Chapter2SceneOptions): void {
     const phi = Math.atan2(2 * beta * omegaD, omega0 * omega0 - omegaD * omegaD);
 
     // 从轨迹获取当前位移 (或退化为解析稳态预测)
-    let xNow = 0;
-    let vNow = 0;
+    let xNow: number;
+    let vNow: number;
     const frame = getFrame(simulationResult, currentTime);
     if (frame) {
         xNow = frame.position.x;

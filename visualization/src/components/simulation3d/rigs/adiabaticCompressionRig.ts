@@ -140,7 +140,7 @@ export const adiabaticCompressionRig: SceneRig = {
         const hMax = 1.95;
         const hMin = hMax / ratio;
 
-        let curH = hMax;
+        let curH: number;
         let isFlashing = false;
 
         if (cycle < 0.6) {

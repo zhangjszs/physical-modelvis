@@ -76,7 +76,7 @@ export function detectShadowQualityTier(signals: ShadowCapabilitySignals = {}): 
 /** 从 URL query 解析档位覆盖（纯函数）；非法/缺失返回 null。 */
 export function shadowTierFromSearch(search: string): ShadowQualityTier | null {
     if (!search) return null;
-    let value: string | null = null;
+    let value: string | null;
     try {
         value = new URLSearchParams(search).get(TIER_QUERY_KEY);
     } catch {

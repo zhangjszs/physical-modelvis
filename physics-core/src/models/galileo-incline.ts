@@ -181,7 +181,7 @@ export class GalileoInclineModel extends PhysicsModelBase {
         // 对接斜面方向 dockedDir = (cosθ, -sinθ) [y 向上] (镜像方向)
         // 对接斜面与原斜面倾角绝对值相同, 加速度幅值 a = g·sinθ, 起减速作用.
         let phase2End = tEnd;
-        let phase2EndPos: Vector2D = Vec2.scale(inclineDir, L);
+        let phase2EndPos: Vector2D;
         /**
          * 对接斜面阶段只在 'docked' 模式出现 (#159 逐节审计·问题一·阻断)
          *
@@ -232,7 +232,7 @@ export class GalileoInclineModel extends PhysicsModelBase {
         }
 
         // --- Phase 3: 水平面匀速 (可选) ---
-        let phase3End = phase2End;
+        let phase3End: number;
         if (mode === 'horizontal' || mode === 'all') {
             // 水平面固定在**谷底** (engine y = L·sinθ): 对接斜面放平后的极限位置
             const horizontalStart: Vector2D = Vec2.scale(inclineDir, L);

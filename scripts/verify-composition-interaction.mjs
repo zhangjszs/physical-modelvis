@@ -668,7 +668,7 @@ async function runProbe() {
                 // without modifying playback, the actual UI observations, or the 4:1 threshold.
                 let frameTime,
                     availableMs = 0,
-                    counter = 0,
+                    counter,
                     droppedFrames = 0;
                 const track = ts => {
                     if (frameTime !== undefined) {

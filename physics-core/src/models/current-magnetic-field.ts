@@ -115,7 +115,7 @@ export class CurrentMagneticFieldModel extends PhysicsModelBase {
         const maxLength = c.maxLength ?? 6;
         const lineCount = c.lineCount ?? 16;
 
-        let fieldLines: MagFieldLine[] = [];
+        let fieldLines: MagFieldLine[];
         let poles: { north: { x: number; y: number }; south: { x: number; y: number } } | undefined;
         let wire: { x: number; y: number } | undefined;
 
