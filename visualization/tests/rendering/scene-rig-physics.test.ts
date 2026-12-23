@@ -1,3 +1,9 @@
+import { loadSceneRig } from '../../src/components/simulation3d/rigs';
+import { hologramRig } from '../../src/components/simulation3d/rigs/hologramRig';
+import { securityAlarmRig } from '../../src/components/simulation3d/rigs/securityAlarmRig';
+import { currentMagneticRig } from '../../src/components/simulation3d/rigs/currentMagneticRig';
+import { circuitRig } from '../../src/components/simulation3d/rigs/circuitRig';
+import { fieldRig } from '../../src/components/simulation3d/rigs/fieldRig';
 /**
  * #160 真实场景 → 引擎 → 3D rig 的物理一致性回归
  *
@@ -41,6 +47,8 @@ import { drawRadiationDeflectionScene } from '../../src/rendering/nuclearRadiati
 import { drawDecayStatisticsScene } from '../../src/rendering/nuclearScenes';
 import { emWaveRig } from '../../src/components/simulation3d/rigs/emWaveRig';
 import { drawEmWaveCommunicationScene } from '../../src/rendering/emWaveScenes';
+import { centrifugalRig } from '../../src/components/simulation3d/rigs/centrifugalRig';
+import { drawCentrifugalScene } from '../../src/rendering/chapter5Scenes';
 import { createRecordingCanvas } from '../utils/canvasMock';
 import { opticsRig, opticsRigReadouts } from '../../src/components/simulation3d/rigs/opticsRig';
 import { photoelectricRig, photoelectricRigReadouts } from '../../src/components/simulation3d/rigs/photoelectricRig';
@@ -60,8 +68,16 @@ import {
     verticalCircleRig,
     type VerticalCircleHandles
 } from '../../src/components/simulation3d/rigs/verticalCircleRig';
-import { collisionRig, type CollisionHandles } from '../../src/components/simulation3d/rigs/collisionRig';
-import { drawVerticalCircleScene, drawProjectileCollisionScene } from '../../src/rendering/chapter5Scenes';
+import {
+    projectileCollisionRig,
+    type ProjectileCollisionHandles
+} from '../../src/components/simulation3d/rigs/projectileCollisionRig';
+import {
+    drawVerticalCircleScene,
+    drawProjectileCollisionScene,
+    projectileCollisionLayout,
+    readEngineProjectileCollision
+} from '../../src/rendering/chapter5Scenes';
 import { BASE_Y, waveRig, type WaveHandles } from '../../src/components/simulation3d/rigs/waveRig';
 import { dopplerRig, dopplerReadouts, type DopplerHandles } from '../../src/components/simulation3d/rigs/dopplerRig';
 import {
@@ -199,6 +215,95 @@ import { orbitalRig } from '../../src/components/simulation3d/rigs/orbitalRig';
 import { getFrame } from '../../src/rendering/renderingUtils';
 
 beforeAll(loadAllScenes);
+
+describe('#197 三个实验的器材及引擎联动', () => {
+    it('各场景加载自身 rig，折射、霍尔效应和通用电路仍沿用原 rig', async () => {
+        for (const [sceneId, expected] of [
+            ['hologram', hologramRig],
+            ['security-alarm', securityAlarmRig],
+            ['current-magnetic', currentMagneticRig],
+            ['refraction', opticsRig],
+            ['hall-effect', fieldRig],
+            ['circuit', circuitRig]
+        ] as const) {
+            expect(await loadSceneRig(sceneId)).toBe(expected);
+        }
+    });
+
+    it('全息干板的同一放大视区随入射角和波长改变条纹间距', () => {
+        const scene = getSceneSync('hologram')!;
+        const params = { refAngle: 30, objAngle: -10, wavelength: 632.8 };
+        const { result } = runSceneSimulation(scene, params);
+        const { group, handles } = hologramRig.buildEquipment(new THREE.Scene(), params, result);
+        const fringes = group.getObjectByName('hologram-fringes')!;
+        const count = fringes.children.length;
+        expect(count).toBeGreaterThan(1);
+
+        const blue = { ...params, wavelength: 440 };
+        hologramRig.updateEquipment(handles, blue, runSceneSimulation(scene, blue).result);
+        expect(fringes.children.length).toBeGreaterThan(count);
+
+        const coincident = { ...params, objAngle: 30 };
+        hologramRig.updateEquipment(handles, coincident, runSceneSimulation(scene, coincident).result);
+        expect(fringes.children).toHaveLength(0);
+    });
+
+    it('门窗磁体位移跟随距离，吸合和释放阈值驱动干簧管和报警灯', () => {
+        const scene = getSceneSync('security-alarm')!;
+        const closed = { magnetDistance: 15, operateDistance: 15, releaseDistance: 25 };
+        const { group, handles } = securityAlarmRig.buildEquipment(
+            new THREE.Scene(),
+            closed,
+            runSceneSimulation(scene, closed).result
+        );
+        const sash = group.getObjectByName('alarm-sash')!;
+        const contact = group.getObjectByName('alarm-contact')!;
+        const lamp = group.getObjectByName('alarm-indicator') as THREE.Mesh<
+            THREE.CylinderGeometry,
+            THREE.MeshStandardMaterial
+        >;
+        expect(contact.rotation.z).toBe(0);
+        expect(lamp.material.emissive.getHex()).toBe(0);
+        const origin = sash.position.x;
+
+        const open = { ...closed, magnetDistance: 25 };
+        securityAlarmRig.updateEquipment(handles, open, runSceneSimulation(scene, open).result);
+        expect(sash.position.x).toBeGreaterThan(origin);
+        expect(contact.rotation.z).toBeGreaterThan(0);
+        expect(lamp.material.emissive.getHex()).not.toBe(0);
+
+        securityAlarmRig.updateEquipment(handles, closed, runSceneSimulation(scene, closed).result);
+        expect(sash.position.x).toBe(origin);
+        expect(contact.rotation.z).toBe(0);
+    });
+
+    it.each([
+        [0, 'straight-wire'],
+        [1, 'circular-coil'],
+        [2, 'solenoid']
+    ] as const)('电流场模式 %i 的反向电流翻转磁场，零电流清空场示意', (mode, conductorName) => {
+        const scene = getSceneSync('current-magnetic')!;
+        const forward = { mode, current: 5 };
+        const { group, handles } = currentMagneticRig.buildEquipment(
+            new THREE.Scene(),
+            forward,
+            runSceneSimulation(scene, forward).result
+        );
+        expect(group.getObjectByName(conductorName)).toBeDefined();
+        const direction = () => {
+            const arrow = group.getObjectByName('magnetic-field-direction')!;
+            return new THREE.Vector3(0, 1, 0).applyQuaternion(arrow.quaternion);
+        };
+        const reference = direction();
+        const reverse = { mode, current: -5 };
+        currentMagneticRig.updateEquipment(handles, reverse, runSceneSimulation(scene, reverse).result);
+        expect(direction().dot(reference)).toBeCloseTo(-1);
+
+        const off = { mode, current: 0 };
+        currentMagneticRig.updateEquipment(handles, off, runSceneSimulation(scene, off).result);
+        expect(group.getObjectByName('current-field')?.children).toHaveLength(0);
+    });
+});
 
 function simulate(sceneId: string, overrides: Record<string, number> = {}) {
     const config = getSceneSync(sceneId)!;
@@ -1805,6 +1910,44 @@ describe('#159 高中核心·光电效应: 读数必须来自引擎, 板书必�
         expect(read.cutoffVoltage_V).toBe(0);
     });
 
+    it('W20–22 K/A 拆解只改玻壳：冻结游标时引擎数值和逸出状态逐位不变', () => {
+        const { params, result } = simulate('photoelectric');
+        const rig = photoelectricRig;
+        const built = rig.buildEquipment(new THREE.Scene(), params, result);
+        const bulb = built.group.getObjectByName('photoelectric-glass-envelope') as THREE.Mesh<
+            THREE.SphereGeometry,
+            THREE.MeshPhysicalMaterial
+        >;
+        expect(bulb).toBeDefined();
+        const before = JSON.stringify(result);
+        const read = photoelectricRigReadouts(result, params, 0);
+        const sameFrame = { time: 0, params, result, ballPos: new THREE.Vector3(), physicsPlaying: false };
+        rig.onAnimate!(built.handles, {
+            ...sameFrame,
+            photoelectricPart: 'cathode',
+            displayAnimation: { seconds: 0.5, reveal: 0.5 }
+        });
+        expect(bulb.position.z).toBeCloseTo(0.11);
+        expect(bulb.material.opacity).toBeCloseTo(0.13);
+        rig.onAnimate!(built.handles, {
+            ...sameFrame,
+            photoelectricPart: 'anode',
+            displayAnimation: { seconds: 2, reveal: 1 }
+        });
+        expect(bulb.position.z).toBeCloseTo(0.22);
+        expect(bulb.material.opacity).toBeCloseTo(0.04);
+        expect(photoelectricRigReadouts(result, params, 0)).toStrictEqual(read);
+        expect(JSON.stringify(result)).toBe(before);
+        rig.onAnimate!(built.handles, {
+            ...sameFrame,
+            photoelectricPart: null,
+            displayAnimation: { seconds: 3, reveal: 0 }
+        });
+        expect(bulb.position.z).toBe(0);
+        expect(bulb.material.opacity).toBe(0.22);
+        expect(photoelectricRigReadouts(result, params, 0)).toStrictEqual(read);
+    });
+
     it('2D 板书读数 == 引擎, 且 E_k–ν 与 U_c–ν 两条曲线都取自引擎 charts', () => {
         const { params, result } = simulate('photoelectric');
         const read = photoelectricReadouts(params, result, 0);
@@ -2094,12 +2237,14 @@ describe('#173 平抛碰撞带符号位移与 2D/3D 落点一致性', () => {
         expect(mv.OM_signed).toBeLessThan(0);
 
         const width = 1000;
-        const collisionX = width * 0.5;
-        const c = createRecordingCanvas({ width, height: 600 });
+        const height = 600;
+        const readouts = readEngineProjectileCollision(params, res);
+        const layout = projectileCollisionLayout(width, height, params.tableHeight, readouts);
+        const c = createRecordingCanvas({ width, height });
         drawProjectileCollisionScene({
             ctx: c.ctx,
             width,
-            height: 600,
+            height,
             isDark: true,
             params,
             simulationResult: res,
@@ -2111,15 +2256,52 @@ describe('#173 平抛碰撞带符号位移与 2D/3D 落点一致性', () => {
         const onCall = fillCalls.find(call => String(call.args[0]) === 'ON');
         expect(omCall).toBeDefined();
         expect(onCall).toBeDefined();
-        expect(Number(omCall!.args[1])).toBeCloseTo(collisionX + mv.OM_signed! * 40, 4);
-        expect(Number(omCall!.args[1])).toBeLessThan(collisionX);
-        expect(Number(onCall!.args[1])).toBeCloseTo(collisionX + mv.ON_signed! * 40, 4);
-        expect(Number(onCall!.args[1])).toBeGreaterThan(collisionX);
+        expect(Number(omCall!.args[1])).toBeCloseTo(layout.collisionX + mv.OM_signed! * layout.scale, 4);
+        expect(Number(omCall!.args[1])).toBeLessThan(layout.collisionX);
+        expect(Number(onCall!.args[1])).toBeCloseTo(layout.collisionX + mv.ON_signed! * layout.scale, 4);
+        expect(Number(onCall!.args[1])).toBeGreaterThan(layout.collisionX);
 
-        const built = collisionRig.buildEquipment(new THREE.Scene(), params, res);
-        const h = built.handles as CollisionHandles;
+        const tMid = mv.tFall! * 0.5;
+        const frameA = getFrame(res, tMid, 0)!;
+        const frameB = getFrame(res, tMid, 1)!;
+        expect(frameA.position.x).toBeLessThan(0);
+        expect(frameB.position.x).toBeGreaterThan(0);
+        expect(frameA.position.y).toBeGreaterThan(0);
+        expect(frameA.position.y).toBeLessThan(params.tableHeight);
+
+        const built = projectileCollisionRig.buildEquipment(new THREE.Scene(), params, res);
+        const h = built.handles as ProjectileCollisionHandles;
         expect(h.infoLabel.userData.text).toContain(mv.OM_signed!.toFixed(2));
         expect(h.infoLabel.userData.text).toContain(mv.ON_signed!.toFixed(2));
+        expect(h.padM.position.x).toBeCloseTo(mv.OM_signed!, 6);
+        expect(h.padN.position.x).toBeCloseTo(mv.ON_signed!, 6);
+        const visualA = projectileCollisionRig.getVisualPosition(frameA.position, params, res);
+        expect(visualA.x).toBeCloseTo(frameA.position.x, 6);
+        expect(visualA.y).toBeCloseTo(0.045 + frameA.position.y, 6);
+        expect(visualA.z).toBeGreaterThan(0.18);
+    });
+
+    it('等质量完全弹性: 入射球竖直下落, 被撞球落到 OP, 3D 桌沿与引擎轨迹同源', () => {
+        const sc = getSceneSync('projectile-collision')!;
+        const params = { m1: 0.1, m2: 0.1, v1Initial: 2, tableHeight: 0.8, restitution: 1, gravity: 9.8, duration: 5 };
+        const { result, error } = runSceneSimulation(sc, params);
+        expect(error).toBeNull();
+        const res = result!;
+        const mv = res.diagnostics.maxValues as Record<string, number>;
+        expect(res.trajectories).toHaveLength(2);
+
+        const landA = getFrame(res, mv.tFall!, 0)!;
+        const landB = getFrame(res, mv.tFall!, 1)!;
+        expect(landA.position.x).toBeCloseTo(0, 6);
+        expect(landB.position.x).toBeCloseTo(mv.OP!, 6);
+        expect(landA.position.y).toBeCloseTo(0, 6);
+
+        const built = projectileCollisionRig.buildEquipment(new THREE.Scene(), params, res);
+        const h = built.handles as ProjectileCollisionHandles;
+        expect(h.padP.position.x).toBeCloseTo(mv.OP!, 6);
+        expect(h.table.position.y + 0.02).toBeCloseTo(params.tableHeight, 6);
+        const origin = projectileCollisionRig.getOrigin!(params);
+        expect(origin.y).toBeCloseTo(0.045 + params.tableHeight, 6);
     });
 });
 
@@ -2412,5 +2594,40 @@ it('#187 电磁波场景的 3D 频率和波长、2D 过调幅读数来自引擎'
         });
         expect(rec.texts.some(text => text.includes('过调幅'))).toBe(params.modulationIndex > 1);
         expect(rec.texts.join(' ')).toContain('sinω');
+    }
+});
+
+it('#193 离心物块在 Canvas 和 Three.js 中跟踪同一条切线', () => {
+    const scene = getSceneSync('centrifugal')!;
+    const params = { mass: 1, radius: 0.3, angularSpeed: 5, frictionCoeff: 0.5, duration: 3 };
+    const { result } = runSceneSimulation(scene, params);
+    expect(result).not.toBeNull();
+    const { group, handles } = centrifugalRig.buildEquipment(new THREE.Scene(), params, result);
+    const block = group.getObjectByName('centrifugal-block');
+    expect(block).toBeDefined();
+
+    for (const time of [0, 0.75, 3]) {
+        centrifugalRig.onAnimate?.(handles, { time, ballPos: new THREE.Vector3(), params, result });
+        expect(block!.position.x).toBeCloseTo(0.3);
+        expect(block!.position.z).toBeCloseTo(-1.5 * time);
+        const { ctx, calls } = createRecordingCanvas({ width: 800, height: 600 });
+        drawCentrifugalScene({
+            ctx,
+            width: 800,
+            height: 600,
+            isDark: true,
+            params,
+            currentTime: time,
+            simulationResult: result
+        });
+        const disk = calls.find(call => call.name === 'arc');
+        const label = calls.find(call => call.name === 'fillText' && call.args[0] === '1kg');
+        expect(disk).toBeDefined();
+        expect(label).toBeDefined();
+        const cx = Number(disk?.args[0]);
+        const cy = Number(disk?.args[1]);
+        const radius = Number(disk?.args[2]);
+        expect((Number(label!.args[1]) - cx) / radius).toBeCloseTo(0.3);
+        expect((Number(label!.args[2]) - cy) / radius).toBeCloseTo(1.5 * time);
     }
 });

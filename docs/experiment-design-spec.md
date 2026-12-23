@@ -1,6 +1,6 @@
 # 实验设计规格 — 全部新建 physics-core Model 列表
 
-> 本文档是 `TASKS.md` 的公式参考，供 executor 在实现每个新 Model 时使用。
+> 以下为实验覆盖阶段留下的公式与交互设计参考。新增或修改模型时，以当前参数、求解器和图表契约为准，实现入口见 [开发指南](DEVELOPMENT_GUIDE.md)。
 
 ---
 

@@ -1,9 +1,13 @@
-import type { TrajectoryPoint } from 'physics-core';
+import { sampleEventSegment, type EventSide } from '../scientific/eventSegmentSampler';
+import type { SimulationResult, TrajectoryPoint } from 'physics-core';
 
-/** 根据时间查找最近的帧索引 */
+/** 查找首轨上首个不早于目标时刻的样本，末端夹取；用于定位和单步。 */
 export function findFrameIndex(trajectories: TrajectoryPoint[][], t: number): number {
-    if (!trajectories[0] || trajectories[0].length === 0) return 0;
     const points = trajectories[0];
+    return points?.length ? findSampleIndex(points, t) : 0;
+}
+
+function findSampleIndex(points: TrajectoryPoint[], t: number): number {
     let lo = 0;
     let hi = points.length - 1;
     while (lo < hi) {
@@ -44,6 +48,56 @@ export function interpolateFrame(p0: TrajectoryPoint, p1: TrajectoryPoint, t: nu
                 ? p0.potentialEnergy + alpha * (p1.potentialEnergy - p0.potentialEnergy)
                 : p0.potentialEnergy
     };
+}
+
+/**
+ * 按各轨时间戳获取播放帧。越界时返回端点；重复时刻精确命中首个样本，
+ * 刚越过时从最后一个同时间样本插值。缺轨或非有限时刻返回 null。
+ */
+export function getFrame(result: SimulationResult | null, t: number, trajectoryIndex = 0): TrajectoryPoint | null {
+    const points = result?.trajectories[trajectoryIndex];
+    if (!points?.length || !Number.isFinite(t)) return null;
+
+    const eventS = collisionEventTime(result);
+    if (eventS !== undefined) return sampleCollisionTrack(points, Math.max(t, points[0]!.t), eventS)?.sample ?? null;
+
+    const rightIndex = findSampleIndex(points, t);
+    const right = points[rightIndex]!;
+    if (rightIndex === 0 || t >= right.t) return right;
+    const left = points[rightIndex - 1]!;
+    return interpolateFrame(left, right, t);
+}
+
+/** Engine diagnostics are exact; keyframe descriptions round velocities for presentation only. */
+export function collisionEventTime(result: SimulationResult | null): number | undefined {
+    const model = result?.meta?.model;
+    if (model !== 'collision-elastic' && model !== 'collision-inelastic') return undefined;
+    const eventS = result?.diagnostics?.maxValues['collisionTime'];
+    const track = result?.trajectories[0];
+    return eventS !== undefined &&
+        Number.isFinite(eventS) &&
+        track?.length &&
+        eventS >= track[0]!.t &&
+        eventS <= track.at(-1)!.t
+        ? eventS
+        : undefined;
+}
+
+export function sampleCollisionTrack(
+    points: readonly TrajectoryPoint[],
+    t: number,
+    eventS: number,
+    side: EventSide = 'after'
+) {
+    // Both sides of this specific engine model are uniform-motion segments.
+    return sampleEventSegment(points, t, eventS, side, interpolateFrame, (from, timeS) => ({
+        ...from,
+        t: timeS,
+        position: {
+            x: from.position.x + from.velocity.x * (timeS - from.t),
+            y: from.position.y + from.velocity.y * (timeS - from.t)
+        }
+    }));
 }
 
 /** 获取总时长 */

@@ -20,7 +20,7 @@ import { PHYSICS_CONSTANTS } from '../units/constants.js';
  *
  * 本模型:
  *   1. 静态演示 (物块随转盘圆周运动, 不超过临界)
- *   2. 若超过临界, 演示向外滑出的轨迹 (切向—径向外推的模式)
+ *   2. 若超过临界, 从初始位置沿切线匀速离开
  */
 export class CentrifugalModel extends PhysicsModelBase {
     readonly name = '离心现象';
@@ -30,8 +30,7 @@ export class CentrifugalModel extends PhysicsModelBase {
     readonly assumptions = [
         '物块初始相对转盘静止，且位于转盘半径 r 处',
         '转盘水平，物块竖直方向合力为 0',
-        '最大静摩擦等于滑动摩擦',
-        '物块滑出后水平面光滑 (不再有切向摩擦)'
+        '超出最大静摩擦时，从 t=0 释放，随后忽略平面内作用力'
     ];
     readonly applicableRange = '洗衣机脱水桶、棉花糖机、超速弯道、汽车打滑、离心沉淀';
     readonly errorSources = ['转盘并非绝对水平', '摩擦系数随速度变化', '物块形状非质点 (转动惯量)'];
@@ -77,135 +76,73 @@ export class CentrifugalModel extends PhysicsModelBase {
         const F_fricMax = mu * m * g;
         const omegaCrit = Math.sqrt((mu * g) / r0); // 临界角速度
         const vCrit = Math.sqrt(mu * g * r0); // 临界线速度
-        const willSlip = F_required > F_fricMax;
+        const willSlip = omega > omegaCrit;
         const safetyFactor = F_fricMax / (F_required > 0 ? F_required : 1); // 安全系数 (≥1 安全)
 
-        // 轨迹生成
-        // 物块在地面参考系 (惯性系) 的轨迹
-        //   - 不滑动时: x = r·cos(ωt), y = r·sin(ωt)
-        //   - 滑动时: 物块将沿转盘上滑动的切线方向继续向前,
-        //            实际运动较复杂 (相对转盘向外), 这里简化为:
-        //            近似认为任一时刻径向速度 v_r 正比于 (F_需 - F_实),
-        //            切向速度保持当前切线方向 (转盘不再给力)
-        //            本简化模型: 微粒一旦滑动, 沿切向"直线外推" (惯性保持线速度),
-        //            加上一个适当的径向外移分量.
-        //            由于教学重点是"是否会滑动", 这里轨迹演示是近似定性展示.
-        const trajectory: TrajectoryPoint[] = [];
-        let slipStartT = -1;
-        let slipStartR = r0;
-        let slipStartPhase = 0;
+        // 固定角速度的输入在初始时刻已确定是否释放，与轨迹采样数无关。
+        const tSlip = willSlip ? 0 : -1;
+        const slipR = willSlip ? r0 : -1;
+        const speed = omega * r0;
+        const energy = kineticEnergy(m, speed);
 
-        const r = r0;
-        let slipping = false;
-
-        for (let i = 0; i <= sampleCount; i++) {
-            const t = i * dt;
-            if (!slipping) {
-                // 圆周运动 (惯性系)
-                const phi = omega * t;
-                const x = r * Math.cos(phi);
-                const y = r * Math.sin(phi);
-                trajectory.push({
+        const stateAt = (t: number): TrajectoryPoint => {
+            if (willSlip) {
+                return {
                     t,
-                    position: { x, y },
-                    velocity: { x: -omega * r * Math.sin(phi), y: omega * r * Math.cos(phi) },
-                    acceleration: { x: -omega * omega * r * Math.cos(phi), y: -omega * omega * r * Math.sin(phi) },
-                    kineticEnergy: kineticEnergy(m, omega * r)
-                });
-
-                const Fnow = m * omega * omega * r;
-                if (Fnow > F_fricMax && i > 0) {
-                    slipping = true;
-                    slipStartT = t;
-                    slipStartR = r;
-                    slipStartPhase = phi;
-                    // tAccum 从 0 开始, 进入滑动段
-                }
-            } else {
-                // 滑动阶段: 简化动力学
-                // 地面系中, 微粒已脱离转盘束缚, 由于惯性和摩擦 (此处假设桌面光滑)
-                // 近似: 微粒沿滑动开始时的切向方向前进 + 径向因"不足以跟随"而逐渐外移
-                // 简化: 半径按 r(t) = r_slip + (滑动期间外移) × (t - slipStart)
-                //        角度继续以当前 ω 前进 (因为转动惯量)
-                const dsT = t - slipStartT; // 相对滑动起点时长
-                // 教学演示半径外推 (假设近似力不足导致 v²/r > μg → 向外加速)
-                // 这里不再复杂计算, 用简单的外推: 附加径向速度 ≈ √(ω²r - μg)·dsT
-                const vExcess = Math.sqrt(Math.max(0, omega * omega * r0 - mu * g));
-                const newR = r0 + vExcess * dsT;
-                const newPhi = slipStartPhase + omega * dsT; // 角速度因惯性保留
-                const x = newR * Math.cos(newPhi);
-                const y = newR * Math.sin(newPhi);
-                trajectory.push({
-                    t,
-                    position: { x, y },
-                    velocity: {
-                        x: -omega * newR * Math.sin(newPhi) + vExcess * Math.cos(newPhi),
-                        y: omega * newR * Math.cos(newPhi) + vExcess * Math.sin(newPhi)
-                    },
-                    acceleration: { x: 0, y: 0 }, // 理想光滑桌面
-                    kineticEnergy: 0.5 * m * (omega * omega * newR * newR + vExcess * vExcess)
-                });
+                    position: { x: r0, y: speed * (t - tSlip) },
+                    velocity: { x: 0, y: speed },
+                    acceleration: { x: 0, y: 0 },
+                    kineticEnergy: energy
+                };
             }
-        }
 
-        const tSlip = willSlip ? slipStartT : -1;
-        const slipR = willSlip ? slipStartR : -1;
+            const cos = Math.cos(omega * t);
+            const sin = Math.sin(omega * t);
+            return {
+                t,
+                position: { x: r0 * cos, y: r0 * sin },
+                velocity: { x: -speed * sin, y: speed * cos },
+                acceleration: { x: -omega * speed * cos, y: -omega * speed * sin },
+                kineticEnergy: energy
+            };
+        };
 
-        // 关键帧
+        const trajectory = Array.from({ length: sampleCount + 1 }, (_, i) =>
+            stateAt(i === sampleCount ? duration : i * dt)
+        );
+        const initial = trajectory[0];
         const keyframes: Keyframe[] = [
             {
                 label: '起点',
                 t: 0,
-                position: trajectory[0]!.position,
-                velocity: trajectory[0]!.velocity,
+                position: initial.position,
+                velocity: initial.velocity,
                 description: willSlip
-                    ? `ω=${omega.toFixed(2)} rad/s > ω_crit=${omegaCrit.toFixed(2)} rad/s → 物块将滑动 (离心)`
+                    ? `ω=${omega.toFixed(2)} rad/s > ω_crit=${omegaCrit.toFixed(2)} rad/s → 物块立即释放`
                     : `ω=${omega.toFixed(2)} rad/s ≤ ω_crit=${omegaCrit.toFixed(2)} rad/s → 物块随盘做圆周运动`
             }
         ];
 
-        if (willSlip && tSlip > 0) {
-            const slipIdx = Math.round(tSlip / dt);
-            if (slipIdx < trajectory.length) {
-                const p = trajectory[slipIdx]!;
+        if (willSlip) {
+            keyframes.push({
+                label: '开始滑动',
+                t: tSlip,
+                position: initial.position,
+                velocity: initial.velocity,
+                description: `F_需=${F_required.toFixed(2)} N > F_实,max=${F_fricMax.toFixed(2)} N，释放后沿初始切线匀速运动`
+            });
+        } else if (omega > 0) {
+            for (const quarter of [1, 2, 3]) {
+                const t = (quarter * Math.PI) / (2 * omega);
+                if (t > duration) break;
+                const point = stateAt(t);
                 keyframes.push({
-                    label: '开始滑动 (临界)',
-                    t: tSlip,
-                    position: p.position,
-                    velocity: p.velocity,
-                    description: `t=${tSlip.toFixed(3)}s, r=${slipR.toFixed(3)}m, F_需=${F_required.toFixed(2)}N = F_实,max=${F_fricMax.toFixed(2)}N`
+                    label: `${quarter}/4 周`,
+                    t,
+                    position: point.position,
+                    velocity: point.velocity,
+                    description: `圆周运动: r=const, ω=${omega.toFixed(2)}rad/s`
                 });
-            }
-            // 滑出 1/4 段后
-            const predIdx = Math.min(trajectory.length - 1, slipIdx + Math.round(sampleCount * 0.25));
-            if (predIdx > slipIdx) {
-                const p = trajectory[predIdx]!;
-                const rPred = Math.hypot(p.position.x, p.position.y);
-                keyframes.push({
-                    label: '滑动后外推',
-                    t: p.t,
-                    position: p.position,
-                    velocity: p.velocity,
-                    description: `r 由 ${slipR.toFixed(3)}m → ${rPred.toFixed(3)}m (离心外移)`
-                });
-            }
-        } else {
-            // 1/4 周期, 1/2 周期
-            const T = (2 * Math.PI) / omega;
-            for (const frac of [0.25, 0.5, 0.75]) {
-                const tQ = frac * T;
-                if (tQ > duration) break;
-                const idx = Math.round(tQ / dt);
-                if (idx < trajectory.length) {
-                    const p = trajectory[idx]!;
-                    keyframes.push({
-                        label: `${(frac * 4).toFixed(0)}/4 周`,
-                        t: tQ,
-                        position: p.position,
-                        velocity: p.velocity,
-                        description: `圆周运动: r=const, ω=${omega.toFixed(2)}rad/s`
-                    });
-                }
             }
         }
 
@@ -214,7 +151,7 @@ export class CentrifugalModel extends PhysicsModelBase {
             t: duration,
             position: trajectory[trajectory.length - 1].position,
             velocity: trajectory[trajectory.length - 1].velocity,
-            description: willSlip ? `t=${duration}s 物块已脱离转盘, 沿切向-径向外滑` : `t=${duration}s 物块做完整圆周`
+            description: willSlip ? `t=${duration}s 物块沿初始切线匀速运动` : `t=${duration}s 物块随盘转动`
         });
 
         // ===== 图表 =====
@@ -277,24 +214,20 @@ export class CentrifugalModel extends PhysicsModelBase {
             })
         };
 
-        // 受力分析图
-        // 1) 不滑动时: 静摩擦力 = m·ω²·r (指向圆心)
-        // 2) 滑动时: 摩擦力达到极限 μm·g, 不足以提供 m·ω²·r
-        const diagramForce = willSlip ? F_fricMax : F_required;
+        // 释放后水平合力为零，所需向心力和静摩擦上限仅用于判据。
         const forceDiagram: ForceDiagram = {
             bodyId: problem.bodies[0]?.id ?? 'block-forces',
             forces: [
                 {
-                    name: '静摩擦提供的向心力 F_f',
-                    vector: { x: -diagramForce, y: 0 },
-                    magnitude: diagramForce,
+                    name: '静摩擦力',
+                    vector: { x: willSlip ? 0 : -F_required, y: 0 },
+                    magnitude: willSlip ? 0 : F_required,
                     unit: 'N'
                 },
-                { name: '实际所需 F_需 = mω²r', vector: { x: F_required, y: 0 }, magnitude: F_required, unit: 'N' },
                 { name: '法向支持力 N = mg', vector: { x: 0, y: m * g }, magnitude: m * g, unit: 'N' },
                 { name: '重力 mg', vector: { x: 0, y: -m * g }, magnitude: m * g, unit: 'N' }
             ],
-            netForce: { x: willSlip ? diagramForce - F_required : 0, y: 0 }
+            netForce: { x: willSlip ? 0 : -F_required, y: 0 }
         };
 
         return {
@@ -425,7 +358,7 @@ export class CentrifugalModel extends PhysicsModelBase {
                 ]
             },
             errors: [],
-            warnings: willSlip ? [`物块做离心运动: t=${slipStartT > 0 ? slipStartT.toFixed(3) : '0'}s 起滑动`] : []
+            warnings: willSlip ? [`物块做离心运动: t=${tSlip}s 起滑动`] : []
         };
     }
 }

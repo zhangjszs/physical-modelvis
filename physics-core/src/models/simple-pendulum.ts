@@ -127,16 +127,21 @@ export class SimplePendulumModel extends PhysicsModelBase {
         let a = alpha(theta, omega);
         for (let i = 0; i <= sampleCount; i++) {
             const t = i * dt;
+            const sinTheta = Math.sin(theta);
+            const cosTheta = Math.cos(theta);
             // 位置 (屏幕坐标: θ=0 时摆球在 pivot 正下方, y 向下为正)
-            const x = pivot.x + L * Math.sin(theta);
-            const y = pivot.y + L * Math.cos(theta);
+            const x = pivot.x + L * sinTheta;
+            const y = pivot.y + L * cosTheta;
             // 速度: dx/dt = L·cosθ·ω, dy/dt = −L·sinθ·ω
-            const vx = L * omega * Math.cos(theta);
-            const vy = -L * omega * Math.sin(theta);
+            const vx = L * omega * cosTheta;
+            const vy = -L * omega * sinTheta;
             const speed = Math.abs(omega) * L;
+            // 采样加速度按当前 θ、ω 求值，与积分器保留的上一步角加速度分开。
+            const tangentialAcceleration = -g * sinTheta - damping * L * omega;
+            const inwardAcceleration = speed * Math.abs(omega);
 
             // 能量 (零点在最低点 θ=0: 物理高度 h = L − L·cosθ)
-            const h = L * (1 - Math.cos(theta));
+            const h = L * (1 - cosTheta);
             const KE = kineticEnergy(mass, speed);
             const PE = mass * g * h;
             const E = KE + PE;
@@ -146,7 +151,10 @@ export class SimplePendulumModel extends PhysicsModelBase {
                 t,
                 position: { x, y },
                 velocity: { x: vx, y: vy },
-                acceleration: { x: L * a * Math.cos(theta), y: -L * a * Math.sin(theta) },
+                acceleration: {
+                    x: tangentialAcceleration * cosTheta - inwardAcceleration * sinTheta,
+                    y: -tangentialAcceleration * sinTheta - inwardAcceleration * cosTheta
+                },
                 kineticEnergy: KE,
                 potentialEnergy: PE
             });

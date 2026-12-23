@@ -1,5 +1,7 @@
+import { useRef } from 'react';
 import { useCompositionStore, SOURCE_DEFAULTS, type SourceKind } from '../../store/compositionStore';
-import { CompositionStage } from './CompositionStage';
+import { CompositionStage, type CompositionStageControls } from './CompositionStage';
+import { sourcePosition } from './placement';
 import { CompositionOutliner } from './CompositionOutliner';
 import { NumberField } from '../common/NumberField';
 import { PanelSection } from '../common/PanelSection';
@@ -106,8 +108,21 @@ function UniformFieldZoneEditor(props: { id: string; source: UniformFieldZone })
     );
 }
 
-export function CompositionLab({ onExit }: { onExit: () => void }) {
+export function CompositionLab({
+    onExit,
+    onAssembleProjectile
+}: {
+    onExit: () => void;
+    onAssembleProjectile?: () => void;
+}) {
+    const stageControls = useRef<CompositionStageControls | null>(null);
     const sources = useCompositionStore(s => s.sources);
+    const placeSource = useCompositionStore(s => s.placeSource);
+    const canUndo = useCompositionStore(s => s.undoStack.length > 0);
+    const canRedo = useCompositionStore(s => s.redoStack.length > 0);
+    const undo = useCompositionStore(s => s.undo);
+    const redo = useCompositionStore(s => s.redo);
+    const placementNotice = useCompositionStore(s => s.placementNotice);
     const selectedId = useCompositionStore(s => s.selectedId);
     const particle = useCompositionStore(s => s.particle);
     const duration = useCompositionStore(s => s.duration);
@@ -135,9 +150,9 @@ export function CompositionLab({ onExit }: { onExit: () => void }) {
     return (
         <div className="classroom-scene composition-layout">
             <div className="composition-stage-wrap">
-                <CompositionStage />
+                <CompositionStage controlsRef={stageControls} />
                 <div className="composition-tip">
-                    点击选中 · 拖动布点 (0.05 m 吸附) · 左键空白处旋转 · 滚轮缩放 · 右键平移
+                    拖入器材 · Shift 拖动调高度 · Esc 取消 · 空白处旋转 · 滚轮缩放 · F 聚焦选中
                 </div>
             </div>
 
@@ -146,18 +161,54 @@ export function CompositionLab({ onExit }: { onExit: () => void }) {
                     <button className="btn btn-sm btn-block" onClick={onExit}>
                         ← 返回教材实验目录
                     </button>
+                    {onAssembleProjectile && (
+                        <button type="button" className="btn btn-sm btn-block" onClick={onAssembleProjectile}>
+                            装配平抛实验
+                        </button>
+                    )}
                     <div className="composition-palette-grid">
                         {PALETTE.map(item => (
                             <button
                                 key={item.kind}
                                 className="btn btn-sm"
-                                onClick={() => addSource(item.kind)}
+                                onPointerDown={event =>
+                                    stageControls.current?.startPalette(item.kind, event.nativeEvent)
+                                }
+                                onClick={event => {
+                                    if (event.detail > 0 && stageControls.current?.consumePaletteClick()) return;
+                                    addSource(item.kind);
+                                }}
                                 title={`添加${KIND_LABEL[item.kind]}`}
                             >
                                 {item.label}
                             </button>
                         ))}
                     </div>
+                    <div className="composition-history-actions">
+                        <button
+                            type="button"
+                            className="btn btn-sm"
+                            disabled={!canUndo}
+                            onClick={undo}
+                            title="Ctrl/Cmd+Z"
+                        >
+                            撤销
+                        </button>
+                        <button
+                            type="button"
+                            className="btn btn-sm"
+                            disabled={!canRedo}
+                            onClick={redo}
+                            title="Ctrl/Cmd+Shift+Z"
+                        >
+                            重做
+                        </button>
+                    </div>
+                    {placementNotice && (
+                        <p role="status" className="composition-desc">
+                            {placementNotice}
+                        </p>
+                    )}
                 </PanelSection>
 
                 <PanelSection title="📋 实验模板">
@@ -229,11 +280,12 @@ export function CompositionLab({ onExit }: { onExit: () => void }) {
                         ))}
                     </div>
                     <p className="composition-desc">
-                        场线由场源实时追踪, 拖拽器材时跟手刷新; 线上箭头指示 E/B 方向, 密度档位演示场线疏密。
+                        场线上箭头指示空间中 E/B
+                        的方向，不是粒子的运动方向。蓝色轨迹是粒子随时间的位置，拖动回放游标不会改变场线。
                     </p>
                 </PanelSection>
 
-                <CompositionOutliner />
+                <CompositionOutliner onFocus={id => stageControls.current?.focusSource(id)} />
 
                 <PanelSection title="选中器材检查器">
                     {!selected && <p className="composition-empty-hint">点击场景中的器材进行编辑</p>}
@@ -248,6 +300,13 @@ export function CompositionLab({ onExit }: { onExit: () => void }) {
                                     删除
                                 </button>
                             </p>
+                            <NumberField
+                                label="高度 z (m)"
+                                step={0.05}
+                                min={0}
+                                value={sourcePosition(selected.source).z}
+                                onChange={z => placeSource(selected.id, { ...sourcePosition(selected.source), z })}
+                            />
                             {EDITABLE_FIELDS[selected.source.kind].map(field => (
                                 <NumberField
                                     key={field.key}
@@ -285,7 +344,7 @@ export function CompositionLab({ onExit }: { onExit: () => void }) {
                     {!validationMessage && result && (
                         <p className="composition-status-ok">
                             {result.completed
-                                ? `✓ 轨迹求解完成 (${result.trajectory.length} 帧, ${result.stepCount} 步)`
+                                ? `✓ 批量求解完成，可回放样本（${result.trajectory.length} 帧，${result.stepCount} 步）`
                                 : '⚠ 数值发散, 轨迹提前终止'}
                         </p>
                     )}
@@ -299,7 +358,7 @@ export function CompositionLab({ onExit }: { onExit: () => void }) {
                     {sources.length === 0 && (
                         <p className="composition-empty-hint">
                             从上方器材面板添加场源 (默认 {Object.keys(SOURCE_DEFAULTS).length} 类: 点电荷 / 平板 / 导线
-                            / 线圈 / 条形磁铁 / 匀强磁场区), 引擎将按叠加原理实时合成电磁场并积分粒子轨迹。
+                            / 线圈 / 条形磁铁 / 匀强磁场区), 引擎按叠加原理计算电磁场，再批量积分粒子轨迹。
                         </p>
                     )}
                 </PanelSection>

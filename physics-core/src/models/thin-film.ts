@@ -40,8 +40,15 @@ export function computeThinFilmFresnel(
     thetaDeg: number
 ): {
     cosT: number;
-    r1Normal: number;
-    r2Normal: number;
+    r1s: number;
+    r2s: number;
+    r1p: number;
+    r2p: number;
+    Rs: number;
+    Rp: number;
+    polarizationPhaseDiffers: boolean;
+    sHalfWave: boolean;
+    pHalfWave: boolean;
     hasRelativeHalfWave: boolean;
     isSingleInterface: boolean;
     reflectance: number;
@@ -76,15 +83,27 @@ export function computeThinFilmFresnel(
     const rp = airyPolarizationReflectance(r1p, r2p, phiProp);
     const reflectance = Math.min(1, Math.max(0, 0.5 * (rs + rp)));
 
-    const r1Normal = (N_AIR - nFilm) / (N_AIR + nFilm);
-    const r2Normal = (nFilm - nSub) / (nFilm + nSub);
-    const isSingleInterface = Math.abs(r1Normal) < 1e-12 || Math.abs(r2Normal) < 1e-12;
-    const hasRelativeHalfWave = !isSingleInterface && r1Normal * r2Normal < 0;
+    const sProduct = r1s * r2s;
+    const pProduct = r1p * r2p;
+    const sInterferes = Math.abs(sProduct) > 1e-12;
+    const pInterferes = Math.abs(pProduct) > 1e-12;
+    const sHalfWave = sInterferes && sProduct < 0;
+    const pHalfWave = pInterferes && pProduct < 0;
+    const isSingleInterface = !sInterferes && !pInterferes;
+    const polarizationPhaseDiffers = sInterferes && pInterferes && sHalfWave !== pHalfWave;
+    const hasRelativeHalfWave = !polarizationPhaseDiffers && (sHalfWave || pHalfWave);
 
     return {
         cosT: cos1,
-        r1Normal,
-        r2Normal,
+        r1s,
+        r2s,
+        r1p,
+        r2p,
+        Rs: rs,
+        Rp: rp,
+        polarizationPhaseDiffers,
+        sHalfWave,
+        pHalfWave,
         hasRelativeHalfWave,
         isSingleInterface,
         reflectance
@@ -139,20 +158,31 @@ export class ThinFilmModel extends PhysicsModelBase {
         const fresnel = computeThinFilmFresnel(d, n, nSub, lambda, thetaDeg);
         const {
             cosT,
-            r1Normal: r1,
-            r2Normal: r2,
+            r1s: r1,
+            r2s: r2,
+            r1p,
+            r2p,
+            Rs,
+            Rp,
+            polarizationPhaseDiffers,
+            sHalfWave,
+            pHalfWave,
             hasRelativeHalfWave,
             isSingleInterface,
             reflectance: Rnorm
         } = fresnel;
         const relativePhaseShiftRad = hasRelativeHalfWave ? Math.PI : 0;
+        const sPhaseShiftRad = sHalfWave ? Math.PI : 0;
+        const pPhaseShiftRad = pHalfWave ? Math.PI : 0;
 
         // 等效光程差 (仅当两界面存在相对半波损失时加 λ/2)
         const delta = 2 * n * d * cosT + (hasRelativeHalfWave ? lambda / 2 : 0);
         const m = delta / lambda;
+        const deltaSymbol = polarizationPhaseDiffers ? 'Δ_prop' : 'Δ';
+        const pathText = `${deltaSymbol}=${delta.toFixed(1)}nm${polarizationPhaseDiffers ? '' : `, m=${m.toFixed(2)}`}`;
         const frac = ((m % 1) + 1) % 1;
-        const isConstructive = !isSingleInterface && Math.min(frac, 1 - frac) < 0.05;
-        const isDestructive = !isSingleInterface && Math.abs(frac - 0.5) < 0.05;
+        const isConstructive = !isSingleInterface && !polarizationPhaseDiffers && Math.min(frac, 1 - frac) < 0.05;
+        const isDestructive = !isSingleInterface && !polarizationPhaseDiffers && Math.abs(frac - 0.5) < 0.05;
 
         // 膜厚扫描 (改变 d 看真实 Airy 反射率变化)
         const thicknessScan: ChartSeries = {
@@ -162,7 +192,9 @@ export class ThinFilmModel extends PhysicsModelBase {
             yUnit: '',
             points: []
         };
-        for (let di = 50; di <= 1500; di += 2) {
+        const scanStart = Math.min(50, Math.floor(Math.max(0, d - 150)));
+        const scanEnd = Math.max(1500, Math.ceil(d + 150));
+        for (let di = scanStart; di <= scanEnd + 1; di += 2) {
             const Ri = computeThinFilmFresnel(di, n, nSub, lambda, thetaDeg).reflectance;
             thicknessScan.points.push({ x: di, y: parseFloat(Ri.toFixed(4)) });
         }
@@ -194,16 +226,20 @@ export class ThinFilmModel extends PhysicsModelBase {
 
         const verdictText = isSingleInterface
             ? '退化为单界面反射 (无双光束薄膜干涉)'
-            : isConstructive
-              ? '相长干涉 (反射增强)'
-              : isDestructive
-                ? '相消干涉 (反射减弱)'
-                : '介于相长与相消之间';
+            : polarizationPhaseDiffers
+              ? 's/p 相长条件不同，反射率取两者平均'
+              : isConstructive
+                ? '相长干涉 (反射增强)'
+                : isDestructive
+                  ? '相消干涉 (反射减弱)'
+                  : '介于相长与相消之间';
         const halfWaveText = isSingleInterface
             ? '单界面反射 (至少一界面折射率相等，r=0)'
-            : hasRelativeHalfWave
-              ? `存在相对半波损失 +λ/2 (r₁=${r1.toFixed(3)}, r₂=${r2.toFixed(3)}, r₁·r₂ < 0)`
-              : `无相对半波损失 (r₁=${r1.toFixed(3)}, r₂=${r2.toFixed(3)}, r₁·r₂ > 0，两界面反射相变相同)`;
+            : polarizationPhaseDiffers
+              ? `s 偏振相对相位 ${sHalfWave ? 'π' : '0'}，p 偏振相对相位 ${pHalfWave ? 'π' : '0'}`
+              : hasRelativeHalfWave
+                ? `存在相对半波损失 +λ/2 (r₁=${r1.toFixed(3)}, r₂=${r2.toFixed(3)}, r₁·r₂ < 0)`
+                : `无相对半波损失 (r₁=${r1.toFixed(3)}, r₂=${r2.toFixed(3)}, r₁·r₂ > 0，两界面反射相变相同)`;
 
         const keyframes: Keyframe[] = [
             {
@@ -218,7 +254,7 @@ export class ThinFilmModel extends PhysicsModelBase {
                 t: 0,
                 position: { x: 0, y: 0 },
                 velocity: { x: 0, y: 0 },
-                description: `Δ=${delta.toFixed(1)}nm, m=${m.toFixed(3)}, ${halfWaveText} → ${verdictText}`
+                description: `${pathText}, ${halfWaveText} → ${verdictText}`
             },
             {
                 label: '反射率 R',
@@ -229,14 +265,18 @@ export class ThinFilmModel extends PhysicsModelBase {
             }
         ];
 
-        const deltaFormula = hasRelativeHalfWave ? 'Δ = 2·n·d·cosθ_t + λ/2' : 'Δ = 2·n·d·cosθ_t (无相对半波损失)';
+        const deltaFormula = polarizationPhaseDiffers
+            ? 'Δ_prop = 2·n·d·cosθ_t，另按 s/p 分别计入反射相位'
+            : hasRelativeHalfWave
+              ? 'Δ = 2·n·d·cosθ_t + λ/2'
+              : 'Δ = 2·n·d·cosθ_t';
 
         const steps: ExplanationStep[] = [
             {
                 order: 1,
                 description: '两界面 Fresnel 反射系数与相对半波损失判定',
-                formula: 'r₁ = (1−n)/(1+n),  r₂ = (n−n_s)/(n+n_s),  相对半波损失 ⇔ r₁·r₂ < 0',
-                calculation: `r₁=${r1.toFixed(4)}, r₂=${r2.toFixed(4)} → ${halfWaveText}`
+                formula: '分别以 Fresnel r₁s·r₂s 与 r₁p·r₂p 的符号判断各偏振反射相位',
+                calculation: `s: r₁=${r1.toFixed(4)}, r₂=${r2.toFixed(4)}；p: r₁=${r1p.toFixed(4)}, r₂=${r2p.toFixed(4)}。 ${halfWaveText}`
             },
             {
                 order: 2,
@@ -244,19 +284,19 @@ export class ThinFilmModel extends PhysicsModelBase {
                 formula: deltaFormula,
                 calculation: hasRelativeHalfWave
                     ? `Δ = 2×${n}×${d}×${cosT.toFixed(3)} + ${lambda}/2 = ${delta.toFixed(1)} nm`
-                    : `Δ = 2×${n}×${d}×${cosT.toFixed(3)} = ${delta.toFixed(1)} nm`
+                    : `${deltaSymbol} = 2×${n}×${d}×${cosT.toFixed(3)} = ${delta.toFixed(1)} nm`
             },
             {
                 order: 3,
                 description: '干涉判定',
-                formula: 'Δ = mλ (相长明纹);  Δ = (m+½)λ (相消暗纹)',
+                formula: '各偏振计入自身反射相位后，Δ = mλ (相长明纹)，Δ = (m+½)λ (相消暗纹)',
                 result: verdictText
             },
             {
                 order: 4,
                 description: 'Airy 复振幅反射率 (s/p 非偏振平均)',
                 formula: 'R_pol = (r₁² + r₂² + 2r₁r₂cosφ) / (1 + r₁²r₂² + 2r₁r₂cosφ),  R = ½(R_s + R_p)',
-                calculation: `R = ${(Rnorm * 100).toFixed(2)}%`,
+                calculation: `R = ${(Rnorm * 100).toFixed(2)}% (s: ${(Rs * 100).toFixed(2)}%, p: ${(Rp * 100).toFixed(2)}%)`,
                 result: Rnorm < 0.05 ? '接近增透' : Rnorm > 0.5 ? '增反效果' : '普通薄膜反射'
             }
         ];
@@ -284,12 +324,22 @@ export class ThinFilmModel extends PhysicsModelBase {
                     m,
                     Rnorm,
                     cosT,
+                    thetaDeg,
                     r1,
                     r2,
-                    relativePhaseShiftRad
+                    r1s: r1,
+                    r2s: r2,
+                    r1p,
+                    r2p,
+                    Rs,
+                    Rp,
+                    ...(polarizationPhaseDiffers ? { sPhaseShiftRad, pPhaseShiftRad } : { relativePhaseShiftRad })
                 },
                 flags: {
                     hasRelativeHalfWave,
+                    sHalfWave,
+                    pHalfWave,
+                    polarizationPhaseDiffers,
                     isSingleInterface,
                     isConstructive,
                     isDestructive,
@@ -299,12 +349,12 @@ export class ThinFilmModel extends PhysicsModelBase {
                 rangeCheck: { withinRange: warnings.length === 0, warnings }
             },
             explanation: {
-                summary: `薄膜干涉 (1→${n}→${nSub}): d=${d}nm, λ=${lambda}nm; ${hasRelativeHalfWave ? '有' : '无'}相对半波损失, Δ=${delta.toFixed(1)}nm, m=${m.toFixed(2)}, R=${(Rnorm * 100).toFixed(2)}% (${verdictText})`,
+                summary: `薄膜干涉 (1→${n}→${nSub}): d=${d}nm, λ=${lambda}nm; ${halfWaveText}, ${pathText}, R=${(Rnorm * 100).toFixed(2)}% (${verdictText})`,
                 steps,
                 formulas: [
                     {
                         name: '两界面 Fresnel 反射系数',
-                        formula: 'r₁ = (1−n)/(1+n),  r₂ = (n−n_s)/(n+n_s)',
+                        formula: 'r_s = (nᵢ cosθᵢ − nₜ cosθₜ)/(nᵢ cosθᵢ + nₜ cosθₜ)',
                         variables: {
                             n: { value: n, unit: '' },
                             n_s: { value: nSub, unit: '' },
@@ -326,8 +376,9 @@ export class ThinFilmModel extends PhysicsModelBase {
                         name: 'Airy 复振幅反射率',
                         formula: 'R = ½(R_s + R_p),  R_pol = (r₁² + r₂² + 2r₁r₂cosφ)/(1 + r₁²r₂² + 2r₁r₂cosφ)',
                         variables: {
-                            R: { value: parseFloat(Rnorm.toFixed(4)), unit: '' },
-                            phi_rel: { value: parseFloat(relativePhaseShiftRad.toFixed(4)), unit: 'rad' }
+                            R: { value: Rnorm, unit: '' },
+                            Rs: { value: Rs, unit: '' },
+                            Rp: { value: Rp, unit: '' }
                         }
                     }
                 ]

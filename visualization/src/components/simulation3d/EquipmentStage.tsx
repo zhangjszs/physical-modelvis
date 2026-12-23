@@ -1,3 +1,9 @@
+import { createAnimationClock } from '../../scientific/animationClock';
+import { TRACE_LEGEND, traceSegments } from '../../scientific/traceEvidence';
+import { createStageTraceEvidence } from './stageTraceEvidence';
+import { type OverlayPlacement } from '../../scientific/overlayLayout';
+import { WorldAnchorOverlay, updateWorldAnchorOverlay, type WorldAnchor } from './worldAnchorOverlay';
+import { QUANTITY_SEMANTICS, quantityCssColor, quantityLegend } from '../../scientific/quantitySemantics';
 /**
  * EquipmentStage — 通用 3D 实验舞台
  *
@@ -11,13 +17,35 @@
  *   - getVisualPosition(pos, params) → 物理坐标 → 3D 坐标
  *   - getOrigin(params)             → 轨迹起点（发射口 / 释放点）
  */
-import { useEffect, useRef, useState } from 'react';
-import { computeAutoFraming } from './autoFraming';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import {
+    PENDULUM_VELOCITY_MAX_PX,
+    PENDULUM_VELOCITY_PX_PER_MPS,
+    pendulumStagePoint,
+    pendulumVelocityArrow
+} from './pendulumStageProjection';
+import { measurePendulumPeriod } from '../../rendering/pendulumMetrics';
+import { PhotoelectricDiscover, type PhotoelectricPart } from './PhotoelectricDiscover';
+import {
+    AUTO_FRAMING_MAX_POLAR_ANGLE,
+    collectFramingBounds,
+    computeAutoFraming,
+    type AutoFraming,
+    type ViewPreset
+} from './autoFraming';
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { useSimulationStore } from '../../store/simulationStore';
-import { findFrameIndex, getPlaybackDuration, interpolateFrame } from '../../utils/frameUtils';
+import {
+    ownsManagedPlayback,
+    ownsPendulumPlayback,
+    readPendulumFrame,
+    readCollisionFrame,
+    readProjectileFrame,
+    useSimulationStore
+} from '../../store/simulationStore';
+import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
 import { resolveStage3DBackground } from '../../utils/themeTokens';
 import {
     createEnvironment,
@@ -38,6 +66,8 @@ export interface SceneRig {
     worldScale?: number;
     /** 球的半径，默认 0.22 */
     ballRadius?: number;
+    /** W14 可选：此 Rig 的轨迹坐标可用于 Trail、Path、Strobe。 */
+    scientificTrace?: boolean;
     /** 是否把球体夹高到地面以上（仅抛体/落体/斜面等有地面实验开启，默认 false） */
     clampToGround?: boolean;
     /**
@@ -52,6 +82,8 @@ export interface SceneRig {
      * 每帧推进 rig 自己的演示时钟并渲染。普通运动场景不要开启。
      */
     autoAnimate?: boolean;
+    /** 展示动画有独立时钟；Rig 的 time 仍是物理游标。 */
+    separateAnimationClock?: boolean;
     /**
      * rig 自己绘制运动质点（可选）。
      *
@@ -90,16 +122,24 @@ export interface SceneRig {
     ): THREE.Vector3;
     /** 轨迹起点在 3D 空间的位置（发射口 / 释放点） */
     getOrigin(params: Record<string, number>, result?: SimulationResult | null): THREE.Vector3;
+    /** 可选教学锚点；实物位置由器材 Rig 提供，屏幕标签由舞台布局。 */
+    getOverlayAnchors?(handles: unknown, params: Record<string, number>): readonly WorldAnchor[];
     /** 动画每帧回调 (用于悬绳、弹簧等器材部件实时连接到小球当前位置) */
     onAnimate?(
         handles: unknown,
         ctx: {
             time: number;
+            displayAnimation?: ReturnType<ReturnType<typeof createAnimationClock>['tick']>;
+            physicsPlaying?: boolean;
             ballPos: THREE.Vector3;
             params: Record<string, number>;
             result?: SimulationResult | null;
             /** 引擎当前帧速度 (物理 m/s) —— 速度矢量方向走单一真源 */
             velocity?: { x: number; y: number };
+            recordedSource?: boolean;
+            screenReadout?: boolean;
+            photoelectricPart?: PhotoelectricPart | null;
+            observationMissing?: boolean;
         }
     ): void;
     /**
@@ -129,6 +169,7 @@ interface EquipmentStageProps {
     cameraTarget?: [number, number, number];
     /** 舞台说明文字 */
     caption?: (params: Record<string, number>) => string;
+    readoutDock?: HTMLElement | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -136,7 +177,7 @@ interface EquipmentStageProps {
 // ---------------------------------------------------------------------------
 
 /** 视角预设: 3D透视 / 立面正视(X-Y) / 垂直俯视 / 纵深视角 */
-export type ViewPreset = 'default' | 'side' | 'top' | 'front';
+export type { ViewPreset } from './autoFraming';
 
 const VIEW_PRESET_LABEL: Record<ViewPreset, string> = {
     default: '3D透视',
@@ -170,16 +211,34 @@ const BALL_COLORS = [0x2563eb, 0xdc2626, 0x16a34a] as const;
 // 组件
 // ---------------------------------------------------------------------------
 
-export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, caption }: EquipmentStageProps) {
+export function EquipmentStage({
+    rig,
+    renderer,
+    cameraPosition,
+    cameraTarget,
+    caption,
+    readoutDock
+}: EquipmentStageProps) {
+    const worldAnchorRef = useRef<HTMLDivElement>(null);
+    const traceRef = useRef<ReturnType<typeof createStageTraceEvidence> | null>(null);
+    const previousAnchors = useRef<OverlayPlacement[]>([]);
+    const overlayRef = useRef<HTMLDivElement>(null);
+    const readoutRef = useRef<HTMLDivElement>(null);
+    const anchorRef = useRef<SVGCircleElement>(null);
+    const velocityArrowRef = useRef<SVGPathElement>(null);
+    const angleReadoutRef = useRef<HTMLSpanElement>(null);
+    const speedReadoutRef = useRef<HTMLSpanElement>(null);
+    const overlaySize = useRef({ width: 0, height: 0 });
     const handlesRef = useRef<StageHandles | null>(null);
     const lastTimeRef = useRef(0);
     /** autoAnimate rig 的演示时钟（与仿真时间轴解耦） */
     const demoTimeRef = useRef(0);
+    const displayClock = useMemo(createAnimationClock, []);
 
     // 用 ref 保存 rAF 循环需要读取的最新值，避免 effect 依赖 currentTime 导致每帧重建循环
     const currentTimeRef = useRef(0);
     const parametersRef = useRef<Record<string, number>>({});
-    const visibleLayersRef = useRef<{ trajectory: boolean; axes: boolean }>({ trajectory: true, axes: true });
+    const visibleLayersRef = useRef({ trajectory: true, axes: true, velocityVector: true });
     const initialViewRef = useRef<{
         pos: [number, number, number];
         target: [number, number, number];
@@ -187,15 +246,49 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     } | null>(null);
 
     const [viewPreset, setViewPreset] = useState<ViewPreset>('default');
+    const presetRef = useRef<ViewPreset>('default');
+    const manualCameraRef = useRef(false);
+    const autoBoundsRef = useRef<THREE.Box3 | null>(null);
+    const [photoelectricPart, setPhotoelectricPart] = useState<PhotoelectricPart | null>(null);
+    const photoelectricPartRef = useRef<PhotoelectricPart | null>(null);
 
     // 按需渲染脏标记 (#79)：暂停期间只有交互(controls change)或 store 状态变化才补一帧,
     // 初始为 true 保证挂载后首帧一定渲染
     const dirtyRef = useRef(true);
+    // A responsive move remounts the same panel; refresh its text even if paused.
+    useEffect(() => {
+        dirtyRef.current = true;
+    }, [readoutDock]);
+    const selectPhotoelectricPart = (part: PhotoelectricPart | null) => {
+        photoelectricPartRef.current = part;
+        setPhotoelectricPart(part);
+        dirtyRef.current = true;
+    };
 
     const playbackSpeed = useSimulationStore(s => s.playbackSpeed);
-    const parameters = useSimulationStore(s => s.parameters);
+    const requestedParameters = useSimulationStore(s => s.parameters);
     const visibleLayers = useSimulationStore(s => s.visibleLayers);
     const simulationResult = useSimulationStore(s => s.simulationResult);
+    const recording = useSimulationStore(s => s.recordedPendulum);
+    const sceneId = useSimulationStore(s => s.currentScene);
+    const showProjectileVelocity = sceneId === 'projectile';
+    const useScientificTrace = rig.scientificTrace === true;
+    const showPendulumReadout = ownsPendulumPlayback(simulationResult);
+    // 只读 UI 和器材用已经发布的摆长；参数滑块防抖期间不能混用新摆长与旧摆球。
+    const pendulumLength = useMemo(() => {
+        const start = showPendulumReadout ? simulationResult?.trajectories[0]?.[0]?.position : null;
+        const length = start ? Math.hypot(start.x, start.y) : NaN;
+        return Number.isFinite(length) && length > 0 ? length : null;
+    }, [showPendulumReadout, simulationResult]);
+    const parameters = useMemo(
+        () => (pendulumLength === null ? requestedParameters : { ...requestedParameters, length: pendulumLength }),
+        [pendulumLength, requestedParameters]
+    );
+    const pendulumPeriod = useMemo(
+        () => (showPendulumReadout && !recording ? measurePendulumPeriod(simulationResult?.trajectories[0]) : null),
+        [showPendulumReadout, recording, simulationResult]
+    );
+
     const isPlaying = useSimulationStore(s => s.isPlaying);
     const theme = useSimulationStore(s => s.theme);
     // action / stable selectors 返回稳定引用, 不会触发重渲染
@@ -219,7 +312,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         if (!handles) return;
         const bgColor = resolveStage3DBackground(theme);
         handles.scene.background = new THREE.Color(bgColor);
-        handles.scene.fog = new THREE.Fog(bgColor, 24, 72);
+        if (handles.scene.fog instanceof THREE.Fog) handles.scene.fog.color.setHex(bgColor);
     }, [theme]);
 
     // 每次 render 把最新值写进 ref，rAF 循环只读 ref
@@ -230,12 +323,65 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     /** rig 自绘质点 → 舞台不生成默认球/轨迹线/残影/投影 */
     const ownsParticles = Boolean(rig.ownParticles);
 
+    function applyView(preset: ViewPreset, fitted?: AutoFraming) {
+        const handles = handlesRef.current;
+        const init = initialViewRef.current;
+        if (!handles || !init) return;
+        const { camera, controls } = handles;
+        const [x, y, z] = fitted?.target ?? init.target;
+        const dist = init.dist;
+        // 先消耗尚未结束的惯性，不能把旧拖动增量带进新预设。
+        const damping = controls.enableDamping;
+        controls.enableDamping = false;
+        controls.update();
+        controls.target.set(x, y, z);
+        if (fitted) camera.position.set(...fitted.position);
+        else if (preset === 'default') camera.position.set(...init.pos);
+        else if (preset === 'side') camera.position.set(x, y, z + dist * 1.15);
+        else if (preset === 'top') camera.position.set(x, y + dist * 1.25, z + 0.001);
+        else camera.position.set(x + dist * 1.1, y + 0.4, z);
+        controls.update();
+        controls.enableDamping = damping;
+        manualCameraRef.current = false;
+        dirtyRef.current = true;
+    }
+
+    function refitCamera() {
+        const handles = handlesRef.current;
+        const bounds = autoBoundsRef.current;
+        if (!handles || !bounds) return;
+        const { camera, controls, scene } = handles;
+        const options = { bounds, aspect: camera.aspect, fovDeg: camera.fov, near: camera.near };
+        const defaultFit = computeAutoFraming([], options);
+        if (!defaultFit) return;
+        // 不把当前教学预设当成无有效包围盒时的默认回退视角。
+        initialViewRef.current = { pos: defaultFit.position, target: defaultFit.target, dist: defaultFit.distance };
+        if (manualCameraRef.current) return;
+
+        const preset = presetRef.current;
+        const auto = preset === 'default' ? defaultFit : computeAutoFraming([], { ...options, preset });
+        if (!auto) return;
+        // OrbitControls 原上限 80 会把窄屏/大纵深下求出的适配距离夹回视锥内。
+        controls.maxDistance = Math.max(80, auto.distance * 1.25);
+        const radius = bounds.getSize(new THREE.Vector3()).length() / 2;
+        camera.far = Math.max(auto.far, controls.maxDistance + radius + 1);
+        camera.updateProjectionMatrix();
+        if (scene.fog instanceof THREE.Fog) {
+            // 远景剪裁修正后，避免超过旧雾墙的主体仍然不可见。
+            scene.fog.near = Math.max(24, auto.distance + radius);
+            scene.fog.far = Math.max(72, scene.fog.near + 48);
+        }
+        applyView(preset, auto);
+    }
+
     // —— 1. 初始化：构建环境 + 器材 + 运动证据 ——
     // renderer 由 StageRenderer 注入 (#81)：跨场景复用, 本组件只重建 Scene/Camera/Controls,
     // 卸载时绝不 dispose renderer / forceContextLoss —— 那是每切场景重建上下文的旧病根
     useEffect(() => {
         const canvas = renderer.domElement;
         if (!canvas) return;
+        manualCameraRef.current = false;
+        autoBoundsRef.current = null;
 
         const bgColor = resolveStage3DBackground(theme);
         const scene = new THREE.Scene();
@@ -256,13 +402,24 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         controls.maxDistance = 80;
         controls.zoomSpeed = 1.2;
         controls.panSpeed = 1.0;
-        controls.maxPolarAngle = Math.PI * 0.49;
+        controls.maxPolarAngle = AUTO_FRAMING_MAX_POLAR_ANGLE;
         controls.update();
         // 相机一动 (拖拽/滚轮/阻尼滑行/视角预设/缩放按钮) 就标记需要补帧 —— 暂停时的按需渲染依据
+        let interacting = false;
+        const beginInteraction = () => {
+            interacting = true;
+        };
+        const endInteraction = () => {
+            interacting = false;
+        };
         const markDirty = () => {
+            if (interacting) manualCameraRef.current = true;
             dirtyRef.current = true;
         };
+        controls.addEventListener('start', beginInteraction);
+        controls.addEventListener('end', endInteraction);
         controls.addEventListener('change', markDirty);
+        if (rig.getOverlayAnchors) window.addEventListener('scroll', markDirty, true);
         initialViewRef.current = { pos: defaultCamPos, target: defaultTarget, dist: initialFraming?.distance ?? 9.0 };
 
         createEnvironment(scene);
@@ -332,8 +489,13 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             // 尺寸调整由 StageRenderer 负责 (renderer.setSize)；这里只同步相机纵横比
             const w = Math.max(1, Math.floor(canvas.clientWidth));
             const h = Math.max(1, Math.floor(canvas.clientHeight));
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
+            overlaySize.current = { width: w, height: h };
+            const aspect = w / h;
+            if (camera.aspect !== aspect) {
+                camera.aspect = aspect;
+                camera.updateProjectionMatrix();
+                refitCamera();
+            }
             // #111 症状 B：setSize 无条件重置 canvas bitmap（清 buffer），暂停态 dirty
             // 已消耗时画面空白且永不补帧。canvas 样式 100% 跟随舞台，任何触发布局变化
             // 的 setSize 都会同时触发本回调 → 置脏，下一 tick 补一帧（仍保持 #79 按需语义，
@@ -346,7 +508,10 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
 
         return () => {
             ro.disconnect();
+            controls.removeEventListener('start', beginInteraction);
+            controls.removeEventListener('end', endInteraction);
             controls.removeEventListener('change', markDirty);
+            if (rig.getOverlayAnchors) window.removeEventListener('scroll', markDirty, true);
             controls.dispose();
             disposeObject(scene);
             handlesRef.current = null;
@@ -362,54 +527,38 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         } catch (err) {
             console.error('[EquipmentStage] updateEquipment failed:', err);
         }
-        // 自定义取景：几何随参数（轨道半径 / 圆周半径）变化时重新取景，
-        // 保证完整轨道始终在视口内居中；普通 rig 不提供 framing，行为不变
+        // 自定义 Rig 始终提供默认视角；改参不会夺回用户已调整的镜头。
         const framing = rig.framing?.(parameters, simulationResult);
         if (framing) {
-            handles.camera.position.set(...framing.position);
-            handles.controls.target.set(...framing.target);
-            handles.controls.update();
             initialViewRef.current = {
                 pos: framing.position,
                 target: framing.target,
                 dist: framing.distance ?? 9.0
             };
-            dirtyRef.current = true;
+            if (!manualCameraRef.current) applyView(presetRef.current);
         }
     }, [parameters, simulationResult, rig]);
 
-    // —— 2.5 视角预设：切换相机位置 ——
-    useEffect(() => {
-        const handles = handlesRef.current;
-        const init = initialViewRef.current;
-        if (!handles || !init) return;
-        const { camera, controls } = handles;
-        const target = init.target;
-        const dist = init.dist;
-
-        if (viewPreset === 'default') {
-            camera.position.set(...init.pos);
-            controls.target.set(...init.target);
-        } else if (viewPreset === 'side') {
-            // 立面正视 (X-Y 平面): 从 +Z 看向 -Z，左为发射点，右为落地垫
-            camera.position.set(target[0], target[1], dist * 1.15);
-            controls.target.set(...target);
-        } else if (viewPreset === 'top') {
-            // 垂直俯视: 从上方直视跑道
-            camera.position.set(target[0], target[1] + dist * 1.25, 0.001);
-            controls.target.set(...target);
-        } else if (viewPreset === 'front') {
-            // 纵深视角: 沿 +X 轴看向发射口
-            camera.position.set(target[0] + dist * 1.1, target[1] + 0.4, 0);
-            controls.target.set(...target);
-        }
-        controls.update();
-    }, [viewPreset]);
+    function selectViewPreset(preset: ViewPreset) {
+        presetRef.current = preset;
+        manualCameraRef.current = false;
+        setViewPreset(preset);
+        if (autoBoundsRef.current) refitCamera();
+        else applyView(preset);
+    }
 
     // —— 3. 仿真结果变化：同步多体球/轨迹线数量 + 重建轨迹线 + 残影 ——
     useEffect(() => {
         const handles = handlesRef.current;
-        if (!handles || !simulationResult) return;
+        if (!handles) return;
+        autoBoundsRef.current = null;
+        if (!simulationResult) {
+            if (!rig.framing && !ownsParticles) {
+                autoBoundsRef.current = collectFramingBounds([], handles.equipmentGroup, ballRadius);
+                refitCamera();
+            }
+            return;
+        }
         // rig 自绘质点 → 舞台不生成默认球/轨迹线 (也不做自动取景, 由 rig.framing 接管)
         if (ownsParticles) return;
         const trajCount = simulationResult.trajectories.length;
@@ -448,7 +597,8 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             const points = simulationResult.trajectories[i] ?? [];
             let visualPoints: THREE.Vector3[];
             try {
-                visualPoints = points.map(p => rig.getVisualPosition(p.position, parameters, simulationResult));
+                // 部分 Rig 复用一个 scratch Vector3，必须在下一次调用前保存独立坐标。
+                visualPoints = points.map(p => rig.getVisualPosition(p.position, parameters, simulationResult).clone());
             } catch (err) {
                 console.error('[EquipmentStage] getVisualPosition failed:', err);
                 return;
@@ -462,19 +612,15 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             visualPointsList.push(visualPoints);
         }
 
-        // 残影覆盖主轨迹 & 动态全景居中（显式 framing 的场景以 rig 给出的取景为准）
-        // #165: 原先只把包围盒写进「默认视角预设」，相机从不实时跟随 —— 参数一变（射程/位移/
-        // 高度大幅增大）主体就飞出画面。现在移动轨迹实时重取景；静态/退化轨迹不接管。
         const mainVisual = visualPointsList[0] ?? [];
-        if (mainVisual.length > 0 && !rig.framing) {
-            const auto = computeAutoFraming(mainVisual);
-            if (auto) {
-                handles.camera.position.set(...auto.position);
-                handles.controls.target.set(...auto.target);
-                handles.controls.update();
-                initialViewRef.current = { pos: auto.position, target: auto.target, dist: auto.distance };
-                dirtyRef.current = true;
-            }
+        if (!rig.framing) {
+            autoBoundsRef.current = collectFramingBounds(
+                visualPointsList,
+                handles.equipmentGroup,
+                ballRadius,
+                rig.clampToGround
+            );
+            refitCamera();
         }
 
         handles.ghostBalls.forEach((ghost, i) => {
@@ -491,11 +637,46 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
         });
     }, [simulationResult, parameters, visibleLayers.trajectory, rig, ballRadius, ownsParticles]);
 
+    useEffect(() => {
+        const handles = handlesRef.current;
+        if (!handles || !useScientificTrace || !simulationResult || !visibleLayers.trajectory) return;
+        const samples = recording?.trailPairs ?? simulationResult.trajectories[0];
+        if (!samples?.length) return;
+        const segments = traceSegments(samples, Boolean(recording));
+        if (!segments.length) return;
+        let evidence: ReturnType<typeof createStageTraceEvidence>;
+        try {
+            evidence = createStageTraceEvidence(segments, sample =>
+                rig.getVisualPosition(sample.position, parameters, simulationResult).clone()
+            );
+        } catch (error) {
+            console.error('[EquipmentStage] scientific trace mapping failed:', error);
+            return;
+        }
+        evidence.seek(currentTimeRef.current);
+        traceRef.current = evidence;
+        handles.scene.add(evidence.group);
+        dirtyRef.current = true;
+        return () => {
+            handles.scene.remove(evidence.group);
+            if (handlesRef.current === handles) disposeObject(evidence.group);
+            traceRef.current = null;
+            dirtyRef.current = true;
+        };
+    }, [useScientificTrace, simulationResult, recording, parameters, visibleLayers.trajectory, rig]);
+
     // —— 4. 动画循环：时间推进 + 球体位置 + 渲染 ——
     // 依赖保持稳定：只在这几个真正会“换场景/换仿真”时重建循环；
     // 播放过程中 currentTime 每帧变化，通过 ref 读取，不触发 effect 重建。
     useEffect(() => {
         let running = true;
+        const reduceMotion =
+            typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+        const viewProbe = new THREE.Vector3();
+        const bobNdc = new THREE.Vector3();
+        const tipWorld = new THREE.Vector3();
+        const tipDirection = new THREE.Vector3();
+        const worldProbe = new THREE.Vector3();
         const tick = (timestamp: number) => {
             if (!running) return;
             const handles = handlesRef.current;
@@ -504,7 +685,10 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             lastTimeRef.current = timestamp;
 
             // 从 ref 读取最新值（避免 effect 依赖 currentTime）
-            const now = currentTimeRef.current;
+            const activePendulum = ownsPendulumPlayback(simulationResult);
+            const managed = ownsManagedPlayback(simulationResult);
+            const now = managed ? useSimulationStore.getState().currentTime : currentTimeRef.current;
+            const recorded = activePendulum ? useSimulationStore.getState().recordedPendulum : null;
             const params = parametersRef.current;
             const layers = visibleLayersRef.current;
             const autoAnimate = Boolean(rig.autoAnimate);
@@ -515,7 +699,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                 demoTimeRef.current = isPlaying ? now : demoTimeRef.current + delta;
             }
 
-            if (simulationResult && isPlaying) {
+            if (simulationResult && isPlaying && !managed) {
                 const total = getPlaybackDuration(simulationResult.trajectories);
                 const next = now + delta * playbackSpeed;
                 if (next >= total) {
@@ -532,22 +716,32 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                 handles.controls.update();
                 if (animating || dirtyRef.current) {
                     dirtyRef.current = false;
-                    const idx = findFrameIndex(simulationResult.trajectories, now);
                     // 逐物体更新球位置 (多体场景: 每轨迹一个球)
                     // rig 自绘质点的场景 (ownParticles): 舞台不生成/更新默认球, 由 rig 自己消费引擎结果
                     let primaryBallPos: THREE.Vector3 | null = null;
                     let primaryVelocity: { x: number; y: number } | undefined;
                     if (!ownsParticles) {
+                        const pendulum = activePendulum ? readPendulumFrame(simulationResult, now) : null;
                         for (let i = 0; i < handles.balls.length; i++) {
-                            const points = simulationResult.trajectories[i] ?? [];
-                            if (points.length === 0) continue;
-                            const p0 = points[idx];
-                            const p1 = points[Math.min(idx + 1, points.length - 1)];
-                            if (!p0 || !p1) continue;
-                            const frame = interpolateFrame(p0, p1, now);
+                            const channels = i === 0 ? pendulum?.channels : undefined;
+                            const ball = handles.balls[i];
+                            if (!ball) continue;
+                            // 现有 rig 接受引擎 y 向下坐标；Provider 在装配边界转回，不再从原轨道重取。
+                            const pos = channels?.position;
+                            const vel = channels?.velocity;
+                            const sample =
+                                readCollisionFrame(simulationResult, now)?.[i] ??
+                                (i === 0 ? readProjectileFrame(simulationResult, now)?.sample : undefined);
+                            const legacy = channels || recorded ? null : (sample ?? getFrame(simulationResult, now, i));
+                            const position =
+                                pos?.kind === 'value' ? { x: pos.value.x, y: -pos.value.y } : legacy?.position;
+                            const velocity =
+                                vel?.kind === 'value' ? { x: vel.value.x, y: -vel.value.y } : legacy?.velocity;
+                            if (channels || recorded) ball.visible = Boolean(position);
+                            if (!position) continue;
                             let ballPos: THREE.Vector3;
                             try {
-                                ballPos = rig.getVisualPosition(frame.position, params, simulationResult);
+                                ballPos = rig.getVisualPosition(position, params, simulationResult);
                             } catch (err) {
                                 console.error('[EquipmentStage] getVisualPosition in tick failed:', err);
                                 ballPos = new THREE.Vector3(0, 1, 0);
@@ -555,13 +749,11 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                             if (rig.clampToGround) {
                                 ballPos.y = Math.max(ballRadius, ballPos.y);
                             }
-                            const ball = handles.balls[i];
-                            if (!ball) continue;
                             ball.position.copy(ballPos);
                             ball.rotation.y += delta * 2.4;
                             if (i === 0) {
                                 primaryBallPos = ballPos;
-                                primaryVelocity = frame.velocity;
+                                primaryVelocity = velocity;
                                 // 投影线/阴影跟随主球
                                 handles.shadowPlate.position.set(ballPos.x, 0.028, ballPos.z);
                                 const projPos = handles.projectionLine.geometry.attributes['position'] as
@@ -593,11 +785,23 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                                 }
                             }
                             rig.onAnimate(handles.equipmentHandles, {
-                                time: autoAnimate ? demoTimeRef.current : now,
+                                time: autoAnimate && !rig.separateAnimationClock ? demoTimeRef.current : now,
+                                displayAnimation: rig.separateAnimationClock
+                                    ? displayClock.tick(
+                                          timestamp,
+                                          photoelectricPartRef.current !== null,
+                                          reduceMotion?.matches
+                                      )
+                                    : undefined,
+                                physicsPlaying: isPlaying,
                                 ballPos,
                                 params,
                                 result: simulationResult,
-                                velocity: primaryVelocity
+                                velocity: primaryVelocity,
+                                recordedSource: Boolean(recorded),
+                                screenReadout: activePendulum && overlayRef.current !== null,
+                                photoelectricPart: photoelectricPartRef.current,
+                                observationMissing: Boolean(recorded && !primaryBallPos)
                             });
                         } catch {
                             // 防御异常不中断循环
@@ -605,15 +809,127 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     }
                     // 图层可见性 (rig 自绘质点的场景: 默认运动证据的可见性归 rig 自己管)
                     if (!ownsParticles) {
-                        handles.trajectory.visible = layers.trajectory;
+                        handles.trajectory.visible = layers.trajectory && !recorded && !traceRef.current;
                         handles.trajectories.forEach((t, i) => {
-                            t.visible = layers.trajectory && i < simulationResult.trajectories.length;
+                            t.visible =
+                                layers.trajectory &&
+                                !recorded &&
+                                !traceRef.current &&
+                                i < simulationResult.trajectories.length;
                         });
                         handles.ghostBalls.forEach(g => {
-                            g.visible = layers.trajectory;
+                            g.visible = layers.trajectory && !recorded && !traceRef.current;
                         });
-                        handles.projectionLine.visible = layers.axes;
-                        handles.shadowPlate.visible = layers.trajectory;
+                        handles.projectionLine.visible = layers.axes && (!recorded || Boolean(primaryBallPos));
+                        handles.shadowPlate.visible = layers.trajectory && (!recorded || Boolean(primaryBallPos));
+                    }
+                    traceRef.current?.seek(now);
+                    const overlay = overlayRef.current;
+                    const anchor = anchorRef.current;
+                    if (overlay && anchor) {
+                        let point: ReturnType<typeof pendulumStagePoint> = null;
+                        let velocityArrow: string | null = null;
+                        const readable = activePendulum ? readPendulumFrame(simulationResult, now) : null;
+                        const positionAvailable =
+                            showProjectileVelocity || readable?.channels.position.kind === 'value';
+                        if (positionAvailable && primaryBallPos) {
+                            handles.camera.updateMatrixWorld();
+                            const inFront =
+                                viewProbe.copy(primaryBallPos).applyMatrix4(handles.camera.matrixWorldInverse).z < 0;
+                            const { width, height } = overlaySize.current;
+                            bobNdc.copy(primaryBallPos).project(handles.camera);
+                            point = pendulumStagePoint(bobNdc, inFront, width, height);
+                            const observedVelocity = readable?.channels.velocity;
+                            const velocity = showProjectileVelocity
+                                ? primaryVelocity
+                                : observedVelocity?.kind === 'value'
+                                  ? observedVelocity.value
+                                  : undefined;
+                            if (point && layers.velocityVector && velocity) {
+                                const { x, y } = velocity;
+                                const speed = Math.hypot(x, y);
+                                if (Number.isFinite(speed) && speed > 0) {
+                                    // The pendulum rig maps its canonical x/y to 3D x/y, one world unit per meter.
+                                    // Project a 2-cm direction probe; use the actual physical speed for CSS arrow length.
+                                    tipDirection.set(x / speed, y / speed, 0);
+                                    tipWorld.copy(primaryBallPos).addScaledVector(tipDirection, 0.02);
+                                    if (
+                                        viewProbe.copy(tipWorld).applyMatrix4(handles.camera.matrixWorldInverse).z < 0
+                                    ) {
+                                        const tipNdc = tipWorld.project(handles.camera);
+                                        velocityArrow = pendulumVelocityArrow(
+                                            point,
+                                            {
+                                                x: ((tipNdc.x - bobNdc.x) * width) / 2,
+                                                y: ((bobNdc.y - tipNdc.y) * height) / 2
+                                            },
+                                            speed
+                                        );
+                                    }
+                                }
+                            }
+                        }
+                        anchor.style.display = point ? '' : 'none';
+                        if (point) {
+                            anchor.setAttribute('cx', point.x.toFixed(2));
+                            anchor.setAttribute('cy', point.y.toFixed(2));
+                        }
+                        // Update numeric text from exactly the same frame as the arrow. Only write
+                        // when the displayed digits change; this uses no React state or layout reads.
+                        if (readable?.channels.position.kind === 'value') {
+                            const { angle, velocity } = readable.channels;
+                            const angleText =
+                                angle.kind === 'value' ? `${((angle.value * 180) / Math.PI).toFixed(1)}°` : '—';
+                            const speedText =
+                                velocity.kind === 'value'
+                                    ? `${Math.hypot(velocity.value.x, velocity.value.y).toFixed(2)} m/s`
+                                    : '—';
+                            if (angleReadoutRef.current && angleReadoutRef.current.textContent !== angleText) {
+                                angleReadoutRef.current.textContent = angleText;
+                            }
+                            if (speedReadoutRef.current && speedReadoutRef.current.textContent !== speedText) {
+                                speedReadoutRef.current.textContent = speedText;
+                            }
+                        }
+                        const arrow = velocityArrowRef.current;
+                        if (arrow) {
+                            if (velocityArrow && arrow.getAttribute('d') !== velocityArrow) {
+                                arrow.setAttribute('d', velocityArrow);
+                            } else if (!velocityArrow && arrow.hasAttribute('d')) {
+                                arrow.removeAttribute('d');
+                            }
+                        }
+                        if (showProjectileVelocity && speedReadoutRef.current) {
+                            const speedText = primaryVelocity
+                                ? `${Math.hypot(primaryVelocity.x, primaryVelocity.y).toFixed(2)} m/s`
+                                : '—';
+                            if (speedReadoutRef.current.textContent !== speedText)
+                                speedReadoutRef.current.textContent = speedText;
+                        }
+                        const hidden = !positionAvailable || !primaryBallPos;
+                        overlay.hidden = hidden;
+                        if (readoutRef.current) readoutRef.current.hidden = hidden;
+                    }
+                    const anchorRoot = worldAnchorRef.current;
+                    if (anchorRoot && rig.getOverlayAnchors) {
+                        handles.camera.updateMatrixWorld();
+                        const { width, height } = overlaySize.current;
+                        const anchors = [...rig.getOverlayAnchors(handles.equipmentHandles, params)];
+                        if (activePendulum && primaryBallPos) anchors.unshift({ id: 'bob', point: primaryBallPos });
+                        if (photoelectricPartRef.current === 'anode') anchors.reverse();
+                        previousAnchors.current = updateWorldAnchorOverlay(
+                            anchorRoot,
+                            anchors.map(({ id, point }) => {
+                                worldProbe.set(point.x, point.y, point.z);
+                                const front =
+                                    viewProbe.copy(worldProbe).applyMatrix4(handles.camera.matrixWorldInverse).z < 0;
+                                return {
+                                    id,
+                                    point: pendulumStagePoint(worldProbe.project(handles.camera), front, width, height)
+                                };
+                            }),
+                            previousAnchors.current
+                        );
                     }
                     handles.renderer.render(handles.scene, handles.camera);
                 }
@@ -627,13 +943,25 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
             running = false;
             cancelAnimationFrame(animId);
         };
-    }, [simulationResult, isPlaying, playbackSpeed, setCurrentTime, pause, rig, ballRadius, ownsParticles]);
+    }, [
+        simulationResult,
+        isPlaying,
+        playbackSpeed,
+        setCurrentTime,
+        pause,
+        rig,
+        ballRadius,
+        ownsParticles,
+        showProjectileVelocity,
+        displayClock
+    ]);
 
     const captionText = caption?.(parameters) ?? '';
 
     const handleZoomIn = () => {
         const handles = handlesRef.current;
         if (!handles) return;
+        manualCameraRef.current = true;
         handles.controls.dollyIn(1.25);
         handles.controls.update();
     };
@@ -641,19 +969,51 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
     const handleZoomOut = () => {
         const handles = handlesRef.current;
         if (!handles) return;
+        manualCameraRef.current = true;
         handles.controls.dollyOut(1.25);
         handles.controls.update();
     };
 
-    const handleFitAll = () => {
-        const handles = handlesRef.current;
-        const init = initialViewRef.current;
-        if (!handles || !init) return;
-        handles.controls.target.set(...init.target);
-        handles.camera.position.set(...init.pos);
-        handles.controls.update();
-        setViewPreset('default');
-    };
+    const readout = (
+        <div
+            className="pendulum-stage-readout-panel"
+            ref={readoutRef}
+            hidden
+            role="group"
+            aria-label={showPendulumReadout ? '3D 单摆读数' : '3D 抛体速度'}
+            tabIndex={0}
+        >
+            {recording && <span>合成回放</span>}
+            {showPendulumReadout && (
+                <>
+                    <span>摆长 {pendulumLength === null ? '—' : `${pendulumLength.toFixed(2)} m`}</span>
+                    {pendulumPeriod !== null && <span>周期 {pendulumPeriod.toFixed(2)} s（仿真）</span>}
+                    <span>
+                        摆角 <span ref={angleReadoutRef}>—</span>
+                    </span>
+                </>
+            )}
+            <span>
+                速度 <span ref={speedReadoutRef}>—</span>
+            </span>
+            {visibleLayers.trajectory && (
+                <span className="pendulum-stage-velocity-key">
+                    {recording ? TRACE_LEGEND.recording : TRACE_LEGEND.engine} · {TRACE_LEGEND.played} ·{' '}
+                    {TRACE_LEGEND.strobe}
+                </span>
+            )}
+            {visibleLayers.velocityVector && (
+                <span
+                    className="pendulum-stage-velocity-key"
+                    title="箭头方向为速度在当前视角中的投影"
+                    aria-label={`屏幕速度箭头：每米每秒 ${PENDULUM_VELOCITY_PX_PER_MPS} 像素，最长 ${PENDULUM_VELOCITY_MAX_PX} 像素`}
+                >
+                    {quantityLegend('velocity')} · {PENDULUM_VELOCITY_PX_PER_MPS} px/(m/s) · ≤{PENDULUM_VELOCITY_MAX_PX}{' '}
+                    px
+                </span>
+            )}
+        </div>
+    );
 
     // 舞台容器与 canvas 由 StageRenderer 持有；本组件只渲染逐场景的 overlay UI
     return (
@@ -664,13 +1024,36 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     <em>拖动旋转视角，滚轮缩放，右键平移</em>
                 </div>
             )}
+            {(showPendulumReadout ||
+                (showProjectileVelocity && (visibleLayers.velocityVector || visibleLayers.trajectory))) && (
+                <div className="pendulum-stage-readout" ref={overlayRef} hidden>
+                    <svg className="pendulum-stage-anchor" aria-hidden="true">
+                        <circle ref={anchorRef} r={8} />
+                        <path
+                            ref={velocityArrowRef}
+                            className="pendulum-stage-velocity"
+                            style={{ stroke: quantityCssColor('velocity') }}
+                            strokeDasharray={QUANTITY_SEMANTICS.velocity.dash.join(' ')}
+                        />
+                    </svg>
+                    {readoutDock ? createPortal(readout, readoutDock) : readout}
+                </div>
+            )}
+            {rig.getOverlayAnchors && <WorldAnchorOverlay rootRef={worldAnchorRef} />}
+            {simulationResult?.meta?.model === 'photoelectric' && (
+                <PhotoelectricDiscover
+                    part={photoelectricPart}
+                    onPartChange={selectPhotoelectricPart}
+                    threshold={simulationResult.diagnostics?.maxValues?.['thresholdFrequency_THz']}
+                />
+            )}
             <div className="view-preset-bar" aria-label="视角预设与缩放控制">
                 {(Object.keys(VIEW_PRESET_LABEL) as ViewPreset[]).map(p => (
                     <button
                         key={p}
                         type="button"
                         className={`view-preset-btn${p === viewPreset ? ' active' : ''}`}
-                        onClick={() => setViewPreset(p)}
+                        onClick={() => selectViewPreset(p)}
                     >
                         {VIEW_PRESET_LABEL[p]}
                     </button>
@@ -698,7 +1081,7 @@ export function EquipmentStage({ rig, renderer, cameraPosition, cameraTarget, ca
                     type="button"
                     className="view-hud-btn"
                     title="全景自适应居中"
-                    onClick={handleFitAll}
+                    onClick={() => selectViewPreset('default')}
                     aria-label="全景居中"
                 >
                     🎯

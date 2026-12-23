@@ -320,36 +320,41 @@ export function drawElectrostaticInductionScene(opts: ElectromagnetismSceneOptio
 }
 
 export function drawElectrostaticShieldingScene(opts: ElectromagnetismSceneOptions): void {
-    const { ctx, width, height, isDark, params } = opts;
+    const { ctx, width, height, isDark, params, simulationResult } = opts;
     clearScene(ctx, width, height, isDark);
     drawTitle(ctx, '静电屏蔽 (接地 vs 不接地)', width, isDark, { size: 18, y: 28 });
-    const externalField = params['externalField'] ?? 500;
-    const cavityCharge = params['cavityCharge'] ?? 0;
-    const grounded = (params['isGrounded'] ?? 1) >= 0.5;
+    const mv = simulationResult?.diagnostics?.maxValues as Record<string, number> | undefined;
+    const externalField = mv?.E ?? params['externalField'] ?? 500;
+    const cavityCharge = mv?.cavityChargeMuC ?? params['cavityCharge'] ?? 0;
+    const grounded = mv?.isGrounded !== undefined ? mv.isGrounded >= 0.5 : (params['isGrounded'] ?? 1) >= 0.5;
+    const thetaDeg = mv?.thetaEffective ?? (grounded ? 0 : Math.min(80, externalField * 0.08 + cavityCharge * 6));
+    const qOuterMuC = mv?.qOuterMuC ?? (grounded ? 0 : cavityCharge);
 
     const shellX = width * 0.34;
     const shellY = height * 0.28;
     const shellW = width * 0.34;
     const shellH = height * 0.44;
     const wall = 22;
-    // 外部电场线（水平，遇导体壳偏折）
-    ctx.strokeStyle = CYAN;
-    ctx.lineWidth = 1.5;
-    for (let i = 1; i <= 4; i++) {
-        const ly = height * 0.3 + i * height * 0.1;
-        ctx.beginPath();
-        ctx.moveTo(10, ly);
-        ctx.lineTo(shellX, ly);
-        ctx.stroke();
-        // 壳外绕过
-        ctx.beginPath();
-        ctx.moveTo(shellX + shellW, ly);
-        ctx.lineTo(width - 10, ly);
-        ctx.stroke();
+    // 外部电场线（接地与未接地时外电场均存在，仅在 E_ext > 0 时绘制）
+    if (externalField > 0) {
+        ctx.strokeStyle = CYAN;
+        ctx.lineWidth = 1.5;
+        for (let i = 1; i <= 4; i++) {
+            const ly = height * 0.3 + i * height * 0.1;
+            ctx.beginPath();
+            ctx.moveTo(10, ly);
+            ctx.lineTo(shellX, ly);
+            ctx.stroke();
+            // 壳外绕过
+            ctx.beginPath();
+            ctx.moveTo(shellX + shellW, ly);
+            ctx.lineTo(width - 10, ly);
+            ctx.stroke();
+        }
     }
     // 导体壳（外框 + 空腔）
     ctx.fillStyle = isDark ? '#1e293b' : '#e2e8f0';
-    ctx.strokeStyle = isDark ? '#64748b' : '#475569';
+    ctx.strokeStyle = grounded ? GREEN : isDark ? '#64748b' : '#475569';
     ctx.lineWidth = 2;
     roundRectPath(ctx, shellX, shellY, shellW, shellH, 10);
     ctx.fill();
@@ -379,19 +384,28 @@ export function drawElectrostaticShieldingScene(opts: ElectromagnetismSceneOptio
     if (cavityCharge !== 0) {
         drawChargeSymbol(ctx, shellX + shellW / 2, shellY + shellH / 2, 14, cavityCharge >= 0 ? 1 : -1, isDark);
     }
-    const eInside = cavityCharge !== 0 ? '≠ 0 (腔内电荷)' : '= 0';
-    drawText(ctx, `导体内部场强 ${eInside}`, shellX, shellY - 10, isDark, 13, textColor(isDark));
+    const cavityDesc = cavityCharge > 0 ? '空腔 E≠0 (腔内电荷)' : '空腔 E=0';
+    drawText(ctx, `金属壁 E=0 · ${cavityDesc}`, shellX, shellY - 10, isDark, 13, textColor(isDark));
     drawHud(
         ctx,
         isDark,
         [
-            { label: 'E_ext', value: `${externalField.toFixed(0)} V/m` },
+            { label: 'E_外', value: `${externalField.toFixed(0)} V/m` },
             { label: '接地', value: grounded ? '是' : '否' },
-            { label: 'E_in', value: cavityCharge !== 0 ? '见腔内' : '0' }
+            { label: 'q_外（腔电荷贡献）', value: `${qOuterMuC.toFixed(1)} μC` },
+            { label: '箔片 θ', value: `${thetaDeg.toFixed(1)}°` }
         ],
         { boxW: 214 }
     );
-    drawInfoBar(ctx, width, height, '静电平衡时导体内部场强为零，外电场被屏蔽', isDark);
+    drawInfoBar(
+        ctx,
+        width,
+        height,
+        grounded
+            ? '金属壁 E=0，接地后腔内电荷对外完全屏蔽，外场仍存于壳外'
+            : '金属壁 E=0，未接地时外表面感应电荷使壳外受影响',
+        isDark
+    );
 }
 
 export function drawFaradayCupScene(opts: ElectromagnetismSceneOptions): void {

@@ -150,6 +150,34 @@ async function runInspectorCheck(page, vp) {
     console.log(`  [inspector @${vp.width}×${vp.height}] 无水平滚动 ✓ inspector 可见 ✓ tab 可切 ✓ 可滚动 ✓`);
 }
 
+/** 窄舞台上的相机和测量工具都必须能通过指针命中。 */
+async function runStageToolbar(page) {
+    for (const width of [390, 320]) {
+        await page.setViewportSize({ width, height: 844 });
+        const topView = page.getByRole('button', { name: '俯视', exact: true });
+        await topView.waitFor({ state: 'visible' });
+        const controls = page.locator('.view-preset-bar button, .measurement-toolbar button');
+        const covered = await controls.evaluateAll(buttons =>
+            buttons
+                .filter(button => {
+                    const rect = button.getBoundingClientRect();
+                    const target = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+                    return !button.contains(target);
+                })
+                .map(button => button.getAttribute('aria-label') ?? button.textContent.trim())
+        );
+        if (covered.length) throw new Error(`[${width}] 3D 控件被遮挡: ${covered.join('、')}`);
+
+        await topView.click();
+        if (!(await topView.evaluate(button => button.classList.contains('active')))) {
+            throw new Error(`[${width}] 俯视未生效`);
+        }
+        await page.getByRole('button', { name: /移动测量尺/ }).click();
+        await page.getByRole('button', { name: /收起测量尺/ }).click();
+        console.log(`  [stage toolbar @${width}×844] 相机与测量按钮可命中 ✓ 俯视与测量尺可切换 ✓`);
+    }
+}
+
 (async () => {
     const browser = await chromium.launch({ headless: true, ...(CHANNEL ? { channel: CHANNEL } : {}) });
     const errors = [];
@@ -175,6 +203,7 @@ async function runInspectorCheck(page, vp) {
             await page.locator('.top-bar-right button', { hasText: '深色' }).click();
         }
         console.log(`  [theme @${vp.width}×${vp.height}] 浅色/深色主题均无遮挡 ✓`);
+        if (vp === VIEWPORTS.at(-1)) await runStageToolbar(page);
         await page.close();
     }
 

@@ -425,19 +425,22 @@ const FORMULA_MAP: Record<string, FormulaDef> = {
         title: '薄膜干涉 (等厚干涉)',
         formulas: [
             {
-                name: '相长干涉 (反射光加强)',
-                formula: '2nd = kλ (k = 1, 2, 3 ...)',
-                variables: 'n: 薄膜折射率, d: 膜厚, λ: 光在真空中波长',
-                condition: '考虑半波损失后'
+                name: '膜内传播光程差',
+                formula: 'Δ_prop = 2nd·cosθₜ',
+                variables: 'n: 薄膜折射率，d: 膜厚，θₜ: 膜内折射角'
             },
             {
-                name: '相消干涉 (反射光减弱)',
-                formula: '2nd = (k + ½)λ (k = 0, 1, 2 ...)',
-                variables: '附加 λ/2 来自半波损失'
+                name: '相长与相消',
+                formula: 'φ = 2πΔ_prop/λ + φ_r',
+                variables: '每种偏振分别考虑两界面的相对反射相位 φ_r，相长 φ=2kπ，相消 φ=(2k+1)π'
             },
-            { name: '附加光程差', formula: 'Δ = λ/2', variables: '光从光疏到光密介质反射时', condition: '半波损失' },
+            { name: '非偏振反射率', formula: 'R = ½(R_s + R_p)', variables: 'R_s、R_p: 两种偏振的反射率' },
             { name: '等厚干涉条纹', formula: '同一厚度对应同一级条纹', variables: '薄膜厚度不均匀时出现明暗条纹' },
-            { name: '增透膜', formula: '2nd = λ/2', variables: '使反射光相消，透射光增强' }
+            {
+                name: '四分之一波长增透膜',
+                formula: '2nd = λ/2',
+                variables: '正入射且两界面反射无相对相位差时，反射光相消'
+            }
         ],
         tips: [
             '薄膜干涉是光在薄膜上下表面反射后叠加形成的',

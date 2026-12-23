@@ -16,6 +16,7 @@
 import * as THREE from 'three';
 import { SceneRig, SceneFraming } from '../EquipmentStage';
 import { createPhotogate } from '../equipment/photogate';
+import { surfaceRecipe } from '../materialRecipes';
 import { makeBox, makeCylinder, makeTextSprite } from '../primitives';
 import { measurePendulumPeriod } from '../../../rendering/pendulumMetrics';
 import { num, setLabel, STAGE_CENTER_X } from './params';
@@ -101,6 +102,7 @@ function layoutPanel(panel: THREE.Mesh, sprites: THREE.Sprite[]): void {
 export const pendulumRig: SceneRig = {
     worldScale: SCALE,
     ballRadius: BALL_RADIUS,
+    scientificTrace: true,
     clampToGround: false,
 
     buildEquipment(scene, params, result) {
@@ -111,7 +113,8 @@ export const pendulumRig: SceneRig = {
 
         // 1. 顶部悬挂横梁与悬挂夹
         const beam = new THREE.Group();
-        const beamBar = makeBox(2.2, 0.08, 0.14, 0x334155, 0.4, 0.6);
+        const metal = surfaceRecipe('metal', { color: 0x334155, roughness: 0.4, metalness: 0.6 });
+        const beamBar = makeBox(2.2, 0.08, 0.14, metal.color, metal.roughness, metal.metalness);
         beamBar.position.set(STAGE_CENTER_X, pivotY + 0.08, 0);
         beam.add(beamBar);
 
@@ -190,8 +193,18 @@ export const pendulumRig: SceneRig = {
         layoutPanel(h.panel, [h.fieldLabel, h.periodLabel]);
     },
 
+    getOverlayAnchors(_handles, params) {
+        return [{ id: 'pivot', point: { x: STAGE_CENTER_X, y: pivotHeight(lengthOf(params)), z: 0 } }];
+    },
+
     onAnimate(handles, ctx) {
         const h = handles as PendulumHandles;
+        const useScreenReadout = ctx.recordedSource === true || ctx.screenReadout === true;
+        h.string.visible = !ctx.observationMissing;
+        h.periodLabel.visible = !useScreenReadout;
+        h.fieldLabel.visible = !useScreenReadout;
+        h.panel.visible = !useScreenReadout;
+        if (ctx.observationMissing) return;
         const pivotY = pivotHeight(lengthOf(ctx.params));
 
         // 摆线每帧连到摆球实时球心 (长度恒为 L): 中点定位 + 朝向对齐 + y 向缩放

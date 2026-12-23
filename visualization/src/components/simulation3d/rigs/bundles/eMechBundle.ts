@@ -11,6 +11,7 @@ import { circularMotionRig } from '../circularMotionRig';
 import { verticalCircleRig } from '../verticalCircleRig';
 import { centrifugalRig } from '../centrifugalRig';
 import { collisionRig } from '../collisionRig';
+import { projectileCollisionRig } from '../projectileCollisionRig';
 import { orbitalRig } from '../orbitalRig';
 import { cavendishRig } from '../cavendishRig';
 
@@ -24,6 +25,7 @@ export default {
     'circular-motion': circularMotionRig,
     collision: collisionRig,
     momentum: collisionRig,
+    'projectile-collision': projectileCollisionRig,
     orbital: orbitalRig,
     'moon-earth-test': orbitalRig,
     cavendish: cavendishRig

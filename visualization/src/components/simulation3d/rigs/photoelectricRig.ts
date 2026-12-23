@@ -2,8 +2,8 @@
  * 光电效应实验 rig — 真空光电管 + 单色光源 + 光子/光电子流 + 关键要素说明
  * 验证爱因斯坦光电方程 E_k = hν − W₀ 与截止电压 e·U_c = E_k
  *
- * 该场景是「讲解型装置」：仿真结果只有时间轴上的一个占位点，播放时间轴无法推进。
- * 通过 SceneRig.autoAnimate 让装置自带演示时钟：
+ * 该场景是「讲解型装置」：占位轨迹仅为扫频时间轴提供采样。
+ * 播放游标驱动扫频读数；独立展示时钟驱动粒子与玻壳：
  *   - 入射光频率 ν 在 [ν_min, ν_max] 内循环扫描，光束颜色随频率变化；
  *   - 光子持续从光源飞向阴极 K；
  *   - 仅当 hν > W₀ 时光电子从 K 飞向阳极 A（否则一个也不逸出）；
@@ -22,6 +22,7 @@
  *       默认球/轨迹线/投影线会在光电管下方留一条无意义的竖线;
  *     - 显式 `framing` —— 旧版依赖轨迹包围盒自动取景, 装置在画面里过小。
  */
+import { localOutlineRecipe, MATERIAL_RECIPES } from '../materialRecipes';
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
 import { getChart, PHYSICS_CONSTANTS } from 'physics-core';
@@ -37,6 +38,8 @@ const N_ELECTRONS = 6;
 
 interface PhotoHandles {
     tubeHandles: PhototubeHandles;
+    cathodeOutline: THREE.LineSegments;
+    anodeOutline: THREE.LineSegments;
     photons: THREE.Mesh[];
     electrons: THREE.Mesh[];
     beamMaterial: THREE.LineBasicMaterial;
@@ -207,12 +210,26 @@ function framingFor(): SceneFraming {
     };
 }
 
+// Only an illustrative outline; leaves the original component and its emission material unchanged.
+function discoverOutline(part: THREE.Mesh, name: string): THREE.LineSegments {
+    const outline = new THREE.LineSegments(
+        new THREE.EdgesGeometry(part.geometry, 24),
+        new THREE.LineBasicMaterial(localOutlineRecipe())
+    );
+    outline.name = name;
+    outline.visible = false;
+    outline.renderOrder = 12;
+    part.add(outline);
+    return outline;
+}
+
 export const photoelectricRig: SceneRig = {
     worldScale: 0.16,
     // 引擎轨迹是 (0,0) 占位点 → 舞台不生成默认球/轨迹线/投影线
     ownParticles: true,
     clampToGround: false,
     autoAnimate: true,
+    separateAnimationClock: true,
 
     framing() {
         return framingFor();
@@ -298,6 +315,8 @@ export const photoelectricRig: SceneRig = {
 
         const handles: PhotoHandles = {
             tubeHandles,
+            cathodeOutline: discoverOutline(tubeHandles.cathodePlate, 'photoelectric-discover-cathode'),
+            anodeOutline: discoverOutline(tubeHandles.anodeRing, 'photoelectric-discover-anode'),
             photons,
             electrons,
             beamMaterial,
@@ -319,20 +338,34 @@ export const photoelectricRig: SceneRig = {
         updateReadout(h, photoelectricRigReadouts(result, params, 0));
     },
 
+    getOverlayAnchors(handles) {
+        const h = handles as PhotoHandles;
+        return [
+            { id: 'cathode', point: h.tubeHandles.cathodePlate.getWorldPosition(new THREE.Vector3()) },
+            { id: 'anode', point: h.tubeHandles.anodeRing.getWorldPosition(new THREE.Vector3()) }
+        ];
+    },
+
     onAnimate(handles, ctx) {
         const h = handles as PhotoHandles;
-        const { time, params, result } = ctx;
+        const { time, params, result, photoelectricPart } = ctx;
+        const animationTime = ctx.displayAnimation?.seconds ?? time;
+        const reveal = ctx.displayAnimation?.reveal ?? 0;
+        h.tubeHandles.bulb.position.z = reveal * 0.22;
+        h.tubeHandles.bulb.material.opacity = MATERIAL_RECIPES.glass.opacity - reveal * 0.18;
+        h.cathodeOutline.visible = photoelectricPart === 'cathode';
+        h.anodeOutline.visible = photoelectricPart === 'anode';
         const read = photoelectricRigReadouts(result, params, time);
         const [r, g, b] = frequencyToRgb(read.nu);
 
         // 光束颜色随频率变化
         h.beamMaterial.color.setRGB(r, g, b);
-        h.beamMaterial.opacity = 0.6 + 0.2 * Math.sin(time * 8);
+        h.beamMaterial.opacity = 0.6 + 0.2 * Math.sin(animationTime * 8);
 
         // 光子沿光源 → 阴极运动
         for (let i = 0; i < h.photons.length; i++) {
             const photon = h.photons[i]!;
-            const p = (time * 0.55 + i / h.photons.length) % 1;
+            const p = (animationTime * 0.55 + i / h.photons.length) % 1;
             photon.position.set(-0.65 + p * 0.83, CENTER_Y + Math.sin(p * Math.PI * 2 + i) * 0.008, 0.035);
             const material = photon.material as THREE.MeshStandardMaterial;
             material.color.setRGB(r, g, b);
@@ -349,7 +382,7 @@ export const photoelectricRig: SceneRig = {
                 electron.visible = false;
                 continue;
             }
-            const p = (time * speed + i / h.electrons.length) % 1;
+            const p = (animationTime * speed + i / h.electrons.length) % 1;
             const fade = Math.sin(Math.PI * Math.min(1, Math.max(0, p)));
             const lane = ((i % 3) - 1) * 0.06;
             electron.position.set(
@@ -365,12 +398,16 @@ export const photoelectricRig: SceneRig = {
         // 阴极/阳极在逸出阶段发亮，强化「收集电子」的视觉因果
         const cathodeMat = h.tubeHandles.cathodePlate.material as THREE.MeshStandardMaterial;
         const anodeMat = h.tubeHandles.anodeRing.material as THREE.MeshStandardMaterial;
-        const pulse = 0.5 + 0.5 * Math.sin(time * 8);
+        const pulse = 0.5 + 0.5 * Math.sin(animationTime * 8);
         cathodeMat.emissive.setRGB(emit ? 0.55 * pulse : 0, emit ? 0.32 * pulse : 0, 0);
         anodeMat.emissive.setRGB(0, emit ? 0.55 * pulse : 0, emit ? 0.6 * pulse : 0);
 
         // 文本节流（约 6 Hz），避免每帧重绘 canvas 纹理
-        if (time - h.lastLabelTime > 0.16 || time < h.lastLabelTime) {
+        if (
+            time - h.lastLabelTime > 0.16 ||
+            time < h.lastLabelTime ||
+            (!ctx.physicsPlaying && time !== h.lastLabelTime)
+        ) {
             updateReadout(h, read);
             h.lastLabelTime = time;
         }

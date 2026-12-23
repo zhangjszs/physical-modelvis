@@ -11,6 +11,7 @@ import { drawInterferenceScene, drawThinFilmScene } from '../../src/rendering/wa
 import { circuitRig } from '../../src/components/simulation3d/rigs/circuitRig';
 import { electroscopeRig } from '../../src/components/simulation3d/rigs/electroscopeRig';
 import { waveOpticsRig } from '../../src/components/simulation3d/rigs/waveOpticsRig';
+import { loadSceneRig } from '../../src/components/simulation3d/rigs';
 import { createRecordingCanvas } from '../utils/canvasMock';
 
 describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
@@ -320,9 +321,10 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
     });
 
     describe('#182 thin-film: 2D 正确读取 refIndex/subsIndex 并随 hasRelativeHalfWave 切换，2D/3D 与引擎同源', () => {
-        it('1→1.38→1.5 (无相对半波损失) 与 1→1.33→1.0 (有相对半波损失) 2D/3D 标牌与引擎一致', () => {
+        it('1→1.38→1.5 (无相对半波损失) 与 1→1.33→1.0 (有相对半波损失) 2D/3D 标牌与引擎一致', async () => {
             const sc = getSceneSync('thin-film')!;
-            expect(sc).toBeDefined();
+            const rig = await loadSceneRig('thin-film');
+            if (!rig) throw new Error('薄膜干涉缺少 3D rig');
 
             // 场景 1: MgF2 薄膜在玻璃基片上 (1 < 1.38 < 1.5) -> 无相对半波损失，d=10nm 收敛至 0.04
             const glassParams = { thickness: 10, refIndex: 1.38, wavelength: 550, incAngle: 0, subsIndex: 1.5 };
@@ -348,14 +350,32 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
             expect(glassText).toContain('无相对半波损失');
             expect(glassText).not.toContain('Δ=2nd·cosθ_t+λ/2');
 
+            // 近平行入射时，板书的中心条纹颜色与引擎的绝对反射率一致。
+            const grazing = { ...glassParams, thickness: 300, incAngle: 89 };
+            const grazingResult = runSceneSimulation(sc, grazing).result;
+            expect(grazingResult).not.toBeNull();
+            const recGrazing = createRecordingCanvas();
+            drawThinFilmScene({
+                ctx: recGrazing.ctx,
+                width: 900,
+                height: 600,
+                isDark: true,
+                params: grazing,
+                simulationResult: grazingResult,
+                currentTime: 0
+            });
+            const centerIndex = recGrazing.calls.findIndex(
+                ({ name, args }) => name === 'fillRect' && args[0] === 450 && args[1] === 420
+            );
+            const reflectance = grazingResult!.diagnostics.maxValues.Rnorm!;
+            expect(recGrazing.calls[centerIndex - 1]?.args[0]).toBe(
+                `rgb(${Math.round(255 * reflectance)},${Math.round(220 * reflectance)},${Math.round(116 * reflectance)})`
+            );
+
             const threeGlass = new THREE.Scene();
-            const builtGlass = waveOpticsRig.buildEquipment(threeGlass, glassParams, glassSim.result);
-            const hGlass = builtGlass.handles as {
-                thinFilmState?: { Rnorm: number; hasRelativeHalfWave: boolean };
-            };
-            expect(hGlass.thinFilmState).toBeDefined();
-            expect(hGlass.thinFilmState!.hasRelativeHalfWave).toBe(false);
-            expect(hGlass.thinFilmState!.Rnorm).toBeCloseTo(glassMv.Rnorm!, 6);
+            const builtGlass = rig.buildEquipment(threeGlass, glassParams, glassSim.result);
+            expect(builtGlass.group.getObjectByName('薄膜反射读数')?.userData.text).toContain('R=3.94%');
+            expect(builtGlass.group.getObjectByName('薄膜反射读数')?.userData.text).toContain('无相对半波损失');
 
             // 场景 2: 空气-肥皂膜-空气 (1 < 1.33 > 1.0) -> 有相对半波损失，d=10nm 趋于暗膜 R→0
             const soapParams = { thickness: 10, refIndex: 1.33, wavelength: 550, incAngle: 0, subsIndex: 1.0 };
@@ -382,13 +402,88 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
             expect(soapText).toContain('Δ=2nd·cosθ_t+λ/2');
 
             const threeSoap = new THREE.Scene();
-            const builtSoap = waveOpticsRig.buildEquipment(threeSoap, soapParams, soapSim.result);
-            const hSoap = builtSoap.handles as {
-                thinFilmState?: { Rnorm: number; hasRelativeHalfWave: boolean };
-            };
-            expect(hSoap.thinFilmState).toBeDefined();
-            expect(hSoap.thinFilmState!.hasRelativeHalfWave).toBe(true);
-            expect(hSoap.thinFilmState!.Rnorm).toBeCloseTo(soapMv.Rnorm!, 6);
+            const builtSoap = rig.buildEquipment(threeSoap, soapParams, soapSim.result);
+            expect(builtSoap.group.getObjectByName('薄膜反射读数')?.userData.text).toContain('有相对半波损失');
+        });
+
+        it('斜入射按法线镜面反射，播放中保留引擎 R 差异、单界面及近零反射', async () => {
+            const sc = getSceneSync('thin-film');
+            const rig = await loadSceneRig('thin-film');
+            if (!sc || !rig) throw new Error('缺少薄膜干涉场景或 3D rig');
+
+            const base = { wavelength: 550, thickness: 60, refIndex: 2.39, subsIndex: 4, incAngle: 85 };
+            const { group, handles } = rig.buildEquipment(new THREE.Scene(), base, null);
+            const incident = group.getObjectByName('入射光');
+            const reflected = group.getObjectByName('合成反射光');
+            const strip = group.getObjectByName('膜厚扫描')?.children[7];
+            if (!(incident instanceof THREE.Line && reflected instanceof THREE.Line && strip instanceof THREE.Mesh)) {
+                throw new Error('3D 缺少薄膜入射线、反射线或膜厚扫描');
+            }
+            expect(rig.ownParticles).toBe(true);
+            expect(reflected.visible).toBe(false);
+            expect(strip.visible).toBe(false);
+
+            const point = (ray: THREE.Line, index: number) =>
+                new THREE.Vector3().fromBufferAttribute(ray.geometry.getAttribute('position'), index);
+            const cases = [
+                { input: base, R: 0.65409958, text: 's 相位 0 · p 相位 π' },
+                { input: { ...base, thickness: 130 }, R: 0.5695921, text: 's 相位 0 · p 相位 π' },
+                { input: { ...base, refIndex: 1.38, subsIndex: 1.5, incAngle: 89, thickness: 300 }, R: 0.90408029 },
+                { input: { ...base, refIndex: 1.5, subsIndex: 1.5, incAngle: 0 }, R: 0.04, text: '单界面反射' },
+                { input: { ...base, refIndex: 1, subsIndex: 1, incAngle: 45 }, R: 0, text: '单界面反射' },
+                { input: { ...base, refIndex: 1.22, subsIndex: 1.5, incAngle: 0, thickness: 110 }, R: 0.00007423 }
+            ];
+            for (const { input, R, text } of cases) {
+                const { error, result } = runSceneSimulation(sc, input);
+                if (error || !result) throw new Error(error ?? '求解未返回结果');
+                const reflectance = result.diagnostics.maxValues.Rnorm!;
+                expect(reflectance).toBeCloseTo(R, 8);
+                rig.updateEquipment(handles, input, result);
+
+                const hit = point(incident, 1);
+                expect(hit.distanceTo(point(reflected, 0))).toBeLessThan(1e-6);
+                const towardFilm = hit.clone().sub(point(incident, 0)).normalize();
+                const awayFromFilm = point(reflected, 1).sub(hit).normalize();
+                expect(awayFromFilm.x).toBeCloseTo(towardFilm.x, 6);
+                expect(awayFromFilm.y).toBeCloseTo(-towardFilm.y, 6);
+                expect(awayFromFilm.y).toBeGreaterThan(0);
+                expect(THREE.MathUtils.radToDeg(awayFromFilm.angleTo(new THREE.Vector3(0, 1, 0)))).toBeCloseTo(
+                    input.incAngle,
+                    4
+                );
+
+                const readout = group.getObjectByName('薄膜反射读数')?.userData.text;
+                expect(readout).toContain(`R=${(reflectance * 100).toFixed(2)}%`);
+                if (text) expect(readout).toContain(text);
+                if (input.incAngle === 85) expect(readout).not.toMatch(/相长|相消/);
+                expect(reflected.visible).toBe(reflectance > 0);
+
+                // 390px 时中心落在色块中间，且读数应和同一份引擎结果对应。
+                const rec = createRecordingCanvas({ width: 390, height: 360 });
+                drawThinFilmScene({
+                    ctx: rec.ctx,
+                    width: 390,
+                    height: 360,
+                    isDark: true,
+                    params: base,
+                    simulationResult: result,
+                    currentTime: 0
+                });
+                const centerIndex = rec.calls.findIndex(
+                    ({ name, args }) => name === 'fillRect' && args[0] === 194 && args[1] === 360 * 0.7
+                );
+                expect(rec.calls[centerIndex - 1]?.args[0]).toBe(
+                    `rgb(${Math.round(255 * reflectance)},${Math.round(220 * reflectance)},${Math.round(116 * reflectance)})`
+                );
+                expect(rec.texts.join(' ')).toContain(`R=${(reflectance * 100).toFixed(2)}%`);
+                expect(rec.texts.join(' ')).toContain(`d=${input.thickness}nm · λ=550nm · θ=${input.incAngle}°`);
+
+                for (const time of [0, 0.25, 0.75, 1]) {
+                    rig.onAnimate?.(handles, { time, ballPos: new THREE.Vector3(), params: input, result });
+                    expect((strip.material as THREE.MeshBasicMaterial).opacity).toBe(reflectance);
+                    expect((reflected.material as THREE.LineBasicMaterial).opacity).toBe(reflectance);
+                }
+            }
         });
     });
 });

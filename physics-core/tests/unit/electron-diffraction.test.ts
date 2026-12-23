@@ -26,12 +26,47 @@ describe('G20: ElectronDiffraction', () => {
         expect(m.modelType).toBe('electron-diffraction');
     });
     it('chart', () => {
-        expect(
-            m.solve(
-                makeProblem('electron-diffraction', {
-                    electronDiffraction: { accVoltage: 10000, crystalLattice: 0.213 }
-                })
-            ).charts.x_t
-        ).toBeDefined();
+        const res = m.solve(
+            makeProblem('electron-diffraction', {
+                electronDiffraction: { accVoltage: 10000, crystalLattice: 0.213 }
+            })
+        );
+        expect(res.charts.x_t).toBeDefined();
+        const rings = res.charts.y_t?.points ?? [];
+        expect(rings.length).toBeGreaterThanOrEqual(3);
+        for (const p of rings) {
+            expect(p.y).toBeGreaterThan(0);
+        }
+        expect(rings[1]!.y).toBeGreaterThan(rings[0]!.y);
+    });
+    it('#203 低加速电压 U=10V 时截断 2θ≥90° 背散射，绝不输出负半径', () => {
+        const low = m.solve(
+            makeProblem('electron-diffraction', {
+                electronDiffraction: { accVoltage: 10, crystalLattice: 0.213 }
+            })
+        );
+        const rings = low.charts.y_t?.points ?? [];
+        expect(rings.every(p => p.y > 0 && Number.isFinite(p.y))).toBe(true);
+        expect(low.keyframes[0]!.position.y).toBeGreaterThanOrEqual(0);
+        for (const pt of low.trajectories[0] ?? []) {
+            expect(pt.position.x).toBeGreaterThanOrEqual(0);
+        }
+        expect(low.warnings.length).toBeGreaterThan(0);
+
+        // 提高电压 (500V → 20000V)：德布罗意波长变短，第一衍射环半径严格缩小且均为正
+        const mid = m.solve(
+            makeProblem('electron-diffraction', {
+                electronDiffraction: { accVoltage: 500, crystalLattice: 0.213 }
+            })
+        );
+        const high = m.solve(
+            makeProblem('electron-diffraction', {
+                electronDiffraction: { accVoltage: 20000, crystalLattice: 0.213 }
+            })
+        );
+        const rMid = mid.charts.y_t!.points[0]!.y;
+        const rHigh = high.charts.y_t!.points[0]!.y;
+        expect(rMid).toBeGreaterThan(rHigh);
+        expect(rHigh).toBeGreaterThan(0);
     });
 });

@@ -5,9 +5,16 @@ import type { PhysicsProblem } from '../../src/types/problem.js';
 const model = new SimplePendulumModel();
 
 function makeProblem(
-    overrides: { length?: number; g?: number; angleDeg?: number; duration?: number; damping?: number } = {}
+    overrides: {
+        length?: number;
+        g?: number;
+        angleDeg?: number;
+        duration?: number;
+        damping?: number;
+        pivot?: { x: number; y: number };
+    } = {}
 ): PhysicsProblem {
-    const { length = 1.0, g = 9.8, angleDeg = 10, duration = 10, damping = 0 } = overrides;
+    const { length = 1.0, g = 9.8, angleDeg = 10, duration = 10, damping = 0, pivot = { x: 0, y: 0 } } = overrides;
     return {
         id: 'pendulum-test',
         model: 'simple-pendulum',
@@ -16,13 +23,13 @@ function makeProblem(
                 id: 'bob',
                 mass: { value: 1, unit: 'kg' },
                 position: {
-                    x: length * Math.sin((angleDeg * Math.PI) / 180),
-                    y: length * Math.cos((angleDeg * Math.PI) / 180)
+                    x: pivot.x + length * Math.sin((angleDeg * Math.PI) / 180),
+                    y: pivot.y + length * Math.cos((angleDeg * Math.PI) / 180)
                 },
                 velocity: { x: 0, y: 0 }
             }
         ],
-        constraints: { simplePendulum: { length, g, initialAngleDeg: angleDeg, damping } },
+        constraints: { simplePendulum: { length, g, initialAngleDeg: angleDeg, damping, pivot } },
         environment: {},
         timeConfig: { duration, sampleCount: 1000 }
     };
@@ -122,6 +129,43 @@ describe('SimplePendulumModel', () => {
             const dtSpan = 20 * dt;
             const omegaNumeric = dtheta / dtSpan;
             expect(Math.abs(r.charts.omega_t!.points[i]!.y - omegaNumeric)).toBeLessThan(0.02);
+        }
+    });
+
+    it('#209 过底点向心加速度为 v²/L，静止释放时径向加速度为零', () => {
+        const [points] = model.solve(makeProblem({ angleDeg: 45 })).trajectories;
+        const bottom = points[574];
+        const radial = -(bottom.position.x * bottom.acceleration!.x + bottom.position.y * bottom.acceleration!.y);
+        expect(bottom.t).toBeCloseTo(5.74, 9);
+        expect(radial).toBeCloseTo(bottom.velocity.x ** 2 + bottom.velocity.y ** 2, 10);
+        expect(bottom.acceleration!.y).toBeCloseTo(-5.74, 2);
+
+        const release = points[0];
+        expect(release.position.x * release.acceleration!.x + release.position.y * release.acceleration!.y).toBeCloseTo(
+            0,
+            10
+        );
+    });
+
+    it('#209 偏移悬点的阻尼单摆满足切向和径向投影，并与速度差分吻合', () => {
+        const pivot = { x: 2, y: -3 };
+        const length = 1.4;
+        const damping = 0.25;
+        const g = 9.8;
+        const [points] = model.solve(makeProblem({ angleDeg: 45, pivot, length, damping, g })).trajectories;
+        const [left, frame, right] = points.slice(66, 69);
+        const sin = (frame.position.x - pivot.x) / length;
+        const cos = (frame.position.y - pivot.y) / length;
+        const tangentSpeed = frame.velocity.x * cos - frame.velocity.y * sin;
+        const acceleration = frame.acceleration!;
+        expect(acceleration.x * cos - acceleration.y * sin).toBeCloseTo(-g * sin - damping * tangentSpeed, 9);
+        expect(-acceleration.x * sin - acceleration.y * cos).toBeCloseTo(tangentSpeed ** 2 / length, 9);
+
+        const dtSpan = right.t - left.t;
+        expect(dtSpan).toBeCloseTo(0.02, 9);
+        for (const axis of ['x', 'y'] as const) {
+            const finiteDifference = (right.velocity[axis] - left.velocity[axis]) / dtSpan;
+            expect(Math.abs(finiteDifference - acceleration[axis])).toBeLessThan(0.02);
         }
     });
 

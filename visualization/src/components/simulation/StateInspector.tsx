@@ -1,5 +1,5 @@
 import { useSimulationStore } from '../../store/simulationStore';
-import { findFrameIndex, interpolateFrame } from '../../utils/frameUtils';
+import { getFrame } from '../../utils/frameUtils';
 import { formatQuantity } from '../../utils/unitFormat';
 import { PanelSection } from '../common/PanelSection';
 
@@ -15,13 +15,8 @@ export function StateInspector() {
         );
     }
 
-    const points = simulationResult.trajectories[0] ?? [];
-    if (points.length === 0) return null;
-
-    const idx = findFrameIndex(simulationResult.trajectories, currentTime);
-    const p0 = points[idx]!;
-    const p1 = points[Math.min(idx + 1, points.length - 1)]!;
-    const frame = interpolateFrame(p0, p1, currentTime);
+    const frame = getFrame(simulationResult, currentTime);
+    if (!frame) return null;
 
     const speed = Math.sqrt(frame.velocity.x ** 2 + frame.velocity.y ** 2);
     // 引擎里 acceleration / kineticEnergy / potentialEnergy 都是可选字段:

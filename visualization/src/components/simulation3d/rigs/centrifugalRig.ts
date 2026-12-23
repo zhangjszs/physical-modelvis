@@ -3,30 +3,36 @@
  * 真实可调速旋转圆盘 + 径向刻度滑槽 + 摩擦块 + 离心脱轨与静摩擦力临界判定
  */
 import * as THREE from 'three';
-import { SceneRig } from '../EquipmentStage';
+import { PHYSICS_CONSTANTS } from 'physics-core';
+import { getFrame } from '../../../utils/frameUtils';
+import type { SceneRig } from '../EquipmentStage';
 import { makeCylinder, makeBox, makeArrow, makeTextSprite, updateTextSprite } from '../primitives';
 import { num } from './params';
 
-const WORLD_SCALE = 0.16;
+const BLOCK_Y = 0.52;
 
 interface CentrifugalHandles {
     discGroup: THREE.Group;
     block: THREE.Mesh;
-    shaft: THREE.Mesh;
     arrowFriction: THREE.ArrowHelper;
     arrowVelocity: THREE.ArrowHelper;
     statusLabel: THREE.Sprite;
     critLabel: THREE.Sprite;
-    r: number;
-    omega: number;
-    mu: number;
 }
 
 export const centrifugalRig: SceneRig = {
-    worldScale: WORLD_SCALE,
-    ballRadius: 0.001, // 槽内滑块与离心试管主导视觉
+    worldScale: 1,
+    ownParticles: true,
 
-    buildEquipment(scene, params) {
+    framing(_params, result) {
+        const travel =
+            result?.diagnostics.maxValues.slipStartT === 0 ? (result.trajectories[0]?.at(-1)?.position.y ?? 0) : 0;
+        const targetZ = -travel / 2;
+        const span = Math.max(2, travel);
+        return { position: [span * 0.8, span, targetZ + span], target: [0, BLOCK_Y, targetZ] };
+    },
+
+    buildEquipment(scene, params, result) {
         const group = new THREE.Group();
 
         // 1. 基座与电机马达壳体
@@ -93,9 +99,10 @@ export const centrifugalRig: SceneRig = {
 
         // 3. 摩擦滑块 (放置在转盘槽中)
         const block = makeBox(0.09, 0.06, 0.08, 0xef4444, 0.3, 0.2);
+        block.name = 'centrifugal-block';
         block.castShadow = true;
-        block.position.set(0.3, 0.05, 0);
-        discGroup.add(block);
+        block.position.set(0.3, BLOCK_Y, 0);
+        group.add(block);
 
         group.add(discGroup);
 
@@ -133,128 +140,67 @@ export const centrifugalRig: SceneRig = {
         const handles: CentrifugalHandles = {
             discGroup,
             block,
-            shaft,
             arrowFriction,
             arrowVelocity,
             statusLabel,
-            critLabel,
-            r: 0.3,
-            omega: 5,
-            mu: 0.5
+            critLabel
         };
 
-        this.updateEquipment(handles, params);
+        this.updateEquipment(handles, params, result);
         return { group, handles };
     },
 
-    updateEquipment(handles, params) {
+    updateEquipment(handles, params, result) {
         const h = handles as CentrifugalHandles;
-        const r = num(params['radius'], 0.3);
+        const radius = num(params['radius'], 0.3);
         const omega = num(params['angularSpeed'], 5);
         const mu = num(params['frictionCoeff'], 0.5);
-        const g = 9.8;
-        h.r = r;
-        h.omega = omega;
-        h.mu = mu;
-
-        // 临界角速度判定: ω_crit = √(μg / r)
-        const omegaCrit = Math.sqrt((mu * g) / Math.max(1e-3, r));
-        const willSlip = omega > omegaCrit;
-
-        // 设置物块在未脱轨时的初始半径位置
-        h.block.position.x = r;
-
-        if (h.statusLabel) {
-            updateTextSprite(h.statusLabel, `角速度 ω=${omega} rad/s | 半径 r=${r}m | μ=${mu}`, '#2563eb', 24);
-        }
-        if (h.critLabel) {
-            if (!willSlip) {
-                updateTextSprite(
-                    h.critLabel,
-                    `✅ 随盘转动 (静摩擦提供向心力: ω ≤ ω_临界 ${omegaCrit.toFixed(2)})`,
-                    '#059669',
-                    20
-                );
-            } else {
-                updateTextSprite(
-                    h.critLabel,
-                    `⚠️ 发生离心现象！(向心力不足: ω > ω_临界 ${omegaCrit.toFixed(2)})`,
-                    '#ef4444',
-                    20
-                );
-            }
-        }
+        const limits = result?.diagnostics.maxValues;
+        const omegaCrit = limits?.omegaCrit ?? Math.sqrt((mu * PHYSICS_CONSTANTS.g.value) / Math.max(1e-3, radius));
+        const willSlip = limits?.slipStartT === undefined ? omega > omegaCrit : limits.slipStartT >= 0;
+        h.block.position.copy(this.getOrigin(params, result));
+        updateTextSprite(h.statusLabel, `角速度 ω=${omega} rad/s | 初始半径 r=${radius} m | μ=${mu}`, '#2563eb', 22);
+        updateTextSprite(
+            h.critLabel,
+            willSlip
+                ? `沿切线释放（ω > ω临界 ${omegaCrit.toFixed(2)}）`
+                : `随盘转动（ω ≤ ω临界 ${omegaCrit.toFixed(2)}）`,
+            willSlip ? '#ef4444' : '#059669',
+            20
+        );
     },
 
     onAnimate(handles, ctx) {
         const h = handles as CentrifugalHandles;
-        if (!h.discGroup || !h.block) return;
+        const frame = getFrame(ctx.result ?? null, ctx.time);
+        if (!frame) return;
 
-        const omega = h.omega;
-        const r0 = h.r;
-        const mu = h.mu;
-        const g = 9.8;
-        const omegaCrit = Math.sqrt((mu * g) / Math.max(1e-3, r0));
-        const willSlip = omega > omegaCrit;
-        const t = ctx.time;
+        const omega = ctx.result?.diagnostics.maxValues.omega ?? num(ctx.params['angularSpeed'], 5);
+        h.discGroup.rotation.y = (omega * ctx.time) % (Math.PI * 2);
+        h.block.position.copy(this.getVisualPosition(frame.position, ctx.params, ctx.result));
 
-        // 转盘旋转角
-        const angle = (omega * t) % (Math.PI * 2);
-        h.discGroup.rotation.y = angle;
-
-        let currentR = r0;
-        if (willSlip) {
-            // 发生离心外滑
-            const slipA = (omega * omega - (mu * g) / r0) * 0.4;
-            currentR = Math.min(1.05, r0 + 0.5 * slipA * t * t);
-            h.block.position.x = currentR;
-        } else {
-            h.block.position.x = r0;
+        const acceleration = new THREE.Vector3(frame.acceleration?.x ?? 0, 0, -(frame.acceleration?.y ?? 0));
+        const velocity = new THREE.Vector3(frame.velocity.x, 0, -frame.velocity.y);
+        h.arrowFriction.visible = acceleration.lengthSq() > 0;
+        h.arrowVelocity.visible = velocity.lengthSq() > 0;
+        if (h.arrowFriction.visible) {
+            h.arrowFriction.position.copy(h.block.position);
+            h.arrowFriction.setLength(Math.min(0.5, acceleration.length() * 0.08), 0.1, 0.05);
+            h.arrowFriction.setDirection(acceleration.normalize());
         }
-
-        // 计算滑块的世界坐标
-        const worldX = currentR * Math.cos(angle);
-        const worldZ = -currentR * Math.sin(angle);
-        const worldPos = new THREE.Vector3(worldX, 0.52, worldZ);
-
-        // 矢量更新
-        if (h.arrowFriction && !willSlip) {
-            h.arrowFriction.visible = true;
-            h.arrowFriction.position.copy(worldPos);
-            // 静摩擦指向圆心
-            h.arrowFriction.setDirection(new THREE.Vector3(-worldX, 0, -worldZ).normalize());
-            h.arrowFriction.setLength(Math.min(0.5, currentR * 0.8), 0.1, 0.05);
-        } else if (h.arrowFriction) {
-            h.arrowFriction.visible = false;
-        }
-
-        if (h.arrowVelocity) {
-            h.arrowVelocity.position.copy(worldPos);
-            // 切线速度方向
-            const tangDir = new THREE.Vector3(-worldZ, 0, worldX).normalize();
-            h.arrowVelocity.setDirection(tangDir);
-            h.arrowVelocity.setLength(Math.min(0.6, omega * currentR * 0.15), 0.12, 0.06);
-        }
-
-        // 实时 HUD 随动更新
-        if (h.statusLabel) {
-            const m = num(ctx.params['mass'], 1);
-            const fCentReq = m * omega * omega * currentR;
-            const fMaxFrict = m * mu * g;
-            updateTextSprite(
-                h.statusLabel,
-                `ω=${omega.toFixed(1)}rad/s | r=${currentR.toFixed(2)}m | 向心力需求=${fCentReq.toFixed(1)}N, 最大静摩擦=${fMaxFrict.toFixed(1)}N`,
-                '#2563eb',
-                22
-            );
+        if (h.arrowVelocity.visible) {
+            h.arrowVelocity.position.copy(h.block.position);
+            h.arrowVelocity.setLength(Math.min(0.6, velocity.length() * 0.15), 0.12, 0.06);
+            h.arrowVelocity.setDirection(velocity.normalize());
         }
     },
 
-    getVisualPosition(pos, _params) {
-        return new THREE.Vector3(pos.x * WORLD_SCALE, 0.52, pos.y * WORLD_SCALE);
+    getVisualPosition(pos) {
+        return new THREE.Vector3(pos.x, BLOCK_Y, -pos.y);
     },
 
-    getOrigin(_params) {
-        return new THREE.Vector3(0.3, 0.52, 0);
+    getOrigin(params, result) {
+        const initial = result?.trajectories[0]?.[0]?.position ?? { x: num(params['radius'], 0.3), y: 0 };
+        return this.getVisualPosition(initial, params, result);
     }
 };

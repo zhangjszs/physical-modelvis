@@ -1,0 +1,20 @@
+'area:engine':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'physics-core/**'
+'area:render':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'visualization/src/rendering/**'
+          - 'visualization/src/components/simulation3d/**'
+'area:ci':
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/workflows/**'
+          - '.github/actions/**'
+'type:docs':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'docs/**'
+          - 'README.md'
+          - 'AGENTS.md'

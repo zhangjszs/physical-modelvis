@@ -9,7 +9,7 @@ import { createIronStand } from '../equipment/ironStand';
 import { createHelicalSpring, updateHelicalSpring, HelicalSpringHandles } from '../equipment/helicalSpring';
 import { createWeight } from '../equipment/weight';
 import { makeCylinder, makeTextSprite } from '../primitives';
-import { findFrameIndex, interpolateFrame } from '../../../utils/frameUtils';
+import { getFrame } from '../../../utils/frameUtils';
 import { num, setLabel } from './params';
 
 const WORLD_SCALE = 0.16;
@@ -183,13 +183,8 @@ export const hookeLawRig: SceneRig = {
     onAnimate(handles, { time, params, result }) {
         if (!result) return;
         const h = handles as HookeHandles;
-        const traj = result.trajectories[0] ?? [];
-        if (traj.length === 0) return;
-        const idx = findFrameIndex(result.trajectories, time);
-        const p0 = traj[idx];
-        const p1 = traj[Math.min(idx + 1, traj.length - 1)];
-        if (!p0) return;
-        const frame = p1 ? interpolateFrame(p0, p1, time) : p0;
+        const frame = getFrame(result, time);
+        if (!frame) return;
         const extension = hookeLawExtension(frame.position);
         updateHooke(h, extension, hookeLawReadouts(params, result));
     }

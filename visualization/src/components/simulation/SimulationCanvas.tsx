@@ -1,11 +1,18 @@
 import { useRef, useEffect, useCallback } from 'react';
-import { useSimulationStore } from '../../store/simulationStore';
+import {
+    ownsManagedPlayback,
+    ownsPendulumPlayback,
+    readPendulumFrame,
+    readCollisionFrame,
+    readProjectileFrame,
+    useSimulationStore
+} from '../../store/simulationStore';
 import { CoordinateTransformer } from '../../rendering/CoordinateTransformer';
 import { CanvasRenderer } from '../../rendering/CanvasRenderer';
 import { setupHiDPICanvas } from '../../rendering/dpr';
 import { COLORS } from '../../utils/colorMap';
 import { getThemeTokens } from '../../utils/themeTokens';
-import { findFrameIndex, interpolateFrame, getPlaybackDuration } from '../../utils/frameUtils';
+import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
 import type { TrajectoryPoint, SimulationResult } from 'physics-core';
 import type { Vec2 } from '../../types/visualization';
 import {
@@ -598,7 +605,12 @@ export function SimulationCanvas() {
             const dpr = setupHiDPICanvas(canvas, cssW, cssH);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             transformerRef.current = new CoordinateTransformer(cssW, cssH);
-            rendererRef.current = new CanvasRenderer(ctx, transformerRef.current, visibleLayers, isDark);
+            rendererRef.current = new CanvasRenderer(
+                ctx,
+                transformerRef.current,
+                useSimulationStore.getState().visibleLayers,
+                isDarkRef.current
+            );
             rendererRef.current.setDpr(dpr);
             if (is3DScene) {
                 rendererRef.current.set3DEnabled(true, cssW, cssH);
@@ -606,7 +618,16 @@ export function SimulationCanvas() {
         };
         resize();
         window.addEventListener('resize', resize);
-        return () => window.removeEventListener('resize', resize);
+        // 单摆窄屏舞台会随抽屉改变尺寸，不一定触发 window resize。
+        const observer =
+            currentScene === 'simple-pendulum' && typeof ResizeObserver !== 'undefined'
+                ? new ResizeObserver(resize)
+                : null;
+        if (canvas.parentElement) observer?.observe(canvas.parentElement);
+        return () => {
+            window.removeEventListener('resize', resize);
+            observer?.disconnect();
+        };
     }, [currentScene]);
 
     useEffect(() => {
@@ -685,7 +706,13 @@ export function SimulationCanvas() {
         if (!canvas || !renderer || !transformer) return;
 
         // 从 ref 读最新时间 — 保证 rAF loop 每帧拿到最新值, 无需把 currentTime 放进 deps
-        const currentTime = currentTimeRef.current;
+        const activePendulum = currentScene === 'simple-pendulum' && ownsPendulumPlayback(simulationResult);
+        const currentTime = ownsManagedPlayback(simulationResult)
+            ? useSimulationStore.getState().currentTime
+            : currentTimeRef.current;
+        const pendulumFrame = activePendulum ? readPendulumFrame(simulationResult, currentTime) : null;
+        const recording = activePendulum ? useSimulationStore.getState().recordedPendulum : null;
+        const recordedTitle = recording?.title;
 
         const ctx = canvas.getContext('2d')!;
         const { w: cssW, h: cssH } = logicalSizeRef.current;
@@ -736,7 +763,15 @@ export function SimulationCanvas() {
                 isDark,
                 params: parameters,
                 simulationResult,
-                currentTime
+                currentTime,
+                scientificTrace: visibleLayers.trajectory,
+                recordedTracePairs: recording?.trailPairs,
+                collisionSamples:
+                    currentScene === 'collision' ? readCollisionFrame(simulationResult, currentTime) : null,
+                projectileSample:
+                    currentScene === 'projectile'
+                        ? readProjectileFrame(simulationResult, currentTime)?.sample
+                        : undefined
             };
             switch (currentScene) {
                 case 'hooke-law':
@@ -977,7 +1012,7 @@ export function SimulationCanvas() {
                     drawCurveVelocityDirectionScene(sceneOpts);
                     break;
                 case 'simple-pendulum':
-                    drawSimplePendulumScene(sceneOpts);
+                    drawSimplePendulumScene({ ...sceneOpts, pendulumFrame, recordedTitle });
                     break;
                 case 'energy-conservation':
                     drawEnergyConservationScene(sceneOpts);
@@ -1115,13 +1150,8 @@ export function SimulationCanvas() {
         }
 
         if (isAirTrack) {
-            const trajectories = simulationResult.trajectories;
-            const points = trajectories[0] ?? [];
-            if (points.length === 0) return;
-            const idx = findFrameIndex(trajectories, currentTime);
-            const p0 = points[idx]!;
-            const p1 = points[Math.min(idx + 1, points.length - 1)]!;
-            const frame = interpolateFrame(p0, p1, currentTime);
+            const frame = getFrame(simulationResult, currentTime);
+            if (!frame) return;
             airflowParticlesRef.current = drawAirTrackScene(
                 ctx,
                 cssW,
@@ -1254,10 +1284,8 @@ export function SimulationCanvas() {
                 renderer.drawTrajectory(entryPositions, entry.color, pastCount);
 
                 // 当前帧物体
-                const cIdx = findFrameIndex([entryTraj], currentTime);
-                const cp0 = entryTraj[cIdx]!;
-                const cp1 = entryTraj[Math.min(cIdx + 1, entryTraj.length - 1)]!;
-                const cFrame = interpolateFrame(cp0, cp1, currentTime);
+                const cFrame = getFrame(entry.result, currentTime);
+                if (!cFrame) continue;
                 renderer.drawBody(cFrame.position, 0.12, entry.color, `${entry.paramValue}`);
                 if (visibleLayers.velocityVector && cFrame.velocity) {
                     renderer.drawVector(cFrame.position, cFrame.velocity, entry.color, '', 0.12);
@@ -1267,10 +1295,8 @@ export function SimulationCanvas() {
 
         // ========== 单仿真模式 (原有逻辑) ==========
         if (!inCompareMode) {
-            const idx = findFrameIndex(trajectories, currentTime);
-            const p0 = points[idx]!;
-            const p1 = points[Math.min(idx + 1, points.length - 1)]!;
-            const frame = interpolateFrame(p0, p1, currentTime);
+            const frame = getFrame(simulationResult, currentTime);
+            if (!frame) return;
 
             if (isCircular) {
                 renderer.drawCircularMotionSetup(
@@ -1290,12 +1316,8 @@ export function SimulationCanvas() {
 
             if (isCollision && trajectories.length > 1) {
                 for (let bi = 0; bi < trajectories.length; bi++) {
-                    const traj = trajectories[bi] ?? [];
-                    if (traj.length === 0) continue;
-                    const biIdx = findFrameIndex([traj], currentTime);
-                    const bp0 = traj[biIdx]!;
-                    const bp1 = traj[Math.min(biIdx + 1, traj.length - 1)]!;
-                    const bFrame = interpolateFrame(bp0, bp1, currentTime);
+                    const bFrame = getFrame(simulationResult, currentTime, bi);
+                    if (!bFrame) continue;
                     const bColor = collisionColors[bi % collisionColors.length] ?? COLORS.body;
                     renderer.drawBody(bFrame.position, 0.15, bColor, `物体${bi + 1}`);
                     if (visibleLayers.velocityVector) {
@@ -1449,7 +1471,11 @@ export function SimulationCanvas() {
                 fpsRef.current = fpsRef.current === 0 ? instFps : fpsRef.current * 0.9 + instFps * 0.1;
             }
 
-            if (isPlayingRef.current && simulationResultRef.current) {
+            if (
+                isPlayingRef.current &&
+                simulationResultRef.current &&
+                !ownsManagedPlayback(simulationResultRef.current)
+            ) {
                 const trajectories = simulationResultRef.current.trajectories;
                 const totalDuration = getPlaybackDuration(trajectories);
                 const newTime = currentTimeRef.current + delta * playbackSpeedRef.current;
@@ -1619,7 +1645,11 @@ export function SimulationCanvas() {
     }, [simulationResult, pause, setCurrentTime]);
 
     return (
-        <div className="canvas-wrapper">
+        <div
+            className={
+                currentScene === 'simple-pendulum' ? 'canvas-wrapper canvas-wrapper--pendulum' : 'canvas-wrapper'
+            }
+        >
             <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
         </div>
     );

@@ -7,7 +7,6 @@ import { PhysicsModelBase } from './base.js';
 const R_inf = 1.097e7;
 // 基态能量 (eV)
 const E1_eV = -13.6;
-// eV → J
 
 /**
  * 玻尔氢原子模型 — 能级 + 发射/吸收光谱 (选必三 第四章 §4)
@@ -96,26 +95,24 @@ export class BohrModel extends PhysicsModelBase {
         const spectrumDiagram: ChartSeries = {
             xLabel: '跃迁',
             yLabel: '波长 λ (nm)',
-            xUnit: 'nm',
+            xUnit: '',
             yUnit: 'nm',
             points: seriesLines.map((t, i) => ({ x: i, y: parseFloat(t.lambdaNm.toFixed(1)) }))
         };
 
         // 关键帧：巴尔末系前 4 条谱线 (Hα, Hβ, Hγ, Hδ)
         const keyframes: Keyframe[] = [];
-        const visibleLines = transitions
-            .filter(t => t.seriesLabel === 'Balmer')
-            .sort((a, b) => a.lambdaNm - b.lambdaNm)
-            .slice(0, 4);
+        const balmerLines = transitions.filter(t => t.seriesLabel === 'Balmer');
         const lineNames = ['Hα', 'Hβ', 'Hγ', 'Hδ'];
-        for (let i = 0; i < visibleLines.length && i < 4; i++) {
-            const line = visibleLines[i]!;
+        for (const line of balmerLines) {
+            const name = lineNames[line.nHigh - 3];
+            if (!name) break;
             keyframes.push({
-                label: lineNames[i]!,
+                label: name,
                 t: 0,
                 position: { x: line.nHigh, y: line.dE },
                 velocity: { x: 0, y: 0 },
-                description: `${lineNames[i]}：n=${line.nHigh}→${line.nLow}，ΔE=${line.dE.toFixed(2)} eV，λ=${line.lambdaNm.toFixed(1)} nm`
+                description: `${name}：n=${line.nHigh}→${line.nLow}，ΔE=${line.dE.toFixed(2)} eV，λ=${line.lambdaNm.toFixed(1)} nm`
             });
         }
 
@@ -124,6 +121,7 @@ export class BohrModel extends PhysicsModelBase {
             { t: 0, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 }, kineticEnergy: 0, potentialEnergy: 0 }
         ];
 
+        const example = seriesLines[0];
         const steps: ExplanationStep[] = [
             {
                 order: 1,
@@ -133,8 +131,11 @@ export class BohrModel extends PhysicsModelBase {
             },
             {
                 order: 2,
-                description: '${nHigh}→${nLow} 发射光子',
-                formula: 'ΔE = |E_{n_{low}} − E_{n_{high}}|',
+                description: example ? `n=${example.nHigh}→${example.nLow} 发射光子` : '当前线系没有可用跃迁',
+                formula: 'ΔE = E_{n_{high}} − E_{n_{low}}',
+                calculation: example
+                    ? `ΔE=${example.dE.toFixed(2)} eV，λ=${example.lambdaNm.toFixed(1)} nm`
+                    : undefined,
                 result: `${seriesNameZh} 包含 ${seriesLines.length} 条谱线`
             },
             {
@@ -146,8 +147,8 @@ export class BohrModel extends PhysicsModelBase {
         ];
 
         // visible balmer lines: H-α(656nm), H-β(486nm), H-γ(434nm), H-δ(410nm)
-        const balmerSummary = transitions
-            .filter(t => t.seriesLabel === 'Balmer' && t.visible)
+        const balmerSummary = balmerLines
+            .filter(t => t.visible)
             .map(t => `n=${t.nHigh}→${t.nLow} λ=${t.lambdaNm.toFixed(0)}nm`)
             .join(', ');
 
@@ -169,11 +170,8 @@ export class BohrModel extends PhysicsModelBase {
                 rangeCheck: { withinRange: true, warnings: [] }
             },
             explanation: {
-                summary: `${seriesNameZh}：${transitions.length} 条谱线 (n=${nBase}→2..${maxN})，可见光区包含 ${balmerSummary || '无'}`,
-                steps: steps.map(s => ({
-                    ...s,
-                    formula: (s.formula ?? '').includes('${') ? '能级跃迁' : (s.formula ?? '')
-                })),
+                summary: `${seriesNameZh}：${seriesLines.length} 条谱线（上能级最高 n=${maxN}，下能级 n=${nBase}），可见巴尔末线 ${balmerSummary || '无'}`,
+                steps,
                 formulas: [
                     {
                         name: '能级公式',

@@ -1,32 +1,14 @@
-## 变更说明 (Summary)
+## 变更说明
 
-简要描述本次 PR 的目标与实现方案：
+<!-- 说明改动目的、影响范围和需要审查的行为。有相关 Issue 时填写 Refs #编号。需独立验收的 Issue 由验收方确认后关闭。 -->
 
-## 变更类型 (Type of Change)
+## 验证证据
 
-- [ ] 🐛 Bug 修复 (Fix)
-- [ ] ✨ 新功能 / 新物理场景 (Feature)
-- [ ] 📐 物理模型 / 守恒律 / 求解器优化 (Physics Model)
-- [ ] 🎨 渲染层优化 / 单一真源契约迁移 (Rendering)
-- [ ] 📝 文档更新 (Docs)
-- [ ] 🛠️ 工程化 / 构建 / CI / 脚本整理 (Engineering)
+<!-- 写明已运行的命令与结果。涉及场景交互时，给出场景、参数、视口或播放时刻及实际观察。记录失败项、未运行项和剩余风险。 -->
 
-## 关联 Issue (Related Issue)
+- [ ] 已自审 diff，且 `npm run precheck` 通过
+- [ ] 如涉及引擎改动，已重建 `physics-core` 再验证前端
+- [ ] 如涉及物理或渲染，已核对适用的公式、单位、参数边界及引擎单一真源契约
+- [ ] 如修复可回归的缺陷，已覆盖触发条件和相关边界
 
-Closes #
-
-## 质量核对清单 (Checklist)
-
-提交 PR 前请确认已在本地完成以下核对：
-
-- [ ] **物理引擎重建**：若修改了 `physics-core/src/**`，已在本地执行 `cd physics-core && npm run build`
-- [ ] **全量门禁**：本地运行 `npm run precheck` 全部通过
-  - [ ] `build:core` (物理引擎构建)
-  - [ ] `typecheck` (严格类型检查无报错)
-  - [ ] `lint` (ESLint 静态分析通过)
-  - [ ] `format:check` (Prettier 格式检查通过)
-  - [ ] `test` (全量单元测试与准确性测试通过)
-  - [ ] `selfcheck` (11 层物理自检 L0-L6 + L8-L11 全部 PASS)
-- [ ] **渲染单一真源契约**：涉及渲染修改时，已确保消费 `simulationResult`，无公式脱靶漂移
-- [ ] **测试覆盖**：新增或修改的核心函数具备正向与边界测试用例
-- [ ] **无调试残留**：无未使用的 import、未清理的 `console.log` 或临时注释放行
+适用范围与交付约定见 [AGENTS.md](../AGENTS.md) 和 [研发工作流](../docs/WORKFLOW.md)。

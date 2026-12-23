@@ -46,7 +46,7 @@
 | `doppler-effect` | 力学 | 多普勒效应 (声源运动) | doppler | dopplerRig | 1 | 0/3 | 1动/1条·2图 | OK | 已修复 | — | F-A2 已修: 新建 dopplerRig(移动波源+同心波前+双观察者), 前/后 f′ 读 charts.fprime_vs_theta(548.39/459.46), 信息牌读 maxValues(v=340/λ=0.68)+「读数源自引擎」; 旧 waveRig 的 v=1.00m/s 已消除; scene-rig-physics 增 4 例 |
 | `water-diffraction` | 力学 | 水波衍射 (遇障碍物) | water-diffraction | waveOpticsRig | 0.16 | 2/8 | 1动/1条·2图 | OK | 通过(基线) |  | 探针 OK + 引擎求解 OK + 单源契约/coverage 守卫绿; 待批次内逐景复核 |
 | `sound-interference` | 力学 | 声波干涉 (双喇叭) | sound-interference | soundInterferenceRig | 1 | 0/8 | 1动/1条·2图 | OK | 已修复 | — | F-A3 已修: 新建 soundInterferenceRig：双喇叭+同心波前+引擎 scan_line 强度剖面；观察点 I/I₀=0.482/λ=0.68/f=500 读 maxValues；替代误用 waveOpticsRig(光干涉)；scene-rig-physics 增 2 例 |
-| `projectile-collision` | 力学 | 平抛碰撞 (验证动量守恒) | projectile-collision | collisionRig | 0.16 | 2/4 | 1动/1条·2图 | OK | 通过(基线) |  | 探针 OK + 引擎求解 OK + 单源契约/coverage 守卫绿; 待批次内逐景复核 |
+| `projectile-collision` | 力学 | 平抛碰撞 (验证动量守恒) | projectile-collision | projectileCollisionRig | 1 | 2/4 | 2动/2条·2图 | OK | 已修复 |  | 旧引擎只采样入射球未碰撞平抛, 2D 自绘 0.3 s 桌面段并自算碰后运动, 3D 误绑水平 collisionRig 且丢弃 y. 已修: 引擎输出碰后双轨迹, 2D/3D 读 getFrame, 专用实验台 rig 按 OP/OM/ON 落点布置 |
 | `newton-tube` | 力学 | 牛顿管 (真空 vs 空气) | uniform-accelerated | newtonTubeRig | 0.16 | 3/3 | 1动/1条·5图 | OK | 通过(基线) |  | 探针 OK + 引擎求解 OK + 单源契约/coverage 守卫绿; 待批次内逐景复核 |
 | `work-energy` | 力学 | 动能定理 W = ΔEk | uniform-accelerated | workEnergyRig | 0.16 | 3/3 | 1动/1条·5图 | OK | 通过(基线) |  | 探针 OK + 引擎求解 OK + 单源契约/coverage 守卫绿; 待批次内逐景复核 |
 | `ball-xt` | 力学 | 小球 x-t 图像 (简谐运动) | simple-pendulum | ballXtRig | 0.16 | 4/4 | 1动/1条·5图 | OK | 通过(基线) |  | 探针 OK + 引擎求解 OK + 单源契约/coverage 守卫绿; 待批次内逐景复核 |

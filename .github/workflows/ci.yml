@@ -16,9 +16,11 @@ jobs:
     env:
       SMOKE_BROWSER_CHANNEL: ""
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
           cache: npm
@@ -52,6 +54,9 @@ jobs:
         run: npm test
         working-directory: visualization
 
+      - name: Lab OS Bridge v1 独立单元测试
+        run: npm run test:bridge
+
       - name: 测试数与文档一致性校验
         run: node scripts/count-tests.mjs --check --from-report
 
@@ -67,11 +72,26 @@ jobs:
       - name: 首屏包体积门禁 (≤70kB gzip)
         run: node scripts/check-bundle-size.mjs
 
+      - name: 科学播放三种回退构建
+        run: node scripts/verify-playback-rollback.mjs
+
       - name: physics-core 发布 dry-run 门禁 (#107, 不发布/不触网/无 token)
         run: node scripts/check-publish-dryrun.mjs
 
       - name: 安装 Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: |
+          for delay in 0 5 10 20; do
+            if [ "$delay" -gt 0 ]; then
+              echo "Chromium 安装失败，${delay} 秒后重试"
+              sleep "$delay"
+            fi
+            if npx playwright install --with-deps chromium; then
+              exit 0
+            else
+              status=$?
+            fi
+          done
+          exit "$status"
 
       - name: 启动生产构建 preview 服务（后台）
         run: nohup npx vite preview --port 4173 --strictPort > /tmp/vite-preview.log 2>&1 &
@@ -167,13 +187,57 @@ jobs:
         env:
           BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
 
+      - name: 科学图形跨场景同帧回归
+        run: node scripts/verify-scientific-playback-smoke.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+
+      - name: 高密曲线保峰、断线与按需加载
+        run: node scripts/verify-dense-series.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+
+      - name: 科学图形 20 轮三维切场资源回收（系统字体）
+        timeout-minutes: 4
+        run: node scripts/verify-stage-lifecycle.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+          STAGE_LIFECYCLE_FONT_MODE: system
+
       - name: 输出 preview 服务日志（仅失败时）
         if: failure()
         run: tail -60 /tmp/vite-preview.log || true
 
       - name: 上传构建产物
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: visualization-dist
           path: visualization/dist
           retention-days: 7
+
+      # 根路径与 Pages 子路径产物分开保存；PR 不部署。
+      - name: 独立静态托管根路径构建与响应头检查
+        run: |
+          env -u VITE_BASE_PATH npm run build -w visualization -- --outDir dist-root
+          cmp visualization/public/_headers visualization/dist-root/_headers
+          grep -F 'src="/assets/' visualization/dist-root/index.html
+
+      - name: Lab OS Bridge 浏览器双构建验证（仅 CI 路由）
+        run: node visualization/tests/integrations/bridge-browser.mjs
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: visualization-root-preview
+          path: visualization/dist-root
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    # Only publish the exact artifact that passed all CI gates on main.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: ci
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: $/.github/workflows/deploy.yml

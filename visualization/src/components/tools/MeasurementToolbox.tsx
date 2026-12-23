@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useSimulationStore } from '../../store/simulationStore';
-import { findFrameIndex, interpolateFrame, getPlaybackDuration } from '../../utils/frameUtils';
+import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
 
 interface Point {
     x: number;
@@ -115,12 +115,8 @@ export function MeasurementToolbox() {
         const trajectory = simulationResult.trajectories[0] ?? [];
         if (trajectory.length < 2) return;
 
-        const idx = findFrameIndex(simulationResult.trajectories, currentTime);
-        const p0 = trajectory[idx];
-        const p1 = trajectory[Math.min(idx + 1, trajectory.length - 1)];
-        if (!p0 || !p1) return;
-
-        const frame = interpolateFrame(p0, p1, currentTime);
+        const frame = getFrame(simulationResult, currentTime);
+        if (!frame) return;
         const speed = Math.sqrt(frame.velocity.x * frame.velocity.x + frame.velocity.y * frame.velocity.y);
 
         // 视口相对投影：假设舞台中心基准点 (简化模型)
