@@ -76,6 +76,7 @@ export const SCENE_TO_MODULE: Record<string, ModuleKey> = {
     'circular-motion': 'eMech',
     collision: 'eMech',
     momentum: 'eMech',
+    'projectile-collision': 'eMech',
     orbital: 'eMech',
     'moon-earth-test': 'eMech',
     cavendish: 'eMech',
@@ -118,7 +119,6 @@ export const SCENE_TO_MODULE: Record<string, ModuleKey> = {
     'forced-vibration-freq': 'optics',
     'resonance-curve': 'optics',
     'double-pendulum-sync': 'optics',
-    'projectile-collision': 'optics',
 
     // —— 选必二（电磁感应/传感器）——
     'magnetic-force': 'induction',

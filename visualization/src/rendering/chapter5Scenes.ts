@@ -489,6 +489,118 @@ export function drawCurveVelocityDirectionScene(opts: MechanicsSceneOptions): vo
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
+export interface ProjectileCollisionReadouts {
+    tFall: number;
+    v1After: number;
+    v2After: number;
+    OP: number;
+    OM: number;
+    ON: number;
+    OM_signed: number;
+    ON_signed: number;
+    pBefore: number;
+    pAfter: number;
+    source: 'engine' | 'fallback';
+}
+
+function finiteMax(result: SimulationResult | null, key: string): number | undefined {
+    const raw = result?.diagnostics?.maxValues?.[key];
+    return typeof raw === 'number' && Number.isFinite(raw) ? raw : undefined;
+}
+
+/** 平抛碰撞读数: 优先引擎 maxValues, 缺测时回退解析式. */
+export function readEngineProjectileCollision(
+    params: Record<string, number>,
+    result: SimulationResult | null
+): ProjectileCollisionReadouts {
+    const m1 = params['m1'] ?? 0.1;
+    const m2 = params['m2'] ?? 0.1;
+    const v1 = params['v1Initial'] ?? 2;
+    const tableH = params['tableHeight'] ?? 0.8;
+    const e = params['restitution'] ?? 1;
+    const g = params['gravity'] ?? G_ACCELERATION;
+    const tFallFallback = Math.sqrt((2 * tableH) / Math.max(1e-9, g));
+    const v1AfterFallback = ((m1 - e * m2) * v1) / (m1 + m2);
+    const v2AfterFallback = ((1 + e) * m1 * v1) / (m1 + m2);
+
+    const tFall = finiteMax(result, 'tFall') ?? tFallFallback;
+    const v1After = finiteMax(result, 'v1After') ?? v1AfterFallback;
+    const v2After = finiteMax(result, 'v2After') ?? v2AfterFallback;
+    const OP = finiteMax(result, 'OP') ?? v1 * tFall;
+    const OM_signed = finiteMax(result, 'OM_signed') ?? v1After * tFall;
+    const ON_signed = finiteMax(result, 'ON_signed') ?? v2After * tFall;
+    const OM = finiteMax(result, 'OM') ?? Math.abs(OM_signed);
+    const ON = finiteMax(result, 'ON') ?? Math.abs(ON_signed);
+    const pBefore = finiteMax(result, 'pBefore') ?? m1 * v1;
+    const pAfter = finiteMax(result, 'pAfter') ?? m1 * v1After + m2 * v2After;
+    const source =
+        finiteMax(result, 'tFall') !== undefined && finiteMax(result, 'OM_signed') !== undefined
+            ? 'engine'
+            : 'fallback';
+
+    return { tFall, v1After, v2After, OP, OM, ON, OM_signed, ON_signed, pBefore, pAfter, source };
+}
+
+export interface ProjectileCollisionLayout {
+    scale: number;
+    groundY: number;
+    collisionX: number;
+    tableTop: number;
+    tableLeft: number;
+    tableRight: number;
+}
+
+/** 2D 板书布局: 水平/竖直共用同一 px/m, 桌沿为碰撞原点. */
+export function projectileCollisionLayout(
+    width: number,
+    height: number,
+    tableH: number,
+    readouts: Pick<ProjectileCollisionReadouts, 'OP' | 'OM_signed' | 'ON_signed'>
+): ProjectileCollisionLayout {
+    const groundY = height - 86;
+    const minX = Math.min(-1.1, readouts.OM_signed, readouts.ON_signed, 0);
+    const maxX = Math.max(1.1, readouts.OP, readouts.OM_signed, readouts.ON_signed);
+    const xSpan = Math.max(0.4, maxX - minX);
+    const ySpan = Math.max(0.2, tableH);
+    const scale = Math.min((width * 0.52) / xSpan, (groundY - 88) / ySpan, 220);
+    const collisionX = width * 0.18 + (0 - minX) * scale;
+    const tableTop = groundY - tableH * scale;
+    const tableRight = collisionX;
+    const tableLeft = Math.max(24, collisionX - Math.max(1.2, -minX + 0.35) * scale);
+    return { scale, groundY, collisionX, tableTop, tableLeft, tableRight };
+}
+
+function drawProjectileBall(ctx: CanvasRenderingContext2D, x: number, y: number, inner: string, outer: string): void {
+    const grad = ctx.createRadialGradient(x - 3, y - 3, 2, x, y, 10);
+    grad.addColorStop(0, inner);
+    grad.addColorStop(1, outer);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, 10, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+function drawEngineFlightPath(
+    ctx: CanvasRenderingContext2D,
+    result: SimulationResult | null,
+    trajectoryIndex: number,
+    layout: ProjectileCollisionLayout,
+    color: string
+): void {
+    const points = result?.trajectories[trajectoryIndex];
+    if (!points?.length) return;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    points.forEach((point, i) => {
+        const x = layout.collisionX + point.position.x * layout.scale;
+        const y = layout.groundY - point.position.y * layout.scale;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+}
+
 export function drawProjectileCollisionScene(opts: MechanicsSceneOptions): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
     const m1 = params['m1'] ?? 0.1;
@@ -497,143 +609,87 @@ export function drawProjectileCollisionScene(opts: MechanicsSceneOptions): void 
     const tableH = params['tableHeight'] ?? 0.8;
     const e = params['restitution'] ?? 1;
     const g = params['gravity'] ?? G_ACCELERATION;
-    const tFall = Math.sqrt((2 * tableH) / g);
-    const v1After = ((m1 - e * m2) * v1) / (m1 + m2);
-    const v2After = ((1 + e) * m1 * v1) / (m1 + m2);
-    const maxVals = simulationResult?.diagnostics?.maxValues as
-        | {
-              OP?: number;
-              OM?: number;
-              ON?: number;
-              OM_signed?: number;
-              ON_signed?: number;
-              tFall?: number;
-              v1After?: number;
-              v2After?: number;
-              pBefore?: number;
-              pAfter?: number;
-          }
-        | undefined;
-    const engT = maxVals?.tFall ?? tFall;
-    const engV1After = maxVals?.v1After ?? v1After;
-    const engV2After = maxVals?.v2After ?? v2After;
-    const OP = maxVals?.OP ?? v1 * engT;
-    const OM = maxVals?.OM ?? Math.abs(engV1After) * engT;
-    const ON = maxVals?.ON ?? Math.abs(engV2After) * engT;
-    const OM_signed = maxVals?.OM_signed ?? engV1After * engT;
-    const ON_signed = maxVals?.ON_signed ?? engV2After * engT;
-    const fallScale = 150 / Math.max(0.01, tableH);
+    const readouts = readEngineProjectileCollision(params, simulationResult);
+    const { tFall: engT, v1After: engV1After, v2After: engV2After, OP, OM, ON, OM_signed, ON_signed } = readouts;
+    const layout = projectileCollisionLayout(width, height, tableH, readouts);
+    const { scale, groundY, collisionX, tableTop, tableLeft, tableRight } = layout;
 
-    const groundY = height - 50;
-    const tableTop = groundY - tableH * 150;
-    const tableLeft = width * 0.15;
-    const tableRight = width * 0.5;
-
-    drawTitle(ctx, '平抛碰撞 (验证动量守恒)', width, isDark);
+    if (width >= 560) drawTitle(ctx, '平抛碰撞 (验证动量守恒)', width, isDark);
     drawGround(ctx, groundY, width, isDark);
 
-    // 实验台
     ctx.fillStyle = isDark ? '#334155' : '#cbd5e1';
     ctx.fillRect(tableLeft, tableTop, tableRight - tableLeft, 8);
     ctx.strokeStyle = isDark ? '#475569' : '#94a3b8';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(tableLeft + 20, tableTop + 8);
-    ctx.lineTo(tableLeft + 20, groundY);
-    ctx.moveTo(tableRight - 20, tableTop + 8);
-    ctx.lineTo(tableRight - 20, groundY);
+    ctx.moveTo(tableLeft + 18, tableTop + 8);
+    ctx.lineTo(tableLeft + 18, groundY);
+    ctx.moveTo(tableRight - 10, tableTop + 8);
+    ctx.lineTo(tableRight - 10, groundY);
     ctx.stroke();
 
-    // 斜轨
     ctx.strokeStyle = isDark ? '#64748b' : '#475569';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(tableLeft, tableTop - 60);
-    ctx.quadraticCurveTo(tableLeft + 40, tableTop, tableLeft + 80, tableTop);
+    ctx.moveTo(tableLeft, tableTop - 52);
+    ctx.quadraticCurveTo(tableLeft + 36, tableTop, tableLeft + 72, tableTop);
     ctx.stroke();
 
-    const collisionX = tableRight;
-    const collisionY = tableTop;
-    const isPreCollision = currentTime < 0.3;
+    drawEngineFlightPath(ctx, simulationResult, 0, layout, 'rgba(37,99,235,0.55)');
+    drawEngineFlightPath(ctx, simulationResult, 1, layout, 'rgba(220,38,38,0.55)');
 
-    if (isPreCollision) {
-        const preX = tableLeft + 80 + (collisionX - tableLeft - 80) * (currentTime / 0.3);
-        const grad1 = ctx.createRadialGradient(preX - 3, collisionY - 13, 2, preX, collisionY - 10, 10);
-        grad1.addColorStop(0, '#93c5fd');
-        grad1.addColorStop(1, '#1d4ed8');
-        ctx.fillStyle = grad1;
+    const frameA = getFrame(simulationResult, currentTime, 0);
+    const frameB = getFrame(simulationResult, currentTime, 1);
+    const tClamped = Math.min(Math.max(0, currentTime), engT);
+    const fallbackA = {
+        x: engV1After * tClamped,
+        y: Math.max(0, tableH - 0.5 * g * tClamped * tClamped)
+    };
+    const fallbackB = {
+        x: engV2After * tClamped,
+        y: Math.max(0, tableH - 0.5 * g * tClamped * tClamped)
+    };
+    const posA = frameA?.position ?? fallbackA;
+    const posB = frameB?.position ?? fallbackB;
+    drawProjectileBall(ctx, collisionX + posA.x * scale, groundY - posA.y * scale, '#93c5fd', '#1d4ed8');
+    drawProjectileBall(ctx, collisionX + posB.x * scale, groundY - posB.y * scale, '#fca5a5', '#b91c1c');
+
+    const marks = [
+        { x: collisionX + OP * scale, label: 'OP', color: PURPLE },
+        { x: collisionX + OM_signed * scale, label: OM_signed < 0 ? 'OM(反)' : 'OM', color: BLUE },
+        { x: collisionX + ON_signed * scale, label: 'ON', color: RED }
+    ];
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.3)' : 'rgba(100,116,139,0.2)';
+    ctx.lineWidth = 1;
+    marks.forEach((mark, i) => {
         ctx.beginPath();
-        ctx.arc(preX, collisionY - 10, 10, 0, Math.PI * 2);
+        ctx.moveTo(mark.x, groundY - 5);
+        ctx.lineTo(mark.x, groundY + 5);
+        ctx.stroke();
+        const stacked = marks.slice(0, i).filter(prev => Math.abs(prev.x - mark.x) < 18).length;
+        ctx.fillStyle = mark.color;
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(mark.label, mark.x, groundY + 16 + stacked * 13);
+    });
+    ctx.setLineDash([]);
+
+    if (width >= 640) {
+        ctx.fillStyle = panelFill(isDark);
+        roundRectPath(ctx, width * 0.62, height * 0.18, 230, 80, 8);
         ctx.fill();
-        const grad2 = ctx.createRadialGradient(collisionX - 3, collisionY - 13, 2, collisionX, collisionY - 10, 10);
-        grad2.addColorStop(0, '#fca5a5');
-        grad2.addColorStop(1, '#b91c1c');
-        ctx.fillStyle = grad2;
-        ctx.beginPath();
-        ctx.arc(collisionX, collisionY - 10, 10, 0, Math.PI * 2);
-        ctx.fill();
-    } else {
-        const tAfter = currentTime - 0.3;
-        const fallY = 0.5 * g * tAfter * tAfter;
-        const fallYpx = fallY * fallScale;
-
-        const ball1X = collisionX + engV1After * tAfter * 40;
-        const ball1Y = collisionY + fallYpx;
-        if (ball1Y < groundY) {
-            const g1 = ctx.createRadialGradient(ball1X - 3, ball1Y - 3, 2, ball1X, ball1Y, 10);
-            g1.addColorStop(0, '#93c5fd');
-            g1.addColorStop(1, '#1d4ed8');
-            ctx.fillStyle = g1;
-            ctx.beginPath();
-            ctx.arc(ball1X, Math.min(ball1Y, groundY - 10), 10, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        const ball2X = collisionX + engV2After * tAfter * 40;
-        const ball2Y = collisionY + fallYpx;
-        if (ball2Y < groundY) {
-            const g2 = ctx.createRadialGradient(ball2X - 3, ball2Y - 3, 2, ball2X, ball2Y, 10);
-            g2.addColorStop(0, '#fca5a5');
-            g2.addColorStop(1, '#b91c1c');
-            ctx.fillStyle = g2;
-            ctx.beginPath();
-            ctx.arc(ball2X, Math.min(ball2Y, groundY - 10), 10, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        const opX = collisionX + OP * 40;
-        const omX = collisionX + OM_signed * 40;
-        const onX = collisionX + ON_signed * 40;
-
-        ctx.setLineDash([3, 3]);
-        ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.3)' : 'rgba(100,116,139,0.2)';
-        ctx.lineWidth = 1;
-        [opX, omX, onX].forEach((x, i) => {
-            ctx.beginPath();
-            ctx.moveTo(x, groundY - 5);
-            ctx.lineTo(x, groundY + 5);
-            ctx.stroke();
-            const labels = ['OP', OM_signed < 0 ? 'OM(反)' : 'OM', 'ON'];
-            const colors = [PURPLE, BLUE, RED];
-            ctx.fillStyle = colors[i]!;
-            ctx.font = 'bold 11px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(labels[i] ?? '', x, groundY + 20);
-        });
-        ctx.setLineDash([]);
+        ctx.fillStyle = textColor(isDark);
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`碰前: p = m₁v₁ = ${readouts.pBefore.toFixed(4)}`, width * 0.62 + 10, height * 0.18 + 25);
+        ctx.fillText(`碰后: p' = m₁v₁' + m₂v₂' = ${readouts.pAfter.toFixed(4)}`, width * 0.62 + 10, height * 0.18 + 48);
+        ctx.fillText(
+            `守恒验证: |Δp| = ${Math.abs(readouts.pBefore - readouts.pAfter).toFixed(6)}`,
+            width * 0.62 + 10,
+            height * 0.18 + 71
+        );
     }
-
-    const pBefore = maxVals?.pBefore ?? m1 * v1;
-    const pAfter = maxVals?.pAfter ?? m1 * engV1After + m2 * engV2After;
-    ctx.fillStyle = panelFill(isDark);
-    roundRectPath(ctx, width * 0.6, height * 0.2, 220, 80, 8);
-    ctx.fill();
-    ctx.fillStyle = textColor(isDark);
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(`碰前: p = m₁v₁ = ${pBefore.toFixed(4)}`, width * 0.6 + 10, height * 0.2 + 25);
-    ctx.fillText(`碰后: p' = m₁v₁' + m₂v₂' = ${pAfter.toFixed(4)}`, width * 0.6 + 10, height * 0.2 + 48);
-    ctx.fillText(`守恒验证: |Δp| = ${Math.abs(pBefore - pAfter).toFixed(6)}`, width * 0.6 + 10, height * 0.2 + 71);
 
     drawHud(ctx, isDark, [
         { label: 'v₁', value: `${v1} m/s` },
@@ -645,7 +701,9 @@ export function drawProjectileCollisionScene(opts: MechanicsSceneOptions): void 
         ctx,
         width,
         height,
-        `m₁=${m1}kg m₂=${m2}kg v₁=${v1}m/s e=${e} h=${tableH}m | OP=${OP.toFixed(2)}m Δx₁=${OM_signed.toFixed(2)}m(|OM|=${OM.toFixed(2)}) Δx₂=${ON_signed.toFixed(2)}m(|ON|=${ON.toFixed(2)})`,
+        width < 640
+            ? `OP=${OP.toFixed(2)}m  OM=${OM_signed.toFixed(2)}m  ON=${ON_signed.toFixed(2)}m`
+            : `m₁=${m1}kg m₂=${m2}kg v₁=${v1}m/s e=${e} h=${tableH}m | OP=${OP.toFixed(2)}m Δx₁=${OM_signed.toFixed(2)}m(|OM|=${OM.toFixed(2)}) Δx₂=${ON_signed.toFixed(2)}m(|ON|=${ON.toFixed(2)})`,
         isDark
     );
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);

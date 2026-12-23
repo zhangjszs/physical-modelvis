@@ -23,6 +23,10 @@ import { PHYSICS_CONSTANTS } from '../units/constants.js';
  *   - 完全非弹性碰撞: v' = m1/(m1+m2)*v1 (两球合一)
  *   - 一般弹性系数 e: v1' = (m1-e*m2)/(m1+m2)*v1, v2' = (1+e)*m1/(m1+m2)*v1
  *
+ * 轨迹契约: trajectories[0] 为入射球碰后平抛, trajectories[1] 为被撞球碰后平抛.
+ * 碰撞点取桌沿 (x=0, y=h), 落地即止. 未碰撞的 OP 参考射程只出现在 maxValues / 落点图,
+ * 不再把入射球单独平抛轨迹当作实验过程.
+ *
  * 默认弹性系数 e=1 (完全弹性).
  */
 export class ProjectileCollisionModel extends PhysicsModelBase {
@@ -102,19 +106,27 @@ export class ProjectileCollisionModel extends PhysicsModelBase {
         const KETotalAfter = KE1After + KE2After;
         const KEloss = KETotalBefore - KETotalAfter;
 
-        // 解析解采样: 入射球平抛 (水平匀速 x=v1·t + 竖直落体 y=h-½gt²) (公共脚手架 sampleTrajectory)
+        // 碰后两球同时从桌沿平抛. 旧实现只采样入射球未碰撞轨迹 (x=v1·t),
+        // 与实验过程 (碰后分别落到 OM / ON) 不一致, 3D 还会把抛物线画成水平滑行.
         const sampleCount = problem.timeConfig.sampleCount ?? 200;
-        const trajectory = sampleTrajectory({
-            sampleCount,
-            duration: tFall,
-            sampleAt: t => ({
-                position: { x: v1 * t, y: h - 0.5 * g * t * t },
-                velocity: { x: v1, y: -g * t },
-                acceleration: { x: 0, y: -g },
-                kineticEnergy: 0.5 * m1 * (v1 * v1 + g * t * g * t),
-                potentialEnergy: m1 * g * (h - 0.5 * g * t * t)
-            })
-        });
+        const sampleFlight = (vx: number, mass: number) =>
+            sampleTrajectory({
+                sampleCount,
+                duration: tFall,
+                sampleAt: t => {
+                    const y = Math.max(0, h - 0.5 * g * t * t);
+                    const vy = -g * t;
+                    return {
+                        position: { x: vx * t, y },
+                        velocity: { x: vx, y: vy },
+                        acceleration: { x: 0, y: y > 0 ? -g : 0 },
+                        kineticEnergy: kineticEnergy(mass, Math.hypot(vx, vy)),
+                        potentialEnergy: mass * g * y
+                    };
+                }
+            });
+        const trajectoryA = sampleFlight(v1After, m1);
+        const trajectoryB = sampleFlight(v2After, m2);
 
         const collisionPoint = { x: 0, y: h }; // 碰撞点 (以轨道末端为原点)
         const collisionKind = e >= 1 - 1e-6 ? '完全弹性' : e <= 1e-6 ? '完全非弹性' : '非弹性';
@@ -235,7 +247,7 @@ export class ProjectileCollisionModel extends PhysicsModelBase {
 
         return {
             meta: this.makeMeta('analytical'),
-            trajectories: [trajectory],
+            trajectories: [trajectoryA, trajectoryB],
             keyframes,
             charts: {
                 range_diagram: rangeDiagram,

@@ -68,8 +68,16 @@ import {
     verticalCircleRig,
     type VerticalCircleHandles
 } from '../../src/components/simulation3d/rigs/verticalCircleRig';
-import { collisionRig, type CollisionHandles } from '../../src/components/simulation3d/rigs/collisionRig';
-import { drawVerticalCircleScene, drawProjectileCollisionScene } from '../../src/rendering/chapter5Scenes';
+import {
+    projectileCollisionRig,
+    type ProjectileCollisionHandles
+} from '../../src/components/simulation3d/rigs/projectileCollisionRig';
+import {
+    drawVerticalCircleScene,
+    drawProjectileCollisionScene,
+    projectileCollisionLayout,
+    readEngineProjectileCollision
+} from '../../src/rendering/chapter5Scenes';
 import { BASE_Y, waveRig, type WaveHandles } from '../../src/components/simulation3d/rigs/waveRig';
 import { dopplerRig, dopplerReadouts, type DopplerHandles } from '../../src/components/simulation3d/rigs/dopplerRig';
 import {
@@ -2229,12 +2237,14 @@ describe('#173 平抛碰撞带符号位移与 2D/3D 落点一致性', () => {
         expect(mv.OM_signed).toBeLessThan(0);
 
         const width = 1000;
-        const collisionX = width * 0.5;
-        const c = createRecordingCanvas({ width, height: 600 });
+        const height = 600;
+        const readouts = readEngineProjectileCollision(params, res);
+        const layout = projectileCollisionLayout(width, height, params.tableHeight, readouts);
+        const c = createRecordingCanvas({ width, height });
         drawProjectileCollisionScene({
             ctx: c.ctx,
             width,
-            height: 600,
+            height,
             isDark: true,
             params,
             simulationResult: res,
@@ -2246,15 +2256,52 @@ describe('#173 平抛碰撞带符号位移与 2D/3D 落点一致性', () => {
         const onCall = fillCalls.find(call => String(call.args[0]) === 'ON');
         expect(omCall).toBeDefined();
         expect(onCall).toBeDefined();
-        expect(Number(omCall!.args[1])).toBeCloseTo(collisionX + mv.OM_signed! * 40, 4);
-        expect(Number(omCall!.args[1])).toBeLessThan(collisionX);
-        expect(Number(onCall!.args[1])).toBeCloseTo(collisionX + mv.ON_signed! * 40, 4);
-        expect(Number(onCall!.args[1])).toBeGreaterThan(collisionX);
+        expect(Number(omCall!.args[1])).toBeCloseTo(layout.collisionX + mv.OM_signed! * layout.scale, 4);
+        expect(Number(omCall!.args[1])).toBeLessThan(layout.collisionX);
+        expect(Number(onCall!.args[1])).toBeCloseTo(layout.collisionX + mv.ON_signed! * layout.scale, 4);
+        expect(Number(onCall!.args[1])).toBeGreaterThan(layout.collisionX);
 
-        const built = collisionRig.buildEquipment(new THREE.Scene(), params, res);
-        const h = built.handles as CollisionHandles;
+        const tMid = mv.tFall! * 0.5;
+        const frameA = getFrame(res, tMid, 0)!;
+        const frameB = getFrame(res, tMid, 1)!;
+        expect(frameA.position.x).toBeLessThan(0);
+        expect(frameB.position.x).toBeGreaterThan(0);
+        expect(frameA.position.y).toBeGreaterThan(0);
+        expect(frameA.position.y).toBeLessThan(params.tableHeight);
+
+        const built = projectileCollisionRig.buildEquipment(new THREE.Scene(), params, res);
+        const h = built.handles as ProjectileCollisionHandles;
         expect(h.infoLabel.userData.text).toContain(mv.OM_signed!.toFixed(2));
         expect(h.infoLabel.userData.text).toContain(mv.ON_signed!.toFixed(2));
+        expect(h.padM.position.x).toBeCloseTo(mv.OM_signed!, 6);
+        expect(h.padN.position.x).toBeCloseTo(mv.ON_signed!, 6);
+        const visualA = projectileCollisionRig.getVisualPosition(frameA.position, params, res);
+        expect(visualA.x).toBeCloseTo(frameA.position.x, 6);
+        expect(visualA.y).toBeCloseTo(0.045 + frameA.position.y, 6);
+        expect(visualA.z).toBeGreaterThan(0.18);
+    });
+
+    it('等质量完全弹性: 入射球竖直下落, 被撞球落到 OP, 3D 桌沿与引擎轨迹同源', () => {
+        const sc = getSceneSync('projectile-collision')!;
+        const params = { m1: 0.1, m2: 0.1, v1Initial: 2, tableHeight: 0.8, restitution: 1, gravity: 9.8, duration: 5 };
+        const { result, error } = runSceneSimulation(sc, params);
+        expect(error).toBeNull();
+        const res = result!;
+        const mv = res.diagnostics.maxValues as Record<string, number>;
+        expect(res.trajectories).toHaveLength(2);
+
+        const landA = getFrame(res, mv.tFall!, 0)!;
+        const landB = getFrame(res, mv.tFall!, 1)!;
+        expect(landA.position.x).toBeCloseTo(0, 6);
+        expect(landB.position.x).toBeCloseTo(mv.OP!, 6);
+        expect(landA.position.y).toBeCloseTo(0, 6);
+
+        const built = projectileCollisionRig.buildEquipment(new THREE.Scene(), params, res);
+        const h = built.handles as ProjectileCollisionHandles;
+        expect(h.padP.position.x).toBeCloseTo(mv.OP!, 6);
+        expect(h.table.position.y + 0.02).toBeCloseTo(params.tableHeight, 6);
+        const origin = projectileCollisionRig.getOrigin!(params);
+        expect(origin.y).toBeCloseTo(0.045 + params.tableHeight, 6);
     });
 });
 
