@@ -17,6 +17,15 @@ updates:
       prefix: "chore"
       include: "scope"
     groups:
+      eslint-toolchain:
+        applies-to: "version-updates"
+        patterns:
+          - "eslint"
+          - "@eslint/js"
+        update-types:
+          - "major"
+          - "minor"
+          - "patch"
       minor-and-patch:
         applies-to: "version-updates"
         patterns:

@@ -20,7 +20,6 @@
  *   CORE_SCENE_IDS    逗号分隔 sceneId 过滤
  *   SKIP_BUILD        置 1 = 不重新构建 (复用既有 dist)
  */
-/* eslint-env node */
 /* global Event, getComputedStyle */
 // 以下 Event / getComputedStyle 仅出现在 page.evaluate() 的浏览器上下文中。
 import { spawn, spawnSync } from 'node:child_process';
