@@ -316,7 +316,7 @@ export function drawEmWaveCommunicationScene(opts: ElectromagnetismSceneOptions)
             const x = ax + t * aw;
             const phaseC = currentTime * 2 * Math.PI * 0.5 + t * carrierCycles * 2 * Math.PI;
             const phaseA = t * audioCycles * 2 * Math.PI;
-            let yv = 0;
+            let yv: number;
             if (row.kind === 'carrier') yv = ampScale * Math.sin(phaseC);
             else if (row.kind === 'audio') yv = Math.sin(phaseA);
             else yv = ampScale * (1 + m * Math.sin(phaseA)) * Math.sin(phaseC);

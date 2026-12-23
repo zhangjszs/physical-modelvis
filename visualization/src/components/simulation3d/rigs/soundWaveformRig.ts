@@ -252,7 +252,7 @@ export const soundWaveformRig: SceneRig = {
 
         for (let i = 0; i < numPts; i++) {
             const phase = (i / (numPts - 1)) * (2 * Math.PI * sweepPeriod) - time * 12;
-            let yVal = 0;
+            let yVal: number;
             if (type === 0) {
                 // 纯音：纯正弦波
                 yVal = A * Math.sin(phase);

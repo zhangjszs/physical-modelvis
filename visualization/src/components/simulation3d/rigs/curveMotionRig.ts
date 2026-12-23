@@ -175,7 +175,7 @@ export const curveMotionRig: SceneRig = {
 
         // 速度切线方向更新
         // 从 ballPos 或速度参数计算切线
-        let tangDir = new THREE.Vector3(1, 0, 0);
+        let tangDir: THREE.Vector3;
         if (h.isConditionScene) {
             const angleDeg = num(ctx.params['forceAngle'], 45);
             const v0 = num(ctx.params['initialSpeed'], 5);
