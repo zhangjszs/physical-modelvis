@@ -97,7 +97,7 @@ export class MoonEarthTestModel extends PhysicsModelBase {
         // ===== 图表 1: 静态数据对比 (a_月 vs g/3600) =====
         // 用 "x" 表示 a_月 计算值, 用 "y" 表示 g/3600; 两者应几乎重合
         const moon_earth_data: ChartSeries = {
-            xLabel: '数据序号 (1=a_月实测, 2=g/3600)',
+            xLabel: '数据序号 (1=a_月, 2=g/3600, 3=g(R/r)²)',
             yLabel: '加速度 (m/s²)',
             xUnit: '',
             yUnit: 'm/s²',

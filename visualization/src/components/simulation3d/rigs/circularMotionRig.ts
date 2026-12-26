@@ -49,6 +49,7 @@ interface CircularHandles {
     velocityArrow: THREE.ArrowHelper;
     titleLabel: THREE.Sprite;
     infoLabel: THREE.Sprite;
+    speedLabel: THREE.Sprite;
     centerLabel: THREE.Sprite;
     radiusLabel: THREE.Sprite;
     forceLabel: THREE.Sprite;
@@ -104,9 +105,12 @@ function resolveGeometry(params: Record<string, number>, result?: SimulationResu
 }
 
 /** 信息行只保留数值，公式已在标题中；避免长度超出视口 */
-function infoText(geom: CircleGeometry): string {
+function infoText(geom: CircleGeometry): [string, string] {
     const rText = geom.rPhys < 0.1 ? geom.rPhys.toFixed(3) : geom.rPhys.toFixed(2);
-    return `r = ${rText} m | ω = ${geom.omega.toFixed(2)} rad/s | v = ${geom.speed.toFixed(2)} m/s | F_n = ${geom.force.toFixed(2)} N`;
+    return [
+        `r = ${rText} m | ω = ${geom.omega.toFixed(2)} rad/s`,
+        `v = ${geom.speed.toFixed(2)} m/s | F_n = ${geom.force.toFixed(2)} N`
+    ];
 }
 
 /** 物理 (x,y) → 世界 (x, TRACK_HEIGHT, -y)，水平圆周 */
@@ -162,21 +166,20 @@ function applyGeometry(
         posAttr.needsUpdate = true;
     }
 
-    handles.titleLabel.position.set(STAGE_CENTER_X, TRACK_HEIGHT + 1.28, 0.15);
-    handles.infoLabel.position.set(STAGE_CENTER_X, TRACK_HEIGHT + 0.94, 0.15);
+    handles.titleLabel.position.set(STAGE_CENTER_X, TRACK_HEIGHT + 1.35, 0.15);
+    handles.infoLabel.position.set(STAGE_CENTER_X, TRACK_HEIGHT + 1.04, 0.15);
+    handles.speedLabel.position.set(STAGE_CENTER_X, TRACK_HEIGHT + 0.79, 0.15);
     handles.centerLabel.position.set(STAGE_CENTER_X, TRACK_HEIGHT + 0.2, 0.5);
     handles.radiusLabel.position.set((STAGE_CENTER_X + start.x) / 2, TRACK_HEIGHT + 0.16, start.z / 2 + 0.18);
-    setLabel(handles.infoLabel, infoText(geom), '#b91c1c');
+    const [rotationText, speedText] = infoText(geom);
+    setLabel(handles.infoLabel, rotationText, '#b91c1c');
+    setLabel(handles.speedLabel, speedText, '#b91c1c');
     setLabel(
         handles.radiusLabel,
         `r = ${geom.rPhys < 0.1 ? geom.rPhys.toFixed(3) : geom.rPhys.toFixed(2)} m`,
         '#0f766e'
     );
-    setLabel(
-        handles.titleLabel,
-        geom.conical ? '圆锥摆 · 向心力 F_n = mω²r' : '匀速圆周运动 · 向心力 F_n = mω²r',
-        '#0f172a'
-    );
+    setLabel(handles.titleLabel, geom.conical ? '圆锥摆 · F_n = mω²r' : '匀速圆周 · F_n = mω²r', '#0f172a');
     handles.forceArrow.setLength(
         THREE.MathUtils.clamp(Math.min(0.2 + geom.force * 0.06, geom.r * 0.75), 0.03, 0.9),
         0.1,
@@ -187,7 +190,7 @@ function applyGeometry(
 function framingFor(params: Record<string, number>, result?: SimulationResult | null): SceneFraming {
     const geom = resolveGeometry(params, result);
     const distance = THREE.MathUtils.clamp(geom.r * 3.2 + 1.2, 3.8, 8.6);
-    const targetY = TRACK_HEIGHT + 0.35;
+    const targetY = TRACK_HEIGHT + 0.55;
     return {
         target: [STAGE_CENTER_X, targetY, 0],
         position: [STAGE_CENTER_X + distance * 0.1, targetY + distance * 0.5, distance * 0.86],
@@ -196,6 +199,7 @@ function framingFor(params: Record<string, number>, result?: SimulationResult | 
 }
 
 export const circularMotionRig: SceneRig = {
+    minFramingAspect: 1.35,
     worldScale: WORLD_SCALE,
     // 默认小球隐藏：本 rig 自建随半径缩放的小球
     ballRadius: 0.001,
@@ -270,13 +274,14 @@ export const circularMotionRig: SceneRig = {
         group.add(velocityArrow);
 
         // 6. 文字标牌（自动扩宽，长公式不再被裁切）
-        const titleLabel = makeTextSprite('匀速圆周运动 · 向心力 F_n = mω²r', '#0f172a', 26, { x: 2.0, y: 0.62 });
-        const infoLabel = makeTextSprite('', '#b91c1c', 22, { x: 1.9, y: 0.52 });
+        const titleLabel = makeTextSprite('匀速圆周 · F_n = mω²r', '#0f172a', 26, { x: 2.0, y: 0.62 });
+        const infoLabel = makeTextSprite('', '#b91c1c', 22, { x: 1.9, y: 0.45 });
+        const speedLabel = makeTextSprite('', '#b91c1c', 22, { x: 1.9, y: 0.45 });
         const centerLabel = makeTextSprite('圆心 O', '#0f172a', 20, { x: 0.72, y: 0.24 });
         const radiusLabel = makeTextSprite('r = 1.00 m', '#0f766e', 20, { x: 0.8, y: 0.26 });
         const forceLabel = makeTextSprite('F_n', '#ef4444', 20, { x: 0.4, y: 0.22 });
         const velocityLabel = makeTextSprite('v', '#10b981', 20, { x: 0.24, y: 0.22 });
-        group.add(titleLabel, infoLabel, centerLabel, radiusLabel, forceLabel, velocityLabel);
+        group.add(titleLabel, infoLabel, speedLabel, centerLabel, radiusLabel, forceLabel, velocityLabel);
 
         const handles: CircularHandles = {
             track,
@@ -289,6 +294,7 @@ export const circularMotionRig: SceneRig = {
             velocityArrow,
             titleLabel,
             infoLabel,
+            speedLabel,
             centerLabel,
             radiusLabel,
             forceLabel,

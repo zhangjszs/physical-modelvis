@@ -14,6 +14,7 @@ import { collisionRig } from '../collisionRig';
 import { projectileCollisionRig } from '../projectileCollisionRig';
 import { orbitalRig } from '../orbitalRig';
 import { cavendishRig } from '../cavendishRig';
+import { moonEarthRig } from '../moonEarthRig';
 
 export default {
     'curve-velocity-direction': curveVelocityDirectionRig,
@@ -27,6 +28,6 @@ export default {
     momentum: collisionRig,
     'projectile-collision': projectileCollisionRig,
     orbital: orbitalRig,
-    'moon-earth-test': orbitalRig,
+    'moon-earth-test': moonEarthRig,
     cavendish: cavendishRig
 } as Record<string, SceneRig>;

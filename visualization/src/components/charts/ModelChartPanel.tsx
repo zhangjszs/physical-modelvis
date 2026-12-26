@@ -10,7 +10,7 @@ function labelWithUnit(label: string, unit: string): string {
 }
 
 function NativeChart({ item }: { item: NativeSeries }) {
-    const { series, points, style } = item;
+    const { series, points, segments, style } = item;
     const xMin = Math.min(...points.map(p => p.x));
     const xMax = Math.max(...points.map(p => p.x));
     const yMin = Math.min(...points.map(p => p.y));
@@ -39,22 +39,33 @@ function NativeChart({ item }: { item: NativeSeries }) {
                 aria-label={series.yLabel + ' 随 ' + series.xLabel + ' 变化'}
             >
                 <path d="M12 12 V108 H308" stroke="currentColor" fill="none" opacity=".5" />
-                {style.discrete || points.length === 1 ? (
-                    points.map((point, index) => (
-                        <circle key={index} cx={x(point.x)} cy={y(point.y)} r="3" fill="var(--accent)">
-                            <title>
-                                {style.categories?.[point.x] ?? format(point.x)}: {format(point.y)} {series.yUnit}
-                            </title>
-                        </circle>
-                    ))
-                ) : (
-                    <polyline
-                        points={points.map(p => x(p.x) + ',' + y(p.y)).join(' ')}
-                        stroke="var(--accent)"
-                        strokeWidth="2"
-                        fill="none"
-                    />
-                )}
+                {style.discrete || points.length === 1
+                    ? points.map((point, index) => (
+                          <circle key={index} cx={x(point.x)} cy={y(point.y)} r="3" fill="var(--accent)">
+                              <title>
+                                  {style.categories?.[point.x] ?? format(point.x)}: {format(point.y)} {series.yUnit}
+                              </title>
+                          </circle>
+                      ))
+                    : segments.map((segment, index) =>
+                          segment.length === 1 ? (
+                              <circle
+                                  key={index}
+                                  cx={x(segment[0]!.x)}
+                                  cy={y(segment[0]!.y)}
+                                  r="3"
+                                  fill="var(--accent)"
+                              />
+                          ) : (
+                              <polyline
+                                  key={index}
+                                  points={segment.map(p => x(p.x) + ',' + y(p.y)).join(' ')}
+                                  stroke="var(--accent)"
+                                  strokeWidth="2"
+                                  fill="none"
+                              />
+                          )
+                      )}
             </svg>
             {style.categories ? (
                 <ul style={{ paddingLeft: 18, margin: '4px 0' }}>

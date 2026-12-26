@@ -33,7 +33,9 @@ import {
     emCombinedUnitsPerMeter,
     type CombinedHandles
 } from '../../src/components/simulation3d/rigs/emCombinedRig';
-import { spriteGlyphHeight } from '../../src/components/simulation3d/primitives';
+import { createEnvironment, spriteGlyphHeight } from '../../src/components/simulation3d/primitives';
+import { nuclearRig } from '../../src/components/simulation3d/rigs/nuclearRig';
+import { moonEarthRig } from '../../src/components/simulation3d/rigs/moonEarthRig';
 import {
     resistanceLawRig,
     resistanceLawRigReadouts,
@@ -2630,4 +2632,70 @@ it('#193 离心物块在 Canvas 和 Three.js 中跟踪同一条切线', () => {
         expect((Number(label!.args[1]) - cx) / radius).toBeCloseTo(0.3);
         expect((Number(label!.args[2]) - cy) / radius).toBeCloseTo(1.5 * time);
     }
+});
+
+describe('摄影棚与非 SI 轨迹取景回归', () => {
+    it('扩大背景平面但不改 20 单位刻度网格', () => {
+        const scene = new THREE.Scene();
+        const env = createEnvironment(scene);
+        const ground = env.ground.geometry as THREE.PlaneGeometry;
+        const wall = env.wall.geometry as THREE.PlaneGeometry;
+        expect(ground.parameters.width).toBeGreaterThanOrEqual(160);
+        expect(ground.parameters.height).toBeGreaterThanOrEqual(160);
+        expect(wall.parameters.width).toBeGreaterThanOrEqual(160);
+        expect(wall.parameters.height).toBeGreaterThanOrEqual(80);
+        env.grid.geometry.computeBoundingBox();
+        expect(env.grid.geometry.boundingBox!.getSize(new THREE.Vector3()).x).toBeCloseTo(20);
+    });
+
+    it('伽利略水平面覆盖实际引擎末端，改变模式后按新行程重新计算', () => {
+        const { params, result } = simulate('galileo-incline', { mode: 3, duration: 5 });
+        const { handles } = galileoInclineRig.buildEquipment(new THREE.Scene(), params, result);
+        const h = handles as GalileoHandles;
+        const end = result.trajectories[0]!.at(-1)!;
+        const endX = galileoInclineRig.getVisualPosition(end.position, params, result).x;
+        h.horizontalPlane.updateWorldMatrix(true, false);
+        const bounds = new THREE.Box3().setFromObject(h.horizontalPlane);
+        expect(bounds.max.x).toBeGreaterThan(endX);
+        const docked = simulate('galileo-incline', { mode: 1 });
+        galileoInclineRig.updateEquipment(handles, docked.params, docked.result);
+        expect(h.horizontalPlane.visible).toBe(false);
+        expect(h.rightIncline.visible).toBe(true);
+    });
+
+    it('α 散射保留真实引擎多条 fm 示意径迹，核中心和坐标原点一致', () => {
+        const { params, result } = simulate('alpha-scattering');
+        const { group } = nuclearRig.buildEquipment(new THREE.Scene(), params, result);
+        expect(result.trajectories.length).toBeGreaterThan(1);
+        expect(nuclearRig.ownParticles).not.toBe(true);
+        const origin = nuclearRig.getVisualPosition({ x: 0, y: 0 }, params, result);
+        expect(origin.distanceTo(nuclearRig.getOrigin(params, result))).toBeCloseTo(0);
+        expect(group.children.find(o => o instanceof THREE.Mesh)!.position.distanceTo(origin)).toBeCloseTo(0);
+        const a = nuclearRig.getVisualPosition({ x: -100, y: 20 }, params, result);
+        const b = nuclearRig.getVisualPosition({ x: 0, y: 20 }, params, result);
+        expect(b.distanceTo(a)).toBeCloseTo(100 * nuclearRig.worldScale!);
+        expect(b.distanceTo(a)).toBeLessThan(4);
+    });
+
+    it('月地检验使用引擎加速度比较而非卫星轨道', async () => {
+        const { params, result } = simulate('moon-earth-test');
+        const rig = await loadSceneRig('moon-earth-test');
+        expect(rig).toBe(moonEarthRig);
+        if (!rig) throw Error('missing moon-earth rig');
+        expect(rig.ownParticles).toBe(true);
+        const { group } = rig.buildEquipment(new THREE.Scene(), params, result);
+        const labels = group.children.filter(o => o instanceof THREE.Sprite).map(o => String(o.userData.text));
+        expect(labels.some(s => s.includes(result.diagnostics.maxValues.aMoon!.toExponential(3)))).toBe(true);
+        expect(labels.some(s => s.includes('h =') || s.includes('km/s'))).toBe(false);
+        expect(labels.some(s => s.includes('示意未按比例'))).toBe(true);
+    });
+
+    it('多普勒四条读数保持可读的字高，不将一整行压成细线', () => {
+        const { params, result } = simulate('doppler-effect');
+        const { handles } = dopplerRig.buildEquipment(new THREE.Scene(), params, result);
+        const h = handles as DopplerHandles;
+        for (const label of [h.frontLabel, h.backLabel, h.infoLabel, h.waveLabel]) {
+            expect(spriteGlyphHeight(label)).toBeGreaterThanOrEqual(0.18);
+        }
+    });
 });

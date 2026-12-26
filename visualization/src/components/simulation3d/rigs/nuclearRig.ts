@@ -1,50 +1,39 @@
-/**
- * 原子核物理 rig — α散射/衰变/裂变/射线探测
- * 用于 alpha-scattering、decay-statistics、fission-chain、
- * radioactive、geiger-counter
- */
+/** α 粒子散射：引擎提供的 fm 示意径迹直接交给舞台，不另画固定的伪散射线。 */
 import * as THREE from 'three';
-import { SceneRig } from '../EquipmentStage';
-import { makeSphere, makeCylinder, makeLine, makeTextSprite } from '../primitives';
+import type { SceneRig } from '../EquipmentStage';
+import { makeSphere, makeLabelSprite } from '../primitives';
+import { STAGE_CENTER_X } from './params';
 
-const WORLD_SCALE = 0.16;
+/** 示意尺度，不将 fm 误作 SI 米。所有粒子和径迹采用一致的缩放。 */
+const WORLD_SCALE = 0.026;
+const CENTER_Y = 0.9;
 
 export const nuclearRig: SceneRig = {
     worldScale: WORLD_SCALE,
+    ballRadius: 0.055,
+    clampToGround: false,
 
-    buildEquipment(scene, _params) {
-        // 原子核（金箔/铀核）
-        const nucleus = makeSphere(0.15, 0xfbbf24, { emissive: 0xb45309, emissiveIntensity: 0.2 });
-        nucleus.position.set(0, 1.5, 0);
-        scene.add(nucleus);
+    buildEquipment() {
+        const group = new THREE.Group();
+        // 引擎的散射中心为 (0, 0)，球体尺寸仅用于示意。
+        const nucleus = makeSphere(0.13, 0xfbbf24, { emissive: 0xb45309, emissiveIntensity: 0.2 });
+        nucleus.position.set(STAGE_CENTER_X, CENTER_Y, 0);
+        group.add(nucleus);
 
-        // α粒子入射轨迹
-        const incident = makeLine([new THREE.Vector3(-2.0, 1.8, 0), new THREE.Vector3(-0.3, 1.55, 0)], 0xef4444, 0.6);
-        scene.add(incident);
+        const label = makeLabelSprite('原子核（示意）', '#334155', 28, 0.15);
+        label.position.set(STAGE_CENTER_X, CENTER_Y + 0.48, 0.05);
+        group.add(label);
 
-        // α粒子散射轨迹（大角度偏转）
-        const scattered = makeLine([new THREE.Vector3(-0.3, 1.55, 0), new THREE.Vector3(1.5, 2.0, 0)], 0xef4444, 0.6);
-        scene.add(scattered);
-
-        // 放射源标记
-        const source = makeCylinder(0.06, 0.04, 0x334155, 0.3, 0.3);
-        source.position.set(-2.0, 1.8, 0);
-        scene.add(source);
-
-        const label = makeTextSprite('α 粒子散射', '#475569', 24, { x: 0.8, y: 0.2 });
-        label.position.set(0, 2.5, 0);
-        scene.add(label);
-
-        return { group: new THREE.Group(), handles: {} };
+        return { group, handles: {} };
     },
 
-    updateEquipment(_handles, _params) {},
+    updateEquipment() {},
 
-    getVisualPosition(pos, _params) {
-        return new THREE.Vector3(pos.x * WORLD_SCALE, 1.5 + pos.y * WORLD_SCALE, 0);
+    getVisualPosition(pos) {
+        return new THREE.Vector3(STAGE_CENTER_X + pos.x * WORLD_SCALE, CENTER_Y + pos.y * WORLD_SCALE, 0);
     },
 
-    getOrigin(_params) {
-        return new THREE.Vector3(0, 1.5, 0);
+    getOrigin() {
+        return new THREE.Vector3(STAGE_CENTER_X, CENTER_Y, 0);
     }
 };

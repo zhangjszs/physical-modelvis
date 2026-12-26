@@ -16,7 +16,10 @@ const cases = [
     { name: '多普勒效应 (声源运动)', unit: 'Hz', motion: true },
     { name: '布朗运动 (微粒抖动)', motion: true },
     { name: '抛体运动 (平抛+斜抛)', motion: true },
-    { name: 'α 粒子散射实验', motion: true }
+    { name: 'α 粒子散射实验', unit: 'fm' },
+    { name: '力的合成 (平行四边形定则)', wide: true, special: 'F' },
+    { name: '卡文迪什扭秤测 G', unit: 'rad' },
+    { name: '月地检验 (牛顿)', unit: 'm/s²' }
 ];
 
 async function main() {
@@ -123,6 +126,8 @@ async function main() {
                 } else {
                     await drawer.locator('.graph-tabs').waitFor();
                     assert.equal(await drawer.getByText('模型原始图表', { exact: true }).count(), 0);
+                    if (entry.special)
+                        assert((await drawer.locator('.graph-tabs').innerText()).includes(entry.special));
                 }
                 if (entry.motion) await drawer.getByText('位置 x', { exact: true }).waitFor();
                 else assert.equal(await drawer.getByText('位置 x', { exact: true }).count(), 0);

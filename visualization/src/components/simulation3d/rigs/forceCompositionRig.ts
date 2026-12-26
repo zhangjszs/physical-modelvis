@@ -175,7 +175,7 @@ export const forceCompositionRig: SceneRig = {
         updateForceComp(handles, params, null, 0);
 
         return {
-            group: new THREE.Group(),
+            group: boardGroup,
             handles
         };
     },

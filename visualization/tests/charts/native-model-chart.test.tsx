@@ -51,7 +51,7 @@ it('逐模型检查已迁移场景的真实引擎图表和非运动状态', asyn
         expect(scene, id).toBeDefined();
         const result = runSceneSimulation(scene!, {}).result;
         expect(result, id).toBeTruthy();
-        expect(usesNativeModelChart(id), id).toBe(true);
+        expect(usesNativeModelChart(id), id).toBe(id !== 'force-composition');
         const entries = nativeSeriesOf(result);
         expect(entries.length, id).toBeGreaterThan(0);
         for (const entry of entries) {
@@ -60,7 +60,7 @@ it('逐模型检查已迁移场景的真实引擎图表和非运动状态', asyn
             expect(entry.series.yLabel.length, id).toBeGreaterThan(0);
         }
     }
-    for (const id of ['projectile', 'alpha-scattering', 'brownian-motion', 'forced-vibration-freq']) {
+    for (const id of ['projectile', 'brownian-motion', 'forced-vibration-freq']) {
         expect(usesSpatialTrajectory(id), id).toBe(true);
         expect(usesKinematicState(id), id).toBe(true);
         expect(usesNativeModelChart(id), id).toBe(false);
@@ -113,4 +113,46 @@ it('工作台数据抽屉按模型展示真实物理量，并在切换时保持�
     rerender(<DataDrawer />);
     expect(await screen.findByText('位置 x')).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('模型原始图表')).toBeNull(), { timeout: 10000 });
+});
+
+it('力合成交互图保留，扭秤/月地为静态物理量，α 散射径迹为 fm 而非米', async () => {
+    await loadAllScenes();
+    const solve = (id: string) =>
+        runSceneSimulation(
+            getScenesSync().find(s => s.id === id)!,
+            {}
+        ).result!;
+    for (const id of ['force-composition', 'cavendish', 'moon-earth-test']) {
+        expect(usesSpatialTrajectory(id)).toBe(false);
+        expect(usesKinematicState(id)).toBe(false);
+    }
+    expect(usesNativeModelChart('force-composition')).toBe(false);
+    expect(usesSpatialTrajectory('alpha-scattering')).toBe(true);
+    expect(usesKinematicState('alpha-scattering')).toBe(false);
+    const lunar = nativeSeriesOf(solve('moon-earth-test')).find(s => s.key === 'moon-earth-data')!;
+    expect(lunar.style.categories).toEqual({ 1: '月球向心加速度', 2: 'g/3600', 3: 'g(R/r)²' });
+    expect(lunar.points).toHaveLength(3);
+    const alpha = nativeSeriesOf(solve('alpha-scattering'));
+    expect(alpha.every(series => series.style.discrete)).toBe(true);
+    expect(alpha.some(series => series.series.xUnit === 'fm')).toBe(true);
+});
+
+it('引擎未定义的扫描区间必须断开曲线', async () => {
+    await loadAllScenes();
+    const result = runSceneSimulation(
+        getScenesSync().find(s => s.id === 'doppler-effect')!,
+        {}
+    ).result!;
+    const series = nativeSeriesOf(result).find(s => s.key === 'fprime_vs_theta')!.series;
+    const points = [
+        { x: 0, y: 500 },
+        { x: 10, y: 502 },
+        { x: NaN, y: NaN },
+        { x: 30, y: 504 },
+        { x: 40, y: 501 }
+    ];
+    const changed = { ...result, charts: { ...result.charts, fprime_vs_theta: { ...series, points } } };
+    const plot = nativeSeriesOf(changed).find(s => s.key === 'fprime_vs_theta')!;
+    expect(plot.segments.map(segment => segment.length)).toEqual([2, 2]);
+    expect(plot.points.map(p => p.x)).toEqual([0, 10, 30, 40]);
 });

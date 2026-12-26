@@ -11,6 +11,7 @@
  *   一切 (单一真源)。
  */
 import * as THREE from 'three';
+import type { SimulationResult } from 'physics-core';
 import { SceneRig } from '../EquipmentStage';
 import { makeBox, makeTextSprite } from '../primitives';
 import { num, setLabel } from './params';
@@ -41,30 +42,11 @@ function unitsPerMeter(params: Record<string, number>): number {
 }
 
 export const galileoInclineRig: SceneRig = {
-    minFramingAspect: 1.5,
     worldScale: 1,
     ballRadius: BALL_RADIUS,
     clampToGround: true,
 
-    /**
-     * 自定义取景 (#159 逐节审计·问题二):
-     * 器材摆在 x≈0 (舞台中心在 x=3.6), 通用自动取景会把镜头对到舞台中心,
-     * 斜面挤在画面一角; 这里显式对准装置本体。
-     */
-    framing(params) {
-        const L = num(params['inclineLength'], 2);
-        const k = unitsPerMeter(params);
-        const rampLen = L * k;
-        const target: [number, number, number] = [rampLen * 0.55, rampLen * 0.22, 0];
-        const distance = Math.max(4.5, rampLen * 1.7);
-        return {
-            target,
-            position: [target[0] + distance * 0.34, target[1] + distance * 0.3, distance * 0.9],
-            distance
-        };
-    },
-
-    buildEquipment(scene, params) {
+    buildEquipment(scene, params, result) {
         const group = new THREE.Group();
 
         const angle = num(params['angleDeg'] ?? params['theta'], 30);
@@ -120,13 +102,13 @@ export const galileoInclineRig: SceneRig = {
             infoLabel
         };
 
-        updateGalileo(handles, params);
+        updateGalileo(handles, params, result);
 
         return { group, handles };
     },
 
-    updateEquipment(handles, params) {
-        updateGalileo(handles as GalileoHandles, params);
+    updateEquipment(handles, params, result) {
+        updateGalileo(handles as GalileoHandles, params, result);
     },
 
     getVisualPosition(pos, params) {
@@ -141,7 +123,8 @@ export const galileoInclineRig: SceneRig = {
         const worldY = h0 - pos.y * k;
         // 球心必须**贴面**: 在斜面上沿法向抬起一个球半径, 在谷底水平面上竖直抬起
         const onIncline = pos.y < L * Math.sin(rad) - 1e-6;
-        const nx = onIncline ? Math.sin(rad) : 0;
+        const uphill = modeIndex(params) === 1 && pos.x > L * Math.cos(rad);
+        const nx = onIncline ? (uphill ? -1 : 1) * Math.sin(rad) : 0;
         const ny = onIncline ? Math.cos(rad) : 1;
         return new THREE.Vector3(worldX + nx * BALL_RADIUS, worldY + ny * BALL_RADIUS, 0);
     },
@@ -156,7 +139,7 @@ export const galileoInclineRig: SceneRig = {
     }
 };
 
-function updateGalileo(h: GalileoHandles, params: Record<string, number>): void {
+function updateGalileo(h: GalileoHandles, params: Record<string, number>, result?: SimulationResult | null): void {
     const angle = num(params['angleDeg'] ?? params['theta'], 30);
     const rad = (angle * Math.PI) / 180;
     const L = num(params['inclineLength'], 2);
@@ -171,6 +154,12 @@ function updateGalileo(h: GalileoHandles, params: Record<string, number>): void 
     h.rightIncline.position.set(rampLen * 1.5 * Math.cos(rad), h0 * 0.5, 0);
     h.rightIncline.visible = mode === 1;
     h.horizontalPlane.visible = mode === 2 || mode === 3;
+    const bottomX = rampLen * Math.cos(rad);
+    const endX = (result?.trajectories[0] ?? []).reduce((max, point) => Math.max(max, point.position.x * k), bottomX);
+    // 延长理想水平面至引擎实际行程；真实运动与器材网格共同进入自动取景。
+    const horizontalLength = Math.max(3.2, endX - bottomX + BALL_RADIUS * 2);
+    h.horizontalPlane.scale.x = horizontalLength / 3.2;
+    h.horizontalPlane.position.x = bottomX + horizontalLength / 2;
 
     const pts = [
         new THREE.Vector3(-rampLen * 0.2, h0, 0.18),

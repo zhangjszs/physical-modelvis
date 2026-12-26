@@ -34,6 +34,11 @@ function plotStyle(model: ModelType, key: string): PlotStyle {
         return { discrete: true, categories: { 1: '铜', 2: '铁', 3: '镍铬合金' } };
     }
     if (model === 'bohr-model') return { discrete: true };
+    if (model === 'moon-earth-test' && key === 'moon-earth-data') {
+        return { discrete: true, categories: { 1: '月球向心加速度', 2: 'g/3600', 3: 'g(R/r)²' } };
+    }
+    if (model === 'alpha-scattering') return { discrete: true };
+    if (model === 'cavendish' && key === 'static-diagram-cavendish') return { discrete: true };
     return {};
 }
 
@@ -50,12 +55,21 @@ export function nativeSeriesOf(result: SimulationResult | null) {
         // 物理引擎部分模型同时提供旧键和语义键；同一个系列只展示一次。
         if (!isSeries(value) || seen.has(value)) return [];
         const style = plotStyle(result.meta.model, key);
-        const points = value.points.filter(
-            p => Number.isFinite(p.x) && Number.isFinite(p.y) && (!style.logX || p.x > 0)
-        );
+        const segments: Array<ChartSeries['points']> = [];
+        let segment: ChartSeries['points'] = [];
+        for (const point of value.points) {
+            if (Number.isFinite(point.x) && Number.isFinite(point.y) && (!style.logX || point.x > 0)) {
+                segment.push(point);
+            } else if (segment.length) {
+                segments.push(segment);
+                segment = [];
+            }
+        }
+        if (segment.length) segments.push(segment);
+        const points = segments.flat();
         if (!points.length) return [];
         seen.add(value);
-        return [{ key, series: value, points, style }];
+        return [{ key, series: value, points, segments, style }];
     });
 }
 

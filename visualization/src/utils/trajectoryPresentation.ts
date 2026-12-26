@@ -77,7 +77,11 @@ export const NON_SPATIAL_SCENES = [
     'decay-statistics',
     'cosmic-ray',
     'neutron-discovery',
-    'fission-chain'
+    'fission-chain',
+    // 力矢量扫描、扭矩/扭转角和月地比例均非质点米制轨迹。
+    'force-composition',
+    'cavendish',
+    'moon-earth-test'
 ] as const;
 const nonSpatial = new Set<string>(NON_SPATIAL_SCENES);
 
@@ -88,7 +92,9 @@ export const NON_KINEMATIC_SPATIAL_SCENES = [
     'refraction',
     'total-internal-reflection',
     'radioactive',
-    'geiger-counter'
+    'geiger-counter',
+    // 散射轨迹是真实模型的教学示意坐标 (fm)，但速度未计算。
+    'alpha-scattering'
 ] as const;
 const nonKinematicSpatial = new Set<string>(NON_KINEMATIC_SPATIAL_SCENES);
 
@@ -105,5 +111,7 @@ export function usesKinematicState(sceneId: string): boolean {
 }
 
 export function usesNativeModelChart(sceneId: string): boolean {
+    // 力合成已有独立的 F–θ 交互图表，不必换成通用原始图表。
+    if (sceneId === 'force-composition') return false;
     return !usesKinematicState(sceneId) || nativeChartMotion.has(sceneId);
 }

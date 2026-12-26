@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import { chartsOf, type SimulationResult } from 'physics-core';
 import type { SceneFraming, SceneRig } from '../EquipmentStage';
-import { makeLine, makeSphere, makeTextSprite } from '../primitives';
+import { makeLine, makeSphere, makeLabelSprite, setSpriteGlyphHeight } from '../primitives';
 import { num, setLabel, STAGE_CENTER_X } from './params';
 
 /** 展示轨高度 (世界单位) */
@@ -25,6 +25,7 @@ const WAVE_DISPLAY_SPEED = 1.4;
 const MAX_FRONTS = 9;
 /** 波前发射间隔 (展示秒) */
 const EMIT_PERIOD = 0.55;
+const GLYPH_HEIGHT = 0.19;
 
 export interface DopplerHandles {
     group: THREE.Group;
@@ -38,6 +39,7 @@ export interface DopplerHandles {
     frontLabel: THREE.Sprite;
     backLabel: THREE.Sprite;
     infoLabel: THREE.Sprite;
+    waveLabel: THREE.Sprite;
     /** 引擎真实 vs/v (展示压缩比) */
     ratio: number;
     lastEmit: number;
@@ -47,16 +49,15 @@ export interface DopplerHandles {
 function fprimeAt(thetaScan: { points: Array<{ x: number; y: number }> } | undefined, deg: number): number | null {
     const pts = thetaScan?.points;
     if (!pts || pts.length < 2) return null;
-    if (deg <= pts[0]!.x) return pts[0]!.y;
-    for (let i = 1; i < pts.length; i++) {
-        const a = pts[i - 1]!;
-        const b = pts[i]!;
-        if (deg <= b.x) {
-            const t = (deg - a.x) / Math.max(b.x - a.x, 1e-9);
-            return a.y + (b.y - a.y) * t;
-        }
+    for (const [i, b] of pts.entries()) {
+        if (!Number.isFinite(b.x) || !Number.isFinite(b.y)) continue;
+        if (Math.abs(deg - b.x) < 1e-9) return b.y;
+        const a = pts[i - 1];
+        if (!a || !Number.isFinite(a.x) || !Number.isFinite(a.y) || deg < a.x || deg > b.x) continue;
+        const t = (deg - a.x) / Math.max(b.x - a.x, 1e-9);
+        return a.y + (b.y - a.y) * t;
     }
-    return pts[pts.length - 1]!.y;
+    return null;
 }
 
 function makeFrontRing(): THREE.Line {
@@ -117,15 +118,17 @@ export const dopplerRig: SceneRig = {
         backObs.position.set(STAGE_CENTER_X - RAIL_HALF + 0.25, RAIL_Y, 0);
         group.add(backObs);
 
-        const frontLabel = makeTextSprite('', '#15803d', 22, { x: 1.9, y: 0.34 });
-        frontLabel.position.set(STAGE_CENTER_X + RAIL_HALF - 0.25, RAIL_Y + 0.62, 0);
+        const frontLabel = makeLabelSprite('', '#15803d', 28, GLYPH_HEIGHT);
+        frontLabel.position.set(STAGE_CENTER_X + RAIL_HALF - 1.0, RAIL_Y + 0.62, 0);
         group.add(frontLabel);
-        const backLabel = makeTextSprite('', '#b91c1c', 22, { x: 1.9, y: 0.34 });
-        backLabel.position.set(STAGE_CENTER_X - RAIL_HALF + 0.25, RAIL_Y + 0.62, 0);
+        const backLabel = makeLabelSprite('', '#b91c1c', 28, GLYPH_HEIGHT);
+        backLabel.position.set(STAGE_CENTER_X - RAIL_HALF + 1.0, RAIL_Y + 0.62, 0);
         group.add(backLabel);
-        const infoLabel = makeTextSprite('', '#1e293b', 22, { x: 1.1, y: 0.4 });
-        infoLabel.position.set(STAGE_CENTER_X, RAIL_Y + 1.5, 0.2);
-        group.add(infoLabel);
+        const infoLabel = makeLabelSprite('', '#1e293b', 28, GLYPH_HEIGHT);
+        infoLabel.position.set(STAGE_CENTER_X, RAIL_Y + 1.75, 0.2);
+        const waveLabel = makeLabelSprite('', '#1e293b', 28, GLYPH_HEIGHT);
+        waveLabel.position.set(STAGE_CENTER_X, RAIL_Y + 1.38, 0.2);
+        group.add(infoLabel, waveLabel);
 
         const handles: DopplerHandles = {
             group,
@@ -138,6 +141,7 @@ export const dopplerRig: SceneRig = {
             frontLabel,
             backLabel,
             infoLabel,
+            waveLabel,
             ratio: 0,
             lastEmit: -1
         };
@@ -221,9 +225,9 @@ function applyReadouts(
     h.ratio = r.ratio;
     setLabel(h.frontLabel, `前(迎) f′ = ${r.fFront !== null ? r.fFront.toFixed(2) : '—'} Hz`, '#15803d');
     setLabel(h.backLabel, `后(背) f′ = ${r.fBack !== null ? r.fBack.toFixed(2) : '—'} Hz`, '#b91c1c');
-    setLabel(
-        h.infoLabel,
-        `f₀ = ${r.f0.toFixed(0)} Hz | v = ${r.v.toFixed(0)} m/s | v_s = ${r.vs.toFixed(0)} m/s | λ = ${r.lambda.toFixed(2)} m (读数源自引擎)`,
-        '#1e293b'
-    );
+    setLabel(h.infoLabel, `f₀ = ${r.f0.toFixed(0)} Hz | v = ${r.v.toFixed(0)} m/s`, '#1e293b');
+    setLabel(h.waveLabel, `v_s = ${r.vs.toFixed(0)} m/s | λ = ${r.lambda.toFixed(2)} m`, '#1e293b');
+    for (const sprite of [h.frontLabel, h.backLabel, h.infoLabel, h.waveLabel]) {
+        setSpriteGlyphHeight(sprite, GLYPH_HEIGHT);
+    }
 }

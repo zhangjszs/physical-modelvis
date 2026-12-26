@@ -224,6 +224,8 @@ function discoverOutline(part: THREE.Mesh, name: string): THREE.LineSegments {
 }
 
 export const photoelectricRig: SceneRig = {
+    // 窄屏保留桌面已审核的整个装置、标牌与右侧图例。
+    minFramingAspect: 1.4,
     worldScale: 0.16,
     // 引擎轨迹是 (0,0) 占位点 → 舞台不生成默认球/轨迹线/投影线
     ownParticles: true,
