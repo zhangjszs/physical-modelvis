@@ -66,6 +66,11 @@ function formatXAxisCoordinate(value: number): string {
     return String(roundXAxisCoordinate(value));
 }
 
+/** 数值刻度使用较短标签，提示及采样坐标仍保留原精度。 */
+function formatTimeAxisTick(value: number): string {
+    return String(Number(value.toPrecision(6)));
+}
+
 /** 在本次运行覆盖的横坐标范围内取值。 */
 function interpolateSeriesValue(data: GraphSeries['data'], t: number, holdLeft: boolean): number | null {
     const first = data[0];
@@ -294,7 +299,7 @@ export function GraphPanel() {
                                 {...timeAxis}
                                 dataKey="t"
                                 stroke={axisColor}
-                                tickFormatter={formatXAxisCoordinate}
+                                tickFormatter={showTimeRefLine ? formatTimeAxisTick : formatXAxisCoordinate}
                                 tick={{ fontSize: 11 }}
                                 label={{
                                     value: `${xAxisCfg.label} (${xAxisCfg.unit})`,
@@ -359,7 +364,7 @@ export function GraphPanel() {
                                 {...timeAxis}
                                 dataKey="t"
                                 stroke={axisColor}
-                                tickFormatter={formatXAxisCoordinate}
+                                tickFormatter={showTimeRefLine ? formatTimeAxisTick : formatXAxisCoordinate}
                                 tick={{ fontSize: 11 }}
                                 label={{
                                     value: `${xAxisCfg.label} (${xAxisCfg.unit})`,

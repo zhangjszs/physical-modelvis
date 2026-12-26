@@ -48,6 +48,7 @@ export function springUnitsPerMeter(params: Record<string, number>): number {
 }
 
 export const springRig: SceneRig = {
+    minFramingAspect: 1.3,
     worldScale: 1,
     ballRadius: BALL_RADIUS,
     clampToGround: true,

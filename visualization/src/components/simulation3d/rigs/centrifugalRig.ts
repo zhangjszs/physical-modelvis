@@ -21,6 +21,7 @@ interface CentrifugalHandles {
 }
 
 export const centrifugalRig: SceneRig = {
+    minFramingAspect: 1.3,
     worldScale: 1,
     ownParticles: true,
 

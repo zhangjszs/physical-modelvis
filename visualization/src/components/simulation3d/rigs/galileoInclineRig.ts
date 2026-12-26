@@ -41,6 +41,7 @@ function unitsPerMeter(params: Record<string, number>): number {
 }
 
 export const galileoInclineRig: SceneRig = {
+    minFramingAspect: 1.5,
     worldScale: 1,
     ballRadius: BALL_RADIUS,
     clampToGround: true,

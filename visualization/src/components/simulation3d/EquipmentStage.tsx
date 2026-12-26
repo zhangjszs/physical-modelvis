@@ -1,3 +1,4 @@
+import { usesSpatialTrajectory } from '../../utils/trajectoryPresentation';
 import { createAnimationClock } from '../../scientific/animationClock';
 import { TRACE_LEGEND, traceSegments } from '../../scientific/traceEvidence';
 import { createStageTraceEvidence } from './stageTraceEvidence';
@@ -97,6 +98,8 @@ export interface SceneRig {
      * rig 在 onAnimate 里用自己的几何消费引擎结果 (含 rig.framing 自定义取景)。
      */
     ownParticles?: boolean;
+    /** 宽器材自定义镜头的最小设计宽高比；窄屏保持视角方向并拉远。 */
+    minFramingAspect?: number;
     /**
      * 构建器材，返回挂载到场景的 group 和内部句柄。
      *
@@ -321,7 +324,8 @@ export function EquipmentStage({
 
     const ballRadius = rig.ballRadius ?? 0.22;
     /** rig 自绘质点 → 舞台不生成默认球/轨迹线/残影/投影 */
-    const ownsParticles = Boolean(rig.ownParticles);
+    const nonSpatial = !usesSpatialTrajectory(sceneId);
+    const ownsParticles = Boolean(rig.ownParticles) || nonSpatial;
 
     function applyView(preset: ViewPreset, fitted?: AutoFraming) {
         const handles = handlesRef.current;
@@ -340,6 +344,11 @@ export function EquipmentStage({
         else if (preset === 'side') camera.position.set(x, y, z + dist * 1.15);
         else if (preset === 'top') camera.position.set(x, y + dist * 1.25, z + 0.001);
         else camera.position.set(x + dist * 1.1, y + 0.4, z);
+        if (!fitted && rig.minFramingAspect && camera.aspect < rig.minFramingAspect) {
+            const scale = rig.minFramingAspect / Math.max(0.25, camera.aspect);
+            camera.position.sub(controls.target).multiplyScalar(scale).add(controls.target);
+            controls.maxDistance = Math.max(controls.maxDistance, camera.position.distanceTo(controls.target) * 1.25);
+        }
         controls.update();
         controls.enableDamping = damping;
         manualCameraRef.current = false;
@@ -494,7 +503,8 @@ export function EquipmentStage({
             if (camera.aspect !== aspect) {
                 camera.aspect = aspect;
                 camera.updateProjectionMatrix();
-                refitCamera();
+                if (autoBoundsRef.current) refitCamera();
+                else if (rig.minFramingAspect && !manualCameraRef.current) applyView(presetRef.current);
             }
             // #111 症状 B：setSize 无条件重置 canvas bitmap（清 buffer），暂停态 dirty
             // 已消耗时画面空白且永不补帧。canvas 样式 100% 跟随舞台，任何触发布局变化
@@ -553,14 +563,20 @@ export function EquipmentStage({
         if (!handles) return;
         autoBoundsRef.current = null;
         if (!simulationResult) {
-            if (!rig.framing && !ownsParticles) {
+            if (!rig.framing && (!ownsParticles || nonSpatial)) {
                 autoBoundsRef.current = collectFramingBounds([], handles.equipmentGroup, ballRadius);
                 refitCamera();
             }
             return;
         }
         // rig 自绘质点 → 舞台不生成默认球/轨迹线 (也不做自动取景, 由 rig.framing 接管)
-        if (ownsParticles) return;
+        if (ownsParticles) {
+            if (nonSpatial && !rig.framing) {
+                autoBoundsRef.current = collectFramingBounds([], handles.equipmentGroup, ballRadius);
+                refitCamera();
+            }
+            return;
+        }
         const trajCount = simulationResult.trajectories.length;
 
         // 运动球数量与引擎轨迹数同步 (collision/inertia/newton-third-law 等双体场景)
@@ -635,7 +651,7 @@ export function EquipmentStage({
             ghost.position.copy(mainVisual[idx]!);
             ghost.visible = visibleLayers.trajectory;
         });
-    }, [simulationResult, parameters, visibleLayers.trajectory, rig, ballRadius, ownsParticles]);
+    }, [simulationResult, parameters, visibleLayers.trajectory, rig, ballRadius, ownsParticles, nonSpatial]);
 
     useEffect(() => {
         const handles = handlesRef.current;

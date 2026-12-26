@@ -51,6 +51,7 @@ export function airTrackWorldX(meters: number, params: Record<string, number>): 
 }
 
 export const airTrackRig: SceneRig = {
+    minFramingAspect: 1.3,
     worldScale: 1,
     // 滑块由 rig 自绘 (含挡光片), 舞台不再叠加默认小球
     ownParticles: true,

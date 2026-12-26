@@ -151,6 +151,11 @@ jobs:
         env:
           BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
 
+      - name: "浏览器探针: 板书数据抽屉与实验示例可读性"
+        run: node scripts/verify-board-viewport.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+
       - name: "浏览器探针 (3/4): 暗/亮主题 Portal 设计令牌继承"
         run: |
           echo "运行环境: BASE_URL=$BASE_URL, SMOKE_BROWSER_CHANNEL='$SMOKE_BROWSER_CHANNEL'"

@@ -488,10 +488,11 @@ export function drawProjectileScene(
         maxX = Math.max(maxX, p.position.x);
         maxY = Math.max(maxY, p.position.y);
     }
+    const narrow = width < 480;
     const left = width * 0.1;
     const right = width * 0.9;
     const bottom = height - 78;
-    const top = 64;
+    const top = narrow ? 170 : 64;
     const scale = Math.min((right - left) / Math.max(0.5, maxX), (bottom - top) / Math.max(0.5, maxY));
     const ox = left;
     const oy = bottom;
@@ -553,14 +554,16 @@ export function drawProjectileScene(
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'left';
     // 标牌放在最高点线**上方**, 避免与小球/速度箭头叠字
-    ctx.fillText(`最高点 H=${read.apexHeight.toFixed(1)}m`, ax + 10, ay - 14);
+    const apexLabel = `最高点 H=${read.apexHeight.toFixed(1)}m`;
+    ctx.fillText(apexLabel, Math.min(ax + 10, width - ctx.measureText(apexLabel).width - 6), ay - 14);
 
     // —— 落点标记 ——
     ctx.fillStyle = ORANGE;
     ctx.beginPath();
     ctx.arc(px(read.range), oy, 6, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillText(`落点 R=${read.range.toFixed(1)}m`, px(read.range) - 10, oy - 10);
+    const landingLabel = `落点 R=${read.range.toFixed(1)}m`;
+    ctx.fillText(landingLabel, Math.min(px(read.range) - 10, width - ctx.measureText(landingLabel).width - 6), oy - 10);
 
     // —— 当前物体 ——
     const bx = px(read.x);
@@ -576,7 +579,8 @@ export function drawProjectileScene(
 
     const sample = opts.projectileSample ?? getFrame(simulationResult, currentTime);
     const v = QUANTITY_SEMANTICS.velocity;
-    const { pixelsPerMps, maxPixels } = SCIENTIFIC_VELOCITY_SCALE;
+    const { pixelsPerMps } = SCIENTIFIC_VELOCITY_SCALE;
+    const maxPixels = narrow ? 48 : SCIENTIFIC_VELOCITY_SCALE.maxPixels;
     if (sample) {
         const vScale = Math.min(pixelsPerMps, maxPixels / Math.max(Number.EPSILON, read.v));
         const color = quantityColor('velocity', isDark);
@@ -591,26 +595,49 @@ export function drawProjectileScene(
         }
     }
 
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${currentTime.toFixed(2)} s` },
-        { label: 'x', value: `${read.x.toFixed(2)} m` },
-        { label: 'y', value: `${read.y.toFixed(2)} m` },
-        {
-            label: quantityLegend('velocity'),
-            value: sample ? `${read.vx.toFixed(2)}, ${read.vy.toFixed(2)} ${v.unit}` : '—'
-        },
-        { label: '速度比例', value: `${pixelsPerMps} px/(m/s) · ≤${maxPixels} px` },
-        ...(showTrace ? traceLegendRows(false) : []),
-        ...(sample?.acceleration ? [{ label: quantityLegend('acceleration'), value: '4 px/(m/s²)' }] : [])
-    ]);
-    drawInfoBar(
+    drawHud(
         ctx,
-        width,
-        height,
-        `v₀=${(params['v0'] ?? 20).toFixed(1)}m/s  θ=${read.thetaDeg.toFixed(0)}°  h₀=${(params['h0'] ?? 2).toFixed(1)}m  ` +
-            `H_max=${read.apexHeight.toFixed(2)}m  R=${read.range.toFixed(2)}m  t_flight=${read.flightTime.toFixed(2)}s`,
-        isDark
+        isDark,
+        [
+            { label: 't', value: `${currentTime.toFixed(2)} s` },
+            { label: 'x', value: `${read.x.toFixed(2)} m` },
+            { label: 'y', value: `${read.y.toFixed(2)} m` },
+            {
+                label: quantityLegend('velocity'),
+                value: sample ? `${read.vx.toFixed(2)}, ${read.vy.toFixed(2)} ${v.unit}` : '—'
+            },
+            { label: '速度比例', value: `${pixelsPerMps} px/(m/s) · ≤${maxPixels} px` },
+            ...(showTrace ? traceLegendRows(false) : []),
+            ...(sample?.acceleration ? [{ label: quantityLegend('acceleration'), value: '4 px/(m/s²)' }] : [])
+        ],
+        narrow ? { boxW: width - 18, boxY: 30, font: '11px monospace', lineH: 12 } : undefined
     );
+    if (narrow) {
+        drawInfoBar(
+            ctx,
+            width,
+            height,
+            `v₀=${(params['v0'] ?? 20).toFixed(1)}m/s  θ=${read.thetaDeg.toFixed(0)}°  h₀=${(params['h0'] ?? 2).toFixed(1)}m`,
+            isDark,
+            { yOffset: 46, height: 20 }
+        );
+        drawInfoBar(
+            ctx,
+            width,
+            height,
+            `H=${read.apexHeight.toFixed(2)}m R=${read.range.toFixed(2)}m t=${read.flightTime.toFixed(2)}s`,
+            isDark,
+            { yOffset: 24, height: 20 }
+        );
+    } else
+        drawInfoBar(
+            ctx,
+            width,
+            height,
+            `v₀=${(params['v0'] ?? 20).toFixed(1)}m/s  θ=${read.thetaDeg.toFixed(0)}°  h₀=${(params['h0'] ?? 2).toFixed(1)}m  ` +
+                `H_max=${read.apexHeight.toFixed(2)}m  R=${read.range.toFixed(2)}m  t_flight=${read.flightTime.toFixed(2)}s`,
+            isDark
+        );
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 

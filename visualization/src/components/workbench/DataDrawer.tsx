@@ -1,9 +1,11 @@
+import { usesSpatialTrajectory } from '../../utils/trajectoryPresentation';
 import { lazy } from 'react';
 import { LazyPanel } from '../common/LazyPanel';
 import { StateInspector } from '../simulation/StateInspector';
 import { useSimulationStore } from '../../store/simulationStore';
 
 // 非首屏关键组件懒加载（保持主 chunk 体积不变）
+const ModelChartPanel = lazy(() => import('../charts/ModelChartPanel').then(m => ({ default: m.ModelChartPanel })));
 const GraphPanel = lazy(() => import('../charts/GraphPanel').then(m => ({ default: m.GraphPanel })));
 const DiagnosticsPanel = lazy(() =>
     import('../diagnostics/DiagnosticsPanel').then(m => ({ default: m.DiagnosticsPanel }))
@@ -30,7 +32,7 @@ export function DataDrawer({ onClose }: DataDrawerProps) {
             </div>
             <div className="classroom-data-drawer">
                 <LazyPanel label="数据图表" errorText="图表加载失败">
-                    <GraphPanel />
+                    {usesSpatialTrajectory(currentScene) ? <GraphPanel /> : <ModelChartPanel />}
                 </LazyPanel>
                 <div className="classroom-data-side">
                     {currentScene === 'air-track' && (

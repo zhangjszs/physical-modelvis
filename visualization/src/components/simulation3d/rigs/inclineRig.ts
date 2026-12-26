@@ -102,6 +102,7 @@ function updateAcceleration(handles: InclineRigHandles, angleRad: number, accele
 }
 
 export const inclineRig: SceneRig = {
+    minFramingAspect: 1.3,
     worldScale: 1,
     ballRadius: BALL_RADIUS,
 

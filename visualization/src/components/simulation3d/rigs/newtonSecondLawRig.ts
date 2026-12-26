@@ -28,6 +28,7 @@ interface NSLHandles {
 }
 
 export const newtonSecondLawRig: SceneRig = {
+    minFramingAspect: 1.3,
     worldScale: WORLD_SCALE,
     ballRadius: BALL_RADIUS,
     clampToGround: true,

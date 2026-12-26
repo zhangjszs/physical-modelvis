@@ -1,3 +1,4 @@
+import { usesSpatialTrajectory } from '../../utils/trajectoryPresentation';
 import { useSimulationStore } from '../../store/simulationStore';
 import { getFrame } from '../../utils/frameUtils';
 import { formatQuantity } from '../../utils/unitFormat';
@@ -6,6 +7,7 @@ import { PanelSection } from '../common/PanelSection';
 export function StateInspector() {
     const simulationResult = useSimulationStore(s => s.simulationResult);
     const currentTime = useSimulationStore(s => s.currentTime);
+    const sceneId = useSimulationStore(s => s.currentScene);
 
     if (!simulationResult) {
         return (
@@ -15,6 +17,13 @@ export function StateInspector() {
         );
     }
 
+    if (!usesSpatialTrajectory(sceneId)) {
+        return (
+            <PanelSection title="实验状态">
+                <p className="empty-state">本实验输出参数扫描或物理读数，不具有通用位置、速度语义。请查看模型图表。</p>
+            </PanelSection>
+        );
+    }
     const frame = getFrame(simulationResult, currentTime);
     if (!frame) return null;
 
