@@ -1,25 +1,5 @@
-import { chartsOf, type ChartSeries, type SimulationResult } from 'physics-core';
+import { nativeSeriesOf, type NativeSeries } from '../../utils/nativeChartPresentation';
 import { useSimulationStore } from '../../store/simulationStore';
-
-function isSeries(value: unknown): value is ChartSeries {
-    return (
-        !!value &&
-        typeof value === 'object' &&
-        'points' in value &&
-        Array.isArray(value.points) &&
-        'xLabel' in value &&
-        'yLabel' in value &&
-        'xUnit' in value &&
-        'yUnit' in value
-    );
-}
-
-function seriesOf(result: SimulationResult | null) {
-    if (!result) return [];
-    return Object.entries(chartsOf(result, result.meta.model) ?? {}).flatMap(([key, value]) =>
-        isSeries(value) ? [{ key, series: value }] : []
-    );
-}
 
 function format(value: number): string {
     return String(Number(value.toPrecision(6)));
@@ -29,17 +9,23 @@ function labelWithUnit(label: string, unit: string): string {
     return !unit || label.includes(`(${unit})`) || label.includes(`（${unit}）`) ? label : `${label} (${unit})`;
 }
 
-function NativeChart({ series }: { series: ChartSeries }) {
-    const points = series.points.filter(p => Number.isFinite(p.x) && Number.isFinite(p.y));
-    if (!points.length) return null;
+function NativeChart({ item }: { item: NativeSeries }) {
+    const { series, points, style } = item;
     const xMin = Math.min(...points.map(p => p.x));
     const xMax = Math.max(...points.map(p => p.x));
     const yMin = Math.min(...points.map(p => p.y));
     const yMax = Math.max(...points.map(p => p.y));
-    const x = (value: number) => 12 + (xMax === xMin ? 0.5 : (value - xMin) / (xMax - xMin)) * 296;
+    const transformX = style.logX ? Math.log10 : (value: number) => value;
+    const x = (value: number) =>
+        12 +
+        (xMax === xMin ? 0.5 : (transformX(value) - transformX(xMin)) / (transformX(xMax) - transformX(xMin))) * 296;
     const y = (value: number) => 108 - (yMax === yMin ? 0.5 : (value - yMin) / (yMax - yMin)) * 96;
     return (
-        <figure style={{ margin: '12px 0 20px' }}>
+        <figure
+            data-chart-key={item.key}
+            data-x-scale={style.logX ? 'log10' : 'linear'}
+            style={{ margin: '12px 0 20px' }}
+        >
             <figcaption>
                 {labelWithUnit(series.yLabel, series.yUnit)} / {labelWithUnit(series.xLabel, series.xUnit)}
             </figcaption>
@@ -53,22 +39,42 @@ function NativeChart({ series }: { series: ChartSeries }) {
                 aria-label={series.yLabel + ' 随 ' + series.xLabel + ' 变化'}
             >
                 <path d="M12 12 V108 H308" stroke="currentColor" fill="none" opacity=".5" />
-                <polyline
-                    points={points.map(p => x(p.x) + ',' + y(p.y)).join(' ')}
-                    stroke="var(--accent)"
-                    strokeWidth="2"
-                    fill="none"
-                />
-                {points.length === 1 && <circle cx={x(points[0]!.x)} cy={y(points[0]!.y)} r="3" fill="var(--accent)" />}
+                {style.discrete || points.length === 1 ? (
+                    points.map((point, index) => (
+                        <circle key={index} cx={x(point.x)} cy={y(point.y)} r="3" fill="var(--accent)">
+                            <title>
+                                {style.categories?.[point.x] ?? format(point.x)}: {format(point.y)} {series.yUnit}
+                            </title>
+                        </circle>
+                    ))
+                ) : (
+                    <polyline
+                        points={points.map(p => x(p.x) + ',' + y(p.y)).join(' ')}
+                        stroke="var(--accent)"
+                        strokeWidth="2"
+                        fill="none"
+                    />
+                )}
             </svg>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span>
-                    {format(xMin)} {series.xUnit}
-                </span>
-                <span>
-                    {format(xMax)} {series.xUnit}
-                </span>
-            </div>
+            {style.categories ? (
+                <ul style={{ paddingLeft: 18, margin: '4px 0' }}>
+                    {points.map((point, index) => (
+                        <li key={index}>
+                            {style.categories?.[point.x] ?? format(point.x)}：{format(point.y)} {series.yUnit}
+                        </li>
+                    ))}
+                </ul>
+            ) : (
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <span>
+                        {format(xMin)} {series.xUnit}
+                    </span>
+                    {style.logX && <span>对数轴</span>}
+                    <span>
+                        {format(xMax)} {series.xUnit}
+                    </span>
+                </div>
+            )}
         </figure>
     );
 }
@@ -90,15 +96,18 @@ export function ModelChartPanel() {
         <div className="graph-panel" style={{ padding: 12 }}>
             <h3>模型原始图表</h3>
             <p>横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。</p>
-            {entries.map(entry => (
-                <section key={entry.label}>
-                    <h4>{entry.label}</h4>
-                    {seriesOf(entry.result).map(({ key, series }) => (
-                        <NativeChart key={key} series={series} />
-                    ))}
-                    {!seriesOf(entry.result).length && <p>当前组未提供曲线（可能尚未完成求解）。</p>}
-                </section>
-            ))}
+            {entries.map(entry => {
+                const series = nativeSeriesOf(entry.result);
+                return (
+                    <section key={entry.label}>
+                        <h4>{entry.label}</h4>
+                        {series.map(item => (
+                            <NativeChart key={item.key} item={item} />
+                        ))}
+                        {!series.length && <p>当前组未提供曲线（可能尚未完成求解）。</p>}
+                    </section>
+                );
+            })}
         </div>
     );
 }

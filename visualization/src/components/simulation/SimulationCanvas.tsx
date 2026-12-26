@@ -1,4 +1,5 @@
-import { useRef, useEffect, useCallback } from 'react';
+import { useRef, useEffect, useCallback, type CSSProperties } from 'react';
+import { wideBoardLayout } from '../../utils/wideBoardLayout';
 import {
     ownsManagedPlayback,
     ownsPendulumPlayback,
@@ -537,6 +538,7 @@ export function SimulationCanvas() {
 
     const simulationResult = useSimulationStore(s => s.simulationResult);
     const currentScene = useSimulationStore(s => s.currentScene);
+    const wideBoard = wideBoardLayout(currentScene);
     const parameters = useSimulationStore(s => s.parameters);
     const experimentData = useSimulationStore(s => s.experimentData);
     // 高频字段独立订阅: 播放期间每帧变化, 驱动 rAF 重渲染
@@ -620,7 +622,7 @@ export function SimulationCanvas() {
         window.addEventListener('resize', resize);
         // 单摆窄屏舞台会随抽屉改变尺寸，不一定触发 window resize。
         const observer =
-            currentScene === 'simple-pendulum' && typeof ResizeObserver !== 'undefined'
+            (currentScene === 'simple-pendulum' || wideBoard) && typeof ResizeObserver !== 'undefined'
                 ? new ResizeObserver(resize)
                 : null;
         if (canvas.parentElement) observer?.observe(canvas.parentElement);
@@ -628,7 +630,7 @@ export function SimulationCanvas() {
             window.removeEventListener('resize', resize);
             observer?.disconnect();
         };
-    }, [currentScene]);
+    }, [currentScene, wideBoard]);
 
     useEffect(() => {
         if (!transformerRef.current || !rendererRef.current) return;
@@ -1643,6 +1645,27 @@ export function SimulationCanvas() {
             canvas.removeEventListener('click', onClick);
         };
     }, [simulationResult, pause, setCurrentTime]);
+
+    if (wideBoard) {
+        return (
+            <div
+                className="canvas-wrapper canvas-wrapper--wide-board"
+                style={
+                    {
+                        '--board-min-width': `${wideBoard.width}px`,
+                        '--board-min-height': `${wideBoard.height}px`
+                    } as CSSProperties
+                }
+            >
+                <div className="wide-board-hint">窄屏可左右滑动查看完整板书</div>
+                <div className="wide-board-scroll" role="region" aria-label="完整板书（可横向滚动）" tabIndex={0}>
+                    <div className="wide-board-surface">
+                        <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div

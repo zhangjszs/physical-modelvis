@@ -183,8 +183,9 @@ export function drawFreeFallScene(opts: MechanicsSceneOptions): void {
         landed: read.landed
     };
 
-    const topY = 55;
-    const groundY = height - 62;
+    const narrow = width < 460;
+    const topY = narrow ? 100 : 55;
+    const groundY = height - (narrow ? 72 : 62);
     const rulerX = width * 0.28;
     const fallX = width * 0.55;
     const scale = (groundY - topY) / Math.max(1, h0);
@@ -229,19 +230,35 @@ export function drawFreeFallScene(opts: MechanicsSceneOptions): void {
     ctx.fill();
     drawArrow(ctx, fallX + 28, ballY - 12, fallX + 28, ballY + 50, RED, 'g');
 
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${tShown.toFixed(3)} s` },
-        { label: 's', value: `${fallen.toFixed(2)} m` },
-        { label: 'v', value: `${v.toFixed(2)} m/s` }
-    ]);
-    drawInfoBar(
+    drawHud(
         ctx,
-        width,
-        height,
-        `h0=${h0}m  g=${g.toFixed(2)}m/s^2  s=1/2gt^2=${fallen.toFixed(2)}m` +
-            (landed ? `  [已落地 t=${tImpact.toFixed(2)}s]` : ''),
-        isDark
+        isDark,
+        [
+            { label: 't', value: `${tShown.toFixed(3)} s` },
+            { label: 's', value: `${fallen.toFixed(2)} m` },
+            { label: 'v', value: `${v.toFixed(2)} m/s` }
+        ],
+        narrow ? { boxW: 146, boxY: 32, lineH: 13, font: '11px monospace' } : undefined
     );
+    if (narrow) {
+        drawInfoBar(ctx, width, height, `h₀=${h0}m  g=${g.toFixed(2)}m/s²`, isDark, { yOffset: 52, height: 22 });
+        drawInfoBar(
+            ctx,
+            width,
+            height,
+            `s=${fallen.toFixed(2)}m${landed ? ` · 已落地 t=${tImpact.toFixed(2)}s` : ''}`,
+            isDark,
+            { yOffset: 28, height: 22 }
+        );
+    } else
+        drawInfoBar(
+            ctx,
+            width,
+            height,
+            `h0=${h0}m  g=${g.toFixed(2)}m/s^2  s=1/2gt^2=${fallen.toFixed(2)}m` +
+                (landed ? `  [已落地 t=${tImpact.toFixed(2)}s]` : ''),
+            isDark
+        );
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
@@ -990,14 +1007,18 @@ export function drawInclinedPlaneScene(opts: MechanicsSceneOptions): void {
     const m = read.mass;
     const L = read.inclineLength;
     const a = read.acceleration;
+    const narrow = width < 460;
     const theta = (thetaDeg * Math.PI) / 180;
     const cosT = Math.cos(theta);
     const sinT = Math.sin(theta);
 
     // —— 屏幕映射: 斜面长度 L 与倾角 θ 唯一决定楔形与滑块位置 ——
-    const scale = Math.min((width * 0.66) / Math.max(0.05, L * cosT), (height * 0.55) / Math.max(0.05, L * sinT));
+    const scale = Math.min(
+        (width * 0.66) / Math.max(0.05, L * cosT),
+        (narrow ? Math.max(35, height - 190) : height * 0.55) / Math.max(0.05, L * sinT)
+    );
     const rampLen = L * scale;
-    const bottomRight = { x: width * 0.84, y: height * 0.8 };
+    const bottomRight = { x: width * 0.84, y: narrow ? height - 72 : height * 0.8 };
     const bottomLeft = { x: bottomRight.x - rampLen * cosT, y: bottomRight.y };
     const topLeft = { x: bottomLeft.x, y: bottomRight.y - rampLen * sinT };
     /** 引擎沿斜面位移 s (m) → 屏幕点 */
@@ -1006,7 +1027,7 @@ export function drawInclinedPlaneScene(opts: MechanicsSceneOptions): void {
         y: topLeft.y + s * sinT * scale
     });
 
-    drawTitle(ctx, `斜面运动: 瞬时加速度 a = ${a.toFixed(2)} m/s²`, width, isDark);
+    drawTitle(ctx, narrow ? '斜面运动：沿斜面位移' : `斜面运动: 瞬时加速度 a = ${a.toFixed(2)} m/s²`, width, isDark);
 
     // —— 楔形 (木质斜面板) ——
     const tokens = getThemeTokens(isDark);
@@ -1131,20 +1152,39 @@ export function drawInclinedPlaneScene(opts: MechanicsSceneOptions): void {
     );
     ctx.fillText(`m=${m}kg`, pos.x + sinT * (blockH + 14), pos.y - cosT * (blockH + 14));
 
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${currentTime.toFixed(2)} s` },
-        { label: 's', value: `${s.toFixed(2)} m` },
-        { label: 'v', value: `${vAlong.toFixed(2)} m/s` },
-        { label: 'a', value: `${a.toFixed(2)} m/s²` }
-    ]);
-    drawInfoBar(
+    drawHud(
         ctx,
-        width,
-        height,
-        `θ=${thetaDeg}°  μ=${mu}  m=${m}kg  L=${L.toFixed(1)}m  a=${a.toFixed(2)}m/s²  ` +
-            `s=${s.toFixed(2)}m  v=${vAlong.toFixed(2)}m/s`,
-        isDark
+        isDark,
+        [
+            { label: 't', value: `${currentTime.toFixed(2)} s` },
+            { label: 's', value: `${s.toFixed(2)} m` },
+            { label: 'v', value: `${vAlong.toFixed(2)} m/s` },
+            { label: 'a', value: `${a.toFixed(2)} m/s²` }
+        ],
+        narrow ? { boxW: 146, boxY: 32, lineH: 13, font: '11px monospace' } : undefined
     );
+    if (narrow) {
+        drawInfoBar(ctx, width, height, `θ=${thetaDeg}°  μ=${mu}  m=${m}kg  L=${L.toFixed(1)}m`, isDark, {
+            yOffset: 52,
+            height: 22
+        });
+        drawInfoBar(
+            ctx,
+            width,
+            height,
+            `a=${a.toFixed(2)}m/s²  s=${s.toFixed(2)}m  v=${vAlong.toFixed(2)}m/s`,
+            isDark,
+            { yOffset: 28, height: 22 }
+        );
+    } else
+        drawInfoBar(
+            ctx,
+            width,
+            height,
+            `θ=${thetaDeg}°  μ=${mu}  m=${m}kg  L=${L.toFixed(1)}m  a=${a.toFixed(2)}m/s²  ` +
+                `s=${s.toFixed(2)}m  v=${vAlong.toFixed(2)}m/s`,
+            isDark
+        );
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
@@ -1580,22 +1620,29 @@ export function drawSpringScene(opts: MechanicsSceneOptions): void {
     const tokens = getThemeTokens(isDark);
 
     // —— 屏幕映射: 世界长度与像素同源 ——
-    const wallX = 70;
-    const trackY = height * 0.58;
+    const narrow = width < 460;
+    const wallX = narrow ? 42 : 70;
+    const trackY = narrow ? height - 112 : height * 0.58;
+    const tall = narrow ? 85 : 120;
     const maxSpringM = Math.max(read.naturalLength + read.amplitude, 0.5) * 1.25;
     const maxSpringPx = Math.min(width - wallX - 90, width * 0.62);
     const pixelsPerMeter = maxSpringPx / maxSpringM;
     const sx = (x: number) => wallX + x * pixelsPerMeter;
 
-    drawTitle(ctx, `弹簧振子: x = A·cos(ωt), ω = √(k/m) = ${read.omega.toFixed(2)} rad/s`, width, isDark);
+    drawTitle(
+        ctx,
+        narrow ? '弹簧振子：x=A·cos(ωt)' : `弹簧振子: x = A·cos(ωt), ω = √(k/m) = ${read.omega.toFixed(2)} rad/s`,
+        width,
+        isDark
+    );
 
     // —— 墙面 ——
     ctx.fillStyle = isDark ? '#475569' : '#94a3b8';
-    ctx.fillRect(wallX - 16, trackY - 120, 16, 160);
+    ctx.fillRect(wallX - 16, trackY - tall, 16, tall + 40);
     ctx.strokeStyle = mutedColor(isDark);
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(wallX - 16, trackY - 120);
+    ctx.moveTo(wallX - 16, trackY - tall);
     ctx.lineTo(wallX - 16, trackY + 40);
     ctx.stroke();
 
@@ -1613,14 +1660,14 @@ export function drawSpringScene(opts: MechanicsSceneOptions): void {
     ctx.strokeStyle = '#eab308';
     ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.moveTo(eqX, trackY - 110);
+    ctx.moveTo(eqX, trackY - tall + 10);
     ctx.lineTo(eqX, trackY + 34);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = '#ca8a04';
     ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('平衡位置 O', eqX, trackY - 116);
+    ctx.fillText('平衡位置 O', eqX, trackY - tall + 4);
 
     // 振幅标线 (当前位移)
     const curX = sx(read.naturalLength + read.x);
@@ -1672,18 +1719,37 @@ export function drawSpringScene(opts: MechanicsSceneOptions): void {
     ctx.textAlign = 'center';
     ctx.fillText(`m=${read.m}kg`, bx + blockW / 2, by + blockH / 2 + 4);
 
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${currentTime.toFixed(3)} s` },
-        { label: 'x', value: `${read.x.toFixed(3)} m` },
-        { label: 'v', value: `${read.v.toFixed(3)} m/s` }
-    ]);
-    drawInfoBar(
+    drawHud(
         ctx,
-        width,
-        height,
-        `k=${read.k}N/m  m=${read.m}kg  A=${read.amplitude.toFixed(2)}m  ω=${read.omega.toFixed(2)}rad/s  T=${read.period.toFixed(3)}s  ` +
-            `E=${read.energy.toFixed(3)}J`,
-        isDark
+        isDark,
+        [
+            { label: 't', value: `${currentTime.toFixed(3)} s` },
+            { label: 'x', value: `${read.x.toFixed(3)} m` },
+            { label: 'v', value: `${read.v.toFixed(3)} m/s` }
+        ],
+        narrow ? { boxW: 156, boxY: 32, lineH: 13, font: '11px monospace' } : undefined
     );
+    if (narrow) {
+        drawInfoBar(ctx, width, height, `k=${read.k}N/m  m=${read.m}kg  A=${read.amplitude.toFixed(2)}m`, isDark, {
+            yOffset: 52,
+            height: 22
+        });
+        drawInfoBar(
+            ctx,
+            width,
+            height,
+            `ω=${read.omega.toFixed(2)}rad/s  T=${read.period.toFixed(3)}s  E=${read.energy.toFixed(3)}J`,
+            isDark,
+            { yOffset: 28, height: 22 }
+        );
+    } else
+        drawInfoBar(
+            ctx,
+            width,
+            height,
+            `k=${read.k}N/m  m=${read.m}kg  A=${read.amplitude.toFixed(2)}m  ω=${read.omega.toFixed(2)}rad/s  T=${read.period.toFixed(3)}s  ` +
+                `E=${read.energy.toFixed(3)}J`,
+            isDark
+        );
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }

@@ -1,4 +1,4 @@
-import { usesSpatialTrajectory } from '../../utils/trajectoryPresentation';
+import { usesNativeModelChart } from '../../utils/trajectoryPresentation';
 import { lazy } from 'react';
 import { LazyPanel } from '../common/LazyPanel';
 import { StateInspector } from '../simulation/StateInspector';
@@ -32,7 +32,7 @@ export function DataDrawer({ onClose }: DataDrawerProps) {
             </div>
             <div className="classroom-data-drawer">
                 <LazyPanel label="数据图表" errorText="图表加载失败">
-                    {usesSpatialTrajectory(currentScene) ? <GraphPanel /> : <ModelChartPanel />}
+                    {usesNativeModelChart(currentScene) ? <ModelChartPanel /> : <GraphPanel />}
                 </LazyPanel>
                 <div className="classroom-data-side">
                     {currentScene === 'air-track' && (

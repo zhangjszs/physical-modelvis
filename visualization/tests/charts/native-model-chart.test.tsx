@@ -1,11 +1,21 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, act } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
 import { runSceneSimulation } from '../../src/adapters/physicsCoreAdapter';
 import { ModelChartPanel } from '../../src/components/charts/ModelChartPanel';
 import { StateInspector } from '../../src/components/simulation/StateInspector';
 import { thermistorScene } from '../../src/scenes/scenes/electromagnetism/thermistor';
 import { useSimulationStore } from '../../src/store/simulationStore';
-import { usesSpatialTrajectory } from '../../src/utils/trajectoryPresentation';
+import {
+    NON_SPATIAL_SCENES,
+    NON_KINEMATIC_SPATIAL_SCENES,
+    NATIVE_CHART_MOTION_SCENES,
+    usesSpatialTrajectory,
+    usesKinematicState,
+    usesNativeModelChart
+} from '../../src/utils/trajectoryPresentation';
+import { nativeSeriesOf } from '../../src/utils/nativeChartPresentation';
+import { getScenesSync, loadAllScenes } from '../../src/scenes/sceneRegistry';
+import { DataDrawer } from '../../src/components/workbench/DataDrawer';
 
 const initial = useSimulationStore.getState();
 afterEach(() => {
@@ -29,4 +39,78 @@ it('传感器图表使用引擎原始单位而非米和秒', () => {
     expect(screen.queryByText('位置 x')).toBeNull();
     expect(usesSpatialTrajectory('thermistor')).toBe(false);
     expect(usesSpatialTrajectory('alpha-scattering')).toBe(true);
+});
+
+it('逐模型检查已迁移场景的真实引擎图表和非运动状态', async () => {
+    await loadAllScenes();
+    const ids = [...NON_SPATIAL_SCENES, ...NON_KINEMATIC_SPATIAL_SCENES, ...NATIVE_CHART_MOTION_SCENES];
+    expect(new Set(ids).size).toBe(ids.length);
+    const scenes = getScenesSync();
+    for (const id of ids) {
+        const scene = scenes.find(s => s.id === id);
+        expect(scene, id).toBeDefined();
+        const result = runSceneSimulation(scene!, {}).result;
+        expect(result, id).toBeTruthy();
+        expect(usesNativeModelChart(id), id).toBe(true);
+        const entries = nativeSeriesOf(result);
+        expect(entries.length, id).toBeGreaterThan(0);
+        for (const entry of entries) {
+            expect(entry.points.length, `${id}/${entry.key}`).toBeGreaterThan(0);
+            expect(entry.series.xLabel.length, id).toBeGreaterThan(0);
+            expect(entry.series.yLabel.length, id).toBeGreaterThan(0);
+        }
+    }
+    for (const id of ['projectile', 'alpha-scattering', 'brownian-motion', 'forced-vibration-freq']) {
+        expect(usesSpatialTrajectory(id), id).toBe(true);
+        expect(usesKinematicState(id), id).toBe(true);
+        expect(usesNativeModelChart(id), id).toBe(false);
+    }
+    for (const id of NON_KINEMATIC_SPATIAL_SCENES) {
+        expect(usesSpatialTrajectory(id), id).toBe(true);
+        expect(usesKinematicState(id), id).toBe(false);
+    }
+    expect(usesKinematicState('doppler-effect')).toBe(true);
+}, 15000);
+
+it('电容别名去重，不显示空的放电对数曲线；能量、材料保留离散含义', async () => {
+    await loadAllScenes();
+    const solve = (id: string) =>
+        runSceneSimulation(
+            getScenesSync().find(s => s.id === id)!,
+            {}
+        ).result;
+    const rc = nativeSeriesOf(solve('capacitor-charge'));
+    expect(rc.map(x => x.key)).toEqual(['x_t', 'y_t', 'vx_t']);
+    const energy = nativeSeriesOf(solve('energy-transformation'));
+    expect(energy.map(x => x.key)).toEqual(['x_t', 'y_t', 'v_t']);
+    expect(energy[0]!.style.categories).toEqual({ 1: '输入', 2: '有用输出', 3: '损耗' });
+    expect(energy[0]!.points.map(p => p.y)).toEqual([100, 85, 15]);
+    const materials = nativeSeriesOf(solve('resistance-law')).find(x => x.style.categories);
+    expect(materials?.style.categories).toEqual({ 1: '铜', 2: '铁', 3: '镍铬合金' });
+    const spectrum = nativeSeriesOf(solve('em-spectrum'));
+    expect(spectrum.find(x => x.key === 'spectrum_curve')?.style.logX).toBe(true);
+});
+
+it('工作台数据抽屉按模型展示真实物理量，并在切换时保持真实运动状态', async () => {
+    await loadAllScenes();
+    const photoelectric = getScenesSync().find(s => s.id === 'photoelectric')!;
+    useSimulationStore.setState({
+        currentScene: photoelectric.id,
+        simulationResult: runSceneSimulation(photoelectric, {}).result
+    });
+    const { rerender } = render(<DataDrawer />);
+    expect(await screen.findByText('模型原始图表')).toBeTruthy();
+    expect(screen.getAllByText(/THz/).length).toBeGreaterThan(0);
+    expect(screen.queryByText('位置 x')).toBeNull();
+    expect(screen.queryByText('速度 vx')).toBeNull();
+    const projectile = getScenesSync().find(s => s.id === 'projectile')!;
+    act(() =>
+        useSimulationStore.setState({
+            currentScene: projectile.id,
+            simulationResult: runSceneSimulation(projectile, {}).result
+        })
+    );
+    rerender(<DataDrawer />);
+    expect(await screen.findByText('位置 x')).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText('模型原始图表')).toBeNull(), { timeout: 10000 });
 });

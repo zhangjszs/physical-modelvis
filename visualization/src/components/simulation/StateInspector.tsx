@@ -1,4 +1,4 @@
-import { usesSpatialTrajectory } from '../../utils/trajectoryPresentation';
+import { usesKinematicState } from '../../utils/trajectoryPresentation';
 import { useSimulationStore } from '../../store/simulationStore';
 import { getFrame } from '../../utils/frameUtils';
 import { formatQuantity } from '../../utils/unitFormat';
@@ -17,10 +17,10 @@ export function StateInspector() {
         );
     }
 
-    if (!usesSpatialTrajectory(sceneId)) {
+    if (!usesKinematicState(sceneId)) {
         return (
             <PanelSection title="实验状态">
-                <p className="empty-state">本实验输出参数扫描或物理读数，不具有通用位置、速度语义。请查看模型图表。</p>
+                <p className="empty-state">本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。</p>
             </PanelSection>
         );
     }

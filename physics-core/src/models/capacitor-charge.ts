@@ -102,7 +102,7 @@ export class CapacitorChargeModel extends PhysicsModelBase {
         };
         const lnUc_t: ChartSeries = {
             xLabel: '时间 t (s)',
-            yLabel: 'ln(U_c) (V)',
+            yLabel: 'ln(U_c / 1 V)',
             xUnit: 's',
             yUnit: '',
             points: []

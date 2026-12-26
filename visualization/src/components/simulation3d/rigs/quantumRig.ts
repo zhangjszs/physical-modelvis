@@ -11,11 +11,12 @@ const WORLD_SCALE = 0.16;
 export const quantumRig: SceneRig = {
     worldScale: WORLD_SCALE,
 
-    buildEquipment(scene, _params) {
+    buildEquipment(_scene, _params) {
+        const group = new THREE.Group();
         // 原子核
         const nucleus = makeSphere(0.12, 0xdc2626, { emissive: 0x7f1d1d, emissiveIntensity: 0.2 });
         nucleus.position.set(0, 1.5, 0);
-        scene.add(nucleus);
+        group.add(nucleus);
 
         // 电子轨道
         const orbitPoints = Array.from({ length: 48 }, (_, i) => {
@@ -23,12 +24,12 @@ export const quantumRig: SceneRig = {
             return new THREE.Vector3(Math.cos(a) * 0.8, 1.5 + Math.sin(a) * 0.5, 0);
         });
         const orbit = makeLine(orbitPoints, 0x94a3b8, 0.4);
-        scene.add(orbit);
+        group.add(orbit);
 
         // 电子
         const electron = makeSphere(0.06, 0x3b82f6, { emissive: 0x1d4ed8, emissiveIntensity: 0.3 });
         electron.position.set(0.8, 1.5, 0);
-        scene.add(electron);
+        group.add(electron);
 
         // 光子（能量箭头）
         const photon = new THREE.ArrowHelper(
@@ -39,13 +40,13 @@ export const quantumRig: SceneRig = {
             0.08,
             0.05
         );
-        scene.add(photon);
+        group.add(photon);
 
         const label = makeTextSprite('hν', '#fbbf24', 24, { x: 0.3, y: 0.18 });
         label.position.set(0.3, 0.8, 0);
-        scene.add(label);
+        group.add(label);
 
-        return { group: new THREE.Group(), handles: {} };
+        return { group, handles: {} };
     },
 
     updateEquipment(_handles, _params) {},
