@@ -1,3 +1,4 @@
+import { rigReadoutKeys } from '../../utils/rigReadoutDock';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { ErrorBoundary } from '../common/ErrorBoundary';
 import { useSceneRig } from './useSceneRig';
@@ -67,6 +68,7 @@ export function SceneStage({ renderMode = '3d', dataOpen = false }: SceneStagePr
     // 用户会对着永久 spinner 什么也做不了
     const show3D = is3DScene && renderMode === '3d' && !rigError;
 
+    const dockRigReadout = show3D && rigReadoutKeys(currentScene).length > 0;
     const dockReadout =
         show3D &&
         ((currentScene === 'simple-pendulum' && (compact || shortPortrait || (portrait && dataOpen))) ||
@@ -103,7 +105,7 @@ export function SceneStage({ renderMode = '3d', dataOpen = false }: SceneStagePr
                                                 key={currentScene}
                                                 rig={rig}
                                                 renderer={renderer}
-                                                readoutDock={dockReadout ? readoutDock : null}
+                                                readoutDock={dockReadout || dockRigReadout ? readoutDock : null}
                                             />
                                         ) : (
                                             <EquipmentLoading />
@@ -129,7 +131,9 @@ export function SceneStage({ renderMode = '3d', dataOpen = false }: SceneStagePr
                 {/* 交互测量工具箱 (尺子 + 光电门，在 3D 实验舞台中可自由拖拽取用) */}
                 {show3D && <MeasurementToolbox />}
             </div>
-            {dockReadout && <div className="pendulum-readout-dock" ref={setReadoutDock} />}
+            {(dockReadout || dockRigReadout) && (
+                <div className={dockRigReadout ? 'rig-readout-dock' : 'pendulum-readout-dock'} ref={setReadoutDock} />
+            )}
             {rigError && (
                 <div className="equipment-error" role="alert">
                     ⚠ {rigError}

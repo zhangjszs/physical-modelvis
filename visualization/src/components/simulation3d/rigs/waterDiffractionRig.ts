@@ -69,6 +69,7 @@ function buildArcPoints(radius: number, halfAngleRad: number): THREE.Vector3[] {
 
 export const waterDiffractionRig: SceneRig = {
     worldScale: 1,
+    minFramingAspect: 1.25,
     clampToGround: true,
     ownParticles: true,
 

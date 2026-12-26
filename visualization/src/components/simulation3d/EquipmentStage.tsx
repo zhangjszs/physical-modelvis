@@ -1,3 +1,4 @@
+import { rigReadoutKeys } from '../../utils/rigReadoutDock';
 import { usesSpatialTrajectory } from '../../utils/trajectoryPresentation';
 import { createAnimationClock } from '../../scientific/animationClock';
 import { TRACE_LEGEND, traceSegments } from '../../scientific/traceEvidence';
@@ -227,6 +228,7 @@ export function EquipmentStage({
     const previousAnchors = useRef<OverlayPlacement[]>([]);
     const overlayRef = useRef<HTMLDivElement>(null);
     const readoutRef = useRef<HTMLDivElement>(null);
+    const rigReadoutRef = useRef<HTMLDivElement>(null);
     const anchorRef = useRef<SVGCircleElement>(null);
     const velocityArrowRef = useRef<SVGPathElement>(null);
     const angleReadoutRef = useRef<HTMLSpanElement>(null);
@@ -947,6 +949,22 @@ export function EquipmentStage({
                             previousAnchors.current
                         );
                     }
+                    const rigReadout = rigReadoutRef.current;
+                    if (rigReadout && handles.equipmentHandles && typeof handles.equipmentHandles === 'object') {
+                        const labels = handles.equipmentHandles as Record<string, unknown>;
+                        const text = rigReadoutKeys(sceneId)
+                            .flatMap(key => {
+                                const sprite = labels[key];
+                                if (!(sprite instanceof THREE.Sprite)) return [];
+                                // 原标牌读数由 rig 更新；只改变呈现位置，不另建或推算数据。
+                                sprite.visible = false;
+                                return typeof sprite.userData.text === 'string' && sprite.userData.text.trim()
+                                    ? [sprite.userData.text]
+                                    : [];
+                            })
+                            .join('\n');
+                        if (rigReadout.textContent !== text) rigReadout.textContent = text;
+                    }
                     handles.renderer.render(handles.scene, handles.camera);
                 }
             }
@@ -1055,6 +1073,12 @@ export function EquipmentStage({
                     {readoutDock ? createPortal(readout, readoutDock) : readout}
                 </div>
             )}
+            {readoutDock &&
+                rigReadoutKeys(sceneId).length > 0 &&
+                createPortal(
+                    <div className="rig-stage-readout" ref={rigReadoutRef} aria-label="器材读数" />,
+                    readoutDock
+                )}
             {rig.getOverlayAnchors && <WorldAnchorOverlay rootRef={worldAnchorRef} />}
             {simulationResult?.meta?.model === 'photoelectric' && (
                 <PhotoelectricDiscover

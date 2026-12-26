@@ -16,6 +16,7 @@ interface HologramHandles {
 
 export const hologramRig: SceneRig = {
     ownParticles: true,
+    minFramingAspect: 1.25,
 
     framing() {
         return { position: [4, 3.7, 5.3], target: [0, 0.9, 0] };

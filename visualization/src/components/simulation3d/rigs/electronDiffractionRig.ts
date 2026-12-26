@@ -30,6 +30,10 @@ interface ElectronDiffractionHandles {
 
 export const electronDiffractionRig: SceneRig = {
     worldScale: WORLD_SCALE,
+    minFramingAspect: 1.2,
+    framing() {
+        return { position: [-4.2, 3.1, 5.3], target: [0, 1.25, 0] };
+    },
 
     buildEquipment(scene, params, result) {
         const group = new THREE.Group();
@@ -62,7 +66,8 @@ export const electronDiffractionRig: SceneRig = {
         const rings: THREE.Line[] = [];
         for (let i = 0; i < EXPECTED_RING_ORDER_COUNT; i++) {
             const ring = ringLine(0.3 + i * 0.22, i === 0 ? 0xef4444 : i === 1 ? 0x22c55e : 0x3b82f6);
-            ring.position.set(screenX, cy, 0);
+            // 电子从左入射，衍射环应位于屏幕入射面之前而非埋在不透明屏中。
+            ring.position.set(screenX - 0.04, cy, 0);
             group.add(ring);
             rings.push(ring);
         }

@@ -2268,6 +2268,35 @@ body {
 .pendulum-readout-dock {
     flex: none;
 }
+
+/* 独立的长读数区域：实际 rig 标牌的原文，不遮挡 3D 器材，不依赖相机投影字号。 */
+.rig-readout-dock {
+    flex: none;
+    min-width: 0;
+}
+.rig-stage-readout {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 6px 10px;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    background: var(--glass-bg-strong);
+    color: var(--text);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+}
+.rig-stage-readout:empty {
+    display: none;
+}
+.classroom-stage:has(> .rig-readout-dock) {
+    overflow-y: auto;
+}
+.classroom-stage:has(> .rig-readout-dock) > .stage-viewport {
+    flex: 1 0 auto;
+    min-height: 338px;
+}
+
 .pendulum-readout-dock > .pendulum-stage-readout-panel {
     position: static;
     max-width: 100%;

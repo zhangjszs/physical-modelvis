@@ -4,12 +4,15 @@
  */
 import * as THREE from 'three';
 import { SceneRig } from '../EquipmentStage';
-import { makeSphere, makeLine, makeTextSprite } from '../primitives';
+import { makeSphere, makeLine, makeLabelSprite } from '../primitives';
 
 const WORLD_SCALE = 0.16;
 
 export const quantumRig: SceneRig = {
     worldScale: WORLD_SCALE,
+    framing() {
+        return { position: [2.1, 2.5, 3.5], target: [0, 1.3, 0], distance: 4.2 };
+    },
 
     buildEquipment(_scene, _params) {
         const group = new THREE.Group();
@@ -42,7 +45,7 @@ export const quantumRig: SceneRig = {
         );
         group.add(photon);
 
-        const label = makeTextSprite('hν', '#fbbf24', 24, { x: 0.3, y: 0.18 });
+        const label = makeLabelSprite('hν', '#b45309', 24, 0.14);
         label.position.set(0.3, 0.8, 0);
         group.add(label);
 

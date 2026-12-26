@@ -171,6 +171,11 @@ jobs:
         env:
           BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
 
+      - name: "浏览器探针: 3D 长标牌独立读数与舞台可达性"
+        run: node scripts/verify-rig-readout-dock.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+
       - name: "浏览器探针: α 散射改参和 2D/3D 时间轴一致"
         run: node scripts/verify-alpha-scattering-playback.cjs
         env:

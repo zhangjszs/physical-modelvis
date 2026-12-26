@@ -1,3 +1,4 @@
+import { rigReadoutKeys } from '../../src/utils/rigReadoutDock';
 import { loadSceneRig } from '../../src/components/simulation3d/rigs';
 import { hologramRig } from '../../src/components/simulation3d/rigs/hologramRig';
 import { securityAlarmRig } from '../../src/components/simulation3d/rigs/securityAlarmRig';
@@ -2661,6 +2662,42 @@ describe('摄影棚与非 SI 轨迹取景回归', () => {
         galileoInclineRig.updateEquipment(handles, docked.params, docked.result);
         expect(h.horizontalPlane.visible).toBe(false);
         expect(h.rightIncline.visible).toBe(true);
+    });
+
+    it('逐景确认独立读数使用现有器材精灵原文，非目标场景不启用', async () => {
+        const ids = [
+            'water-diffraction',
+            'hologram',
+            'self-inductance',
+            'diffusion',
+            'brownian-motion',
+            'oil-film',
+            'surface-tension',
+            'liquid-crystal',
+            'joule-electrical',
+            'heat-transfer',
+            'heat-direction',
+            'electron-diffraction'
+        ];
+        for (const id of ids) {
+            const { params, result } = simulate(id);
+            const rig = await loadSceneRig(id);
+            expect(rig, id).toBeTruthy();
+            const { handles } = rig!.buildEquipment(new THREE.Scene(), params, result);
+            rig!.updateEquipment(handles, params, result);
+            const labels = handles as Record<string, unknown>;
+            expect(rigReadoutKeys(id).length, id).toBeGreaterThan(0);
+            for (const key of rigReadoutKeys(id)) {
+                const label = labels[key];
+                expect(label, id + ':' + key).toBeInstanceOf(THREE.Sprite);
+                const text = (label as THREE.Sprite).userData.text;
+                expect(typeof text, id + ':' + key).toBe('string');
+                expect(text.trim().length, id + ':' + key).toBeGreaterThan(0);
+            }
+        }
+        expect(rigReadoutKeys('projectile')).toEqual([]);
+        expect(rigReadoutKeys('simple-pendulum')).toEqual([]);
+        expect(rigReadoutKeys('alpha-scattering')).toEqual([]);
     });
 
     it('α 散射保留真实引擎多条 fm 示意径迹，核中心和坐标原点一致', () => {

@@ -157,6 +157,15 @@ describe('#203 3D 实验台与电子衍射四项细节修复回归', () => {
         expect(h.ringRadiiCm.length).toBe(engineRingsHigh.length);
         expect(h.ringRadiiCm[0]).toBeCloseTo(engineRingsHigh[0]!.y, 5);
         expect(h.rings[0]!.visible).toBe(true);
+        const screen = built.group.children.find(
+            o =>
+                o instanceof THREE.Mesh &&
+                o.geometry instanceof THREE.BoxGeometry &&
+                o.geometry.parameters.width === 0.06
+        ) as THREE.Mesh<THREE.BoxGeometry>;
+        expect(screen).toBeDefined();
+        expect(h.rings[0]!.position.x).toBeLessThan(screen.position.x - screen.geometry.parameters.width / 2);
+        expect(electronDiffractionRig.framing!(pHigh, simHigh.result)!.position[0]).toBeLessThan(screen.position.x);
 
         const pLow = { accVoltage: 500, crystalLattice: 0.213, duration: 1 };
         const simLow = runSceneSimulation(sc, pLow);
