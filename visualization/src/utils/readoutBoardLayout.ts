@@ -15,7 +15,8 @@ export const READOUT_BOARD_SCENES = [
     'ticker-timer',
     'inertia',
     'newton-second-law',
-    'overweight'
+    'overweight',
+    'alpha-scattering'
 ] as const;
 const scenes = new Set<string>(READOUT_BOARD_SCENES);
 export const hasReadoutBoardLayout = (sceneId: string): boolean => scenes.has(sceneId);

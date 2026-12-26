@@ -37,7 +37,7 @@ export const alpha_scatteringScene: SceneConfig = {
             max: 10,
             step: 0.5,
             default: 5,
-            description: '仿真总时长'
+            description: '示意径迹的播放时长，不是 α 粒子实际飞行时间'
         }
     ],
     buildProblem: params => {

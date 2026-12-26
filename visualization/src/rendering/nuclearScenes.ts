@@ -2,7 +2,7 @@
  * 选必三「量子/原子核」场景渲染模块
  *
  * 包含 3 个可视化场景：
- *   1. drawAlphaScatteringScene   — α 粒子卢瑟福散射 (金核 + 双曲线轨迹 + 大角度标注)
+ *   1. drawAlphaScatteringScene   — α 粒子卢瑟福散射 (核 + 引擎示意径迹)
  *   2. drawDecayStatisticsScene   — 衰变统计规律 (泊松直方图 + 高斯拟合 + 衰变动画)
  *   3. drawFissionChainScene      — 裂变链式反应 (级联树 + U-235 核 + 200 MeV 标注)
  *
@@ -20,6 +20,8 @@
 import { chartsOf } from 'physics-core';
 import type { SimulationResult } from 'physics-core';
 import { E_CHARGE } from './constants';
+import { getFrame } from '../utils/frameUtils';
+import { createBoardReadoutBands } from './boardReadoutBands';
 import { roundRectPath, clearScene, drawTitle, drawHud, drawArrow, drawGlowCircle } from './renderingUtils';
 
 // ========== 共享类型 ==========
@@ -75,215 +77,104 @@ function drawStarfield(ctx: CanvasRenderingContext2D, w: number, h: number, isDa
 // =====================================================================
 
 /**
- * 绘制 α 粒子散射场景.
- *   - Canvas 中央: 金原子核 (标 'Au'), 脉冲发光表示靶核持续存在
- *   - 多条入射 α 粒子双曲线轨迹, 不同瞄准距离 b (从左侧水平飞来)
- *   - 库仑斥力导致偏转 θ
- *   - 大角度散射 (θ>90°) 闪烁标注
- *   - HUD: E_k (α 动能), Z (靶核电荷), k 常数
- *   - 背面计数率统计 (直方图, 取自 simulationResult.charts.x_t)
+ * α 散射：入射/出射段和当前粒子都消费同一条引擎示意径迹。
+ * 画面使用 fm 的统一缩放，播放时间是演示时间，不代表微观飞行时长。
  */
 export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
     const { ctx, width: w, height: h, isDark, params, simulationResult, currentTime } = o;
     clearScene(ctx, w, h, isDark);
     drawStarfield(ctx, w, h, isDark, 30);
 
-    const E_MeV = params['alphaEnergy'] ?? 5;
-    const Z = params['targetZ'] ?? 79;
-    const eSq = 1.44; // MeV·fm
-    /**
-     * 碰撞参数 k: 优先读引擎 maxValues.k, 无引擎结果回退本地公式
-     * (与引擎同式 k=2·Z·e²/(E·5.0), 见 alpha-scattering.ts)。
-     */
-    const kCoeff = readEngineAlphaK(simulationResult) ?? (2 * Z * eSq) / (E_MeV * 5.0); // fm
+    const E_MeV = simulationResult?.diagnostics.maxValues.E_MeV ?? params['alphaEnergy'] ?? 5;
+    const Z = simulationResult?.diagnostics.maxValues.Z ?? params['targetZ'] ?? 79;
+    // 无引擎结果时保留公式预览；不凭空生成测量数据或径迹。
+    const k = readEngineAlphaK(simulationResult) ?? (2 * Z * 1.44) / (E_MeV * 5.0);
+    const tracks = simulationResult?.trajectories ?? [];
+    const hist = simulationResult ? chartsOf(simulationResult, 'alpha-scattering')?.x_t : undefined;
+    const total = hist?.points.reduce((sum, point) => sum + point.y, 0);
+    const duration = tracks[0]?.at(-1)?.t;
+    const bands = createBoardReadoutBands(ctx, w, h, isDark, {
+        title: 'α 粒子卢瑟福散射',
+        subtitle: '引擎示意径迹（非实际飞行时间）',
+        rows: [
+            { label: 'Eₖ', value: `${E_MeV.toFixed(1)} MeV` },
+            { label: 'Z', value: String(Z) },
+            { label: 'k', value: `${k.toFixed(2)} fm` },
+            { label: 'N', value: total == null ? '暂无结果' : String(total) },
+            { label: 't', value: duration == null ? '—' : `${currentTime.toFixed(2)} / ${duration.toFixed(2)} s` }
+        ],
+        footer: 'θ = 2·arctan(k/b)； 虚线为入射，实线为出射。 径迹为分段示意，非精确库仑积分。'
+    });
+    const points = tracks.flat();
+    const left = Math.min(0, ...points.map(p => p.position.x));
+    const right = Math.max(0, ...points.map(p => p.position.x));
+    const low = Math.min(0, ...points.map(p => p.position.y));
+    const high = Math.max(0, ...points.map(p => p.position.y));
+    const spanX = Math.max(1, right - left);
+    const spanY = Math.max(1, high - low);
+    const areaH = Math.max(1, bands.bottom - bands.top);
+    const scale = Math.min(Math.max(1, w - 44) / spanX, Math.max(1, areaH - 52) / spanY);
+    const sx = (x: number) => w / 2 + (x - (left + right) / 2) * scale;
+    const sy = (y: number) => bands.top + areaH / 2 - (y - (low + high) / 2) * scale;
 
-    // 靶核位置 (画面中央偏左 0.45 处)
-    const nucleusX = w * 0.45;
-    const nucleusY = h * 0.5;
-    const nucleusR = 22;
-
-    // 瞄准距离 (绘制多条轨迹)
-    const impactParams = [0.1, 0.35, 0.55, 0.78, 1.1, 1.6]; // 归一化系数；首条小瞄准距使默认参数下出现大角度散射
-    const impactRaw = Math.max(8, Math.min(h * 0.2, kCoeff * 4));
-    const trackColors = ['#4ade80', '#60a5fa', '#a78bfa', '#fb923c', '#f472b6'];
-
-    // --- 脉冲靶核发光 ---
-    /**
-     * 靶核脉冲/α 入射进度/大角度闪烁: 纯装饰动画, 豁免单一真源 (见 #20)。
-     *
-     * 引擎 alpha-scattering 输出为散射角直方图 (charts.x_t) + 5 条示例轨迹,
-     * 无"当前入射 α 粒子随时间位置"输出; pulse/alphaProgress/blink 仅为
-     * 靶核存在感与入射示意的视觉脉冲, 与引擎公式无耦合。
-     * 定量部分 (右下角计数器/散射角 θ=2·arctan(k/b)) 中 k 已读引擎。
-     */
-    const pulse = 0.7 + 0.3 * Math.sin(currentTime * 2.2);
-    drawGlowCircle(ctx, nucleusX, nucleusY, nucleusR, '#ef4444', pulse);
-
-    // Au 核标签
+    // 核发光是装饰动画豁免；位置始终与引擎坐标原点一致。
+    drawGlowCircle(ctx, sx(0), sy(0), 12, '#ef4444', 0.7 + 0.3 * Math.sin(currentTime * 2.2));
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 14px sans-serif';
+    ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('Au', nucleusX, nucleusY);
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
-    ctx.font = '10px sans-serif';
-    ctx.fillText(`Z=${Z}`, nucleusX, nucleusY + nucleusR + 12);
-    ctx.textAlign = 'left';
-
-    // --- 入射 α 粒子(当前) ---
-    // 入射方向: 从左侧沿 →, 当前动画位置
-    const alphaY = h * 0.18;
-    const alphaProgress = (currentTime * 0.6) % 1; // 0 → 1 入射到靶核
-    // 只显示接近靶核的一条主线
-    const alphaX = w * 0.05 + (nucleusX - w * 0.05) * alphaProgress;
-    const alphaR = 7;
-    // 入射方向指示 (弯曲预警)
-    ctx.fillStyle = isDark ? 'rgba(74,222,128,0.3)' : 'rgba(34,197,94,0.2)';
-    ctx.beginPath();
-    ctx.arc(alphaX, alphaY, alphaR + 4, 0, Math.PI * 2);
-    ctx.fill();
-    const aGrad = ctx.createRadialGradient(alphaX - 2, alphaY - 2, 1, alphaX, alphaY, alphaR);
-    aGrad.addColorStop(0, '#bbf7d0');
-    aGrad.addColorStop(0.6, '#4ade80');
-    aGrad.addColorStop(1, '#15803d');
-    ctx.fillStyle = aGrad;
-    ctx.beginPath();
-    ctx.arc(alphaX, alphaY, alphaR, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#166534';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 10px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('α', alphaX, alphaY);
+    ctx.fillText('核', sx(0), sy(0));
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
+    const colors = ['#4ade80', '#60a5fa', '#a78bfa', '#fb923c', '#f472b6'];
 
-    // --- 入射辅助线 (虚线直到靶核) ---
-    const incomingAlphaX = alphaX + alphaR;
-    ctx.strokeStyle = isDark ? 'rgba(74,222,128,0.35)' : 'rgba(34,197,94,0.25)';
-    ctx.setLineDash([5, 4]);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(incomingAlphaX, alphaY);
-    ctx.lineTo(nucleusX, alphaY);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // --- 多条已散射轨迹 (静态双曲线近似) ---
-    impactParams.forEach((bFactor, idx) => {
-        const b = bFactor * impactRaw;
-        const theta = 2 * Math.atan2(Math.max(kCoeff, 2), Math.max(b, 0.5));
-        const phi = Math.PI - theta; // 出射与 +x 夹角
-        const isLargeAngle = theta > Math.PI / 2;
-
-        // 入射段 (水平, 在 y=nucleusY - b 处)
-        const inY = nucleusY - b;
-        const inStartX = 20;
-        const inEndX = nucleusX;
-
-        // 出射段 (沿 phi 方向)
-        const outStartX = nucleusX;
-        const outStartY = nucleusY;
-        const outEndX = nucleusX + (w - nucleusX - 20) * Math.cos(phi);
-        const outEndY = nucleusY + (w - nucleusX - 20) * Math.sin(phi);
-
-        const color = trackColors[idx % trackColors.length]!;
-
-        // 入射段虚线
-        ctx.strokeStyle = color + (isDark ? '66' : '55');
-        ctx.setLineDash([4, 3]);
+    tracks.forEach((track, index) => {
+        if (track.length < 2) return;
+        const color = colors[index % colors.length]!;
+        // 模型在演示中点转向；两段的连接点从同一轨迹读取。
+        const pivot = Math.floor((track.length - 1) / 2);
+        const start = track[0]!.position;
+        const bend = track[pivot]!.position;
+        const end = track.at(-1)!.position;
+        ctx.strokeStyle = color;
         ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 3]);
         ctx.beginPath();
-        ctx.moveTo(inStartX, inY);
-        ctx.lineTo(inEndX, inY);
+        ctx.moveTo(sx(start.x), sy(start.y));
+        for (let i = 1; i <= pivot; i++) {
+            const point = track[i]!.position;
+            ctx.lineTo(sx(point.x), sy(point.y));
+        }
         ctx.stroke();
         ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(sx(bend.x), sy(bend.y));
+        for (let i = pivot + 1; i < track.length; i++) {
+            const point = track[i]!.position;
+            ctx.lineTo(sx(point.x), sy(point.y));
+        }
+        ctx.stroke();
+        const beforeEnd = track[track.length - 2]!.position;
+        if (Math.hypot(end.x - beforeEnd.x, end.y - beforeEnd.y) > 0)
+            drawArrow(ctx, sx(beforeEnd.x), sy(beforeEnd.y), sx(end.x), sy(end.y), color);
 
-        // 出射段实线 (带箭头)
-        drawArrow(ctx, outStartX, outStartY, outEndX, outEndY, color);
-
-        // 大角度散射闪烁标注
-        if (isLargeAngle) {
-            const blink = 0.5 + 0.5 * Math.sin(currentTime * 4 + idx);
-            ctx.globalAlpha = 0.4 + 0.6 * blink;
-            ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 11px sans-serif';
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'top';
-            ctx.fillText(`大角度 θ=${((theta * 180) / Math.PI).toFixed(0)}°!`, outEndX + 6, outEndY - 12);
-            ctx.globalAlpha = 1;
-            // 靶核旁 "反弹" 闪烁标记
-            ctx.strokeStyle = '#fbbf24';
-            ctx.lineWidth = 2;
+        const frame = getFrame(simulationResult, currentTime, index);
+        if (frame) {
+            ctx.fillStyle = color;
             ctx.beginPath();
-            ctx.arc(inEndX, inY, 16 + 6 * Math.sin(currentTime * 6 + idx), 0, Math.PI * 2);
-            ctx.stroke();
+            ctx.arc(sx(frame.position.x), sy(frame.position.y), 4, 0, Math.PI * 2);
+            ctx.fill();
         }
     });
 
-    // --- 散射角标注弧 ---
-    const arcR = 60;
-    const arcTheta = Math.PI / 3; // 展示一条 60° 弧线作为示意
-    ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.5)' : 'rgba(100,116,139,0.4)';
-    ctx.setLineDash([3, 3]);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(nucleusX, nucleusY, arcR, 0, -arcTheta, true);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('θ', nucleusX + arcR + 14, nucleusY - arcR * 0.7);
-
-    // --- 右下角 α 粒子计数器角标 (取自 charts.x_t) ---
-    const chartAlpha = simulationResult?.charts?.x_t;
-    let scatteredCount = 0;
-    if (chartAlpha && chartAlpha.points.length > 0) {
-        scatteredCount = Math.round(chartAlpha.points.reduce((s, p) => s + p.y, 0));
+    if (!tracks.length) {
+        ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('暂无引擎径迹', w / 2, bands.top + 16);
+        ctx.textAlign = 'left';
     }
-    const counterText = `α 总数 N = ${scatteredCount}`;
-    ctx.font = 'bold 11px monospace';
-    const ctw = ctx.measureText(counterText).width;
-    ctx.fillStyle = isDark ? 'rgba(15,23,42,0.7)' : 'rgba(255,255,255,0.8)';
-    roundRectPath(ctx, w - ctw - 28, h - 36, ctw + 20, 24, 5);
-    ctx.fill();
-    ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillText(counterText, w - ctw - 18, h - 20);
-
-    // --- 标题 ---
-    drawTitle(ctx, 'α 粒子卢瑟福散射', w, isDark, { size: 18, y: 28 });
-
-    // --- HUD ---
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: 'E_k', value: `${E_MeV.toFixed(1)} MeV` },
-            { label: 'Z (靶核)', value: `${Z}` },
-            { label: 'k', value: `${kCoeff.toFixed(2)} fm` },
-            { label: 'b≈', value: `(${impactParams.length} 条)` }
-        ],
-        { boxW: 200, lineH: 16 }
-    );
-
-    // 散射公式底部
-    const formulaText = `θ = 2·arctan(k/b),  k = 2Z·e²/(E_α·c)  ≈ ${kCoeff.toFixed(2)} fm`;
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-    const ftw = ctx.measureText(formulaText).width;
-    ctx.fillStyle = isDark ? 'rgba(15,23,42,0.7)' : 'rgba(255,255,255,0.8)';
-    roundRectPath(ctx, w / 2 - ftw / 2 - 8, h - 32, ftw + 16, 20, 4);
-    ctx.fill();
-    ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
-    ctx.fillText(formulaText, w / 2, h - 18);
-    ctx.textAlign = 'left';
+    bands.draw();
 }
 
 // =====================================================================

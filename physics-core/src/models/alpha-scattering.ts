@@ -70,6 +70,8 @@ export class AlphaScatteringModel extends PhysicsModelBase {
         const x_t: ChartSeries = { xLabel: 'x (fm)', yLabel: 'y (fm)', xUnit: 'fm', yUnit: 'fm', points: [] };
         const y_t: ChartSeries = { xLabel: 'x (fm)', yLabel: 'y (fm)', xUnit: 'fm', yUnit: 'fm', points: [] };
         const trajectories: TrajectoryPoint[][] = [];
+        // 示意播放时间与用户配置一致；径迹不是实际飞行时间的数值积分。
+        const duration = problem.timeConfig.duration;
 
         for (let i = 0; i < n; i++) {
             const b = rand() * bMax;
@@ -82,7 +84,8 @@ export class AlphaScatteringModel extends PhysicsModelBase {
             if (i < 5) {
                 const x0 = -100,
                     y0 = b;
-                const phi = Math.PI - theta;
+                // 入射方向为 +x；出射与 +x 夹角就是 θ，而不是 π−θ。
+                const phi = theta;
                 const track: TrajectoryPoint[] = [];
                 for (let s = 0; s <= 20; s++) {
                     const t = s / 20;
@@ -95,7 +98,7 @@ export class AlphaScatteringModel extends PhysicsModelBase {
                         y = y0 + (t - 0.5) * 2 * 100 * Math.sin(phi);
                     }
                     track.push({
-                        t: s * 0.1,
+                        t: (s / 20) * duration,
                         position: { x: parseFloat(x.toFixed(1)), y: parseFloat(y.toFixed(1)) },
                         velocity: { x: 0, y: 0 }
                     });

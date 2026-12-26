@@ -291,7 +291,7 @@ viz 测试数 1159 → 1161。
 | `nuclearScenes.ts:118` 脉冲靶核发光 | 靶核 pulse | 豁免 (装饰动画): 引擎无"靶核发光强度"输出 (charts 为散射角直方图 + 示例轨迹); pulse 仅为存在感示意 | 注释记于 `drawAlphaScatteringScene` 脉冲处 |
 | `nuclearScenes.ts:136` α 入射进度 | 入射 α 位置 | 豁免 (装饰动画): 引擎无"当前入射粒子随时间位置"输出; progress 仅为入射示意 | 同上注释; 计数器已读引擎 `charts.x_t`, k 已迁引擎 (见下) |
 | `nuclearScenes.ts:210,222` 大角度闪烁 | 闪烁标注 | 豁免 (装饰动画): 与 pulse 同理, 闪烁频率无物理含义 | 同上注释覆盖 |
-| `alpha-scattering` k 系数 | 碰撞参数 k | 已迁: 读引擎 `maxValues.k`, 无结果回退 `2·Z·e²/(E·5.0)` | 实现 `readEngineAlphaK` (`nuclearScenes.ts`); 散射角公式不变 |
+| `alpha-scattering` k 与示意径迹 | 碰撞参数 k、出射角与播放时长 | 2D/3D 共用引擎分段示意径迹；读取 `maxValues.k`，无结果只保留公式预览 | 出射角与 +x 夹角为 θ，时间轴使用配置时长，非实际微观运动时间；k 系数契约不变 |
 | `decay-statistics` 底部进度 | 采样进度条/闪烁点 | 豁免 (装饰动画): 直方图 + 高斯拟合已读引擎 `charts.x_t/y_t`; 进度仅为蒙特卡洛采样示意 | 注释记于 `drawDecayStatisticsScene` 底部 |
 | `fission-chain` 激活相位/脉冲 | 级联点亮时序 | 豁免 (装饰动画): 引擎输出每代中子数 + 累计裂变, 无逐节点屏幕坐标; activationPhase 仅为点亮时序 | 注释记于 `drawFissionChainScene`; 每代 N_g 已读引擎, 无结果回退 k^g |
 | `diffusion` | D 系数已迁 + 粒子位置豁免 | D 读引擎 `maxValues.diffusionCoeff`, 无结果回退 `D₀·(T/300)^1.5`; 粒子 drift/jitter 为装饰动画豁免 (引擎 trajectories 单点占位, 浓度曲线已读引擎 `charts.x_t`) | 实现 `readEngineDiffusionCoeff` (`molecularKineticScenes.ts:76`); 注释记于粒子处 |
@@ -307,7 +307,7 @@ viz 测试数 1159 → 1161。
 |------|------|
 | diffusion | D 与 `1e-5·(T/300)^1.5` 独立复算一致; `readEngineDiffusionCoeff` 非法输入回退 null; 源码含 `readEngineDiffusionCoeff(simulationResult)` + 豁免注释 |
 | brownian-motion | D 与 Stokes-Einstein 独立复算一致; 非法输入回退 null; 源码含 `readEngineBrownianCoeff(simulationResult)` + 豁免注释 |
-| alpha-scattering | k 与 `2·Z·e²/(E·5.0)` 独立复算一致; 非法输入回退 null; 源码含 `readEngineAlphaK(simulationResult)` + 豁免注释 |
+| alpha-scattering | k 与 `2·Z·e²/(E·5.0)` 独立复算一致；2/5/10 秒时间轴、前向/后向与 θ 的独立复算、2D 取引擎径迹与帧；核发光是唯一装饰动画豁免 |
 
 ## 第 9 批迁移进展 (2026-09-29): vertical-circle 临界徽标模型相关 (#34)
 

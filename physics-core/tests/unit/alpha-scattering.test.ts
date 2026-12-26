@@ -52,6 +52,35 @@ describe('G18: AlphaScattering', () => {
         expect(sum(b)).toBe(100);
         expect(a.charts).not.toEqual(b.charts);
     });
+    it.each([2, 5, 10])('示意播放时间 %i 秒与每条轨迹的时间轴一致', duration => {
+        const problem = makeProblem('alpha-scattering', { alphaScattering: { alphaEnergy: 5, targetZ: 79 } });
+        const result = m.solve({ ...problem, timeConfig: { ...problem.timeConfig, duration } });
+        expect(result.trajectories).toHaveLength(5);
+        for (const track of result.trajectories) {
+            expect(track).toHaveLength(21);
+            expect(track[0]!.t).toBe(0);
+            expect(track[10]!.t).toBe(duration / 2);
+            expect(track.at(-1)!.t).toBe(duration);
+        }
+    });
+
+    it.each([5, 0.5])('能量 %s MeV：出射方向与 θ 一致，前向和后向不会互换', alphaEnergy => {
+        const result = m.solve(makeProblem('alpha-scattering', { alphaScattering: { alphaEnergy, targetZ: 79 } }));
+        const k = result.diagnostics.maxValues.k!;
+        for (const track of result.trajectories) {
+            const start = track[0]!.position;
+            const bend = track[10]!.position;
+            const end = track.at(-1)!.position;
+            expect(bend.x).toBeGreaterThan(start.x);
+            expect(bend.y).toBe(start.y);
+            // 输入 b 与轨迹坐标仅保留 0.1 fm，允许四舍五入导致的微小角误差。
+            const theta = 2 * Math.atan2(k, start.y + 1e-6);
+            const actual = Math.atan2(end.y - bend.y, end.x - bend.x);
+            expect(Math.abs(actual - theta)).toBeLessThan(0.015);
+            expect(Math.sign(end.x - bend.x)).toBe(Math.sign(Math.cos(theta)));
+        }
+    });
+
     it('range: 散射角 ∈ (0, π)，轨迹 t 单调 (#36)', () => {
         const r = m.solve(makeProblem('alpha-scattering', { alphaScattering: { alphaEnergy: 5, targetZ: 79 } }));
         for (const track of r.trajectories) {

@@ -1071,10 +1071,14 @@ describe('L1-migration: 渲染单一真源契约 (#20 收尾: 核/热/竖直圆/
         expect(readEngineAlphaK({ diagnostics: { maxValues: { k: NaN } } } as never)).toBeNull();
     });
 
-    it('alpha-scattering: 渲染层 k 读引擎且保留回退, 脉冲/进度为装饰动画豁免 (源码契约)', () => {
+    it('alpha-scattering: 渲染层 k 与示意径迹均消费引擎，核发光是装饰动画 (源码契约)', () => {
         const fn = renderFn('nuclearScenes.ts', 'drawAlphaScatteringScene');
         expect(fn, 'k 读引擎').toContain('readEngineAlphaK(simulationResult)');
         expect(fn, '脉冲豁免需有注释记录').toContain('豁免');
+        expect(fn).toContain('simulationResult?.trajectories');
+        expect(fn).toContain('getFrame(simulationResult, currentTime, index)');
+        expect(fn).not.toContain('Math.PI - theta');
+        expect(fn).not.toContain('impactParams');
     });
 
     it('vertical-circle: 回退角仅无引擎时使用, 有引擎取帧 (源码契约)', () => {

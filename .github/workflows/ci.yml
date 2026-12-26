@@ -171,6 +171,11 @@ jobs:
         env:
           BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
 
+      - name: "浏览器探针: α 散射改参和 2D/3D 时间轴一致"
+        run: node scripts/verify-alpha-scattering-playback.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+
       - name: "浏览器探针 (3/4): 暗/亮主题 Portal 设计令牌继承"
         run: |
           echo "运行环境: BASE_URL=$BASE_URL, SMOKE_BROWSER_CHANNEL='$SMOKE_BROWSER_CHANNEL'"
