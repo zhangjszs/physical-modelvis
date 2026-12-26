@@ -1,4 +1,5 @@
-﻿/**
+import { createBoardReadoutBands } from './boardReadoutBands';
+/**
  * 力学场景渲染模块 — 第四章 牛顿运动定律
  *
  * 场景列表：
@@ -47,9 +48,21 @@ const PURPLE = '#a855f7';
 export function drawInertiaScene(opts: MechanicsSceneOptions): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
     const mode = Math.round(params['mode'] ?? 0);
-    const groundY = height * 0.67;
+    const title = '惯性实验: 物体保持原有运动状态';
+    const rows = [
+        { label: 'mode', value: ['棋子实验', '鸡蛋实验', '小车实验'][mode] ?? '惯性实验' },
+        { label: 't', value: `${currentTime.toFixed(2)} s` }
+    ];
+    const footer =
+        mode === 1
+            ? '快速抽出纸板时, 鸡蛋因惯性近似保持原位置'
+            : mode === 2
+              ? '小车突然运动或停止时, 上方物块因惯性出现相对滑动'
+              : '纸片被快速弹开, 棋子因惯性落入杯中';
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+    const groundY = bands ? bands.top + (bands.bottom - bands.top) * 0.67 : height * 0.67;
     const shake = Math.sin(currentTime * 12) * 5;
-    drawTitle(ctx, '惯性实验: 物体保持原有运动状态', width, isDark);
+    if (!bands) drawTitle(ctx, title, width, isDark);
     drawGround(ctx, groundY, width, isDark);
 
     // 引擎轨迹 (物理米, y 向上): [上方物体, 下方物体]; 像素映射: x*scale + cx, groundY - y*scale
@@ -68,13 +81,21 @@ export function drawInertiaScene(opts: MechanicsSceneOptions): void {
         drawBlock(ctx, width * 0.5 + shake, groundY - 14, 160, 14, BLUE, isDark, '纸板');
         drawEgg(ctx, width * 0.5, groundY - 58, isDark);
         drawArrow(ctx, width * 0.58, groundY - 14, width * 0.72, groundY - 14, RED, '快速抽出');
-        drawInfoBar(ctx, width, height, '快速抽出纸板时, 鸡蛋因惯性近似保持原位置', isDark);
     } else if (mode === 2) {
-        const carX = width * 0.38 + Math.min(140, currentTime * 45);
+        const carX = bands
+            ? Math.min(width - 55, width * 0.38 + Math.min(140, currentTime * 45))
+            : width * 0.38 + Math.min(140, currentTime * 45);
         drawBlock(ctx, carX, groundY - 26, 92, 38, BLUE, isDark, '小车');
         drawBlock(ctx, carX, groundY - 70, 32, 32, ORANGE, isDark, '块');
-        drawArrow(ctx, carX + 52, groundY - 26, carX + 120, groundY - 26, GREEN, 'v');
-        drawInfoBar(ctx, width, height, '小车突然运动或停止时, 上方物块因惯性出现相对滑动', isDark);
+        drawArrow(
+            ctx,
+            bands ? Math.min(width - 28, carX + 52) : carX + 52,
+            groundY - 26,
+            bands ? Math.min(width - 10, carX + 120) : carX + 120,
+            groundY - 26,
+            GREEN,
+            'v'
+        );
     } else {
         // 棋子打击: 位置读引擎轨迹 (上方棋子 x 恒定 + 自由落体, 下方摩擦减速)
         const bottomX = posBottom ? posBottom.x : width * 0.5 + shake * 2;
@@ -84,12 +105,12 @@ export function drawInertiaScene(opts: MechanicsSceneOptions): void {
         drawBlock(ctx, topX, topY, 34, 28, ORANGE, isDark, '棋子');
         drawBlock(ctx, width * 0.5, groundY + 12, 70, 30, PURPLE, isDark, '杯');
         drawArrow(ctx, width * 0.58, groundY - 16, width * 0.74, groundY - 16, RED, '弹开');
-        drawInfoBar(ctx, width, height, '纸片被快速弹开, 棋子因惯性落入杯中', isDark);
     }
-    drawHud(ctx, isDark, [
-        { label: 'mode', value: ['棋子实验', '鸡蛋实验', '小车实验'][mode] ?? '惯性实验' },
-        { label: 't', value: `${currentTime.toFixed(2)} s` }
-    ]);
+    if (bands) bands.draw();
+    else {
+        drawInfoBar(ctx, width, height, footer, isDark);
+        drawHud(ctx, isDark, rows);
+    }
 }
 
 function drawEgg(ctx: CanvasRenderingContext2D, x: number, y: number, isDark: boolean): void {
@@ -108,25 +129,41 @@ export function drawNewtonFirstLawScene(opts: MechanicsSceneOptions): void {
     const { ctx, width, height, isDark, params, currentTime } = opts;
     const v0 = params['v0'] ?? 5;
     const mass = params['mass'] ?? 1;
-    const groundY = height * 0.66;
+    const title = '牛顿第一定律: 合外力为零时保持匀速直线运动';
+    const rows = [
+        { label: 'ΣF', value: '0 N' },
+        { label: 'v', value: `${v0.toFixed(2)} m/s` },
+        { label: 'm', value: `${mass.toFixed(2)} kg` }
+    ];
+    const footer = '力不是维持运动的原因, 而是改变运动状态的原因';
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+    const groundY = bands ? bands.top + (bands.bottom - bands.top) * 0.66 : height * 0.66;
     const startX = width * 0.2;
     const x = clamp(startX + v0 * currentTime * 18, startX, width - 90);
-    drawTitle(ctx, '牛顿第一定律: 合外力为零时保持匀速直线运动', width, isDark);
+    if (!bands) drawTitle(ctx, title, width, isDark);
     drawGround(ctx, groundY, width, isDark);
     for (let i = 0; i < 5; i++) {
         const gx = startX + i * v0 * 0.5 * 18;
+        if (bands && gx > width - 28) break;
         ctx.globalAlpha = 0.16 + i * 0.12;
         drawBlock(ctx, gx, groundY - 26, 56, 36, BLUE, isDark);
     }
     ctx.globalAlpha = 1;
     drawBlock(ctx, x, groundY - 26, 64, 40, BLUE, isDark, `${mass}kg`);
-    drawArrow(ctx, x + 36, groundY - 26, x + 110, groundY - 26, GREEN, 'v 恒定');
-    drawHud(ctx, isDark, [
-        { label: 'ΣF', value: '0 N' },
-        { label: 'v', value: `${v0.toFixed(2)} m/s` },
-        { label: 'm', value: `${mass.toFixed(2)} kg` }
-    ]);
-    drawInfoBar(ctx, width, height, '力不是维持运动的原因, 而是改变运动状态的原因', isDark);
+    drawArrow(
+        ctx,
+        x + 36,
+        groundY - 26,
+        bands ? Math.min(width - 16, x + 110) : x + 110,
+        groundY - 26,
+        GREEN,
+        'v 恒定'
+    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
 }
 
 export function drawNewtonSecondLawScene(opts: MechanicsSceneOptions): void {
@@ -137,7 +174,6 @@ export function drawNewtonSecondLawScene(opts: MechanicsSceneOptions): void {
     const includeFriction = (params['includeFriction'] ?? 0) === 1;
     const mu = includeFriction ? (params['friction'] ?? 0.2) : 0; // 无量纲动摩擦因数
     const g = G_ACCELERATION;
-    const groundY = height * 0.66;
     const fK = mu * mass * g; // 滑动摩擦力 (N)
 
     // 单一真源: 位置/合力/加速度全部读引擎; 无引擎结果时回退自算 (μ 无量纲, fK=μmg)
@@ -169,40 +205,61 @@ export function drawNewtonSecondLawScene(opts: MechanicsSceneOptions): void {
         );
     }
 
-    drawTitle(ctx, '牛顿第二定律: F = ma', width, isDark);
+    const title = '牛顿第二定律: F = ma';
+    const rows = [
+        { label: 'F', value: `${force.toFixed(2)} N` },
+        { label: 'f', value: `${fK.toFixed(2)} N` },
+        { label: 'a', value: `${aVal.toFixed(2)} m/s²` }
+    ];
+    const footer = `F合=${fNet.toFixed(2)}N  m=${mass.toFixed(2)}kg  a=${aVal.toFixed(2)}m/s^2`;
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+    const groundY = bands ? bands.top + (bands.bottom - bands.top) * 0.77 : height * 0.66;
+    if (!bands) drawTitle(ctx, title, width, isDark);
     drawGround(ctx, groundY, width, isDark);
     drawBlock(ctx, x, groundY - 30, 78, 44, BLUE, isDark, `${mass}kg`);
     // 力/摩擦/加速度箭头端点钳制在画布内，大数值不再越出左右界
-    drawArrow(ctx, x + 44, groundY - 34, Math.min(width - 10, x + 44 + force * 7), groundY - 34, ORANGE, 'F');
+    drawArrow(
+        ctx,
+        x + 44,
+        groundY - 34,
+        Math.min(width - (bands ? 24 : 10), x + 44 + force * 7),
+        groundY - 34,
+        ORANGE,
+        'F'
+    );
     if (fK > 0) {
         drawArrow(ctx, x - 44, groundY - 21, Math.max(10, x - 44 - fK * 10), groundY - 21, RED, 'f');
     }
-    drawArrow(ctx, x + 44, groundY - 56, Math.min(width - 10, x + 44 + aVal * 34), groundY - 56, GREEN, 'a');
+    drawArrow(
+        ctx,
+        x + 44,
+        groundY - 56,
+        Math.min(width - (bands ? 24 : 10), x + 44 + aVal * 34),
+        groundY - 56,
+        GREEN,
+        'a'
+    );
     ctx.fillStyle = panelFill(isDark);
-    roundRectPath(ctx, width * 0.58, height * 0.26, 235, 86, 8);
+    const panelW = bands ? Math.min(235, width - 24) : 235;
+    const panelX = bands ? (width - panelW) / 2 : width * 0.58;
+    const panelY = bands ? bands.top + 12 : height * 0.26;
+    roundRectPath(ctx, panelX, panelY, panelW, 86, 8);
     ctx.fill();
     ctx.fillStyle = textColor(isDark);
     ctx.font = 'bold 18px serif';
     ctx.textAlign = 'center';
-    ctx.fillText('a = F合 / m', width * 0.58 + 118, height * 0.26 + 32);
+    ctx.fillText('a = F合 / m', panelX + panelW / 2, panelY + 32);
     ctx.font = '13px monospace';
     ctx.fillText(
         `= ${fNet.toFixed(2)} / ${mass.toFixed(2)} = ${aVal.toFixed(2)} m/s²`,
-        width * 0.58 + 118,
-        height * 0.26 + 58
+        panelX + panelW / 2,
+        panelY + 58
     );
-    drawHud(ctx, isDark, [
-        { label: 'F', value: `${force.toFixed(2)} N` },
-        { label: 'f', value: `${fK.toFixed(2)} N` },
-        { label: 'a', value: `${aVal.toFixed(2)} m/s²` }
-    ]);
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `F合=${fNet.toFixed(2)}N  m=${mass.toFixed(2)}kg  a=${aVal.toFixed(2)}m/s^2`,
-        isDark
-    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
 }
 
 export function drawOverweightScene(opts: MechanicsSceneOptions): void {
@@ -230,29 +287,51 @@ export function drawOverweightScene(opts: MechanicsSceneOptions): void {
     const elevY = frame ? frame.position.y : 0.5 * ay * currentTime * currentTime;
     const elevDisplacement = clamp(elevY * 30, -80, 80);
 
-    // 布局
-    const cx = width * 0.38;
-    const elevTop = height * 0.2 + elevDisplacement;
+    const title = '超重与失重: N = m(g + aᵧ)';
+    const modeNames = ['向上加速(超重)', '向上减速(失重)', '向下加速(失重)', '向下减速(超重)'];
+    const rows = [
+        { label: 'mode', value: modeNames[modeIdx] ?? '' },
+        { label: 'aᵧ', value: `${ay.toFixed(1)} m/s²` },
+        { label: 'N', value: `${N.toFixed(2)} N` },
+        { label: 'mg', value: `${mg.toFixed(2)} N` }
+    ];
+    const footer = `m=${mass}kg  a=${accMag}m/s²  ${modeNames[modeIdx]}  N=${N.toFixed(1)}N`;
+    const bands =
+        width < 520
+            ? createBoardReadoutBands(ctx, width, height, isDark, {
+                  title,
+                  rows,
+                  footer:
+                      footer +
+                      `  N = ${mass}×(${g.toFixed(1)} + ${ay >= 0 ? '+' : ''}${ay.toFixed(1)}) = ${N.toFixed(2)}N`
+              })
+            : null;
+    // 窄屏电梯与导轨共享同一示意位移尺度，预留状态标注与上下运动空间。
+    const cx = bands ? width / 2 : width * 0.38;
+    const railTop = bands ? bands.top + 7 : height * 0.12;
+    const railBottom = bands ? bands.bottom - 7 : height * 0.88;
     const elevW = 160;
-    const elevH = 200;
+    const elevH = bands ? Math.min(175, (railBottom - railTop) * 0.65) : 200;
+    const travel = Math.max(0, (railBottom - railTop - elevH - 28) / 2);
+    const elevTop = bands ? railTop + 28 + travel + (elevDisplacement / 80) * travel : height * 0.2 + elevDisplacement;
     const floorY = elevTop + elevH;
 
-    drawTitle(ctx, `超重与失重: N = m(g + aᵧ)`, width, isDark);
+    if (!bands) drawTitle(ctx, title, width, isDark);
 
     // 电梯外框
     ctx.strokeStyle = isDark ? '#475569' : '#94a3b8';
     ctx.lineWidth = 3;
     // 左右墙壁
     ctx.beginPath();
-    ctx.moveTo(cx - elevW / 2 - 10, height * 0.12);
-    ctx.lineTo(cx - elevW / 2 - 10, height * 0.88);
-    ctx.moveTo(cx + elevW / 2 + 10, height * 0.12);
-    ctx.lineTo(cx + elevW / 2 + 10, height * 0.88);
+    ctx.moveTo(cx - elevW / 2 - 10, railTop);
+    ctx.lineTo(cx - elevW / 2 - 10, railBottom);
+    ctx.moveTo(cx + elevW / 2 + 10, railTop);
+    ctx.lineTo(cx + elevW / 2 + 10, railBottom);
     ctx.stroke();
     // 导轨纹理
     ctx.strokeStyle = isDark ? 'rgba(71,85,105,0.4)' : 'rgba(148,163,184,0.3)';
     ctx.lineWidth = 1;
-    for (let y = height * 0.12; y < height * 0.88; y += 15) {
+    for (let y = railTop; y < railBottom; y += 15) {
         ctx.beginPath();
         ctx.moveTo(cx - elevW / 2 - 10, y);
         ctx.lineTo(cx - elevW / 2 - 4, y);
@@ -297,10 +376,17 @@ export function drawOverweightScene(opts: MechanicsSceneOptions): void {
     // 力箭头
     const arrowBase = objY;
     // N 向上
-    const nArrowLen = Math.min(N * 3, 100);
+    const forceScale = bands
+        ? Math.min(
+              3,
+              Math.max(10, arrowBase - railTop) / Math.max(N, 0.1),
+              Math.max(10, railBottom - arrowBase - objH) / Math.max(mg, 0.1)
+          )
+        : 3;
+    const nArrowLen = Math.min(N * forceScale, 100);
     drawArrow(ctx, cx - 30, arrowBase, cx - 30, arrowBase - nArrowLen, BLUE, `N=${N.toFixed(1)}N`);
     // mg 向下
-    const mgArrowLen = Math.min(mg * 3, 100);
+    const mgArrowLen = Math.min(mg * forceScale, 100);
     drawArrow(ctx, cx + 30, arrowBase + objH, cx + 30, arrowBase + objH + mgArrowLen, RED, `mg=${mg.toFixed(1)}N`);
 
     // 加速度箭头
@@ -314,7 +400,7 @@ export function drawOverweightScene(opts: MechanicsSceneOptions): void {
             cx + elevW / 2 + 20,
             elevTop + elevH / 2 + aDir * aArrowLen,
             GREEN,
-            `a=${accMag}m/s²`
+            bands ? 'a' : `a=${accMag}m/s²`
         );
     }
 
@@ -326,31 +412,28 @@ export function drawOverweightScene(opts: MechanicsSceneOptions): void {
     ctx.textAlign = 'center';
     ctx.fillText(statusText, cx, elevTop - 20);
 
-    // 右侧公式面板
-    const panelX = width * 0.65;
-    ctx.fillStyle = panelFill(isDark);
-    roundRectPath(ctx, panelX, height * 0.25, 200, 120, 8);
-    ctx.fill();
-    ctx.fillStyle = textColor(isDark);
-    ctx.font = 'bold 16px serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('N = m(g + aᵧ)', panelX + 100, height * 0.25 + 35);
-    ctx.font = '13px monospace';
-    ctx.fillText(
-        `= ${mass}×(${g.toFixed(1)} + ${ay >= 0 ? '+' : ''}${ay.toFixed(1)})`,
-        panelX + 100,
-        height * 0.25 + 60
-    );
-    ctx.fillText(`= ${N.toFixed(2)} N`, panelX + 100, height * 0.25 + 82);
+    if (bands) bands.draw();
+    else {
+        // 右侧公式面板
+        const panelX = width * 0.65;
+        ctx.fillStyle = panelFill(isDark);
+        roundRectPath(ctx, panelX, height * 0.25, 200, 120, 8);
+        ctx.fill();
+        ctx.fillStyle = textColor(isDark);
+        ctx.font = 'bold 16px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('N = m(g + aᵧ)', panelX + 100, height * 0.25 + 35);
+        ctx.font = '13px monospace';
+        ctx.fillText(
+            `= ${mass}×(${g.toFixed(1)} + ${ay >= 0 ? '+' : ''}${ay.toFixed(1)})`,
+            panelX + 100,
+            height * 0.25 + 60
+        );
+        ctx.fillText(`= ${N.toFixed(2)} N`, panelX + 100, height * 0.25 + 82);
 
-    const modeNames = ['向上加速(超重)', '向上减速(失重)', '向下加速(失重)', '向下减速(超重)'];
-    drawHud(ctx, isDark, [
-        { label: 'mode', value: modeNames[modeIdx] ?? '' },
-        { label: 'aᵧ', value: `${ay.toFixed(1)} m/s²` },
-        { label: 'N', value: `${N.toFixed(2)} N` },
-        { label: 'mg', value: `${mg.toFixed(2)} N` }
-    ]);
-    drawInfoBar(ctx, width, height, `m=${mass}kg  a=${accMag}m/s²  ${modeNames[modeIdx]}  N=${N.toFixed(1)}N`, isDark);
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 

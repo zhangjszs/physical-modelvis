@@ -1,3 +1,4 @@
+import { createBoardReadoutBands } from './boardReadoutBands';
 /**
  * 必修一 第三章「相互作用——力」场景渲染模块
  *
@@ -130,10 +131,23 @@ export function drawHookeLawScene(opts: Chapter3SceneOptions): void {
     const frame = getFrame(simulationResult, currentTime);
     const currentX = frame ? Math.max(0, -frame.position.y - naturalLength) : xEq;
 
+    const gravityN = weight;
+    const springForceN = k * currentX;
+    const title = '胡克定律: F = kx';
+    const rows = [
+        { label: 't', value: `${currentTime.toFixed(3)} s` },
+        { label: 'x', value: `${currentX.toFixed(3)} m` },
+        { label: 'F', value: `${springForceN.toFixed(3)} N` }
+    ];
+    const footer =
+        `k=${k}N/m  m=${m.toFixed(2)}kg  x=${currentX.toFixed(3)}m  F=kx=${springForceN.toFixed(2)}N  G=mg=${gravityN.toFixed(2)}N  ` +
+        `x_eq=mg/k=${xEq.toFixed(3)}m`;
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+
     // 布局: 刻度尺量程与像素比例同源, 覆盖 0 ~ 2.2·x_eq (最大过冲 ≈ 2·x_eq)
-    const ceilingY = 56;
+    const ceilingY = bands ? bands.top + 20 : 56;
     const springX = width * 0.52;
-    const rulerPx = Math.max(140, Math.min(280, height * 0.42));
+    const rulerPx = bands ? Math.max(100, bands.bottom - ceilingY - 72) : Math.max(140, Math.min(280, height * 0.42));
     const rangeM = Math.max(0.3, xEq * 2.2);
     const pixelsPerMeter = rulerPx / rangeM;
     const extensionPx = Math.min(rulerPx, currentX * pixelsPerMeter);
@@ -195,7 +209,7 @@ export function drawHookeLawScene(opts: Chapter3SceneOptions): void {
 
     // --- 刻度尺 (竖直，在弹簧左侧) ---
     // 标尺 X 钳制在左界内，窄画布不再越出画布左侧
-    const rulerX = Math.max(20, springX - 90);
+    const rulerX = bands ? Math.max(84, springX - 90) : Math.max(20, springX - 90);
     ctx.strokeStyle = isDark ? '#94a3b8' : '#475569';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -233,7 +247,7 @@ export function drawHookeLawScene(opts: Chapter3SceneOptions): void {
         ctx.fillStyle = '#22c55e';
         ctx.font = 'bold 11px sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(`x_eq=${(xEq * 100).toFixed(1)}cm`, rulerX - 6, eqY);
+        ctx.fillText(`x_eq=${(xEq * 100).toFixed(1)}cm`, rulerX - 6, bands ? eqY - 10 : eqY);
     }
     // 尺标签 (放在尺子下端, 避免与刻度数字重叠)
     ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
@@ -243,9 +257,14 @@ export function drawHookeLawScene(opts: Chapter3SceneOptions): void {
     ctx.fillText('伸长量 x', rulerX - 14, ceilingY + rulerPx + 16);
 
     // --- 力向量 ---
-    const forceScale = 30; // 1N = 30px
-    const gravityN = weight;
-    const springForceN = k * currentX;
+    // 同一力比例，窄屏为上下箭头共同保留可见范围。
+    const forceScale = bands
+        ? Math.min(
+              30,
+              Math.max(12, bands.bottom - blockY - blockH - 12) / Math.max(gravityN, 0.001),
+              Math.max(12, blockY - bands.top - 8) / Math.max(springForceN, 0.001)
+          )
+        : 30;
     // 重力 (向下，红色)
     drawForceArrow(ctx, springX, blockY + blockH, springX, blockY + blockH + gravityN * forceScale, '#ef4444', 'G=mg', {
         dx: 8,
@@ -257,24 +276,11 @@ export function drawHookeLawScene(opts: Chapter3SceneOptions): void {
         dy: 0
     });
 
-    // --- 信息条 ---
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `k=${k}N/m  m=${m.toFixed(2)}kg  x=${currentX.toFixed(3)}m  F=kx=${springForceN.toFixed(2)}N  G=mg=${gravityN.toFixed(2)}N  ` +
-            `x_eq=mg/k=${xEq.toFixed(3)}m`,
-        isDark,
-        { height: 22, yOffset: 34 }
-    );
-
-    // --- 左上角 HUD ---
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${currentTime.toFixed(3)} s` },
-        { label: 'x', value: `${currentX.toFixed(3)} m` },
-        { label: 'F', value: `${springForceN.toFixed(3)} N` }
-    ]);
-
+    if (bands) bands.draw();
+    else {
+        drawInfoBar(ctx, width, height, footer, isDark, { height: 22, yOffset: 34 });
+        drawHud(ctx, isDark, rows);
+    }
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 

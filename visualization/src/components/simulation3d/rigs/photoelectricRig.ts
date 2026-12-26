@@ -281,7 +281,7 @@ export const photoelectricRig: SceneRig = {
 
         // 标题 / 实时读数 / 关键要素图例
         const titleLabel = makeTextSprite('光电效应：光子 → 光电子 → 光电流', '#0f172a', 26, { x: 2.5, y: 0.66 });
-        titleLabel.position.set(0.35, CENTER_Y + 1.55, 0.15);
+        titleLabel.position.set(0.35, CENTER_Y + 1.36, 0.15);
         root.add(titleLabel);
 
         const readoutLabel = makeTextSprite('', '#1d4ed8', 22, { x: 2.4, y: 0.62 });

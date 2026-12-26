@@ -14,7 +14,10 @@ const WIDE_BOARD_LAYOUTS: Readonly<Record<string, { width: number; height: numbe
     'strain-gauge': { width: 800, height: 390 },
     'light-control-switch': { width: 850, height: 420 },
     capillary: { width: 800, height: 390 },
-    'liquid-crystal': { width: 800, height: 390 }
+    'liquid-crystal': { width: 800, height: 390 },
+    'lc-oscillator': { width: 800, height: 500 },
+    'energy-conservation': { width: 760, height: 430 },
+    'resistance-law': { width: 800, height: 410 }
 };
 
 export function wideBoardLayout(sceneId: string) {

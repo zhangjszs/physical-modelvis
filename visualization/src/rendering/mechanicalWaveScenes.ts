@@ -1,4 +1,5 @@
-﻿/**
+import { createBoardReadoutBands } from './boardReadoutBands';
+/**
  * 力学场景渲染模块 — 机械波 (选必一 第二章)
  *
  * 场景列表：
@@ -45,12 +46,22 @@ export function drawMechanicalWaveScene(opts: MechanicsSceneOptions): void {
     const k = (2 * Math.PI) / wavelength;
     const modeNames = ['横波', '纵波', '干涉(驻波)'];
 
-    const cy = height * 0.5;
+    const title = `机械波: ${modeNames[waveMode]}`;
+    const rows = [
+        { label: 'mode', value: modeNames[waveMode] ?? '' },
+        { label: 'A', value: `${amplitude} m` },
+        { label: 'f', value: `${frequency} Hz` },
+        { label: 'λ', value: `${wavelength} m` },
+        { label: 'v', value: `${(frequency * wavelength).toFixed(2)} m/s` }
+    ];
+    const footer = `${modeNames[waveMode]}  A=${amplitude}m  f=${frequency}Hz  λ=${wavelength}m  v=fλ=${(frequency * wavelength).toFixed(2)}m/s`;
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+    const cy = bands ? (bands.top + bands.bottom) / 2 : height * 0.5;
     const leftX = width * 0.08;
     const rightX = width * 0.92;
-    const ampPx = Math.min(height * 0.18, amplitude * 600);
+    const ampPx = Math.min(bands ? Math.max(1, (bands.bottom - bands.top - 90) / 2) : height * 0.18, amplitude * 600);
 
-    drawTitle(ctx, `机械波: ${modeNames[waveMode]}`, width, isDark);
+    if (!bands) drawTitle(ctx, title, width, isDark);
 
     // 引擎轨迹: N 个追踪质点 (数量随波长自适应, 见引擎 selectTrackedIndices) + 末尾 1 条 waveSnapshot
     // 像素映射: 介质区间 [xStart, xEnd] → [leftX, rightX], 位移 → ampPx/amplitude 比例
@@ -157,20 +168,11 @@ export function drawMechanicalWaveScene(opts: MechanicsSceneOptions): void {
         ctx.fillText(`λ=${wavelength}m`, leftX + lambdaPx / 2, markY - 8);
     }
 
-    drawHud(ctx, isDark, [
-        { label: 'mode', value: modeNames[waveMode] ?? '' },
-        { label: 'A', value: `${amplitude} m` },
-        { label: 'f', value: `${frequency} Hz` },
-        { label: 'λ', value: `${wavelength} m` },
-        { label: 'v', value: `${(frequency * wavelength).toFixed(2)} m/s` }
-    ]);
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `${modeNames[waveMode]}  A=${amplitude}m  f=${frequency}Hz  λ=${wavelength}m  v=fλ=${(frequency * wavelength).toFixed(2)}m/s`,
-        isDark
-    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 

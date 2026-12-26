@@ -1,3 +1,4 @@
+import { createBoardReadoutBands } from './boardReadoutBands';
 import { traceSegments } from '../scientific/traceEvidence';
 import { drawTraceEvidence, traceLegendRows } from './drawTraceEvidence';
 import {
@@ -281,17 +282,29 @@ export function drawVerticalMotionScene(opts: MechanicsSceneOptions): void {
     const { h0, v0y, g, hMax, tUp, tGround, landed, y, v } = read;
     const tShown = read.t;
 
+    const title = v0y > 0 ? '竖直上抛: v = v₀ − gt' : '自由落体: h = 1/2 gt^2';
+    const rows = [
+        { label: 't', value: `${tShown.toFixed(2)} s` },
+        { label: 'y', value: `${y.toFixed(2)} m` },
+        { label: 'v', value: `${v.toFixed(2)} m/s` }
+    ];
+    const footer =
+        `h₀=${h0.toFixed(1)}m  v₀y=${v0y.toFixed(1)}m/s  g=${g.toFixed(2)}m/s²  ` +
+        `t_up=${tUp.toFixed(2)}s  H_max=${hMax.toFixed(2)}m  t_ground=${tGround.toFixed(2)}s` +
+        (landed ? '  [已落地]' : '');
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+
     // —— 布局: 左 68% 为竖直轨道, 右 32% 为 v-t 图 ——
     const plotRight = width * 0.66;
     const plotLeft = width * 0.08;
-    const groundY = height - 74;
-    const topY = 60;
+    const groundY = bands ? bands.bottom - 18 : height - 74;
+    const topY = bands ? bands.top + 16 : 60;
     const spanY = Math.max(1, hMax - 0);
     const scale = (groundY - topY) / spanY;
     const trackX = (plotLeft + plotRight) / 2;
     const yPx = (meters: number) => groundY - meters * scale;
 
-    drawTitle(ctx, v0y > 0 ? '竖直上抛: v = v₀ − gt' : '自由落体: h = 1/2 gt^2', width, isDark);
+    if (!bands) drawTitle(ctx, title, width, isDark);
 
     // 地面
     drawGround(ctx, groundY, width, isDark);
@@ -328,8 +341,8 @@ export function drawVerticalMotionScene(opts: MechanicsSceneOptions): void {
         ctx.setLineDash([]);
         ctx.fillStyle = color;
         ctx.font = 'bold 11px sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(label, trackX + 58, py + 4);
+        ctx.textAlign = bands ? 'right' : 'left';
+        ctx.fillText(label, bands ? plotRight - 4 : trackX + 58, bands ? py - 5 : py + 4);
     };
     marker(yPx(h0), `释放点 h₀=${h0.toFixed(1)}m`, BLUE);
     if (hMax > h0 + 1e-6) marker(yPx(hMax), `最高点 H=${hMax.toFixed(2)}m`, GREEN);
@@ -357,7 +370,7 @@ export function drawVerticalMotionScene(opts: MechanicsSceneOptions): void {
     const vtLeft = width * 0.72;
     const vtRight = width * 0.94;
     const vtTop = topY + 10;
-    const vtBottom = height - 110;
+    const vtBottom = bands ? groundY - 35 : height - 110;
     const tMax = Math.max(0.5, Math.min(tGround, durationOf(simulationResult) || tGround));
     const vMaxAbs = Math.max(1, Math.abs(v0y), Math.sqrt(Math.max(0, 2 * g * hMax)));
     const vtZero = (vtTop + vtBottom) / 2;
@@ -399,26 +412,17 @@ export function drawVerticalMotionScene(opts: MechanicsSceneOptions): void {
     ctx.fillStyle = mutedColor(isDark);
     ctx.font = '10px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('v–t 图 (斜率 −g)', (vtLeft + vtRight) / 2, vtBottom + 16);
+    ctx.fillText(bands ? 'v–t (−g)' : 'v–t 图 (斜率 −g)', (vtLeft + vtRight) / 2, vtBottom + 16);
     ctx.textAlign = 'right';
     ctx.fillText(`${vMaxAbs.toFixed(0)} m/s`, vtLeft - 3, vtTop + 8);
-    ctx.textAlign = 'left';
-    ctx.fillText(`t=${tMax.toFixed(1)}s`, vtRight, vtBottom + 16);
+    ctx.textAlign = bands ? 'right' : 'left';
+    ctx.fillText(`t=${tMax.toFixed(1)}s`, vtRight, vtBottom + (bands ? 29 : 16));
 
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${tShown.toFixed(2)} s` },
-        { label: 'y', value: `${y.toFixed(2)} m` },
-        { label: 'v', value: `${v.toFixed(2)} m/s` }
-    ]);
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `h₀=${h0.toFixed(1)}m  v₀y=${v0y.toFixed(1)}m/s  g=${g.toFixed(2)}m/s²  ` +
-            `t_up=${tUp.toFixed(2)}s  H_max=${hMax.toFixed(2)}m  t_ground=${tGround.toFixed(2)}s` +
-            (landed ? '  [已落地]' : ''),
-        isDark
-    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
@@ -851,6 +855,20 @@ export function drawGalileoInclineScene(opts: MechanicsSceneOptions): void {
     const traj = simulationResult?.trajectories?.[0] ?? [];
     const frame = getFrame(simulationResult, currentTime);
 
+    const s = read.s;
+    const v = read.v;
+    const title = `伽利略理想斜面: a = g·sinθ = ${a.toFixed(2)} m/s²`;
+    const rows = [
+        { label: 't', value: `${currentTime.toFixed(3)} s` },
+        { label: 's', value: `${s.toFixed(2)} m` },
+        { label: 'v', value: `${v.toFixed(2)} m/s` },
+        { label: 'a', value: `${a.toFixed(2)} m/s²` }
+    ];
+    const footer =
+        `模式: ${mode}  θ=${angleDeg}°  L=${L.toFixed(1)}m  a=g·sinθ=${a.toFixed(2)}m/s²  ` +
+        `h=L·sinθ=${h.toFixed(2)}m  t_end=√(2L/a)=${Math.sqrt((2 * L) / a).toFixed(3)}s`;
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+
     // —— 屏幕映射: 引擎坐标 (x 右, y 下) 等比缩放, 装置与轨迹同源 ——
     let minX = 0;
     let maxX = L * cosT;
@@ -862,18 +880,18 @@ export function drawGalileoInclineScene(opts: MechanicsSceneOptions): void {
         minY = Math.min(minY, p.position.y);
         maxY = Math.max(maxY, p.position.y);
     }
-    const marginX = 70;
-    const marginTop = 96;
-    const marginBottom = 120;
+    const marginX = bands ? 36 : 70;
+    const marginTop = bands ? bands.top + 25 : 96;
+    const marginBottom = bands ? height - bands.bottom + 35 : 120;
     const maxW = Math.max(80, width - marginX * 2);
     const maxH = Math.max(80, height - marginTop - marginBottom);
     const scale = Math.min(maxW / Math.max(0.2, maxX - minX), maxH / Math.max(0.2, maxY - minY));
     const originX = marginX - minX * scale;
-    const originY = marginTop - minY * scale;
+    const originY = marginTop + (bands ? Math.max(0, (maxH - (maxY - minY) * scale) / 2) : 0) - minY * scale;
     const sx = (x: number) => originX + x * scale;
     const sy = (y: number) => originY + y * scale;
 
-    drawTitle(ctx, `伽利略理想斜面: a = g·sinθ = ${a.toFixed(2)} m/s²`, width, isDark);
+    if (!bands) drawTitle(ctx, title, width, isDark);
 
     // —— 装置: 左侧下滑斜面 ——
     const topPt = { x: sx(0), y: sy(0) };
@@ -913,7 +931,11 @@ export function drawGalileoInclineScene(opts: MechanicsSceneOptions): void {
         ctx.fillStyle = isDark ? '#a78bfa' : '#7c3aed';
         ctx.font = 'bold 12px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('水平面 (对接斜面放平的极限)', (valleyPt.x + planeEnd.x) / 2, valleyPt.y + 22);
+        ctx.fillText(
+            bands ? '水平面外推' : '水平面 (对接斜面放平的极限)',
+            (valleyPt.x + planeEnd.x) / 2,
+            valleyPt.y + 22
+        );
     }
 
     // —— 等高参考虚线 (原起点高度) ——
@@ -959,10 +981,6 @@ export function drawGalileoInclineScene(opts: MechanicsSceneOptions): void {
     ctx.arc(ballX, ballY, 12, 0, Math.PI * 2);
     ctx.fill();
 
-    // —— 沿斜面位移 (引擎投影, 不是水平分量) ——
-    const s = read.s;
-    const v = read.v;
-
     // —— 标注 ——
     ctx.fillStyle = isDark ? '#60a5fa' : '#2563eb';
     ctx.font = 'bold 12px sans-serif';
@@ -971,20 +989,11 @@ export function drawGalileoInclineScene(opts: MechanicsSceneOptions): void {
     ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
     ctx.fillText(`L=${L.toFixed(1)}m`, (topPt.x + valleyPt.x) / 2 + 26, (topPt.y + valleyPt.y) / 2 + 4);
 
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${currentTime.toFixed(3)} s` },
-        { label: 's', value: `${s.toFixed(2)} m` },
-        { label: 'v', value: `${v.toFixed(2)} m/s` },
-        { label: 'a', value: `${a.toFixed(2)} m/s²` }
-    ]);
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `模式: ${mode}  θ=${angleDeg}°  L=${L.toFixed(1)}m  a=g·sinθ=${a.toFixed(2)}m/s²  ` +
-            `h=L·sinθ=${h.toFixed(2)}m  t_end=√(2L/a)=${Math.sqrt((2 * L) / a).toFixed(3)}s`,
-        isDark
-    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
@@ -1195,13 +1204,24 @@ export function drawReactionTimeScene(opts: MechanicsSceneOptions): void {
     const frame = getFrame(simulationResult, currentTime);
     const distance = clamp(frame ? Math.abs(frame.position.y) : 0.5 * g * currentTime * currentTime, 0, targetDistance);
     const reaction = Math.sqrt((2 * targetDistance) / g);
-    const scale = Math.min(950, (height - 130) / Math.max(0.05, targetDistance));
-    const rulerTop = 60 + distance * scale;
+    const title = '反应时间测量: t = sqrt(2h/g)';
+    const rows = [
+        { label: 'h', value: `${distance.toFixed(3)} m` },
+        { label: 't', value: `${currentTime.toFixed(3)} s` },
+        { label: 't_react', value: `${reaction.toFixed(3)} s` }
+    ];
+    const footer = `夹住距离 h=${targetDistance.toFixed(3)}m  反应时间 t=sqrt(2h/g)=${reaction.toFixed(3)}s`;
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+    const rulerStart = bands ? bands.top + 16 : 60;
+    const scale = bands
+        ? Math.min(950, Math.max(20, bands.bottom - rulerStart - 90) / Math.max(0.1, 2 * targetDistance))
+        : Math.min(950, (height - 130) / Math.max(0.05, targetDistance));
+    const rulerTop = rulerStart + distance * scale;
     const rulerX = width * 0.5;
-    const rulerH = Math.max(180, targetDistance * scale + 80);
-    const handY = 85 + targetDistance * scale;
+    const rulerH = bands ? Math.max(70, targetDistance * scale + 40) : Math.max(180, targetDistance * scale + 80);
+    const handY = rulerStart + 25 + targetDistance * scale;
 
-    drawTitle(ctx, '反应时间测量: t = sqrt(2h/g)', width, isDark);
+    if (!bands) drawTitle(ctx, title, width, isDark);
     ctx.fillStyle = isDark ? '#f8fafc' : '#fefce8';
     roundRectPath(ctx, rulerX - 18, rulerTop, 36, rulerH, 3);
     ctx.fill();
@@ -1236,18 +1256,11 @@ export function drawReactionTimeScene(opts: MechanicsSceneOptions): void {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    drawHud(ctx, isDark, [
-        { label: 'h', value: `${distance.toFixed(3)} m` },
-        { label: 't', value: `${currentTime.toFixed(3)} s` },
-        { label: 't_react', value: `${reaction.toFixed(3)} s` }
-    ]);
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `夹住距离 h=${targetDistance.toFixed(3)}m  反应时间 t=sqrt(2h/g)=${reaction.toFixed(3)}s`,
-        isDark
-    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
@@ -1257,11 +1270,23 @@ export function drawTickerTimerScene(opts: MechanicsSceneOptions): void {
     const acceleration = params['acceleration'] ?? 1;
     const v0 = params['initialVelocity'] ?? 0;
     const period = 1 / frequency;
-    const groundY = height * 0.62;
+    const maxDots = Math.min(70, Math.floor((params['duration'] ?? 2) / period));
+    const activeDots = Math.min(maxDots, Math.floor(currentTime / period));
+    const title = '打点计时器: 相等时间间隔记录位置';
+    const rows = [
+        { label: 'T', value: `${period.toFixed(3)} s` },
+        { label: 'a', value: `${acceleration.toFixed(2)} m/s²` },
+        { label: 'n', value: `${activeDots}` }
+    ];
+    const footer = `f=${frequency}Hz  T=1/f=${period.toFixed(3)}s  相邻点间距增大表示加速`;
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+    const groundY = bands ? bands.top + (bands.bottom - bands.top) * 0.62 : height * 0.62;
     const startX = 55;
-    const scale = 70;
+    const finalT = maxDots * period;
+    const maxS = Math.max(0, v0 * finalT + 0.5 * acceleration * finalT * finalT);
+    const scale = bands ? Math.min(70, (width - 110) / Math.max(0.01, maxS)) : 70;
 
-    drawTitle(ctx, '打点计时器: 相等时间间隔记录位置', width, isDark);
+    if (!bands) drawTitle(ctx, title, width, isDark);
     drawGround(ctx, groundY, width, isDark);
     ctx.fillStyle = isDark ? '#f8fafc' : '#fff7ed';
     roundRectPath(ctx, 44, groundY - 12, width - 88, 24, 4);
@@ -1269,8 +1294,6 @@ export function drawTickerTimerScene(opts: MechanicsSceneOptions): void {
     ctx.strokeStyle = isDark ? '#64748b' : '#cbd5e1';
     ctx.stroke();
 
-    const maxDots = Math.min(70, Math.floor((params['duration'] ?? 2) / period));
-    const activeDots = Math.min(maxDots, Math.floor(currentTime / period));
     let lastX = startX;
     for (let i = 0; i <= maxDots; i++) {
         const t = i * period;
@@ -1286,13 +1309,20 @@ export function drawTickerTimerScene(opts: MechanicsSceneOptions): void {
     }
 
     drawBlock(ctx, clamp(lastX + 35, 80, width - 80), groundY - 38, 58, 34, BLUE, isDark, '车');
-    drawArrow(ctx, lastX + 58, groundY - 38, lastX + 120, groundY - 38, GREEN, 'v');
-    drawHud(ctx, isDark, [
-        { label: 'T', value: `${period.toFixed(3)} s` },
-        { label: 'a', value: `${acceleration.toFixed(2)} m/s²` },
-        { label: 'n', value: `${activeDots}` }
-    ]);
-    drawInfoBar(ctx, width, height, `f=${frequency}Hz  T=1/f=${period.toFixed(3)}s  相邻点间距增大表示加速`, isDark);
+    drawArrow(
+        ctx,
+        bands ? Math.min(width - 28, lastX + 58) : lastX + 58,
+        groundY - 38,
+        bands ? Math.min(width - 10, lastX + 120) : lastX + 120,
+        groundY - 38,
+        GREEN,
+        'v'
+    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
 }
 
 export function drawCenterOfGravityScene(opts: MechanicsSceneOptions): void {
@@ -1436,6 +1466,17 @@ export function drawCollisionScene(
     const read = collisionReadouts(params, simulationResult, currentTime, opts.collisionSamples);
     const tokens = getThemeTokens(isDark);
 
+    const title = '一维碰撞: 动量守恒 m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′';
+    const rows = [
+        { label: 't', value: `${currentTime.toFixed(3)} s` },
+        { label: 'v₁', value: `${read.v1Now.toFixed(2)} m/s` },
+        { label: 'v₂', value: `${read.v2Now.toFixed(2)} m/s` }
+    ];
+    const footer =
+        `m₁=${read.m1}kg m₂=${read.m2}kg e=${read.e}  |  碰前 P=${read.pBefore.toFixed(2)}  碰后 P=${read.pAfter.toFixed(2)}  ` +
+        `当前 P=${read.pNow.toFixed(2)} kg·m/s`;
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+
     // —— 屏幕映射: 由引擎轨迹包围盒决定, 导轨与方块同源 ——
     const traj1 = simulationResult?.trajectories?.[0] ?? [];
     const traj2 = simulationResult?.trajectories?.[1] ?? [];
@@ -1455,10 +1496,10 @@ export function drawCollisionScene(
     const maxW = Math.max(120, width - marginX * 2);
     const scale = maxW / Math.max(0.5, maxX - minX);
     const originX = marginX - minX * scale;
-    const trackY = height * 0.6;
+    const trackY = bands ? bands.top + (bands.bottom - bands.top) * 0.67 : height * 0.6;
     const sx = (x: number) => originX + x * scale;
 
-    drawTitle(ctx, '一维碰撞: 动量守恒 m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′', width, isDark);
+    if (!bands) drawTitle(ctx, title, width, isDark);
 
     // —— 导轨 ——
     ctx.strokeStyle = mutedColor(isDark);
@@ -1508,7 +1549,21 @@ export function drawCollisionScene(
         const len = v * velScale;
         if (Math.abs(len) < 1) return;
         const y = up ? trackY - blockH - 22 : trackY - blockH - 46;
-        drawArrow(ctx, sx(x), y, sx(x) + len, y, color, `${label}=${v.toFixed(2)}m/s`);
+        const text = `${label}=${v.toFixed(2)}m/s`;
+        if (!bands) {
+            drawArrow(ctx, sx(x), y, sx(x) + len, y, color, text);
+            return;
+        }
+        // 保留速度方向和真实数值；窄屏箭头端点与标签单独限制到画布内。
+        const end = clamp(sx(x) + len, 8, width - 8);
+        drawArrow(ctx, sx(x), y, end, y, color);
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, clamp(end + 6, 4, Math.max(4, width - ctx.measureText(text).width - 4)), y - 8);
+        ctx.restore();
     };
     if (f1) arrow(f1.position.x, read.v1Now, '#3b82f6', 'v₁', true);
     if (f2) arrow(f2.position.x, read.v2Now, '#ef4444', 'v₂', false);
@@ -1527,19 +1582,11 @@ export function drawCollisionScene(
         );
     }
 
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${currentTime.toFixed(3)} s` },
-        { label: 'v₁', value: `${read.v1Now.toFixed(2)} m/s` },
-        { label: 'v₂', value: `${read.v2Now.toFixed(2)} m/s` }
-    ]);
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `m₁=${read.m1}kg m₂=${read.m2}kg e=${read.e}  |  碰前 P=${read.pBefore.toFixed(2)}  碰后 P=${read.pAfter.toFixed(2)}  ` +
-            `当前 P=${read.pNow.toFixed(2)} kg·m/s`,
-        isDark
-    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 

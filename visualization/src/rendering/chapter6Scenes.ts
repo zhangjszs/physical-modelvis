@@ -1,3 +1,4 @@
+import { createBoardReadoutBands } from './boardReadoutBands';
 /**
  * 力学场景渲染模块 — 第六章 万有引力与航天
  *
@@ -51,17 +52,37 @@ export function drawOrbitalScene(opts: MechanicsSceneOptions): void {
     // 开放轨道只画已积分路径；卫星位置按同一比例尺映射，线与点必然重合。
     const shape = orbitShape(h_km, vFactor);
 
+    const impacted = Boolean(simulationResult?.diagnostics?.flags?.impacted);
+    const orbitType = impacted
+        ? '坠地碰撞'
+        : !shape.closed
+          ? '逃逸轨道'
+          : vFactor > 1.01
+            ? '椭圆(近地点)'
+            : vFactor < 0.99
+              ? '椭圆(远地点)'
+              : '圆轨道';
+    const title = '万有引力与航天: 卫星轨道运动';
+    const rows = [
+        { label: 'h', value: `${h_km} km` },
+        { label: 'v', value: `${(v / 1000).toFixed(2)} km/s` },
+        { label: 'v/v圆', value: `${vFactor.toFixed(2)}` },
+        { label: 'type', value: orbitType }
+    ];
+    const footer = `h=${h_km}km  v=${(v / 1000).toFixed(2)}km/s  v圆=${(vOrbit / 1000).toFixed(2)}km/s  ${orbitType}${impacted ? ' ⚠ 轨迹已截断 (未考虑大气阻力)' : ''}`;
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+
     // 布局：地球（椭圆焦点）居中；轨道半径为 0.27–0.40 × 短边，保证完整可见且不压住底部信息条
-    const minDim = Math.min(width, height);
+    const minDim = Math.min(width, bands ? bands.bottom - bands.top - 55 : height);
     const cx = width * 0.5;
-    const cy = height * 0.5;
+    const cy = bands ? (bands.top + bands.bottom - 45) / 2 : height * 0.5;
     const earthR = minDim * 0.1;
     const baseOrbitPx = minDim * (0.27 + 0.13 * altitudeVisualFraction(h_km));
     const rMaxPx = Math.min(minDim * 0.4, baseOrbitPx * (shape.rMaxM / shape.r0M));
     const pxPerMeter = rMaxPx / shape.rMaxM;
     const initialPx = shape.r0M * pxPerMeter;
 
-    drawTitle(ctx, '万有引力与航天: 卫星轨道运动', width, isDark);
+    if (!bands) drawTitle(ctx, title, width, isDark);
 
     // 地球
     const earthGrad = ctx.createRadialGradient(cx - earthR * 0.3, cy - earthR * 0.3, earthR * 0.1, cx, cy, earthR);
@@ -85,7 +106,6 @@ export function drawOrbitalScene(opts: MechanicsSceneOptions): void {
 
     // 完整轨道（闭合：Kepler 椭圆；开放/触地截断：已积分路径）
     // #175: 触地时不再画穿透地球的闭合椭圆, 只画截断后的引擎轨迹
-    const impacted = Boolean(simulationResult?.diagnostics?.flags?.impacted);
     ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.45)' : 'rgba(100,116,139,0.35)';
     ctx.lineWidth = 1.5;
     ctx.setLineDash([6, 4]);
@@ -163,18 +183,8 @@ export function drawOrbitalScene(opts: MechanicsSceneOptions): void {
     ctx.fillStyle = mutedColor(isDark);
     ctx.font = '11px sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(`第一宇宙速度 v₁=${v1.toFixed(2)}km/s`, 16, height - 80);
-    ctx.fillText(`第二宇宙速度 v₂=${v2.toFixed(2)}km/s`, 16, height - 62);
-
-    const orbitType = impacted
-        ? '坠地碰撞'
-        : !shape.closed
-          ? '逃逸轨道'
-          : vFactor > 1.01
-            ? '椭圆(近地点)'
-            : vFactor < 0.99
-              ? '椭圆(远地点)'
-              : '圆轨道';
+    ctx.fillText(`第一宇宙速度 v₁=${v1.toFixed(2)}km/s`, 16, bands ? bands.bottom - 21 : height - 80);
+    ctx.fillText(`第二宇宙速度 v₂=${v2.toFixed(2)}km/s`, 16, bands ? bands.bottom - 5 : height - 62);
 
     // #175: 坠地标记与告警文案 (触地点取引擎「触地碰撞」关键帧)
     if (impacted && simulationResult) {
@@ -201,19 +211,11 @@ export function drawOrbitalScene(opts: MechanicsSceneOptions): void {
         }
     }
 
-    drawHud(ctx, isDark, [
-        { label: 'h', value: `${h_km} km` },
-        { label: 'v', value: `${(v / 1000).toFixed(2)} km/s` },
-        { label: 'v/v圆', value: `${vFactor.toFixed(2)}` },
-        { label: 'type', value: orbitType }
-    ]);
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `h=${h_km}km  v=${(v / 1000).toFixed(2)}km/s  v圆=${(vOrbit / 1000).toFixed(2)}km/s  ${orbitType}${impacted ? ' ⚠ 轨迹已截断 (未考虑大气阻力)' : ''}`,
-        isDark
-    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 

@@ -1,4 +1,5 @@
 import { useRef, useEffect, useCallback, type CSSProperties } from 'react';
+import { hasReadoutBoardLayout } from '../../utils/readoutBoardLayout';
 import { wideBoardLayout } from '../../utils/wideBoardLayout';
 import {
     ownsManagedPlayback,
@@ -539,6 +540,7 @@ export function SimulationCanvas() {
     const simulationResult = useSimulationStore(s => s.simulationResult);
     const currentScene = useSimulationStore(s => s.currentScene);
     const wideBoard = wideBoardLayout(currentScene);
+    const readoutBoard = hasReadoutBoardLayout(currentScene);
     const parameters = useSimulationStore(s => s.parameters);
     const experimentData = useSimulationStore(s => s.experimentData);
     // 高频字段独立订阅: 播放期间每帧变化, 驱动 rAF 重渲染
@@ -622,7 +624,7 @@ export function SimulationCanvas() {
         window.addEventListener('resize', resize);
         // 单摆窄屏舞台会随抽屉改变尺寸，不一定触发 window resize。
         const observer =
-            (currentScene === 'simple-pendulum' || wideBoard) && typeof ResizeObserver !== 'undefined'
+            (currentScene === 'simple-pendulum' || wideBoard || readoutBoard) && typeof ResizeObserver !== 'undefined'
                 ? new ResizeObserver(resize)
                 : null;
         if (canvas.parentElement) observer?.observe(canvas.parentElement);
@@ -630,7 +632,7 @@ export function SimulationCanvas() {
             window.removeEventListener('resize', resize);
             observer?.disconnect();
         };
-    }, [currentScene, wideBoard]);
+    }, [currentScene, wideBoard, readoutBoard]);
 
     useEffect(() => {
         if (!transformerRef.current || !rendererRef.current) return;
@@ -1670,7 +1672,11 @@ export function SimulationCanvas() {
     return (
         <div
             className={
-                currentScene === 'simple-pendulum' ? 'canvas-wrapper canvas-wrapper--pendulum' : 'canvas-wrapper'
+                currentScene === 'simple-pendulum'
+                    ? 'canvas-wrapper canvas-wrapper--pendulum'
+                    : readoutBoard
+                      ? 'canvas-wrapper canvas-wrapper--readout-bands'
+                      : 'canvas-wrapper'
             }
         >
             <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />

@@ -1,4 +1,5 @@
-﻿/**
+import { createBoardReadoutBands } from './boardReadoutBands';
+/**
  * 选必一 第二章「机械振动」场景渲染模块
  *
  * 包含 3 个可视化场景：
@@ -18,7 +19,6 @@
  *     与混沌双摆 (耦合运动方程链) 不同, 这里解析解足以驱动渲染.
  *   - 因此「rodLength1/rodLength2」对应本模型的 length1/length2 参数.
  */
-
 import type { SimulationResult } from 'physics-core';
 import { G_ACCELERATION } from './constants';
 import {
@@ -1232,26 +1232,11 @@ export function drawResonanceCurveScene(opts: Chapter2SceneOptions): void {
 export function drawNewtonTubeScene(o: Chapter2SceneOptions): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = o;
     clearScene(ctx, width, height, isDark);
-    drawTitle(ctx, '牛顿管 (真空 vs 空气)', width, isDark, { size: 18, y: 28 });
 
     const heightM = params['height'] ?? 5;
     const duration = params['duration'] ?? 2;
     const withAir = Math.round(params['withAir'] ?? 1) === 1;
     const t = Math.max(0, Math.min(duration, currentTime));
-
-    const tubeLeft = width * 0.36;
-    const tubeRight = width * 0.64;
-    const tubeTop = height * 0.14;
-    const tubeBottom = height * 0.9;
-    const tubeH = tubeBottom - tubeTop;
-    const tubeCx = (tubeLeft + tubeRight) / 2;
-
-    // 玻璃管
-    ctx.strokeStyle = isDark ? '#94a3b8' : '#475569';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(tubeLeft, tubeTop, tubeRight - tubeLeft, tubeH);
-    ctx.fillStyle = isDark ? 'rgba(148,163,184,0.06)' : 'rgba(148,163,184,0.08)';
-    ctx.fillRect(tubeLeft, tubeTop, tubeRight - tubeLeft, tubeH);
 
     // 硬币/羽毛下落距离 (单一真源: 引擎双体轨迹 y=H→0, 触地钳制; 无引擎结果时解析回退)
     // getFrame 按真实物理时刻 t 取帧, 改变 duration 不会扭曲同一时刻的下落距离。
@@ -1274,6 +1259,31 @@ export function drawNewtonTubeScene(o: Chapter2SceneOptions): void {
             featherDrop = analyticCoinDrop;
         }
     }
+
+    const title = '牛顿管 (真空 vs 空气)';
+    const rows = [
+        { label: 't', value: `${t.toFixed(2)} s` },
+        { label: '介质', value: withAir ? '空气' : '真空' },
+        { label: '硬币', value: `${coinDrop.toFixed(2)} m` },
+        { label: '羽毛', value: `${featherDrop.toFixed(2)} m` }
+    ];
+    const footer = withAir ? '空气中: 羽毛受空气阻力下落更慢; 真空时两者同时落地' : '真空中: 轻重物体同时落地 (伽利略)';
+    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+    if (!bands) drawTitle(ctx, title, width, isDark, { size: 18, y: 28 });
+
+    const tubeLeft = width * 0.36;
+    const tubeRight = width * 0.64;
+    const tubeTop = bands ? bands.top + 14 : height * 0.14;
+    const tubeBottom = bands ? bands.bottom - 14 : height * 0.9;
+    const tubeH = tubeBottom - tubeTop;
+    const tubeCx = (tubeLeft + tubeRight) / 2;
+
+    // 玻璃管
+    ctx.strokeStyle = isDark ? '#94a3b8' : '#475569';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(tubeLeft, tubeTop, tubeRight - tubeLeft, tubeH);
+    ctx.fillStyle = isDark ? 'rgba(148,163,184,0.06)' : 'rgba(148,163,184,0.08)';
+    ctx.fillRect(tubeLeft, tubeTop, tubeRight - tubeLeft, tubeH);
 
     const coinFrac = Math.max(0, Math.min(1, coinDrop / Math.max(1e-6, heightM)));
     const featherFrac = Math.max(0, Math.min(1, featherDrop / Math.max(1e-6, heightM)));
@@ -1304,30 +1314,16 @@ export function drawNewtonTubeScene(o: Chapter2SceneOptions): void {
     ctx.stroke();
     ctx.textAlign = 'left';
 
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: 't', value: `${t.toFixed(2)} s` },
-            { label: '介质', value: withAir ? '空气' : '真空' },
-            { label: '硬币', value: `${coinDrop.toFixed(2)} m` },
-            { label: '羽毛', value: `${featherDrop.toFixed(2)} m` }
-        ],
-        {
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows, {
             boxX: 10,
             boxY: 42,
             boxW: 210,
             lineH: 16,
             borderStroke: isDark ? 'rgba(148,163,184,0.3)' : 'rgba(100,116,139,0.25)',
             bgAlpha: { dark: 0.78, light: 0.88 }
-        }
-    );
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        withAir ? '空气中: 羽毛受空气阻力下落更慢; 真空时两者同时落地' : '真空中: 轻重物体同时落地 (伽利略)',
-        isDark,
-        { height: 22, yOffset: 34 }
-    );
+        });
+        drawInfoBar(ctx, width, height, footer, isDark, { height: 22, yOffset: 34 });
+    }
 }

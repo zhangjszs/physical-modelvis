@@ -1,3 +1,4 @@
+import { createBoardReadoutBands } from './boardReadoutBands';
 /**
  * 带电粒子场景板书 — 匀强电场偏转 / 匀强磁场回旋
  *
@@ -140,11 +141,27 @@ export function drawElectricFieldScene(opts: ChargedParticleSceneOptions): void 
     const read = electricFieldReadouts(params, simulationResult, currentTime);
     const tokens = getThemeTokens(isDark);
 
+    const spanXForReadout = Math.max(0.5, read.maxX);
+    const title = '带电粒子在匀强电场中的偏转 (类平抛实验)';
+    const subtitle = `q = ${(read.q * 1e8).toFixed(2)}×10⁻⁸ C   m = ${(read.m * 1e7).toFixed(2)}×10⁻⁷ kg   E = ${read.Ey.toFixed(1)} N/C`;
+    const rows = [
+        { label: 't', value: `${read.t.toFixed(2)} s` },
+        { label: 'x', value: `${read.x.toFixed(2)} m` },
+        { label: 'y', value: `${read.y.toFixed(3)} m` },
+        { label: 'v', value: `${read.v.toFixed(2)} m/s` },
+        { label: 'a=qE/m', value: `${read.a.toFixed(3)} m/s²` }
+    ];
+    const footer =
+        `类平抛 y = ½(qE/m)(x/v₀x)²   a = qE/m = ${read.a.toFixed(2)} m/s²   ` +
+        `偏转/水平 = ${(spanXForReadout > 0 ? (Math.abs(read.maxDeflection) / spanXForReadout) * 100 : 0).toFixed(1)}%   v_max = ${read.maxSpeed.toFixed(2)} m/s`;
+    const bands =
+        width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, subtitle, rows, footer }) : null;
+
     // —— 布局 ——
-    const plotLeft = 104;
-    const plotRight = width - 64;
-    const plotTop = 84;
-    const plotBottom = height - 92;
+    const plotLeft = bands ? 84 : 104;
+    const plotRight = width - (bands ? 55 : 64);
+    const plotTop = bands ? bands.top + 20 : 84;
+    const plotBottom = bands ? bands.bottom - 46 : height - 92;
     const axisY = (plotTop + plotBottom) / 2;
 
     // 极板半间距: 保证偏转量始终落在板间 (物理量 → 像素的比例由引擎轨迹推导)
@@ -157,14 +174,10 @@ export function drawElectricFieldScene(opts: ChargedParticleSceneOptions): void 
     const yPx = (y: number): number => axisY - y * scale;
 
     // —— 标题 ——
-    drawTitle(ctx, '带电粒子在匀强电场中的偏转 (类平抛实验)', width, isDark, { size: 17, y: 26 });
-    drawSubtitle(
-        ctx,
-        `q = ${(read.q * 1e8).toFixed(2)}×10⁻⁸ C   m = ${(read.m * 1e7).toFixed(2)}×10⁻⁷ kg   E = ${read.Ey.toFixed(1)} N/C`,
-        width / 2,
-        46,
-        isDark
-    );
+    if (!bands) {
+        drawTitle(ctx, title, width, isDark, { size: 17, y: 26 });
+        drawSubtitle(ctx, subtitle, width / 2, 46, isDark);
+    }
 
     // —— 极板 (E = (0, Ey): Ey>0 时 E 向上 → 上板 − / 下板 +) ——
     const eUp = read.Ey >= 0;
@@ -287,24 +300,13 @@ export function drawElectricFieldScene(opts: ChargedParticleSceneOptions): void 
     ctx.stroke();
 
     // —— HUD 读数 ——
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${read.t.toFixed(2)} s` },
-        { label: 'x', value: `${read.x.toFixed(2)} m` },
-        { label: 'y', value: `${read.y.toFixed(3)} m` },
-        { label: 'v', value: `${read.v.toFixed(2)} m/s` },
-        { label: 'a=qE/m', value: `${read.a.toFixed(3)} m/s²` }
-    ]);
 
     // —— 信息条 ——
-    const ratio = spanX > 0 ? (Math.abs(read.maxDeflection) / spanX) * 100 : 0;
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `类平抛 y = ½(qE/m)(x/v₀x)²   a = qE/m = ${read.a.toFixed(2)} m/s²   ` +
-            `偏转/水平 = ${ratio.toFixed(1)}%   v_max = ${read.maxSpeed.toFixed(2)} m/s`,
-        isDark
-    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
 
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
@@ -422,9 +424,27 @@ export function drawMagneticFieldScene(opts: ChargedParticleSceneOptions): void 
     const read = magneticFieldReadouts(params, simulationResult, currentTime);
     const tokens = getThemeTokens(isDark);
 
+    const title = '带电粒子在匀强磁场中的匀速圆周运动';
+    const subtitle =
+        `q = ${(read.q * 1e6).toFixed(2)}×10⁻⁶ C   m = ${(read.m * 1e8).toFixed(2)}×10⁻⁸ kg   ` +
+        `B = ${read.B.toFixed(2)} T (⊙ 出纸面)`;
+    const rows = [
+        { label: 't', value: `${read.t.toFixed(3)} s` },
+        { label: '回旋角', value: `${((read.angle * 180) / Math.PI).toFixed(0)}°` },
+        { label: 'R', value: `${read.radius.toFixed(3)} m` },
+        { label: 'T', value: `${read.period.toFixed(4)} s` },
+        { label: 'v', value: `${read.v.toFixed(1)} m/s` },
+        { label: 'f=qvB', value: `${read.force.toExponential(2)} N` }
+    ];
+    const footer =
+        `洛伦兹力提供向心力: R = mv/(qB) = ${read.radius.toFixed(3)} m, ` +
+        `T = 2πm/(qB) = ${read.period.toFixed(4)} s, 洛伦兹力不做功 → 速率不变`;
+    const bands =
+        width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, subtitle, rows, footer }) : null;
+
     // —— 布局: 圆形磁腔居中 ——
-    const chamberTop = 74;
-    const chamberBottom = height - 62;
+    const chamberTop = bands ? bands.top + 10 : 74;
+    const chamberBottom = bands ? bands.bottom - 22 : height - 62;
     const chamberR = Math.min(width * 0.3, (chamberBottom - chamberTop) / 2 - 8);
     const cx = width * 0.5;
     const cy = (chamberTop + chamberBottom) / 2;
@@ -433,15 +453,10 @@ export function drawMagneticFieldScene(opts: ChargedParticleSceneOptions): void 
     const xPx = (x: number): number => cx + (x - read.center.x) * scale;
     const yPx = (y: number): number => cy - (y - read.center.y) * scale;
 
-    drawTitle(ctx, '带电粒子在匀强磁场中的匀速圆周运动', width, isDark, { size: 17, y: 26 });
-    drawSubtitle(
-        ctx,
-        `q = ${(read.q * 1e6).toFixed(2)}×10⁻⁶ C   m = ${(read.m * 1e8).toFixed(2)}×10⁻⁸ kg   ` +
-            `B = ${read.B.toFixed(2)} T (⊙ 出纸面)`,
-        width / 2,
-        46,
-        isDark
-    );
+    if (!bands) {
+        drawTitle(ctx, title, width, isDark, { size: 17, y: 26 });
+        drawSubtitle(ctx, subtitle, width / 2, 46, isDark);
+    }
 
     // —— 磁腔 ——
     ctx.fillStyle = isDark ? 'rgba(16,185,129,0.08)' : 'rgba(16,185,129,0.12)';
@@ -556,23 +571,12 @@ export function drawMagneticFieldScene(opts: ChargedParticleSceneOptions): void 
     ctx.textAlign = 'left';
 
     // —— HUD 读数 ——
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${read.t.toFixed(3)} s` },
-        { label: '回旋角', value: `${((read.angle * 180) / Math.PI).toFixed(0)}°` },
-        { label: 'R', value: `${read.radius.toFixed(3)} m` },
-        { label: 'T', value: `${read.period.toFixed(4)} s` },
-        { label: 'v', value: `${read.v.toFixed(1)} m/s` },
-        { label: 'f=qvB', value: `${read.force.toExponential(2)} N` }
-    ]);
 
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `洛伦兹力提供向心力: R = mv/(qB) = ${read.radius.toFixed(3)} m, ` +
-            `T = 2πm/(qB) = ${read.period.toFixed(4)} s, 洛伦兹力不做功 → 速率不变`,
-        isDark
-    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
 
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
@@ -666,11 +670,30 @@ export function drawEMCombinedScene(opts: ChargedParticleSceneOptions): void {
     const read = emCombinedReadouts(params, simulationResult, currentTime);
     const tokens = getThemeTokens(isDark);
 
+    const title = '电磁复合场中的带电粒子运动 (速度选择器)';
+    const subtitle =
+        `E = ${read.E.toFixed(1)} N/C (${read.E >= 0 ? '向上' : '向下'})   B = ${read.B.toFixed(2)} T (⊙ 出纸面)   ` +
+        `v₀ = ${read.v0.toFixed(1)} m/s`;
+    const rows = [
+        { label: 't', value: `${read.t.toFixed(3)} s` },
+        { label: 'x', value: `${read.x.toFixed(2)} m` },
+        { label: 'y', value: `${read.y.toFixed(3)} m` },
+        { label: 'v', value: `${read.v.toFixed(1)} m/s` },
+        { label: 'v选择', value: `${read.vSelect.toFixed(1)} m/s` },
+        { label: '判定', value: read.selected ? '被选中·直线' : '被偏转' }
+    ];
+    const footer = read.selected
+        ? `v₀ = E/B = ${read.vSelect.toFixed(1)} m/s → 电场力与洛伦兹力平衡, 直线通过`
+        : `v₀ = ${read.v0.toFixed(1)} m/s ≠ E/B = ${read.vSelect.toFixed(1)} m/s → ` +
+          `漂移 v_d = E/B, 摆线摆幅 |v₀−v_d|·m/(qB) = ${((Math.abs(read.v0 - read.vSelect) * (params['mass'] ?? 2) * 1e-8) / Math.abs((params['charge'] ?? 2) * 1e-6 * read.B)).toFixed(3)} m`;
+    const bands =
+        width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, subtitle, rows, footer }) : null;
+
     // —— 布局 ——
-    const plotLeft = 112;
-    const plotRight = width - 96;
-    const plotTop = 84;
-    const plotBottom = height - 92;
+    const plotLeft = bands ? 90 : 112;
+    const plotRight = width - (bands ? 58 : 96);
+    const plotTop = bands ? bands.top + 20 : 84;
+    const plotBottom = bands ? bands.bottom - 40 : height - 92;
     const axisY = (plotTop + plotBottom) / 2;
 
     const traj = simulationResult?.trajectories?.[0] ?? [];
@@ -689,15 +712,10 @@ export function drawEMCombinedScene(opts: ChargedParticleSceneOptions): void {
     const xPx = (x: number): number => plotLeft + x * scale;
     const yPx = (y: number): number => axisY - y * scale;
 
-    drawTitle(ctx, '电磁复合场中的带电粒子运动 (速度选择器)', width, isDark, { size: 17, y: 26 });
-    drawSubtitle(
-        ctx,
-        `E = ${read.E.toFixed(1)} N/C (${read.E >= 0 ? '向上' : '向下'})   B = ${read.B.toFixed(2)} T (⊙ 出纸面)   ` +
-            `v₀ = ${read.v0.toFixed(1)} m/s`,
-        width / 2,
-        46,
-        isDark
-    );
+    if (!bands) {
+        drawTitle(ctx, title, width, isDark, { size: 17, y: 26 });
+        drawSubtitle(ctx, subtitle, width / 2, 46, isDark);
+    }
 
     // —— ⊙ 出纸面符号 (引擎 B 恒为 +z) ——
     const symGap = 40;
@@ -823,25 +841,12 @@ export function drawEMCombinedScene(opts: ChargedParticleSceneOptions): void {
     ctx.stroke();
 
     // —— HUD 读数 ——
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${read.t.toFixed(3)} s` },
-        { label: 'x', value: `${read.x.toFixed(2)} m` },
-        { label: 'y', value: `${read.y.toFixed(3)} m` },
-        { label: 'v', value: `${read.v.toFixed(1)} m/s` },
-        { label: 'v选择', value: `${read.vSelect.toFixed(1)} m/s` },
-        { label: '判定', value: read.selected ? '被选中·直线' : '被偏转' }
-    ]);
 
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        read.selected
-            ? `v₀ = E/B = ${read.vSelect.toFixed(1)} m/s → 电场力与洛伦兹力平衡, 直线通过`
-            : `v₀ = ${read.v0.toFixed(1)} m/s ≠ E/B = ${read.vSelect.toFixed(1)} m/s → ` +
-                  `漂移 v_d = E/B, 摆线摆幅 |v₀−v_d|·m/(qB) = ${((Math.abs(read.v0 - read.vSelect) * (params['mass'] ?? 2) * 1e-8) / Math.abs((params['charge'] ?? 2) * 1e-6 * read.B)).toFixed(3)} m`,
-        isDark
-    );
+    if (bands) bands.draw();
+    else {
+        drawHud(ctx, isDark, rows);
+        drawInfoBar(ctx, width, height, footer, isDark);
+    }
 
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }

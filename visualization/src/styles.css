@@ -4070,3 +4070,22 @@ body {
         flex-shrink: 0;
     }
 }
+
+/* 确认需要独立文字带的板书，在窄舞台保留足够的示意图高度；宽屏仍保持原样。 */
+@media (max-width: 1180px) {
+    .classroom-stage:has(> .stage-viewport > .canvas-wrapper--readout-bands) {
+        overflow-y: auto;
+    }
+    .classroom-stage > .stage-viewport:has(> .canvas-wrapper--readout-bands) {
+        flex: 1 0 auto;
+    }
+    .classroom-stage:has(> .stage-viewport > .canvas-wrapper--readout-bands) > .classroom-data-drawer-wrapper {
+        flex-shrink: 0;
+    }
+}
+@container (max-width: 519px) {
+    .canvas-wrapper--readout-bands {
+        height: max(var(--canvas-min-h), 460px);
+        min-height: 460px;
+    }
+}

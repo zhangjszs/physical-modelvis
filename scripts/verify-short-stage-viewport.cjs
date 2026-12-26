@@ -93,6 +93,20 @@ async function main() {
                 await page.locator('.equipment-loading').waitFor({ state: 'hidden' });
                 await page.waitForTimeout(100);
                 await check(338);
+                if (
+                    width <= 480 &&
+                    height > 520 &&
+                    height <= 720 &&
+                    (name.startsWith('抛体运动') || name.startsWith('单摆'))
+                ) {
+                    const dock = page.locator('.pendulum-readout-dock .pendulum-stage-readout-panel');
+                    await dock.waitFor();
+                    const [readoutRect, stageRect] = await Promise.all([dock.boundingBox(), viewport.boundingBox()]);
+                    assert(
+                        readoutRect && stageRect && readoutRect.y >= stageRect.y + stageRect.height - 2,
+                        '读数仍遮盖3D器材'
+                    );
+                }
                 await screenshot(`${width}-${i}-3d.jpg`);
                 if (short) {
                     const bar = page.locator('.playback-controls input[type=range]');
