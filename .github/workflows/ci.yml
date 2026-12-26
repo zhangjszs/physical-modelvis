@@ -161,6 +161,11 @@ jobs:
         env:
           BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
 
+      - name: "浏览器探针: 矮屏舞台完整性与播放可达性"
+        run: node scripts/verify-short-stage-viewport.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+
       - name: "浏览器探针 (3/4): 暗/亮主题 Portal 设计令牌继承"
         run: |
           echo "运行环境: BASE_URL=$BASE_URL, SMOKE_BROWSER_CHANNEL='$SMOKE_BROWSER_CHANNEL'"

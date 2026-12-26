@@ -4026,3 +4026,47 @@ body {
 .classroom-stage > .stage-viewport:has(> .canvas-wrapper--wide-board) {
     flex: 0 0 auto;
 }
+
+/*
+ * 矮屏工作台：视口高度不足时滚动中间栏，而不是把外层舞台压得比
+ * 内部 Canvas 还小（320×640 实测：3D Canvas 260px，舞台仅约 166px）。
+ * 保留现有长摆专用布局及宽板书的独立横向滚动。
+ */
+@media (max-width: 820px) and (max-height: 720px) {
+    .classroom-stage:has(> .stage-viewport .projectile-3d-stage):not(:has(.pendulum-stage-readout)),
+    .classroom-stage:has(> .stage-viewport > .canvas-wrapper:not(.canvas-wrapper--pendulum)) {
+        overflow-y: auto;
+    }
+    .classroom-stage > .stage-viewport:has(.projectile-3d-stage):not(:has(.pendulum-stage-readout)) {
+        flex: 1 0 340px;
+        min-height: 340px;
+    }
+    .classroom-stage > .stage-viewport:has(> .canvas-wrapper:not(.canvas-wrapper--pendulum):not(.canvas-wrapper--wide-board)) {
+        flex: 1 0 auto;
+        min-height: calc(var(--canvas-min-h) + 2px);
+    }
+    .classroom-stage:has(> .stage-viewport .projectile-3d-stage):not(:has(.pendulum-stage-readout)) > .classroom-data-drawer-wrapper,
+    .classroom-stage:has(> .stage-viewport > .canvas-wrapper:not(.canvas-wrapper--pendulum)) > .classroom-data-drawer-wrapper {
+        flex-shrink: 0;
+    }
+}
+
+/* 抛体与单摆共用速度读数类名；在普通矮屏同样留足舞台，不动 ≤520px 的专用长摆布局。 */
+@media (max-width: 820px) and (min-height: 521px) and (max-height: 720px) {
+    .classroom-stage:has(> .stage-viewport .pendulum-stage-readout),
+    .classroom-stage:has(> .stage-viewport > .canvas-wrapper--pendulum) {
+        overflow-y: auto;
+    }
+    .classroom-stage > .stage-viewport:has(.pendulum-stage-readout) {
+        flex: 1 0 360px;
+        min-height: 340px;
+    }
+    .classroom-stage > .stage-viewport:has(> .canvas-wrapper--pendulum) {
+        flex: 1 0 340px;
+        min-height: 340px;
+    }
+    .classroom-stage:has(> .stage-viewport .pendulum-stage-readout) > .classroom-data-drawer-wrapper,
+    .classroom-stage:has(> .stage-viewport > .canvas-wrapper--pendulum) > .classroom-data-drawer-wrapper {
+        flex-shrink: 0;
+    }
+}
