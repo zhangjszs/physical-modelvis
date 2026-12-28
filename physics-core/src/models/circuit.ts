@@ -127,6 +127,11 @@ export class CircuitModel extends PhysicsModelBase {
 
         // 图表 3：小灯泡伏安特性曲线 (非线性, R = R0·(1 + α·|V|))
         // 使用当前外电阻作为 R0, α=0.01 (典型小灯泡温度系数)
+        //
+        // 这里只画**灯泡本体**的 I–U 特性 (i = u/R_hot(u))，不含电源内阻。
+        // 旧实现除以 (R_hot + r)，把内阻吃进了灯的特性曲线；渲染层再做
+        // 「曲线 ∩ 负载线 I=(E−U)/r」求工作点时，内阻被计入两次，工作点偏到
+        // (11.08 V, 0.92 A)。正确的灯泡特性 + 负载线才得到 (11.01 V, 0.99 A)。
         const alpha = 0.01;
         const R0 = req;
         const VI_curve: ChartSeries = {
@@ -136,9 +141,11 @@ export class CircuitModel extends PhysicsModelBase {
             yUnit: 'A',
             points: []
         };
-        for (let v = 0; v <= E; v += E / 50) {
+        // 采样用整数步 (旧写法 v += E/50 累计浮点误差, 末点只到 11.76 V, 曲线画不满量程)
+        for (let k = 0; k <= 50; k++) {
+            const v = (E * k) / 50;
             const rHot = R0 * (1 + alpha * v);
-            const i = v / (rHot + r);
+            const i = v / rHot;
             VI_curve.points.push({ x: parseFloat(v.toFixed(3)), y: parseFloat(i.toFixed(4)) });
         }
 
@@ -208,6 +215,31 @@ export class CircuitModel extends PhysicsModelBase {
             });
         }
 
+        // 工作点: 灯泡特性 I_bulb(U)=U/(R0(1+αU)) 与负载线 I=(E−U)/r 的交点。
+        // 引擎给出唯一真源, 渲染层只读不再自己求根 (旧实现两边各算一次, 内阻被重复计入)。
+        const curveAt = (u: number) => u / (R0 * (1 + alpha * u));
+        let workingU = E;
+        let workingI = curveAt(E);
+        if (r > 0) {
+            // f(u) = I_bulb(u) − (E−u)/r, 单调递增: f(0)<0<f(E), 二分到 1e-12 V。
+            const f = (u: number) => curveAt(u) - (E - u) / r;
+            if (f(E) >= 0) {
+                let lo = 0;
+                let hi = E;
+                for (let k = 0; k < 100; k++) {
+                    const mid = (lo + hi) / 2;
+                    if (f(mid) < 0) lo = mid;
+                    else hi = mid;
+                }
+                workingU = (lo + hi) / 2;
+                workingI = curveAt(workingU);
+            } else {
+                // 灯泡曲线全低于负载线: 取末端点, 不伪造交点。
+                workingU = E;
+                workingI = curveAt(E);
+            }
+        }
+
         return {
             meta: this.makeMeta('analytical'),
             trajectories: [trajectory],
@@ -226,6 +258,9 @@ export class CircuitModel extends PhysicsModelBase {
                     efficiency,
                     maxPower: pMax,
                     optimalResistance: rOpt,
+                    bulbColdResistance: R0,
+                    bulbWorkingU: parseFloat(workingU.toFixed(4)),
+                    bulbWorkingI: parseFloat(workingI.toFixed(4)),
                     isPureSeries: isPureSeries ? 1 : 0,
                     isPureParallel: isPureParallel ? 1 : 0
                 },

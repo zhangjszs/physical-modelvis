@@ -48,6 +48,8 @@ import {
     useSimulationStore
 } from '../../store/simulationStore';
 import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
+import { MAX_PLAYBACK_FRAME_STEP_MS } from '../../scientific/playbackTimeline';
+import { getPlaybackPlan } from '../../scientific/playbackPlan';
 import { resolveStage3DBackground } from '../../utils/themeTokens';
 import {
     createEnvironment,
@@ -718,8 +720,13 @@ export function EquipmentStage({
             }
 
             if (simulationResult && isPlaying && !managed) {
-                const total = getPlaybackDuration(simulationResult.trajectories, useSimulationStore.getState());
-                const next = now + delta * playbackSpeed;
+                const state = useSimulationStore.getState();
+                const total =
+                    getPlaybackPlan(simulationResult)?.durationS ??
+                    getPlaybackDuration(simulationResult.trajectories, state);
+                // 旧播放路径同样把单帧推进钳到 50 ms, 避免长帧后一次跳过大段时间。
+                const step = Math.min(MAX_PLAYBACK_FRAME_STEP_MS / 1000, Math.max(0, delta));
+                const next = state.currentTime + step * playbackSpeed;
                 if (next >= total) {
                     setCurrentTime(total);
                     pause();

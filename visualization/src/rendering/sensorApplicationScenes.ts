@@ -9,6 +9,7 @@
  */
 import type { SimulationResult } from 'physics-core';
 import { chartsOf } from 'physics-core';
+import { getPlaybackPlan } from '../scientific/playbackPlan';
 import {
     roundRectPath,
     clearScene,
@@ -363,10 +364,17 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
               VbeOn?: number;
           }
         | undefined;
-    // currentTime 模拟小时 (场景 duration 单位 = h)
-    const tHours = ((currentTime % 24) + 24) % 24;
-    // 24h 曲线当前时刻照度 (lx)
-    const lightNow = engCharts?.x_t ? interpSeries(engCharts.x_t, tHours) : L;
+    // 播放进度 → 曲线小时。播放轴单位是秒, 曲线横轴单位是小时 (数据域 0..spanH)。
+    // 旧实现把秒直接当小时 (`currentTime % 24`), 6 s 的演示轴只走完 24 h 曲线的 1/4,
+    // 游标永远停在左侧、读数 t=6.0 h 与控件 6.00 s 也不是同一口径。
+    const plan = getPlaybackPlan(simulationResult);
+    const spanH = Math.max(1e-6, engCharts?.x_t?.points.at(-1)?.x ?? 24);
+    // 没有播放计划(离线渲染/单测直接调用)时退化为 1 s = 1 h 直读, 与曲线时间轴同单位。
+    const playbackS = plan && plan.durationS > 0 ? plan.durationS : spanH;
+    const progress = Math.min(1, Math.max(0, playbackS > 0 ? currentTime / playbackS : 0));
+    const hourNow = progress * spanH;
+    // 24h 曲线当前时刻照度 (lx) — 与曲线同一插值
+    const lightNow = engCharts?.x_t ? interpSeries(engCharts.x_t, hourNow) : L;
     // 无引擎结果时使用同源有界饱和幂律兜底
     const RdarkFallback = 1e6;
     const vbeOn = engMax?.VbeOn ?? 0.7;
@@ -571,7 +579,9 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
         }
     }
 
-    drawMiniChart({
+    // 阈值线 / 当前时刻点与曲线共用 drawMiniChart 返回的投影:
+    // 旧实现把当前点按硬编码的 [0.5, 50000] 对数域、阈值线按另一份域定位, 与曲线错位。
+    const lcsFrame = drawMiniChart({
         ctx,
         x: chartX2,
         y: chartY2,
@@ -585,15 +595,26 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
         xLabel: '时间 t (h)',
         yLabel: '照度 E (lx)',
         logY: true,
-        fillUnder: 'rgba(251,191,36,0.1)'
+        fillUnder: 'rgba(251,191,36,0.1)',
+        includeY: criticalLux > 0 ? [criticalLux] : undefined,
+        points: [{ x: hourNow, y: Math.max(0.5, lightNow), color: '#fbbf24', radius: 4 }]
     });
 
+    // 口径标注: 播放秒数与曲线小时数的映射关系必须写在画面上, 不能让两种单位混读
+    ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+    ctx.font = '9px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(
+        `播放 ${currentTime.toFixed(1)} / ${playbackS.toFixed(1)} s ≈ ${hourNow.toFixed(1)} h（1 s ≈ ${(spanH / playbackS).toFixed(1)} h）`,
+        chartX2,
+        chartY2 + chartH2 + 4
+    );
+    ctx.textBaseline = 'alphabetic';
+
     // 等效临界照度线 L_crit (只读电路反解值)
-    const thrY2 =
-        chartY2 +
-        chartH2 -
-        ((Math.log10(Math.max(0.5, criticalLux)) - Math.log10(0.5)) / (Math.log10(50000) - Math.log10(0.5))) * chartH2;
-    if (criticalLux > 0 && thrY2 >= chartY2 && thrY2 <= chartY2 + chartH2) {
+    const thrY2 = lcsFrame && criticalLux > 0 ? lcsFrame.py(criticalLux) : NaN;
+    if (Number.isFinite(thrY2) && thrY2 >= chartY2 && thrY2 <= chartY2 + chartH2) {
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 3]);
@@ -606,21 +627,6 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
         ctx.font = '9px sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText(`L_crit=${criticalLux.toFixed(1)}lx`, chartX2 + chartW2 - 4, thrY2 - 2);
-    }
-
-    // 当前时刻点 (引擎 24h 曲线插值)
-    if (tHours >= 0 && tHours <= 24) {
-        const px3 = chartX2 + (tHours / 24) * chartW2;
-        const lvl = Math.max(0.5, lightNow);
-        const py3 =
-            chartY2 + chartH2 - ((Math.log10(lvl) - Math.log10(0.5)) / (Math.log10(50000) - Math.log10(0.5))) * chartH2;
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(px3, py3, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
     }
 
     // --- 逻辑指示 + LED (右下) ---
@@ -663,7 +669,7 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
         `V_B = ${V_B.toFixed(3)} V`,
         `L_crit = ${criticalLux.toFixed(1)} lx`,
         `输出 = ${lampOn ? '灯亮' : '灯灭'}`,
-        `t = ${tHours.toFixed(1)} h`
+        `t = ${hourNow.toFixed(1)} h`
     ];
     vRows.forEach((r, i) => {
         ctx.fillStyle = isDark ? '#e2e8f0' : '#1e293b';

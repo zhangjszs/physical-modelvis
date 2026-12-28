@@ -44,9 +44,16 @@ export const cavendishScene: SceneConfig = {
             label: '悬丝扭转常数 k',
             unit: 'N·m/rad',
             value: 1e-4,
-            min: 1e-10,
-            max: 1e-2,
-            step: 0,
+            // 下限定在 1e-6: k 更小时 θ = G·m₁m₂L/(k·r²) 会达到数百 rad,
+            // 远超扭秤的小角近似 (也远超光杠杆的 π/4 几何上限), 属于无物理意义的输入。
+            // 上限 1e-3: 再大时 θ < 1e-5 rad, 光点位移已不可见。
+            min: 1e-6,
+            max: 1e-3,
+            // 旧版 step=0 让原生 range 退化为整数步进, 把 1e-4 夹到 min (1e-10),
+            // 滑块拖不动。这里给 step 一个能落在默认值网格上的真实步长 (1e-7),
+            // DOM 的 min/max/value 与 Scene Schema 完全一致 (不经对数坐标改写),
+            // 拖动 1 格 = 1e-7, 默认值位于行程 10% 处, 可正常调节。
+            step: 1e-7,
             default: 1e-4,
             description: '悬丝的扭转常数 (torsion wire stiffness)'
         },

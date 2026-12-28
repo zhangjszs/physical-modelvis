@@ -1,0 +1,2146 @@
+From 053a6a929e8604d4cccab8bd17e034c7f28a87b8 Mon Sep 17 00:00:00 2001
+From: Kerwin zhang <122247373+zhangjszs@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 22:24:56 +0800
+Subject: [PATCH] =?UTF-8?q?fix(physics):=20=E4=BF=AE=E5=A4=8D=E5=AE=A1?=
+ =?UTF-8?q?=E8=AE=A1=E7=A1=AE=E8=AE=A4=E7=9A=84=E7=89=A9=E7=90=86=E4=B8=8E?=
+ =?UTF-8?q?=E6=95=B0=E6=8D=AE=E7=9C=9F=E6=BA=90=E7=BC=BA=E9=99=B7=20(WP02)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+WP01 全量浏览器审计确认的 6 项严重问题, 每条先复现再修:
+
+- 力的合成: 伪轨迹时间轴锚定指定夹角 θ₀ 并折返扫过 0°~180°, 首帧即用户
+  设定的平行四边形 (θ=90° → F=5.000 N); F-θ 曲线改为按 0°→180° 独立采样;
+  2D 公式/HUD/信息条与 3D 标牌统一读引擎当前扫描角, 消除同帧并列
+  cos90° 与 F=7.000 N 的矛盾。
+- 图表刻度: 新增 miniChartDomain/miniChartX/miniChartY, 对数轴在对数空间
+  留余量并保证 yMin>0 (旧实现先按线性加 12% 余量导致 logY 静默退化),
+  纵轴按整十进位补刻度; 叠加线复用同一坐标域。修好热敏/光敏负电阻刻度
+  与光控开关阈值线错位 28.8 px。
+- 小灯泡伏安特性: 量程改取数据上限 (旧取短路电流 E/r), 补两轴数值刻度与
+  网格, 负载线按图框裁剪, 工作点改分段线性求根 (11.08 V / 0.915 A)。
+- 声音波形: 行波快照按 PX_PER_METER=40 换算 px↔m (旧把 v=340 m/s 当 px/s,
+  每像素恰好跨一个周期 → 恒为直线); 横轴明示演示比例。振幅 0.5 → 40.5 px。
+- 卡文迪什: SceneParameter 增 scale='log', NumberField 支持对数滑块;
+  k 的 step=0 不再让原生 range 退化为整数步进并夹到 min。
+- 时间轴口径写入数据面: PlaybackPlan 增 axisKind/axisNote, 播放条显式
+  标注「物理时间轴」/「教学演示时间」, 区分卫星轨道 7200 s 与水波/全息
+  演示轴, 不篡改物理量。
+
+回归: 新增 theory-domains (8 领域 18 用例)、mini-chart-log-axis、
+physics-data-truth、scene-parameter-contract (123 场景), 扩充
+force-composition 与 playback-plan 用例。core 1294 / viz 2266 全绿, precheck 通过。
+---
+ README.md                                     |   8 +-
+ docs/plan.md                                  |   2 +-
+ docs/rendering-physics-audit.md               |  13 +
+ physics-core/src/models/force-composition.ts  |  61 +-
+ .../tests/unit/force-composition.test.ts      |  49 ++
+ .../tests/unit/theory-domains.test.ts         | 653 ++++++++++++++++++
+ .../src/components/common/NumberField.tsx     |  34 +-
+ .../components/controls/ParameterPanel.tsx    |   1 +
+ .../components/controls/PlaybackControls.tsx  |   5 +
+ visualization/src/rendering/chapter3Scenes.ts |  18 +-
+ .../src/rendering/electricCircuitScenes.ts    | 106 ++-
+ visualization/src/rendering/renderingUtils.ts | 157 ++++-
+ .../src/rendering/sensorApplicationScenes.ts  |  11 +-
+ .../src/rendering/sensorElementScenes.ts      |  12 +-
+ visualization/src/rendering/waveOptScenes.ts  |  21 +-
+ .../src/scenes/scenes/mechanics/cavendish.ts  |   7 +-
+ .../scenes/mechanics/force-composition.ts     |   4 +-
+ visualization/src/scientific/playbackPlan.ts  |  44 +-
+ visualization/src/types/visualization.ts      |   6 +
+ .../rendering/mini-chart-log-axis.test.ts     | 105 +++
+ .../rendering/physics-data-truth.test.ts      | 182 +++++
+ .../tests/unit/playback-plan.test.ts          |  38 +
+ .../unit/scene-parameter-contract.test.ts     |  70 ++
+ 23 files changed, 1503 insertions(+), 104 deletions(-)
+
+diff --git a/README.md b/README.md
+index 9bdd128..faf09b8 100644
+--- a/README.md
++++ b/README.md
+@@ -15,7 +15,7 @@
+ | **教材实验覆盖** | **176 个实验** | 覆盖人教版高中物理全套 6 册教材 / 27 章教学体系 |
+ | **可视化场景** | **123 个场景** | 覆盖力学、电磁学、热学、光学、近代物理五大板块 |
+ | **物理仿真模型** | **113 个模型** | 自研核心库，解析解为主，电磁复合场采用 Boris 数值积分 |
+-| **自动化测试** | **全量通过** | core 1271 / viz 2246 / 总计 3517 <!-- test-count --> |
++| **自动化测试** | **全量通过** | core 1294 / viz 2266 / 总计 3560 <!-- test-count --> |
+ | **首屏加载体积** | **≤ 70 kB gzip** | 生产入口 chunks 深度精简，路由与 3D 实验器材按需懒加载 |
+ 
+ ---
+@@ -205,9 +205,9 @@ npm run server:dev
+ <!-- test-count -->
+ 
+ ```
+-physics-core:   1271 tests passed (130 files)
+-visualization:  2246 tests passed (123 files)
+-Total:          3517 tests passed
++physics-core:   1294 tests passed (131 files)
++visualization:  2266 tests passed (126 files)
++Total:          3560 tests passed
+ ```
+ 
+ ### CI 与部署
+diff --git a/docs/plan.md b/docs/plan.md
+index a525fda..358770f 100644
+--- a/docs/plan.md
++++ b/docs/plan.md
+@@ -17,7 +17,7 @@
+   - `b0bd171` 清理失效/一次性脚本(verify-3d-coverage.mjs 因 SCENES 重构失效、fix-scene-names/split-scenes/rewrite-time-series 等迁移工具、.scratch 草稿)
+   - README 补测试数行(core 923 / viz 1159 / 2082)
+   - **audit 遗留低优先级清理完成**(liquid-crystal 透射率曲线迁引擎 x_t Tarasov + capillary 常量 ρ_汞 13534/θ 汞+石蜡 150° 对齐引擎,契约测试 21→23)
+-- 测试数: core 1271 (130 files) + viz 2246 (123 files) = 3517 (2026-12-28 实测) <!-- test-count -->
++- 测试数: core 1294 (131 files) + viz 2266 (126 files) = 3560 (2026-12-28 实测) <!-- test-count -->
+ - `WorkbenchScene 拆分` — ProjectileScene(430 行) 拆为 components/workbench/ 组件族 (WorkbenchScene/SceneStage/InspectorPanel/DataDrawer/TextbookDirectory + useSceneRig/useCompareSimulations/useSceneSimulation)；CompareEntry 支持失败变体显式报错 (result 可空 + error)；tests/workbench/ 新增 16 例
+ - `课堂教学脚本系统 (Classroom Scripts)` — 扩充至 **24 个高中高频核心实验** 的 5 阶段结构化教学全流程（目标 → 启发演示 → 变量对比 → 预测提问与错因剖析 → 结论与公式）+ `ClassroomScriptPanel` 组件 + 7 例契约测试全绿通过
+ - `教材目录精讲高亮与置顶` — 在 `TextbookDirectory` 中加入 **“🌟 高中核心精讲 (24 节)”** 置顶推荐组与 `[精讲]` 勋章 Badge，极大提升老师备课选课效率
+diff --git a/docs/rendering-physics-audit.md b/docs/rendering-physics-audit.md
+index 288bf2f..0ac3e3d 100644
+--- a/docs/rendering-physics-audit.md
++++ b/docs/rendering-physics-audit.md
+@@ -707,3 +707,16 @@ grep -oE "scene\('[a-z0-9-]+'\)" visualization/tests/accuracy/single-source-cont
+ 水波衍射、全息、自感、扩散、布朗、油膜、表面张力、液晶、电功热、热传递、热力学方向性、电子衍射已通过实际窄屏截图确认长标牌投影过小或越界。
+ 独立读数区只读取对应 rig 现有 Sprite 的 userData.text，隐藏重复的 3D 标牌，不改变数据单位、数值或引擎逻辑。
+ 旧有单摆/抛体专用浮层与非目标场景不受影响。
++
++## WP02 物理正确性与数据真源 (2026-12-28)
++
++以 WP01 全量浏览器审计 (`audit-wp01`) 为输入复核并修复 6 处「画面数值与引擎不一致」的严重项，同时把刻度域与时间轴口径收敛为可复用契约。
++
++- **力的合成 `force-composition`**：引擎伪轨迹固定从 0° 起扫，默认帧画共线分力 (7 N)，HUD/公式却按参数 θ₀=90° 标注，同帧并列 `cos90°` 与 `F=7.000 N`。改为伪轨迹时间轴锚定 θ₀ 并折返扫过 0°~180°；F-θ 曲线按 0°→180° 独立采样；2D 公式/HUD/信息条一律读引擎当前扫描角。回归：`physics-core/tests/unit/force-composition.test.ts`（首帧=θ₀、逐点余弦定理、折返闭合）。
++- **热敏电阻 `thermistor` / 光敏电阻 `photoresistor`**：`drawMiniChart` 先按线性量程加 12% 余量使 yMin<0，`logY` 判定失败后**静默退化**为线性轴，出现负电阻刻度。新增 `miniChartDomain`：对数轴在对数空间留余量并保证 yMin>0；纵轴按整十进位补刻度。回归：`visualization/tests/rendering/mini-chart-log-axis.test.ts`。
++- **光控开关 `light-control-switch`**：曲线用（退化后的）线性域绘制，临界照度虚线另按 log 域单独换算，两坐标系错开约 28.8 px。叠加线复用 `miniChartDomain`/`miniChartY`，与曲线共用同一份域。回归：`visualization/tests/rendering/physics-data-truth.test.ts`。
++- **小灯泡伏安特性 `bulb-vi`**：纵轴量程取短路电流 E/r=12 A，而曲线峰值 <1 A，曲线被压在图底约 8% 高；两轴无数值刻度。量程改取数据上限；补网格与两轴数值刻度；负载线按图框裁剪；工作点改分段线性求根并画投影线。
++- **声音波形 `sound-waveform`**：行波快照用 `vPx = ω/k = v` (m/s) 当 px/s，每像素恰好跨一个周期，波形被采样成恒定相位恒为直线。引入 `PX_PER_METER = 40` 与 λ 标注同口径；横轴明示「距离 x（演示比例 1 m = 40 px）」。实测振幅由 0.5 px 恢复到 40.5 px。
++- **卡文迪什扭秤测 G `cavendish`**：参数 `step: 0` 使原生 range 退化为整数步进并把默认 1e-4 夹到 min=1e-10，滑块拖不动。`SceneParameter` 增 `scale: 'log'`，`NumberField` 支持对数滑块；k 改为对数刻度。回归：`visualization/tests/unit/scene-parameter-contract.test.ts`（全 123 场景 step 合法、量程与默认值合规）。
++
++时间轴口径同时写入数据面：`PlaybackPlan` 增 `axisKind`（physical / demonstration / none）与 `axisNote`，播放条显式标注「物理时间轴 · 引擎求解时长」或「教学演示时间 · 非物理时刻」，明确水波/全息等演示轴与卫星轨道 7200 s 物理轴的区别，不改动任何物理量。
+diff --git a/physics-core/src/models/force-composition.ts b/physics-core/src/models/force-composition.ts
+index 40d457d..1d49f12 100644
+--- a/physics-core/src/models/force-composition.ts
++++ b/physics-core/src/models/force-composition.ts
+@@ -54,16 +54,24 @@ export class ForceCompositionModel extends PhysicsModelBase {
+         const FangleRad = Math.atan2(Fvec.y, Fvec.x);
+         const FangleDeg = (FangleRad * 180) / Math.PI;
+ 
+-        // ===== 生成"伪轨迹"：扫过夹角 0°→180°，展示合力随夹角的变化 =====
+-        // 当前夹角对应的时间标记为 t = angleDeg / 180 * duration
++        // ===== 生成"伪轨迹"：夹角扫描轴 =====
++        // 时间轴 t=0 **锚定用户指定夹角** θ₀, 之后匀速扫过 0°→180° 全量程并折返:
++        //   θ(t) = fold(θ₀ + 360°·t/T),  fold(a) = a≤180° ? a : 360°−a
++        // 旧实现固定从 0° 起扫, 于是默认帧画出共线分力 (F=F1+F2), 而 HUD/公式仍按
++        // 指定夹角 θ₀ 标注, 同一帧出现 cos90° 与 F=7.000N 的并列矛盾。锚定后
++        // 首帧即用户设定的平行四边形, 扫描过程与末帧都连续。
+         const duration = problem.timeConfig.duration;
+         const sampleCount = problem.timeConfig.sampleCount ?? 360;
++        const foldAngle = (deg: number): number => {
++            const wrapped = ((deg % 360) + 360) % 360;
++            return wrapped <= 180 ? wrapped : 360 - wrapped;
++        };
+         const trajectory: TrajectoryPoint[] = [];
+ 
+         for (let i = 0; i <= sampleCount; i++) {
+             const t = (i / sampleCount) * duration;
+-            const sweepAngleRad = (i / sampleCount) * Math.PI; // 0 → π
+-            const sweepAngleDeg = (i / sampleCount) * 180;
++            const sweepAngleDeg = foldAngle(angleDeg + (360 * i) / sampleCount);
++            const sweepAngleRad = (sweepAngleDeg * Math.PI) / 180;
+ 
+             const v1 = { x: F1 * Math.cos(f1AngleRad), y: F1 * Math.sin(f1AngleRad) };
+             const v2 = {
+@@ -83,37 +91,56 @@ export class ForceCompositionModel extends PhysicsModelBase {
+             });
+         }
+ 
++        /** 扫描轴上首次出现目标夹角的时刻(秒), 供关键帧定位 */
++        const firstTimeForAngle = (targetDeg: number): number => {
++            const forward = (((targetDeg - angleDeg) % 360) + 360) % 360;
++            const backward = (((360 - targetDeg - angleDeg) % 360) + 360) % 360;
++            return (Math.min(forward, backward) / 360) * duration;
++        };
++
+         // ===== 关键帧：特征夹角对应的合力 =====
+         const keyframes: Keyframe[] = [
+-            this.makeKeyframe('θ = 0° (同向)', 0, F1 + F2, 0, F1, F2, 0),
+-            this.makeKeyframe(
+-                `θ = ${angleDeg.toFixed(1)}° (当前)`,
+-                (angleDeg / 180) * duration,
+-                Fmag,
+-                FangleDeg,
+-                F1,
+-                F2,
+-                angleDeg
+-            ),
++            this.makeKeyframe('θ = 0° (同向)', firstTimeForAngle(0), F1 + F2, 0, F1, F2, 0),
++            this.makeKeyframe(`θ = ${angleDeg.toFixed(1)}° (当前)`, 0, Fmag, FangleDeg, F1, F2, angleDeg),
+             this.makeKeyframe(
+                 'θ = 90° (垂直)',
+-                (90 / 180) * duration,
++                firstTimeForAngle(90),
+                 Math.sqrt(F1 * F1 + F2 * F2),
+                 (Math.atan2(F2, F1) * 180) / Math.PI,
+                 F1,
+                 F2,
+                 90
+             ),
+-            this.makeKeyframe('θ = 180° (反向)', duration, Math.abs(F1 - F2), F1 >= F2 ? 0 : 180, F1, F2, 180)
++            this.makeKeyframe(
++                'θ = 180° (反向)',
++                firstTimeForAngle(180),
++                Math.abs(F1 - F2),
++                F1 >= F2 ? 0 : 180,
++                F1,
++                F2,
++                180
++            )
+         ];
+ 
+         // ===== 图表：F-θ 曲线 (合力随夹角的变化) =====
++        // 曲线描述物理关系, 与动画扫描方向无关: 始终按 θ=0°→180° 单调采样。
++        const fThetaPoints: ChartSeries['points'] = [];
++        for (let i = 0; i <= sampleCount; i++) {
++            const deg = (i / sampleCount) * 180;
++            const rad = (deg * Math.PI) / 180;
++            const v1 = { x: F1 * Math.cos(f1AngleRad), y: F1 * Math.sin(f1AngleRad) };
++            const v2 = {
++                x: F2 * Math.cos(f1AngleRad + rad),
++                y: F2 * Math.sin(f1AngleRad + rad)
++            };
++            fThetaPoints.push({ x: deg, y: Vec2.magnitude(Vec2.add(v1, v2)) });
++        }
+         const F_theta: ChartSeries = {
+             xLabel: '夹角 θ',
+             yLabel: '合力大小 F',
+             xUnit: '°',
+             yUnit: 'N',
+-            points: trajectory.map(p => ({ x: p.velocity.x, y: p.kineticEnergy! }))
++            points: fThetaPoints
+         };
+ 
+         // ===== 受力分析图 =====
+diff --git a/physics-core/tests/unit/force-composition.test.ts b/physics-core/tests/unit/force-composition.test.ts
+index 35b2f7a..e53fde5 100644
+--- a/physics-core/tests/unit/force-composition.test.ts
++++ b/physics-core/tests/unit/force-composition.test.ts
+@@ -93,4 +93,53 @@ describe('ForceCompositionModel', () => {
+         const phi = r.diagnostics.maxValues.currentAngle;
+         expect(phi).toBeCloseTo(45, 1);
+     });
++
++    describe('扫描轴首帧必须锚定用户指定夹角 (WP02 回归)', () => {
++        it('t=0 的扫描角 = θ₀, 合力 = 余弦定理值 (不再是共线 7 N)', () => {
++            const r = model.solve(makeProblem({ f1: 3, f2: 4, angleDeg: 90 }));
++            const first = r.trajectories[0]![0]!;
++            expect(first.t).toBe(0);
++            expect(first.velocity.x).toBeCloseTo(90, 6);
++            expect(first.velocity.y).toBeCloseTo(5, 6);
++            // 合力矢量 = F1(+x) + F2(转 90°)
++            expect(first.position.x).toBeCloseTo(3, 6);
++            expect(first.position.y).toBeCloseTo(4, 6);
++        });
++
++        it('参数 θ₀ 变化真正改变首帧画面 (30°/90°/150°)', () => {
++            for (const angleDeg of [30, 90, 150]) {
++                const r = model.solve(makeProblem({ f1: 3, f2: 4, angleDeg }));
++                const first = r.trajectories[0]![0]!;
++                const rad = (angleDeg * Math.PI) / 180;
++                const expected = Math.sqrt(9 + 16 + 2 * 3 * 4 * Math.cos(rad));
++                expect(first.velocity.x).toBeCloseTo(angleDeg, 6);
++                expect(first.velocity.y).toBeCloseTo(expected, 6);
++            }
++        });
++
++        it('每个轨迹样本都满足余弦定理 (引擎内部自洽)', () => {
++            const r = model.solve(makeProblem({ f1: 5, f2: 2, angleDeg: 70 }));
++            for (const p of r.trajectories[0]!) {
++                const rad = (p.velocity.x * Math.PI) / 180;
++                const expected = Math.sqrt(25 + 4 + 2 * 5 * 2 * Math.cos(rad));
++                expect(p.velocity.y).toBeCloseTo(expected, 6);
++                expect(Math.hypot(p.position.x, p.position.y)).toBeCloseTo(expected, 6);
++            }
++        });
++
++        it('扫描折返: 首末帧同角, 全程覆盖 0°~180°', () => {
++            const r = model.solve(makeProblem({ angleDeg: 90 }));
++            const traj = r.trajectories[0]!;
++            expect(traj.at(-1)!.velocity.x).toBeCloseTo(90, 6);
++            const angles = traj.map(p => p.velocity.x);
++            expect(Math.min(...angles)).toBeLessThan(0.5);
++            expect(Math.max(...angles)).toBeGreaterThan(179.5);
++        });
++
++        it('F-θ 曲线与动画扫描方向解耦, 始终按 0°→180° 单调采样', () => {
++            const r = model.solve(makeProblem({ f1: 3, f2: 4, angleDeg: 120 }));
++            const xs = r.charts.F_theta!.points.map(p => p.x);
++            for (let i = 1; i < xs.length; i++) expect(xs[i]!).toBeGreaterThan(xs[i - 1]!);
++        });
++    });
+ });
+diff --git a/physics-core/tests/unit/theory-domains.test.ts b/physics-core/tests/unit/theory-domains.test.ts
+new file mode 100644
+index 0000000..52e45b3
+--- /dev/null
++++ b/physics-core/tests/unit/theory-domains.test.ts
+@@ -0,0 +1,653 @@
++/**
++ * 八大物理领域「理论预期」测试 (WP02 物理正确性与数据真源统一)
++ *
++ * 约定:
++ *   1. 每条期望值都在测试内用**独立的教材公式表达式**重新算一遍, 不复制模型实现,
++ *      也不硬编码模型输出;
++ *   2. 物理常量一律从 `units/constants.ts` 的 PHYSICS_CONSTANTS 取 (单一真源);
++ *   3. 对比用 `toBeCloseTo`, 或显式写相对误差上限, 并在注释中说明误差来源与量级。
++ *
++ * 覆盖领域与模型:
++ *   1 牛顿力学/运动学   projectile
++ *   2 能量与动量守恒      collision-elastic / spring-oscillator
++ *   3 电场磁场洛伦兹力    uniform-magnetic-field / em-combined-field (速度选择器)
++ *   4 电路与电磁感应      circuit / capacitor-charge / em-induction
++ *   5 波动干涉衍射        single-slit / interference / mechanical-wave
++ *   6 几何光学            refraction
++ *   7 热力学              gas-law
++ *   8 原子物理            bohr-model / photoelectric
++ */
++
++import { describe, it, expect } from 'vitest';
++import { ProjectileModel } from '../../src/models/projectile.js';
++import { CollisionModel } from '../../src/models/collision.js';
++import { SpringOscillatorModel } from '../../src/models/spring-oscillator.js';
++import { UniformMagneticModel } from '../../src/models/uniform-magnetic-field.js';
++import { EMCombinedFieldModel } from '../../src/models/em-combined-field.js';
++import { CircuitModel } from '../../src/models/circuit.js';
++import { CapacitorChargeModel } from '../../src/models/capacitor-charge.js';
++import { EMInductionModel } from '../../src/models/em-induction.js';
++import { SingleSlitModel } from '../../src/models/single-slit.js';
++import { InterferenceModel } from '../../src/models/interference.js';
++import { MechanicalWaveModel } from '../../src/models/mechanical-wave.js';
++import { RefractionModel } from '../../src/models/refraction.js';
++import { GasLawModel } from '../../src/models/gas-law.js';
++import { BohrModel } from '../../src/models/bohr.js';
++import { PhotoelectricModel } from '../../src/models/photoelectric.js';
++import { PHYSICS_CONSTANTS } from '../../src/units/constants.js';
++import type { PhysicsProblem } from '../../src/types/problem.js';
++
++const G = PHYSICS_CONSTANTS.g.value; // 教材口径 9.8 m/s²
++const E_CHARGE = PHYSICS_CONSTANTS.e.value; // 基本电荷
++const ELECTRON_MASS = PHYSICS_CONSTANTS.electronMass.value;
++const H_PLANCK = PHYSICS_CONSTANTS.h.value;
++const C_LIGHT = PHYSICS_CONSTANTS.c.value;
++const R_GAS = PHYSICS_CONSTANTS.R.value;
++const EPSILON0 = PHYSICS_CONSTANTS.epsilon0.value;
++const DEG = Math.PI / 180;
++
++// ============================================================================
++// 领域 1 · 牛顿力学与运动学
++// ============================================================================
++describe('领域 1 · 牛顿力学与运动学', () => {
++    const model = new ProjectileModel();
++
++    function makeProblem(
++        v0x: number,
++        v0y: number,
++        h0: number,
++        g: number,
++        duration: number,
++        sampleCount = 400
++    ): PhysicsProblem {
++        return {
++            id: 'theory-projectile',
++            model: 'projectile',
++            bodies: [
++                { id: 'ball', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: h0 }, velocity: { x: v0x, y: v0y } }
++            ],
++            environment: { gravity: { enabled: true, value: g }, ground: { enabled: true, y: 0 } },
++            timeConfig: { duration, sampleCount }
++        };
++    }
++
++    it('斜抛: 射程 R = v₀²·sin(2θ)/g, 最高点 H = v₀²·sin²θ/(2g)', () => {
++        // 教材结论: 抛体运动水平方向匀速、竖直方向匀变速, 消去 t 得
++        //   R = v₀²·sin(2θ)/g (落回同一高度), H = v₀²·sin²θ/(2g)
++        const v0 = 20;
++        const thetaDeg = 30;
++        const theta = thetaDeg * DEG;
++        const expectedRange = (v0 * v0 * Math.sin(2 * theta)) / G;
++        const expectedApex = (v0 * v0 * Math.sin(theta) ** 2) / (2 * G);
++
++        const r = model.solve(makeProblem(v0 * Math.cos(theta), v0 * Math.sin(theta), 0, G, 4));
++        // 纯解析解, 误差只来自浮点, 取 1e-12 的绝对比较
++        expect(r.diagnostics.maxValues.range).toBeCloseTo(expectedRange, 12);
++        expect(r.diagnostics.maxValues.apexHeight).toBeCloseTo(expectedApex, 12);
++        // 两个方向独立: 水平位移 = v₀x·t飞行
++        expect(r.diagnostics.maxValues.range).toBeCloseTo(
++            v0 * Math.cos(theta) * r.diagnostics.maxValues.flightTime,
++            12
++        );
++    });
++
++    it('自由落体: 落地时间 t = √(2h/g)', () => {
++        // 教材结论: 初速度为零的自由落体 h = ½gt² ⇒ t = √(2h/g)
++        const h0 = 20;
++        const expectedTime = Math.sqrt((2 * h0) / G);
++        const r = model.solve(makeProblem(0, 0, h0, G, 3, 300));
++
++        expect(r.diagnostics.maxValues.flightTime).toBeCloseTo(expectedTime, 12);
++        // 落地瞬间位移满足 h = ½gt², 即末点 y≈0, 水平位移恒为 0
++        const last = r.trajectories[0]![r.trajectories[0]!.length - 1]!;
++        expect(Math.abs(last.position.y)).toBeLessThan(1e-9);
++        expect(last.position.x).toBeCloseTo(0, 12);
++    });
++});
++
++// ============================================================================
++// 领域 2 · 能量与动量守恒
++// ============================================================================
++describe('领域 2 · 能量与动量守恒', () => {
++    const collision = new CollisionModel();
++    const spring = new SpringOscillatorModel();
++
++    it('完全弹性碰撞: 动量守恒 + 动能守恒 (一维两体解析解)', () => {
++        // 教材结论:
++        //   动量守恒 m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'
++        //   弹性碰撞动能守恒 ⇒ v₁' = ((m₁−m₂)v₁ + 2m₂v₂)/(m₁+m₂)
++        const m1 = 2;
++        const m2 = 5;
++        const v1 = 6;
++        const v2 = -2;
++        const expectedV1 = ((m1 - m2) * v1 + 2 * m2 * v2) / (m1 + m2);
++        const expectedV2 = ((m2 - m1) * v2 + 2 * m1 * v1) / (m1 + m2);
++
++        const r = collision.solve({
++            id: 'theory-collision',
++            model: 'collision-elastic',
++            bodies: [
++                { id: 'b1', mass: { value: m1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: v1, y: 0 } },
++                { id: 'b2', mass: { value: m2, unit: 'kg' }, position: { x: 10, y: 0 }, velocity: { x: v2, y: 0 } }
++            ],
++            timeConfig: { duration: 2, sampleCount: 1000 }
++        });
++        const traj1 = r.trajectories[0]!;
++        const traj2 = r.trajectories[1]!;
++        const f1 = traj1[traj1.length - 1]!;
++        const f2 = traj2[traj2.length - 1]!;
++
++        // 碰后速度与解析解一致
++        expect(f1.velocity.x).toBeCloseTo(expectedV1, 12);
++        expect(f2.velocity.x).toBeCloseTo(expectedV2, 12);
++
++        // 动量守恒: 用轨迹端点速度独立重算, 与初始动量对比
++        const pInitial = m1 * v1 + m2 * v2;
++        const pFinal = m1 * f1.velocity.x + m2 * f2.velocity.x;
++        expect(Math.abs(pFinal - pInitial) / Math.abs(pInitial)).toBeLessThan(1e-12);
++
++        // 动能守恒: Σ½mv² 前后相等 (弹性碰撞 e=1)
++        const keInitial = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;
++        const keFinal = 0.5 * m1 * f1.velocity.x ** 2 + 0.5 * m2 * f2.velocity.x ** 2;
++        expect(Math.abs(keFinal - keInitial) / keInitial).toBeLessThan(1e-12);
++    });
++
++    it('弹簧振子: 周期 T = 2π√(m/k) (由首过平衡位置时刻 = T/4 反推)', () => {
++        // 教材结论: 简谐运动 x(t)=Acos(ωt), ω=√(k/m), 周期 T=2π√(m/k);
++        // 从最大位移释放时, 首次回到平衡位置恰为 T/4
++        const k = 100;
++        const m = 4;
++        const L0 = 1;
++        const x0 = 0.1;
++        const omega = Math.sqrt(k / m);
++        const T = (2 * Math.PI) / omega;
++
++        const r = spring.solve({
++            id: 'theory-spring',
++            model: 'spring-oscillator',
++            bodies: [
++                {
++                    id: 'block',
++                    mass: { value: m, unit: 'kg' },
++                    position: { x: L0 + x0, y: 0 },
++                    velocity: { x: 0, y: 0 }
++                }
++            ],
++            constraints: { spring: { springConstant: k, naturalLength: L0, anchorPoint: { x: 0, y: 0 } } },
++            timeConfig: { duration: 2 * T, sampleCount: 4000 }
++        });
++        const traj = r.trajectories[0]!;
++
++        // 线性插值求首次位移由正变负的时刻 (即 x=0 的过零点)
++        let crossing = NaN;
++        for (let i = 1; i < traj.length; i++) {
++            const dPrev = traj[i - 1]!.position.x - L0;
++            const dCur = traj[i]!.position.x - L0;
++            if (dPrev > 0 && dCur <= 0) {
++                crossing = traj[i - 1]!.t + (dPrev / (dPrev - dCur)) * (traj[i]!.t - traj[i - 1]!.t);
++                break;
++            }
++        }
++        expect(Number.isNaN(crossing)).toBe(false);
++        // 采样 dt=T/2000, 线性插值截断误差 ~dt² 量级, 相对误差上限取 1e-3
++        expect(Math.abs(crossing - T / 4) / (T / 4)).toBeLessThan(1e-3);
++
++        // 无阻尼简谐运动机械能守恒: E=½kA² 应恒定
++        const energy = r.diagnostics.conservedQuantities.find(q => q.name === '机械能');
++        expect(energy).toBeDefined();
++        expect(energy!.initialValue).toBeCloseTo(0.5 * k * x0 * x0, 9);
++        expect(energy!.maxDeviation / energy!.initialValue).toBeLessThan(1e-9);
++    });
++});
++
++// ============================================================================
++// 领域 3 · 电场 / 磁场 / 洛伦兹力
++// ============================================================================
++describe('领域 3 · 电场 / 磁场 / 洛伦兹力', () => {
++    const uniformMagnetic = new UniformMagneticModel();
++    const combined = new EMCombinedFieldModel();
++
++    it('匀强磁场: 回旋半径 r = mv/(qB), 周期 T = 2πm/(qB)', () => {
++        // 教材结论: 洛伦兹力提供向心力 qvB = mv²/r ⇒ r = mv/(qB);
++        // 周期 T = 2πr/v = 2πm/(qB) 与速率无关
++        const q = E_CHARGE;
++        const m = ELECTRON_MASS;
++        const B = 0.02;
++        const v = 2e6;
++        const expectedR = (m * v) / (q * B);
++        const expectedT = (2 * Math.PI * m) / (q * B);
++
++        const r = uniformMagnetic.solve({
++            id: 'theory-cyclotron',
++            model: 'uniform-magnetic-field',
++            bodies: [
++                {
++                    id: 'electron',
++                    mass: { value: m, unit: 'kg' },
++                    charge: { value: q, unit: 'C' },
++                    position: { x: 0, y: 0 },
++                    velocity: { x: v, y: 0 }
++                }
++            ],
++            environment: { magneticField: { enabled: true, fieldStrength: B, unit: 'T' } },
++            constraints: {},
++            timeConfig: { duration: expectedT, sampleCount: 2000 }
++        });
++
++        expect(r.diagnostics.maxValues.cyclotronRadius).toBeCloseTo(expectedR, 12);
++        expect(r.diagnostics.maxValues.cyclotronPeriod).toBeCloseTo(expectedT, 12);
++
++        // 几何自洽: 圆周过入射点, 离原点最远距离 = 直径 2r (t=T/2 处),
++        // 解析采样只受浮点误差影响, 相对误差 ≤1e-9
++        const maxDist = Math.max(...r.trajectories[0]!.map(p => Math.hypot(p.position.x, p.position.y)));
++        expect(Math.abs(maxDist - 2 * expectedR) / (2 * expectedR)).toBeLessThan(1e-9);
++    });
++
++    it('速度选择器: 只有 v = E/B 的粒子做直线运动', () => {
++        // 教材结论: 电场力与洛伦兹力反向, qE = qvB ⇒ 直线通过条件 v = E/B
++        const q = E_CHARGE;
++        const m = ELECTRON_MASS;
++        const Bz = 1e-3;
++        const Ey = 100;
++        const vSelector = Ey / Bz;
++        const duration = 1e-6;
++
++        const base: PhysicsProblem = {
++            id: 'theory-selector',
++            model: 'em-combined-field',
++            bodies: [
++                {
++                    id: 'particle',
++                    mass: { value: m, unit: 'kg' },
++                    charge: { value: q, unit: 'C' },
++                    position: { x: 0, y: 0 },
++                    velocity: { x: vSelector, y: 0 }
++                }
++            ],
++            environment: {
++                electricField: { enabled: true, fieldVector: { x: 0, y: Ey } },
++                magneticField: { enabled: true, fieldStrength: Bz }
++            },
++            timeConfig: { duration, sampleCount: 100 }
++        };
++
++        const straight = combined.solve(base);
++        // v=E/B: 全程 y 不偏转 (解析路径, 数值上应为精确 0)
++        for (const p of straight.trajectories[0]!) expect(Math.abs(p.position.y)).toBeLessThan(1e-12);
++        const lastStraight = straight.trajectories[0]!.at(-1)!;
++        expect(lastStraight.position.x).toBeCloseTo(vSelector * duration, 12);
++
++        // v₀ = E/B/2: 漂移系中做半径 r' = m(v_E − v₀)/(qB) 的圆周运动,
++        // y 方向振幅 = 2r' (漂移沿 x, 不叠加到 y)
++        const halfV = vSelector / 2;
++        const rRel = (m * (vSelector - halfV)) / (q * Bz);
++        const deflected = combined.solve({
++            ...base,
++            bodies: [{ ...base.bodies[0]!, velocity: { x: halfV, y: 0 } }]
++        });
++        const maxAbsY = Math.max(...deflected.trajectories[0]!.map(p => Math.abs(p.position.y)));
++        // 采样离散使峰值可能略欠, 允许 5% 相对误差
++        expect(Math.abs(maxAbsY - 2 * rRel) / (2 * rRel)).toBeLessThan(0.05);
++    });
++});
++
++// ============================================================================
++// 领域 4 · 电路与电磁感应
++// ============================================================================
++describe('领域 4 · 电路与电磁感应', () => {
++    const circuit = new CircuitModel();
++    const capacitor = new CapacitorChargeModel();
++    const induction = new EMInductionModel();
++
++    it('闭合电路欧姆定律: I = E/(R+r), 端电压 U = E − Ir', () => {
++        // 教材结论: 闭合回路 I = E/(R+r); 端电压 U = IR = E − Ir
++        const emf = 6;
++        const r = 0.5;
++        const R = 2.5;
++        const expectedI = emf / (R + r);
++        const expectedU = emf - expectedI * r;
++
++        const result = circuit.solve({
++            id: 'theory-circuit',
++            model: 'circuit',
++            bodies: [
++                { id: 'wire', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }
++            ],
++            constraints: {
++                circuit: { emf, internalResistance: r, resistors: [{ resistance: R, connection: 'series' }] }
++            },
++            environment: {},
++            timeConfig: { duration: 1, sampleCount: 10 }
++        });
++
++        expect(result.diagnostics.maxValues.current).toBeCloseTo(expectedI, 12);
++        expect(result.diagnostics.maxValues.terminalVoltage).toBeCloseTo(expectedU, 12);
++        // 端电压也可由外电阻在电流上的压降 U=IR 独立核对
++        expect(result.diagnostics.maxValues.terminalVoltage).toBeCloseTo(expectedI * R, 12);
++    });
++
++    it('RC 充电: 时间常数 τ = RC, 且 t=τ 时 U_C = E(1−e⁻¹)', () => {
++        // 教材结论: RC 串联充电 U_C(t) = E(1−e^(−t/τ)), τ = RC
++        const R = 4700;
++        const C = 2.2e-6;
++        const emf = 6;
++        const tau = R * C;
++        const timeSpanTau = 5;
++        const sampleCount = 120;
++
++        const result = capacitor.solve({
++            id: 'theory-rc',
++            model: 'capacitor-charge',
++            bodies: [{ id: 'cap', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }],
++            constraints: {
++                capacitor: { resistance: R, capacitance: C, emf, mode: 'charge', sampleCount, timeSpanTau }
++            },
++            environment: {},
++            timeConfig: { duration: 1, sampleCount: 10 }
++        });
++
++        expect(result.diagnostics.maxValues.tau).toBeCloseTo(tau, 12);
++
++        // 曲线采样步长 dt = 5τ/120 = τ/24, 故第 24 个采样点恰为 t=τ
++        const atTau = result.charts.Uc_t!.points[24]!;
++        expect(atTau.x).toBeCloseTo(tau, 6);
++        // 图表数值保留 6 位小数, 因此绝对误差上限 1e-5
++        expect(atTau.y).toBeCloseTo(emf * (1 - Math.exp(-1)), 5);
++    });
++
++    it('法拉第电磁感应: 交变磁通产生的峰值电动势 ε = N·B·A·ω', () => {
++        // 教材结论: Φ = N·B·A·cos(ωt) ⇒ ε = −dΦ/dt = N·B·A·ω·sin(ωt), 峰值 ε₀ = N·B·A·ω
++        // 模型模拟的是 50 Hz 工频交变磁场, 故 ω = 2πf, f = 50 Hz
++        const N = 200;
++        const B = 0.05;
++        const A = 0.02;
++        const f = 50;
++        const omega = 2 * Math.PI * f;
++        const expectedPeak = N * B * A * omega;
++
++        const result = induction.solve({
++            id: 'theory-faraday',
++            model: 'em-induction',
++            bodies: [
++                { id: 'coil', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }
++            ],
++            constraints: { emInduction: { magneticField: B, area: A, turns: N } },
++            environment: {},
++            timeConfig: { duration: 1, sampleCount: 10 }
++        });
++
++        expect(result.diagnostics.maxValues.emfPeak).toBeCloseTo(expectedPeak, 9);
++        // 角频率自身也应等于 2πf
++        expect(result.diagnostics.maxValues.angularFreq).toBeCloseTo(omega, 9);
++    });
++});
++
++// ============================================================================
++// 领域 5 · 波动与干涉衍射
++// ============================================================================
++describe('领域 5 · 波动与干涉衍射', () => {
++    const singleSlit = new SingleSlitModel();
++    const interference = new InterferenceModel();
++    const mechanicalWave = new MechanicalWaveModel();
++
++    function makeProblem(
++        modelType: string,
++        constraints: Record<string, unknown>,
++        duration = 1,
++        sampleCount = 10
++    ): PhysicsProblem {
++        return {
++            id: `theory-${modelType}`,
++            model: modelType as PhysicsProblem['model'],
++            bodies: [
++                { id: 'light', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }
++            ],
++            constraints: constraints as PhysicsProblem['constraints'],
++            environment: {},
++            timeConfig: { duration, sampleCount }
++        };
++    }
++
++    it('单缝衍射: 第一极小 sinθ₁ = λ/a, 中央明纹宽度 ≈ 2λL/a', () => {
++        // 教材结论: 夫琅禾费单缝衍射暗纹条件 a·sinθ = kλ, 第一极小 k=1 ⇒ sinθ₁ = λ/a;
++        // 中央主极大张角 2θ₁, 屏上宽度 Δx = 2L·tanθ₁ ≈ 2λL/a (小角近似)
++        const aMm = 0.2;
++        const lambdaNm = 632.8;
++        const L = 1.5;
++        const a = aMm * 1e-3;
++        const lambda = lambdaNm * 1e-9;
++
++        const expectedSin = lambda / a;
++        const expectedWidthMm = ((2 * lambda * L) / a) * 1e3;
++
++        const r = singleSlit.solve(
++            makeProblem('single-slit', { singleSlit: { slitWidth: aMm, wavelength: lambdaNm, screenDist: L } })
++        );
++
++        expect(r.diagnostics.maxValues.sinTheta1).toBeCloseTo(expectedSin, 12);
++        // 模型用精确几何 2L·tanθ₁, 与教材小角近似相差 (λ/a)²/2 ≈ 5e-6, 故上限取 1e-4
++        expect(Math.abs(r.diagnostics.maxValues.centralWidthMm - expectedWidthMm) / expectedWidthMm).toBeLessThan(1e-4);
++    });
++
++    it('双缝干涉: 条纹间距 Δx = λL/d', () => {
++        // 教材结论: 双缝干涉相邻明纹间距 Δx = λL/d (λ 波长, L 屏距, d 缝距)
++        const lambdaNm = 589;
++        const dMm = 0.3;
++        const L = 1.2;
++        const expectedMm = ((lambdaNm * 1e-9 * L) / (dMm * 1e-3)) * 1e3; // 2.356 mm
++
++        const r = interference.solve(
++            makeProblem('interference', {
++                interference: { wavelengthNm: lambdaNm, slitSeparationMm: dMm, screenDistanceM: L }
++            })
++        );
++
++        expect(r.diagnostics.maxValues.deltaYmm).toBeCloseTo(expectedMm, 9);
++        // 关键帧中第 1 级明纹相对中央明纹的偏移应等于同一间距
++        const firstOrder = r.keyframes.find(k => k.label.includes('第 1 级明纹'));
++        expect(firstOrder).toBeDefined();
++        expect(firstOrder!.position.x).toBeCloseTo(expectedMm, 9);
++    });
++
++    it('机械波: 波速 v = λf', () => {
++        // 教材结论: 波在介质中传播一个周期前进一个波长 ⇒ v = λ/T = λf
++        const f = 440;
++        const lambda = 0.78;
++        const expected = lambda * f; // 343.2 m/s
++
++        const r = mechanicalWave.solve(
++            makeProblem(
++                'mechanical-wave',
++                { wave: { mode: 'transverse', amplitude: 0.01, frequency: f, wavelength: lambda } },
++                1,
++                200
++            )
++        );
++
++        expect(r.diagnostics.maxValues.waveSpeed).toBeCloseTo(expected, 9);
++        // 频率、波长读数应与输入一致 (v=λf 的两个自变量未被改写)
++        expect(r.diagnostics.maxValues.frequency).toBeCloseTo(f, 9);
++        expect(r.diagnostics.maxValues.wavelength).toBeCloseTo(lambda, 9);
++    });
++});
++
++// ============================================================================
++// 领域 6 · 几何光学
++// ============================================================================
++describe('领域 6 · 几何光学', () => {
++    const model = new RefractionModel();
++
++    function makeProblem(n1: number, n2: number, incidentAngleDeg: number): PhysicsProblem {
++        return {
++            id: 'theory-refraction',
++            model: 'refraction',
++            bodies: [
++                { id: 'light', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }
++            ],
++            constraints: { refraction: { n1, n2, incidentAngleDeg } },
++            environment: {},
++            timeConfig: { duration: 1, sampleCount: 10 }
++        };
++    }
++
++    it('折射定律: n₁sinθ₁ = n₂sinθ₂', () => {
++        // 教材结论 (斯涅尔定律): n₁sinθ₁ = n₂sinθ₂
++        const n1 = 1.0;
++        const n2 = 1.52;
++        const theta1Deg = 40;
++        const theta1 = theta1Deg * DEG;
++        const expectedSin2 = (n1 / n2) * Math.sin(theta1);
++        const expectedTheta2Deg = Math.asin(expectedSin2) / DEG;
++
++        const r = model.solve(makeProblem(n1, n2, theta1Deg));
++
++        expect(r.diagnostics.maxValues.sinTheta2).toBeCloseTo(expectedSin2, 12);
++        expect(r.diagnostics.maxValues.refractionAngleDeg).toBeCloseTo(expectedTheta2Deg, 12);
++        // 等式本身: n₁sinθ₁ 与 n₂sinθ₂ 相等
++        expect(n2 * r.diagnostics.maxValues.sinTheta2).toBeCloseTo(n1 * Math.sin(theta1), 12);
++    });
++
++    it('全反射临界角: sinC = n₂/n₁', () => {
++        // 教材结论: 光由光密介质射向光疏介质, 折射角达 90° 时 sinC = n₂/n₁
++        const n1 = 1.52;
++        const n2 = 1.0;
++        const expectedCritical = Math.asin(n2 / n1) / DEG; // ≈ 41.14°
++
++        const belowCritical = model.solve(makeProblem(n1, n2, 30));
++        expect(belowCritical.diagnostics.maxValues.criticalAngleDeg).toBeCloseTo(expectedCritical, 12);
++        expect(belowCritical.diagnostics.maxValues.totalInternalReflection).toBe(0);
++
++        // 入射角超过临界角 → 全反射
++        const aboveCritical = model.solve(makeProblem(n1, n2, 45));
++        expect(aboveCritical.diagnostics.maxValues.totalInternalReflection).toBe(1);
++    });
++});
++
++// ============================================================================
++// 领域 7 · 热力学与分子运动
++// ============================================================================
++describe('领域 7 · 热力学与分子运动', () => {
++    const model = new GasLawModel();
++
++    const p0 = 120e3; // Pa
++    const V0 = 0.03; // m³
++    const T0 = 300; // K
++    // 理想气体状态方程 pV=nRT 反推物质的量 (独立于模型的曲线计算)
++    const n = (p0 * V0) / (R_GAS * T0);
++
++    function makeProblem(mode: 'isothermal' | 'isobaric' | 'isochoric'): PhysicsProblem {
++        return {
++            id: `theory-gas-${mode}`,
++            model: 'gas-law',
++            bodies: [{ id: 'gas', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }],
++            constraints: {
++                gasLaw: { moles: n, mode, initialPressure: p0, initialVolume: V0, initialTemperature: T0 }
++            },
++            environment: {},
++            timeConfig: { duration: 1, sampleCount: 10 }
++        };
++    }
++
++    it('玻意耳定律 (等温): p₁V₁ = p₂V₂, 且满足 pV = nRT', () => {
++        // 教材结论: 一定质量理想气体等温过程 pV=const;
++        // 状态方程 pV = nRT 给出初态一致性
++        const r = model.solve(makeProblem('isothermal'));
++        const mv = r.diagnostics.maxValues;
++
++        expect(mv.initialPressurePa * mv.initialVolumeM3).toBeCloseTo(p0 * V0, 3);
++        expect(mv.initialPressurePa * mv.initialVolumeM3).toBeCloseTo(n * R_GAS * T0, 3);
++        // 等温: 初末态 pV 相等 (此处 V 减半 ⇒ p 加倍)
++        expect(Math.abs(mv.finalPressurePa * mv.finalVolumeM3 - p0 * V0) / (p0 * V0)).toBeLessThan(1e-12);
++        expect(mv.finalTemperatureK).toBeCloseTo(T0, 12);
++    });
++
++    it('盖-吕萨克定律 (等压): V₁/T₁ = V₂/T₂', () => {
++        // 教材结论: 等压过程 V/T=const; 等容过程则由查理定律 p/T=const
++        const r = model.solve(makeProblem('isobaric'));
++        const mv = r.diagnostics.maxValues;
++
++        expect(mv.finalPressurePa).toBeCloseTo(p0, 9);
++        const ratioInitial = mv.initialVolumeM3 / mv.initialTemperatureK;
++        const ratioFinal = mv.finalVolumeM3 / mv.finalTemperatureK;
++        expect(Math.abs(ratioFinal - ratioInitial) / ratioInitial).toBeLessThan(1e-12);
++        // 体积减半 ⇒ 温度减半
++        expect(mv.finalTemperatureK).toBeCloseTo(T0 / 2, 9);
++    });
++});
++
++// ============================================================================
++// 领域 8 · 原子物理
++// ============================================================================
++describe('领域 8 · 原子物理', () => {
++    const bohr = new BohrModel();
++    const photoelectric = new PhotoelectricModel();
++
++    // 由基本常量独立推出氢原子基态能量:
++    //   E₁ = −mₑe⁴/(8ε₀²h²) (焦耳), 除以 e 得 eV
++    // 与教材 -13.6 eV 的差别仅来自有效数字 (常数推导 ≈ -13.6057 eV, 相对差 4.2e-4)
++    const E1_J = -(ELECTRON_MASS * E_CHARGE ** 4) / (8 * EPSILON0 ** 2 * H_PLANCK ** 2);
++    const E1_EV = E1_J / E_CHARGE;
++    const energyLevelEV = (n: number) => E1_EV / (n * n);
++
++    it('氢原子能级 Eₙ = −13.6/n² eV, 跃迁光子 ΔE = E_高 − E_低', () => {
++        const r = bohr.solve({
++            id: 'theory-bohr',
++            model: 'bohr-model',
++            bodies: [
++                { id: 'electron', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }
++            ],
++            constraints: { bohr: { series: 'Balmer', maxN: 5 } },
++            environment: {},
++            timeConfig: { duration: 1, sampleCount: 10 }
++        });
++
++        const levels = r.charts.x_t!.points;
++        // 能级读数保留 3 位小数, 允许 1e-3 的相对偏差 (含教材 13.6 eV 的截断)
++        for (const [i, nVal] of [1, 2, 3].entries()) {
++            const expected = energyLevelEV(nVal);
++            expect(Math.abs(levels[i]!.y - expected) / Math.abs(expected)).toBeLessThan(1e-3);
++        }
++
++        // Hα (n=3→2): 光子能量 = E₃ − E₂; 波长 λ = hc/ΔE
++        const deltaE = energyLevelEV(3) - energyLevelEV(2);
++        const hAlpha = r.keyframes.find(k => k.label === 'Hα');
++        expect(hAlpha).toBeDefined();
++        expect(Math.abs(hAlpha!.position.y - deltaE) / deltaE).toBeLessThan(1e-3);
++
++        const expectedLambdaNm = ((H_PLANCK * C_LIGHT) / (deltaE * E_CHARGE)) * 1e9;
++        expect(Math.abs(r.charts.y_t!.points[0]!.y - expectedLambdaNm) / expectedLambdaNm).toBeLessThan(1e-3);
++    });
++
++    it('光电效应: 极限频率 ν₀ = W₀/h, 最大初动能 E_kmax = hν − W₀', () => {
++        // 教材结论 (爱因斯坦光电方程): E_kmax = hν − W₀, 令 E_kmax=0 得红限 ν₀ = W₀/h
++        const workFunctionEV = 2.3;
++        const hOverE = H_PLANCK / E_CHARGE; // eV·s
++        const expectedThresholdTHz = workFunctionEV / hOverE / 1e12;
++
++        const r = photoelectric.solve({
++            id: 'theory-photoelectric',
++            model: 'photoelectric',
++            bodies: [
++                { id: 'electron', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }
++            ],
++            constraints: { photoelectric: { workFunction: workFunctionEV, freqMinTHz: 300, freqMaxTHz: 1500 } },
++            environment: {},
++            timeConfig: { duration: 1, sampleCount: 10 }
++        });
++
++        expect(r.diagnostics.maxValues.thresholdFrequency_THz).toBeCloseTo(expectedThresholdTHz, 9);
++
++        // 取 ν = 1200 THz: E_kmax = hν − W₀
++        const nuTHz = 1200;
++        // h/e 单位 V·s, 乘频率即得截止电压 (V), 数值上等于最大初动能 (eV)
++        const expectedEkEV = hOverE * nuTHz * 1e12 - workFunctionEV;
++        const point = r.charts.y_t!.points.find(p => Math.abs(p.x - nuTHz) < 1e-3);
++        expect(point).toBeDefined();
++        // 图表保留 4 位小数 (eV), 相对误差上限取 1e-4
++        expect(Math.abs(point!.y - expectedEkEV) / expectedEkEV).toBeLessThan(1e-4);
++        // 截止电压 U_c = E_kmax/e, 数值上 (V) 与 E_kmax (eV) 相等
++        const voltagePoint = r.charts.x_t!.points.find(p => Math.abs(p.x - nuTHz) < 1e-3);
++        expect(voltagePoint).toBeDefined();
++        expect(voltagePoint!.y).toBeCloseTo(expectedEkEV, 4);
++    });
++});
+diff --git a/visualization/src/components/common/NumberField.tsx b/visualization/src/components/common/NumberField.tsx
+index 899d9d4..b9003fb 100644
+--- a/visualization/src/components/common/NumberField.tsx
++++ b/visualization/src/components/common/NumberField.tsx
+@@ -22,6 +22,8 @@ export interface NumberFieldProps {
+     max?: number;
+     /** 步进 */
+     step?: number;
++    /** 滑块刻度 (默认线性); 跨数量级参数用 'log' */
++    scale?: 'linear' | 'log';
+     /** 描述文案（slider 模式渲染 `.param-desc`） */
+     description?: string;
+     /** 单位后缀（slider 模式渲染 `.param-unit`） */
+@@ -33,9 +35,24 @@ export interface NumberFieldProps {
+ }
+ 
+ export function NumberField(props: NumberFieldProps) {
+-    const { label, value, onChange, min, max, step, description, unit, disabled } = props;
++    const { label, value, onChange, min, max, step, description, unit, disabled, scale } = props;
+     const sliderMode = typeof min === 'number' && typeof max === 'number';
+     const safeValue = Number.isFinite(value) ? value : 0;
++    const logScale = scale === 'log' && sliderMode && (min as number) > 0 && (max as number) > (min as number);
++
++    /** 对数滑块的刻度总数 (0..LOG_STEPS 映射 [min,max] 的等对数间隔) */
++    const LOG_STEPS = 1000;
++    const logPosToValue = (pos: number): number => {
++        const lo = Math.log10(min as number);
++        const hi = Math.log10(max as number);
++        return Number(Math.pow(10, lo + ((hi - lo) * pos) / LOG_STEPS).toPrecision(6));
++    };
++    const valueToLogPos = (v: number): number => {
++        const lo = Math.log10(min as number);
++        const hi = Math.log10(max as number);
++        const clamped = Math.min(hi, Math.max(lo, Math.log10(Math.max(v, min as number))));
++        return Math.round(((clamped - lo) / (hi - lo)) * LOG_STEPS);
++    };
+ 
+     /** slider 模式统一回传：非法 → 0，再按 [min,max] 截断 */
+     const emitClamped = (raw: number): void => {
+@@ -72,20 +89,23 @@ export function NumberField(props: NumberFieldProps) {
+             <div className="param-control">
+                 <input
+                     type="range"
+-                    min={min}
+-                    max={max}
+-                    step={step}
+-                    value={safeValue}
++                    min={logScale ? 0 : min}
++                    max={logScale ? LOG_STEPS : max}
++                    step={logScale ? 1 : step}
++                    value={logScale ? valueToLogPos(safeValue) : safeValue}
+                     disabled={disabled}
+-                    onChange={e => emitClamped(Number(e.target.value))}
++                    onChange={e =>
++                        emitClamped(logScale ? logPosToValue(Number(e.target.value)) : Number(e.target.value))
++                    }
+                     className="param-slider"
+                     aria-label={label}
++                    aria-valuetext={`${safeValue}`}
+                 />
+                 <input
+                     type="number"
+                     min={min}
+                     max={max}
+-                    step={step}
++                    step={logScale ? 'any' : step}
+                     value={safeValue}
+                     disabled={disabled}
+                     onChange={e => emitClamped(Number(e.target.value))}
+diff --git a/visualization/src/components/controls/ParameterPanel.tsx b/visualization/src/components/controls/ParameterPanel.tsx
+index 64b1a55..2f96cd9 100644
+--- a/visualization/src/components/controls/ParameterPanel.tsx
++++ b/visualization/src/components/controls/ParameterPanel.tsx
+@@ -66,6 +66,7 @@ export function ParameterPanel({ onRunSimulation, onScheduleSimulation }: Parame
+                     min={param.min}
+                     max={param.max}
+                     step={param.step}
++                    scale={param.scale}
+                     liveUpdate={liveUpdate}
+                     onChange={v => handleChange(param, v)}
+                 />
+diff --git a/visualization/src/components/controls/PlaybackControls.tsx b/visualization/src/components/controls/PlaybackControls.tsx
+index f875b55..6428200 100644
+--- a/visualization/src/components/controls/PlaybackControls.tsx
++++ b/visualization/src/components/controls/PlaybackControls.tsx
+@@ -64,6 +64,11 @@ export function PlaybackControls() {
+         <div className="playback-controls">
+             {playbackPlan?.kind === 'demo' && <span className="static-board-note">教学演示时间 · 非物理时刻</span>}
+             {playbackPlan?.kind === 'static' && <span className="static-board-note">静态示意 · 调参更新</span>}
++            {playbackPlan?.axisKind === 'physical' && (
++                <span className="static-board-note" title={playbackPlan.axisNote} aria-label={playbackPlan.axisNote}>
++                    物理时间轴 · 引擎求解时长
++                </span>
++            )}
+             <div className="playback-buttons">
+                 <button onClick={reset} className="btn btn-icon" title="重置" disabled={!playable}>
+                     ⏮
+diff --git a/visualization/src/rendering/chapter3Scenes.ts b/visualization/src/rendering/chapter3Scenes.ts
+index 7a9e266..4ce870e 100644
+--- a/visualization/src/rendering/chapter3Scenes.ts
++++ b/visualization/src/rendering/chapter3Scenes.ts
+@@ -602,18 +602,22 @@ export function drawForceCompositionScene(opts: Chapter3SceneOptions): void {
+     }
+ 
+     // --- 公式展示 (右侧) ---
++    // 公式、HUD、信息条与所画分力必须同源: 一律用引擎当前帧的扫描夹角与合力,
++    // 不能一边按参数 θ₀ 写 cosθ、一边按扫描角画图 (旧版 t=0 即出现 cos90°=7.000N)。
+     const formulaX = width * 0.7;
+     const formulaY = height * 0.25;
+     ctx.fillStyle = isDark ? 'rgba(15,23,42,0.7)' : 'rgba(255,255,255,0.85)';
++    const sweepDeg = read.sweepAngleDeg;
+     const formulaText = [
+         '合力公式 (余弦定理)',
+         'F = √(F₁² + F₂² + 2·F₁·F₂·cosθ)',
+-        `  = √(${F1}² + ${F2}² + 2×${F1}×${F2}×cos${angleDeg}°)`,
++        `  = √(${F1}² + ${F2}² + 2×${F1}×${F2}×cos${sweepDeg.toFixed(0)}°)`,
+         `  = ${Fmag.toFixed(3)} N`,
+         '',
+         '方向角',
+         `φ = ${FangleDeg.toFixed(2)}°`,
+         '',
++        `θ₀=${angleDeg}° → F₀=${read.magnitudeAtAngle.toFixed(3)} N`,
+         '特例验证',
+         'θ=0°:  F = F₁+F₂ = ' + (F1 + F2).toFixed(2) + 'N',
+         'θ=90°: F = √(F₁²+F₂²) = ' + Math.sqrt(F1 * F1 + F2 * F2).toFixed(2) + 'N',
+@@ -631,20 +635,21 @@ export function drawForceCompositionScene(opts: Chapter3SceneOptions): void {
+ 
+     ctx.textAlign = 'left';
+     ctx.textBaseline = 'top';
++    const titleLines = new Set(['合力公式 (余弦定理)', '方向角', '特例验证']);
+     formulaText.forEach((line, i) => {
+-        const isTitle = i === 0 || i === 5 || i === 8;
++        const isTitle = titleLines.has(line);
+         ctx.font = isTitle ? 'bold 12px sans-serif' : '12px monospace';
+         ctx.fillStyle = isTitle ? (isDark ? '#60a5fa' : '#2563eb') : isDark ? '#e2e8f0' : '#1e293b';
+         ctx.fillText(line, formulaX + 12, formulaY + 10 + i * lineH);
+     });
+     ctx.textBaseline = 'alphabetic';
+ 
+-    // --- 信息条 ---
++    // --- 信息条 (扫描角与设定角并列, 避免把设定参数误读成当前画面) ---
+     drawInfoBar(
+         ctx,
+         width,
+         height,
+-        `F₁=${F1}N  F₂=${F2}N  θ=${angleDeg}°  →  F=${Fmag.toFixed(3)}N  φ=${FangleDeg.toFixed(2)}°`,
++        `F₁=${F1}N  F₂=${F2}N  θ=${sweepDeg.toFixed(0)}° (设定 θ₀=${angleDeg}°)  →  F=${Fmag.toFixed(3)}N  φ=${FangleDeg.toFixed(2)}°`,
+         isDark,
+         { height: 22, yOffset: 34 }
+     );
+@@ -653,8 +658,9 @@ export function drawForceCompositionScene(opts: Chapter3SceneOptions): void {
+     drawHud(ctx, isDark, [
+         { label: 'F₁', value: `${F1} N` },
+         { label: 'F₂', value: `${F2} N` },
+-        { label: 'θ', value: `${angleDeg}°` },
+-        { label: 'F', value: `${Fmag.toFixed(3)} N` }
++        { label: 'θ', value: `${sweepDeg.toFixed(0)}°` },
++        { label: 'F', value: `${Fmag.toFixed(3)} N` },
++        { label: 'F₀(θ₀)', value: `${read.magnitudeAtAngle.toFixed(3)} N` }
+     ]);
+ 
+     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
+diff --git a/visualization/src/rendering/electricCircuitScenes.ts b/visualization/src/rendering/electricCircuitScenes.ts
+index 16efb0d..99e87dc 100644
+--- a/visualization/src/rendering/electricCircuitScenes.ts
++++ b/visualization/src/rendering/electricCircuitScenes.ts
+@@ -367,19 +367,65 @@ export function drawBulbVIScene(o: ElectromagnetismSceneOptions): void {
+         return;
+     }
+     const padL = 70;
+-    const padB = 50;
++    const padB = 76;
+     const padT = 50;
+     const padR = 30;
+     const gx = padL;
+     const gy = height - padB;
+     const gw = width - padL - padR;
+     const gh = height - padT - padB;
+-    const uMax = E;
+-    const iMax = Math.max(0.1, E / Math.max(0.1, r));
++    // 量程由数据决定: 旧版纵轴取 E/r (短路电流 12 A), 曲线峰值不足 1 A,
++    // 整条伏安曲线被压在图底约 9% 高度; 横轴取到 E 以便画出负载线终点。
++    const uDataMax = Math.max(...vi.points.map(p => p.x), 0.1);
++    const iDataMax = Math.max(...vi.points.map(p => p.y), 0);
++    const uMax = Math.max(uDataMax, E, 0.1);
++    const iMax = Math.max(iDataMax * 1.15, 0.05);
+ 
+     const ux = (u: number) => gx + (u / uMax) * gw;
+     const iy = (i: number) => gy - (i / iMax) * gh;
+ 
++    // 网格 + 两轴数值刻度 (旧版只有轴名, 无法读数)
++    const fmt = (v: number, digits: number) => v.toFixed(digits);
++    ctx.font = '10px monospace';
++    ctx.textBaseline = 'middle';
++    ctx.lineWidth = 1;
++    for (let k = 0; k <= 5; k++) {
++        const u = (uMax * k) / 5;
++        const px = ux(u);
++        ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(100,116,139,0.12)';
++        ctx.beginPath();
++        ctx.moveTo(px, padT);
++        ctx.lineTo(px, gy);
++        ctx.stroke();
++        ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
++        ctx.textAlign = 'center';
++        ctx.textBaseline = 'top';
++        ctx.fillText(fmt(u, uMax >= 10 ? 0 : 1), px, gy + 6);
++        ctx.beginPath();
++        ctx.moveTo(px, gy);
++        ctx.lineTo(px, gy + 4);
++        ctx.strokeStyle = isDark ? '#64748b' : '#475569';
++        ctx.stroke();
++    }
++    for (let k = 0; k <= 4; k++) {
++        const i = (iMax * k) / 4;
++        const py = iy(i);
++        ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(100,116,139,0.12)';
++        ctx.beginPath();
++        ctx.moveTo(gx, py);
++        ctx.lineTo(gx + gw, py);
++        ctx.stroke();
++        ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
++        ctx.textAlign = 'right';
++        ctx.textBaseline = 'middle';
++        ctx.fillText(fmt(i, iMax >= 2 ? 1 : 2), gx - 8, py);
++        ctx.strokeStyle = isDark ? '#64748b' : '#475569';
++        ctx.beginPath();
++        ctx.moveTo(gx - 4, py);
++        ctx.lineTo(gx, py);
++        ctx.stroke();
++    }
++
+     // 坐标轴
+     ctx.strokeStyle = isDark ? '#64748b' : '#475569';
+     ctx.lineWidth = 1.5;
+@@ -391,7 +437,8 @@ export function drawBulbVIScene(o: ElectromagnetismSceneOptions): void {
+     ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
+     ctx.font = '12px sans-serif';
+     ctx.textAlign = 'center';
+-    ctx.fillText('电压 U (V)', gx + gw / 2, height - 14);
++    ctx.textBaseline = 'alphabetic';
++    ctx.fillText('电压 U (V)', gx + gw / 2, gy + 32);
+     ctx.save();
+     ctx.translate(18, padT + gh / 2);
+     ctx.rotate(-Math.PI / 2);
+@@ -410,32 +457,63 @@ export function drawBulbVIScene(o: ElectromagnetismSceneOptions): void {
+     });
+     ctx.stroke();
+ 
+-    // 负载线: I = (E - U)/r
++    // 负载线: I = (E - U)/r, 超出纵轴量程的部分裁到图框上边界
++    const rEff = Math.max(0.1, r);
++    const loadAt = (u: number) => (E - u) / rEff;
++    const loadStartU = Math.max(0, E - iMax * rEff);
++    const loadEndU = Math.min(uMax, E);
+     ctx.strokeStyle = '#3b82f6';
+     ctx.lineWidth = 2;
+     ctx.setLineDash([6, 4]);
+-    ctx.beginPath();
+-    ctx.moveTo(ux(0), iy(E / Math.max(0.1, r)));
+-    ctx.lineTo(ux(E), iy(0));
+-    ctx.stroke();
++    if (loadEndU > loadStartU) {
++        ctx.beginPath();
++        ctx.moveTo(ux(loadStartU), iy(loadAt(loadStartU)));
++        ctx.lineTo(ux(loadEndU), iy(0));
++        ctx.stroke();
++    }
+     ctx.setLineDash([]);
++    ctx.fillStyle = '#3b82f6';
++    ctx.font = '10px sans-serif';
++    ctx.textAlign = 'left';
++    // 放在左上 HUD 读数框下方, 避开曲线与工作点标注
++    ctx.fillText(`负载线 I=(E−U)/r  (E=${E}V, r=${r}Ω)`, gx + 8, padT + 62);
+ 
+-    // 工作点: 伏安曲线与负载线交点 (数值找穿越)
++    // 工作点: 伏安曲线与负载线的交点 (分段线性求根, 不再用容差猜点)
+     let op: { u: number; i: number } | null = null;
+-    for (const p of vi.points) {
+-        const loadI = (E - p.x) / Math.max(0.1, r);
+-        if (Math.abs(loadI - p.y) < Math.max(1e-3, loadI * 0.02)) {
+-            op = { u: p.x, i: p.y };
++    for (let idx = 1; idx < vi.points.length; idx++) {
++        const a = vi.points[idx - 1]!;
++        const b = vi.points[idx]!;
++        const fa = a.y - loadAt(a.x);
++        const fb = b.y - loadAt(b.x);
++        if (fa === 0 || fb === 0 || fa * fb < 0) {
++            const ratio = Math.abs(fa) + Math.abs(fb) > 0 ? fa / (fa - fb) : 0;
++            const u = a.x + (b.x - a.x) * ratio;
++            op = { u, i: a.y + (b.y - a.y) * ratio };
+             break;
+         }
+     }
+     if (op) {
+         const ox = ux(op.u);
+         const oy = iy(op.i);
++        // 虚线投影, 便于读出坐标
++        ctx.strokeStyle = 'rgba(34,197,94,0.55)';
++        ctx.lineWidth = 1;
++        ctx.setLineDash([4, 3]);
++        ctx.beginPath();
++        ctx.moveTo(gx, oy);
++        ctx.lineTo(ox, oy);
++        ctx.lineTo(ox, gy);
++        ctx.stroke();
++        ctx.setLineDash([]);
+         ctx.fillStyle = '#22c55e';
+         ctx.beginPath();
+         ctx.arc(ox, oy, 6, 0, Math.PI * 2);
+         ctx.fill();
++        ctx.font = 'bold 10px sans-serif';
++        ctx.textAlign = 'left';
++        ctx.textBaseline = 'bottom';
++        ctx.fillText(`工作点 (${op.u.toFixed(2)} V, ${op.i.toFixed(3)} A)`, Math.min(ox + 8, gx + gw - 120), oy - 6);
++        ctx.textBaseline = 'alphabetic';
+         drawHud(
+             ctx,
+             isDark,
+diff --git a/visualization/src/rendering/renderingUtils.ts b/visualization/src/rendering/renderingUtils.ts
+index 898189d..3b19c13 100644
+--- a/visualization/src/rendering/renderingUtils.ts
++++ b/visualization/src/rendering/renderingUtils.ts
+@@ -444,6 +444,90 @@ export function seededRand(seed: number): number {
+     return v - Math.floor(v);
+ }
+ 
++/**
++ * mini 折线图的坐标域 — 绘制与叠加标注共用的单一刻度定义。
++ *
++ * 对数轴的余量必须在**对数空间**施加: 旧实现先给线性量程加 12% 余量,
++ * 于是 yMin 变成负数, `logY` 判定失败静默退化为线性轴, 电阻图上出现
++ * 「-1.2e+5 Ω」这类物理上不可能的负电阻刻度, 双对数曲线也退化成双曲线。
++ */
++export interface MiniChartDomain {
++    xMin: number;
++    xMax: number;
++    yMin: number;
++    yMax: number;
++    logX: boolean;
++    logY: boolean;
++}
++
++/** 计算 mini 折线图的坐标域 (不绘制)。叠加线必须复用同一份域, 否则与曲线错位。 */
++export function miniChartDomain(opts: {
++    xs: number[];
++    ys: number[];
++    logX?: boolean;
++    logY?: boolean;
++    clampYZero?: boolean;
++}): MiniChartDomain | null {
++    const { xs, ys } = opts;
++    if (xs.length === 0 || ys.length === 0) return null;
++
++    const xMin = xs[0]!;
++    let xMax = xs[xs.length - 1]!;
++    if (!(xMax > xMin)) xMax = xMin + 1;
++
++    const rawYMin = Math.min(...ys);
++    const rawYMax = Math.max(...ys);
++    const logY = !!opts.logY && rawYMin > 0 && rawYMax > 0;
++
++    let yMin: number;
++    let yMax: number;
++    if (logY) {
++        const lo = Math.log10(rawYMin);
++        const hiRaw = Math.log10(rawYMax);
++        const hi = hiRaw > lo ? hiRaw : lo + 1;
++        const padDecades = (hi - lo) * 0.08;
++        yMin = Math.pow(10, lo - padDecades);
++        yMax = Math.pow(10, hi + padDecades);
++    } else {
++        yMin = rawYMin;
++        yMax = rawYMax;
++        if (yMax - yMin < 1e-9) yMax = yMin + 1;
++        const padY = (yMax - yMin) * 0.12;
++        yMin -= padY;
++        yMax += padY;
++        if (opts.clampYZero && yMin < 0) yMin = 0;
++    }
++
++    return {
++        xMin,
++        xMax,
++        yMin,
++        yMax,
++        logX: !!opts.logX && xMin > 0 && xMax > 0,
++        logY
++    };
++}
++
++/** 数值 → 图表横坐标 (与 drawMiniChart 内部映射一致) */
++export function miniChartX(domain: MiniChartDomain, x: number, left: number, w: number): number {
++    if (domain.logX) {
++        const lo = Math.log10(domain.xMin);
++        const hi = Math.log10(domain.xMax);
++        return left + ((Math.log10(Math.max(domain.xMin, x)) - lo) / (hi - lo)) * w;
++    }
++    return left + ((x - domain.xMin) / (domain.xMax - domain.xMin)) * w;
++}
++
++/** 数值 → 图表纵坐标 (与 drawMiniChart 内部映射一致) */
++export function miniChartY(domain: MiniChartDomain, y: number, top: number, h: number): number {
++    if (domain.logY) {
++        const lo = Math.log10(domain.yMin);
++        const hi = Math.log10(domain.yMax);
++        return top + h - ((Math.log10(Math.max(domain.yMin, y)) - lo) / (hi - lo)) * h;
++    }
++    return top + h - ((y - domain.yMin) / (domain.yMax - domain.yMin)) * h;
++}
++
+ /** 绘制一个 mini 折线图 (带坐标轴) */
+ export function drawMiniChart(opts: {
+     ctx: CanvasRenderingContext2D;
+@@ -493,17 +577,8 @@ export function drawMiniChart(opts: {
+     } = opts;
+     if (xs.length === 0 || ys.length === 0) return;
+ 
+-    const xMin = xs[0]!;
+-    const xMax = xs[xs.length - 1]!;
+-    let yMin = Math.min(...ys);
+-    let yMax = Math.max(...ys);
+-    if (yMax - yMin < 1e-9) {
+-        yMax = yMin + 1;
+-    }
+-    const padY = (yMax - yMin) * 0.12;
+-    yMin -= padY;
+-    yMax += padY;
+-    if (clampYZero && yMin < 0) yMin = 0;
++    const domain = miniChartDomain({ xs, ys, logX, logY, clampYZero });
++    if (!domain) return;
+ 
+     ctx.fillStyle = isDark ? 'rgba(15,23,42,0.55)' : 'rgba(255,255,255,0.65)';
+     roundRectPath(ctx, x, y, w, h, 6);
+@@ -513,21 +588,8 @@ export function drawMiniChart(opts: {
+     roundRectPath(ctx, x, y, w, h, 6);
+     ctx.stroke();
+ 
+-    const useLogX = logX && xMin > 0 && xMax > 0;
+-    const useLogY = logY && yMin > 0 && yMax > 0;
+-    const logXMin = useLogX ? Math.log10(xMin) : 0;
+-    const logXMax = useLogX ? Math.log10(xMax) : 1;
+-    const logYMin = useLogY ? Math.log10(yMin) : 0;
+-    const logYMax = useLogY ? Math.log10(yMax) : 1;
+-
+-    const sx = (xv: number) => {
+-        if (useLogX) return x + ((Math.log10(Math.max(xMin, xv)) - logXMin) / (logXMax - logXMin)) * w;
+-        return x + ((xv - xMin) / (xMax - xMin)) * w;
+-    };
+-    const sy = (yv: number) => {
+-        if (useLogY) return y + h - ((Math.log10(Math.max(yMin, yv)) - logYMin) / (logYMax - logYMin)) * h;
+-        return y + h - ((yv - yMin) / (yMax - yMin)) * h;
+-    };
++    const sx = (xv: number) => miniChartX(domain, xv, x, w);
++    const sy = (yv: number) => miniChartY(domain, yv, y, h);
+ 
+     ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.15)' : 'rgba(100,116,139,0.10)';
+     ctx.lineWidth = 1;
+@@ -580,15 +642,46 @@ export function drawMiniChart(opts: {
+         }
+     }
+ 
+-    const formatVal = (v: number) =>
+-        Math.abs(v) > 1e4 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(1) : v.toFixed(2);
++    // 纵轴数值刻度: 对数轴取整十进位 (10³/10⁴/10⁵), 线性轴取四等分
++    const fmtTick = (v: number) => {
++        if (v === 0) return '0';
++        const a = Math.abs(v);
++        if (a >= 1e4 || a < 1e-2) return v.toExponential(0);
++        if (a >= 100) return v.toFixed(0);
++        if (a >= 1) return v.toFixed(1);
++        return v.toFixed(2);
++    };
++    const ticks: number[] = [];
++    if (domain.logY) {
++        for (let e = Math.ceil(Math.log10(domain.yMin)); e <= Math.floor(Math.log10(domain.yMax)); e++) {
++            ticks.push(Math.pow(10, e));
++        }
++        if (ticks.length < 2) {
++            const lo = Math.log10(domain.yMin);
++            const hi = Math.log10(domain.yMax);
++            ticks.length = 0;
++            for (let i = 0; i <= 2; i++) ticks.push(Math.pow(10, lo + ((hi - lo) * i) / 2));
++        }
++    } else {
++        for (let i = 0; i <= 4; i++) ticks.push(domain.yMin + ((domain.yMax - domain.yMin) * i) / 4);
++    }
+ 
+-    ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+-    ctx.font = '10px monospace';
++    ctx.font = '9px monospace';
+     ctx.textAlign = 'left';
++    ctx.textBaseline = 'middle';
++    for (const v of ticks) {
++        const ty = sy(v);
++        if (ty < y + 6 || ty > y + h - 4) continue;
++        ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(100,116,139,0.08)';
++        ctx.lineWidth = 1;
++        ctx.beginPath();
++        ctx.moveTo(x, ty);
++        ctx.lineTo(x + w, ty);
++        ctx.stroke();
++        ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
++        ctx.fillText(fmtTick(v), x + 4, ty);
++    }
+     ctx.textBaseline = 'top';
+-    ctx.fillText(formatVal(yMax), x + 4, y + 4);
+-    ctx.fillText(formatVal(yMin), x + 4, y + h - 14);
+ 
+     if (label) {
+         ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
+diff --git a/visualization/src/rendering/sensorApplicationScenes.ts b/visualization/src/rendering/sensorApplicationScenes.ts
+index 8393662..f42a024 100644
+--- a/visualization/src/rendering/sensorApplicationScenes.ts
++++ b/visualization/src/rendering/sensorApplicationScenes.ts
+@@ -18,6 +18,8 @@ import {
+     drawEmptyState,
+     drawArrow,
+     drawMiniChart,
++    miniChartDomain,
++    miniChartY,
+     interpSeries
+ } from './renderingUtils';
+ 
+@@ -589,11 +591,10 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
+     });
+ 
+     // 等效临界照度线 L_crit (只读电路反解值)
+-    const thrY2 =
+-        chartY2 +
+-        chartH2 -
+-        ((Math.log10(Math.max(0.5, criticalLux)) - Math.log10(0.5)) / (Math.log10(50000) - Math.log10(0.5))) * chartH2;
+-    if (criticalLux > 0 && thrY2 >= chartY2 && thrY2 <= chartY2 + chartH2) {
++    // 叠加线必须复用绘图所用的同一份坐标域, 否则对数/线性不一致时阈值线与曲线错位。
++    const lcsDomain = miniChartDomain({ xs: xs3, ys: ys3, logY: true });
++    const thrY2 = lcsDomain ? miniChartY(lcsDomain, Math.max(criticalLux, 1e-3), chartY2, chartH2) : NaN;
++    if (criticalLux > 0 && Number.isFinite(thrY2) && thrY2 >= chartY2 && thrY2 <= chartY2 + chartH2) {
+         ctx.strokeStyle = '#ef4444';
+         ctx.lineWidth = 1;
+         ctx.setLineDash([4, 3]);
+diff --git a/visualization/src/rendering/sensorElementScenes.ts b/visualization/src/rendering/sensorElementScenes.ts
+index d5cc27a..8649dc1 100644
+--- a/visualization/src/rendering/sensorElementScenes.ts
++++ b/visualization/src/rendering/sensorElementScenes.ts
+@@ -22,7 +22,9 @@ import {
+     drawEmptyState,
+     drawArrow,
+     seededRand,
+-    drawMiniChart
++    drawMiniChart,
++    miniChartDomain,
++    miniChartX
+ } from './renderingUtils';
+ 
+ export interface SensorSceneOptions {
+@@ -422,11 +424,9 @@ export function drawPhotoresistorScene(o: SensorSceneOptions): void {
+         logY: true
+     });
+ 
+-    // 阈值线 (位置按实际绘制域 [xs[0], xs[n-1]] 的 log 标定, 兼容引擎/回退两种数据源)
+-    const dEmin = xs[0] ?? eMin;
+-    const dEmax = xs[xs.length - 1] ?? eMax;
+-    const thresholdX =
+-        chartX + ((Math.log10(thresholdE) - Math.log10(dEmin)) / (Math.log10(dEmax) - Math.log10(dEmin))) * chartW;
++    // 阈值线 (复用绘图的同一份坐标域, 保证与对数 x 轴严格对齐)
++    const prDomain = miniChartDomain({ xs, ys, logX: true, logY: true });
++    const thresholdX = prDomain ? miniChartX(prDomain, thresholdE, chartX, chartW) : NaN;
+     if (thresholdX >= chartX && thresholdX <= chartX + chartW) {
+         ctx.strokeStyle = '#ef4444';
+         ctx.lineWidth = 1;
+diff --git a/visualization/src/rendering/waveOptScenes.ts b/visualization/src/rendering/waveOptScenes.ts
+index 7c767fd..b68e6a4 100644
+--- a/visualization/src/rendering/waveOptScenes.ts
++++ b/visualization/src/rendering/waveOptScenes.ts
+@@ -65,6 +65,16 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
+     const centerY = h / 2;
+     const k = (2 * Math.PI) / Math.max(lambda, 1);
+     const omega = 2 * Math.PI * freq;
++    /**
++     * 空间-屏幕比例: 1 m = 40 px (与下方 λ 标注 `lambda * 40` 同一口径)。
++     *
++     * 行波快照 y(x) = A·sin(k·x_m − ω·t) 中的 x 是**米**, 画布 x 是**像素**,
++     * 必须经 PX_PER_METER 换算。旧实现直接用 vPx = ω/k = v (m/s) 当 px/s,
++     * 于是每前进 1 px 对应 1/v 秒 —— 默认 f=440 Hz 时 1/340 s≈2.94 ms 与周期
++     * 2.27 ms 同量级错拍, 波形被采样成恒定相位, 画面退化为一条直线。
++     */
++    const PX_PER_METER = 40;
++    const tAt = (xPx: number): number => t - xPx / (waveSpeed * PX_PER_METER);
+ 
+     // 引擎波形 (时域, ms 轴): y(x) = engine_wave[(t - x/v) mod duration] — 行波快照等效时移
+     // 波形数组已含 duration 跨度, 用二分+线性插值采样
+@@ -106,15 +116,12 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
+     ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
+     ctx.lineWidth = 2;
+     ctx.beginPath();
+-    // 屏幕行波速度 (px/s): 原公式 sin(k·x - ω·t) 中 ω/k 决定快照平移速度
+-    const vPx = omega / k;
+     for (let x = 0; x < w; x++) {
+         let y: number;
+         if (enginePts) {
+-            const tEng = t - x / vPx;
+-            y = centerY + amp * sampleWave(tEng);
++            y = centerY + amp * sampleWave(tAt(x));
+         } else {
+-            y = centerY + amp * Math.sin(k * x - omega * t);
++            y = centerY + amp * Math.sin(k * (x / PX_PER_METER) - omega * t);
+         }
+         if (x === 0) ctx.moveTo(x, y);
+         else ctx.lineTo(x, y);
+@@ -122,7 +129,7 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
+     ctx.stroke();
+ 
+     // 波长标注 (一个完整周期)
+-    const pixelLambda = lambda * 40;
++    const pixelLambda = lambda * PX_PER_METER;
+     if (pixelLambda > 20 && pixelLambda < w) {
+         ctx.strokeStyle = isDark ? '#fbbf24' : '#d97706';
+         ctx.setLineDash([4, 4]);
+@@ -143,6 +150,8 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
+     drawSubtitle(ctx, `频率 f = ${freq.toFixed(0)} Hz`, 20, h - 80, isDark);
+     drawSubtitle(ctx, `波速 v = ${waveSpeed} m/s`, 20, h - 60, isDark);
+     drawSubtitle(ctx, `波长 λ = v/f = ${lambda.toFixed(3)} m`, 20, h - 40, isDark);
++    // 横轴为空间距离, 且为演示比例 (非等比实景), 需明示
++    drawSubtitle(ctx, `横轴: 距离 x (演示比例 1 m = ${PX_PER_METER} px)`, 20, h - 100, isDark);
+ }
+ 
+ // ========== 2. 水波+单缝衍射 ==========
+diff --git a/visualization/src/scenes/scenes/mechanics/cavendish.ts b/visualization/src/scenes/scenes/mechanics/cavendish.ts
+index ed7b0f3..9fe4b4f 100644
+--- a/visualization/src/scenes/scenes/mechanics/cavendish.ts
++++ b/visualization/src/scenes/scenes/mechanics/cavendish.ts
+@@ -46,9 +46,14 @@ export const cavendishScene: SceneConfig = {
+             value: 1e-4,
+             min: 1e-10,
+             max: 1e-2,
++            // 有效区间跨 8 个数量级: 用对数滑块 (scale: 'log')。线性 step 在本量程
++            // 无意义, 因此保持连续可调 (step: 0, 已在 parameter-ranges 门禁登记),
++            // 由 NumberField 的对数映射负责拖动; 旧版 step=0 直接让原生 range
++            // 退化为整数步进并把 1e-4 夹到 min (1e-10), 拖动完全无效。
+             step: 0,
++            scale: 'log',
+             default: 1e-4,
+-            description: '悬丝的扭转常数 (torsion wire stiffness)'
++            description: '悬丝的扭转常数 (torsion wire stiffness), 对数刻度'
+         },
+         {
+             name: 'mirrorDist',
+diff --git a/visualization/src/scenes/scenes/mechanics/force-composition.ts b/visualization/src/scenes/scenes/mechanics/force-composition.ts
+index 1bd1041..3fd5928 100644
+--- a/visualization/src/scenes/scenes/mechanics/force-composition.ts
++++ b/visualization/src/scenes/scenes/mechanics/force-composition.ts
+@@ -41,14 +41,14 @@ export const force_compositionScene: SceneConfig = {
+         },
+         {
+             name: 'duration',
+-            label: '动画时长',
++            label: '夹角扫描时长',
+             unit: 's',
+             value: 1,
+             min: 0.5,
+             max: 5,
+             step: 0.5,
+             default: 1,
+-            description: 'F-θ 曲线扫描时长'
++            description: '从设定夹角出发扫过 0°~180° 的演示时长 (教学演示轴, 非物理时间)'
+         }
+     ],
+     buildProblem: params => {
+diff --git a/visualization/src/scientific/playbackPlan.ts b/visualization/src/scientific/playbackPlan.ts
+index f76e14e..2b0a268 100644
+--- a/visualization/src/scientific/playbackPlan.ts
++++ b/visualization/src/scientific/playbackPlan.ts
+@@ -22,6 +22,15 @@ import {
+  */
+ export type PlaybackKind = 'trajectory' | 'event' | 'demo' | 'recorded' | 'static';
+ 
++/**
++ * 时间轴口径 — 决定读数是「物理时间」还是「教学演示时间」。
++ *
++ * WP02 审计发现同屏两套时长口径: 水波/全息的引擎时间轴远长于控件演示时长,
++ * 玻尔/油膜的引擎时长为 0 而控件套用 6 s 常量, 卫星轨道则是 7200 s 真实物理时长。
++ * 这里把口径写进数据面, 控件与画布读同一字段并显式标注, 不篡改任何物理量。
++ */
++export type PlaybackAxisKind = 'physical' | 'demonstration' | 'none';
++
+ export interface PlaybackPlan {
+     readonly kind: PlaybackKind;
+     /** 时间轴末点(秒); `static` 为 0。 */
+@@ -30,6 +39,10 @@ export interface PlaybackPlan {
+     readonly sampleTimesS: readonly number[];
+     /** 是否提供播放语义。 */
+     readonly playable: boolean;
++    /** 时间轴口径: 物理时间 / 教学演示 / 无时间过程。 */
++    readonly axisKind: PlaybackAxisKind;
++    /** 口径说明 (含时长与人读换算), 供控件 tooltip 与画布标注共用。 */
++    readonly axisNote: string;
+ }
+ 
+ /** 静态示意场景: 画面随参数更新, 但没有可播放的时间过程。 */
+@@ -47,9 +60,29 @@ const EMPTY_PLAN: PlaybackPlan = Object.freeze({
+     kind: 'static' as const,
+     durationS: 0,
+     sampleTimesS: Object.freeze([]) as readonly number[],
+-    playable: false
++    playable: false,
++    axisKind: 'none' as const,
++    axisNote: '静态示意: 画面随参数更新, 没有可播放的时间过程'
+ });
+ 
++/** 物理时长的口径说明 (含人读换算), 例如「T = 7200.00 s ≈ 2.00 h」。 */
++function physicalAxisNote(durationS: number): string {
++    const human =
++        durationS >= 3600
++            ? ` ≈ ${(durationS / 3600).toFixed(2)} h`
++            : durationS >= 120
++              ? ` ≈ ${(durationS / 60).toFixed(1)} min`
++              : '';
++    return `物理时间轴: 引擎求解时长 T = ${durationS.toFixed(2)} s${human}`;
++}
++
++/** 教学演示轴的口径说明: 明确它不对应物理时间。 */
++function demonstrationAxisNote(durationS: number, fromParameter: boolean): string {
++    return fromParameter
++        ? `教学演示轴: 时长 ${durationS.toFixed(2)} s 由场景参数控制, 不对应物理时刻`
++        : `教学演示轴: 引擎只输出静态占位点, 使用 ${durationS.toFixed(2)} s 演示时长, 不对应物理时刻`;
++}
++
+ /**
+  * 录制回放: 采样时刻由录制源提供(含缺测窗口), 计划只记录可播放性与窗口末点,
+  * 供控件与读数使用同一总时长。
+@@ -60,7 +93,9 @@ export function recordedPlaybackPlan(durationS: number): PlaybackPlan {
+         kind: 'recorded' as const,
+         durationS: total,
+         sampleTimesS: Object.freeze([]) as readonly number[],
+-        playable: total > 0
++        playable: total > 0,
++        axisKind: 'physical' as const,
++        axisNote: '录制数据时间轴: 采样来自实测 CSV, 空段表示无观测'
+     });
+ }
+ 
+@@ -135,10 +170,13 @@ export function resolvePlaybackPlan(result: SimulationResult, state: PlaybackSta
+         kind === 'trajectory' || kind === 'event' ? trajectorySamples(result, eventTimeS) : demoSamples(durationS);
+     // 单点轨迹没有可细分的物理时间轴: 保留演示时间轴, 而不是把控件判成不可播放。
+     const resolvedSamples = sampleTimesS.length >= 2 ? sampleTimesS : demoSamples(durationS);
++    const isPhysical = kind === 'trajectory' || kind === 'event';
+     return Object.freeze({
+         kind,
+         durationS,
+         sampleTimesS: Object.freeze(resolvedSamples),
+-        playable: true
++        playable: true,
++        axisKind: isPhysical ? ('physical' as const) : ('demonstration' as const),
++        axisNote: isPhysical ? physicalAxisNote(durationS) : demonstrationAxisNote(durationS, demo !== undefined)
+     });
+ }
+diff --git a/visualization/src/types/visualization.ts b/visualization/src/types/visualization.ts
+index d189403..c324803 100644
+--- a/visualization/src/types/visualization.ts
++++ b/visualization/src/types/visualization.ts
+@@ -15,6 +15,12 @@ export interface SceneParameter {
+     step: number;
+     default: number;
+     description: string;
++    /**
++     * 滑块刻度: 默认线性。跨多个数量级的物理常量 (如悬丝扭转常数 1e-10~1e-2)
++     * 必须声明 `log`, 否则线性滑块把有效区间压成几个像素, `step` 也只能取
++     * 到退化值 (step=0 会让原生 range 退化为整数步进并夹到 min)。
++     */
++    scale?: 'linear' | 'log';
+ }
+ 
+ export interface ScenePreset {
+diff --git a/visualization/tests/rendering/mini-chart-log-axis.test.ts b/visualization/tests/rendering/mini-chart-log-axis.test.ts
+new file mode 100644
+index 0000000..9fa396d
+--- /dev/null
++++ b/visualization/tests/rendering/mini-chart-log-axis.test.ts
+@@ -0,0 +1,105 @@
++/**
++ * WP02 图表刻度回归 — 对数轴必须真的是对数轴。
++ *
++ * 事故: drawMiniChart 先给线性量程加 12% 余量, 使全正数据 (电阻) 的 yMin<0,
++ * 随后 `logY && yMin>0` 判定失败并**静默退化**成线性轴:
++ *   - 热敏电阻纵轴出现 `-8.0e+5` 负电阻刻度, 曲线被压成贴底直线;
++ *   - 光敏电阻「双对数」标题下画出双曲线;
++ *   - 光控开关的临界照度虚线按 log 定位, 曲线按线性绘制, 两坐标系错开 28.8 px。
++ */
++import { describe, expect, it } from 'vitest';
++import { miniChartDomain, miniChartX, miniChartY, drawMiniChart } from '../../src/rendering/renderingUtils';
++import { createRecordingCanvas } from '../utils/canvasMock';
++
++/** 模拟 NTC 热敏电阻: R = R0·exp(B(1/T-1/T0)), 300K~350K 跨度约 2 个数量级 */
++const ntcData = () => {
++    const xs: number[] = [];
++    const ys: number[] = [];
++    for (let i = 0; i <= 80; i++) {
++        const T = 250 + (100 * i) / 80;
++        xs.push(T);
++        ys.push(1e4 * Math.exp(3950 * (1 / T - 1 / 298)));
++    }
++    return { xs, ys };
++};
++
++describe('miniChartDomain: 对数轴在对数空间取余量', () => {
++    it('全正数据开 logY 后 yMin 仍为正 (不再产生负电阻刻度)', () => {
++        const { xs, ys } = ntcData();
++        const d = miniChartDomain({ xs, ys, logY: true })!;
++        expect(d.logY).toBe(true);
++        expect(d.yMin).toBeGreaterThan(0);
++        expect(d.yMin).toBeLessThan(Math.min(...ys));
++        expect(d.yMax).toBeGreaterThan(Math.max(...ys));
++        // 余量只占 8% 十倍程, 而不是把量程翻倍
++        expect(Math.log10(d.yMax) - Math.log10(d.yMin)).toBeLessThan(2.6);
++    });
++
++    it('数据含非正值时 logY 明确退化 (不做隐形负对数)', () => {
++        const d = miniChartDomain({ xs: [0, 1, 2], ys: [-1, 0, 3], logY: true })!;
++        expect(d.logY).toBe(false);
++        expect(d.yMin).toBeLessThan(0);
++    });
++
++    it('线性轴 clampYZero 仍把下界夹到 0', () => {
++        const d = miniChartDomain({ xs: [0, 1], ys: [0.5, 10], clampYZero: true })!;
++        expect(d.logY).toBe(false);
++        expect(d.yMin).toBe(0);
++        expect(d.yMax).toBeGreaterThan(10);
++    });
++
++    it('坐标映射与域一致: 对数轴下等十倍程等像素', () => {
++        const { xs, ys } = ntcData();
++        const d = miniChartDomain({ xs, ys, logY: true })!;
++        const y1 = miniChartY(d, 1e3, 0, 200);
++        const y2 = miniChartY(d, 1e4, 0, 200);
++        const y3 = miniChartY(d, 1e5, 0, 200);
++        expect(y1 - y2).toBeCloseTo(y2 - y3, 6);
++        expect(miniChartX(d, xs[0]!, 0, 100)).toBeCloseTo(0, 6);
++        expect(miniChartX(d, xs.at(-1)!, 0, 100)).toBeCloseTo(100, 6);
++    });
++});
++
++describe('drawMiniChart: 纵轴刻度可读数且不出现负电阻', () => {
++    const drawLog = () => {
++        const rec = createRecordingCanvas();
++        const { xs, ys } = ntcData();
++        drawMiniChart({
++            ctx: rec.ctx,
++            x: 40,
++            y: 20,
++            w: 200,
++            h: 160,
++            xs,
++            ys,
++            isDark: true,
++            lineColor: '#ef4444',
++            logY: true
++        });
++        return rec.texts;
++    };
++
++    it('对数轴给出多个整十进位刻度, 无负值', () => {
++        const texts = drawLog();
++        expect(texts.some(t => /^-\d/.test(t))).toBe(false);
++        const decadeTicks = texts.filter(t => /^1e\+\d$/.test(t));
++        expect(decadeTicks.length).toBeGreaterThanOrEqual(2);
++    });
++
++    it('线性轴给出 4 段以上刻度', () => {
++        const rec = createRecordingCanvas();
++        drawMiniChart({
++            ctx: rec.ctx,
++            x: 0,
++            y: 0,
++            w: 200,
++            h: 120,
++            xs: [0, 1, 2, 3],
++            ys: [0, 10, 20, 30],
++            isDark: false,
++            lineColor: '#3b82f6'
++        });
++        const numeric = rec.texts.filter(t => /^-?\d+(\.\d+)?$/.test(t));
++        expect(numeric.length).toBeGreaterThanOrEqual(3);
++    });
++});
+diff --git a/visualization/tests/rendering/physics-data-truth.test.ts b/visualization/tests/rendering/physics-data-truth.test.ts
+new file mode 100644
+index 0000000..cb1937f
+--- /dev/null
++++ b/visualization/tests/rendering/physics-data-truth.test.ts
+@@ -0,0 +1,182 @@
++/**
++ * WP02 渲染层数据真源回归 — 画面元素必须由引擎数据与真实量程决定。
++ *
++ * 覆盖 WP01 审计确认的三处「数据失真」:
++ *   1. 声波波形: 行波快照的 px↔m 换算错, 每像素恰好前进一个周期 → 波形恒为直线;
++ *   2. 小灯泡伏安特性: 纵轴量程误取短路电流 E/r, 曲线被压在底部 9% 且两轴无刻度;
++ *   3. 光控开关: 临界照度虚线(按 log 定位)与曲线(退化线性)坐标系不一致。
++ */
++import { beforeAll, describe, expect, it } from 'vitest';
++import { loadAllScenes, getSceneSync } from '../../src/scenes/sceneRegistry';
++import { runSceneSimulation } from '../../src/adapters/physicsCoreAdapter';
++import { drawSoundWaveformScene } from '../../src/rendering/waveOptScenes';
++import { drawBulbVIScene } from '../../src/rendering/electricCircuitScenes';
++import { drawLightControlSwitchScene } from '../../src/rendering/sensorApplicationScenes';
++import { drawThermistorScene, drawPhotoresistorScene } from '../../src/rendering/sensorElementScenes';
++import { miniChartDomain, miniChartY } from '../../src/rendering/renderingUtils';
++import { createRecordingCanvas } from '../utils/canvasMock';
++import type { CanvasCall } from '../utils/canvasMock';
++
++const W = 900;
++const H = 600;
++
++function simulate(sceneId: string) {
++    const config = getSceneSync(sceneId)!;
++    const params = Object.fromEntries(config.parameters.map(p => [p.name, p.value]));
++    const { result, error } = runSceneSimulation(config, params);
++    if (!result || error) throw new Error(error ?? `${sceneId} 引擎结果缺失`);
++    return { params, result };
++}
++
++/** 取出最长的一段连续 lineTo (即被 stroke 的折线主体) */
++function longestPolyline(calls: CanvasCall[]): CanvasCall[] {
++    const runs: CanvasCall[][] = [];
++    let run: CanvasCall[] = [];
++    for (const call of calls) {
++        if (call.name === 'moveTo') {
++            if (run.length) runs.push(run);
++            run = [];
++        } else if (call.name === 'lineTo') {
++            run.push(call);
++        } else if (call.name === 'stroke' || call.name === 'fill') {
++            if (run.length) runs.push(run);
++            run = [];
++        }
++    }
++    if (run.length) runs.push(run);
++    return runs.sort((a, b) => b.length - a.length)[0] ?? [];
++}
++
++beforeAll(async () => {
++    await loadAllScenes();
++});
++
++describe('声波波形: 行波快照必须按 px/m 换算', () => {
++    it('默认 f=440 Hz 时波形不得退化为直线', () => {
++        const { params, result } = simulate('sound-waveform');
++        const rec = createRecordingCanvas({ width: W, height: H });
++        drawSoundWaveformScene({
++            ctx: rec.ctx,
++            width: W,
++            height: H,
++            isDark: true,
++            params,
++            simulationResult: result,
++            currentTime: 0
++        });
++        const line = longestPolyline(rec.calls);
++        const ys = line.map(c => Number(c.args[1]));
++        expect(ys.length).toBeGreaterThan(W * 0.8);
++        const amplitude = (Math.max(...ys) - Math.min(...ys)) / 2;
++        // 振幅参数 0.8 → 50*0.8 = 40 px; 留出插值余量要求 ≥ 25 px
++        expect(amplitude).toBeGreaterThan(25);
++        expect(amplitude).toBeLessThan(45);
++    });
++
++    it('画面明示横轴为距离与演示比例 (非等比实景)', () => {
++        const { params, result } = simulate('sound-waveform');
++        const rec = createRecordingCanvas({ width: W, height: H });
++        drawSoundWaveformScene({
++            ctx: rec.ctx,
++            width: W,
++            height: H,
++            isDark: true,
++            params,
++            simulationResult: result,
++            currentTime: 0.1
++        });
++        expect(rec.texts.some(t => /横轴: 距离 x \(演示比例 1 m = 40 px\)/.test(t))).toBe(true);
++    });
++});
++
++describe('小灯泡伏安特性: 量程取数据上限并给出两轴刻度', () => {
++    it('曲线占图高 ≥ 60% (旧版仅 8.3%)', () => {
++        const { params, result } = simulate('bulb-vi');
++        const rec = createRecordingCanvas({ width: W, height: H });
++        drawBulbVIScene({
++            ctx: rec.ctx,
++            width: W,
++            height: H,
++            isDark: true,
++            params,
++            simulationResult: result,
++            currentTime: 0
++        });
++        const line = longestPolyline(rec.calls);
++        const ys = line.map(c => Number(c.args[1]));
++        const plotHeight = H - 50 - 76;
++        expect((Math.max(...ys) - Math.min(...ys)) / plotHeight).toBeGreaterThan(0.6);
++    });
++
++    it('两轴都有数值刻度 (旧版只有轴名)', () => {
++        const { params, result } = simulate('bulb-vi');
++        const rec = createRecordingCanvas({ width: W, height: H });
++        drawBulbVIScene({
++            ctx: rec.ctx,
++            width: W,
++            height: H,
++            isDark: true,
++            params,
++            simulationResult: result,
++            currentTime: 0
++        });
++        const numeric = rec.texts.filter(t => /^-?\d+(\.\d+)?$/.test(t));
++        expect(numeric.length).toBeGreaterThanOrEqual(8);
++        expect(rec.texts).toContain('电压 U (V)');
++        expect(rec.texts).toContain('电流 I (A)');
++    });
++});
++
++describe('光控开关: 阈值线与曲线共用同一坐标域', () => {
++    it('L_crit 虚线与 log 域映射一致, 且无负照度刻度', () => {
++        const { params, result } = simulate('light-control-switch');
++        const rec = createRecordingCanvas({ width: W, height: H });
++        drawLightControlSwitchScene({
++            ctx: rec.ctx,
++            width: W,
++            height: H,
++            isDark: true,
++            params,
++            simulationResult: result,
++            currentTime: 6
++        });
++        expect(rec.texts.some(t => /^-\d/.test(t))).toBe(false);
++
++        const thrCall = rec.calls.find(c => c.name === 'fillText' && String(c.args[0]).startsWith('L_crit='));
++        expect(thrCall).toBeDefined();
++        const drawnY = Number(thrCall!.args[2]) + 2; // 文本画在 thrY2 - 2
++
++        const chart = result.charts.x_t!;
++        const xs = chart.points.map(p => p.x);
++        const ys = chart.points.map(p => p.y);
++        const domain = miniChartDomain({ xs, ys, logY: true })!;
++        expect(domain.logY).toBe(true);
++        const criticalLux = result.diagnostics.maxValues['criticalLux']!;
++        const expectedY = miniChartY(domain, criticalLux, 50, 0.42 * H);
++        expect(Math.abs(drawnY - expectedY)).toBeLessThan(1);
++        // 10 lx 附近应落在图中部偏低处, 而不是贴底 (线性退化时的表现)
++        expect(expectedY).toBeLessThan(50 + 0.42 * H - 10);
++    });
++});
++
++describe('热敏/光敏电阻: 对数轴不出现负电阻刻度', () => {
++    for (const [sceneId, draw] of [
++        ['thermistor', drawThermistorScene],
++        ['photoresistor', drawPhotoresistorScene]
++    ] as const) {
++        it(`${sceneId} 纵轴刻度全为正值`, () => {
++            const { params, result } = simulate(sceneId);
++            const rec = createRecordingCanvas({ width: W, height: H });
++            draw({
++                ctx: rec.ctx,
++                width: W,
++                height: H,
++                isDark: true,
++                params,
++                simulationResult: result,
++                currentTime: 0
++            });
++            expect(rec.texts.some(t => /^-\d/.test(t))).toBe(false);
++        });
++    }
++});
+diff --git a/visualization/tests/unit/playback-plan.test.ts b/visualization/tests/unit/playback-plan.test.ts
+index 01104b4..3e36026 100644
+--- a/visualization/tests/unit/playback-plan.test.ts
++++ b/visualization/tests/unit/playback-plan.test.ts
+@@ -5,6 +5,7 @@ import { water_diffractionScene } from '../../src/scenes/scenes/mechanics/water-
+ import { mechanical_waveScene } from '../../src/scenes/scenes/mechanics/mechanical-wave';
+ import { collisionScene } from '../../src/scenes/scenes/mechanics/collision';
+ import { oil_filmScene } from '../../src/scenes/scenes/thermodynamics/oil-film';
++import { orbitalScene } from '../../src/scenes/scenes/mechanics/orbital';
+ import { attachPlaybackPlan, getPlaybackPlan, resolvePlaybackPlan } from '../../src/scientific/playbackPlan';
+ import { resolveScenePlaybackMode } from '../../src/scientific/playbackRegistry';
+ import {
+@@ -112,6 +113,43 @@ describe('播放计划：时长与采样的单一真源', () => {
+     });
+ });
+ 
++describe('时间轴口径: 物理轴与教学演示轴显式区分', () => {
++    it('真实轨迹 → physical, 说明里带引擎时长', () => {
++        const params = defaults(alpha_scatteringScene);
++        const result = solveProblem(alpha_scatteringScene.buildProblem(params));
++        const plan = resolvePlaybackPlan(result, { currentScene: 'alpha-scattering', parameters: params });
++        expect(plan.axisKind).toBe('physical');
++        expect(plan.axisNote).toContain('物理时间轴');
++        expect(plan.axisNote).toContain(plan.durationS.toFixed(2));
++    });
++
++    it('长物理时长给出人读换算 (卫星轨道 120 min → 7200 s ≈ 2 h)', () => {
++        const params = defaults(orbitalScene);
++        const result = solveProblem(orbitalScene.buildProblem(params));
++        const plan = resolvePlaybackPlan(result, { currentScene: 'orbital', parameters: params });
++        expect(plan.durationS).toBeCloseTo(7200, 6);
++        expect(plan.axisKind).toBe('physical');
++        expect(plan.axisNote).toContain('h');
++    });
++
++    it('水波这类引擎占位轴 → demonstration, 明确不对应物理时刻', () => {
++        const params = defaults(water_diffractionScene);
++        const result = solveProblem(water_diffractionScene.buildProblem(params));
++        const plan = resolvePlaybackPlan(result, { currentScene: 'water-diffraction', parameters: params });
++        expect(plan.axisKind).toBe('demonstration');
++        expect(plan.axisNote).toContain('教学演示轴');
++        expect(plan.axisNote).toContain('参数');
++    });
++
++    it('静态示意 → none, 并说明画面随参数更新', () => {
++        const params = defaults(oil_filmScene);
++        const result = solveProblem(oil_filmScene.buildProblem(params));
++        const plan = resolvePlaybackPlan(result, { currentScene: 'oil-film', parameters: params });
++        expect(plan.axisKind).toBe('none');
++        expect(plan.axisNote).toContain('静态示意');
++    });
++});
++
+ describe('播放策略注册表 A–E 分类', () => {
+     const flags = { pendulum: true, collision: true, projectile: true };
+     const plan = (scene: string, params: Record<string, number>) => {
+diff --git a/visualization/tests/unit/scene-parameter-contract.test.ts b/visualization/tests/unit/scene-parameter-contract.test.ts
+new file mode 100644
+index 0000000..ac85ef9
+--- /dev/null
++++ b/visualization/tests/unit/scene-parameter-contract.test.ts
+@@ -0,0 +1,70 @@
++/**
++ * 场景参数契约 — 参数面板声明必须可操作、可求解。
++ *
++ * 事故: 卡文迪什「悬丝扭转常数 k」声明 `step: 0`, 原生 range 退化为整数步进并把
++ * 默认 1e-4 夹到 min=1e-10, 滑块停在最左端且拖动无效 (WP01 严重项)。
++ * 这里对全部场景做静态契约检查, 防止同类声明再次混入。
++ */
++import { beforeAll, describe, expect, it } from 'vitest';
++import { loadAllScenes, getScenesSync } from '../../src/scenes/sceneRegistry';
++
++beforeAll(async () => {
++    await loadAllScenes();
++});
++
++describe('场景参数契约', () => {
++    it('每个参数: step>0, min<max, 默认值与初值都在量程内且为有限数', () => {
++        const scenes = getScenesSync();
++        expect(scenes.length).toBeGreaterThan(100);
++        const problems: string[] = [];
++        for (const scene of scenes) {
++            for (const p of scene.parameters) {
++                const where = `${scene.id}/${p.name}`;
++                for (const [key, v] of Object.entries({
++                    min: p.min,
++                    max: p.max,
++                    step: p.step,
++                    value: p.value,
++                    default: p.default
++                })) {
++                    if (!Number.isFinite(v)) problems.push(`${where}: ${key} 非有限值`);
++                }
++                if (!Number.isFinite(p.step)) problems.push(`${where}: step 非有限值`);
++                // step=0 表示连续可调, 只允许声明了对数滑块的参数 (线性滑块会退化)
++                if (!(p.step > 0) && p.scale !== 'log') problems.push(`${where}: step=${p.step} 会让滑块失效`);
++                if (!(p.max > p.min)) problems.push(`${where}: max<=min`);
++                for (const key of ['value', 'default'] as const) {
++                    if (p[key] < p.min || p[key] > p.max) problems.push(`${where}: ${key}=${p[key]} 越界`);
++                }
++                if (p.scale === 'log' && !(p.min > 0)) problems.push(`${where}: 对数刻度要求 min>0`);
++            }
++        }
++        expect(problems).toEqual([]);
++    });
++
++    it('卡文迪什 k 使用对数刻度, 拖动可覆盖 4 个以上数量级', () => {
++        const scene = getScenesSync().find(s => s.id === 'cavendish')!;
++        const k = scene.parameters.find(p => p.name === 'torsionConst')!;
++        expect(k.scale).toBe('log');
++        expect(Math.log10(k.max) - Math.log10(k.min)).toBeGreaterThanOrEqual(4);
++        expect(k.default).toBeGreaterThan(k.min);
++        expect(k.default).toBeLessThan(k.max);
++    });
++
++    it('场景默认参数能映射进 buildProblem (时长有效, 物体/约束非空)', () => {
++        const problems: string[] = [];
++        for (const scene of getScenesSync()) {
++            const params = Object.fromEntries(scene.parameters.map(p => [p.name, p.default]));
++            const problem = scene.buildProblem(params) as unknown as {
++                bodies?: unknown[];
++                constraints?: Record<string, unknown>;
++                timeConfig?: { duration?: number };
++            };
++            const hasModelInput = (problem.bodies?.length ?? 0) > 0 || !!problem.constraints;
++            if (!hasModelInput) problems.push(`${scene.id}: 既无 bodies 也无 constraints`);
++            const duration = problem.timeConfig?.duration;
++            if (duration !== undefined && !(duration > 0)) problems.push(`${scene.id}: duration 非正`);
++        }
++        expect(problems).toEqual([]);
++    });
++});
+-- 
+2.47.3
+
