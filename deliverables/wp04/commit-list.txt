@@ -1,0 +1,11 @@
+Baseline commit:            fa8d487
+WP02/WP03 baseline commit:  1bb0efe  chore: apply WP02/WP03 baseline (fa8d487)
+WP04 commit:                f3d6d81  feat(wp04): unify 2D physics board layout and visual language
+Cumulative patch:           deliverables/wp04/wp04-cumulative.patch  (base..WP04, evidence excluded)
+
+Verification:
+  npm run precheck  -> exit 0
+  physics-core      -> 1315 tests / 135 files passed
+  visualization     -> 2477 tests / 132 files passed
+  total             -> 3792 tests passed
+  bundle            -> SimulationCanvas 107.3 kB / 115 kB; scene-mechanics 24.0 kB / 60 kB; vendor-board 1.7 kB / 60 kB

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WP04 · 2D 科学可视化重构：修改前后对比</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 32px 64px; background: #0b1220; color: #e2e8f0; font: 14px/1.6 "Noto Sans SC", "PingFang SC", sans-serif; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 40px 0 10px; padding-top: 18px; border-top: 1px solid #1e293b; }
+  h3 { font-size: 14px; font-weight: 600; color: #93c5fd; margin: 22px 0 8px; }
+  p.lead { color: #94a3b8; margin: 0 0 18px; max-width: 980px; }
+  .pair { margin: 0 0 22px; background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; overflow: hidden; }
+  .pair figcaption { padding: 10px 14px; font-weight: 600; color: #cbd5e1; border-bottom: 1px solid #1e293b; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #1e293b; }
+  .row > div { position: relative; background: #0b1220; padding: 10px; }
+  .row img { width: 100%; display: block; border-radius: 4px; }
+  .tag { position: absolute; top: 14px; left: 14px; z-index: 1; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .before { background: #7f1d1d; color: #fecaca; }
+  .after { background: #14532d; color: #bbf7d0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
+  .grid .pair { margin: 0; }
+  .grid .row { grid-template-columns: 1fr 1fr; }
+  .note { color: #94a3b8; font-size: 12px; }
+  a { color: #7dd3fc; }
+  @media (max-width: 900px) { body { padding: 18px; } .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>WP04 · 2D 科学可视化重构：修改前后对比</h1>
+<p class="lead">基线：physical-modelvis @ fa8d487 + WP02/WP03 累积补丁。修改前为通用工程化画布（固定像素 HUD、内容集中在上半区、标签互相遮挡）；修改后统一为“标题 / 读数 / 核心绘制 / 图例 / 公式结论”的教科书版面，几何与读数全部来自 physics-core / SimulationResult。</p>
+<p class="note">共 15 个精修场景 × 2 档基础视口（1440×900、390×844，深色）+ 3 个代表场景 × 6 档视口 × 深浅双主题。全部截图为 Canvas 元素本身，尺寸与内核 DPI 无关。</p>
+
+<h2>15 个精修场景（1440×900 · 深色）</h2>
+<figure class="pair">
+      <figcaption>平抛与斜抛 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-1440x900-dark.png" alt="平抛与斜抛 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-1440x900-dark.png" alt="平抛与斜抛 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>自由落体 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/free-fall-1440x900-dark.png" alt="自由落体 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/free-fall-1440x900-dark.png" alt="自由落体 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>单摆 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/simple-pendulum-1440x900-dark.png" alt="单摆 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/simple-pendulum-1440x900-dark.png" alt="单摆 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹簧振子 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/spring-1440x900-dark.png" alt="弹簧振子 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/spring-1440x900-dark.png" alt="弹簧振子 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-1440x900-dark.png" alt="弹性与非弹性碰撞 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-1440x900-dark.png" alt="弹性与非弹性碰撞 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>匀速圆周运动 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/circular-motion-1440x900-dark.png" alt="匀速圆周运动 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/circular-motion-1440x900-dark.png" alt="匀速圆周运动 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>带电粒子在磁场中的运动 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/magnetic-field-1440x900-dark.png" alt="带电粒子在磁场中的运动 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/magnetic-field-1440x900-dark.png" alt="带电粒子在磁场中的运动 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-1440x900-dark.png" alt="双缝干涉 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-1440x900-dark.png" alt="双缝干涉 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>单缝衍射 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/single-slit-1440x900-dark.png" alt="单缝衍射 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/single-slit-1440x900-dark.png" alt="单缝衍射 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>水波衍射 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/water-diffraction-1440x900-dark.png" alt="水波衍射 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/water-diffraction-1440x900-dark.png" alt="水波衍射 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>全息照相 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/hologram-1440x900-dark.png" alt="全息照相 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/hologram-1440x900-dark.png" alt="全息照相 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>电磁感应 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/em-induction-1440x900-dark.png" alt="电磁感应 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/em-induction-1440x900-dark.png" alt="电磁感应 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>玻尔氢原子模型 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/bohr-1440x900-dark.png" alt="玻尔氢原子模型 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/bohr-1440x900-dark.png" alt="玻尔氢原子模型 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>电子衍射 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/electron-diffraction-1440x900-dark.png" alt="电子衍射 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/electron-diffraction-1440x900-dark.png" alt="电子衍射 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>α 粒子散射 · 1440×900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/alpha-scattering-1440x900-dark.png" alt="α 粒子散射 · 1440×900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/alpha-scattering-1440x900-dark.png" alt="α 粒子散射 · 1440×900 · 深色 修改后"></div>
+      </div>
+    </figure>
+
+<h2>六档视口 × 深浅主题（代表场景）</h2>
+<p class="note">视口：320×640、390×844、768×1024、1366×768、1440×900、1920×1080。每格左为修改前、右为修改后。</p>
+<h3>320x640 · 深色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 320x640 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-320x640-dark.png" alt="平抛与斜抛 · 320x640 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-320x640-dark.png" alt="平抛与斜抛 · 320x640 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 320x640 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-320x640-dark.png" alt="弹性与非弹性碰撞 · 320x640 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-320x640-dark.png" alt="弹性与非弹性碰撞 · 320x640 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 320x640 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-320x640-dark.png" alt="双缝干涉 · 320x640 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-320x640-dark.png" alt="双缝干涉 · 320x640 · 深色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>320x640 · 浅色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 320x640 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-320x640-light.png" alt="平抛与斜抛 · 320x640 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-320x640-light.png" alt="平抛与斜抛 · 320x640 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 320x640 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-320x640-light.png" alt="弹性与非弹性碰撞 · 320x640 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-320x640-light.png" alt="弹性与非弹性碰撞 · 320x640 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 320x640 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-320x640-light.png" alt="双缝干涉 · 320x640 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-320x640-light.png" alt="双缝干涉 · 320x640 · 浅色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>390x844 · 深色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 390x844 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-390x844-dark.png" alt="平抛与斜抛 · 390x844 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-390x844-dark.png" alt="平抛与斜抛 · 390x844 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 390x844 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-390x844-dark.png" alt="弹性与非弹性碰撞 · 390x844 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-390x844-dark.png" alt="弹性与非弹性碰撞 · 390x844 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 390x844 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-390x844-dark.png" alt="双缝干涉 · 390x844 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-390x844-dark.png" alt="双缝干涉 · 390x844 · 深色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>390x844 · 浅色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 390x844 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-390x844-light.png" alt="平抛与斜抛 · 390x844 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-390x844-light.png" alt="平抛与斜抛 · 390x844 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 390x844 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-390x844-light.png" alt="弹性与非弹性碰撞 · 390x844 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-390x844-light.png" alt="弹性与非弹性碰撞 · 390x844 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 390x844 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-390x844-light.png" alt="双缝干涉 · 390x844 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-390x844-light.png" alt="双缝干涉 · 390x844 · 浅色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>768x1024 · 深色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 768x1024 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-768x1024-dark.png" alt="平抛与斜抛 · 768x1024 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-768x1024-dark.png" alt="平抛与斜抛 · 768x1024 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 768x1024 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-768x1024-dark.png" alt="弹性与非弹性碰撞 · 768x1024 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-768x1024-dark.png" alt="弹性与非弹性碰撞 · 768x1024 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 768x1024 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-768x1024-dark.png" alt="双缝干涉 · 768x1024 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-768x1024-dark.png" alt="双缝干涉 · 768x1024 · 深色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>768x1024 · 浅色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 768x1024 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-768x1024-light.png" alt="平抛与斜抛 · 768x1024 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-768x1024-light.png" alt="平抛与斜抛 · 768x1024 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 768x1024 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-768x1024-light.png" alt="弹性与非弹性碰撞 · 768x1024 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-768x1024-light.png" alt="弹性与非弹性碰撞 · 768x1024 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 768x1024 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-768x1024-light.png" alt="双缝干涉 · 768x1024 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-768x1024-light.png" alt="双缝干涉 · 768x1024 · 浅色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>1366x768 · 深色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 1366x768 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-1366x768-dark.png" alt="平抛与斜抛 · 1366x768 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-1366x768-dark.png" alt="平抛与斜抛 · 1366x768 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 1366x768 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-1366x768-dark.png" alt="弹性与非弹性碰撞 · 1366x768 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-1366x768-dark.png" alt="弹性与非弹性碰撞 · 1366x768 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 1366x768 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-1366x768-dark.png" alt="双缝干涉 · 1366x768 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-1366x768-dark.png" alt="双缝干涉 · 1366x768 · 深色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>1366x768 · 浅色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 1366x768 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-1366x768-light.png" alt="平抛与斜抛 · 1366x768 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-1366x768-light.png" alt="平抛与斜抛 · 1366x768 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 1366x768 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-1366x768-light.png" alt="弹性与非弹性碰撞 · 1366x768 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-1366x768-light.png" alt="弹性与非弹性碰撞 · 1366x768 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 1366x768 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-1366x768-light.png" alt="双缝干涉 · 1366x768 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-1366x768-light.png" alt="双缝干涉 · 1366x768 · 浅色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>1440x900 · 深色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 1440x900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-1440x900-dark.png" alt="平抛与斜抛 · 1440x900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-1440x900-dark.png" alt="平抛与斜抛 · 1440x900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 1440x900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-1440x900-dark.png" alt="弹性与非弹性碰撞 · 1440x900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-1440x900-dark.png" alt="弹性与非弹性碰撞 · 1440x900 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 1440x900 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-1440x900-dark.png" alt="双缝干涉 · 1440x900 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-1440x900-dark.png" alt="双缝干涉 · 1440x900 · 深色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>1440x900 · 浅色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 1440x900 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-1440x900-light.png" alt="平抛与斜抛 · 1440x900 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-1440x900-light.png" alt="平抛与斜抛 · 1440x900 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 1440x900 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-1440x900-light.png" alt="弹性与非弹性碰撞 · 1440x900 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-1440x900-light.png" alt="弹性与非弹性碰撞 · 1440x900 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 1440x900 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-1440x900-light.png" alt="双缝干涉 · 1440x900 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-1440x900-light.png" alt="双缝干涉 · 1440x900 · 浅色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>1920x1080 · 深色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 1920x1080 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-1920x1080-dark.png" alt="平抛与斜抛 · 1920x1080 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-1920x1080-dark.png" alt="平抛与斜抛 · 1920x1080 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 1920x1080 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-1920x1080-dark.png" alt="弹性与非弹性碰撞 · 1920x1080 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-1920x1080-dark.png" alt="弹性与非弹性碰撞 · 1920x1080 · 深色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 1920x1080 · 深色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-1920x1080-dark.png" alt="双缝干涉 · 1920x1080 · 深色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-1920x1080-dark.png" alt="双缝干涉 · 1920x1080 · 深色 修改后"></div>
+      </div>
+    </figure></div>
+<h3>1920x1080 · 浅色</h3>
+<div class="grid"><figure class="pair">
+      <figcaption>平抛与斜抛 · 1920x1080 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/projectile-1920x1080-light.png" alt="平抛与斜抛 · 1920x1080 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/projectile-1920x1080-light.png" alt="平抛与斜抛 · 1920x1080 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>弹性与非弹性碰撞 · 1920x1080 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/collision-1920x1080-light.png" alt="弹性与非弹性碰撞 · 1920x1080 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/collision-1920x1080-light.png" alt="弹性与非弹性碰撞 · 1920x1080 · 浅色 修改后"></div>
+      </div>
+    </figure>
+<figure class="pair">
+      <figcaption>双缝干涉 · 1920x1080 · 浅色</figcaption>
+      <div class="row">
+        <div><span class="tag before">修改前</span><img src="screens-before/interference-1920x1080-light.png" alt="双缝干涉 · 1920x1080 · 浅色 修改前"></div>
+        <div><span class="tag after">修改后</span><img src="screens-after/interference-1920x1080-light.png" alt="双缝干涉 · 1920x1080 · 浅色 修改后"></div>
+      </div>
+    </figure></div>
+
+</body>
+</html>
