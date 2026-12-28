@@ -53,7 +53,8 @@ describe('力的合成: 特征夹角的解析值', () => {
         expect(Number(at(180))).toBeCloseTo(1, 6);
 
         const curve = chartsOf(result, 'force-composition')!.F_theta!.points;
-        const valueAt = (deg: number) => curve.reduce((best, p) => (Math.abs(p.x - deg) < Math.abs(best.x - deg) ? p : best)).y;
+        const valueAt = (deg: number) =>
+            curve.reduce((best, p) => (Math.abs(p.x - deg) < Math.abs(best.x - deg) ? p : best)).y;
         expect(valueAt(0)).toBeCloseTo(7, 6);
         expect(valueAt(90)).toBeCloseTo(5, 6);
         expect(valueAt(180)).toBeCloseTo(1, 6);
@@ -76,7 +77,9 @@ describe('力的合成: 全程扫掠角 / 引擎 / 读数一致', () => {
             const sweep = expectedSweep(p.t);
             expect(p.velocity.x).toBeCloseTo(sweep, 6);
             expect(p.velocity.y).toBeCloseTo(analytic(sweep), 6);
-            const expectedDir = (Math.atan2(4 * Math.sin((sweep * Math.PI) / 180), 3 + 4 * Math.cos((sweep * Math.PI) / 180)) * 180) / Math.PI;
+            const expectedDir =
+                (Math.atan2(4 * Math.sin((sweep * Math.PI) / 180), 3 + 4 * Math.cos((sweep * Math.PI) / 180)) * 180) /
+                Math.PI;
             expect((Math.atan2(p.position.y, p.position.x) * 180) / Math.PI).toBeCloseTo(expectedDir, 6);
         }
     });

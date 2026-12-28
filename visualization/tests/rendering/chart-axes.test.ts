@@ -242,8 +242,7 @@ describe('光控开关: 临界照度阈值线必须落在曲线上', () => {
         const bottomY = Math.max(...curveYs);
         const expectedY =
             topY +
-            ((Math.log10(eMax) - Math.log10(criticalLux)) / (Math.log10(eMax) - Math.log10(eMin))) *
-                (bottomY - topY);
+            ((Math.log10(eMax) - Math.log10(criticalLux)) / (Math.log10(eMax) - Math.log10(eMin))) * (bottomY - topY);
         expect(Math.abs(thrY! - expectedY)).toBeLessThan(2);
     });
 });

@@ -2,7 +2,13 @@ import { create } from 'zustand';
 import type { SimulationResult, TrajectoryPoint } from 'physics-core';
 import { createPhysicsPendulumSource } from '../scientific/physicsPendulumSource';
 import { createManagedPlaybackController } from '../scientific/managedPlaybackController';
-import { attachPlaybackPlan, getPlaybackPlan, planStepSeconds, recordedPlaybackPlan, resolvePlaybackPlan } from '../scientific/playbackPlan';
+import {
+    attachPlaybackPlan,
+    getPlaybackPlan,
+    planStepSeconds,
+    recordedPlaybackPlan,
+    resolvePlaybackPlan
+} from '../scientific/playbackPlan';
 import type { PlaybackPlan } from '../scientific/playbackPlan';
 import { frameSceneId, isManagedMode, resolveScenePlaybackMode } from '../scientific/playbackRegistry';
 import { createDeltaClampedClock } from '../scientific/playbackTimeline';

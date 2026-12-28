@@ -116,7 +116,16 @@ describe('NumberField · 对数刻度', () => {
 
     it('卡文迪什 k (1e-10..1e-2, 默认 1e-4) 的滑块停在中间, 不再停在最左端', () => {
         const { container } = render(
-            <NumberField label="悬丝扭转常数 k" unit="N·m/rad" min={1e-10} max={1e-2} step={0} scale="log" value={1e-4} onChange={() => {}} />
+            <NumberField
+                label="悬丝扭转常数 k"
+                unit="N·m/rad"
+                min={1e-10}
+                max={1e-2}
+                step={0}
+                scale="log"
+                value={1e-4}
+                onChange={() => {}}
+            />
         );
         const range = rangeOf(container);
         expect(range.min).toBe('0');
