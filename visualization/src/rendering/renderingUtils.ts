@@ -11,6 +11,18 @@
  * 3. roundRectPath 使用 gapScenes 的 r=min(r,w/2,h/2) 防溢出版本，最安全
  */
 
+import {
+    createAxisScale,
+    createChartFrame,
+    formatAxisTick,
+    LOG_DEGRADED_NOTE,
+    type ChartFrame,
+    type ChartMark,
+    type ChartPoint
+} from './chartAxes';
+
+export type { ChartFrame, ChartMark, ChartPoint } from './chartAxes';
+
 export { getFrame } from '../utils/frameUtils';
 
 // ============================================================
@@ -444,7 +456,73 @@ export function seededRand(seed: number): number {
     return v - Math.floor(v);
 }
 
-/** 绘制一个 mini 折线图 (带坐标轴) */
+/**
+ * mini 折线图的坐标域 — 绘制与叠加标注共用的单一刻度定义。
+ *
+ * 兼容旧调用方的轻量视图; 新代码应直接用 `chartAxes` 的 `AxisScale` / `ChartFrame`
+ * (drawMiniChart 会返回同一份投影, 阈值线与工作点直接读它)。
+ */
+export interface MiniChartDomain {
+    xMin: number;
+    xMax: number;
+    yMin: number;
+    yMax: number;
+    logX: boolean;
+    logY: boolean;
+}
+
+/**
+ * 计算 mini 折线图的坐标域 (不绘制)。
+ *
+ * 对数轴的余量必须在**对数空间**施加: 旧实现先给线性量程加 12% 余量, 于是 yMin
+ * 变成负数, `logY` 判定失败静默退化为线性轴, 电阻图上出现「-1.2e+5 Ω」这类物理上
+ * 不可能的负电阻刻度。现在统一委托 `createAxisScale`, 退化不再隐形。
+ */
+export function miniChartDomain(opts: {
+    xs: number[];
+    ys: number[];
+    logX?: boolean;
+    logY?: boolean;
+    clampYZero?: boolean;
+}): MiniChartDomain | null {
+    const { xs, ys } = opts;
+    if (xs.length === 0 || ys.length === 0) return null;
+    const x = createAxisScale({ values: xs, kind: opts.logX ? 'log' : 'linear', padRatio: 0 });
+    const y = createAxisScale({
+        values: ys,
+        kind: opts.logY ? 'log' : 'linear',
+        clampZero: opts.clampYZero
+    });
+    return { xMin: x.min, xMax: x.max, yMin: y.min, yMax: y.max, logX: x.kind === 'log', logY: y.kind === 'log' };
+}
+
+/** 数值 → 图表横坐标 (与 drawMiniChart 内部映射一致) */
+export function miniChartX(domain: MiniChartDomain, x: number, left: number, w: number): number {
+    const scale = createAxisScale({
+        values: [domain.xMin, domain.xMax],
+        kind: domain.logX ? 'log' : 'linear',
+        padRatio: 0
+    });
+    return left + scale.position(x) * w;
+}
+
+/** 数值 → 图表纵坐标 (与 drawMiniChart 内部映射一致) */
+export function miniChartY(domain: MiniChartDomain, y: number, top: number, h: number): number {
+    const scale = createAxisScale({
+        values: [domain.yMin, domain.yMax],
+        kind: domain.logY ? 'log' : 'linear',
+        padRatio: 0,
+        clampZero: false
+    });
+    return top + h - scale.position(y) * h;
+}
+
+/**
+ * 绘制一个 mini 折线图 (带坐标轴)。
+ *
+ * 返回本次绘制的 `ChartFrame`; 调用方必须用它投影阈值线、工作点等叠加元素,
+ * 不得再自行复刻 `(v - min) / (max - min)` —— 否则对数轴与余量会让叠加线错位。
+ */
 export function drawMiniChart(opts: {
     ctx: CanvasRenderingContext2D;
     x: number;
@@ -458,6 +536,7 @@ export function drawMiniChart(opts: {
     label?: string;
     xLabel?: string;
     yLabel?: string;
+    /** 尖峰/特征点竖线 (兼容旧接口, 等价于一条垂直 mark) */
     showPeakX?: number;
     peakLabel?: string;
     fillUnder?: string;
@@ -466,12 +545,26 @@ export function drawMiniChart(opts: {
     /**
      * 下界夹到 0 (数据全非负时用)。
      *
-     * 默认会按量程上下各留 12% 余量, 于是全正数据 (电阻、速率、能量…) 的
-     * 纵轴下界会跑到 0 以下, 刻度上出现「-0.01 Ω」这类**物理上不可能的负电阻**读数。
-     * 置 true 后下界不低于 0。
+     * 默认会按量程上下各留 12% 余量, 于是全正数据的纵轴下界会跑到 0 以下,
+     * 刻度上出现「-0.01 Ω」这类**物理上不可能的负电阻**读数。置 true 后下界不低于 0。
      */
     clampYZero?: boolean;
-}): void {
+    /** 必须落在显示域内的参考值 (阈值/工作点), 防止叠加元素被裁到画框外 */
+    includeX?: readonly number[];
+    includeY?: readonly number[];
+    /** 叠加参考线 (阈值线、平衡值、尖峰) */
+    marks?: readonly ChartMark[];
+    /** 叠加工作点 (当前状态、交点) */
+    points?: readonly ChartPoint[];
+    /** 参考水平线 (兼容旧接口) */
+    dashedRefY?: number;
+    refColor?: string;
+    refLabel?: string;
+    /** 纵轴刻度文字格式化 */
+    yFormatter?: (v: number) => string;
+    /** 是否绘制横轴数值刻度 (默认 true) */
+    showXTicks?: boolean;
+}): ChartFrame | null {
     const {
         ctx,
         x,
@@ -489,21 +582,52 @@ export function drawMiniChart(opts: {
         fillUnder,
         logX,
         logY,
-        clampYZero
+        clampYZero,
+        includeX,
+        includeY,
+        points,
+        dashedRefY,
+        refColor,
+        refLabel,
+        yFormatter,
+        showXTicks
     } = opts;
-    if (xs.length === 0 || ys.length === 0) return;
+    if (xs.length === 0 || ys.length === 0) return null;
+    if (!(w > 20) || !(h > 20)) return null;
 
-    const xMin = xs[0]!;
-    const xMax = xs[xs.length - 1]!;
-    let yMin = Math.min(...ys);
-    let yMax = Math.max(...ys);
-    if (yMax - yMin < 1e-9) {
-        yMax = yMin + 1;
-    }
-    const padY = (yMax - yMin) * 0.12;
-    yMin -= padY;
-    yMax += padY;
-    if (clampYZero && yMin < 0) yMin = 0;
+    // 叠加元素并进量程: 阈值线/工作点必须可见, 而不是被 12% 余量挤到画框外。
+    const marks: ChartMark[] = [...(opts.marks ?? [])];
+    if (dashedRefY !== undefined)
+        marks.push({ axis: 'y', value: dashedRefY, color: refColor ?? '#ef4444', label: refLabel, dash: [4, 3] });
+    if (showPeakX !== undefined)
+        marks.push({ axis: 'x', value: showPeakX, color: '#ef4444', label: peakLabel, dash: [4, 3] });
+    const extraPoints = points ?? [];
+    const frame = createChartFrame({
+        left: x,
+        top: y,
+        width: w,
+        height: h,
+        x: createAxisScale({
+            values: xs,
+            kind: logX ? 'log' : 'linear',
+            include: [
+                ...(includeX ?? []),
+                ...marks.filter(m => m.axis === 'x').map(m => m.value),
+                ...extraPoints.map(p => p.x)
+            ],
+            padRatio: 0
+        }),
+        y: createAxisScale({
+            values: ys,
+            kind: logY ? 'log' : 'linear',
+            include: [
+                ...(includeY ?? []),
+                ...marks.filter(m => m.axis === 'y').map(m => m.value),
+                ...extraPoints.map(p => p.y)
+            ],
+            clampZero: clampYZero
+        })
+    });
 
     ctx.fillStyle = isDark ? 'rgba(15,23,42,0.55)' : 'rgba(255,255,255,0.65)';
     roundRectPath(ctx, x, y, w, h, 6);
@@ -513,38 +637,50 @@ export function drawMiniChart(opts: {
     roundRectPath(ctx, x, y, w, h, 6);
     ctx.stroke();
 
-    const useLogX = logX && xMin > 0 && xMax > 0;
-    const useLogY = logY && yMin > 0 && yMax > 0;
-    const logXMin = useLogX ? Math.log10(xMin) : 0;
-    const logXMax = useLogX ? Math.log10(xMax) : 1;
-    const logYMin = useLogY ? Math.log10(yMin) : 0;
-    const logYMax = useLogY ? Math.log10(yMax) : 1;
+    // --- 刻度与网格: 横纵轴共用 AxisScale, 对数轴取整十进位 ---
+    const yTicks = frame.y.ticks(4);
+    const xTicks = frame.x.ticks(4);
+    const tickColor = isDark ? '#94a3b8' : '#64748b';
+    const gridColor = isDark ? 'rgba(148,163,184,0.13)' : 'rgba(100,116,139,0.09)';
 
-    const sx = (xv: number) => {
-        if (useLogX) return x + ((Math.log10(Math.max(xMin, xv)) - logXMin) / (logXMax - logXMin)) * w;
-        return x + ((xv - xMin) / (xMax - xMin)) * w;
-    };
-    const sy = (yv: number) => {
-        if (useLogY) return y + h - ((Math.log10(Math.max(yMin, yv)) - logYMin) / (logYMax - logYMin)) * h;
-        return y + h - ((yv - yMin) / (yMax - yMin)) * h;
-    };
-
-    ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.15)' : 'rgba(100,116,139,0.10)';
+    ctx.font = '9px monospace';
     ctx.lineWidth = 1;
-    for (let i = 1; i < 4; i++) {
-        const gx = x + (w * i) / 4;
+    for (const v of xTicks) {
+        const px = frame.px(v);
+        if (px < x + 2 || px > x + w - 2) continue;
+        ctx.strokeStyle = gridColor;
         ctx.beginPath();
-        ctx.moveTo(gx, y);
-        ctx.lineTo(gx, y + h);
+        ctx.moveTo(px, y);
+        ctx.lineTo(px, y + h);
         ctx.stroke();
+        if (showXTicks !== false && w >= 140) {
+            ctx.fillStyle = tickColor;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(formatAxisTick(v, Math.abs(frame.x.max - frame.x.min)), px, y + h - 3);
+        }
     }
+    for (const v of yTicks) {
+        const py = frame.py(v);
+        if (!Number.isFinite(py) || py < y + 5 || py > y + h - 3) continue;
+        ctx.strokeStyle = gridColor;
+        ctx.beginPath();
+        ctx.moveTo(x, py);
+        ctx.lineTo(x + w, py);
+        ctx.stroke();
+        ctx.fillStyle = tickColor;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(yFormatter ? yFormatter(v) : formatAxisTick(v, Math.abs(frame.y.max - frame.y.min)), x + 4, py);
+    }
+    ctx.textBaseline = 'alphabetic';
 
     if (fillUnder) {
         ctx.fillStyle = fillUnder;
         ctx.beginPath();
-        ctx.moveTo(sx(xs[0]!), y + h);
-        for (let i = 0; i < xs.length; i++) ctx.lineTo(sx(xs[i]!), sy(ys[i]!));
-        ctx.lineTo(sx(xs[xs.length - 1]!), y + h);
+        ctx.moveTo(frame.px(xs[0]!), y + h);
+        for (let i = 0; i < xs.length; i++) ctx.lineTo(frame.px(xs[i]!), frame.py(ys[i]!));
+        ctx.lineTo(frame.px(xs[xs.length - 1]!), y + h);
         ctx.closePath();
         ctx.fill();
     }
@@ -553,42 +689,84 @@ export function drawMiniChart(opts: {
     ctx.lineWidth = 2;
     ctx.beginPath();
     for (let i = 0; i < xs.length; i++) {
-        const px = sx(xs[i]!);
-        const py = sy(ys[i]!);
+        const px = frame.px(xs[i]!);
+        const py = frame.py(ys[i]!);
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
     }
     ctx.stroke();
 
-    if (showPeakX !== undefined) {
-        const px = sx(showPeakX);
-        if (px >= x && px <= x + w) {
-            ctx.strokeStyle = '#ef4444';
-            ctx.lineWidth = 1.5;
-            ctx.setLineDash([4, 3]);
-            ctx.beginPath();
+    // --- 叠加参考线 (与曲线共用同一投影) ---
+    for (const mark of marks) {
+        const color = mark.color ?? '#ef4444';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = mark.width ?? 1;
+        ctx.setLineDash(mark.dash ? [...mark.dash] : [4, 3]);
+        ctx.beginPath();
+        if (mark.axis === 'y') {
+            const py = frame.py(mark.value);
+            if (!Number.isFinite(py)) continue;
+            ctx.moveTo(x, py);
+            ctx.lineTo(x + w, py);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            if (mark.label) {
+                ctx.fillStyle = color;
+                ctx.font = '9px sans-serif';
+                ctx.textAlign = mark.labelSide === 'start' ? 'left' : 'right';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText(mark.label, mark.labelSide === 'start' ? x + 4 : x + w - 4, py - 2);
+            }
+        } else {
+            const px = frame.px(mark.value);
+            if (!Number.isFinite(px)) continue;
             ctx.moveTo(px, y);
             ctx.lineTo(px, y + h);
             ctx.stroke();
             ctx.setLineDash([]);
-            if (peakLabel) {
-                ctx.fillStyle = '#ef4444';
-                ctx.font = 'bold 10px sans-serif';
+            if (mark.label) {
+                ctx.fillStyle = color;
+                ctx.font = 'bold 9px sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText(peakLabel, px, y - 4);
+                ctx.textBaseline = 'bottom';
+                ctx.fillText(mark.label, px, y + 10);
             }
+        }
+        ctx.setLineDash([]);
+        ctx.textBaseline = 'alphabetic';
+    }
+
+    // --- 叠加工作点 ---
+    for (const point of extraPoints) {
+        const px = frame.px(point.x);
+        const py = frame.py(point.y);
+        if (!Number.isFinite(px) || !Number.isFinite(py)) continue;
+        ctx.fillStyle = point.color ?? '#ffffff';
+        ctx.beginPath();
+        ctx.arc(px, py, point.radius ?? 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = point.color ?? '#fbbf24';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        if (point.label) {
+            ctx.fillStyle = point.color ?? tickColor;
+            ctx.font = '9px sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(point.label, px + 5, py - 4);
+            ctx.textBaseline = 'alphabetic';
         }
     }
 
-    const formatVal = (v: number) =>
-        Math.abs(v) > 1e4 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(1) : v.toFixed(2);
-
-    ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
-    ctx.font = '10px monospace';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText(formatVal(yMax), x + 4, y + 4);
-    ctx.fillText(formatVal(yMin), x + 4, y + h - 14);
+    // --- 对数轴退化提示: 不允许静默成线性 ---
+    if (frame.y.degraded || frame.x.degraded) {
+        ctx.fillStyle = isDark ? '#fca5a5' : '#b91c1c';
+        ctx.font = '9px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText(LOG_DEGRADED_NOTE, x + w - 4, y + 4);
+        ctx.textBaseline = 'alphabetic';
+    }
 
     if (label) {
         ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
@@ -601,6 +779,7 @@ export function drawMiniChart(opts: {
         ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
         ctx.font = '10px sans-serif';
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
         ctx.fillText(xLabel, x + w / 2, y + h + 16);
     }
     if (yLabel) {
@@ -613,6 +792,7 @@ export function drawMiniChart(opts: {
         ctx.fillText(yLabel, 0, 0);
         ctx.restore();
     }
+    return frame;
 }
 
 /** 带标签的能量/热流箭头 */

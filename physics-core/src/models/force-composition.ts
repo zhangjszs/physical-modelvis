@@ -54,16 +54,24 @@ export class ForceCompositionModel extends PhysicsModelBase {
         const FangleRad = Math.atan2(Fvec.y, Fvec.x);
         const FangleDeg = (FangleRad * 180) / Math.PI;
 
-        // ===== 生成"伪轨迹"：扫过夹角 0°→180°，展示合力随夹角的变化 =====
-        // 当前夹角对应的时间标记为 t = angleDeg / 180 * duration
+        // ===== 生成"伪轨迹"：夹角扫描轴 =====
+        // 时间轴 t=0 **锚定用户指定夹角** θ₀, 之后匀速扫过 0°→180° 全量程并折返:
+        //   θ(t) = fold(θ₀ + 360°·t/T),  fold(a) = a≤180° ? a : 360°−a
+        // 旧实现固定从 0° 起扫, 于是默认帧画出共线分力 (F=F1+F2), 而 HUD/公式仍按
+        // 指定夹角 θ₀ 标注, 同一帧出现 cos90° 与 F=7.000N 的并列矛盾。锚定后
+        // 首帧即用户设定的平行四边形, 扫描过程与末帧都连续。
         const duration = problem.timeConfig.duration;
         const sampleCount = problem.timeConfig.sampleCount ?? 360;
+        const foldAngle = (deg: number): number => {
+            const wrapped = ((deg % 360) + 360) % 360;
+            return wrapped <= 180 ? wrapped : 360 - wrapped;
+        };
         const trajectory: TrajectoryPoint[] = [];
 
         for (let i = 0; i <= sampleCount; i++) {
             const t = (i / sampleCount) * duration;
-            const sweepAngleRad = (i / sampleCount) * Math.PI; // 0 → π
-            const sweepAngleDeg = (i / sampleCount) * 180;
+            const sweepAngleDeg = foldAngle(angleDeg + (360 * i) / sampleCount);
+            const sweepAngleRad = (sweepAngleDeg * Math.PI) / 180;
 
             const v1 = { x: F1 * Math.cos(f1AngleRad), y: F1 * Math.sin(f1AngleRad) };
             const v2 = {
@@ -83,37 +91,56 @@ export class ForceCompositionModel extends PhysicsModelBase {
             });
         }
 
+        /** 扫描轴上首次出现目标夹角的时刻(秒), 供关键帧定位 */
+        const firstTimeForAngle = (targetDeg: number): number => {
+            const forward = (((targetDeg - angleDeg) % 360) + 360) % 360;
+            const backward = (((360 - targetDeg - angleDeg) % 360) + 360) % 360;
+            return (Math.min(forward, backward) / 360) * duration;
+        };
+
         // ===== 关键帧：特征夹角对应的合力 =====
         const keyframes: Keyframe[] = [
-            this.makeKeyframe('θ = 0° (同向)', 0, F1 + F2, 0, F1, F2, 0),
-            this.makeKeyframe(
-                `θ = ${angleDeg.toFixed(1)}° (当前)`,
-                (angleDeg / 180) * duration,
-                Fmag,
-                FangleDeg,
-                F1,
-                F2,
-                angleDeg
-            ),
+            this.makeKeyframe('θ = 0° (同向)', firstTimeForAngle(0), F1 + F2, 0, F1, F2, 0),
+            this.makeKeyframe(`θ = ${angleDeg.toFixed(1)}° (当前)`, 0, Fmag, FangleDeg, F1, F2, angleDeg),
             this.makeKeyframe(
                 'θ = 90° (垂直)',
-                (90 / 180) * duration,
+                firstTimeForAngle(90),
                 Math.sqrt(F1 * F1 + F2 * F2),
                 (Math.atan2(F2, F1) * 180) / Math.PI,
                 F1,
                 F2,
                 90
             ),
-            this.makeKeyframe('θ = 180° (反向)', duration, Math.abs(F1 - F2), F1 >= F2 ? 0 : 180, F1, F2, 180)
+            this.makeKeyframe(
+                'θ = 180° (反向)',
+                firstTimeForAngle(180),
+                Math.abs(F1 - F2),
+                F1 >= F2 ? 0 : 180,
+                F1,
+                F2,
+                180
+            )
         ];
 
         // ===== 图表：F-θ 曲线 (合力随夹角的变化) =====
+        // 曲线描述物理关系, 与动画扫描方向无关: 始终按 θ=0°→180° 单调采样。
+        const fThetaPoints: ChartSeries['points'] = [];
+        for (let i = 0; i <= sampleCount; i++) {
+            const deg = (i / sampleCount) * 180;
+            const rad = (deg * Math.PI) / 180;
+            const v1 = { x: F1 * Math.cos(f1AngleRad), y: F1 * Math.sin(f1AngleRad) };
+            const v2 = {
+                x: F2 * Math.cos(f1AngleRad + rad),
+                y: F2 * Math.sin(f1AngleRad + rad)
+            };
+            fThetaPoints.push({ x: deg, y: Vec2.magnitude(Vec2.add(v1, v2)) });
+        }
         const F_theta: ChartSeries = {
             xLabel: '夹角 θ',
             yLabel: '合力大小 F',
             xUnit: '°',
             yUnit: 'N',
-            points: trajectory.map(p => ({ x: p.velocity.x, y: p.kineticEnergy! }))
+            points: fThetaPoints
         };
 
         // ===== 受力分析图 =====

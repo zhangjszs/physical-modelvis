@@ -29,7 +29,8 @@ import {
     drawInfoBar,
     draw3DBlock,
     clearScene,
-    drawTitle
+    drawTitle,
+    drawMiniChart
 } from './renderingUtils';
 
 // ========== 共享类型 ==========
@@ -90,110 +91,8 @@ function drawSpringCoil(
 // 共享: 从屏幕坐标中的 x 区域绘制一个最小最大坐标轴 (用于嵌套 mini 图)
 // =====================================================================
 
-interface MiniChartProps {
-    ctx: CanvasRenderingContext2D;
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-    xs: number[];
-    ys: number[];
-    isDark: boolean;
-    lineColor: string;
-    label?: string;
-    yFormatter?: (v: number) => string;
-    showPeakX?: number;
-    peakLabel?: string;
-}
-
-/** 绘制一个 mini A-f 或 x-t 折线, 带坐标轴和峰值竖线 */
-function drawMiniChart(opts: MiniChartProps): void {
-    const { ctx, x, y, w, h, xs, ys, isDark, label, yFormatter, showPeakX, peakLabel } = opts;
-    if (xs.length === 0 || ys.length === 0) return;
-
-    const xMin = xs[0]!;
-    const xMax = xs[xs.length - 1]!;
-    let yMin = Math.min(...ys);
-    let yMax = Math.max(...ys);
-    if (yMax - yMin < 1e-9) {
-        yMax = yMin + 1;
-    }
-    const padY = (yMax - yMin) * 0.1;
-    yMin -= padY;
-    yMax += padY;
-
-    // 背景
-    ctx.fillStyle = isDark ? 'rgba(15,23,42,0.55)' : 'rgba(255,255,255,0.65)';
-    roundRectPath(ctx, x, y, w, h, 6);
-    ctx.fill();
-    ctx.strokeStyle = isDark ? 'rgba(100,116,139,0.4)' : 'rgba(100,116,139,0.25)';
-    ctx.lineWidth = 1;
-    roundRectPath(ctx, x, y, w, h, 6);
-    ctx.stroke();
-
-    const sx = (xv: number) => x + ((xv - xMin) / (xMax - xMin)) * w;
-    const sy = (yv: number) => y + h - ((yv - yMin) / (yMax - yMin)) * h;
-
-    // 轴刻度
-    ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.18)' : 'rgba(100,116,139,0.12)';
-    ctx.lineWidth = 1;
-    for (let i = 1; i < 4; i++) {
-        const gx = x + (w * i) / 4;
-        ctx.beginPath();
-        ctx.moveTo(gx, y);
-        ctx.lineTo(gx, y + h);
-        ctx.stroke();
-    }
-
-    // 折线
-    ctx.strokeStyle = opts.lineColor;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i < xs.length; i++) {
-        const px = sx(xs[i]!);
-        const py = sy(ys[i]!);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-
-    // 峰值守竖线
-    if (showPeakX !== undefined) {
-        const px = sx(showPeakX);
-        if (px >= x && px <= x + w) {
-            ctx.strokeStyle = '#ef4444';
-            ctx.lineWidth = 1.5;
-            ctx.setLineDash([4, 3]);
-            ctx.beginPath();
-            ctx.moveTo(px, y);
-            ctx.lineTo(px, y + h);
-            ctx.stroke();
-            ctx.setLineDash([]);
-            if (peakLabel) {
-                ctx.fillStyle = '#ef4444';
-                ctx.font = 'bold 10px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(peakLabel, px, y - 4);
-            }
-        }
-    }
-
-    // 轴标签
-    ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
-    ctx.font = '10px monospace';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText(yFormatter ? yFormatter(yMax) : yMax.toFixed(2), x + 4, y + 4);
-    ctx.fillText(yFormatter ? yFormatter(yMin) : yMin.toFixed(2), x + 4, y + h - 14);
-
-    if (label) {
-        ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
-        ctx.font = 'bold 11px sans-serif';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
-        ctx.fillText(label, x + 4, y + h + 4);
-    }
-}
+// 图表统一走公共实现 (renderingUtils.drawMiniChart): 旧版本地副本的 10% 余量
+// 与纵轴两端标签各画各的, 与阈值线/工作点的投影不一致。
 
 // =====================================================================
 // 场景 1: 双单摆步调比较 (同相 / 反相 / 不同摆长)

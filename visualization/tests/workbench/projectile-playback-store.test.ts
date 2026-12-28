@@ -62,16 +62,17 @@ describe('抛体共用时间轴', () => {
         const firstTick = [...jobs.values()][0]!;
         jobs.clear();
         firstTick(now);
-        expect(state().currentTime).toBeCloseTo(0.25, 10);
+        // 250 ms 的间隔被单帧上限 50 ms 截断（MAX_PLAYBACK_FRAME_STEP_MS）。
+        expect(state().currentTime).toBeCloseTo(0.05, 10);
         const staleTick = [...jobs.values()][0]!;
-        const oldFrame = readProjectileFrame(original, 0.25)!;
+        const oldFrame = readProjectileFrame(original, state().currentTime)!;
         const changed = solveProblem(projectileScene.buildProblem({ ...params, v0: 20 }));
         state().setSimulationResult(changed);
         expect(jobs.size).toBe(1);
         now = 350;
         staleTick(now);
         expect(state().currentTime).toBe(0);
-        expect(readProjectileFrame(original, 0.25)).toBeNull();
+        expect(readProjectileFrame(original, 0.05)).toBeNull();
         expect(readProjectileFrame(changed, 0)!.runId).toBeGreaterThan(oldFrame.runId);
         state().setAppMode('composition-lab');
         expect(jobs.size).toBe(0);

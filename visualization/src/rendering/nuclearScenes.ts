@@ -20,7 +20,8 @@
 import { chartsOf } from 'physics-core';
 import type { SimulationResult } from 'physics-core';
 import { E_CHARGE } from './constants';
-import { getFrame } from '../utils/frameUtils';
+import { getFrame, formatPlaybackClock } from '../utils/frameUtils';
+import { getPlaybackPlan } from '../scientific/playbackPlan';
 import { createBoardReadoutBands } from './boardReadoutBands';
 import { roundRectPath, clearScene, drawTitle, drawHud, drawArrow, drawGlowCircle } from './renderingUtils';
 
@@ -92,7 +93,9 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
     const tracks = simulationResult?.trajectories ?? [];
     const hist = simulationResult ? chartsOf(simulationResult, 'alpha-scattering')?.x_t : undefined;
     const total = hist?.points.reduce((sum, point) => sum + point.y, 0);
-    const duration = tracks[0]?.at(-1)?.t;
+    // 总时长与播放控件同源: 优先读结果元数据里的播放计划, 无计划时回退轨迹末点。
+    const duration = getPlaybackPlan(simulationResult)?.durationS ?? tracks[0]?.at(-1)?.t;
+    const clock = formatPlaybackClock(currentTime, duration);
     const bands = createBoardReadoutBands(ctx, w, h, isDark, {
         title: 'α 粒子卢瑟福散射',
         subtitle: '引擎示意径迹（非实际飞行时间）',
@@ -101,7 +104,7 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
             { label: 'Z', value: String(Z) },
             { label: 'k', value: `${k.toFixed(2)} fm` },
             { label: 'N', value: total == null ? '暂无结果' : String(total) },
-            { label: 't', value: duration == null ? '—' : `${currentTime.toFixed(2)} / ${duration.toFixed(2)} s` }
+            { label: 't', value: clock === 't = —' ? '—' : clock.slice(4) }
         ],
         footer: 'θ = 2·arctan(k/b)； 虚线为入射，实线为出射。 径迹为分段示意，非精确库仑积分。'
     });
