@@ -1,0 +1,29 @@
+PASS 灯泡工作点 U :: {"engine":11.0083,"analytic":11.0083}
+PASS 灯泡工作点 I :: {"engine":0.9917,"analytic":0.9917}
+PASS 灯泡工作点非旧错解 (11.08/0.915) :: {"engine":[11.0083,0.9917]}
+PASS 灯泡特性曲线不含内阻 :: {"curveEnd":[12,1.0714],"analytic":1.0714,"wrongOld":0.9836}
+PASS 工作点满足两式 :: {"onBulb":-0.0000354,"onLoad":-2.22e-16}
+PASS 力的合成 θ=0° 首帧合力 :: {"engine":7,"analytic":7,"sweepAngle":0}
+PASS 力的合成 θ=90° 首帧合力 :: {"engine":5,"analytic":5,"sweepAngle":90}
+PASS 力的合成 θ=180° 首帧合力 :: {"engine":1,"analytic":1,"sweepAngle":180}
+PASS 力的合成 θ=30° 余弦定理 :: {"engine":6.766433,"analytic":6.766433}
+PASS 力的合成 θ=60° 余弦定理 :: {"engine":6.082763,"analytic":6.082763}
+PASS 力的合成 θ=120° 余弦定理 :: {"engine":3.605551,"analytic":3.605551}
+PASS 力的合成 θ=150° 余弦定理 :: {"engine":2.053142,"analytic":2.053142}
+PASS 力的合成首帧扫掠角=设定角 (不出现 0° 冒充 90°) :: {"sweep":90}
+PASS 光敏轨迹时间范围 0..duration (不是照度) :: {"t0":0,"tEnd":5}
+PASS 光敏 R=R_dark·exp(−kE) :: {"maxRelErr":0}
+PASS 热敏 R=R0·exp(B(1/T−1/T0)) :: {"engine":4046.976973089678,"analytic":4046.977,"keys":["temperatureK","resistance","dRdT","alphaOver100","BValue","baseResistance","modeFlag","curieTemp"]}
+   cavendish keys: F,torque,theta_rad,theta_deg,deltaSpot_m,deltaSpotLinear_m,D,k,L,G_fit,G_standard,relativeError_pct,amplification,linearAmplification
+PASS 卡文迪什 F :: {"key":"F","engine":3.4538556238185254e-8,"analytic":3.4538556238185254e-8}
+PASS 卡文迪什 torque :: {"key":"torque","engine":1.7269278119092627e-8,"analytic":1.7269278119092627e-8}
+PASS 卡文迪什 theta_rad :: {"key":"theta_rad","engine":0.00017269278119092627,"analytic":0.00017269278119092627}
+PASS 卡文迪什 deltaSpot_m :: {"key":"deltaSpot_m","engine":0.0008634639402891775,"analytic":0.0008634639402891775}
+   sound meta sample: {"model":"sound-waveform","solver":"analytical","computationTime":0,"timestamp":"2026-12-28T17:52:15.357Z","version":"1.0.0"}
+PASS 声波采样率 ≥ 2f (Nyquist) :: {"sampleRateHz":40000,"f":5000}
+PASS 纯音逐点 = A·sin(2πft) :: {"maxAbsErr":0.00004,"firstPoints":[{"x":0,"y":0},{"x":0.025,"y":0.4243},{"x":0.05,"y":0.6}]}
+
+{
+ "total": 22,
+ "pass": 22
+}

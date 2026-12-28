@@ -1,0 +1,144 @@
+{
+ "alpha": [
+  {
+   "round": 0,
+   "frames": 24,
+   "maxSingleFrameStep": 0.1,
+   "over100msFrames": 0,
+   "maxPair": [
+    {
+     "at": 9075.3,
+     "v": 0.37
+    },
+    {
+     "at": 9078.2,
+     "v": 0.47
+    }
+   ],
+   "finalTime": 1.469
+  },
+  {
+   "round": 1,
+   "frames": 24,
+   "maxSingleFrameStep": 0.1,
+   "over100msFrames": 0,
+   "maxPair": [
+    {
+     "at": 11824.8,
+     "v": 0.433
+    },
+    {
+     "at": 11826.5,
+     "v": 0.533
+    }
+   ],
+   "finalTime": 1.551
+  },
+  {
+   "round": 2,
+   "frames": 23,
+   "maxSingleFrameStep": 0.1,
+   "over100msFrames": 0,
+   "maxPair": [
+    {
+     "at": 14564.4,
+     "v": 0.42
+    },
+    {
+     "at": 14566,
+     "v": 0.52
+    }
+   ],
+   "finalTime": 1.501
+  },
+  {
+   "round": 3,
+   "frames": 22,
+   "maxSingleFrameStep": 0.1,
+   "over100msFrames": 0,
+   "maxPair": [
+    {
+     "at": 17274.5,
+     "v": 0.418
+    },
+    {
+     "at": 17277.1,
+     "v": 0.518
+    }
+   ],
+   "finalTime": 1.508
+  },
+  {
+   "round": 4,
+   "frames": 25,
+   "maxSingleFrameStep": 0.1,
+   "over100msFrames": 0,
+   "maxPair": [
+    {
+     "at": 20004,
+     "v": 0.43
+    },
+    {
+     "at": 20006,
+     "v": 0.53
+    }
+   ],
+   "finalTime": 1.52
+  }
+ ],
+ "pendulum": [
+  {
+   "round": 0,
+   "frames": 16,
+   "maxSingleFrameStep": 0.1,
+   "over100msFrames": 0,
+   "maxPair": [
+    {
+     "at": 25498.5,
+     "v": 0.824
+    },
+    {
+     "at": 25590.4,
+     "v": 0.924
+    }
+   ],
+   "finalTime": 1.474
+  },
+  {
+   "round": 1,
+   "frames": 16,
+   "maxSingleFrameStep": 0.1,
+   "over100msFrames": 0,
+   "maxPair": [
+    {
+     "at": 28043.1,
+     "v": 0.386
+    },
+    {
+     "at": 28051.5,
+     "v": 0.486
+    }
+   ],
+   "finalTime": 1.402
+  },
+  {
+   "round": 2,
+   "frames": 17,
+   "maxSingleFrameStep": 0.1,
+   "over100msFrames": 0,
+   "maxPair": [
+    {
+     "at": 31082.9,
+     "v": 0.444
+    },
+    {
+     "at": 31101.5,
+     "v": 0.544
+    }
+   ],
+   "finalTime": 1.394
+  }
+ ],
+ "overallMaxSingleFrameStep": 0.1,
+ "anyOver100ms": false
+}

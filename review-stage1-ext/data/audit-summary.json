@@ -1,0 +1,184 @@
+{
+ "generatedAt": "2026-12-28T18:46:31.469Z",
+ "sceneCount": 123,
+ "baseCount": 123,
+ "issues": {
+  "total": 2,
+  "byCategory": {
+   "参数与配置不一致": 2
+  },
+  "rows": [
+   {
+    "scene": "cavendish",
+    "category": "参数与配置不一致",
+    "severity": "major",
+    "actual": "{\"mismatched\":[{\"label\":\"悬丝扭转常数 k\",\"issue\":\"范围不一致 DOM=[0.000001,0.001] 声明=[1e-10,0.01]\"}],\"extra\":[]}"
+   },
+   {
+    "scene": "force-composition",
+    "category": "参数与配置不一致",
+    "severity": "major",
+    "actual": "{\"mismatched\":[{\"label\":\"动画时长\",\"issue\":\"参数面板缺失\"}],\"extra\":[{\"label\":\"夹角扫描时长\",\"unit\":\"s\",\"min\":\"0.5\",\"max\":\"5\",\"step\":\"0.5\",\"value\":\"1\",\"desc\":\"从设定夹角出发扫过 0°~180° 的演示时长 (教学演示轴, 非物理时间)\",\"disabled\":false}]}"
+   }
+  ]
+ },
+ "fallback": {
+  "pass": 123,
+  "warn": 0,
+  "fail": 0,
+  "error": 0,
+  "missing": 0
+ },
+ "captures": {
+  "pass": 1373,
+  "flag": 103
+ },
+ "flagReasons": {
+  "stage-below-fold": 92,
+  "no-3d-equipment": 11
+ },
+ "step": {
+  "checked": 120,
+  "zero": []
+ },
+ "smallSubject": [
+  {
+   "scene": "circular-motion",
+   "baseline": {
+    "3d": 1.035,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.035,
+    "2d": 1
+   }
+  },
+  {
+   "scene": "micrometer-tool",
+   "baseline": {
+    "3d": 1.035,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.036,
+    "2d": 1
+   }
+  },
+  {
+   "scene": "em-damping",
+   "baseline": {
+    "3d": 1.035,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.035,
+    "2d": 1
+   }
+  },
+  {
+   "scene": "em-induction",
+   "baseline": {
+    "3d": 1.035,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.036,
+    "2d": 1
+   }
+  },
+  {
+   "scene": "mutual-inductance",
+   "baseline": {
+    "3d": 1.035,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.035,
+    "2d": 1
+   }
+  },
+  {
+   "scene": "photoresistor",
+   "baseline": {
+    "3d": 1.035,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.035,
+    "2d": 1
+   }
+  },
+  {
+   "scene": "reed-switch",
+   "baseline": {
+    "3d": 1.035,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.035,
+    "2d": 1
+   }
+  },
+  {
+   "scene": "self-inductance",
+   "baseline": {
+    "3d": 1.038,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.038,
+    "2d": 1
+   }
+  },
+  {
+   "scene": "thermistor",
+   "baseline": {
+    "3d": 1.035,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.036,
+    "2d": 1
+   }
+  },
+  {
+   "scene": "geiger-counter",
+   "baseline": {
+    "3d": 1.035,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.035,
+    "2d": 1
+   }
+  },
+  {
+   "scene": "liquid-mixing",
+   "baseline": {
+    "3d": 1.035,
+    "2d": 1
+   },
+   "mine": {
+    "3d": 1.036,
+    "2d": 1
+   }
+  }
+ ],
+ "nonStepBaseline": {
+  "total": 30,
+  "stillPresent": [
+   {
+    "id": "cavendish|参数与配置不一致",
+    "category": "参数与配置不一致",
+    "stillPresent": true
+   }
+  ]
+ },
+ "baselineFallback": {
+  "pass": 122,
+  "warn": 0,
+  "fail": 0,
+  "error": 1,
+  "missing": 0
+ }
+}

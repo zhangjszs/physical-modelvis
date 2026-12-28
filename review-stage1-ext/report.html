@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PhysVis WP02–WP03 最终状态复审</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin:0; padding:32px 40px 72px; font:14px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:#1f2937; background:#f8fafc; }
+  main { max-width:1180px; margin:0 auto; background:#fff; padding:40px 48px; border-radius:12px; box-shadow:0 1px 3px rgba(15,23,42,.08),0 12px 32px rgba(15,23,42,.06); }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:19px; margin:40px 0 12px; padding-bottom:8px; border-bottom:1px solid #e2e8f0; }
+  h3 { font-size:15px; margin:22px 0 8px; }
+  p, li { color:#334155; }
+  .meta { color:#64748b; font-size:12.5px; margin-bottom:24px; }
+  table { border-collapse:collapse; width:100%; margin:12px 0 18px; font-size:13px; }
+  th,td { border:1px solid #e2e8f0; padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:8px; overflow:auto; font:12.5px/1.6 ui-monospace,Menlo,monospace; }
+  .pass { color:#047857; font-weight:700; } .fail { color:#b91c1c; font-weight:700; }
+  .part { color:#b45309; font-weight:700; } .nt { color:#475569; font-weight:700; }
+  .box { border-left:4px solid #2563eb; background:#eff6ff; padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; }
+  .box.warn { border-color:#d97706; background:#fffbeb; } .box.bad { border-color:#dc2626; background:#fef2f2; }
+  .box.ok { border-color:#059669; background:#ecfdf5; }
+  figure { margin:16px 0 22px; } figure img { max-width:100%; border:1px solid #cbd5e1; border-radius:8px; display:block; }
+  figcaption { font-size:12.5px; color:#64748b; margin-top:6px; }
+  ul,ol { padding-left:22px; } .small { font-size:12.5px; color:#64748b; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+</style>
+</head>
+<body>
+<main>
+<h1>PhysVis WP02–WP03 最终状态复审报告</h1>
+<div class="meta">
+复审角色：独立测试复审（只读，不采信开发自述）· 日期 2026-12-29 · 基线 <code>fa8d487</code><br/>
+重建：<code>wp03.patch</code>（fb5c7be）→ <code>wp02.patch</code>（053a6a9）→ 第二增量累积补丁 <code>wp02wp03-ext-code.patch</code>（含四个修复提交）<br/>
+隔离工作区 <code>/tmp/stage1-review2/repo</code> · Node v22.23.4 · Chrome headless 1440×900 · 生产构建 <code>vite preview :4173</code>
+</div>
+
+<h2>1. 结论摘要</h2>
+<table>
+<tr><th style="width:86px">工作包</th><th style="width:96px">结论</th><th>依据与边界</th></tr>
+<tr>
+  <td><b>WP02</b><br/>物理正确性</td>
+  <td class="pass">PASS</td>
+  <td>6 个选题与上一轮 2 项物理必修全部复核通过：灯泡工作点 <b>11.01 V / 0.992 A</b>（引擎独立二分 11.0083/0.9917，画布文本一致）、光控游标与曲线同域、α 轴改判教学演示轴、力的合成 7/5/1 N、光敏/热敏/卡文迪什/声波解析式逐点一致（22/22 独立复算）。<b>不含</b>全局交付门禁（见下）。</td>
+</tr>
+<tr>
+  <td><b>WP03</b><br/>时间轴</td>
+  <td class="part">PARTIAL</td>
+  <td>单一时间源成立（123 场景物理轴时长≠引擎时长 0 例）；亚毫秒三场景单步真实推进；600 ms 阻塞后单帧最大 <b>0.100 s</b>（8 轮，0 帧超限）。<b>但交付门禁 <code>precheck</code> 为红</b>：<code>count:check</code> 文档仍写 3611/1311/2300，实跑 3622/1315/2307；另有画布 t 读数精度残留（2/3 亚毫秒场景仍显示 <code>t = 0.000 s</code>）与 4 项未测。</td>
+</tr>
+<tr>
+  <td colspan="2"><b>第一阶段交付（整体）</b></td>
+  <td class="fail">不可按“最终状态”验收：必需门禁 <code>npm run precheck</code> / <code>count:check</code> 失败，与开发报告“count:sync 已同步、precheck 11 层全 PASS”不符。</td>
+</tr>
+<tr>
+  <td colspan="2"><b>是否允许进入第二阶段 WP04/WP05</b></td>
+  <td class="part">有条件允许：可以开始 WP04/WP05 开发，但必须先补齐 <code>count:sync</code> 使 <code>count:check</code> 与 <code>precheck</code> 全绿，并书面接收 §9 的残留与未测项；否则不得把当前树当作第一阶段完成基线。</td>
+</tr>
+</table>
+
+<div class="box warn">
+<b>未计入 PASS / 未测</b>：移动端真机（仅 320/390 headless 视口）、真实后台标签页、低端机实际 FPS、Node 26（本次全部跑在 22.23.4）、21 项视觉问题逐条复核（抽查 4 项）、极端参数下的全量物理复算（仅默认参数 + 卡文迪什边界）。
+</div>
+
+<h2>2. 补丁应用结果与提交清单一致性</h2>
+<p>在全新克隆上检出 <code>fa8d487</code>，严格按用户给定顺序执行 <code>git apply --check</code> / <code>git apply</code>：</p>
+<pre>base=fa8d487
+.wp03-evidence/wp03.patch      check=0  apply=0
+.wp02-evidence/wp02.patch      check=0  apply=0
+patches/0001-fix-circuit.patch check=0  apply=0
+patches/0002-fix-playback.patch check=1 apply=跳过
+    打补丁失败: sensorApplicationScenes.ts:589 / playbackPlan.ts:110
+patches/0003-fix-playback.patch check=1 apply=跳过
+    打补丁失败: PlaybackControls.tsx:1 / playback-plan.test.ts:7
+patches/0004-fix-playback-100-ms.patch check=0 apply=0</pre>
+<p><b>结论：四个修复补丁不是自包含序列。</b>0002/0003 依赖第二增量对 <code>chartAxes</code> / 能力声明 / PlaybackControls 的重构，在 wp03+wp02 之上无法应用；因此“按编号顺序应用四个补丁”的交付说明不可复现。改用交付中的累积补丁 <code>wp02wp03-ext-code.patch</code>（<code>5ce9f71..HEAD</code>）在 wp03+wp02 上 <code>check=0 / apply=0</code>，得到最终树；随后在最终树上对四个修复补丁做<b>反向校验 4/4 全部 exit 0</b>，证明最终树确实包含这四个提交的全部内容（文件范围与报告第 8 节一致：0001=circuit+渲染+2 测试；0002=光控+playbackPlan+2 测试；0003=Controls+frameUtils+1 测试；0004=playbackTimeline+2 测试）。</p>
+<p>最终树相对 <code>fa8d487</code>：<b>52 文件，+4528 / −567，新增 16 个文件</b>（plans：chartAxes.ts、playbackPlan.ts、playbackRegistry.ts、6 个测试、theory-domains、verify-playback-consistency.cjs 等）。与开发“提交清单”在<b>内容上一致</b>，在<b>可应用顺序上不一致</b>。</p>
+<p class="small">日志：<code>logs/patch-apply.log</code>。</p>
+
+<h2>3. 门禁独立运行</h2>
+<table>
+<tr><th>门禁</th><th>结果</th><th>实测</th><th>日志</th></tr>
+<tr><td><code>npm run build:core</code></td><td class="pass">PASS</td><td>tsc 产出 dist</td><td>build-core.log</td></tr>
+<tr><td><code>npm run typecheck</code></td><td class="pass">PASS</td><td>exit 0</td><td>precheck.log</td></tr>
+<tr><td><code>npm run lint</code></td><td class="pass">PASS</td><td>0 error / 19 warning（全部既有测试文件 <code>no-explicit-any</code>，非本轮新增）</td><td>precheck.log</td></tr>
+<tr><td><code>npm run format:check</code></td><td class="pass">PASS</td><td>Prettier 全通过</td><td>precheck.log</td></tr>
+<tr><td><code>npm run check:docs</code> / <code>sweep:test</code></td><td class="pass">PASS</td><td>链接通过；267 个测试文件 0 处空 catch 吞断言</td><td>precheck.log</td></tr>
+<tr><td><code>npm run test:core</code></td><td class="pass">PASS</td><td><b>135 文件 / 1315 用例</b></td><td>test-core.log</td></tr>
+<tr><td><code>npm run test:viz</code></td><td class="pass">PASS</td><td><b>129 文件 / 2307 用例</b></td><td>test-viz.log</td></tr>
+<tr><td>合计</td><td class="pass">PASS</td><td><b>3622</b>，与用户预期 3622 一致</td><td>—</td></tr>
+<tr><td><code>npm run count:check</code></td><td class="fail">FAIL</td><td>README：文档 1311/2300/3611 ≠ 实跑 1315/2307/3622；docs/plan.md 同样 1311/134/2300/3611 ≠ 1315/135/2307/3622</td><td>count-check.log</td></tr>
+<tr><td><code>npm run selfcheck</code></td><td class="pass">PASS</td><td>11 层 / 11 PASS / 0 FAIL（L9 696 例）</td><td>selfcheck.log</td></tr>
+<tr><td><code>npm run build:viz</code></td><td class="pass">PASS</td><td>exit 0</td><td>build-viz.log</td></tr>
+<tr><td><code>npm run check:bundle</code></td><td class="pass">PASS</td><td>懒 chunk 体积预算通过</td><td>check-bundle.log</td></tr>
+<tr><td><code>npm run check:publish</code></td><td class="pass">PASS</td><td>dry-run 582.2 kB / 上界 976.6 kB</td><td>check-publish.log</td></tr>
+<tr><td><code>npm run precheck</code></td><td class="fail">FAIL</td><td>exit 1；串行链在第 9 步 <code>count:check</code> 中断，后续 build:viz / bundle / publish / selfcheck 未在链内执行（已单独跑，均 PASS）</td><td>precheck.log</td></tr>
+</table>
+<div class="box bad">
+<b>阻断项：</b>四个复查必修提交新增 11 个用例（135/1315、129/2307），但 README 与 docs/plan.md 仍停在同步提交 <code>23cd7ce</code> 的 3611/1311/2300。CI 只跑 <code>npm test</code> 不会红，但仓库 pre-push 钩子执行 <code>precheck</code>，当前状态<b>无法通过推送门禁</b>。开发报告 §1/§13.3 的“count:sync 已同步、precheck 11 层全 PASS”与实测不符。
+</div>
+
+<h2>4. 补丁逐行审查</h2>
+<table>
+<tr><th style="width:200px">审查项</th><th style="width:74px">结论</th><th>证据</th></tr>
+<tr><td>删除 / 弱化断言</td><td class="part">2 文件 8 行改写</td><td>仅 <code>pendulum-playback-store.test.ts</code>（6 行）与 <code>projectile-playback-store.test.ts</code>（2 行）：把“长间隔整段追补”的旧断言改为 50 ms/100 ms 新语义（0.25→0.05、恢复后 0.15），并新增注释说明；其余测试无删除行。</td></tr>
+<tr><td>skip / only / todo / fails</td><td class="pass">0</td><td>全补丁 <code>\.(skip|only|todo|fails)\(</code> 命中 0。</td></tr>
+<tr><td>降低阈值 / 放宽容差</td><td class="pass">未发现</td><td>既有门禁与容差未改；新增断言使用 <code>&lt;0.005 V</code>、<code>1e-9</code>、<code>&lt;0.5 px</code>、<code>1e-12</code> 等更严格容差。</td></tr>
+<tr><td>硬编码期望值</td><td class="pass">可接受</td><td>期望值来自解析式/独立二分（灯泡 200 次二分、卡文迪什 F/τ/θ/Δspot、余弦定理、Nyquist）；字面量仅轴端点/采样数等结构性常量。</td></tr>
+<tr><td>渲染层改数掩盖引擎错误</td><td class="pass">已消除</td><td>灯泡工作点改由引擎 100 次二分写入 <code>diagnostics.bulbWorkingU/I</code>，渲染层优先读引擎值，回退分支用同一解析式分段求根；测试内再用独立二分校验，不拿引擎自证。</td></tr>
+<tr><td>第二套时间来源</td><td class="pass">成立</td><td><code>resolvePlaybackPlan</code> 为唯一计划源；5 处 <code>getPlaybackDuration</code> 均为 <code>plan?.durationS ?? …</code> 回退。SimulationCanvas 改为每帧直读 store，消除 ref 落后一次提交导致的 0.6 s 级错位。</td></tr>
+<tr><td>对审计脚本特判</td><td class="pass">未发现</td><td><code>webdriver</code> / <code>playwright</code> / <code>AUDIT_</code> 在 <code>src</code> 中 0 命中；<code>title="前进一步"</code> 保持固定文案，步长放入 aria-label（避免审计定位失效），属可观测性改进而非特判。</td></tr>
+</table>
+
+<h2>5. 上一轮 5 项必修复核</h2>
+<table>
+<tr><th style="width:34px">#</th><th>复核方法</th><th>实测</th><th style="width:60px">判定</th></tr>
+<tr><td>1</td><td>引擎独立二分（脚本内 300 次）对 <code>diagnostics</code>；画布 HUD 文本；特性曲线末端</td><td>引擎 <b>11.0083 V / 0.9917 A</b>；独立二分同值；画布 <b>“工作点 (11.01 V, 0.992 A)”</b>；曲线末端 12 V→1.0714 A（旧错解 0.9836）；工作点同时满足灯特性与负载线</td><td class="pass">PASS</td></tr>
+<tr><td>2</td><td>浏览器 0/25/50/75/100% 拖拽 + 画布像素反演；单元测试以绘制折线插值断断言</td><td>进度→小时严格线性（0/6/12/18/24 h，1 s≈4 h，6 s 走完全曲线）；游标横向偏差栅格测量 <b>−0.49~−0.58 px</b>（旧版 18.5 px），中点纵向 0.05 px；单元测试对 5 个位置断言 <b>dx&lt;0.5 px、dy&lt;0.5 px</b>（对实际绘制折线像素插值）</td><td class="pass">PASS</td></tr>
+<tr><td>3</td><td>控件注记 + 画布副标题 + 读数分母</td><td>注记“<b>教学演示轴 · 单步 0.250 s</b>”，title“示意径迹播放时长 5.00 s，不对应 α 粒子实际飞行时间”；画布“<b>引擎示意径迹（非实际飞行时间）</b>”“t = 0.00 / 5.00 s”；<b>无</b>“物理时间轴”注记</td><td class="pass">PASS</td></tr>
+<tr><td>4</td><td>三场景两次单步：滑块/时间读数/aria/画布读数/像素变化</td><td>匀强磁场 0→<b>0.0003</b>→0.0006（步长 3e-4）；电磁复合场 0→<b>0.0001</b>→0.0002；互感 0→<b>0.0002</b>→0.0004；aria 同步、按钮可用、像素有变化（回旋角 0°→1°）。<b>残留</b>：匀强磁场/电磁复合场的板书画布 t 行仍用 <code>toFixed(3)</code>，显示 <code>t = 0.000 s</code>（互感为 0.0002）</td><td class="pass">PASS<br/><span class="small">有残留</span></td></tr>
+<tr><td>5</td><td>α 散射 5 轮 + 单摆 3 轮：1× 播放中注入 600 ms 同步阻塞，逐 rAF 采样滑块增量</td><td>8/8 轮单帧最大推进 <b>0.100 s</b>，超 100 ms 的帧 <b>0</b>（旧版 +0.622 s，5 次复现 2 次）</td><td class="pass">PASS</td></tr>
+</table>
+<p class="small">数据：<code>data/five-items.json</code>、<code>data/stall.json</code>；探针 <code>probes/p6-five.cjs</code>、<code>probes/p7-stall.cjs</code>；截图 <code>evidence/five/</code>、<code>evidence/stall/</code>。</p>
+
+<h2>6. 六项能力声明 × 123 场景矩阵</h2>
+<table>
+<tr><th>维度</th><th>我的独立重建（源码直接推导）</th><th>开发 <code>capability-matrix.json</code></th></tr>
+<tr><td>planKind</td><td>trajectory 72 / event 1 / demo 47 / static 3</td><td>同</td></tr>
+<tr><td>axisKind</td><td><b>physical 71 / demonstration 49 / none 3</b></td><td>同（α 改判后 72→71、48→49）</td></tr>
+<tr><td>六项能力（true 数）</td><td>playback/pause/step/timeline/reset 各 <b>120</b>；parameterSweep <b>123</b></td><td>120 全开 + 3 仅参数扫描，同</td></tr>
+<tr><td>α 行</td><td>kind=trajectory、axis=<b>demonstration</b>、duration 5 s、samples 21、step <b>0.25 s</b>、playable true</td><td>同</td></tr>
+<tr><td>逐行比对</td><td colspan="2">123 行 × (kind/axis/duration/step/samples/playable/capabilities) 仅 <b>1 处度量口径差</b>：<code>galileo-incline</code> stepS 我取首两个采样差 0.003529，开发取 1/256=0.00390625；样本数、时长、分类均一致，不构成语义差异</td></tr>
+<tr><td>能力与行为一致</td><td colspan="2">123/123 场景核对：静态 3 场景播放/单步/时间轴/重置禁用且有说明；其余 120 场景播放推进、暂停冻结、单步前进、时间轴可拖、重置归零、改参有像素变化（审计自动判据 0 问题）</td></tr>
+<tr><td>物理轴时长 = 引擎时长</td><td colspan="2"><b>0 例外</b>（123 场景全量）</td></tr>
+</table>
+
+<h2>7. 123/123 全量审计重跑（WP01 同口径）</h2>
+<p>复用 WP01 采集器（123 场景 × 6 视口 × 2 模式 + 交互 + 3D 失败回退），仅改输出根目录与预览地址；静态场景按能力声明跳过禁用按钮（与开发说明第 1 条相同）。每场景单独记录 JSON 与截图。</p>
+<table>
+<tr><th>指标</th><th>WP01 基线</th><th>本次重跑</th></tr>
+<tr><td>场景数</td><td>123</td><td><b>123</b></td></tr>
+<tr><td>截图/矩阵单元</td><td>1476</td><td>1476（1373 pass + 103 flag，0 fail）</td></tr>
+<tr><td>自动问题</td><td>51</td><td><b>2</b>（均为基线 catalog 口径差，见下）→ 产品可归因 <b>0</b></td></tr>
+<tr><td>3D 失败回退</td><td>122 pass + 1 error</td><td><b>123/123 pass</b></td></tr>
+<tr><td>单步（非静态）</td><td>50 场景 0→0</td><td><b>120/120 前进</b>，0 个零步长</td></tr>
+<tr><td>标记原因</td><td>—</td><td>stage-below-fold 92（≤390 视口画布在折叠线下，响应式预期）、no-3d-equipment 11（capillary/radioactive/faraday-cup 个别视口 3D 饱和度低）</td></tr>
+</table>
+<h3>7.1 两项“参数与配置不一致”的定性</h3>
+<ul>
+<li><code>cavendish</code>：DOM <code>k∈[1e-6,1e-3]</code>，基线 catalog 为 <code>[1e-10,1e-2]</code>。当前场景源码即声明 1e-6..1e-3（有意收窄并注释物理理由），面板与当前声明一致 → <b>口径变更，非缺陷</b>。</li>
+<li><code>force-composition</code>：参数由“动画时长”改名“夹角扫描时长”，基线 catalog 按旧标签比对 → <b>有意改名，非缺陷</b>。</li>
+</ul>
+<p class="small">另有 3 个静态场景（bohr/oil-film/electron-diffraction）首次采集因脚本对禁用“播放”按钮的点击超时、brownian-motion 与 liquid-crystal 因 4 并发下懒加载超时，均单独重采为 <b>0 问题</b>；不是产品缺陷。</p>
+
+<h3>7.2 80 项状态对比（独立口径）</h3>
+<table>
+<tr><th>状态</th><th>数量</th><th>我的核实</th></tr>
+<tr><td>已修复并验证</td><td><b>59</b></td><td>50 个“单步无效”由 120/120 单步前进覆盖；光敏/热敏对数轴、灯泡量程、声波退化、光控阈值、卡文迪什滑块、力合成数值/扫掠、图表型单步提示共 9 项由独立物理复算 + 浏览器读数覆盖</td></tr>
+<tr><td>未解决</td><td><b>21</b></td><td>全部为视觉/布局类，抽查 4 项确认仍存在（见 §7.3）；11 个“模型过小”截图复核与基线一致</td></tr>
+<tr><td>新引入</td><td><b>0</b></td><td>本次 123 场景自动判据未发现新增类别；上一轮的 3 项新引入未复现</td></tr>
+<tr><td>审计误判</td><td>0</td><td>3D 回退无可复现失败，123/123 pass</td></tr>
+</table>
+
+<h3>7.3 21 项未解决抽查证据</h3>
+<div class="grid">
+<figure><img src="evidence/audit/circular-motion-3d_1440x900.jpg" alt="匀速圆周运动 3D" /><figcaption>circular-motion：3D 主体仅占舞台下部约 1/4，大面积空白（“模型过小/空白过大”仍存在）</figcaption></figure>
+<figure><img src="evidence/audit/thermistor-3d_1440x900.jpg" alt="热敏电阻 3D" /><figcaption>thermistor：器材小、留白大（同类 11 项之一）</figcaption></figure>
+<figure><img src="evidence/audit/air-track-interact_3d_t0.jpg" alt="气垫导轨" /><figcaption>air-track：顶部多行读数互相重叠、被器材遮挡（文字重叠仍存在）</figcaption></figure>
+<figure><img src="evidence/audit/force-composition-2d_1440x900.jpg" alt="力的合成 2D" /><figcaption>force-composition：右侧公式框被画布右缘裁切，2D 板书未填满舞台（板书溢出 + 空白）</figcaption></figure>
+</div>
+<p class="small">另：orbital 标注过小、collision 浅色主题标注对比度不足的截图已归档于 <code>evidence/audit/</code>，与基线一致，未逐条重做人工视觉评级（见未测项）。</p>
+
+<h2>8. 证据索引</h2>
+<ul>
+<li>补丁应用与反向校验：<code>logs/patch-apply.log</code></li>
+<li>门禁日志：<code>logs/test-core.log</code>、<code>logs/test-viz.log</code>、<code>logs/count-check.log</code>、<code>logs/precheck.log</code>、<code>logs/selfcheck.log</code>、<code>logs/build-viz.log</code>、<code>logs/check-bundle.log</code>、<code>logs/check-publish.log</code></li>
+<li>独立物理复算：<code>checks/wp02-independent.mjs</code>、<code>logs-wp02-independent.txt</code>（22/22 PASS）</li>
+<li>123 场景矩阵：<code>checks/plan-matrix.mts</code>、<code>data/plan-matrix.json</code>；汇总 <code>checks/aggregate-audit.cjs</code>、<code>data/audit-summary.json</code></li>
+<li>浏览器 5 项：<code>probes/p6-five.cjs</code>、<code>data/five-items.json</code>、<code>evidence/five/</code>；阻塞：<code>probes/p7-stall.cjs</code>、<code>data/stall.json</code>、<code>evidence/stall/</code></li>
+<li>123 审计原始截图：<code>/tmp/stage1-review2/audit-wp01/shots/</code>（1476 张，临时目录）</li>
+</ul>
+
+<h2>9. 残留、风险与未测</h2>
+<table>
+<tr><th style="width:44px">ID</th><th>内容</th><th style="width:96px">级别 / 归属</th></tr>
+<tr><td>R1</td><td><b>count:check / precheck 红</b>：README 与 docs/plan.md 测试数落后 11 个用例；pre-push 无法通过</td><td class="fail">阻断 · 交付前必修</td></tr>
+<tr><td>R2</td><td>四补丁交付不是自包含序列：0002/0003 在 wp02 之上不可应用，只能用累积补丁重建</td><td class="part">交付包装 · 建议重发</td></tr>
+<tr><td>R3</td><td>亚毫秒场景板书画布 t 行仍 <code>toFixed(3)</code>：匀强磁场/电磁复合场单步后仍显示 <code>t = 0.000 s</code>（滑块/aria 已是非零）</td><td class="part">WP04 视觉/读数一致性</td></tr>
+<tr><td>R4</td><td>光控游标横向偏差栅格测量 0.49–0.58 px（旧 18.5 px）；单元测试以精确绘制坐标断言 &lt;0.5 px</td><td class="part">可接受 · 记录</td></tr>
+<tr><td>R5</td><td>21 项视觉/布局问题（取景过小 11、文字重叠/遮挡 5、移动端缩放 1、板书溢出 1、内容过少 1、画布未填满 1、3D 系统性 1）</td><td>WP04</td></tr>
+<tr><td>R6</td><td>未测：移动端真机、真实后台标签页、低端机 FPS、Node 26、21 项逐条人工复核、极端参数全量物理复算</td><td class="nt">NOT_TESTED</td></tr>
+</table>
+
+<h2>10. 结论</h2>
+<div class="box ok">
+<b>WP02 = PASS</b>（物理与画面真值范围内 22/22 独立复算 + 浏览器读数一致；6 个选题与 5 项必修中的 1/2 项全部通过）。<br/>
+<b>WP03 = PARTIAL</b>（时间语义、单步、seek、阻塞钳制均通过；扣分项为交付门禁失败、画布读数精度残留、4 项未测）。<br/>
+<b>第一阶段整体 = FAIL（不可验收）</b>，唯一阻断是 <code>count:sync</code> 未执行导致的 <code>count:check</code>/<code>precheck</code> 失败；物理与时间轴功能无阻断缺陷。<br/>
+<b>WP04/WP05 放行 = 有条件允许</b>：先提交 <code>npm run count:sync</code> 并让 <code>precheck</code> 全绿（1 处文档），同时把 R3/R5 纳入 WP04、R6 纳入 WP04/WP05 验收清单。条件完成前，不把当前树作为第一阶段完成基线。
+</div>
+<p class="small">说明：本轮只读复审，未修改业务代码、未提交；隔离仓库仅用于构建与采集。</p>
+</main>
+</body>
+</html>
