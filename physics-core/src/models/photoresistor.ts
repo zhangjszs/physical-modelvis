@@ -157,17 +157,22 @@ export class PhotoresistorModel extends PhysicsModelBase {
 
         // ===== 工作点轨迹 (稳定性分析) =====
         // x: 光照度 (噪声起伏), y: 电阻
+        //
+        // 注意: 这里的 t 必须是**时间**(0..duration), 不能拿照度 E 当 t。
+        // 旧实现把 t 写成 E (90..110 lx), 通用播放层于是把照度当秒, 播放条显示
+        // 「物理时间轴 110 s」而场景参数写的是 5 s —— 扫描变量与物理时间混为一谈。
         const N_noise = 50;
         const operationTraj: TrajectoryPoint[] = [];
+        const sweepDuration = Math.max(1e-6, problem.timeConfig.duration);
         // 模拟 E0 ± 10% 的波动下, 电阻变化与光电流稳定性
         for (let i = 0; i <= N_noise; i++) {
             const ratio = i / N_noise;
             const E_var = E0 * (0.9 + 0.2 * ratio); // 0.9*E0 ~ 1.1*E0
             const R_var = R_dark_T * Math.exp(-k * E_var);
             operationTraj.push({
-                t: E_var,
+                t: sweepDuration * ratio,
                 position: { x: E_var, y: R_var },
-                velocity: { x: 1, y: 0 },
+                velocity: { x: (0.2 * E0) / sweepDuration, y: 0 },
                 kineticEnergy: 0,
                 potentialEnergy: 0
             });

@@ -720,3 +720,12 @@ grep -oE "scene\('[a-z0-9-]+'\)" visualization/tests/accuracy/single-source-cont
 - **卡文迪什扭秤测 G `cavendish`**：参数 `step: 0` 使原生 range 退化为整数步进并把默认 1e-4 夹到 min=1e-10，滑块拖不动。`SceneParameter` 增 `scale: 'log'`，`NumberField` 支持对数滑块；k 改为对数刻度。回归：`visualization/tests/unit/scene-parameter-contract.test.ts`（全 123 场景 step 合法、量程与默认值合规）。
 
 时间轴口径同时写入数据面：`PlaybackPlan` 增 `axisKind`（physical / demonstration / none）与 `axisNote`，播放条显式标注「物理时间轴 · 引擎求解时长」或「教学演示时间 · 非物理时刻」，明确水波/全息等演示轴与卫星轨道 7200 s 物理轴的区别，不改动任何物理量。
+
+## WP02–WP03 第二增量 (2026-12-28)
+
+在既有 6 项修复与统一时间轴之上补缺口，重点是把「坐标 / 采样 / 能力」三件事收敛到公共契约，并排查同类问题。
+
+- **公共图表坐标系统**：仓库原有 3 份 `drawMiniChart`（`renderingUtils`、`chapter2Scenes`、`emEquipmentScenes`）与多处调用方自算的 `(v-min)/(max-min)`。新增 `rendering/chartAxes.ts` 的 `AxisScale`（线性/对数、`position`/`valueAt` 双向映射、刻度、退化与非法域）与 `ChartFrame`（`px/py/xAt/yAt`）；`drawMiniChart` 返回该帧，阈值线/工作点/尖峰通过 `marks`/`points` 共用同一投影。对数轴仅在数据全为正时启用，否则 `degraded` 并在画面标注「对数轴不可用」。回归：`visualization/tests/rendering/chart-axes.test.ts`（含光控阈值线落在曲线上的黑盒断言）。
+- **声音波形采样**：固定 500 点在 f=5000 Hz、duration=0.5 s 时采样率仅 1 kHz，输出混叠假波形。引擎改按最高有效频率（复合音取 3f）× 每周期 16 点取采样数（上限 20000），达上限仍不足 Nyquist 时写入告警，并输出 `sampleIntervalMs/sampleRateHz/samplesPerPeriod`；渲染端空间比例自适应保证 λ≥24 px，标注实际比例与采样信息，零振幅标注「无声波」。回归：`physics-core/tests/unit/sound-waveform-physics.test.ts`、`visualization/tests/rendering/sound-waveform-physics.test.ts`。
+- **播放能力声明**：`PlaybackPlan` 增 `capabilities`（playback/pause/step/timeline/parameterSweep/reset），控件据此启用；单步改读 `sampleTimesS`（动态=一个引擎采样、演示轴=`duration/120`），播放中单步先暂停；时间读数与滑块步长随步长自适应（电磁复合场 1e-4 s 不再显示 0.00）。静态场景禁用时间轴并说明。回归：`visualization/tests/unit/playback-plan.test.ts`。
+- **浮点参数量程**：线性滑块跨 ≥4 个数量级的 33 个参数改 `scale:'log'`；卡文迪什 k 下限由 1e-10 收到 1e-6（原下限 θ≈334 rad，超出小角近似）。回归：`visualization/tests/unit/scene-parameter-contract.test.ts`、`physics-core/tests/unit/cavendish-physics.test.ts`。
