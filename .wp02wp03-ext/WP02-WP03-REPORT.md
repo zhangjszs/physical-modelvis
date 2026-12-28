@@ -263,7 +263,7 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 
 ### 9.6 逐项状态
 
-完整 80 项见同目录 `issues-after.json`（字段：`issueId / sceneId / category / severity / rootCause / fixCommit / verificationStatus / beforeEvidence / afterEvidence`）。
+完整 80 项见同目录 `issues.json`（与 `issues-after.json` 同一内容）（字段：`issueId / sceneId / category / severity / rootCause / fixCommit / verificationStatus / beforeEvidence / afterEvidence`）。
 
 - 已修复并验证 59 项：50 个「单步无效」+ 1 个图表型单步提示 + 8 个参数/图表/波形/公式项（卡文迪什 2、对数轴 2、量程 1、阈值线 1、波形 1、公式 1）；
 - 未解决 21 项：全部为视觉/布局类（取景过小 13、文字重叠/遮挡 5、移动端缩放 1、板书溢出 1、内容过少 1），归入 WP04；
@@ -309,7 +309,8 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 - 能力矩阵：`.wp02wp03-ext/capability-matrix.json` / `.csv`（123 行，含 6 项能力）
 - 探针结果：`.wp02wp03-ext/screens/probe-results.json`
 - 探针脚本：`.wp02wp03-ext/probe.mjs`（另有 `probe-cav.mjs`、`probe-photo.mjs` 两条定点复验）
-- 问题状态：`.wp02wp03-ext/issues-after.json`（80 项逐项状态）
+- 问题状态：`.wp02wp03-ext/issues.json`（80 项逐项状态，`issues-after.json` 为同一内容）
 - 审计重跑摘要：`.wp02wp03-ext/audit-after-summary/`（issues/coverage/matrix 汇总）
+- 物理正确性测试报告：`.wp02wp03-ext/physics-correctness-report.md`
 - 审计重跑全量：`/home/trae/shared/stage1-ext/audit-after/audit-wp01/`（3684 张截图与逐场景 JSON）
 - 补丁：`.wp02wp03-ext/wp02wp03-ext.patch`（`5ce9f71..HEAD`，排除证据目录）
