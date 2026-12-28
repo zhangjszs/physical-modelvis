@@ -1,0 +1,145 @@
+{
+ "generatedAt": "2026-12-28T19:12:38.081Z",
+ "results": [
+  {
+   "name": "匀强磁场",
+   "controls0": {
+    "slider": 0,
+    "max": 0.3,
+    "disabled": false,
+    "ariaText": "t = 0.0000 / 0.3000 s",
+    "labels": [
+     "0.0000s",
+     "0.3000s"
+    ],
+    "notes": [
+     {
+      "text": "物理时间轴 · 引擎求解时长",
+      "title": "物理时间轴: 引擎求解时长 T = 0.30 s",
+      "aria": "物理时间轴: 引擎求解时长 T = 0.30 s"
+     }
+    ],
+    "buttons": [
+     {
+      "title": "重置",
+      "disabled": false
+     },
+     {
+      "title": "后退一步",
+      "disabled": false
+     },
+     {
+      "title": "播放",
+      "disabled": false
+     },
+     {
+      "title": "前进一步",
+      "disabled": false
+     }
+    ]
+   },
+   "t0": [
+    "t = 0.0000 s"
+   ],
+   "steps": [
+    {
+     "i": 1,
+     "slider": 0.000299999999999994,
+     "labels": [
+      "0.0003s",
+      "0.3000s"
+     ],
+     "aria": "t = 0.0003 / 0.3000 s",
+     "canvasT": [
+      "t = 0.0000 s",
+      "t = 0.0003 s"
+     ]
+    },
+    {
+     "i": 2,
+     "slider": 0.000599999999999988,
+     "labels": [
+      "0.0006s",
+      "0.3000s"
+     ],
+     "aria": "t = 0.0006 / 0.3000 s",
+     "canvasT": [
+      "t = 0.0003 s",
+      "t = 0.0006 s"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "电磁复合场",
+   "controls0": {
+    "slider": 0,
+    "max": 0.1,
+    "disabled": false,
+    "ariaText": "t = 0.0000 / 0.1000 s",
+    "labels": [
+     "0.0000s",
+     "0.1000s"
+    ],
+    "notes": [
+     {
+      "text": "物理时间轴 · 引擎求解时长",
+      "title": "物理时间轴: 引擎求解时长 T = 0.10 s",
+      "aria": "物理时间轴: 引擎求解时长 T = 0.10 s"
+     }
+    ],
+    "buttons": [
+     {
+      "title": "重置",
+      "disabled": false
+     },
+     {
+      "title": "后退一步",
+      "disabled": false
+     },
+     {
+      "title": "播放",
+      "disabled": false
+     },
+     {
+      "title": "前进一步",
+      "disabled": false
+     }
+    ]
+   },
+   "t0": [
+    "t = 0.0000 s",
+    "t = 0.0003 s",
+    "t = 0.0006 s"
+   ],
+   "steps": [
+    {
+     "i": 1,
+     "slider": 0.000100000000000002,
+     "labels": [
+      "0.0001s",
+      "0.1000s"
+     ],
+     "aria": "t = 0.0001 / 0.1000 s",
+     "canvasT": [
+      "t = 0.0000 s",
+      "t = 0.0001 s"
+     ]
+    },
+    {
+     "i": 2,
+     "slider": 0.000200000000000004,
+     "labels": [
+      "0.0002s",
+      "0.1000s"
+     ],
+     "aria": "t = 0.0002 / 0.1000 s",
+     "canvasT": [
+      "t = 0.0001 s",
+      "t = 0.0002 s"
+     ]
+    }
+   ]
+  }
+ ]
+}

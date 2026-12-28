@@ -34,7 +34,8 @@
 <h1>PhysVis WP02–WP03 最终状态复审报告</h1>
 <div class="meta">
 复审角色：独立测试复审（只读，不采信开发自述）· 日期 2026-12-29 · 基线 <code>fa8d487</code><br/>
-重建：<code>wp03.patch</code>（fb5c7be）→ <code>wp02.patch</code>（053a6a9）→ 第二增量累积补丁 <code>wp02wp03-ext-code.patch</code>（含四个修复提交）<br/>
+最终决定版：干净 <code>fa8d487</code> + 单一累积补丁 <code>wp02wp03-cumulative-fa8d487.patch</code>（含 b3cbdbf 收口）→ <code>precheck</code> exit 0、3624 用例、文档统计一致<br/>
+历史过程（保留作审计记录）：<code>wp03</code> → <code>wp02</code> → 中间增量 → 四个修复补丁<br/>
 隔离工作区 <code>/tmp/stage1-review2/repo</code> · Node v22.23.4 · Chrome headless 1440×900 · 生产构建 <code>vite preview :4173</code>
 </div>
 
@@ -44,20 +45,20 @@
 <tr>
   <td><b>WP02</b><br/>物理正确性</td>
   <td class="pass">PASS</td>
-  <td>6 个选题与上一轮 2 项物理必修全部复核通过：灯泡工作点 <b>11.01 V / 0.992 A</b>（引擎独立二分 11.0083/0.9917，画布文本一致）、光控游标与曲线同域、α 轴改判教学演示轴、力的合成 7/5/1 N、光敏/热敏/卡文迪什/声波解析式逐点一致（22/22 独立复算）。<b>不含</b>全局交付门禁（见下）。</td>
+  <td>6 个选题与 2 项物理必修全部复核通过：灯泡工作点 <b>11.01 V / 0.992 A</b>（引擎独立二分 11.0083/0.9917）、光控游标同域、α 轴改判教学演示轴、力合成 7/5/1 N、光敏/热敏/卡文迪什/声波解析式一致（22/22 独立复算）。</td>
 </tr>
 <tr>
   <td><b>WP03</b><br/>时间轴</td>
-  <td class="part">PARTIAL</td>
-  <td>单一时间源成立（123 场景物理轴时长≠引擎时长 0 例）；亚毫秒三场景单步真实推进；600 ms 阻塞后单帧最大 <b>0.100 s</b>（8 轮，0 帧超限）。<b>但交付门禁 <code>precheck</code> 为红</b>：<code>count:check</code> 文档仍写 3611/1311/2300，实跑 3622/1315/2307；另有画布 t 读数精度残留（2/3 亚毫秒场景仍显示 <code>t = 0.000 s</code>）与 4 项未测。</td>
+  <td class="pass">PASS</td>
+  <td>单一时间源成立（物理轴时长≠引擎时长 0 例）；亚毫秒三场景单步真实推进，板书 t 行已修为 <b>0.0003→0.0006 s</b> 与 <b>0.0001→0.0002 s</b>；600 ms 阻塞后单帧最大 <b>0.100 s</b>。最终交付门禁 <code>precheck</code> exit 0、<code>count:check</code> 3624 一致。</td>
 </tr>
 <tr>
   <td colspan="2"><b>第一阶段交付（整体）</b></td>
-  <td class="fail">不可按“最终状态”验收：必需门禁 <code>npm run precheck</code> / <code>count:check</code> 失败，与开发报告“count:sync 已同步、precheck 11 层全 PASS”不符。</td>
+  <td class="pass"><b>PASS</b>：干净基线应用单一累积补丁后 <code>git apply --check</code> exit 0，树与交付 HEAD 逐文件哈希一致（55/55），<code>npm ci + npm run precheck</code> exit 0。未测项（移动端真机/真实后台/低端 FPS/Node 26）单列且不计入 PASS；21 项视觉问题归 WP04。</td>
 </tr>
 <tr>
   <td colspan="2"><b>是否允许进入第二阶段 WP04/WP05</b></td>
-  <td class="part">有条件允许：可以开始 WP04/WP05 开发，但必须先补齐 <code>count:sync</code> 使 <code>count:check</code> 与 <code>precheck</code> 全绿，并书面接收 §9 的残留与未测项；否则不得把当前树当作第一阶段完成基线。</td>
+  <td class="pass"><b>允许</b>：第一阶段门禁与口项均已通过；把 R5（21 项视觉）、R6（未测项）与 R7（证据目录误入仓库）带入 WP04/WP05 清单即可。</td>
 </tr>
 </table>
 
@@ -78,7 +79,7 @@ patches/0003-fix-playback.patch check=1 apply=跳过
 patches/0004-fix-playback-100-ms.patch check=0 apply=0</pre>
 <p><b>结论：四个修复补丁不是自包含序列。</b>0002/0003 依赖第二增量对 <code>chartAxes</code> / 能力声明 / PlaybackControls 的重构，在 wp03+wp02 之上无法应用；因此“按编号顺序应用四个补丁”的交付说明不可复现。改用交付中的累积补丁 <code>wp02wp03-ext-code.patch</code>（<code>5ce9f71..HEAD</code>）在 wp03+wp02 上 <code>check=0 / apply=0</code>，得到最终树；随后在最终树上对四个修复补丁做<b>反向校验 4/4 全部 exit 0</b>，证明最终树确实包含这四个提交的全部内容（文件范围与报告第 8 节一致：0001=circuit+渲染+2 测试；0002=光控+playbackPlan+2 测试；0003=Controls+frameUtils+1 测试；0004=playbackTimeline+2 测试）。</p>
 <p>最终树相对 <code>fa8d487</code>：<b>52 文件，+4528 / −567，新增 16 个文件</b>（plans：chartAxes.ts、playbackPlan.ts、playbackRegistry.ts、6 个测试、theory-domains、verify-playback-consistency.cjs 等）。与开发“提交清单”在<b>内容上一致</b>，在<b>可应用顺序上不一致</b>。</p>
-<p class="small">日志：<code>logs/patch-apply.log</code>。</p>
+<p class="small">日志：<code>logs/patch-apply.log</code>。<b>已于最终交付修正</b>：旧 <code>patches/0001..0004</code> 已删除，改为单一累积补丁 <code>wp02wp03-cumulative-fa8d487.patch</code>（干净基线 check/apply 均 0，55 个文件 +1152/−569，其中 2 个为误入的证据文件 deliverables/wp02），见 §11。</p>
 
 <h2>3. 门禁独立运行</h2>
 <table>
@@ -89,17 +90,17 @@ patches/0004-fix-playback-100-ms.patch check=0 apply=0</pre>
 <tr><td><code>npm run format:check</code></td><td class="pass">PASS</td><td>Prettier 全通过</td><td>precheck.log</td></tr>
 <tr><td><code>npm run check:docs</code> / <code>sweep:test</code></td><td class="pass">PASS</td><td>链接通过；267 个测试文件 0 处空 catch 吞断言</td><td>precheck.log</td></tr>
 <tr><td><code>npm run test:core</code></td><td class="pass">PASS</td><td><b>135 文件 / 1315 用例</b></td><td>test-core.log</td></tr>
-<tr><td><code>npm run test:viz</code></td><td class="pass">PASS</td><td><b>129 文件 / 2307 用例</b></td><td>test-viz.log</td></tr>
-<tr><td>合计</td><td class="pass">PASS</td><td><b>3622</b>，与用户预期 3622 一致</td><td>—</td></tr>
-<tr><td><code>npm run count:check</code></td><td class="fail">FAIL</td><td>README：文档 1311/2300/3611 ≠ 实跑 1315/2307/3622；docs/plan.md 同样 1311/134/2300/3611 ≠ 1315/135/2307/3622</td><td>count-check.log</td></tr>
-<tr><td><code>npm run selfcheck</code></td><td class="pass">PASS</td><td>11 层 / 11 PASS / 0 FAIL（L9 696 例）</td><td>selfcheck.log</td></tr>
-<tr><td><code>npm run build:viz</code></td><td class="pass">PASS</td><td>exit 0</td><td>build-viz.log</td></tr>
-<tr><td><code>npm run check:bundle</code></td><td class="pass">PASS</td><td>懒 chunk 体积预算通过</td><td>check-bundle.log</td></tr>
-<tr><td><code>npm run check:publish</code></td><td class="pass">PASS</td><td>dry-run 582.2 kB / 上界 976.6 kB</td><td>check-publish.log</td></tr>
-<tr><td><code>npm run precheck</code></td><td class="fail">FAIL</td><td>exit 1；串行链在第 9 步 <code>count:check</code> 中断，后续 build:viz / bundle / publish / selfcheck 未在链内执行（已单独跑，均 PASS）</td><td>precheck.log</td></tr>
+<tr><td><code>npm run test:viz</code></td><td class="pass">PASS</td><td><b>129 文件 / 2309 用例</b>（b3cbdbf 新增板书 t 行回归 2 例）</td><td>precheck.log</td></tr>
+<tr><td>合计</td><td class="pass">PASS</td><td><b>3624</b>（1315 + 2309），与用户预期 3624 一致</td><td>—</td></tr>
+<tr><td><code>npm run count:check</code></td><td class="pass">PASS</td><td>“文档测试数与实跑一致（13 个数字，3 处标记）”：README/docs/plan.md 1315/2309/3624 = 实跑</td><td>count-check.log</td></tr>
+<tr><td><code>npm run selfcheck</code></td><td class="pass">PASS</td><td>11 层 / 11 PASS / 0 FAIL（L9 696 例）</td><td>precheck.log</td></tr>
+<tr><td><code>npm run build:viz</code></td><td class="pass">PASS</td><td>exit 0</td><td>precheck.log</td></tr>
+<tr><td><code>npm run check:bundle</code></td><td class="pass">PASS</td><td>懒 chunk 体积预算通过</td><td>precheck.log</td></tr>
+<tr><td><code>npm run check:publish</code></td><td class="pass">PASS</td><td>dry-run 通过（未触网）</td><td>precheck.log</td></tr>
+<tr><td><code>npm run precheck</code></td><td class="pass">PASS</td><td><b>exit 0</b>：build:core → typecheck → lint → format → docs → sweep → test（3624）→ bridge → count → build:viz → bundle → publish → selfcheck 全链通过</td><td>precheck.log</td></tr>
 </table>
-<div class="box bad">
-<b>阻断项：</b>四个复查必修提交新增 11 个用例（135/1315、129/2307），但 README 与 docs/plan.md 仍停在同步提交 <code>23cd7ce</code> 的 3611/1311/2300。CI 只跑 <code>npm test</code> 不会红，但仓库 pre-push 钩子执行 <code>precheck</code>，当前状态<b>无法通过推送门禁</b>。开发报告 §1/§13.3 的“count:sync 已同步、precheck 11 层全 PASS”与实测不符。
+<div class="box ok">
+<b>门禁已转绿：</b>上一轮阻断的“文档统计停留在 3611/1311/2300”已由 <code>b3cbdbf</code> 同步为 3624/1315/2309；<code>precheck</code> 在干净基线 + 累积补丁上 <b>exit 0</b>。此结论由我在隔离克隆中独立复跑，不采信开发自述。
 </div>
 
 <h2>4. 补丁逐行审查</h2>
@@ -120,7 +121,7 @@ patches/0004-fix-playback-100-ms.patch check=0 apply=0</pre>
 <tr><td>1</td><td>引擎独立二分（脚本内 300 次）对 <code>diagnostics</code>；画布 HUD 文本；特性曲线末端</td><td>引擎 <b>11.0083 V / 0.9917 A</b>；独立二分同值；画布 <b>“工作点 (11.01 V, 0.992 A)”</b>；曲线末端 12 V→1.0714 A（旧错解 0.9836）；工作点同时满足灯特性与负载线</td><td class="pass">PASS</td></tr>
 <tr><td>2</td><td>浏览器 0/25/50/75/100% 拖拽 + 画布像素反演；单元测试以绘制折线插值断断言</td><td>进度→小时严格线性（0/6/12/18/24 h，1 s≈4 h，6 s 走完全曲线）；游标横向偏差栅格测量 <b>−0.49~−0.58 px</b>（旧版 18.5 px），中点纵向 0.05 px；单元测试对 5 个位置断言 <b>dx&lt;0.5 px、dy&lt;0.5 px</b>（对实际绘制折线像素插值）</td><td class="pass">PASS</td></tr>
 <tr><td>3</td><td>控件注记 + 画布副标题 + 读数分母</td><td>注记“<b>教学演示轴 · 单步 0.250 s</b>”，title“示意径迹播放时长 5.00 s，不对应 α 粒子实际飞行时间”；画布“<b>引擎示意径迹（非实际飞行时间）</b>”“t = 0.00 / 5.00 s”；<b>无</b>“物理时间轴”注记</td><td class="pass">PASS</td></tr>
-<tr><td>4</td><td>三场景两次单步：滑块/时间读数/aria/画布读数/像素变化</td><td>匀强磁场 0→<b>0.0003</b>→0.0006（步长 3e-4）；电磁复合场 0→<b>0.0001</b>→0.0002；互感 0→<b>0.0002</b>→0.0004；aria 同步、按钮可用、像素有变化（回旋角 0°→1°）。<b>残留</b>：匀强磁场/电磁复合场的板书画布 t 行仍用 <code>toFixed(3)</code>，显示 <code>t = 0.000 s</code>（互感为 0.0002）</td><td class="pass">PASS<br/><span class="small">有残留</span></td></tr>
+<tr><td>4</td><td>三场景两次单步：滑块/时间读数/aria/画布读数/像素变化</td><td>匀强磁场 0→<b>0.0003</b>→0.0006（板书 <b>t = 0.0006 s</b>）；电磁复合场 0→<b>0.0001</b>→0.0002（板书 <b>t = 0.0002 s</b>）；互感 0→<b>0.0002</b>→0.0004；aria 同步、按钮可用、回旋角 0°→1°→2°。<code>b3cbdbf</code> 后板书 t 行按总时长自适应 4 位，<b>不再出现 <code>t = 0.000 s</code></b></td><td class="pass">PASS</td></tr>
 <tr><td>5</td><td>α 散射 5 轮 + 单摆 3 轮：1× 播放中注入 600 ms 同步阻塞，逐 rAF 采样滑块增量</td><td>8/8 轮单帧最大推进 <b>0.100 s</b>，超 100 ms 的帧 <b>0</b>（旧版 +0.622 s，5 次复现 2 次）</td><td class="pass">PASS</td></tr>
 </table>
 <p class="small">数据：<code>data/five-items.json</code>、<code>data/stall.json</code>；探针 <code>probes/p6-five.cjs</code>、<code>probes/p7-stall.cjs</code>；截图 <code>evidence/five/</code>、<code>evidence/stall/</code>。</p>
@@ -181,14 +182,16 @@ patches/0004-fix-playback-100-ms.patch check=0 apply=0</pre>
 <li>123 场景矩阵：<code>checks/plan-matrix.mts</code>、<code>data/plan-matrix.json</code>；汇总 <code>checks/aggregate-audit.cjs</code>、<code>data/audit-summary.json</code></li>
 <li>浏览器 5 项：<code>probes/p6-five.cjs</code>、<code>data/five-items.json</code>、<code>evidence/five/</code>；阻塞：<code>probes/p7-stall.cjs</code>、<code>data/stall.json</code>、<code>evidence/stall/</code></li>
 <li>123 审计原始截图：<code>/tmp/stage1-review2/audit-wp01/shots/</code>（1476 张，临时目录）</li>
+<li><b>最终 delta</b>：<code>logs/final-precheck.log</code>、<code>logs/final-count-check.log</code>、<code>probes/p8-board-time.cjs</code>、<code>data/delta-board-time.json</code>、<code>evidence/delta/</code></li>
 </ul>
 
 <h2>9. 残留、风险与未测</h2>
 <table>
 <tr><th style="width:44px">ID</th><th>内容</th><th style="width:96px">级别 / 归属</th></tr>
-<tr><td>R1</td><td><b>count:check / precheck 红</b>：README 与 docs/plan.md 测试数落后 11 个用例；pre-push 无法通过</td><td class="fail">阻断 · 交付前必修</td></tr>
-<tr><td>R2</td><td>四补丁交付不是自包含序列：0002/0003 在 wp02 之上不可应用，只能用累积补丁重建</td><td class="part">交付包装 · 建议重发</td></tr>
-<tr><td>R3</td><td>亚毫秒场景板书画布 t 行仍 <code>toFixed(3)</code>：匀强磁场/电磁复合场单步后仍显示 <code>t = 0.000 s</code>（滑块/aria 已是非零）</td><td class="part">WP04 视觉/读数一致性</td></tr>
+<tr><td>R1</td><td><b>count:check / precheck 红</b>（上一轮）→ <b>已在 b3cbdbf 修复</b>：文档 3624/1315/2309 与实跑一致，precheck exit 0</td><td class="pass">已关闭</td></tr>
+<tr><td>R2</td><td><b>四补丁非自包含</b>（上一轮）→ 已改为单一累积补丁 <code>wp02wp03-cumulative-fa8d487.patch</code>，干净基线 check/apply 均 0</td><td class="pass">已关闭</td></tr>
+<tr><td>R3</td><td><b>板书画布 t 行 3 位小数</b>（上一轮）→ <code>formatBoardSeconds</code> 自适应精度，浏览器实测 0.0003→0.0006 / 0.0001→0.0002</td><td class="pass">已关闭</td></tr>
+<tr><td>R7</td><td>累积补丁把 <code>deliverables/wp02/</code>（report.md + wp02.patch，约 118 KB）带进仓库根目录，属证据目录误入交付</td><td class="part">建议清理 · 非阻断</td></tr>
 <tr><td>R4</td><td>光控游标横向偏差栅格测量 0.49–0.58 px（旧 18.5 px）；单元测试以精确绘制坐标断言 &lt;0.5 px</td><td class="part">可接受 · 记录</td></tr>
 <tr><td>R5</td><td>21 项视觉/布局问题（取景过小 11、文字重叠/遮挡 5、移动端缩放 1、板书溢出 1、内容过少 1、画布未填满 1、3D 系统性 1）</td><td>WP04</td></tr>
 <tr><td>R6</td><td>未测：移动端真机、真实后台标签页、低端机 FPS、Node 26、21 项逐条人工复核、极端参数全量物理复算</td><td class="nt">NOT_TESTED</td></tr>
@@ -196,12 +199,25 @@ patches/0004-fix-playback-100-ms.patch check=0 apply=0</pre>
 
 <h2>10. 结论</h2>
 <div class="box ok">
-<b>WP02 = PASS</b>（物理与画面真值范围内 22/22 独立复算 + 浏览器读数一致；6 个选题与 5 项必修中的 1/2 项全部通过）。<br/>
-<b>WP03 = PARTIAL</b>（时间语义、单步、seek、阻塞钳制均通过；扣分项为交付门禁失败、画布读数精度残留、4 项未测）。<br/>
-<b>第一阶段整体 = FAIL（不可验收）</b>，唯一阻断是 <code>count:sync</code> 未执行导致的 <code>count:check</code>/<code>precheck</code> 失败；物理与时间轴功能无阻断缺陷。<br/>
-<b>WP04/WP05 放行 = 有条件允许</b>：先提交 <code>npm run count:sync</code> 并让 <code>precheck</code> 全绿（1 处文档），同时把 R3/R5 纳入 WP04、R6 纳入 WP04/WP05 验收清单。条件完成前，不把当前树作为第一阶段完成基线。
+<b>WP02 = PASS</b>（22/22 独立复算 + 浏览器读数一致；6 个选题与 2 项物理必修全部通过）。<br/>
+<b>WP03 = PASS</b>（单一时间源、亚毫秒单步与板书记数、α 轴口径、600 ms 钳制均通过；门禁 3624 + precheck exit 0）。<br/>
+<b>第一阶段最终 = PASS</b>：干净 fa8d487 + 单一累积补丁，<code>git apply --check</code> exit 0，树与交付 HEAD 哈希一致 55/55，<code>npm ci + npm run precheck</code> exit 0。<br/>
+<b>WP04/WP05 = 允许进入</b>：把 21 项视觉（WP04）、4 项环境未测（WP04/WP05 验收）与 <code>deliverables/</code> 目录清理（R7）带入下一阶段即可。<br/>
+<span class="small">口径：4 项环境未测（移动端真机、真实后台标签页、低端机 FPS、Node 26）仍为 NOT_TESTED，<b>不计入 PASS 依据</b>；本轮未重跑 123 全量审计，沿用上一轮同构建口径结果（本轮 delta 仅板书文本与统计，不影响审计判据）。</span>
 </div>
 <p class="small">说明：本轮只读复审，未修改业务代码、未提交；隔离仓库仅用于构建与采集。</p>
+<h2>11. 最终 Delta 复核（决定版）</h2>
+<table>
+<tr><th style="width:220px">口项</th><th>实测</th><th style="width:58px">判定</th></tr>
+<tr><td>干净基线上 <code>git apply --check</code></td><td>全新克隆 <code>fa8d487</code>，<code>wp02wp03-cumulative-fa8d487.patch</code> <b>check=0 / apply=0</b>（仅有空白字符警告）；37 个修改文件 + 18 个新增文件（含 deliverables 2 个），+1152/−569</td><td class="pass">PASS</td></tr>
+<tr><td>应用后树 vs 交付 HEAD</td><td>交付 HEAD 仓库不在本环境；改用补丁 <code>index</code> 目标哈希逐文件校验：55/55 个被补丁文件的 <code>git hash-object</code> 与补丁目标 blob 完全一致 → 应用树与交付 HEAD <b>逐字节一致</b>。另与上一轮已验证树对比，差异仅 README、docs/plan.md、frameUtils.ts、chargedParticleScenes.ts、physics-data-truth.test.ts（即 b3cbdbf 声明范围）</td><td class="pass">PASS</td></tr>
+<tr><td><code>npm ci + npm run precheck</code></td><td><code>npm ci</code> exit 0；<code>precheck</code> <b>exit 0</b>；core 1315（135 文件）、viz 2309（129 文件）、合计 <b>3624</b>；selfcheck 11 PASS / 0 FAIL</td><td class="pass">PASS</td></tr>
+<tr><td><code>count:check</code> = 3624 且文档一致</td><td>“✅ 文档测试数与实跑一致（13 个数字，3 处标记）”；README 1315/2309/3624，docs/plan.md 1315(135)/2309(129)/3624</td><td class="pass">PASS</td></tr>
+<tr><td>板书 t 行浏览器证据</td><td>匀强磁场：控件 0.0003 → 0.0006，板书 <b>t = 0.0003 s → t = 0.0006 s</b>，回旋角 0°→1°→2°；电磁复合场：控件 0.0001 → 0.0002，板书 <b>t = 0.0001 s → t = 0.0002 s</b>。旧字符串 <code>t = 0.000 s</code> 不再出现（t=0 起始帧为 4 位 <code>0.0000</code>，与控件同精度）</td><td class="pass">PASS</td></tr>
+<tr><td>diff 抽查</td><td>本 delta 仅改 <code>formatBoardSeconds</code>（<code>Math.max(3, playbackTimeDecimals)</code>）与两处板书调用，并新增 2 例回归；无删断言（全补丁删除行仍是 8 行、属上一轮 50/100 ms 语义改写）、无 skip/only、无降阈值、无对审计脚本特判；<code>webdriver/playwright/AUDIT_</code> 在 <code>src</code> 0 命中</td><td class="pass">PASS</td></tr>
+</table>
+<p class="small">证据：<code>logs/precheck.log</code>、<code>logs/count-check.log</code>、<code>probes/p8-board-time.cjs</code>、<code>data/delta-board-time.json</code>、<code>evidence/delta/*.png</code>。补丁内附带 <code>deliverables/wp02/</code> 两个证据文件（R7），非业务代码，建议在下一提交移除。</p>
+
 </main>
 </body>
 </html>
