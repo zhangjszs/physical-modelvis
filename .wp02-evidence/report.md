@@ -3,7 +3,7 @@
 - 仓库：`zhangjszs/physical-modelvis` · 工作目录 `/workspace/physical-modelvis-h8jlev41`
 - 分支：`trae/agent-c80f161cb9839f7c`
 - 基线：`fb5c7be`（WP03 播放层收口）；原始审计基线 `fa8d487`
-- 本阶段提交：见文末「Commit」一节（本地提交，远端推送 BLOCKED）
+- 本阶段提交：`053a6a9`（代码与回归）+ `05c0061`（证据与报告）；远端推送 BLOCKED
 - 输入：`/home/trae/shared/audit-wp01/`（issues.md / matrix.json / evidence/ / shots/）
 
 ## 状态汇总
@@ -146,14 +146,14 @@
 - `npm run test:core`：**131 文件 / 1294 用例 全绿**
 - `npm run test:viz`：**126 文件 / 2266 用例 全绿**
 - 合计 3560 用例（基座 3517 → +43）
-- `npm run precheck`：见文末「最终校验」（类型检查 / lint / 格式 / 计数校验）
+- `npm run precheck`：**PASS**（tsc 类型检查 / eslint 0 error / prettier / count:check / build / 物理自检 11 层全 PASS）
 - 性能：本阶段无性能相关改动，未取新基准（NOT_TESTED，属 WP08）
 
 ## 10. Commit / PR / CI / Pages
 
-- 本地分支 `trae/agent-c80f161cb9839f7c` 提交（见文末最终 SHA），未创建 PR（个人维护按约定直接提交）。
+- 本地分支 `trae/agent-c80f161cb9839f7c`：`053a6a9` fix(physics) WP02 主提交、`05c0061` 证据与报告；未创建 PR（个人维护按约定直接提交）。
 - 远端推送：**BLOCKED** —— 沙箱内 `git push` 无 https 凭证；因此 CI 未运行、Pages 未部署、正式站未复验。
-- 补丁：`.wp02-evidence/wp02.patch`（`git format-patch` 产物），可在有凭证环境直接 `git am`。
+- 补丁：`.wp02-evidence/wp02.patch`（`git format-patch 053a6a9` 产物，含源码/测试/文档，不含二进制截图），可在有凭证环境直接 `git am`。
 
 ## 11. 未解决项
 
