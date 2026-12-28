@@ -4,6 +4,7 @@
 - 分支：`trae/agent-c80f161cb9839f7c`
 - 提交：`95c64be` / `9fdb49b` / `ac88157` / `3e10d7f` / `089f9de`（详见第 8 节）
 - 复查必修提交：`11ca46a`（灯泡工作点）/ `7276987`（光控游标 + α 轴口径）/ `d4d12b6`（亚毫秒读数）/ `2ddc36c`（帧步进硬上限）（详见第 13 节）
+- 第二轮收口提交：`b3cbdbf`（板书 t 行精度 + 统计同步到 3624）（详见第 15 节）
 - 环境：Node v22.23.4，npm workspaces，Chrome for Testing（`/opt/google/chrome/chrome`，SwiftShader）
 - 验收视口：320×640、390×844、768×1024、1366×768、1440×900、1920×1080；2D/3D；深/浅主题；默认/边界参数；播放中/暂停
 
@@ -24,7 +25,7 @@
 | H | WP01 全量审计重跑与 80 项状态对比 | PASS | 123/123 采集完成，自动检查 0 问题；80 项中 59 已修复并验证、21 项视觉类未解决 |
 | G | 报告、issues、截图、矩阵、commit 清单、建议 | PASS | 本文件与同目录产物 |
 
-回归：`npm run test:core` 135 文件 / 1315 用例，`npm run test:viz` 129 文件 / 2307 用例，合计 **3622** 全绿；`npm run count:sync` 已同步 README 与 `docs/plan.md`；`npm run precheck` 11 层自检全 PASS。
+回归：`npm run test:core` 135 文件 / 1315 用例，`npm run test:viz` 129 文件 / 2309 用例，合计 **3624** 全绿；`npm run count:sync` 已同步 README 与 `docs/plan.md`；`npm run precheck` 11 层自检全 PASS。
 
 ---
 
@@ -227,6 +228,7 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 | `7276987` | 光控游标同域/秒→小时映射 + α 散射标教学演示轴 + 能力矩阵重算 | rendering 1、playbackPlan、测试 2 |
 | `d4d12b6` | 亚毫秒时间轴读数自适应精度 + 步长 aria | frameUtils、PlaybackControls、测试 1 |
 | `2ddc36c` | 单帧推进 100 ms 硬上限 + 低帧率明确慢放 | playbackTimeline、测试 2 |
+| `b3cbdbf` | 板书 t 行自适应精度 + 测试数同步 3624 | frameUtils、chargedParticleScenes、测试 2、README、plan.md |
 
 说明：`3e10d7f` 与 `da4073b` 是一次「先改对数、再回退」的决策记录，原因见 5.2；两者合并后的净效果是卡文迪什 `step 0→1e-7`、量程 `1e-6..1e-3`，其余参数保持物理值渲染。
 
@@ -251,7 +253,7 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 | 指标 | 基线 | 修复后 |
 | --- | --- | --- |
 | 自动化问题数 | 51 | **0** |
-| 问题总数（含人工） | 80（严重 16 / 一般 62 / 提示 2） | 85 项状态：64 已修复并验证 / 21 未解决 |
+| 问题总数（含人工） | 80（严重 16 / 一般 62 / 提示 2） | 86 项状态：65 已修复并验证 / 21 未解决 |
 | 矩阵行（123×6×2） | pass 2213 / warn 100 / fail 147 | pass 2357 / warn 103 / fail 0 |
 | 3D 失败回退 | 123/123 pass | **123/123 pass** |
 | 交互覆盖 | play/pause/reset/step/timeline 全场景 | 123（静态 3 个按能力跳过） |
@@ -316,11 +318,13 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 
 - 截图：`.wp02wp03-ext/screens/`（16 张 after + 14 张 before + 9 张 req-fix）
 - 独立复查证据：`.wp02wp03-ext/screens/req-fix/`（1 灯泡工作点、5 光控进度、1 α 轴口径、3 单步）与 `.wp02wp03-ext/screens/req-fix-evidence.json`
-- 复查探针脚本：`.wp02wp03-ext/probe-req-fixes.mjs`
+- 复查探针脚本：`.wp02wp03-ext/probe-req-fixes.mjs`、`.wp02wp03-ext/probe-board-time.mjs`
+- 板书 t 行证据：`.wp02wp03-ext/screens/req-fix/5-board-time-*.png` + `.wp02wp03-ext/screens/board-time-evidence.json`
+- 单一累积补丁：`.wp02wp03-ext/wp02wp03-cumulative-fa8d487.patch`（应用步骤见 15.3）
 - 能力矩阵：`.wp02wp03-ext/capability-matrix.json` / `.csv`（123 行，含 6 项能力）
 - 探针结果：`.wp02wp03-ext/screens/probe-results.json`
 - 探针脚本：`.wp02wp03-ext/probe.mjs`（另有 `probe-cav.mjs`、`probe-photo.mjs` 两条定点复验）
-- 问题状态：`.wp02wp03-ext/issues.json`（85 项逐项状态 = 基线 80 + 独立复查 5，`issues-after.json` 为同一内容）
+- 问题状态：`.wp02wp03-ext/issues.json`（86 项逐项状态 = 基线 80 + 独立复查 5 + 第二轮 1，`issues-after.json` 为同一内容）
 - 审计重跑摘要：`.wp02wp03-ext/audit-after-summary/`（issues/coverage/matrix 汇总）
 - 物理正确性测试报告：`.wp02wp03-ext/physics-correctness-report.md`
 - 审计重跑全量：`/home/trae/shared/stage1-ext/audit-after/audit-wp01/`（3684 张截图与逐场景 JSON）
@@ -356,12 +360,87 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 | 项 | 结果 |
 | --- | --- |
 | `npm run test:core` | 135 文件 / 1315 用例 PASS |
-| `npm run test:viz` | 129 文件 / 2307 用例 PASS |
+| `npm run test:viz` | 129 文件 / 2309 用例 PASS |
 | `npm run precheck` | 11 层自检 11 PASS / 0 FAIL（含 typecheck、lint、format、docs、bridge、count、bundle、publish dry-run） |
 | `npm run build:viz` + `vite preview` 浏览器复验 | 5 项全部复验（截图 + DOM 读数见 13 节表格） |
 | 推送 | 见第 14 节 |
 
 ## 14. 推送与交付状态
 
-- 本轮 4 个代码提交 + 1 个文档提交均在本地分支 `trae/agent-c80f161cb9839f7c`；远端推送状态见交付说明（无凭证时以 patch 交付）。
+- 提交均在本地分支 `trae/agent-c80f161cb9839f7c`：第一轮 4 个代码提交 + 1 个文档提交，第二轮 `b3cbdbf`（板书 t 行 + 统计同步）+ 1 个文档提交。
+- 远端推送：本环境无 HTTPS 凭证（`could not read Username for 'https://github.com'`），按约定以**单一累积补丁**交付：`.wp02wp03-ext/wp02wp03-cumulative-fa8d487.patch`（应用步骤见 15.3）。
 - 新增证据已同步到 `/home/trae/shared/stage1-ext/wp02wp03-ext/`（`screens/req-fix/`、`req-fix-evidence.json`、`probe-req-fixes.mjs`、`capability-matrix.*`、`issues.json`、本报告、`physics-correctness-report.md`）。`/home/trae/shared/stage1` 未改动。
+
+---
+
+## 15. 第二轮复查收口（FAIL 阻断点）
+
+### 15.1 `count:check` / `precheck` 失败的根因与说明
+
+复查在「按补丁序列应用后的基线」上实测：README、`docs/plan.md` 仍是 3611/1311/2300，而实跑为 3624/1315/2309。这与我上一轮报告的「count:sync 已同步、precheck 全 PASS」不符，**原因在我交付的补丁，不在脚本**：
+
+- 我本地的工作树确实做过 `count:sync`（README 回写到当时实测的 3622），但导出交付物时我只导出了 `patches/0001..0004`（4 个代码提交），**删掉了包含 README / `docs/plan.md` / issues / 报告的那个文档提交（原 `0005-docs-...`）**，同时 `wp02wp03-ext-code.patch` 的说明还停在旧范围 `5ce9f71..a3d7a86`；
+- 复查方按这组补丁在基线上应用后，代码是新的、文档统计仍是第二增量的 3611 → `count:check` 报「文档 3611 ≠ 实跑 3624」，`precheck` 随之 FAIL；
+- 另外 `count:check` 是 `--from-report` 模式，只读 `.scratch/{core,viz}-tests.json`，单独执行（未先跑 `npm test`）会报「缺少测试报告」。这是设计如此，`precheck` 里 `npm test` 在前，不会触发；但补丁用户若只跑 `count:check` 会看到该提示，故在 15.3 的应用步骤中显式给出顺序。
+
+结论：我的上次报告把「我本地工作树通过」当成「交付物可复现通过」，属于验证口径错误。本轮起，交付物以**单一累积补丁**为单位，并在干净基线上 `git apply --check` + 应用后实跑 `precheck`。
+
+### 15.2 板书画布 `t` 行精度（必修 2）
+
+匀强磁场（0.3 s / 1001 点）与电磁复合场（0.1 s / 1001 点）的板书 HUD 仍用 `toFixed(3)`，单步 3e-4 / 1e-4 s 时 `t = 0.000 s`，与控件（`formatPlaybackClock`，自适应 4 位）不一致。
+
+- 新增 `formatBoardSeconds(current, total)`：位数取 `max(3, playbackTimeDecimals(total))`，与控件同一函数同源；常规场景（总时长 ≥ 1 s）仍是 3 位，观感不变；
+- `drawMagneticFieldScene` / `drawEMCombinedScene` 的 `t` 行改用该函数，总时长取 `getTotalDuration(result.trajectories)`（0.3 s / 0.1 s）；
+- 回归（`physics-data-truth.test.ts`『亚秒场景板书 t 行与播放控件同精度』）：单步 / 两步后 `t` 行分别为 `0.0003 / 0.0006 s` 与 `0.0001 / 0.0002 s`，且位数与 `formatPlaybackClock` 完全一致，断言不再出现 `t = 0.000 s`；
+- 浏览器复验：`.wp02wp03-ext/screens/req-fix/5-board-time-匀强磁场.png` 板书写 `t = 0.0006 s`（控件 `0.0006 / 0.3000 s`），`5-board-time-电磁复合场.png` 板书写 `t = 0.0002 s`（控件 `0.0002 / 0.1000 s`）。
+
+### 15.3 单一累积补丁与应用步骤
+
+旧 `patches/0001..0004` 是**相对中间提交**的增量 diff，依赖第二增量重构，无法按编号应用到 `wp03+wp02` 基线上，已删除。改为一份从基线 `fa8d487`（`origin/main`）到 HEAD 的累积补丁：
+
+```
+.wp02wp03-ext/wp02wp03-cumulative-fa8d487.patch   # 排除 .wp02wp03-ext/ 证据目录
+```
+
+可复现应用步骤（在干净基线上，3 条命令）：
+
+```bash
+git checkout fa8d487          # 或 git worktree add /tmp/base fa8d487
+git apply --check .wp02wp03-ext/wp02wp03-cumulative-fa8d487.patch   # 只校验
+git apply .wp02wp03-ext/wp02wp03-cumulative-fa8d487.patch
+npm ci && npm run build:core && npm run precheck                    # 期望 exit 0
+```
+
+说明：补丁包含代码、测试、README 与 `docs/plan.md` 的统计行，因此应用后 `count:check` 的文档数字与实跑一致（3624）；不包含本证据目录（截图与报告体积大，单独同步到 `/home/trae/shared/stage1-ext/`）。
+
+### 15.4 验证输出（实测贴出）
+
+`npm run count:check`（工作树，先由 `npm test` 产出报告）：
+
+```
+=== 测试数统计 ===
+physics-core:  1315 tests passed (135 files)
+visualization: 2309 tests passed (129 files)
+Total:         3624 tests passed
+✅ 文档测试数与实跑一致 (13 个数字, 3 处标记)
+COUNTCHECK_EXIT=0
+```
+
+`npm run precheck`（完整 13 步，含 build:core / typecheck / lint / format / docs / sweep / test / bridge / count:check / build:viz / bundle / publish dry-run / selfcheck）：
+
+```
+PRECHECK_EXIT=0
+✅ 测试断言空转扫描通过 (267 个测试文件, 0 处空 catch 吞断言)
+=== 测试数统计 ===
+✅ 文档测试数与实跑一致 (13 个数字, 3 处标记)
+✅ 发布 dry-run 检查通过（未发布、未触网、未使用 token）
+=== 汇总 ===
+  11 层: 11 PASS, 0 FAIL
+```
+
+README / `docs/plan.md` 现值（`npm run count:sync` 回写，非手工改数）：
+
+```
+README.md:18:| **自动化测试** | **全量通过** | core 1315 / viz 2309 / 总计 3624 <!-- test-count --> |
+docs/plan.md:20:- 测试数: core 1315 (135 files) + viz 2309 (129 files) = 3624 (2026-12-29 实测) <!-- test-count -->
+```

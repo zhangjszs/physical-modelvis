@@ -1,10 +1,10 @@
 {
   "baselineCommit": "fa8d4877bb74bef47929b270c1d86cb1497c93f2",
   "afterIssuesGenerated": true,
-  "baselineCount": 85,
+  "baselineCount": 86,
   "afterCount": 0,
   "summary": {
-    "已修复并验证": 64,
+    "已修复并验证": 65,
     "未解决": 21
   },
   "newAfterIssues": [],
@@ -1203,6 +1203,24 @@
       "beforeEvidence": "旧上限序列 50 → 200 → 800 ms (600 ms 任务按 600 ms 结算)",
       "afterEvidence": "playback-plan.test.ts『长任务后的单帧推进被硬上限钳制』『持续低帧率不跳内容, 按硬上限明确慢放』; pendulum-playback-store.test.ts 恢复单帧 0.15 s",
       "afterNote": "上限 = min(100 ms, max(50 ms, 4×上一帧)); 低于 10 FPS 明确慢放 (时间膨胀), 不跳内容。"
+    },
+    {
+      "issueId": "magnetic-field/em-combined|板书 t 行固定 3 位小数 (第二轮复查 2)",
+      "sceneId": "magnetic-field",
+      "sceneIds": [
+        "magnetic-field",
+        "em-combined"
+      ],
+      "sceneName": "匀强磁场 / 电磁复合场 (速度选择器)",
+      "domain": "必修三 (电磁学)",
+      "category": "读数精度",
+      "severity": "major",
+      "rootCause": "板书画布 HUD 的 t 行固定 toFixed(3), 而这两个场景是 0.3 s / 0.1 s 亚秒采样 (单步 3e-4 / 1e-4 s), 单步后板书写 0.000 s, 与控件 (自适应 4 位) 不一致。",
+      "fixCommit": "b3cbdbf",
+      "verificationStatus": "已修复并验证",
+      "beforeEvidence": "板书 HUD t = 0.000 s (控件同期已显示 0.0003 / 0.0001 s)",
+      "afterEvidence": ".wp02wp03-ext/screens/req-fix/5-board-time-*.png; .wp02wp03-ext/screens/board-time-evidence.json; physics-data-truth.test.ts『亚秒场景板书 t 行与播放控件同精度』",
+      "afterNote": "新增 formatBoardSeconds(current,total) = 位数 max(3, playbackTimeDecimals(total)), 与 formatPlaybackClock 同源; 实测 t = 0.0006 / 0.0002 s。"
     }
   ],
   "stage1ReviewFixes": {
@@ -1214,6 +1232,20 @@
       "d4d12b6",
       "2ddc36c"
     ],
-    "evidence": ".wp02wp03-ext/screens/req-fix/ 与 .wp02wp03-ext/screens/req-fix-evidence.json"
+    "evidence": ".wp02wp03-ext/screens/req-fix/ 与 .wp02wp03-ext/screens/req-fix-evidence.json",
+    "round2": {
+      "items": 3,
+      "issueEntries": 1,
+      "commits": [
+        "b3cbdbf"
+      ],
+      "countSync": {
+        "core": 1315,
+        "viz": 2309,
+        "total": 3624
+      },
+      "precheck": "exit 0 (11/11 PASS, count:check 13 个数字 / 3 处标记一致)",
+      "evidence": ".wp02wp03-ext/screens/req-fix/5-board-time-*.png 与 .wp02wp03-ext/screens/board-time-evidence.json"
+    }
   }
 }
