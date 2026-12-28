@@ -18,8 +18,6 @@ import {
     drawEmptyState,
     drawArrow,
     drawMiniChart,
-    miniChartDomain,
-    miniChartY,
     interpSeries
 } from './renderingUtils';
 
@@ -573,7 +571,9 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
         }
     }
 
-    drawMiniChart({
+    // 阈值线 / 当前时刻点与曲线共用 drawMiniChart 返回的投影:
+    // 旧实现把当前点按硬编码的 [0.5, 50000] 对数域、阈值线按另一份域定位, 与曲线错位。
+    const lcsFrame = drawMiniChart({
         ctx,
         x: chartX2,
         y: chartY2,
@@ -587,14 +587,17 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
         xLabel: '时间 t (h)',
         yLabel: '照度 E (lx)',
         logY: true,
-        fillUnder: 'rgba(251,191,36,0.1)'
+        fillUnder: 'rgba(251,191,36,0.1)',
+        includeY: criticalLux > 0 ? [criticalLux] : undefined,
+        points:
+            tHours >= 0 && tHours <= 24
+                ? [{ x: tHours, y: Math.max(0.5, lightNow), color: '#fbbf24', radius: 4 }]
+                : undefined
     });
 
     // 等效临界照度线 L_crit (只读电路反解值)
-    // 叠加线必须复用绘图所用的同一份坐标域, 否则对数/线性不一致时阈值线与曲线错位。
-    const lcsDomain = miniChartDomain({ xs: xs3, ys: ys3, logY: true });
-    const thrY2 = lcsDomain ? miniChartY(lcsDomain, Math.max(criticalLux, 1e-3), chartY2, chartH2) : NaN;
-    if (criticalLux > 0 && Number.isFinite(thrY2) && thrY2 >= chartY2 && thrY2 <= chartY2 + chartH2) {
+    const thrY2 = lcsFrame && criticalLux > 0 ? lcsFrame.py(criticalLux) : NaN;
+    if (Number.isFinite(thrY2) && thrY2 >= chartY2 && thrY2 <= chartY2 + chartH2) {
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 3]);
@@ -607,21 +610,6 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
         ctx.font = '9px sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText(`L_crit=${criticalLux.toFixed(1)}lx`, chartX2 + chartW2 - 4, thrY2 - 2);
-    }
-
-    // 当前时刻点 (引擎 24h 曲线插值)
-    if (tHours >= 0 && tHours <= 24) {
-        const px3 = chartX2 + (tHours / 24) * chartW2;
-        const lvl = Math.max(0.5, lightNow);
-        const py3 =
-            chartY2 + chartH2 - ((Math.log10(lvl) - Math.log10(0.5)) / (Math.log10(50000) - Math.log10(0.5))) * chartH2;
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(px3, py3, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
     }
 
     // --- 逻辑指示 + LED (右下) ---
