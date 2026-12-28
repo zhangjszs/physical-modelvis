@@ -5,6 +5,47 @@ export interface TimelineClock {
     cancel(id: number): void;
 }
 
+/**
+ * 浏览器侧单帧推进上限（毫秒）。
+ *
+ * rAF 在长任务、切场或合成器卡顿后可能一次返回数百毫秒的时间差；
+ * 若按真实间隔结算，播放会跳过整段内容并与画布/图表上的一次提交错位。
+ * 接线层把单帧推进钳到 50 ms（约 3 帧 @60 Hz），长间隔按时间膨胀处理、不追补。
+ * 纯逻辑层 `createPlaybackTimeline` 仍按注入时钟的完整经过时间推进。
+ */
+export const MAX_PLAYBACK_FRAME_STEP_MS = 50;
+
+/** 把真实时钟包装成"单帧推进有上限"的接线时钟；跳过的时间不再补回。
+ *
+ * 上限取 `max(stepMs, 4 × 上一帧被接受的间隔)`:
+ *   - 60 Hz 正常帧(16 ms)后遇到 600 ms 长任务 → 上限 64 ms, 只推进一帧多的内容, 不跳戏;
+ *   - 设备本身只有 5 FPS(200 ms/帧)时 → 上限 800 ms, 不把低帧率变成慢放。
+ */
+export function createDeltaClampedClock(clock: TimelineClock, stepMs = MAX_PLAYBACK_FRAME_STEP_MS): TimelineClock {
+    const SPIKE_FACTOR = 4;
+    let last: number | null = null;
+    let previousAcceptedMs = 0;
+    let skippedMs = 0;
+    return {
+        nowMs() {
+            const raw = clock.nowMs();
+            if (last === null) {
+                last = raw;
+                return raw;
+            }
+            const elapsed = raw - last;
+            const limit = Math.max(stepMs, SPIKE_FACTOR * previousAcceptedMs);
+            const accepted = Math.min(Math.max(0, elapsed), limit);
+            if (elapsed > accepted) skippedMs += elapsed - accepted;
+            previousAcceptedMs = accepted;
+            last = raw;
+            return raw - skippedMs;
+        },
+        request: callback => clock.request(callback),
+        cancel: id => clock.cancel(id)
+    };
+}
+
 export interface TimelineSnapshot {
     readonly runId: number;
     readonly seq: number;

@@ -145,3 +145,15 @@ export function configuredDemoDuration({ currentScene, parameters }: DemoState) 
         ? seconds
         : undefined;
 }
+
+/**
+ * 统一的播放时间读数：`t = 2.50 / 5.00 s`。
+ *
+ * 画布板书与播放控件共用同一格式与同一个总时长来源(播放计划), 避免同屏出现
+ * 「当前 / 总长 / 另一位小数」三种写法。`total` 不可用时返回 `t = —`。
+ */
+export function formatPlaybackClock(currentS: number, totalS: number | null | undefined): string {
+    if (totalS == null || !Number.isFinite(totalS) || totalS <= 0) return 't = —';
+    const current = Number.isFinite(currentS) ? Math.min(Math.max(0, currentS), totalS) : 0;
+    return `t = ${current.toFixed(2)} / ${totalS.toFixed(2)} s`;
+}

@@ -35,7 +35,8 @@ describe('单摆工作台时间所有权', () => {
         const queued = [...jobs.values()][0]!;
         jobs.clear();
         queued(now);
-        expect(state().currentTime).toBeCloseTo(1, 10);
+        // 单帧推进上限 50 ms（MAX_PLAYBACK_FRAME_STEP_MS）: 1000 ms 的长间隔不再整段追补。
+        expect(state().currentTime).toBeCloseTo(0.05, 10);
         expect(jobs.size).toBe(1);
 
         state().pause();
@@ -78,26 +79,29 @@ describe('单摆工作台时间所有权', () => {
         state().play();
         now = 250;
         tick();
-        expect(state()).toMatchObject({ currentTime: 0.25, isPlaying: true });
+        // 250 ms 的 rAF 间隔被钳到 50 ms, 播放按时间膨胀推进。
+        expect(state()).toMatchObject({ currentTime: 0.05, isPlaying: true });
 
         const staleTick = [...jobs.values()][0]!;
         now += 5000;
         visibility = 'hidden';
         event();
         expect(jobs.size).toBe(0);
-        expect(state()).toMatchObject({ currentTime: 0.25, isPlaying: false });
+        expect(state()).toMatchObject({ currentTime: 0.05, isPlaying: false });
 
         now += 5000;
         visibility = 'visible';
         event();
         staleTick(now);
         expect(jobs.size).toBe(0);
-        expect(state()).toMatchObject({ currentTime: 0.25, isPlaying: false });
+        expect(state()).toMatchObject({ currentTime: 0.05, isPlaying: false });
 
         state().play();
         now += 500;
         tick();
-        expect(state()).toMatchObject({ currentTime: 0.75, isPlaying: true });
+        // 恢复后按正常帧间隔推进（首帧被钳到 50 ms），隐藏期间 5 s 的间隔不补算。
+        expect(state().currentTime).toBeCloseTo(0.55, 10);
+        expect(state().isPlaying).toBe(true);
     });
 
     it('共享物理读数拒绝旧时刻与旧求解结果，坐标采用支点为原点', () => {

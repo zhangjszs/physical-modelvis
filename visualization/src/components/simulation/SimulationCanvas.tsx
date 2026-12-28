@@ -14,7 +14,9 @@ import { CanvasRenderer } from '../../rendering/CanvasRenderer';
 import { setupHiDPICanvas } from '../../rendering/dpr';
 import { COLORS } from '../../utils/colorMap';
 import { getThemeTokens } from '../../utils/themeTokens';
-import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
+import { formatPlaybackClock, getFrame, getPlaybackDuration } from '../../utils/frameUtils';
+import { MAX_PLAYBACK_FRAME_STEP_MS } from '../../scientific/playbackTimeline';
+import { getPlaybackPlan } from '../../scientific/playbackPlan';
 import type { TrajectoryPoint, SimulationResult } from 'physics-core';
 import type { Vec2 } from '../../types/visualization';
 import {
@@ -525,8 +527,8 @@ export function SimulationCanvas() {
     const probeRef = useRef<TrajectoryPoint | null>(null);
 
     // Refs 用于 rAF 循环: 每次 render 同步写入最新值, loop 只读 ref — 避免 effect 依赖
-    // currentTime/render 导致每帧 teardown+re-setup。模式参考 EquipmentStage.tsx。
-    const currentTimeRef = useRef<number>(0);
+    // render 导致每帧 teardown+re-setup。模式参考 EquipmentStage.tsx。
+    // 播放时间不缓存到 ref: 一律读 store, 保证与控件同刻一致。
     const isPlayingRef = useRef<boolean>(false);
     const playbackSpeedRef = useRef<number>(1);
     const simulationResultRef = useRef<SimulationResult | null>(null);
@@ -543,8 +545,7 @@ export function SimulationCanvas() {
     const readoutBoard = hasReadoutBoardLayout(currentScene);
     const parameters = useSimulationStore(s => s.parameters);
     const experimentData = useSimulationStore(s => s.experimentData);
-    // 高频字段独立订阅: 播放期间每帧变化, 驱动 rAF 重渲染
-    const currentTime = useSimulationStore(s => s.currentTime);
+    // 播放时间不再订阅: rAF 循环每帧直接读 store, 组件重渲染次数随之下降。
     const isPlaying = useSimulationStore(s => s.isPlaying);
     const playbackSpeed = useSimulationStore(s => s.playbackSpeed);
     const visibleLayers = useSimulationStore(s => s.visibleLayers);
@@ -558,7 +559,6 @@ export function SimulationCanvas() {
 
     // 每次 render 同步把最新 selector 值写入 ref — rAF loop 闭包读 ref 即可拿到最新值,
     // 避免 effect 依赖高频字段导致每帧 teardown+re-setup (模式参考 EquipmentStage.tsx).
-    currentTimeRef.current = currentTime;
     isPlayingRef.current = isPlaying;
     playbackSpeedRef.current = playbackSpeed;
     simulationResultRef.current = simulationResult;
@@ -709,11 +709,10 @@ export function SimulationCanvas() {
         const transformer = transformerRef.current;
         if (!canvas || !renderer || !transformer) return;
 
-        // 从 ref 读最新时间 — 保证 rAF loop 每帧拿到最新值, 无需把 currentTime 放进 deps
+        // 时间只从 store 读: 托管时间轴在 publish 时同步写 store, 画布与控件因此同刻一致;
+        // 读 currentTimeRef 会落后一次 React 提交, 长帧后与控件出现 0.6 s 级错位。
+        const currentTime = useSimulationStore.getState().currentTime;
         const activePendulum = currentScene === 'simple-pendulum' && ownsPendulumPlayback(simulationResult);
-        const currentTime = ownsManagedPlayback(simulationResult)
-            ? useSimulationStore.getState().currentTime
-            : currentTimeRef.current;
         const pendulumFrame = activePendulum ? readPendulumFrame(simulationResult, currentTime) : null;
         const recording = activePendulum ? useSimulationStore.getState().recordedPendulum : null;
         const recordedTitle = recording?.title;
@@ -1412,7 +1411,8 @@ export function SimulationCanvas() {
                 );
             }
 
-            const timeText = `t = ${currentTime.toFixed(3)} s`;
+            // 统一读数: 与播放控件同源(播放计划时长), 同一格式 t = 当前 / 总长 s。
+            const timeText = formatPlaybackClock(currentTime, getPlaybackPlan(simulationResult)?.durationS ?? null);
             const xText = `x = ${frame.position.x.toFixed(2)} m`;
             const yText = `y = ${frame.position.y.toFixed(2)} m`;
             const hasLabels = visibleLayers.bodyLabels;
@@ -1480,9 +1480,13 @@ export function SimulationCanvas() {
                 simulationResultRef.current &&
                 !ownsManagedPlayback(simulationResultRef.current)
             ) {
-                const trajectories = simulationResultRef.current.trajectories;
-                const totalDuration = getPlaybackDuration(trajectories, useSimulationStore.getState());
-                const newTime = currentTimeRef.current + delta * playbackSpeedRef.current;
+                // 旧播放路径(三个回退开关关闭时): 时间从 store 读, 单帧推进同样钳到 50 ms。
+                const state = useSimulationStore.getState();
+                const step = Math.min(MAX_PLAYBACK_FRAME_STEP_MS, Math.max(0, delta * 1000)) / 1000;
+                const totalDuration =
+                    getPlaybackPlan(simulationResultRef.current)?.durationS ??
+                    getPlaybackDuration(simulationResultRef.current.trajectories, state);
+                const newTime = state.currentTime + step * state.playbackSpeed;
                 if (newTime >= totalDuration) {
                     setCurrentTime(totalDuration);
                     pause();

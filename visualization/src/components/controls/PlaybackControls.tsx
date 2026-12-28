@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useSimulationStore } from '../../store/simulationStore';
-import { getPlaybackDuration } from '../../utils/frameUtils';
+import { formatPlaybackClock } from '../../utils/frameUtils';
 
 const SPEED_OPTIONS = [0.25, 0.5, 1, 2, 5];
 
@@ -55,32 +55,31 @@ export function PlaybackControls() {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [simulationResult, isPlaying, play, pause, reset, stepForward, stepBackward]);
 
-    const currentScene = useSimulationStore(s => s.currentScene);
-    const parameters = useSimulationStore(s => s.parameters);
-    const totalDuration = simulationResult
-        ? getPlaybackDuration(simulationResult.trajectories, { currentScene, parameters })
-        : 0;
-    const staticBoard = ['oil-film', 'electron-diffraction', 'bohr'].includes(currentScene);
+    const playbackPlan = useSimulationStore(s => s.playbackPlan);
+    const totalDuration = playbackPlan?.durationS ?? 0;
+    const playable = simulationResult !== null && playbackPlan !== null && playbackPlan.playable;
+    const clockText = formatPlaybackClock(currentTime, totalDuration);
 
     return (
         <div className="playback-controls">
-            {staticBoard && <span className="static-board-note">2D 静态示意 · 调参更新</span>}
+            {playbackPlan?.kind === 'demo' && <span className="static-board-note">教学演示时间 · 非物理时刻</span>}
+            {playbackPlan?.kind === 'static' && <span className="static-board-note">静态示意 · 调参更新</span>}
             <div className="playback-buttons">
-                <button onClick={reset} className="btn btn-icon" title="重置">
+                <button onClick={reset} className="btn btn-icon" title="重置" disabled={!playable}>
                     ⏮
                 </button>
-                <button onClick={stepBackward} className="btn btn-icon" title="后退一步" disabled={!simulationResult}>
+                <button onClick={stepBackward} className="btn btn-icon" title="后退一步" disabled={!playable}>
                     ⏪
                 </button>
                 <button
                     onClick={isPlaying ? pause : play}
                     className={`btn btn-icon btn-primary ${isPlaying ? 'active' : ''}`}
-                    disabled={!simulationResult}
+                    disabled={!playable}
                     title={isPlaying ? '暂停' : '播放'}
                 >
                     {isPlaying ? '⏸' : '▶'}
                 </button>
-                <button onClick={stepForward} className="btn btn-icon" title="前进一步" disabled={!simulationResult}>
+                <button onClick={stepForward} className="btn btn-icon" title="前进一步" disabled={!playable}>
                     ⏩
                 </button>
             </div>
@@ -94,8 +93,10 @@ export function PlaybackControls() {
                     step={0.001}
                     value={currentTime}
                     onChange={e => setCurrentTime(parseFloat(e.target.value))}
+                    aria-label="播放时间"
+                    aria-valuetext={clockText}
                     className="timeline-slider"
-                    disabled={!simulationResult}
+                    disabled={!playable}
                 />
                 <span className="time-label">{totalDuration.toFixed(2)}s</span>
             </div>

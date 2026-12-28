@@ -1,0 +1,144 @@
+import type { SimulationResult } from 'physics-core';
+import {
+    configuredDemoDuration,
+    getPlaybackDuration,
+    MIN_PLAYABLE_DURATION_S,
+    getTotalDuration
+} from '../utils/frameUtils';
+
+/**
+ * 播放计划 — 时间轴长度的唯一真源。
+ *
+ * 每个 `SimulationResult` 在写入 store 时解析一次计划, 之后控件、画布、3D 舞台、
+ * 测量工具箱与图表都读同一份 `durationS` / `sampleTimesS`, 不再各自从
+ * `trajectories` 或 `parameters` 二次推导。
+ *
+ * A–E 分类:
+ *   - `trajectory` 引擎轨迹驱动: 轨迹末点即物理时间轴末点。
+ *   - `event`      含离散事件(碰撞): 轨迹时间戳并上事件时刻, 单步可停在事件上。
+ *   - `demo`       无物理时间轴的示意场景: 用配置时长或教学演示时长, 读数标注"教学演示"。
+ *   - `recorded`   录制回放(单摆 CSV 示例): 由录制源提供采样时刻, 计划只描述可播放性。
+ *   - `static`     静态示意: 不提供播放, 控件禁用并说明调参更新。
+ */
+export type PlaybackKind = 'trajectory' | 'event' | 'demo' | 'recorded' | 'static';
+
+export interface PlaybackPlan {
+    readonly kind: PlaybackKind;
+    /** 时间轴末点(秒); `static` 为 0。 */
+    readonly durationS: number;
+    /** 时间轴采样时刻(升序, 首元素为起点); `static` 为空。 */
+    readonly sampleTimesS: readonly number[];
+    /** 是否提供播放语义。 */
+    readonly playable: boolean;
+}
+
+/** 静态示意场景: 画面随参数更新, 但没有可播放的时间过程。 */
+const STATIC_SCENES = new Set(['oil-film', 'electron-diffraction', 'bohr']);
+
+/** 含离散事件的模型: 事件时刻要并进时间轴, 否则单步会跨过碰撞。 */
+const EVENT_MODELS = new Set(['collision-elastic', 'collision-inelastic']);
+
+export interface PlaybackState {
+    currentScene: string;
+    parameters: Record<string, number>;
+}
+
+const EMPTY_PLAN: PlaybackPlan = Object.freeze({
+    kind: 'static' as const,
+    durationS: 0,
+    sampleTimesS: Object.freeze([]) as readonly number[],
+    playable: false
+});
+
+/**
+ * 录制回放: 采样时刻由录制源提供(含缺测窗口), 计划只记录可播放性与窗口末点,
+ * 供控件与读数使用同一总时长。
+ */
+export function recordedPlaybackPlan(durationS: number): PlaybackPlan {
+    const total = Number.isFinite(durationS) && durationS > 0 ? durationS : 0;
+    return Object.freeze({
+        kind: 'recorded' as const,
+        durationS: total,
+        sampleTimesS: Object.freeze([]) as readonly number[],
+        playable: total > 0
+    });
+}
+
+const plans = new WeakMap<SimulationResult, PlaybackPlan>();
+
+/** 把计划写入结果元数据(按结果身份索引), 返回同一计划供调用方复用。 */
+export function attachPlaybackPlan(result: SimulationResult, plan: PlaybackPlan): PlaybackPlan {
+    plans.set(result, plan);
+    return plan;
+}
+
+/** 读取结果元数据里的播放计划; 未解析过时返回 undefined(不在这里二次推导)。 */
+export function getPlaybackPlan(result: SimulationResult | null | undefined): PlaybackPlan | undefined {
+    return result ? plans.get(result) : undefined;
+}
+
+/**
+ * 轨迹时间戳(全部轨迹) + 事件时刻, 保证严格升序。
+ *
+ * 播放轴只使用 `t >= 0` 的部分: 部分模型带负相位时间(如机械波从 -1 s 起算),
+ * 而控件下限为 0, 负起点会让播放看起来停在 0。起点缺失时补 0, 与旧行为一致。
+ */
+function trajectorySamples(result: SimulationResult, eventTimeS: number | undefined): number[] {
+    const times: number[] = [];
+    for (const track of result.trajectories) {
+        for (const point of track) {
+            if (Number.isFinite(point.t) && point.t >= 0) times.push(point.t);
+        }
+    }
+    if (eventTimeS !== undefined && Number.isFinite(eventTimeS) && eventTimeS >= 0) times.push(eventTimeS);
+    times.sort((a, b) => a - b);
+    const unique: number[] = [];
+    for (const time of times) {
+        if (unique.length === 0 || time > unique.at(-1)!) unique.push(time);
+    }
+    if (unique.length > 0 && unique[0]! > 0) unique.unshift(0);
+    return unique;
+}
+
+/** 演示时间轴: 均匀采样, 首个采样固定为 0。 */
+function demoSamples(durationS: number, count = 120): number[] {
+    const times: number[] = [];
+    for (let i = 0; i <= count; i++) times.push((durationS * i) / count);
+    return times;
+}
+
+/**
+ * 解析播放计划 — 时长的唯一计算入口。
+ *
+ * 时长仍由 `getPlaybackDuration` 决定(引擎末点 / 配置演示时长 / 教学演示常量),
+ * 但只在这里调用一次, 之后所有消费者读计划, 不再各自推导。
+ */
+export function resolvePlaybackPlan(result: SimulationResult, state: PlaybackState): PlaybackPlan {
+    if (STATIC_SCENES.has(state.currentScene)) return EMPTY_PLAN;
+
+    const durationS = getPlaybackDuration(result.trajectories, state);
+    if (!Number.isFinite(durationS) || durationS <= 0) return EMPTY_PLAN;
+
+    const engineTotal = getTotalDuration(result.trajectories);
+    const demo = configuredDemoDuration(state);
+    const eventTimeS =
+        result.meta?.model && EVENT_MODELS.has(result.meta.model)
+            ? result.diagnostics?.maxValues['collisionTime']
+            : undefined;
+    const kind: PlaybackKind =
+        engineTotal >= MIN_PLAYABLE_DURATION_S && demo === undefined
+            ? eventTimeS !== undefined
+                ? 'event'
+                : 'trajectory'
+            : 'demo';
+    const sampleTimesS =
+        kind === 'trajectory' || kind === 'event' ? trajectorySamples(result, eventTimeS) : demoSamples(durationS);
+    // 单点轨迹没有可细分的物理时间轴: 保留演示时间轴, 而不是把控件判成不可播放。
+    const resolvedSamples = sampleTimesS.length >= 2 ? sampleTimesS : demoSamples(durationS);
+    return Object.freeze({
+        kind,
+        durationS,
+        sampleTimesS: Object.freeze(resolvedSamples),
+        playable: true
+    });
+}

@@ -1,4 +1,5 @@
 import type { RecordedPendulumDisplay } from '../scientific/recordedPendulumDisplay';
+import type { PlaybackPlan } from '../scientific/playbackPlan';
 import type { SimulationResult, PhysicsProblem, ModelType, Vector2D } from 'physics-core';
 import type { PhotogateMeasurement } from '../utils/photogate';
 
@@ -114,6 +115,8 @@ export interface SimulationState {
     /** 已加载的场景配置(懒加载后缓存),未就绪时为空数组 */
     scenes: SceneConfig[];
     simulationResult: SimulationResult | null;
+    /** 当前结果的播放计划(时长/采样时刻/A–E 分类), 由 store 在写入结果时解析一次。 */
+    playbackPlan: PlaybackPlan | null;
     recordedPendulum: RecordedPendulumDisplay | null;
     currentTime: number;
     currentFrameIndex: number;
