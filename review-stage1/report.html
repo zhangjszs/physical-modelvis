@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PhysVis 第一阶段独立复查报告</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; padding: 32px 40px 72px; font: 14px/1.75 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #1f2937; background: #f8fafc; }
+  main { max-width: 1180px; margin: 0 auto; background: #fff; padding: 40px 48px; border-radius: 12px; box-shadow: 0 1px 3px rgba(15,23,42,.08), 0 12px 32px rgba(15,23,42,.06); }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  p, li { color: #334155; }
+  .meta { color: #64748b; font-size: 12.5px; margin-bottom: 25px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow: auto; font: 12.5px/1.6 ui-monospace, Menlo, monospace; }
+  .pass { color: #047857; font-weight: 700; }
+  .fail { color: #b91c1c; font-weight: 700; }
+  .part { color: #b45309; font-weight: 700; }
+  .nt { color: #475569; font-weight: 700; }
+  .box { border-left: 4px solid #2563eb; background: #eff6ff; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .box.warn { border-color: #d97706; background: #fffbeb; }
+  .box.bad { border-color: #dc2626; background: #fef2f2; }
+  .box.ok { border-color: #059669; background: #ecfdf5; }
+  figure { margin: 16px 0 22px; }
+  figure img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; display: block; }
+  figcaption { font-size: 12.5px; color: #64748b; margin-top: 6px; }
+  ul, ol { padding-left: 22px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .small { font-size: 12.5px; color: #64748b; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .pill.ok { background: #d1fae5; color: #065f46; }
+  .pill.no { background: #fee2e2; color: #991b1b; }
+  .pill.mid { background: #fef3c7; color: #92400e; }
+</style>
+</head>
+<body>
+<main>
+<h1>PhysVis 第一阶段（WP01 / WP02 / WP03）独立复查报告</h1>
+<div class="meta">
+复查角色：独立测试复查（不采信开发自述）· 日期 2026-12-28 · 基线 <code>fa8d487</code> · 补丁：WP03 <code>fb5c7be</code> → WP02 <code>053a6a9</code><br/>
+隔离工作区：<code>/tmp/stage1-review/repo</code>（全新克隆，未改动用户仓库、未提交）· 浏览器：Chrome headless 1440×900 · 生产构建 <code>vite preview :4173</code>
+</div>
+
+<h2>1. 结论摘要</h2>
+<table>
+<tr><th style="width:88px">工作包</th><th style="width:96px">结论</th><th>依据与边界</th></tr>
+<tr>
+  <td><b>WP01</b><br/>审计</td>
+  <td class="pass">PASS</td>
+  <td>80 条问题全部可落地复核，<code>matrix.json</code> 的问题分类与场景对应关系一致；我用同样的 2D 画布度量工具在复测构建上重跑 58 个场景，度量值可复现（异常 <code>overflowX</code>、正文空白区、构图占比与审计一致），审计结论可作为回归基线使用。</td>
+</tr>
+<tr>
+  <td><b>WP02</b><br/>物理正确性</td>
+  <td class="part">PARTIAL</td>
+  <td>6 个选题的<u>用户可见症状</u>全部修复，且我用引擎独立求解/教材公式逐点交叉核对通过（详见 §6）。但仍有 1 处引擎层物理真值缺陷（小灯泡工作点重复计入内阻，工作电流偏低 7.7%）、1 处同场景残留错位（光控开关"当前时刻点" y 映射仍用旧硬编码域，偏移 18.5 px）、1 处口径误标（α 散射标注"物理时间轴"，但该时长自述为示意播放时长）。</td>
+</tr>
+<tr>
+  <td><b>WP03</b><br/>时间轴</td>
+  <td class="part">PARTIAL</td>
+  <td>单一时间源成立（123 场景计划矩阵无一处"物理轴≠引擎时长"）；画布/滑块/图表同刻一致、暂停收敛、seek、2D↔3D 保进度、变速不改物理、后台恢复不跳变均实测通过；原 50 个"单步无效"修复 47 个。但 3 个亚毫秒场景（<code>magnetic-field</code>、<code>em-combined</code>、<code>mutual-inductance</code>）单步仍无效；且 600 ms 长任务后出现"单帧时间跳进 ~0.6 s"（5 次运行复现 2 次），"长任务不跳戏"未被完全证伪/证实。</td>
+</tr>
+<tr>
+  <td colspan="2"><b>是否允许进入第二阶段（WP04/WP05）</b></td>
+  <td class="part">有条件允许：可作为基线继续，但 §9 的 5 项必须在 WP04/WP05 交付前修复或书面降级</td>
+</tr>
+</table>
+<div class="box warn">
+<b>未计入 PASS 的部分</b>：移动端 2D 板书缩放、3D 器材取景（系统性）、真实后台标签页（headless 用 <code>visibilityState</code> 注入模拟）、低端机 FPS 场景、导出/打印链路、以及 Node 26 运行时（本次全部门禁跑在容器自带 Node 22.23.4）。
+</div>
+
+<h2>2. 补丁实际应用结果</h2>
+<p>在全新克隆（<code>git clone</code> → <code>git checkout fa8d487</code>）上按 <b>WP03 → WP02</b> 顺序应用，两个补丁 <code>git apply --check</code> 均通过，无 fuzz、无冲突、无 <code>.rej</code>：</p>
+<pre>== base ==  fa8d487...
+== WP03 apply --check ==   exit=0
+== WP02 apply --check ==   exit=0
+== diffstat ==  21 files changed, 650 insertions(+), 209 deletions(-)   + 8 个新文件
+?? physics-core/tests/unit/theory-domains.test.ts
+?? scripts/verify-playback-consistency.cjs
+?? visualization/src/scientific/playbackPlan.ts
+?? visualization/src/scientific/playbackRegistry.ts
+?? visualization/tests/rendering/mini-chart-log-axis.test.ts
+?? visualization/tests/rendering/physics-data-truth.test.ts
+?? visualization/tests/unit/playback-plan.test.ts
+?? visualization/tests/unit/scene-parameter-contract.test.ts</pre>
+<p class="small">完整输出：<code>logs/patch-apply.log</code>。顺序依赖确认：WP02 修改的 <code>playbackPlan.ts</code> / <code>playbackRegistry.ts</code> 由 WP03 新增，先 WP03 后 WP02 可干净应用；反向顺序未验证（按交付说明不需要）。</p>
+
+<h2>3. 门禁独立运行（自己跑，不引用开发结论）</h2>
+<table>
+<tr><th>门禁</th><th>结果</th><th>实测数字</th><th>日志</th></tr>
+<tr><td><code>npm run build:core</code></td><td class="pass">PASS</td><td>tsc 产出 dist 成功</td><td>precheck.log</td></tr>
+<tr><td><code>npm run typecheck</code></td><td class="pass">PASS</td><td>exit 0，3 s</td><td>logs/typecheck.log</td></tr>
+<tr><td><code>npm run lint</code></td><td class="pass">PASS</td><td>exit 0，10 s</td><td>logs/lint.log</td></tr>
+<tr><td><code>npm run format:check</code></td><td class="pass">PASS</td><td>All matched files use Prettier code style</td><td>logs/format-check.log</td></tr>
+<tr><td><code>npm run test:core</code></td><td class="pass">PASS</td><td><b>131 文件 / 1294 用例</b>（预期 1294 ✔）</td><td>logs/test-core.log</td></tr>
+<tr><td><code>npm run test:viz</code></td><td class="pass">PASS</td><td><b>126 文件 / 2266 用例</b>（预期 2266 ✔）</td><td>logs/test-viz.log</td></tr>
+<tr><td>合计</td><td class="pass">PASS</td><td><b>3560</b>，与预期 1294 + 2266 完全一致</td><td>logs/summary.txt</td></tr>
+<tr><td><code>npm run count:check</code></td><td class="pass">PASS</td><td>README / docs/plan.md 统计标记一致</td><td>logs/count-check.log</td></tr>
+<tr><td><code>npm run selfcheck</code></td><td class="pass">PASS</td><td><b>11 层 / 11 PASS / 0 FAIL</b>（L0 4、L1 46、L2 5、L3 26、L4 6、L5 6、L6 7、L8 18、L9 696、L10 2、L11 56）</td><td>logs/selfcheck.log</td></tr>
+<tr><td><code>npm run precheck</code></td><td class="pass">PASS</td><td>exit 0；含构建、首屏/懒 chunk 体积、录制源依赖边界、发布 dry-run（未触网）</td><td>logs/precheck.log</td></tr>
+</table>
+<div class="box">门禁未出现 flaky：test:viz 连跑 2 次（独立运行 + precheck 内）均 2266 全绿；日志里的 <code>Error: boom</code> 堆栈是既有"错误路径"用例的预期输出，不是失败。</div>
+
+<h2>4. 补丁逐行审查</h2>
+<table>
+<tr><th style="width:210px">审查项</th><th style="width:76px">结论</th><th>证据</th></tr>
+<tr><td>删除/弱化断言</td><td class="pass">未发现</td><td>全部测试改动只有 2 个文件、共 8 行被替换（<code>pendulum-playback-store.test.ts</code> 6 行、<code>projectile-playback-store.test.ts</code> 2 行），均为"单帧推进上限 50 ms"新语义下的等价断言，且新增注释说明反例；<code>git diff fa8d487 -- "*tests*" | grep '^-'</code> 无其它删除行。</td></tr>
+<tr><td>skip / only / todo</td><td class="pass">无</td><td>两个补丁中 <code>\.(skip|only|todo|fails)\(</code> 命中 0。</td></tr>
+<tr><td>降低阈值/放宽容差</td><td class="pass">未发现</td><td>现有门禁与容差未被修改；新增用例使用更严格容差（如 <code>toBeCloseTo(5, 6)</code>、<code>relErr&lt;1e-9</code>）。</td></tr>
+<tr><td>硬编码期望值</td><td class="part">仅结构性常量</td><td>新增用例的期望值基本由公式推导（余弦定理、B 方程、分压反解、扭转公式）。少量字面量（<code>0</code>、<code>1</code>、<code>10</code>、<code>21</code>、<code>1000</code>）为轴端点/采样数等结构断言，可接受。</td></tr>
+<tr><td>渲染层改数掩盖引擎错误</td><td class="part">有 1 处需注意</td><td>WP02 的渲染改动几乎都是"坐标域/量程/映射"修正（对数域padding、V-I 量程、波形 px↔m 换算），未篡改引擎输出。但 <code>bulb-vi</code> 的"工作点"是在渲染层对引擎 V-I 曲线求交，而该曲线已含内阻 r，导致工作点偏离真实解（详见 §6.5）——属"渲染层算法掩盖引擎曲线定义问题"。</td></tr>
+<tr><td>是否引入第二套时间来源</td><td class="pass">基本成立</td><td><code>resolvePlaybackPlan</code> 是唯一计划源；画布（<code>SimulationCanvas</code>）、<code>PlaybackControls</code>、<code>EquipmentStage</code>、<code>MeasurementToolbox</code>、<code>nuclearScenes</code> 全部读同一 plan/同一 <code>currentTime</code>；我构造的 123 场景矩阵中不存在"物理轴 ≠ 引擎总时长"的条目。残留：<code>getPlaybackDuration</code> 仍作为 4 处 <code>??</code> 回退保留，属降级路径而非并行真源。</td></tr>
+<tr><td>长任务钳制实现</td><td class="part">有设计边界</td><td><code>createDeltaClampedClock</code> 单帧上限 <code>max(50, 4×上一帧接受间隔)</code>。纯逻辑仿真（<code>checks/timeline-sim.ts</code>）验证：60 ms 帧 + 600 ms 长任务 → 只接受 240 ms，总量 1.07 s / 墙上 1.44 s（时间膨胀，不追补）。但在真实浏览器低帧率（帧间隔≈150 ms）时上限升到 600 ms，实测出现单帧跳进 0.62 s（§5.A）。</td></tr>
+</table>
+
+<h2>5. WP03 时间轴验收</h2>
+<h3>A. α 散射 1× 播放 + 注入 600 ms 主线程阻塞</h3>
+<table>
+<tr><th>指标</th><th>我的测量</th><th>开发自述</th><th>判定</th></tr>
+<tr><td>阻塞后同刻 画布 vs 滑块</td><td>逐帧 <code>|canvas − slider|</code> 最大 <b>0.002 s</b>（36 帧，2.37 s 播放；另一轮 0.004 s）</td><td>复跑开发探针 <code>scripts/verify-playback-consistency.cjs</code>：0.004 s（23 帧）</td><td class="pass">一致</td></tr>
+<tr><td>同刻 图表游标 vs 滑块</td><td>平抛场景最大 <b>0.003 s</b>；α 场景无时间游标（图表为径迹/参数图）</td><td>—</td><td class="pass">一致</td></tr>
+<tr><td>阻塞期间是否白跑</td><td>623 ms 阻塞只接受 <b>0.23 s</b>（≈4×帧间隔），未按 600 ms 全额推进</td><td>"只推进一帧多"</td><td class="part">部分（不是 50 ms 上限，而是 4× 自适应）</td></tr>
+<tr><td>阻塞后单帧时间跳变</td><td><b>0.436 → 1.058 s / 86 ms 内（+0.622 s）</b>，画布与滑块同步跳；5 次运行复现 2 次（含采样开销的运行时）</td><td>未提及</td><td class="fail">存在可见跳戏</td></tr>
+<tr><td>暂停后收敛</td><td><code>|slider − canvas| = 0.001 s</code></td><td>收敛</td><td class="pass">通过</td></tr>
+</table>
+<figure>
+<img src="evidence/wp03/alpha-paused.png" alt="α 散射暂停状态" />
+<figcaption>暂停于 2.51 s：画布 <code>t = 2.51 / 5.00 s</code> 与滑块 <code>2.51s / 5.00s</code> 同刻一致；播放条标注"物理时间轴 · 引擎求解时长"，而参数说明写"示意径迹的播放时长，不是 α 粒子实际飞行时间"——口径冲突（见 §9-5）。</figcaption>
+</figure>
+
+<h3>B–H 其余验收项</h3>
+<table>
+<tr><th style="width:190px">验收项</th><th>实测</th><th style="width:64px">判定</th></tr>
+<tr><td>时间轴 seek</td><td>α 拖到 2.5 s → 滑块 2.500、画布 <code>t = 2.50 / 5.00 s</code>；平抛拖到 0.8 s → 画布 <code>t = 0.80 s, x = 11.31 m, y = 10.18 m</code>（与独立解析 <code>x=20cos45°·0.8=11.31</code>、<code>y=2+11.31−½·9.8·0.64=10.18</code> 一致）</td><td class="pass">PASS</td></tr>
+<tr><td>2D ↔ 3D 切换保进度</td><td>α：1.500 → 3D 1.500 → 回 2D 1.500；平抛：1.374 → 3D 1.374</td><td class="pass">PASS</td></tr>
+<tr><td>变速不改变物理结果</td><td>平抛 t=0.8 s，1× 与 5× 的画布文本集合<b>逐条相同</b>（<code>t=0.80 s, x=11.31, y=10.18, v=14.14/6.30</code>）；α 亦相同</td><td class="pass">PASS</td></tr>
+<tr><td>后台标签恢复不跳跃</td><td>播放 → <code>visibilityState=hidden</code>：0.496 → 立即暂停；隐藏 1.4 s + 2 s 主线程阻塞后仍 <b>0.498</b>；恢复 visible 不变；再播放从 0.498 连续推进（0.77 s / 0.8 s），未追补后台时间</td><td class="pass">PASS</td></tr>
+<tr><td>同一逻辑帧数据一致</td><td>画布 / 滑块 / 图表三者在同一帧读到的时间差 ≤ 0.004 s（见 A、表内数据）</td><td class="pass">PASS</td></tr>
+<tr><td>高频改参无旧结果覆盖</td><td>α 模拟时长快速 9→3→7→2（60 ms 间隔）：最终 max <b>2.00 s</b>、画布总时长 2.00 s；再设 10 后 seek 到 9 → 保持 9（未被旧结果拉回）；无控制台异常</td><td class="pass">PASS</td></tr>
+<tr><td>123 场景计划矩阵（单一入口）</td><td>kind：trajectory 72 / event 1 / demo 47 / static 3；axisKind physical 73；<b>"physical 但 duration ≠ 引擎总时长" = 0</b>；静态 3 场景（<code>bohr</code>、<code>oil-film</code>、<code>electron-diffraction</code>）滑块与步进按钮全部禁用。矩阵：<code>data/plan-matrix.json</code></td><td class="pass">PASS</td></tr>
+</table>
+
+<h3>场景时间语义抽查（41 + 25 = 66 个场景，远超 20 个要求）</h3>
+<table>
+<tr><th>场景</th><th>计划(引擎侧)</th><th>UI 实测</th><th>单步</th><th>seek</th><th>判定</th></tr>
+<tr><td>α 散射</td><td>trajectory 5.00 s / 21 采样</td><td>max 5.00、步长 0.25</td><td>0.25 / 0.25</td><td>2.5 ✔</td><td class="pass">PASS</td></tr>
+<tr><td>力的合成</td><td>physical 1.00 s</td><td>max 1.00</td><td>0.003</td><td>0.5 ✔</td><td class="pass">PASS</td></tr>
+<tr><td>卡文迪什</td><td>physical 1.00 s</td><td>max 1.00</td><td>0.005</td><td>0.5 ✔</td><td class="pass">PASS</td></tr>
+<tr><td>卫星轨道</td><td>physical 7200 s / 5001 采样</td><td>max 7200；title 含"≈ 2.00 h"</td><td>1.44</td><td>3600 ✔</td><td class="pass">PASS（标注见 §9）</td></tr>
+<tr><td>水波衍射 / 全息</td><td>engine 100 s / 10 s，demo 1 s</td><td>max 1.00；可见"教学演示时间 · 非物理时刻"</td><td>0.008</td><td>0.5 ✔</td><td class="pass">PASS（双口径成立）</td></tr>
+<tr><td>玻尔 / 油膜</td><td>static</td><td>滑块禁用、全部步进按钮禁用、"静态示意 · 调参更新"</td><td>—</td><td>—</td><td class="pass">PASS</td></tr>
+<tr><td><code>magnetic-field</code></td><td>physical 0.3 s / 1001 采样（间隔 0.3 ms）</td><td>max 0.3，滑块 <code>step=0.001</code></td><td><b>0 / 0</b></td><td>—</td><td class="fail">FAIL 单步仍无效</td></tr>
+<tr><td><code>em-combined</code></td><td>physical 0.1 s / 1001 采样（间隔 0.1 ms）</td><td>max 0.1，<code>step=0.001</code></td><td><b>0 / 0</b></td><td>—</td><td class="fail">FAIL 单步仍无效</td></tr>
+<tr><td><code>mutual-inductance</code></td><td>physical 0.2 s / 1001 采样（间隔 0.2 ms）</td><td>max 0.2，<code>step=0.001</code></td><td><b>0 / 0</b>（aria 恒为 <code>t = 0.00 / 0.20 s</code>）</td><td>—</td><td class="fail">FAIL 单步仍无效</td></tr>
+<tr><td>光敏电阻</td><td>physical 110 s / 52 采样（引擎时间基不均匀）</td><td>max 110</td><td><b>90 s</b> → 0.4 s</td><td>55 ✔</td><td class="part">可用但步长语义差</td></tr>
+<tr><td>其余 55 个场景</td><td>—</td><td>max 与计划一致（容差 0.011 s），无 NaN/无控制台异常</td><td>均 &gt; 0</td><td>均到位</td><td class="pass">PASS</td></tr>
+</table>
+<p class="small">数据：<code>data/scene-semantics.json</code>、<code>data/step-supplement.json</code>、<code>data/plan-matrix.json</code>。50 个历史"单步无效"场景结论：<b>47 修复 / 3 仍存在</b>（3 个亚毫秒场景的采样间隔 &lt; 滑块 <code>step=0.001</code>，DOM 无法表示）。</p>
+
+<h2>6. WP02 六项修复独立复验</h2>
+<p>方法：不读 DOM 文本下结论，而是（a）用 <code>physics-core/dist</code> 独立求解，（b）用教材公式独立算期望，（c）截图核对画面位置/量程。脚本 <code>checks/wp02-engine.mjs</code> 共 22 条断言，全部通过（0 failed）（唯一的"信息性"对比是 §6.5 的工作点偏差）。</p>
+
+<h3>6.1 力的合成（模型层修复）</h3>
+<table>
+<tr><th>检查</th><th>引擎</th><th>独立期望</th><th>结果</th></tr>
+<tr><td>首帧锚定 θ₀=90° 且合力=余弦定理</td><td>sweep=90°，F=5.000</td><td>√(3²+4²+2·3·4·cos90°)=5.000</td><td class="pass">PASS（旧值 7.000）</td></tr>
+<tr><td>全程逐点满足余弦定理</td><td>360 点最大相对误差 &lt;1e-6</td><td>—</td><td class="pass">PASS</td></tr>
+<tr><td>F-θ 曲线 0→180 单调</td><td>0 → 180，360 点</td><td>—</td><td class="pass">PASS</td></tr>
+</table>
+<figure><img src="evidence/scenes/force-composition-stage.png" alt="力的合成板书" />
+<figcaption>HUD θ=90°、F=5.000 N、F₀(θ₀)=5.000 N，两分力互相垂直；公式框右侧仍被画布裁切（§7 未修复项）。</figcaption></figure>
+
+<h3>6.2 热敏电阻（对数轴修复）</h3>
+<p>逐点核对 <code>R(T)=R₀·exp(B(1/T−1/T₀))</code>（B=3950、R₀=1e4、T₀=298.15），曲线全部 &gt;0，纵轴刻度 10…1e7 均为正。画面读数 R=9.22 kΩ，独立计算 R(300 K)=9.215 kΩ。</p>
+<figure><img src="evidence/scenes/thermistor-stage.png" alt="热敏电阻板书" /><figcaption>纵轴恢复对数刻度且无负电阻，曲线对角占满；T=300 K 虚线在位。</figcaption></figure>
+
+<h3>6.3 光敏电阻（对数轴修复）</h3>
+<p>逐点核对 <code>R=R_dark(T)·exp(−kE)</code>（含 −0.02(T−25) 温度项），与引擎舍入后完全一致；纵轴 1e-3…1e6 无负值；E=100 lx 读数 818.7 kΩ，独立计算 818.7 kΩ。</p>
+<figure><img src="evidence/scenes/photoresistor-stage.png" alt="光敏电阻板书" /><figcaption>对数纵轴恢复；但板书右侧仍被裁切（电流/照度轴右端与 <code>E=165 lx</code> 标号被切）。</figcaption></figure>
+
+<h3>6.4 光控开关（阈值线修复 / 部分残留）</h3>
+<p>独立反解：<code>R_crit=R_fix·V_be/(E−V_be)=6243 Ω</code>；由标定点（10 lx、R_fix=1e4、E=12）反推 <code>L_knee=23.68 lx</code>，<code>L_crit=L_knee·(R_dark/R_crit−1)^(1/0.7)=10.0 lx</code>，与引擎 <code>criticalLux=10</code> 一致；在 L_crit 处分压 <code>V_B=0.700 V</code>（<code>|V_B−V_be|&lt;1e-6</code>），说明阈值线与曲线现在共用同一坐标域。</p>
+<div class="box warn"><b>残留缺陷</b>：同一画面里的"当前时刻点"仍用旧硬编码对数域 <code>[0.5, 50000]</code>（<code>sensorApplicationScenes.ts</code> 的 <code>py3</code>），而曲线/阈值线用 <code>miniChartDomain</code>（<code>[0.199, 125866]</code>）。数值核算：夜间 L=0.5 时圆点位于曲线下方 <b>18.5 px（占图高 6.9%）</b>，随昼夜相位不同偏移方向变化。因此该场景是"曲线与阈值线已对齐、游标仍错位"的<u>部分修复</u>。</div>
+<figure><img src="evidence/scenes/light-control-switch-stage.png" alt="光控开关板书" /><figcaption>L_crit=10.0 lx 虚线落在对数轴的 10 lx 高度，与曲线不再错位；左下角黄色游标与曲线起点存在可见间隙。</figcaption></figure>
+
+<h3>6.5 小灯泡伏安特性（量程修复 + 工作点存疑）</h3>
+<table>
+<tr><th>检查</th><th>数值</th><th>说明</th></tr>
+<tr><td>引擎 V-I 曲线公式</td><td>逐点 <code>I=U/(R₀(1+αU)+r)</code>，误差 &lt;1e-9</td><td class="pass">PASS：曲线未被渲染层改写</td></tr>
+<tr><td>纵轴量程</td><td>曲线峰值 <b>0.966 A</b>（U=11.76 V）；旧纵轴到 12 A 时曲线只占 8%</td><td class="pass">PASS：新轴 1.11 A</td></tr>
+<tr><td>渲染求得工作点</td><td>(11.08 V, 0.915 A, 10.15 W)</td><td>与开发自述一致</td></tr>
+<tr><td><b>物理正确解</b>（灯泡特性 <code>I=U/(R₀(1+αU))</code> ∩ 负载线 <code>I=(E−U)/r</code>）</td><td><b>(11.01 V, 0.992 A)</b>，解 <code>0.1U²+9.8U−120=0</code></td><td class="fail">工作电流偏低 <b>7.7%</b></td></tr>
+<tr><td>原因</td><td>引擎 <code>vx_t</code> 曲线已把内阻 r 计入灯泡特性，渲染层再用含 r 的负载线求交 → <b>内阻重复计入</b></td><td>开发自述的"独立解 <code>0.1v²+10.8v−132=0</code>"同样来自重复计入，故未发现该偏差</td></tr>
+</table>
+<figure><img src="evidence/scenes/bulb-vi-stage.png" alt="小灯泡伏安特性板书" /><figcaption>纵轴量程已修正（0→0.83 刻度，曲线峰 0.966 A），工作点标注 (11.08 V, 0.915 A)；该点相对真实工作点偏低 0.077 A。</figcaption></figure>
+
+<h3>6.6 声音波形（px↔m 换算修复）</h3>
+<p>引擎波形逐点核对 <code>y=A·sin(2πft)</code>（f=440 Hz、A=0.8），误差 &lt;2e-4；周期 2.273 ms = 1/f ✔。渲染层新实现 <code>t_eng = t − x_px/(v·40)</code>（v=340 m/s、40 px/m）在 t=T/4 快照上 x=0 与 x=λ/2（15.45 px）处反相，振幅 |y|≈0.8 —— 空间周期正确；旧实现 <code>t_eng=t−x/v</code> 逐像素跨 8.13 rad，采样值在相邻像素间乱跳（实测 0px/100px/200px/300px 采样为 −0.34/0.66/−0.30/0.72，即混叠），证实 WP01 的"波形退化"结论。</p>
+<figure><img src="evidence/scenes/sound-waveform-stage.png" alt="声音波形板书" /><figcaption>可见波长 λ=0.773 m ≈ 30.9 px，峰数 26 个/826 px 与 λ 一致；但板书下半部大面积空置（§7 未修复项）。</figcaption></figure>
+
+<h3>6.7 卡文迪什（对数滑块修复）</h3>
+<p>独立核算 F=6.674e-11·10·0.5/0.1²=3.337e-8 N（画面 3.337e-8）、τ=F·L=3.34e-8 N·m（L=1 m）、θ=τ/k=3.34e-4 rad（k=1e-4）、Δ=D·tan2θ=3.34e-3 m、反推 G=6.674e-11 ✔。滑块 <code>scale:'log'</code> 仅卡文迪什一处使用（<code>grep scale:'log'</code> 只命中该文件），因此 <code>NumberField</code> 的全局改动影响面受控；r=0.1 m 在 ≤0.3 m 量程上位置正常。</p>
+<figure><img src="evidence/scenes/cavendish.png" alt="卡文迪什页面" /><figcaption>r 滑块在跨 8 个数量级量程上可精确取 0.1 m；播放条为"物理时间轴 · 引擎求解时长 1.00 s"。</figcaption></figure>
+
+<h2>7. 回归对照（WP01 的 80 个问题）</h2>
+<table>
+<tr><th>状态</th><th>数量</th><th>明细</th></tr>
+<tr><td class="pass">已解决</td><td><b>56</b></td><td>「单步无效」50 → <b>47 修复</b>（66 场景实测）；WP02 六项 7 条（卡文迪什 ×2、热敏、光敏、光控阈值线、小灯泡量程、声音波形、力的合成公式）；「图表型模型『前进一步』无效」1（热敏/光敏/灯泡/光控 4 个图表场景单步均 &gt;0）。</td></tr>
+<tr><td class="fail">仍存在</td><td><b>24</b></td><td>单步无效 3（<code>magnetic-field</code>、<code>em-combined</code>、<code>mutual-inductance</code>）；模型过小/画面空白过大 11（度量无恶化，但未修复）；浅色主题标注不可读 1（<code>collision</code>，未复测）；标注过小 1（<code>orbital</code>，实测仍显示 3600.66 s / 7200.00 s）；文字重叠/遮挡 3（<code>air-track</code>、<code>spring</code>、<code>uniform-accelerated</code>，未复测）；移动端缩放 1 与 3D 取景 1（<b>未复测</b>，按补丁范围推定未修复）；板书横向溢出 2（<code>force-composition</code>、<code>photoresistor</code> 截图实测右裁）；板书内容过少 1（<code>radiation-deflection</code>）；画布未填满舞台 1（声音波形/小灯泡/卡文迪什截图，度量 heightFillRatio 未变）。</td></tr>
+<tr><td class="part">新引入</td><td><b>3</b></td><td>① 600 ms 长任务后单帧时间跳进 0.62 s（WP03）；② 光控开关"当前时刻点"与曲线错位 18.5 px（WP02 同场景部分修复后暴露）；③ α 散射轴口径误标"物理时间轴"（WP02 新增口径标注，但该时长自述为示意播放时长）。</td></tr>
+</table>
+
+<h3>未修复场景"无恶化"抽查（58 个 &gt; 30 个要求）</h3>
+<p>复用 WP01 的画布度量方法（同一工具、同一 1440×900、同一 2D 模式），对比 <code>audit-wp01/data/canvas-metrics.*.json</code>：</p>
+<table>
+<tr><th>指标</th><th>结果</th></tr>
+<tr><td>可对比场景</td><td>58（覆盖全部 50 个单步场景 + 8 个其他问题场景）</td></tr>
+<tr><td>正文墨迹占比（inkRatio）下降 &gt;25%</td><td><b>0 个</b></td></tr>
+<tr><td>墨迹占比变化 &gt;15%（任一方向）</td><td><b>0 个</b> —— 说明既没有变空/变乱，也没有靠放大掩盖</td></tr>
+<tr><td>新增横向溢出（overflowX 由 false→true）</td><td><b>0 个</b></td></tr>
+<tr><td>画布尺寸/构图占比</td><td>全部保持 826×413、stage 828×692、heightFillRatio 0.597（与审计逐项一致）</td></tr>
+</table>
+<p class="small">数据：<code>data/canvas-metrics-patched.json</code>；原始基线在 <code>/home/trae/shared/audit-wp01/data/</code>。</p>
+
+<h2>8. 未覆盖 / 受限项（不计入 PASS）</h2>
+<ul>
+<li><b>NOT_TESTED</b>：移动端 2D 板书缩放（375/768 视口）；3D 器材系统性取景（仅 α/平抛切场验证了"保进度"，未评审构图）；导出图片/CSV/打印；OCR 面板；组合实验台（不在本次范围）。</li>
+<li><b>受限</b>：真实后台标签页——headless 无法真正切后台，用 <code>visibilityState</code> 覆盖 + <code>visibilitychange</code> + 2 s 主线程阻塞模拟；Node 26 运行时未验证（本机 Node 22.23.4，CI 用 26）；低端机帧率场景未做设备级降频，仅在 headless（≈16 fps）下观察。</li>
+<li><b>无法复现</b>：单帧 0.62 s 跳变在"无额外采样器"的 3 轮测量中未复现（0.65–0.70× 时间膨胀），在带 rAF 采样器的 2 轮中出现；已作为"低帧率下的设计边界"记录，建议在 CI 探针里增加"逐帧 Δt ≤ 4×帧间隔"的断言来定论。</li>
+</ul>
+
+<h2>9. 放行建议（进入 WP04/WP05 前必修/需书面降级）</h2>
+<ol>
+<li><b>3 个亚毫秒场景单步无效</b>（<code>magnetic-field</code> 0.3 ms、<code>em-combined</code> 0.1 ms、<code>mutual-inductance</code> 0.2 ms）：滑块 <code>step=0.001</code> 无法表示采样间隔。建议按采样间隔动态给 <code>step</code>（或改用"帧索引"驱动滑块），并补一条"每场景单步必须改变 currentTime"的参数化回归。</li>
+<li><b>长任务后单帧跳变</b>：确认 <code>4×上一帧间隔</code> 上限是否要封顶（例如 <code>min(250, 4×prev)</code>），并把"同刻一致"升级为"推进连续性"断言（否则探针永远看不到跳变）。</li>
+<li><b>小灯泡工作点</b>：要么把 <code>vx_t</code> 改成纯灯泡特性（不含 r），要么工作点改由引擎给出并登记到 chart registry；同时修正 WP02 报告里"独立解"的推导（现为同一重复计入）。</li>
+<li><b>光控开关当前时刻点</b>：<code>py3</code> 改用 <code>miniChartDomain/miniChartY</code>，与曲线、阈值线共用坐标域。</li>
+<li><b>α 散射轴口径</b>：该场景应标为"示意径迹播放时长"（或在轴旁注明"非实际飞行时间"），与参数说明、板书副标题保持一致。</li>
+</ol>
+<p>以上 1–5 均为局部修改，不影响第二阶段在"新场景/新交互"方向的并行推进；但若第二阶段要对外演示，建议先修 1–4。</p>
+
+<h2>10. 证据索引</h2>
+<table>
+<tr><th>类别</th><th>文件</th></tr>
+<tr><td>补丁应用</td><td><code>logs/patch-apply.log</code></td></tr>
+<tr><td>门禁日志</td><td><code>logs/summary.txt</code>、<code>logs/typecheck.log</code>、<code>logs/lint.log</code>、<code>logs/format-check.log</code>、<code>logs/test-core.log</code>、<code>logs/test-viz.log</code>、<code>logs/count-check.log</code>、<code>logs/selfcheck.log</code>、<code>logs/precheck.log</code></td></tr>
+<tr><td>计划矩阵（123 场景）</td><td><code>data/plan-matrix.json</code></td></tr>
+<tr><td>时间语义 / 单步</td><td><code>data/scene-semantics.json</code>、<code>data/scene-semantics-problems.json</code>、<code>data/step-supplement.json</code>、<code>logs/p2.log</code>、<code>logs/p3.log</code></td></tr>
+<tr><td>WP03 阻塞 / 一致性</td><td><code>data/wp03.json</code>、<code>data/wp03-debug.json</code>、<code>data/shipped-pb.json</code>（开发探针复跑：α 0.004 s）</td></tr>
+<tr><td>回归度量</td><td><code>data/canvas-metrics-patched.json</code>（58 场景）</td></tr>
+<tr><td>截图</td><td><code>evidence/wp03/*.png</code>（阻塞后、暂停、seek、3D、后台恢复、高频改参、平抛）、<code>evidence/scenes/*.png</code>（6 项修复 + 时长双口径 + 回归抽查，共 32 张）</td></tr>
+<tr><td>复现脚本</td><td><code>probes/lib.cjs</code>、<code>p1-wp03.cjs</code>、<code>p1b-debug.cjs</code>、<code>p1e-stall.cjs</code>、<code>p2-scenes.cjs</code>、<code>p3-steps.cjs</code>、<code>p4-final.cjs</code>、<code>p5-holo.cjs</code>、<code>checks/wp02-engine.mjs</code>、<code>checks/timeline-sim.ts</code>、<code>checks/plan-matrix.mts</code></td></tr>
+</table>
+<p class="small">所有测量均在 <code>http://localhost:4173</code> 的生产构建上完成；复查动作不含任何业务代码修改、不含提交。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,140 @@
+{
+  "baseUrl": "http://localhost:4173/",
+  "toleranceS": 0.08,
+  "stallMs": 600,
+  "scenes": [
+    {
+      "scene": "α 粒子散射实验",
+      "samples": 33,
+      "compared": 23,
+      "maxClockDiffS": 0.0040000000000000036,
+      "maxTotalDiffS": 0,
+      "maxChartDiffS": null,
+      "worst": {
+        "at": 11823.600000000093,
+        "slider": 0.366,
+        "max": 5,
+        "disabled": false,
+        "canvasCurrent": 0.37,
+        "canvasTotal": 5,
+        "canvasAgeMs": 0,
+        "chartCurrent": null
+      },
+      "last": {
+        "at": 12999.600000000093,
+        "slider": 1.227,
+        "max": 5,
+        "disabled": false,
+        "canvasCurrent": 1.23,
+        "canvasTotal": 5,
+        "canvasAgeMs": 0.10000000009313226,
+        "chartCurrent": null
+      },
+      "errors": [],
+      "time3D": {
+        "before": 1.227,
+        "after": 1.227
+      }
+    },
+    {
+      "scene": "单摆 (简谐运动)",
+      "samples": 15,
+      "compared": 5,
+      "maxClockDiffS": 0,
+      "maxTotalDiffS": null,
+      "maxChartDiffS": 0.0040000000000000036,
+      "worst": {
+        "at": 9497.899999999907,
+        "slider": 0.271,
+        "max": 10,
+        "disabled": false,
+        "canvasCurrent": 0.271,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.2999999998137355,
+        "chartCurrent": 0.27
+      },
+      "last": {
+        "at": 10484,
+        "slider": 1.602,
+        "max": 10,
+        "disabled": false,
+        "canvasCurrent": 1.602,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.10000000009313226,
+        "chartCurrent": 1.6
+      },
+      "errors": [],
+      "time3D": {
+        "before": 1.788,
+        "after": 1.788
+      }
+    },
+    {
+      "scene": "抛体运动 (平抛+斜抛)",
+      "samples": 16,
+      "compared": 7,
+      "maxClockDiffS": 0.0050000000000000044,
+      "maxTotalDiffS": null,
+      "maxChartDiffS": 0.0050000000000000044,
+      "worst": {
+        "at": 7208.399999999907,
+        "slider": 0.655,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "canvasCurrent": 0.66,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.20000000018626451,
+        "chartCurrent": 0.66
+      },
+      "last": {
+        "at": 8611.299999999814,
+        "slider": 1.953,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "canvasCurrent": 1.95,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.19999999972060323,
+        "chartCurrent": 1.95
+      },
+      "errors": [],
+      "time3D": {
+        "before": 1.953,
+        "after": 1.953
+      }
+    },
+    {
+      "scene": "碰撞",
+      "samples": 17,
+      "compared": 7,
+      "maxClockDiffS": 0,
+      "maxTotalDiffS": null,
+      "maxChartDiffS": 0.0040000000000000036,
+      "worst": {
+        "at": 8299,
+        "slider": 0.219,
+        "max": 3,
+        "disabled": false,
+        "canvasCurrent": 0.219,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.20000000018626451,
+        "chartCurrent": 0.22
+      },
+      "last": {
+        "at": 9679.600000000093,
+        "slider": 1.69,
+        "max": 3,
+        "disabled": false,
+        "canvasCurrent": 1.69,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.20000000018626451,
+        "chartCurrent": 1.69
+      },
+      "errors": [],
+      "time3D": {
+        "before": 1.69,
+        "after": 1.69
+      }
+    }
+  ],
+  "ok": true
+}

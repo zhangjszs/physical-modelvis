@@ -1,0 +1,1008 @@
+{
+  "α 粒子散射实验": {
+    "t0": 9195.100000000093,
+    "stall": {
+      "start": 9597.399999999907,
+      "end": 10197.399999999907
+    },
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "frames": [
+      {
+        "at": 9191.600000000093,
+        "slider": 0.002,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "0.00s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 9249.5,
+        "slider": 0.052,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "0.05s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 9287.600000000093,
+        "slider": 0.11,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "0.11s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 9345.5,
+        "slider": 0.148,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "0.15s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 9575.30000000028,
+        "slider": 0.206,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "0.21s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10197.899999999907,
+        "slider": 0.436,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "0.44s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10283.5,
+        "slider": 1.058,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.06s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10335.100000000093,
+        "slider": 1.144,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.14s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10396.600000000093,
+        "slider": 1.195,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.20s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10452,
+        "slider": 1.257,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.26s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10506.80000000028,
+        "slider": 1.312,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.31s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10561.700000000186,
+        "slider": 1.367,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.37s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10615.80000000028,
+        "slider": 1.422,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.42s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10671.30000000028,
+        "slider": 1.476,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.48s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10726.80000000028,
+        "slider": 1.532,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.53s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10781.600000000093,
+        "slider": 1.587,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.59s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10836.899999999907,
+        "slider": 1.642,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.64s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10894.100000000093,
+        "slider": 1.697,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.70s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 10950.200000000186,
+        "slider": 1.754,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.75s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11005.200000000186,
+        "slider": 1.811,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.81s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11060.100000000093,
+        "slider": 1.865,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.87s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11115.600000000093,
+        "slider": 1.92,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.92s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11170.200000000186,
+        "slider": 1.976,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "1.98s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11224.200000000186,
+        "slider": 2.03,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.03s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11279.700000000186,
+        "slider": 2.084,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.08s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11333,
+        "slider": 2.14,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.14s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11388.700000000186,
+        "slider": 2.193,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.19s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11423.899999999907,
+        "slider": 2.249,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.25s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11507.200000000186,
+        "slider": 2.284,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.28s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11563.100000000093,
+        "slider": 2.371,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.37s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": false,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11616.5,
+        "slider": 2.371,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.37s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": false,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11671.5,
+        "slider": 2.371,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.37s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": false,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11728.200000000186,
+        "slider": 2.371,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.37s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": false,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11776.80000000028,
+        "slider": 2.371,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.37s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": false,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11825.5,
+        "slider": 2.371,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.37s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": false,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 11874.5,
+        "slider": 2.371,
+        "max": 5,
+        "disabled": false,
+        "labels": [
+          "2.37s",
+          "5.00s"
+        ],
+        "chart": null,
+        "readout": null,
+        "playing": false,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      }
+    ],
+    "clockTexts": [
+      {
+        "at": 9192,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 0.00 / 5.00 s"
+      },
+      {
+        "at": 9250,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 0.05 / 5.00 s"
+      },
+      {
+        "at": 9288,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 0.11 / 5.00 s"
+      },
+      {
+        "at": 9346,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 0.15 / 5.00 s"
+      },
+      {
+        "at": 9576,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 0.21 / 5.00 s"
+      },
+      {
+        "at": 10198,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 0.44 / 5.00 s"
+      },
+      {
+        "at": 10284,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.06 / 5.00 s"
+      },
+      {
+        "at": 10336,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.14 / 5.00 s"
+      },
+      {
+        "at": 10397,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.20 / 5.00 s"
+      },
+      {
+        "at": 10452,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.26 / 5.00 s"
+      },
+      {
+        "at": 10507,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.31 / 5.00 s"
+      },
+      {
+        "at": 10562,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.37 / 5.00 s"
+      },
+      {
+        "at": 10616,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.42 / 5.00 s"
+      },
+      {
+        "at": 10672,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.48 / 5.00 s"
+      },
+      {
+        "at": 10727,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.53 / 5.00 s"
+      },
+      {
+        "at": 10782,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.59 / 5.00 s"
+      },
+      {
+        "at": 10837,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.64 / 5.00 s"
+      },
+      {
+        "at": 10894,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.70 / 5.00 s"
+      },
+      {
+        "at": 10951,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.75 / 5.00 s"
+      },
+      {
+        "at": 11006,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.81 / 5.00 s"
+      },
+      {
+        "at": 11060,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.87 / 5.00 s"
+      },
+      {
+        "at": 11116,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.92 / 5.00 s"
+      },
+      {
+        "at": 11170,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 1.98 / 5.00 s"
+      },
+      {
+        "at": 11224,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.03 / 5.00 s"
+      },
+      {
+        "at": 11280,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.08 / 5.00 s"
+      },
+      {
+        "at": 11333,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.14 / 5.00 s"
+      },
+      {
+        "at": 11389,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.19 / 5.00 s"
+      },
+      {
+        "at": 11424,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.25 / 5.00 s"
+      },
+      {
+        "at": 11508,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.28 / 5.00 s"
+      },
+      {
+        "at": 11563,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.37 / 5.00 s"
+      },
+      {
+        "at": 11617,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.37 / 5.00 s"
+      },
+      {
+        "at": 11672,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.37 / 5.00 s"
+      },
+      {
+        "at": 11729,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.37 / 5.00 s"
+      },
+      {
+        "at": 11777,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.37 / 5.00 s"
+      },
+      {
+        "at": 11826,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.37 / 5.00 s"
+      },
+      {
+        "at": 11875,
+        "id": 15,
+        "size": "826x413",
+        "text": "t = 2.37 / 5.00 s"
+      }
+    ]
+  },
+  "抛体运动 (平抛+斜抛)": {
+    "t0": 6727.5,
+    "stall": {
+      "start": 7131.5,
+      "end": 7731.5
+    },
+    "errors": [],
+    "frames": [
+      {
+        "at": 6706.700000000186,
+        "slider": 0,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "labels": [
+          "0.00s",
+          "3.02s"
+        ],
+        "chart": 0,
+        "readout": null,
+        "playing": false,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 6836.800000000279,
+        "slider": 0,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "labels": [
+          "0.00s",
+          "3.02s"
+        ],
+        "chart": 0,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 7790.800000000279,
+        "slider": 0.05,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "labels": [
+          "0.05s",
+          "3.02s"
+        ],
+        "chart": 0.05,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 7994.4000000003725,
+        "slider": 0.25,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "labels": [
+          "0.25s",
+          "3.02s"
+        ],
+        "chart": 0.25,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 8407.900000000373,
+        "slider": 0.454,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "labels": [
+          "0.45s",
+          "3.02s"
+        ],
+        "chart": 0.45,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 8786.80000000028,
+        "slider": 0.866,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "labels": [
+          "0.87s",
+          "3.02s"
+        ],
+        "chart": 0.87,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 9288.5,
+        "slider": 1.246,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "labels": [
+          "1.25s",
+          "3.02s"
+        ],
+        "chart": 1.25,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 9635.200000000186,
+        "slider": 1.747,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "labels": [
+          "1.75s",
+          "3.02s"
+        ],
+        "chart": 1.75,
+        "readout": null,
+        "playing": true,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      },
+      {
+        "at": 9995.80000000028,
+        "slider": 2.102,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "labels": [
+          "2.10s",
+          "3.02s"
+        ],
+        "chart": 2.1,
+        "readout": null,
+        "playing": false,
+        "note": [
+          "物理时间轴 · 引擎求解时长"
+        ],
+        "visible": "visible"
+      }
+    ],
+    "clockTexts": []
+  }
+}

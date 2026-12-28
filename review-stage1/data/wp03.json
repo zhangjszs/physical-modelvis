@@ -1,0 +1,439 @@
+{
+  "generatedAt": "2026-12-28T14:51:04.242Z",
+  "baseUrl": "http://localhost:4173/",
+  "cases": {
+    "alpha-scattering": {
+      "initial": {
+        "slider": 0,
+        "max": 5,
+        "disabled": false,
+        "ariaText": "t = 0.00 / 5.00 s",
+        "labels": [
+          "0.00s",
+          "5.00s"
+        ],
+        "notes": [
+          {
+            "text": "物理时间轴 · 引擎求解时长",
+            "title": "物理时间轴: 引擎求解时长 T = 5.00 s",
+            "aria": "物理时间轴: 引擎求解时长 T = 5.00 s"
+          }
+        ],
+        "buttons": [
+          {
+            "title": "重置",
+            "disabled": false
+          },
+          {
+            "title": "后退一步",
+            "disabled": false
+          },
+          {
+            "title": "播放",
+            "disabled": false
+          },
+          {
+            "title": "前进一步",
+            "disabled": false
+          }
+        ]
+      },
+      "stall": {
+        "start": 9180.299999999814,
+        "end": 9780.399999999907
+      },
+      "duringStallFrames": 0,
+      "postStall": {
+        "compared": 6,
+        "maxClockDiffS": 0.6080000000000001,
+        "maxChartDiffS": null,
+        "worst": {
+          "at": 9818.19999999972,
+          "slider": 1.058,
+          "max": 5,
+          "disabled": false,
+          "labels": [
+            "1.06s",
+            "5.00s"
+          ],
+          "chart": null,
+          "readout": null,
+          "playing": true,
+          "note": [
+            "物理时间轴 · 引擎求解时长"
+          ],
+          "visible": "visible",
+          "canvasCur": 0.45,
+          "canvasTotal": 5,
+          "canvasAgeMs": 36.89999999990687,
+          "canvasFmt": "full"
+        }
+      },
+      "paused": {
+        "slider": 2.508,
+        "labels": [
+          "2.51s",
+          "5.00s"
+        ],
+        "lastFrame": {
+          "slider": 2.508,
+          "canvasCur": 2.51,
+          "chart": null,
+          "ageMs": 46.799999999813735
+        },
+        "converged": 0.0019999999999997797
+      },
+      "seek": {
+        "slider": 2.5,
+        "labels": [
+          "2.50s",
+          "5.00s"
+        ],
+        "canvasTextsSeen": [
+          "t = 2.50 / 5.00 s",
+          "t = 2.50 / 5.00 s"
+        ]
+      },
+      "speedInvariance": {
+        "sameAt1x": [
+          "核",
+          "α 粒子卢瑟福散射",
+          "引擎示意径迹（非实际飞行时间）",
+          "Eₖ = 5.0 MeV",
+          "Z = 79",
+          "k = 9.10 fm",
+          "N = 100",
+          "t = 1.50 / 5.00 s",
+          "θ = 2·arctan(k/b)； 虚线为入射，实线为出射。 径迹为分段示意，非精确库仑积分。",
+          "核",
+          "α 粒子卢瑟福散射",
+          "引擎示意径迹（非实际飞行时间）",
+          "Eₖ = 5.0 MeV",
+          "Z = 79",
+          "k = 9.10 fm",
+          "N = 100",
+          "t = 1.50 / 5.00 s",
+          "θ = 2·arctan(k/b)； 虚线为入射，实线为出射。 径迹为分段示意，非精确库仑积分。",
+          "核",
+          "α 粒子卢瑟福散射",
+          "引擎示意径迹（非实际飞行时间）",
+          "Eₖ = 5.0 MeV",
+          "Z = 79",
+          "k = 9.10 fm",
+          "N = 100",
+          "t = 1.50 / 5.00 s",
+          "θ = 2·arctan(k/b)； 虚线为入射，实线为出射。 径迹为分段示意，非精确库仑积分。"
+        ],
+        "sameAt5x": [
+          "核",
+          "α 粒子卢瑟福散射",
+          "引擎示意径迹（非实际飞行时间）",
+          "Eₖ = 5.0 MeV",
+          "Z = 79",
+          "k = 9.10 fm",
+          "N = 100",
+          "t = 1.50 / 5.00 s",
+          "θ = 2·arctan(k/b)； 虚线为入射，实线为出射。 径迹为分段示意，非精确库仑积分。"
+        ],
+        "identical": false
+      },
+      "modeSwitch": {
+        "has3d": true,
+        "before": {
+          "slider": 1.5,
+          "max": 5
+        },
+        "after3d": {
+          "slider": 1.5,
+          "max": 5
+        },
+        "back2d": {
+          "slider": 1.5,
+          "max": 5
+        }
+      },
+      "notes": [
+        {
+          "text": "物理时间轴 · 引擎求解时长",
+          "title": "物理时间轴: 引擎求解时长 T = 5.00 s",
+          "aria": "物理时间轴: 引擎求解时长 T = 5.00 s"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "background-restore": {
+      "playing": {
+        "slider": 0.498,
+        "max": 5,
+        "disabled": false,
+        "ariaText": "t = 0.50 / 5.00 s",
+        "labels": [
+          "0.50s",
+          "5.00s"
+        ],
+        "notes": [
+          {
+            "text": "物理时间轴 · 引擎求解时长",
+            "title": "物理时间轴: 引擎求解时长 T = 5.00 s",
+            "aria": "物理时间轴: 引擎求解时长 T = 5.00 s"
+          }
+        ],
+        "buttons": [
+          {
+            "title": "重置",
+            "disabled": false
+          },
+          {
+            "title": "后退一步",
+            "disabled": false
+          },
+          {
+            "title": "暂停",
+            "disabled": false
+          },
+          {
+            "title": "前进一步",
+            "disabled": false
+          }
+        ]
+      },
+      "hidden1": {
+        "slider": 0.498,
+        "max": 5,
+        "disabled": false,
+        "ariaText": "t = 0.50 / 5.00 s",
+        "labels": [
+          "0.50s",
+          "5.00s"
+        ],
+        "notes": [
+          {
+            "text": "物理时间轴 · 引擎求解时长",
+            "title": "物理时间轴: 引擎求解时长 T = 5.00 s",
+            "aria": "物理时间轴: 引擎求解时长 T = 5.00 s"
+          }
+        ],
+        "buttons": [
+          {
+            "title": "重置",
+            "disabled": false
+          },
+          {
+            "title": "后退一步",
+            "disabled": false
+          },
+          {
+            "title": "播放",
+            "disabled": false
+          },
+          {
+            "title": "前进一步",
+            "disabled": false
+          }
+        ]
+      },
+      "hidden2": {
+        "slider": 0.498,
+        "max": 5,
+        "disabled": false,
+        "ariaText": "t = 0.50 / 5.00 s",
+        "labels": [
+          "0.50s",
+          "5.00s"
+        ],
+        "notes": [
+          {
+            "text": "物理时间轴 · 引擎求解时长",
+            "title": "物理时间轴: 引擎求解时长 T = 5.00 s",
+            "aria": "物理时间轴: 引擎求解时长 T = 5.00 s"
+          }
+        ],
+        "buttons": [
+          {
+            "title": "重置",
+            "disabled": false
+          },
+          {
+            "title": "后退一步",
+            "disabled": false
+          },
+          {
+            "title": "播放",
+            "disabled": false
+          },
+          {
+            "title": "前进一步",
+            "disabled": false
+          }
+        ]
+      },
+      "visible": {
+        "slider": 0.498,
+        "max": 5,
+        "disabled": false,
+        "ariaText": "t = 0.50 / 5.00 s",
+        "labels": [
+          "0.50s",
+          "5.00s"
+        ],
+        "notes": [
+          {
+            "text": "物理时间轴 · 引擎求解时长",
+            "title": "物理时间轴: 引擎求解时长 T = 5.00 s",
+            "aria": "物理时间轴: 引擎求解时长 T = 5.00 s"
+          }
+        ],
+        "buttons": [
+          {
+            "title": "重置",
+            "disabled": false
+          },
+          {
+            "title": "后退一步",
+            "disabled": false
+          },
+          {
+            "title": "播放",
+            "disabled": false
+          },
+          {
+            "title": "前进一步",
+            "disabled": false
+          }
+        ]
+      },
+      "resumed": {
+        "slider": 1.266,
+        "max": 5,
+        "disabled": false,
+        "ariaText": "t = 1.27 / 5.00 s",
+        "labels": [
+          "1.27s",
+          "5.00s"
+        ],
+        "notes": [
+          {
+            "text": "物理时间轴 · 引擎求解时长",
+            "title": "物理时间轴: 引擎求解时长 T = 5.00 s",
+            "aria": "物理时间轴: 引擎求解时长 T = 5.00 s"
+          }
+        ],
+        "buttons": [
+          {
+            "title": "重置",
+            "disabled": false
+          },
+          {
+            "title": "后退一步",
+            "disabled": false
+          },
+          {
+            "title": "暂停",
+            "disabled": false
+          },
+          {
+            "title": "前进一步",
+            "disabled": false
+          }
+        ]
+      },
+      "errors": []
+    },
+    "rapid-params": {
+      "start": {
+        "max": 5,
+        "labels": [
+          "0.00s",
+          "5.00s"
+        ]
+      },
+      "seq": [
+        9,
+        3,
+        7,
+        2
+      ],
+      "final": {
+        "max": 2,
+        "labels": [
+          "0.00s",
+          "2.00s"
+        ],
+        "slider": 0,
+        "canvasClock": [
+          "t = 0.00 / 2.00 s",
+          "t = 0.00 / 2.00 s"
+        ]
+      },
+      "afterSeek": {
+        "slider": 9,
+        "max": 10,
+        "labels": [
+          "9.00s",
+          "10.00s"
+        ]
+      },
+      "errors": []
+    },
+    "projectile": {
+      "initial": {
+        "slider": 0,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "ariaText": "t = 0.00 / 3.02 s",
+        "labels": [
+          "0.00s",
+          "3.02s"
+        ],
+        "notes": [
+          {
+            "text": "物理时间轴 · 引擎求解时长",
+            "title": "物理时间轴: 引擎求解时长 T = 3.02 s",
+            "aria": "物理时间轴: 引擎求解时长 T = 3.02 s"
+          }
+        ],
+        "buttons": [
+          {
+            "title": "重置",
+            "disabled": false
+          },
+          {
+            "title": "后退一步",
+            "disabled": false
+          },
+          {
+            "title": "播放",
+            "disabled": false
+          },
+          {
+            "title": "前进一步",
+            "disabled": false
+          }
+        ]
+      },
+      "playback": {
+        "frames": 28,
+        "compared": 0,
+        "maxClockDiffS": null,
+        "maxChartDiffS": 0.0030000000000000027,
+        "worst": null
+      },
+      "paused": {
+        "slider": 1.609,
+        "labels": [
+          "1.61s",
+          "3.02s"
+        ]
+      },
+      "timeBefore3d": 1.609,
+      "has3d": true,
+      "after3d": {
+        "slider": 1.609,
+        "max": 3.0212477109261133
+      },
+      "errors": []
+    }
+  }
+}

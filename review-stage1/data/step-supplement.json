@@ -1,0 +1,555 @@
+{
+ "rows": [
+  {
+   "id": "ampere-force",
+   "name": "安培力因素 (F=BIL·sinθ)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "current-magnetic",
+   "name": "电流的磁场",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "efield-lines",
+   "name": "电场线分布",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "electrostatic-shielding",
+   "name": "静电屏蔽 (接地 vs 不接地)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "em-wave-hertz",
+   "name": "赫兹电磁波实验 (LC振荡+驻波)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "faraday-cup",
+   "name": "法拉第圆筒 (内表面电荷=0)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "parallel-plate-capacitor",
+   "name": "平行板电容器因素 (C=εr·S/4πkd)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "resistance-law",
+   "name": "电阻定律 (R=ρ·L/S)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "center-of-gravity",
+   "name": "悬挂法确定重心",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "micro-deformation",
+   "name": "光杠杆放大微小形变",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "em-wave-communication",
+   "name": "电磁波发射接收",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "magnetic-force",
+   "name": "安培力与洛伦兹力",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "mutual-inductance",
+   "name": "互感现象 (双线圈)",
+   "step": {
+    "s0": 0,
+    "s1": 0,
+    "s2": 0,
+    "aria": "t = 0.00 / 0.20 s"
+   },
+   "controls": {
+    "max": 0.2,
+    "notes": [
+     "物理时间轴 · 引擎求解时长"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "0.2"
+   }
+  },
+  {
+   "id": "security-alarm",
+   "name": "门窗防盗报警 (磁控)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "strain-gauge",
+   "name": "电阻应变片 (惠斯通电桥)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "adiabatic-compression",
+   "name": "绝热压缩 (气体点火)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "energy-transformation",
+   "name": "能量转化 (能量守恒)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "joule-electrical",
+   "name": "探究做功与内能关系 (电功)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "joule-mechanical",
+   "name": "探究做功与内能关系 (机械功)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "liquid-crystal",
+   "name": "液晶 (光学各向异性)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "molecular-force",
+   "name": "分子力曲线 (F-r)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "perpetuum-mobile",
+   "name": "永动机不可能 (热二律)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "radioactive",
+   "name": "放射性衰变 (云室径迹)",
+   "step": {
+    "s0": 0,
+    "s1": 1,
+    "s2": 2,
+    "aria": "t = 2.00 / 39.00 s"
+   },
+   "controls": {
+    "max": 39,
+    "notes": [
+     "物理时间轴 · 引擎求解时长"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "39"
+   }
+  },
+  {
+   "id": "wetting",
+   "name": "润湿/不润湿 (接触角)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  },
+  {
+   "id": "resonance-curve",
+   "name": "共振曲线 (幅-频)",
+   "step": {
+    "s0": 0,
+    "s1": 0.05,
+    "s2": 0.1,
+    "aria": "t = 0.10 / 6.00 s"
+   },
+   "controls": {
+    "max": 6,
+    "notes": [
+     "教学演示时间 · 非物理时刻"
+    ],
+    "disabled": false
+   },
+   "sliderStep": {
+    "step": "0.001",
+    "min": "0",
+    "max": "6"
+   }
+  }
+ ],
+ "failedRequests": []
+}

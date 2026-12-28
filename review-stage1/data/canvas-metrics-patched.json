@@ -1,0 +1,1742 @@
+[
+ {
+  "sceneId": "uniform-accelerated",
+  "name": "竖直运动（自由落体/上抛）",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.4821,
+  "bbox": {
+   "x": 0,
+   "y": 10,
+   "w": 826,
+   "h": 403,
+   "wRatio": 1,
+   "hRatio": 0.976,
+   "areaRatio": 0.976
+  }
+ },
+ {
+  "sceneId": "collision",
+  "name": "碰撞",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0422,
+  "bbox": {
+   "x": 3,
+   "y": 10,
+   "w": 814,
+   "h": 382,
+   "wRatio": 0.985,
+   "hRatio": 0.925,
+   "areaRatio": 0.912
+  }
+ },
+ {
+  "sceneId": "spring",
+  "name": "弹簧振子",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0436,
+  "bbox": {
+   "x": 10,
+   "y": 10,
+   "w": 806,
+   "h": 382,
+   "wRatio": 0.976,
+   "hRatio": 0.925,
+   "areaRatio": 0.903
+  }
+ },
+ {
+  "sceneId": "circular-motion",
+  "name": "匀速圆周运动 (向心力)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.3404,
+  "bbox": {
+   "x": 0,
+   "y": 10,
+   "w": 826,
+   "h": 402,
+   "wRatio": 1,
+   "hRatio": 0.973,
+   "areaRatio": 0.973
+  }
+ },
+ {
+  "sceneId": "orbital",
+  "name": "万有引力与航天 (卫星轨道)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0358,
+  "bbox": {
+   "x": 16,
+   "y": 10,
+   "w": 537,
+   "h": 380,
+   "wRatio": 0.65,
+   "hRatio": 0.92,
+   "areaRatio": 0.598
+  }
+ },
+ {
+  "sceneId": "air-track",
+  "name": "气垫导轨测速度",
+  "stage": {
+   "w": 828,
+   "h": 410
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 380,
+   "x": 297,
+   "y": 161
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 380
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.927,
+  "inkRatio": 0.0948,
+  "bbox": {
+   "x": 0,
+   "y": 0,
+   "w": 826,
+   "h": 380,
+   "wRatio": 1,
+   "hRatio": 1,
+   "areaRatio": 1
+  }
+ },
+ {
+  "sceneId": "center-of-gravity",
+  "name": "悬挂法确定重心",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.079,
+  "bbox": {
+   "x": 218,
+   "y": 10,
+   "w": 305,
+   "h": 380,
+   "wRatio": 0.369,
+   "hRatio": 0.92,
+   "areaRatio": 0.34
+  }
+ },
+ {
+  "sceneId": "resonance-curve",
+  "name": "共振曲线 (幅-频)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0355,
+  "bbox": {
+   "x": 15,
+   "y": 18,
+   "w": 798,
+   "h": 383,
+   "wRatio": 0.966,
+   "hRatio": 0.927,
+   "areaRatio": 0.896
+  }
+ },
+ {
+  "sceneId": "magnetic-field",
+  "name": "匀强磁场",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0511,
+  "bbox": {
+   "x": 16,
+   "y": 10,
+   "w": 662,
+   "h": 382,
+   "wRatio": 0.801,
+   "hRatio": 0.925,
+   "areaRatio": 0.741
+  }
+ },
+ {
+  "sceneId": "em-combined",
+  "name": "电磁复合场",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.1039,
+  "bbox": {
+   "x": 16,
+   "y": 10,
+   "w": 769,
+   "h": 382,
+   "wRatio": 0.931,
+   "hRatio": 0.925,
+   "areaRatio": 0.861
+  }
+ },
+ {
+  "sceneId": "circuit",
+  "name": "直流电路分析 (串并联)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0285,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 702,
+   "h": 378,
+   "wRatio": 0.85,
+   "hRatio": 0.915,
+   "areaRatio": 0.778
+  }
+ },
+ {
+  "sceneId": "em-induction",
+  "name": "电磁感应 (法拉第定律)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0442,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 683,
+   "h": 379,
+   "wRatio": 0.827,
+   "hRatio": 0.918,
+   "areaRatio": 0.759
+  }
+ },
+ {
+  "sceneId": "ac-current",
+  "name": "交变电流与变压器 (选必二§3)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0236,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 712,
+   "h": 379,
+   "wRatio": 0.862,
+   "hRatio": 0.918,
+   "areaRatio": 0.791
+  }
+ },
+ {
+  "sceneId": "lc-oscillator",
+  "name": "LC 电磁振荡",
+  "stage": {
+   "w": 828,
+   "h": 530
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 500,
+   "x": 297,
+   "y": 161
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 500
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.943,
+  "inkRatio": 0.0869,
+  "bbox": {
+   "x": 16,
+   "y": 8,
+   "w": 770,
+   "h": 472,
+   "wRatio": 0.932,
+   "hRatio": 0.944,
+   "areaRatio": 0.88
+  }
+ },
+ {
+  "sceneId": "em-damping",
+  "name": "电磁阻尼/驱动",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0371,
+  "bbox": {
+   "x": 16,
+   "y": 7,
+   "w": 791,
+   "h": 386,
+   "wRatio": 0.958,
+   "hRatio": 0.935,
+   "areaRatio": 0.895
+  }
+ },
+ {
+  "sceneId": "mutual-inductance",
+  "name": "互感现象 (双线圈)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0611,
+  "bbox": {
+   "x": 16,
+   "y": 8,
+   "w": 750,
+   "h": 385,
+   "wRatio": 0.908,
+   "hRatio": 0.932,
+   "areaRatio": 0.846
+  }
+ },
+ {
+  "sceneId": "self-inductance",
+  "name": "自感现象 (断电自感)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.041,
+  "bbox": {
+   "x": 16,
+   "y": 8,
+   "w": 760,
+   "h": 385,
+   "wRatio": 0.92,
+   "hRatio": 0.932,
+   "areaRatio": 0.858
+  }
+ },
+ {
+  "sceneId": "em-wave-communication",
+  "name": "电磁波发射接收",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0739,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 729,
+   "h": 381,
+   "wRatio": 0.883,
+   "hRatio": 0.923,
+   "areaRatio": 0.814
+  }
+ },
+ {
+  "sceneId": "hall-effect",
+  "name": "霍尔元件 (VH-IS)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0739,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 689,
+   "h": 381,
+   "wRatio": 0.834,
+   "hRatio": 0.923,
+   "areaRatio": 0.77
+  }
+ },
+ {
+  "sceneId": "reed-switch",
+  "name": "干簧管 (磁控开关)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0917,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 777,
+   "h": 381,
+   "wRatio": 0.941,
+   "hRatio": 0.923,
+   "areaRatio": 0.868
+  }
+ },
+ {
+  "sceneId": "photoresistor",
+  "name": "光敏电阻 (R-L特性)",
+  "stage": {
+   "w": 828,
+   "h": 420
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 390,
+   "x": 297,
+   "y": 161
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 390
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.929,
+  "inkRatio": 0.05,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 786,
+   "h": 359,
+   "wRatio": 0.952,
+   "hRatio": 0.921,
+   "areaRatio": 0.876
+  }
+ },
+ {
+  "sceneId": "thermistor",
+  "name": "热敏电阻 (R-T特性)",
+  "stage": {
+   "w": 828,
+   "h": 420
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 390,
+   "x": 297,
+   "y": 161
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 390
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.929,
+  "inkRatio": 0.0546,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 786,
+   "h": 359,
+   "wRatio": 0.952,
+   "hRatio": 0.921,
+   "areaRatio": 0.876
+  }
+ },
+ {
+  "sceneId": "strain-gauge",
+  "name": "电阻应变片 (惠斯通电桥)",
+  "stage": {
+   "w": 828,
+   "h": 420
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 390,
+   "x": 297,
+   "y": 161
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 390
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.929,
+  "inkRatio": 0.0812,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 638,
+   "h": 359,
+   "wRatio": 0.772,
+   "hRatio": 0.921,
+   "areaRatio": 0.711
+  }
+ },
+ {
+  "sceneId": "security-alarm",
+  "name": "门窗防盗报警 (磁控)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.1649,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 777,
+   "h": 380,
+   "wRatio": 0.941,
+   "hRatio": 0.92,
+   "areaRatio": 0.866
+  }
+ },
+ {
+  "sceneId": "capacitor-charge",
+  "name": "电容充放电 (RC 暂态电路)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0185,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 711,
+   "h": 381,
+   "wRatio": 0.861,
+   "hRatio": 0.923,
+   "areaRatio": 0.794
+  }
+ },
+ {
+  "sceneId": "parallel-plate-capacitor",
+  "name": "平行板电容器因素 (C=εr·S/4πkd)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0328,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 554,
+   "h": 380,
+   "wRatio": 0.671,
+   "hRatio": 0.92,
+   "areaRatio": 0.617
+  }
+ },
+ {
+  "sceneId": "resistance-law",
+  "name": "电阻定律 (R=ρ·L/S)",
+  "stage": {
+   "w": 828,
+   "h": 440
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 410,
+   "x": 297,
+   "y": 161
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 410
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.932,
+  "inkRatio": 0.0533,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 762,
+   "h": 378,
+   "wRatio": 0.923,
+   "hRatio": 0.922,
+   "areaRatio": 0.851
+  }
+ },
+ {
+  "sceneId": "electrostatic-shielding",
+  "name": "静电屏蔽 (接地 vs 不接地)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0429,
+  "bbox": {
+   "x": 10,
+   "y": 12,
+   "w": 806,
+   "h": 378,
+   "wRatio": 0.976,
+   "hRatio": 0.915,
+   "areaRatio": 0.893
+  }
+ },
+ {
+  "sceneId": "faraday-cup",
+  "name": "法拉第圆筒 (内表面电荷=0)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0236,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 535,
+   "h": 378,
+   "wRatio": 0.648,
+   "hRatio": 0.915,
+   "areaRatio": 0.593
+  }
+ },
+ {
+  "sceneId": "ampere-force",
+  "name": "安培力因素 (F=BIL·sinθ)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0317,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 638,
+   "h": 378,
+   "wRatio": 0.772,
+   "hRatio": 0.915,
+   "areaRatio": 0.707
+  }
+ },
+ {
+  "sceneId": "em-wave-hertz",
+  "name": "赫兹电磁波实验 (LC振荡+驻波)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.032,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 673,
+   "h": 379,
+   "wRatio": 0.815,
+   "hRatio": 0.918,
+   "areaRatio": 0.748
+  }
+ },
+ {
+  "sceneId": "multimeter-tool",
+  "name": "多用电表 (选档读数)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.016,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 560,
+   "h": 379,
+   "wRatio": 0.678,
+   "hRatio": 0.918,
+   "areaRatio": 0.622
+  }
+ },
+ {
+  "sceneId": "vernier-caliper-tool",
+  "name": "游标卡尺读数",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0348,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 506,
+   "h": 378,
+   "wRatio": 0.613,
+   "hRatio": 0.915,
+   "areaRatio": 0.561
+  }
+ },
+ {
+  "sceneId": "micrometer-tool",
+  "name": "螺旋测微器读数",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0493,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 557,
+   "h": 378,
+   "wRatio": 0.674,
+   "hRatio": 0.915,
+   "areaRatio": 0.617
+  }
+ },
+ {
+  "sceneId": "current-magnetic",
+  "name": "电流的磁场",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0341,
+  "bbox": {
+   "x": 18,
+   "y": 11,
+   "w": 563,
+   "h": 363,
+   "wRatio": 0.682,
+   "hRatio": 0.879,
+   "areaRatio": 0.599
+  }
+ },
+ {
+  "sceneId": "efield-lines",
+  "name": "电场线分布",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0424,
+  "bbox": {
+   "x": 0,
+   "y": 0,
+   "w": 826,
+   "h": 413,
+   "wRatio": 1,
+   "hRatio": 1,
+   "areaRatio": 1
+  }
+ },
+ {
+  "sceneId": "refraction",
+  "name": "光的折射定律 (Snell)",
+  "stage": {
+   "w": 828,
+   "h": 410
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 380,
+   "x": 297,
+   "y": 161
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 380
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.927,
+  "inkRatio": 0.0304,
+  "bbox": {
+   "x": 0,
+   "y": 13,
+   "w": 794,
+   "h": 360,
+   "wRatio": 0.961,
+   "hRatio": 0.947,
+   "areaRatio": 0.911
+  }
+ },
+ {
+  "sceneId": "interference",
+  "name": "双缝干涉 (杨氏实验)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0363,
+  "bbox": {
+   "x": 16,
+   "y": 14,
+   "w": 486,
+   "h": 382,
+   "wRatio": 0.588,
+   "hRatio": 0.925,
+   "areaRatio": 0.544
+  }
+ },
+ {
+  "sceneId": "single-slit",
+  "name": "单缝衍射 (光强分布)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0192,
+  "bbox": {
+   "x": 0,
+   "y": 14,
+   "w": 569,
+   "h": 381,
+   "wRatio": 0.689,
+   "hRatio": 0.923,
+   "areaRatio": 0.635
+  }
+ },
+ {
+  "sceneId": "total-internal-reflection",
+  "name": "全反射与光导",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.02,
+  "bbox": {
+   "x": 12,
+   "y": 7,
+   "w": 639,
+   "h": 396,
+   "wRatio": 0.774,
+   "hRatio": 0.959,
+   "areaRatio": 0.742
+  }
+ },
+ {
+  "sceneId": "gas-law",
+  "name": "理想气体状态方程",
+  "stage": {
+   "w": 828,
+   "h": 480
+  },
+  "canvasCss": {
+   "w": 880,
+   "h": 450,
+   "x": 297,
+   "y": 161
+  },
+  "bitmap": {
+   "w": 880,
+   "h": 450
+  },
+  "overflowX": true,
+  "heightFillRatio": 0.938,
+  "inkRatio": 0.0939,
+  "bbox": {
+   "x": 8,
+   "y": 7,
+   "w": 733,
+   "h": 431,
+   "wRatio": 0.833,
+   "hRatio": 0.958,
+   "areaRatio": 0.798
+  }
+ },
+ {
+  "sceneId": "diffusion",
+  "name": "扩散现象 (浓度梯度)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0707,
+  "bbox": {
+   "x": 1,
+   "y": 12,
+   "w": 796,
+   "h": 379,
+   "wRatio": 0.964,
+   "hRatio": 0.918,
+   "areaRatio": 0.884
+  }
+ },
+ {
+  "sceneId": "liquid-mixing",
+  "name": "液体混合 (扩散)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.1163,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 538,
+   "h": 381,
+   "wRatio": 0.651,
+   "hRatio": 0.923,
+   "areaRatio": 0.601
+  }
+ },
+ {
+  "sceneId": "molecular-force",
+  "name": "分子力曲线 (F-r)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0272,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 711,
+   "h": 380,
+   "wRatio": 0.861,
+   "hRatio": 0.92,
+   "areaRatio": 0.792
+  }
+ },
+ {
+  "sceneId": "surface-tension",
+  "name": "表面张力 (膜收缩)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0824,
+  "bbox": {
+   "x": 2,
+   "y": 12,
+   "w": 794,
+   "h": 379,
+   "wRatio": 0.961,
+   "hRatio": 0.918,
+   "areaRatio": 0.882
+  }
+ },
+ {
+  "sceneId": "capillary",
+  "name": "毛细现象 (液面升降)",
+  "stage": {
+   "w": 828,
+   "h": 420
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 390,
+   "x": 297,
+   "y": 161
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 390
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.929,
+  "inkRatio": 0.039,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 780,
+   "h": 356,
+   "wRatio": 0.944,
+   "hRatio": 0.913,
+   "areaRatio": 0.862
+  }
+ },
+ {
+  "sceneId": "wetting",
+  "name": "润湿/不润湿 (接触角)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0524,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 661,
+   "h": 380,
+   "wRatio": 0.8,
+   "hRatio": 0.92,
+   "areaRatio": 0.736
+  }
+ },
+ {
+  "sceneId": "liquid-crystal",
+  "name": "液晶 (光学各向异性)",
+  "stage": {
+   "w": 828,
+   "h": 420
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 390,
+   "x": 297,
+   "y": 161
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 390
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.929,
+  "inkRatio": 0.0575,
+  "bbox": {
+   "x": 1,
+   "y": 11,
+   "w": 796,
+   "h": 357,
+   "wRatio": 0.964,
+   "hRatio": 0.915,
+   "areaRatio": 0.882
+  }
+ },
+ {
+  "sceneId": "joule-mechanical",
+  "name": "探究做功与内能关系 (机械功)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0629,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 532,
+   "h": 380,
+   "wRatio": 0.644,
+   "hRatio": 0.92,
+   "areaRatio": 0.593
+  }
+ },
+ {
+  "sceneId": "joule-electrical",
+  "name": "探究做功与内能关系 (电功)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0575,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 530,
+   "h": 381,
+   "wRatio": 0.642,
+   "hRatio": 0.923,
+   "areaRatio": 0.592
+  }
+ },
+ {
+  "sceneId": "adiabatic-compression",
+  "name": "绝热压缩 (气体点火)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0325,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 562,
+   "h": 382,
+   "wRatio": 0.68,
+   "hRatio": 0.925,
+   "areaRatio": 0.629
+  }
+ },
+ {
+  "sceneId": "energy-transformation",
+  "name": "能量转化 (能量守恒)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0589,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 584,
+   "h": 381,
+   "wRatio": 0.707,
+   "hRatio": 0.923,
+   "areaRatio": 0.652
+  }
+ },
+ {
+  "sceneId": "perpetuum-mobile",
+  "name": "永动机不可能 (热二律)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0319,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 677,
+   "h": 379,
+   "wRatio": 0.82,
+   "hRatio": 0.918,
+   "areaRatio": 0.752
+  }
+ },
+ {
+  "sceneId": "bohr",
+  "name": "玻尔氢原子模型 (能级与光谱)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0255,
+  "bbox": {
+   "x": 20,
+   "y": 11,
+   "w": 746,
+   "h": 379,
+   "wRatio": 0.903,
+   "hRatio": 0.918,
+   "areaRatio": 0.829
+  }
+ },
+ {
+  "sceneId": "radioactive",
+  "name": "放射性衰变 (云室径迹)",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0364,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 781,
+   "h": 378,
+   "wRatio": 0.946,
+   "hRatio": 0.915,
+   "areaRatio": 0.865
+  }
+ },
+ {
+  "sceneId": "micro-deformation",
+  "name": "光杠杆放大微小形变",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0299,
+  "bbox": {
+   "x": 16,
+   "y": 12,
+   "w": 744,
+   "h": 270,
+   "wRatio": 0.901,
+   "hRatio": 0.654,
+   "areaRatio": 0.589
+  }
+ },
+ {
+  "sceneId": "radiation-deflection",
+  "name": "放射线磁场偏转",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0164,
+  "bbox": {
+   "x": 16,
+   "y": 11,
+   "w": 645,
+   "h": 352,
+   "wRatio": 0.781,
+   "hRatio": 0.852,
+   "areaRatio": 0.666
+  }
+ },
+ {
+  "sceneId": "geiger-counter",
+  "name": "盖革计数器",
+  "stage": {
+   "w": 828,
+   "h": 692
+  },
+  "canvasCss": {
+   "w": 826,
+   "h": 413,
+   "x": 297,
+   "y": 133
+  },
+  "bitmap": {
+   "w": 826,
+   "h": 413
+  },
+  "overflowX": false,
+  "heightFillRatio": 0.597,
+  "inkRatio": 0.0439,
+  "bbox": {
+   "x": 18,
+   "y": 11,
+   "w": 767,
+   "h": 381,
+   "wRatio": 0.929,
+   "hRatio": 0.923,
+   "areaRatio": 0.857
+  }
+ }
+]
