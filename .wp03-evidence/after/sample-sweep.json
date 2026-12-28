@@ -1,0 +1,207 @@
+{
+  "base": "http://localhost:4173/",
+  "errors": [],
+  "rows": [
+    {
+      "name": "机械波 (横波/纵波/干涉)",
+      "max": 3,
+      "disabled": false,
+      "canPlay": true,
+      "note": null,
+      "advanced": 0.438,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "LC 电磁振荡",
+      "max": 6,
+      "disabled": false,
+      "canPlay": true,
+      "note": "教学演示时间 · 非物理时刻",
+      "advanced": 0.826,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "匀速圆周运动 (向心力)",
+      "max": 6.283185307179585,
+      "disabled": false,
+      "canPlay": true,
+      "note": null,
+      "advanced": 0.883,
+      "clockDiff": 0.06300000000000006,
+      "totalDiff": 0.003185307179585095,
+      "status": "PASS"
+    },
+    {
+      "name": "万有引力与航天 (卫星轨道)",
+      "max": 7200,
+      "disabled": false,
+      "canPlay": true,
+      "note": null,
+      "advanced": 0.903,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "气垫导轨测速度",
+      "max": 2,
+      "disabled": false,
+      "canPlay": true,
+      "note": null,
+      "advanced": 0.899,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "胡克定律 F=kx",
+      "max": 4,
+      "disabled": false,
+      "canPlay": true,
+      "note": null,
+      "advanced": 0.856,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "牛顿第二定律 F=ma",
+      "max": 5,
+      "disabled": false,
+      "canPlay": true,
+      "note": null,
+      "advanced": 0.82,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "动量守恒 (一维碰撞)",
+      "status": "NOT_TESTED",
+      "reason": "目录中未找到"
+    },
+    {
+      "name": "带电粒子在磁场中的运动",
+      "status": "NOT_TESTED",
+      "reason": "目录中未找到"
+    },
+    {
+      "name": "光的折射定律 (Snell)",
+      "max": 6,
+      "disabled": false,
+      "canPlay": true,
+      "note": "教学演示时间 · 非物理时刻",
+      "advanced": 0.854,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "双缝干涉 (杨氏实验)",
+      "max": 6,
+      "disabled": false,
+      "canPlay": true,
+      "note": "教学演示时间 · 非物理时刻",
+      "advanced": 0.865,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "声波干涉 (双波源)",
+      "status": "NOT_TESTED",
+      "reason": "目录中未找到"
+    },
+    {
+      "name": "多普勒效应 (声源运动)",
+      "max": 10,
+      "disabled": false,
+      "canPlay": true,
+      "note": null,
+      "advanced": 0.875,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "理想气体状态方程",
+      "max": 6,
+      "disabled": false,
+      "canPlay": true,
+      "note": "教学演示时间 · 非物理时刻",
+      "advanced": 0.877,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "光电效应 (爱因斯坦方程)",
+      "max": 6,
+      "disabled": false,
+      "canPlay": true,
+      "note": null,
+      "advanced": 0.858,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "玻尔氢原子模型 (能级与光谱)",
+      "max": 1,
+      "disabled": true,
+      "canPlay": false,
+      "note": "静态示意 · 调参更新",
+      "advanced": null,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "STATIC_DISABLED"
+    },
+    {
+      "name": "放射性衰变 (统计规律)",
+      "status": "NOT_TESTED",
+      "reason": "目录中未找到"
+    },
+    {
+      "name": "盖革计数器",
+      "max": 39,
+      "disabled": false,
+      "canPlay": true,
+      "note": null,
+      "advanced": 0.82,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "扩散现象 (布朗运动)",
+      "status": "NOT_TESTED",
+      "reason": "目录中未找到"
+    },
+    {
+      "name": "水波衍射 (遇障碍物)",
+      "max": 1,
+      "disabled": false,
+      "canPlay": true,
+      "note": "教学演示时间 · 非物理时刻",
+      "advanced": 0.848,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "PASS"
+    },
+    {
+      "name": "油膜法测分子直径",
+      "max": 1,
+      "disabled": true,
+      "canPlay": false,
+      "note": "静态示意 · 调参更新",
+      "advanced": null,
+      "clockDiff": null,
+      "totalDiff": null,
+      "status": "STATIC_DISABLED"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "play1x": {
+    "samples": 16,
+    "compared": 0,
+    "maxAbsDiff": 0,
+    "p50AbsDiff": 0,
+    "p95AbsDiff": 0,
+    "worst": null,
+    "convergedAfterPause": {
+      "t": 7998.300000000047,
+      "slider": 3.7,
+      "max": 5,
+      "canvasCur": null,
+      "canvasTotal": null,
+      "canvasAge": null,
+      "chart": null
+    }
+  },
+  "play5xStall": {
+    "samples": 13,
+    "compared": 0,
+    "maxAbsDiff": 0,
+    "p50AbsDiff": 0,
+    "p95AbsDiff": 0,
+    "worst": null,
+    "stallEndedAt": 7553.600000000093,
+    "framesAroundStall": [
+      {
+        "t": 5769.800000000047,
+        "slider": 0,
+        "max": 5,
+        "canvasCur": null,
+        "canvasTotal": null,
+        "canvasAge": null,
+        "chart": null
+      },
+      {
+        "t": 5775.600000000093,
+        "slider": 0,
+        "max": 5,
+        "canvasCur": null,
+        "canvasTotal": null,
+        "canvasAge": null,
+        "chart": null
+      },
+      {
+        "t": 6231.399999999907,
+        "slider": 0,
+        "max": 5,
+        "canvasCur": null,
+        "canvasTotal": null,
+        "canvasAge": null,
+        "chart": null
+      },
+      {
+        "t": 6244.199999999953,
+        "slider": 0,
+        "max": 5,
+        "canvasCur": null,
+        "canvasTotal": null,
+        "canvasAge": null,
+        "chart": null
+      },
+      {
+        "t": 6544.100000000093,
+        "slider": 0,
+        "max": 5,
+        "canvasCur": null,
+        "canvasTotal": null,
+        "canvasAge": null,
+        "chart": null
+      },
+      {
+        "t": 6558.300000000047,
+        "slider": 0,
+        "max": 5,
+        "canvasCur": null,
+        "canvasTotal": null,
+        "canvasAge": null,
+        "chart": null
+      },
+      {
+        "t": 6947.5,
+        "slider": 0,
+        "max": 5,
+        "canvasCur": null,
+        "canvasTotal": null,
+        "canvasAge": null,
+        "chart": null
+      },
+      {
+        "t": 7554.300000000047,
+        "slider": 1.917,
+        "max": 5,
+        "canvasCur": null,
+        "canvasTotal": null,
+        "canvasAge": null,
+        "chart": null
+      }
+    ],
+    "convergedAfterPause": {
+      "t": 10241.199999999953,
+      "slider": 5,
+      "max": 5,
+      "canvasCur": null,
+      "canvasTotal": null,
+      "canvasAge": null,
+      "chart": null
+    }
+  },
+  "durationSwitch": {
+    "before": {
+      "sliderMax": 2,
+      "canvasTotal": null,
+      "canvasCur": null
+    },
+    "during": {
+      "sliderMax": 2,
+      "canvasTotal": null,
+      "canvasCur": null
+    },
+    "settled": {
+      "sliderMax": 3,
+      "canvasTotal": null
+    }
+  },
+  "chartCursor": {
+    "opened": true,
+    "labels": [
+      "0.00s",
+      "5.00s"
+    ]
+  }
+}

@@ -1,0 +1,1559 @@
+commit fb5c7bea003e6d204b61f324a673f90d82e97c61
+Author: Kerwin zhang <122247373+zhangjszs@users.noreply.github.com>
+Date:   Mon Dec 28 21:47:43 2026 +0800
+
+    fix(playback): 统一播放时间真源，消除画布读数落后控件
+    
+    - 新增 playbackPlan / playbackRegistry：结果写入 store 时解析一次播放计划
+      （A 轨迹 / B 事件 / C 录制 / D 教学演示 / E 静态），控件、画布、3D 舞台、
+      测量工具箱与图表都读同一份 durationS 与采样时刻，不再各自推导总时长。
+    - 画布渲染改为直接读 store 快照，不再读落后一次 React 提交的 currentTimeRef；
+      α 散射播放中同刻差由 0.580 s 降到 0.005 s。
+    - rAF 接线时钟对单帧推进设上限（50 ms 起，按上一帧间隔 4 倍放大）：
+      长任务后不跳戏，低帧率设备不被钳成慢放。
+    - ManagedScene 联合类型改为注册表，123 个场景统一托管；静态示意场景
+      （油膜法、电子衍射、玻尔能级）禁用播放并标注；演示场景标注“教学演示时间”。
+    - 时间读数统一为 t = 当前 / 总长 s（板书 HUD、α 读数板、控件 aria-valuetext）。
+    - 新增 scripts/verify-playback-consistency.cjs（播放中四消费者同刻一致，
+      含 600 ms 主线程阻塞、暂停收敛、切 3D 不丢时间）并接入 CI。
+    - 播放轴裁剪负相位时间（机械波从 -1 s 起算时不再停在 0）。
+    - 测试 3502 → 3517（core 1271 / viz 2246）。
+
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index cc703fe..65ee211 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -181,6 +181,12 @@ jobs:
+         env:
+           BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+ 
++      - name: "浏览器探针: 播放中四消费者同刻一致（画布/滑块/图表/3D）"
++        run: node scripts/verify-playback-consistency.cjs
++        env:
++          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
++          PB_OUT: playback-consistency.json
++
+       - name: "浏览器探针 (3/4): 暗/亮主题 Portal 设计令牌继承"
+         run: |
+           echo "运行环境: BASE_URL=$BASE_URL, SMOKE_BROWSER_CHANNEL='$SMOKE_BROWSER_CHANNEL'"
+diff --git a/README.md b/README.md
+index 719de43..9bdd128 100644
+--- a/README.md
++++ b/README.md
+@@ -15,7 +15,7 @@
+ | **教材实验覆盖** | **176 个实验** | 覆盖人教版高中物理全套 6 册教材 / 27 章教学体系 |
+ | **可视化场景** | **123 个场景** | 覆盖力学、电磁学、热学、光学、近代物理五大板块 |
+ | **物理仿真模型** | **113 个模型** | 自研核心库，解析解为主，电磁复合场采用 Boris 数值积分 |
+-| **自动化测试** | **全量通过** | core 1271 / viz 2231 / 总计 3502 <!-- test-count --> |
++| **自动化测试** | **全量通过** | core 1271 / viz 2246 / 总计 3517 <!-- test-count --> |
+ | **首屏加载体积** | **≤ 70 kB gzip** | 生产入口 chunks 深度精简，路由与 3D 实验器材按需懒加载 |
+ 
+ ---
+@@ -206,8 +206,8 @@ npm run server:dev
+ 
+ ```
+ physics-core:   1271 tests passed (130 files)
+-visualization:  2231 tests passed (122 files)
+-Total:          3502 tests passed
++visualization:  2246 tests passed (123 files)
++Total:          3517 tests passed
+ ```
+ 
+ ### CI 与部署
+diff --git a/docs/plan.md b/docs/plan.md
+index 9abc8f4..a525fda 100644
+--- a/docs/plan.md
++++ b/docs/plan.md
+@@ -17,7 +17,7 @@
+   - `b0bd171` 清理失效/一次性脚本(verify-3d-coverage.mjs 因 SCENES 重构失效、fix-scene-names/split-scenes/rewrite-time-series 等迁移工具、.scratch 草稿)
+   - README 补测试数行(core 923 / viz 1159 / 2082)
+   - **audit 遗留低优先级清理完成**(liquid-crystal 透射率曲线迁引擎 x_t Tarasov + capillary 常量 ρ_汞 13534/θ 汞+石蜡 150° 对齐引擎,契约测试 21→23)
+-- 测试数: core 1271 (130 files) + viz 2231 (122 files) = 3502 (2026-12-27 实测) <!-- test-count -->
++- 测试数: core 1271 (130 files) + viz 2246 (123 files) = 3517 (2026-12-28 实测) <!-- test-count -->
+ - `WorkbenchScene 拆分` — ProjectileScene(430 行) 拆为 components/workbench/ 组件族 (WorkbenchScene/SceneStage/InspectorPanel/DataDrawer/TextbookDirectory + useSceneRig/useCompareSimulations/useSceneSimulation)；CompareEntry 支持失败变体显式报错 (result 可空 + error)；tests/workbench/ 新增 16 例
+ - `课堂教学脚本系统 (Classroom Scripts)` — 扩充至 **24 个高中高频核心实验** 的 5 阶段结构化教学全流程（目标 → 启发演示 → 变量对比 → 预测提问与错因剖析 → 结论与公式）+ `ClassroomScriptPanel` 组件 + 7 例契约测试全绿通过
+ - `教材目录精讲高亮与置顶` — 在 `TextbookDirectory` 中加入 **“🌟 高中核心精讲 (24 节)”** 置顶推荐组与 `[精讲]` 勋章 Badge，极大提升老师备课选课效率
+diff --git a/scripts/README.md b/scripts/README.md
+index e5e828f..0d280bc 100644
+--- a/scripts/README.md
++++ b/scripts/README.md
+@@ -15,6 +15,7 @@
+ | `verify-guidance-smoke.cjs` | Playwright | **课堂引导系统冒烟**：验证引导面板步进、回退、关闭及场景重定向 | 需本地 Dev Server 运行中 |
+ | `verify-scientific-playback-smoke.cjs` | Playwright | **科学图形同帧回归**：平抛数值及切视图、单摆 CSV 缺测、W23 Gallery 两源与录制分包失败回退、W15 暗亮同帧与 200% 等效视口（720×450 CSS、DPR 2）、390×844 单摆与光电管触控仿真 | CI 使用生产构建预览；本地指定 `BASE_URL` |
+ | `verify-playback-rollback.mjs` | Node.js | **生产回退构建矩阵**：单独禁用单摆、平抛或碰撞的托管时间轴，逐项执行录制源依赖及原有包体门禁 | 先 `npm ci` 和 `npm run build:core`；不覆盖默认 `dist` |
++| `verify-playback-consistency.cjs` | Playwright | **播放中四消费者同刻一致**：1x 播放并在中途注入 600 ms 主线程阻塞，逐帧对比画布读数、滑块、图表游标与 3D 读数；校验画布总时长与滑块 `max` 同源、暂停收敛、切 3D 不丢时间 | CI 使用生产构建预览；本地指定 `BASE_URL`，报告写 `PB_OUT` |
+ | `verify-stage-lifecycle.cjs` | Playwright | **20 轮单摆 ↔ 平抛**：每次等待目标 3D 读数和实际绘制，检查单一 Canvas、复用上下文及 2D 退出回收 | CI 在生产预览以系统字体运行；本地指定 `BASE_URL` |
+ | `verify-composition-field-playback.cjs` | Playwright | **组合场回放诊断**：观察场线几何与轨迹替换；校验桌面游标、环视、拖放与松手，以及 390×844 触控回放、暂停恢复与环视 | `BASE_URL` 和 `DIST_DIR` 指向同一份本地生产构建 |
+ | `verify-dense-series.cjs` | Playwright | **高密曲线对拍**：独立 SVG 中的峰谷、缺测断线、原始游标和按需加载 | CI 使用同一生产构建预览；本地指定 `BASE_URL` |
+diff --git a/scripts/verify-playback-consistency.cjs b/scripts/verify-playback-consistency.cjs
+new file mode 100644
+index 0000000..25b89b3
+--- /dev/null
++++ b/scripts/verify-playback-consistency.cjs
+@@ -0,0 +1,247 @@
++/**
++ * 播放一致性探针：同一时刻的四个时间消费者必须给出同一个时刻。
++ *
++ * 背景：α 散射曾出现「画布 2.40 s / 控件 3.00 s，暂停后才一致」。原因是
++ *   ① 画布读的是上一次 React 提交缓存的 currentTimeRef，控件与图表读 store；
++ *   ② legacy rAF 循环按真实间隔推进且未钳制，长帧一次跳 0.6 s。
++ * 本探针在播放中逐帧采样，并在播放中途注入 600 ms 主线程阻塞，验证：
++ *   1. 画布读数与控件滑块同刻一致（1x，容差 PLAYBACK_TOLERANCE_S）；
++ *   2. 画布显示的总时长与滑块 max 同源（单一时长口径）；
++ *   3. 暂停后画布、控件、图表游标三者一致；
++ *   4. 切到 3D 器材后时间轴不丢时间。
++ *
++ * 运行：先 `npm run build:viz` 并 `npm run preview -w visualization -- --port 4173`，
++ * 再 `BASE_URL=http://localhost:4173/ node scripts/verify-playback-consistency.cjs`。
++ * 环境变量：BASE_URL、BROWSER_EXECUTABLE、SMOKE_BROWSER_CHANNEL、PB_OUT（报告路径）、
++ *          PB_SCENES（逗号分隔的场景名，默认四个代表场景）、PB_TOLERANCE（秒）。
++ */
++/* global window, performance */
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const path = require('node:path');
++const { chromium } = require('playwright');
++
++const BASE_URL = process.env.BASE_URL || 'http://localhost:4173/';
++const OUT = process.env.PB_OUT || 'playback-consistency.json';
++// 0.08 s ≈ 5 帧 @60 Hz: 覆盖画布重绘间隔造成的采样滞后, 仍能抓住 0.5 s 级的时间源分叉。
++const TOLERANCE = Number(process.env.PB_TOLERANCE || 0.08);
++const STALL_MS = 600;
++const SCENES = (process.env.PB_SCENES || 'α 粒子散射实验,单摆 (简谐运动),抛体运动 (平抛+斜抛),碰撞')
++    .split(',')
++    .map(name => name.trim())
++    .filter(Boolean);
++
++/** 页面内埋点：抓画布时间文本 + 每帧采样控件/图表读数。 */
++const INSTRUMENT = () => {
++    window.pb = { texts: [], frames: [] };
++    const originalFillText = window.CanvasRenderingContext2D.prototype.fillText;
++    window.CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
++        const raw = String(text);
++        const pair = /^t = ([\d.]+) \/ ([\d.]+) s$/.exec(raw);
++        if (pair) {
++            window.pb.texts.push({ at: performance.now(), current: Number(pair[1]), total: Number(pair[2]) });
++        } else {
++            const single = /^t = ([\d.]+) s$/.exec(raw);
++            if (single) window.pb.texts.push({ at: performance.now(), current: Number(single[1]), total: null });
++        }
++        return originalFillText.call(this, text, ...args);
++    };
++    window.pbStart = () => {
++        const tick = () => {
++            const slider = document.querySelector('.playback-controls input[type=range]');
++            const canvasText = window.pb.texts.at(-1);
++            // 图表游标的文字可能是"此时刻无观测数据", 只保留可解析的时刻。
++            const chartLabels = [...document.querySelectorAll('.graph-panel .time-label')]
++                .map(el => Number.parseFloat(el.textContent))
++                .filter(value => Number.isFinite(value));
++            window.pb.frames.push({
++                at: performance.now(),
++                slider: slider ? Number(slider.value) : null,
++                max: slider ? Number(slider.max) : null,
++                disabled: slider ? slider.disabled : null,
++                canvasCurrent: canvasText ? canvasText.current : null,
++                canvasTotal: canvasText ? canvasText.total : null,
++                canvasAgeMs: canvasText ? performance.now() - canvasText.at : null,
++                chartCurrent: chartLabels.length ? chartLabels[0] : null
++            });
++            if (window.pb.frames.length > 6000) window.pb.frames.splice(0, 3000);
++            requestAnimationFrame(tick);
++        };
++        requestAnimationFrame(tick);
++    };
++};
++
++async function openScene(browser, name) {
++    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
++    const errors = [];
++    page.on('pageerror', error => errors.push(error.message));
++    await page.addInitScript(INSTRUMENT);
++    await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
++    await page.locator('.directory-scene span:first-child').first().waitFor({ state: 'attached' });
++    const found = await page.locator('.directory-scene').evaluateAll((elements, target) => {
++        const element = elements.find(candidate => candidate.querySelector('span')?.textContent.trim() === target);
++        if (!element) return false;
++        element.click();
++        return true;
++    }, name);
++    assert.ok(found, `教材目录里找不到场景：${name}`);
++    await page.locator('.stage-heading h2').filter({ hasText: name }).waitFor();
++    await page.waitForFunction(() => document.querySelectorAll('.playback-controls input[type=range]').length > 0);
++    const two = page.getByRole('button', { name: /2D 板书/ });
++    if (await two.count()) await two.click();
++    await page.waitForFunction(() => window.pb.texts.length > 0, undefined, { timeout: 4000 }).catch(() => {});
++    // 打开数据/图像抽屉, 让图表游标成为第四个可比对的消费者。
++    const dataButton = page.getByRole('button', { name: '数据/图像', exact: true });
++    if ((await dataButton.count()) && (await dataButton.isVisible())) {
++        await dataButton.click();
++        await page
++            .waitForFunction(() => document.querySelectorAll('.graph-panel .time-label').length > 0, undefined, {
++                timeout: 3000
++            })
++            .catch(() => {});
++    }
++    await page.evaluate(() => window.pbStart());
++    return { page, errors };
++}
++
++/** 播放 1x 并在中途注入 600 ms 主线程阻塞。 */
++async function playWithStall(page) {
++    const oneX = page.getByRole('button', { name: '1x', exact: true });
++    if (await oneX.count()) await oneX.click();
++    await page.locator('.playback-controls button[title="播放"]').click();
++    await page.waitForFunction(
++        () => Number(document.querySelector('.playback-controls input[type=range]').value) > 0.15
++    );
++    const stall = await page.evaluate(ms => {
++        const startedAt = performance.now();
++        while (performance.now() - startedAt < ms) {
++            /* 阻塞主线程，制造一次超长 rAF 间隔 */
++        }
++        return { startedAt, endedAt: performance.now() };
++    }, STALL_MS);
++    await page.waitForTimeout(700);
++    const pauseButton = page.locator('.playback-controls button[title="暂停"]');
++    if (await pauseButton.count()) await pauseButton.click();
++    await page.waitForTimeout(350);
++    return stall;
++}
++
++function analyze(frames, stall) {
++    const fresh = frames.filter(
++        frame =>
++            frame.slider !== null &&
++            frame.canvasCurrent !== null &&
++            frame.canvasAgeMs !== null &&
++            frame.canvasAgeMs < 60
++    );
++    const afterStall = fresh.filter(frame => frame.at >= stall.endedAt - 4);
++    const diffs = afterStall.map(frame => Math.abs(frame.slider - frame.canvasCurrent));
++    const totals = fresh
++        .filter(frame => frame.canvasTotal !== null && frame.max !== null)
++        .map(frame => Math.abs(frame.canvasTotal - frame.max));
++    const chartDiffs = frames
++        .filter(frame => frame.chartCurrent !== null && frame.slider !== null)
++        .map(frame => Math.abs(frame.chartCurrent - frame.slider));
++    return {
++        samples: frames.length,
++        compared: afterStall.length,
++        maxClockDiffS: diffs.length ? Math.max(...diffs) : null,
++        maxTotalDiffS: totals.length ? Math.max(...totals) : null,
++        maxChartDiffS: chartDiffs.length ? Math.max(...chartDiffs) : null,
++        worst: afterStall.length
++            ? afterStall.reduce((a, b) =>
++                  Math.abs(b.slider - b.canvasCurrent) > Math.abs(a.slider - a.canvasCurrent) ? b : a
++              )
++            : null,
++        last: frames.at(-1)
++    };
++}
++
++async function main() {
++    const browser = await chromium.launch({
++        headless: true,
++        executablePath: process.env.BROWSER_EXECUTABLE || undefined,
++        ...(process.env.SMOKE_BROWSER_CHANNEL ? { channel: process.env.SMOKE_BROWSER_CHANNEL } : {}),
++        args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
++    });
++    const report = { baseUrl: BASE_URL, toleranceS: TOLERANCE, stallMs: STALL_MS, scenes: [], ok: true };
++    try {
++        for (const name of SCENES) {
++            const { page, errors } = await openScene(browser, name);
++            try {
++                const stall = await playWithStall(page);
++                const frames = await page.evaluate(() => window.pb.frames);
++                const stats = analyze(frames, stall);
++                const entry = { scene: name, ...stats, errors };
++                report.scenes.push(entry);
++
++                if (stats.compared === 0) {
++                    // 该场景板书没有时间读数: 如实记为 PARTIAL, 不冒充通过。
++                    entry.skipped = 'no-canvas-clock';
++                    report.partial = true;
++                    console.log(`… ${name}：板书无时间读数，仅验证控件与图表（PARTIAL）`);
++                    assert.deepEqual(errors, [], `${name}：页面报错 ${errors.join(' | ')}`);
++                    continue;
++                }
++                assert.ok(
++                    stats.maxClockDiffS !== null && stats.maxClockDiffS <= TOLERANCE,
++                    `${name}：画布与控件同刻时间不一致，最大差 ${stats.maxClockDiffS?.toFixed(3)} s > ${TOLERANCE} s`
++                );
++                // 只有板书同时给出总时长时才校验这一项；单值读数不参与总时长对比。
++                if (stats.maxTotalDiffS !== null) {
++                    assert.ok(
++                        stats.maxTotalDiffS <= 0.005,
++                        `${name}：画布总时长与滑块 max 不同源，最大差 ${stats.maxTotalDiffS}`
++                    );
++                }
++                if (stats.maxChartDiffS !== null) {
++                    assert.ok(
++                        stats.maxChartDiffS <= 0.02,
++                        `${name}：图表游标与控件时间不一致，最大差 ${stats.maxChartDiffS.toFixed(3)} s`
++                    );
++                }
++                const last = stats.last;
++                assert.ok(
++                    last && Math.abs(last.slider - last.canvasCurrent) <= 0.02,
++                    `${name}：暂停后画布与控件仍不一致 ${JSON.stringify(last)}`
++                );
++                // 3D 器材切换不丢时间
++                const three = page.getByRole('button', { name: /3D 器材/ });
++                if (await three.count()) {
++                    const before = await page.locator('.playback-controls input[type=range]').inputValue();
++                    await three.click();
++                    await page.waitForFunction(() => document.querySelectorAll('.equipment-loading').length === 0);
++                    await page.waitForTimeout(400);
++                    const after = await page.locator('.playback-controls input[type=range]').inputValue();
++                    entry.time3D = { before: Number(before), after: Number(after) };
++                    assert.ok(Math.abs(Number(before) - Number(after)) <= 0.02, `${name}：切 3D 后时间漂移`);
++                }
++                assert.deepEqual(errors, [], `${name}：页面报错 ${errors.join(' | ')}`);
++                console.log(
++                    `✓ ${name}：同刻最大差 ${stats.maxClockDiffS?.toFixed(3)} s，` +
++                        `总时长差 ${stats.maxTotalDiffS ?? 'n/a'}，暂停一致 ${last.canvasCurrent} / ${last.slider}`
++                );
++            } catch (error) {
++                report.ok = false;
++                console.error(`✗ ${name}：${error.message}`);
++            } finally {
++                await page.close();
++            }
++        }
++    } finally {
++        await browser.close();
++    }
++    fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true });
++    fs.writeFileSync(OUT, JSON.stringify(report, null, 2));
++    if (!report.ok) {
++        console.error(`播放一致性探针失败，报告：${OUT}`);
++        process.exitCode = 1;
++    } else {
++        console.log(`播放一致性探针通过，报告：${OUT}`);
++    }
++}
++
++main().catch(error => {
++    console.error(error);
++    process.exitCode = 1;
++});
+diff --git a/visualization/src/components/controls/PlaybackControls.tsx b/visualization/src/components/controls/PlaybackControls.tsx
+index 0ff9b26..f875b55 100644
+--- a/visualization/src/components/controls/PlaybackControls.tsx
++++ b/visualization/src/components/controls/PlaybackControls.tsx
+@@ -1,6 +1,6 @@
+ import { useEffect } from 'react';
+ import { useSimulationStore } from '../../store/simulationStore';
+-import { getPlaybackDuration } from '../../utils/frameUtils';
++import { formatPlaybackClock } from '../../utils/frameUtils';
+ 
+ const SPEED_OPTIONS = [0.25, 0.5, 1, 2, 5];
+ 
+@@ -55,32 +55,31 @@ export function PlaybackControls() {
+         return () => window.removeEventListener('keydown', handleKeyDown);
+     }, [simulationResult, isPlaying, play, pause, reset, stepForward, stepBackward]);
+ 
+-    const currentScene = useSimulationStore(s => s.currentScene);
+-    const parameters = useSimulationStore(s => s.parameters);
+-    const totalDuration = simulationResult
+-        ? getPlaybackDuration(simulationResult.trajectories, { currentScene, parameters })
+-        : 0;
+-    const staticBoard = ['oil-film', 'electron-diffraction', 'bohr'].includes(currentScene);
++    const playbackPlan = useSimulationStore(s => s.playbackPlan);
++    const totalDuration = playbackPlan?.durationS ?? 0;
++    const playable = simulationResult !== null && playbackPlan !== null && playbackPlan.playable;
++    const clockText = formatPlaybackClock(currentTime, totalDuration);
+ 
+     return (
+         <div className="playback-controls">
+-            {staticBoard && <span className="static-board-note">2D 静态示意 · 调参更新</span>}
++            {playbackPlan?.kind === 'demo' && <span className="static-board-note">教学演示时间 · 非物理时刻</span>}
++            {playbackPlan?.kind === 'static' && <span className="static-board-note">静态示意 · 调参更新</span>}
+             <div className="playback-buttons">
+-                <button onClick={reset} className="btn btn-icon" title="重置">
++                <button onClick={reset} className="btn btn-icon" title="重置" disabled={!playable}>
+                     ⏮
+                 </button>
+-                <button onClick={stepBackward} className="btn btn-icon" title="后退一步" disabled={!simulationResult}>
++                <button onClick={stepBackward} className="btn btn-icon" title="后退一步" disabled={!playable}>
+                     ⏪
+                 </button>
+                 <button
+                     onClick={isPlaying ? pause : play}
+                     className={`btn btn-icon btn-primary ${isPlaying ? 'active' : ''}`}
+-                    disabled={!simulationResult}
++                    disabled={!playable}
+                     title={isPlaying ? '暂停' : '播放'}
+                 >
+                     {isPlaying ? '⏸' : '▶'}
+                 </button>
+-                <button onClick={stepForward} className="btn btn-icon" title="前进一步" disabled={!simulationResult}>
++                <button onClick={stepForward} className="btn btn-icon" title="前进一步" disabled={!playable}>
+                     ⏩
+                 </button>
+             </div>
+@@ -94,8 +93,10 @@ export function PlaybackControls() {
+                     step={0.001}
+                     value={currentTime}
+                     onChange={e => setCurrentTime(parseFloat(e.target.value))}
++                    aria-label="播放时间"
++                    aria-valuetext={clockText}
+                     className="timeline-slider"
+-                    disabled={!simulationResult}
++                    disabled={!playable}
+                 />
+                 <span className="time-label">{totalDuration.toFixed(2)}s</span>
+             </div>
+diff --git a/visualization/src/components/simulation/SimulationCanvas.tsx b/visualization/src/components/simulation/SimulationCanvas.tsx
+index b300d53..3b8ea6c 100644
+--- a/visualization/src/components/simulation/SimulationCanvas.tsx
++++ b/visualization/src/components/simulation/SimulationCanvas.tsx
+@@ -14,7 +14,9 @@ import { CanvasRenderer } from '../../rendering/CanvasRenderer';
+ import { setupHiDPICanvas } from '../../rendering/dpr';
+ import { COLORS } from '../../utils/colorMap';
+ import { getThemeTokens } from '../../utils/themeTokens';
+-import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
++import { formatPlaybackClock, getFrame, getPlaybackDuration } from '../../utils/frameUtils';
++import { MAX_PLAYBACK_FRAME_STEP_MS } from '../../scientific/playbackTimeline';
++import { getPlaybackPlan } from '../../scientific/playbackPlan';
+ import type { TrajectoryPoint, SimulationResult } from 'physics-core';
+ import type { Vec2 } from '../../types/visualization';
+ import {
+@@ -525,8 +527,8 @@ export function SimulationCanvas() {
+     const probeRef = useRef<TrajectoryPoint | null>(null);
+ 
+     // Refs 用于 rAF 循环: 每次 render 同步写入最新值, loop 只读 ref — 避免 effect 依赖
+-    // currentTime/render 导致每帧 teardown+re-setup。模式参考 EquipmentStage.tsx。
+-    const currentTimeRef = useRef<number>(0);
++    // render 导致每帧 teardown+re-setup。模式参考 EquipmentStage.tsx。
++    // 播放时间不缓存到 ref: 一律读 store, 保证与控件同刻一致。
+     const isPlayingRef = useRef<boolean>(false);
+     const playbackSpeedRef = useRef<number>(1);
+     const simulationResultRef = useRef<SimulationResult | null>(null);
+@@ -543,8 +545,7 @@ export function SimulationCanvas() {
+     const readoutBoard = hasReadoutBoardLayout(currentScene);
+     const parameters = useSimulationStore(s => s.parameters);
+     const experimentData = useSimulationStore(s => s.experimentData);
+-    // 高频字段独立订阅: 播放期间每帧变化, 驱动 rAF 重渲染
+-    const currentTime = useSimulationStore(s => s.currentTime);
++    // 播放时间不再订阅: rAF 循环每帧直接读 store, 组件重渲染次数随之下降。
+     const isPlaying = useSimulationStore(s => s.isPlaying);
+     const playbackSpeed = useSimulationStore(s => s.playbackSpeed);
+     const visibleLayers = useSimulationStore(s => s.visibleLayers);
+@@ -558,7 +559,6 @@ export function SimulationCanvas() {
+ 
+     // 每次 render 同步把最新 selector 值写入 ref — rAF loop 闭包读 ref 即可拿到最新值,
+     // 避免 effect 依赖高频字段导致每帧 teardown+re-setup (模式参考 EquipmentStage.tsx).
+-    currentTimeRef.current = currentTime;
+     isPlayingRef.current = isPlaying;
+     playbackSpeedRef.current = playbackSpeed;
+     simulationResultRef.current = simulationResult;
+@@ -709,11 +709,10 @@ export function SimulationCanvas() {
+         const transformer = transformerRef.current;
+         if (!canvas || !renderer || !transformer) return;
+ 
+-        // 从 ref 读最新时间 — 保证 rAF loop 每帧拿到最新值, 无需把 currentTime 放进 deps
++        // 时间只从 store 读: 托管时间轴在 publish 时同步写 store, 画布与控件因此同刻一致;
++        // 读 currentTimeRef 会落后一次 React 提交, 长帧后与控件出现 0.6 s 级错位。
++        const currentTime = useSimulationStore.getState().currentTime;
+         const activePendulum = currentScene === 'simple-pendulum' && ownsPendulumPlayback(simulationResult);
+-        const currentTime = ownsManagedPlayback(simulationResult)
+-            ? useSimulationStore.getState().currentTime
+-            : currentTimeRef.current;
+         const pendulumFrame = activePendulum ? readPendulumFrame(simulationResult, currentTime) : null;
+         const recording = activePendulum ? useSimulationStore.getState().recordedPendulum : null;
+         const recordedTitle = recording?.title;
+@@ -1412,7 +1411,8 @@ export function SimulationCanvas() {
+                 );
+             }
+ 
+-            const timeText = `t = ${currentTime.toFixed(3)} s`;
++            // 统一读数: 与播放控件同源(播放计划时长), 同一格式 t = 当前 / 总长 s。
++            const timeText = formatPlaybackClock(currentTime, getPlaybackPlan(simulationResult)?.durationS ?? null);
+             const xText = `x = ${frame.position.x.toFixed(2)} m`;
+             const yText = `y = ${frame.position.y.toFixed(2)} m`;
+             const hasLabels = visibleLayers.bodyLabels;
+@@ -1480,9 +1480,13 @@ export function SimulationCanvas() {
+                 simulationResultRef.current &&
+                 !ownsManagedPlayback(simulationResultRef.current)
+             ) {
+-                const trajectories = simulationResultRef.current.trajectories;
+-                const totalDuration = getPlaybackDuration(trajectories, useSimulationStore.getState());
+-                const newTime = currentTimeRef.current + delta * playbackSpeedRef.current;
++                // 旧播放路径(三个回退开关关闭时): 时间从 store 读, 单帧推进同样钳到 50 ms。
++                const state = useSimulationStore.getState();
++                const step = Math.min(MAX_PLAYBACK_FRAME_STEP_MS, Math.max(0, delta * 1000)) / 1000;
++                const totalDuration =
++                    getPlaybackPlan(simulationResultRef.current)?.durationS ??
++                    getPlaybackDuration(simulationResultRef.current.trajectories, state);
++                const newTime = state.currentTime + step * state.playbackSpeed;
+                 if (newTime >= totalDuration) {
+                     setCurrentTime(totalDuration);
+                     pause();
+diff --git a/visualization/src/components/simulation3d/EquipmentStage.tsx b/visualization/src/components/simulation3d/EquipmentStage.tsx
+index 06b2091..4c4b09a 100644
+--- a/visualization/src/components/simulation3d/EquipmentStage.tsx
++++ b/visualization/src/components/simulation3d/EquipmentStage.tsx
+@@ -48,6 +48,8 @@ import {
+     useSimulationStore
+ } from '../../store/simulationStore';
+ import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
++import { MAX_PLAYBACK_FRAME_STEP_MS } from '../../scientific/playbackTimeline';
++import { getPlaybackPlan } from '../../scientific/playbackPlan';
+ import { resolveStage3DBackground } from '../../utils/themeTokens';
+ import {
+     createEnvironment,
+@@ -718,8 +720,13 @@ export function EquipmentStage({
+             }
+ 
+             if (simulationResult && isPlaying && !managed) {
+-                const total = getPlaybackDuration(simulationResult.trajectories, useSimulationStore.getState());
+-                const next = now + delta * playbackSpeed;
++                const state = useSimulationStore.getState();
++                const total =
++                    getPlaybackPlan(simulationResult)?.durationS ??
++                    getPlaybackDuration(simulationResult.trajectories, state);
++                // 旧播放路径同样把单帧推进钳到 50 ms, 避免长帧后一次跳过大段时间。
++                const step = Math.min(MAX_PLAYBACK_FRAME_STEP_MS / 1000, Math.max(0, delta));
++                const next = state.currentTime + step * playbackSpeed;
+                 if (next >= total) {
+                     setCurrentTime(total);
+                     pause();
+diff --git a/visualization/src/components/tools/MeasurementToolbox.tsx b/visualization/src/components/tools/MeasurementToolbox.tsx
+index db2f5f4..0e0773b 100644
+--- a/visualization/src/components/tools/MeasurementToolbox.tsx
++++ b/visualization/src/components/tools/MeasurementToolbox.tsx
+@@ -1,6 +1,7 @@
+ import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+ import { useSimulationStore } from '../../store/simulationStore';
+ import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
++import { getPlaybackPlan } from '../../scientific/playbackPlan';
+ 
+ interface Point {
+     x: number;
+@@ -131,7 +132,9 @@ export function MeasurementToolbox() {
+         const currentDtMs = speed > 0.01 ? (flagWidth / speed) * 1000 : null;
+ 
+         // 根据时间戳比对穿过门 A 与门 B 的时刻
+-        const totalDuration = getPlaybackDuration(simulationResult.trajectories, useSimulationStore.getState());
++        const state = useSimulationStore.getState();
++        const totalDuration =
++            getPlaybackPlan(simulationResult)?.durationS ?? getPlaybackDuration(simulationResult.trajectories, state);
+         const normTime = currentTime / Math.max(0.01, totalDuration);
+ 
+         // 门 A 在 20%~40% 路径区间响应，门 B 在 50%~80% 区间响应
+diff --git a/visualization/src/rendering/nuclearScenes.ts b/visualization/src/rendering/nuclearScenes.ts
+index 7cd686e..1dd8ea4 100644
+--- a/visualization/src/rendering/nuclearScenes.ts
++++ b/visualization/src/rendering/nuclearScenes.ts
+@@ -20,7 +20,8 @@
+ import { chartsOf } from 'physics-core';
+ import type { SimulationResult } from 'physics-core';
+ import { E_CHARGE } from './constants';
+-import { getFrame } from '../utils/frameUtils';
++import { getFrame, formatPlaybackClock } from '../utils/frameUtils';
++import { getPlaybackPlan } from '../scientific/playbackPlan';
+ import { createBoardReadoutBands } from './boardReadoutBands';
+ import { roundRectPath, clearScene, drawTitle, drawHud, drawArrow, drawGlowCircle } from './renderingUtils';
+ 
+@@ -92,7 +93,9 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
+     const tracks = simulationResult?.trajectories ?? [];
+     const hist = simulationResult ? chartsOf(simulationResult, 'alpha-scattering')?.x_t : undefined;
+     const total = hist?.points.reduce((sum, point) => sum + point.y, 0);
+-    const duration = tracks[0]?.at(-1)?.t;
++    // 总时长与播放控件同源: 优先读结果元数据里的播放计划, 无计划时回退轨迹末点。
++    const duration = getPlaybackPlan(simulationResult)?.durationS ?? tracks[0]?.at(-1)?.t;
++    const clock = formatPlaybackClock(currentTime, duration);
+     const bands = createBoardReadoutBands(ctx, w, h, isDark, {
+         title: 'α 粒子卢瑟福散射',
+         subtitle: '引擎示意径迹（非实际飞行时间）',
+@@ -101,7 +104,7 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
+             { label: 'Z', value: String(Z) },
+             { label: 'k', value: `${k.toFixed(2)} fm` },
+             { label: 'N', value: total == null ? '暂无结果' : String(total) },
+-            { label: 't', value: duration == null ? '—' : `${currentTime.toFixed(2)} / ${duration.toFixed(2)} s` }
++            { label: 't', value: clock === 't = —' ? '—' : clock.slice(4) }
+         ],
+         footer: 'θ = 2·arctan(k/b)； 虚线为入射，实线为出射。 径迹为分段示意，非精确库仑积分。'
+     });
+diff --git a/visualization/src/scientific/managedPlaybackController.ts b/visualization/src/scientific/managedPlaybackController.ts
+index 4a158c2..eb3ac15 100644
+--- a/visualization/src/scientific/managedPlaybackController.ts
++++ b/visualization/src/scientific/managedPlaybackController.ts
+@@ -3,8 +3,8 @@ import { createPendulumSession, PENDULUM_BOB } from './pendulumProvider';
+ import type { PendulumChannels, PendulumSource } from './pendulumProvider';
+ import { createPlaybackTimeline } from './playbackTimeline';
+ import type { TimelineClock, TimelineSnapshot } from './playbackTimeline';
++import type { ManagedSceneKey } from './playbackRegistry';
+ 
+-type ManagedScene = 'simple-pendulum' | 'projectile' | 'collision';
+ type Frame<Sample, Collision> =
+     | {
+           readonly scene: 'simple-pendulum';
+@@ -24,6 +24,12 @@ type Frame<Sample, Collision> =
+           readonly runId: number;
+           readonly timeS: number;
+           readonly samples: Collision;
++      }
++    | {
++          // 通用托管场景只托管时钟；帧内容由渲染层按 timeS 采样。
++          readonly scene: `generic:${string}`;
++          readonly runId: number;
++          readonly timeS: number;
+       };
+ 
+ interface PlaybackState<Result> {
+@@ -58,7 +64,7 @@ export function createManagedPlaybackController<Result extends object, Sample, R
+     const currentFrame = createCurrentFrameReader<Result, Frame<Sample, Collision>>();
+     const pendulumSession = createPendulumSession();
+     let latestRunId = 0;
+-    let active: { scene: ManagedScene; result: Result; runId: number } | null = null;
++    let active: { scene: ManagedSceneKey; sceneId: string; result: Result; runId: number } | null = null;
+     let beforeDemo: Restore | null = null;
+ 
+     function owns(result: Result | null, state = getState()): boolean {
+@@ -66,7 +72,7 @@ export function createManagedPlaybackController<Result extends object, Sample, R
+             result !== null &&
+             result === active?.result &&
+             state.simulationResult === result &&
+-            state.currentScene === active.scene &&
++            state.currentScene === active.sceneId &&
+             state.appMode === 'scenes'
+         );
+     }
+@@ -102,7 +108,14 @@ export function createManagedPlaybackController<Result extends object, Sample, R
+             beforeDemo = null;
+             return restore;
+         },
+-        start(scene: ManagedScene, result: Result, samples: readonly number[], rate: number, source?: PendulumSource) {
++        start(
++            scene: ManagedSceneKey,
++            result: Result,
++            samples: readonly number[],
++            rate: number,
++            source?: PendulumSource,
++            sceneId: string = scene
++        ) {
+             let sourceId: number | undefined;
+             if (source) {
+                 sourceId = pendulumSession.beginRun();
+@@ -124,14 +137,17 @@ export function createManagedPlaybackController<Result extends object, Sample, R
+                     const samples = sampleCollision?.(result, timeS);
+                     return samples == null ? null : { scene, runId, timeS, samples };
+                 }
+-                // 平抛直接读取引擎坐标，不使用单摆坐标转换。
+-                const sample = sampleProjectile(result, timeS);
+-                return sample == null ? null : { scene, runId, timeS, sample };
++                if (scene === 'projectile') {
++                    // 平抛直接读取引擎坐标，不使用单摆坐标转换。
++                    const sample = sampleProjectile(result, timeS);
++                    return sample == null ? null : { scene, runId, timeS, sample };
++                }
++                return { scene, runId, timeS };
+             });
+-            active = { scene, result, runId };
++            active = { scene, sceneId, result, runId };
+             return true;
+         },
+-        read(scene: ManagedScene, result: Result | null, timeS: number) {
++        read(scene: ManagedSceneKey, result: Result | null, timeS: number) {
+             if (!result || active?.scene !== scene) return null;
+             const state = getState();
+             if (!owns(result, state) || state.currentTime !== timeS) return null;
+diff --git a/visualization/src/scientific/playbackPlan.ts b/visualization/src/scientific/playbackPlan.ts
+new file mode 100644
+index 0000000..f76e14e
+--- /dev/null
++++ b/visualization/src/scientific/playbackPlan.ts
+@@ -0,0 +1,144 @@
++import type { SimulationResult } from 'physics-core';
++import {
++    configuredDemoDuration,
++    getPlaybackDuration,
++    MIN_PLAYABLE_DURATION_S,
++    getTotalDuration
++} from '../utils/frameUtils';
++
++/**
++ * 播放计划 — 时间轴长度的唯一真源。
++ *
++ * 每个 `SimulationResult` 在写入 store 时解析一次计划, 之后控件、画布、3D 舞台、
++ * 测量工具箱与图表都读同一份 `durationS` / `sampleTimesS`, 不再各自从
++ * `trajectories` 或 `parameters` 二次推导。
++ *
++ * A–E 分类:
++ *   - `trajectory` 引擎轨迹驱动: 轨迹末点即物理时间轴末点。
++ *   - `event`      含离散事件(碰撞): 轨迹时间戳并上事件时刻, 单步可停在事件上。
++ *   - `demo`       无物理时间轴的示意场景: 用配置时长或教学演示时长, 读数标注"教学演示"。
++ *   - `recorded`   录制回放(单摆 CSV 示例): 由录制源提供采样时刻, 计划只描述可播放性。
++ *   - `static`     静态示意: 不提供播放, 控件禁用并说明调参更新。
++ */
++export type PlaybackKind = 'trajectory' | 'event' | 'demo' | 'recorded' | 'static';
++
++export interface PlaybackPlan {
++    readonly kind: PlaybackKind;
++    /** 时间轴末点(秒); `static` 为 0。 */
++    readonly durationS: number;
++    /** 时间轴采样时刻(升序, 首元素为起点); `static` 为空。 */
++    readonly sampleTimesS: readonly number[];
++    /** 是否提供播放语义。 */
++    readonly playable: boolean;
++}
++
++/** 静态示意场景: 画面随参数更新, 但没有可播放的时间过程。 */
++const STATIC_SCENES = new Set(['oil-film', 'electron-diffraction', 'bohr']);
++
++/** 含离散事件的模型: 事件时刻要并进时间轴, 否则单步会跨过碰撞。 */
++const EVENT_MODELS = new Set(['collision-elastic', 'collision-inelastic']);
++
++export interface PlaybackState {
++    currentScene: string;
++    parameters: Record<string, number>;
++}
++
++const EMPTY_PLAN: PlaybackPlan = Object.freeze({
++    kind: 'static' as const,
++    durationS: 0,
++    sampleTimesS: Object.freeze([]) as readonly number[],
++    playable: false
++});
++
++/**
++ * 录制回放: 采样时刻由录制源提供(含缺测窗口), 计划只记录可播放性与窗口末点,
++ * 供控件与读数使用同一总时长。
++ */
++export function recordedPlaybackPlan(durationS: number): PlaybackPlan {
++    const total = Number.isFinite(durationS) && durationS > 0 ? durationS : 0;
++    return Object.freeze({
++        kind: 'recorded' as const,
++        durationS: total,
++        sampleTimesS: Object.freeze([]) as readonly number[],
++        playable: total > 0
++    });
++}
++
++const plans = new WeakMap<SimulationResult, PlaybackPlan>();
++
++/** 把计划写入结果元数据(按结果身份索引), 返回同一计划供调用方复用。 */
++export function attachPlaybackPlan(result: SimulationResult, plan: PlaybackPlan): PlaybackPlan {
++    plans.set(result, plan);
++    return plan;
++}
++
++/** 读取结果元数据里的播放计划; 未解析过时返回 undefined(不在这里二次推导)。 */
++export function getPlaybackPlan(result: SimulationResult | null | undefined): PlaybackPlan | undefined {
++    return result ? plans.get(result) : undefined;
++}
++
++/**
++ * 轨迹时间戳(全部轨迹) + 事件时刻, 保证严格升序。
++ *
++ * 播放轴只使用 `t >= 0` 的部分: 部分模型带负相位时间(如机械波从 -1 s 起算),
++ * 而控件下限为 0, 负起点会让播放看起来停在 0。起点缺失时补 0, 与旧行为一致。
++ */
++function trajectorySamples(result: SimulationResult, eventTimeS: number | undefined): number[] {
++    const times: number[] = [];
++    for (const track of result.trajectories) {
++        for (const point of track) {
++            if (Number.isFinite(point.t) && point.t >= 0) times.push(point.t);
++        }
++    }
++    if (eventTimeS !== undefined && Number.isFinite(eventTimeS) && eventTimeS >= 0) times.push(eventTimeS);
++    times.sort((a, b) => a - b);
++    const unique: number[] = [];
++    for (const time of times) {
++        if (unique.length === 0 || time > unique.at(-1)!) unique.push(time);
++    }
++    if (unique.length > 0 && unique[0]! > 0) unique.unshift(0);
++    return unique;
++}
++
++/** 演示时间轴: 均匀采样, 首个采样固定为 0。 */
++function demoSamples(durationS: number, count = 120): number[] {
++    const times: number[] = [];
++    for (let i = 0; i <= count; i++) times.push((durationS * i) / count);
++    return times;
++}
++
++/**
++ * 解析播放计划 — 时长的唯一计算入口。
++ *
++ * 时长仍由 `getPlaybackDuration` 决定(引擎末点 / 配置演示时长 / 教学演示常量),
++ * 但只在这里调用一次, 之后所有消费者读计划, 不再各自推导。
++ */
++export function resolvePlaybackPlan(result: SimulationResult, state: PlaybackState): PlaybackPlan {
++    if (STATIC_SCENES.has(state.currentScene)) return EMPTY_PLAN;
++
++    const durationS = getPlaybackDuration(result.trajectories, state);
++    if (!Number.isFinite(durationS) || durationS <= 0) return EMPTY_PLAN;
++
++    const engineTotal = getTotalDuration(result.trajectories);
++    const demo = configuredDemoDuration(state);
++    const eventTimeS =
++        result.meta?.model && EVENT_MODELS.has(result.meta.model)
++            ? result.diagnostics?.maxValues['collisionTime']
++            : undefined;
++    const kind: PlaybackKind =
++        engineTotal >= MIN_PLAYABLE_DURATION_S && demo === undefined
++            ? eventTimeS !== undefined
++                ? 'event'
++                : 'trajectory'
++            : 'demo';
++    const sampleTimesS =
++        kind === 'trajectory' || kind === 'event' ? trajectorySamples(result, eventTimeS) : demoSamples(durationS);
++    // 单点轨迹没有可细分的物理时间轴: 保留演示时间轴, 而不是把控件判成不可播放。
++    const resolvedSamples = sampleTimesS.length >= 2 ? sampleTimesS : demoSamples(durationS);
++    return Object.freeze({
++        kind,
++        durationS,
++        sampleTimesS: Object.freeze(resolvedSamples),
++        playable: true
++    });
++}
+diff --git a/visualization/src/scientific/playbackRegistry.ts b/visualization/src/scientific/playbackRegistry.ts
+new file mode 100644
+index 0000000..1093b5a
+--- /dev/null
++++ b/visualization/src/scientific/playbackRegistry.ts
+@@ -0,0 +1,82 @@
++import type { SimulationResult } from 'physics-core';
++import type { PlaybackPlan } from './playbackPlan';
++
++/**
++ * 场景播放策略注册表。
++ *
++ * 每个场景先按播放计划归类(A–E), 再决定交给哪一条控制器:
++ *   - `pendulum` / `collision` / `projectile`: 有专用帧读取器的托管场景;
++ *   - `generic`: 其他有轨迹或教学演示时间轴的场景, 只托管时钟, 帧由渲染层按时间采样;
++ *   - `legacy`: 三个回退开关关闭时交还旧播放路径(保留至验收后);
++ *   - `disabled`: 静态示意场景, 不提供播放。
++ */
++export type ScenePlaybackMode = 'pendulum' | 'collision' | 'projectile' | 'generic' | 'legacy' | 'disabled';
++
++export interface PlaybackFlags {
++    pendulum: boolean;
++    collision: boolean;
++    projectile: boolean;
++}
++
++/** 专用托管场景 → 回退开关。没有专用帧读取器的场景一律走 generic。 */
++const SPECIALIZED_MODES = {
++    'simple-pendulum': 'pendulum',
++    collision: 'collision',
++    projectile: 'projectile'
++} as const satisfies Record<string, ScenePlaybackMode>;
++
++export function resolveScenePlaybackMode(
++    sceneId: string,
++    model: string | undefined,
++    plan: PlaybackPlan | undefined,
++    flags: PlaybackFlags
++): ScenePlaybackMode {
++    if (!plan || !plan.playable) return 'disabled';
++    const specialized = SPECIALIZED_MODES[sceneId as keyof typeof SPECIALIZED_MODES];
++    if (specialized === undefined) return 'generic';
++    if (specialized === 'pendulum') return flags.pendulum ? 'pendulum' : 'legacy';
++    if (specialized === 'collision')
++        return model === 'collision-elastic' || model === 'collision-inelastic'
++            ? flags.collision
++                ? 'collision'
++                : 'legacy'
++            : 'generic';
++    return model === 'projectile' ? (flags.projectile ? 'projectile' : 'legacy') : 'generic';
++}
++
++/** 托管场景的帧标识: 专用场景沿用原 sceneId, 其余场景带 `generic:` 前缀。 */
++export type ManagedSceneKey = 'simple-pendulum' | 'projectile' | 'collision' | `generic:${string}`;
++
++export function frameSceneId(sceneId: string, mode: ScenePlaybackMode): ManagedSceneKey {
++    if (mode === 'pendulum') return 'simple-pendulum';
++    if (mode === 'collision') return 'collision';
++    if (mode === 'projectile') return 'projectile';
++    return `generic:${sceneId}`;
++}
++
++export function isManagedMode(mode: ScenePlaybackMode): boolean {
++    return mode === 'pendulum' || mode === 'collision' || mode === 'projectile' || mode === 'generic';
++}
++
++/** 供诊断与报表使用的模式说明。 */
++export function describePlaybackMode(mode: ScenePlaybackMode): string {
++    switch (mode) {
++        case 'pendulum':
++            return '托管 · 单摆专用帧';
++        case 'collision':
++            return '托管 · 碰撞事件时间轴';
++        case 'projectile':
++            return '托管 · 抛体专用帧';
++        case 'generic':
++            return '托管 · 通用时间轴';
++        case 'legacy':
++            return '旧播放路径(回退开关)';
++        case 'disabled':
++            return '静态示意 · 无播放';
++    }
++}
++
++/** 判断结果是否落在托管时间轴上(仅用于诊断与测试)。 */
++export function isTimelineManaged(result: SimulationResult | null, plan: PlaybackPlan | undefined): boolean {
++    return !!result && !!plan && plan.playable;
++}
+diff --git a/visualization/src/scientific/playbackTimeline.ts b/visualization/src/scientific/playbackTimeline.ts
+index fecb842..5a2bbda 100644
+--- a/visualization/src/scientific/playbackTimeline.ts
++++ b/visualization/src/scientific/playbackTimeline.ts
+@@ -5,6 +5,47 @@ export interface TimelineClock {
+     cancel(id: number): void;
+ }
+ 
++/**
++ * 浏览器侧单帧推进上限（毫秒）。
++ *
++ * rAF 在长任务、切场或合成器卡顿后可能一次返回数百毫秒的时间差；
++ * 若按真实间隔结算，播放会跳过整段内容并与画布/图表上的一次提交错位。
++ * 接线层把单帧推进钳到 50 ms（约 3 帧 @60 Hz），长间隔按时间膨胀处理、不追补。
++ * 纯逻辑层 `createPlaybackTimeline` 仍按注入时钟的完整经过时间推进。
++ */
++export const MAX_PLAYBACK_FRAME_STEP_MS = 50;
++
++/** 把真实时钟包装成"单帧推进有上限"的接线时钟；跳过的时间不再补回。
++ *
++ * 上限取 `max(stepMs, 4 × 上一帧被接受的间隔)`:
++ *   - 60 Hz 正常帧(16 ms)后遇到 600 ms 长任务 → 上限 64 ms, 只推进一帧多的内容, 不跳戏;
++ *   - 设备本身只有 5 FPS(200 ms/帧)时 → 上限 800 ms, 不把低帧率变成慢放。
++ */
++export function createDeltaClampedClock(clock: TimelineClock, stepMs = MAX_PLAYBACK_FRAME_STEP_MS): TimelineClock {
++    const SPIKE_FACTOR = 4;
++    let last: number | null = null;
++    let previousAcceptedMs = 0;
++    let skippedMs = 0;
++    return {
++        nowMs() {
++            const raw = clock.nowMs();
++            if (last === null) {
++                last = raw;
++                return raw;
++            }
++            const elapsed = raw - last;
++            const limit = Math.max(stepMs, SPIKE_FACTOR * previousAcceptedMs);
++            const accepted = Math.min(Math.max(0, elapsed), limit);
++            if (elapsed > accepted) skippedMs += elapsed - accepted;
++            previousAcceptedMs = accepted;
++            last = raw;
++            return raw - skippedMs;
++        },
++        request: callback => clock.request(callback),
++        cancel: id => clock.cancel(id)
++    };
++}
++
+ export interface TimelineSnapshot {
+     readonly runId: number;
+     readonly seq: number;
+diff --git a/visualization/src/store/simulationStore.ts b/visualization/src/store/simulationStore.ts
+index 2e80935..67065e9 100644
+--- a/visualization/src/store/simulationStore.ts
++++ b/visualization/src/store/simulationStore.ts
+@@ -2,22 +2,32 @@ import { create } from 'zustand';
+ import type { SimulationResult, TrajectoryPoint } from 'physics-core';
+ import { createPhysicsPendulumSource } from '../scientific/physicsPendulumSource';
+ import { createManagedPlaybackController } from '../scientific/managedPlaybackController';
++import {
++    attachPlaybackPlan,
++    getPlaybackPlan,
++    recordedPlaybackPlan,
++    resolvePlaybackPlan
++} from '../scientific/playbackPlan';
++import { frameSceneId, isManagedMode, resolveScenePlaybackMode } from '../scientific/playbackRegistry';
++import { createDeltaClampedClock } from '../scientific/playbackTimeline';
+ import type { SimulationState, VisibleLayers, GraphType } from '../types/visualization';
+ import { loadAllScenes, getDefaultParams } from '../scenes/sceneRegistry';
+-import {
+-    configuredDemoDuration,
+-    getPlaybackDuration,
+-    findFrameIndex,
+-    collisionEventTime,
+-    getFrame,
+-    MIN_PLAYABLE_DURATION_S
+-} from '../utils/frameUtils';
++import { configuredDemoDuration, getPlaybackDuration, findFrameIndex, getFrame } from '../utils/frameUtils';
+ 
+ // 出现回归时可用 VITE_PENDULUM_TIMELINE=off 构建退回旧播放路径。
+ export const enablePendulumTimeline = import.meta.env.VITE_PENDULUM_TIMELINE !== 'off';
+ export const enableCollisionTimeline = import.meta.env.VITE_COLLISION_TIMELINE !== 'off';
+ export const enableProjectileTimeline = import.meta.env.VITE_PROJECTILE_TIMELINE !== 'off';
+ 
++/** 三个回退开关的当前取值, 供播放策略注册表判定。 */
++function playbackFlags() {
++    return {
++        pendulum: enablePendulumTimeline,
++        collision: enableCollisionTimeline,
++        projectile: enableProjectileTimeline
++    };
++}
++
+ type DemoRestore = Pick<SimulationState, 'simulationResult' | 'parameters' | 'selectedGraph' | 'currentTime'>;
+ const managedPlayback = createManagedPlaybackController<
+     SimulationResult,
+@@ -25,11 +35,12 @@ const managedPlayback = createManagedPlaybackController<
+     DemoRestore,
+     readonly [TrajectoryPoint, TrajectoryPoint]
+ >({
+-    clock: {
++    // 单帧最多推进 50 ms: 长任务/切场后的时间差按时间膨胀处理, 不跳内容也不与画布错位。
++    clock: createDeltaClampedClock({
+         nowMs: () => performance.now(),
+         request: callback => requestAnimationFrame(callback),
+         cancel: id => cancelAnimationFrame(id)
+-    },
++    }),
+     getState: () => useSimulationStore.getState(),
+     sampleProjectile: (result, timeS) => getFrame(result, timeS),
+     sampleCollision: (result, timeS) => {
+@@ -107,6 +118,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+     sceneLoadVersion: 0,
+     scenes: [],
+     simulationResult: null,
++    playbackPlan: null,
+     recordedPendulum: null,
+     currentTime: 0,
+     currentFrameIndex: 0,
+@@ -143,6 +155,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+             currentTime: 0,
+             currentFrameIndex: 0,
+             simulationResult: null,
++            playbackPlan: null,
+             recordedPendulum: null,
+             errorMessage: null,
+             experimentData: null,
+@@ -161,6 +174,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+             currentTime: 0,
+             currentFrameIndex: 0,
+             simulationResult: null,
++            playbackPlan: null,
+             recordedPendulum: null,
+             errorMessage: null,
+             experimentData: null,
+@@ -199,58 +213,55 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+         const old = get();
+         if (old.recordedPendulum) return;
+         clearManagedPlayback();
+-        const source =
+-            enablePendulumTimeline && old.currentScene === 'simple-pendulum' && old.appMode === 'scenes'
+-                ? createPhysicsPendulumSource(result)
+-                : null;
++        // 播放计划在此解析一次并写入结果元数据, 之后控件/画布/3D/图表读同一份时长。
++        const plan = attachPlaybackPlan(
++            result,
++            resolvePlaybackPlan(result, { currentScene: old.currentScene, parameters: old.parameters })
++        );
++        const mode = resolveScenePlaybackMode(old.currentScene, result.meta?.model, plan, playbackFlags());
++        const inScenes = old.appMode === 'scenes';
+         const track = result.trajectories[0];
+-        const canPlayProjectile =
+-            enableProjectileTimeline &&
+-            old.appMode === 'scenes' &&
+-            old.currentScene === 'projectile' &&
+-            result.meta?.model === 'projectile' &&
+-            track &&
+-            track.length > 1 &&
+-            track[track.length - 1]!.t >= MIN_PLAYABLE_DURATION_S;
+-        const canPlayCollision =
+-            enableCollisionTimeline &&
+-            old.appMode === 'scenes' &&
+-            old.currentScene === 'collision' &&
+-            (result.meta?.model === 'collision-elastic' || result.meta?.model === 'collision-inelastic') &&
+-            (result.trajectories[1]?.length ?? 0) > 1 &&
+-            (track?.length ?? 0) > 1;
+-        const collisionTime = canPlayCollision ? collisionEventTime(result) : undefined;
+-        const times = track?.map(point => point.t) ?? [];
+-        if (collisionTime !== undefined && !times.includes(collisionTime)) {
+-            times.splice(findFrameIndex(result.trajectories, collisionTime), 0, collisionTime);
+-        }
+-        if (
+-            track &&
+-            (source || canPlayProjectile || canPlayCollision) &&
+-            startManagedPlayback(
+-                source ? 'simple-pendulum' : canPlayCollision ? 'collision' : 'projectile',
++        const hasTrack = !!track && track.length > 1;
++        // 专用场景要求各自的采样前提, 不满足时回退旧路径(与回退开关关闭时同一行为)。
++        const canStart =
++            mode === 'pendulum'
++                ? hasTrack
++                : mode === 'collision'
++                  ? hasTrack && (result.trajectories[1]?.length ?? 0) > 1
++                  : mode === 'projectile'
++                    ? hasTrack
++                    : isManagedMode(mode);
++        const source = mode === 'pendulum' && inScenes && canStart ? createPhysicsPendulumSource(result) : null;
++        if (inScenes && canStart && (mode !== 'pendulum' || source !== null)) {
++            const started = startManagedPlayback(
++                frameSceneId(old.currentScene, mode),
+                 result,
+-                times,
++                plan.sampleTimesS,
+                 old.playbackSpeed,
+-                source ?? undefined
+-            )
+-        ) {
+-            const timeS = playbackTimeline.view.getSnapshot()!.timeS;
+-            set({
+-                simulationResult: result,
+-                currentTime: timeS,
+-                currentFrameIndex: 0,
+-                isPlaying: false,
+-                errorMessage: null,
+-                experimentData: null
+-            });
+-            if (old.isPlaying) playbackTimeline.play();
+-            return;
++                source ?? undefined,
++                old.currentScene
++            );
++            if (started) {
++                const timeS = playbackTimeline.view.getSnapshot()!.timeS;
++                set({
++                    simulationResult: result,
++                    playbackPlan: plan,
++                    currentTime: timeS,
++                    currentFrameIndex: 0,
++                    isPlaying: false,
++                    errorMessage: null,
++                    experimentData: null
++                });
++                if (old.isPlaying) playbackTimeline.play();
++                return;
++            }
+         }
+         set({
+             simulationResult: result,
++            playbackPlan: plan,
+             currentTime: 0,
+             currentFrameIndex: 0,
++            isPlaying: false,
+             errorMessage: null,
+             experimentData: null
+         });
+@@ -282,6 +293,10 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+         set({
+             recordedPendulum: demo,
+             simulationResult: demo.result,
++            playbackPlan: attachPlaybackPlan(
++                demo.result,
++                recordedPlaybackPlan(demo.sampleTimesS.at(-1) ?? demo.source.windowS[1])
++            ),
+             parameters: { length: 1, mass: 1, g: 9.80665 },
+             currentTime: demo.source.windowS[0],
+             currentFrameIndex: 0,
+@@ -314,12 +329,18 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+     setCurrentTime: t => {
+         const { simulationResult } = get();
+         if (!simulationResult) return;
++        const playbackPlan = getPlaybackPlan(simulationResult);
+         if (ownsManagedPlayback(simulationResult)) {
+             playbackTimeline.seek(t);
+             return;
+         }
++        // 静态示意场景没有时间过程, 拖动不应产生"假播放"。
++        if (playbackPlan && !playbackPlan.playable) {
++            set({ currentTime: 0, currentFrameIndex: 0, isPlaying: false });
++            return;
++        }
+         const trajectories = simulationResult.trajectories;
+-        const totalDuration = getPlaybackDuration(trajectories, get());
++        const totalDuration = playbackPlan?.durationS ?? getPlaybackDuration(trajectories, get());
+         const clamped = Math.max(0, Math.min(t, totalDuration));
+         // 二分查找 O(log n) — 与 findFrameIndex 保持一致, 避免每帧 O(n) 线性扫描
+         const idx = findFrameIndex(trajectories, clamped);
+@@ -327,7 +348,10 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+     },
+ 
+     play: () => {
+-        if (ownsManagedPlayback(get().simulationResult)) playbackTimeline.play();
++        const { simulationResult } = get();
++        const playbackPlan = getPlaybackPlan(simulationResult);
++        if (ownsManagedPlayback(simulationResult)) playbackTimeline.play();
++        else if (playbackPlan && !playbackPlan.playable) return;
+         else set({ isPlaying: true });
+     },
+     pause: () => {
+@@ -337,9 +361,10 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+ 
+     reset: () => {
+         const { simulationResult } = get();
++        const playbackPlan = getPlaybackPlan(simulationResult);
+         if (ownsManagedPlayback(simulationResult)) {
+             playbackTimeline.pause();
+-            const first = simulationResult?.trajectories[0]?.[0]?.t;
++            const first = playbackPlan?.sampleTimesS[0] ?? simulationResult?.trajectories[0]?.[0]?.t;
+             if (first !== undefined) playbackTimeline.seek(first);
+             return;
+         }
+@@ -348,6 +373,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+ 
+     stepForward: () => {
+         const { simulationResult, currentFrameIndex } = get();
++        const playbackPlan = getPlaybackPlan(simulationResult);
+         if (!simulationResult) return;
+         if (ownsManagedPlayback(simulationResult)) {
+             playbackTimeline.step(1);
+@@ -360,7 +386,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+         }
+         const points = simulationResult.trajectories[0] ?? [];
+         const next = Math.min(currentFrameIndex + 1, points.length - 1);
+-        set({ currentFrameIndex: next, currentTime: points[next]?.t ?? 0 });
++        set({ currentFrameIndex: next, currentTime: points[next]?.t ?? playbackPlan?.sampleTimesS[next] ?? 0 });
+     },
+ 
+     stepBackward: () => {
+diff --git a/visualization/src/types/visualization.ts b/visualization/src/types/visualization.ts
+index f919d5b..d189403 100644
+--- a/visualization/src/types/visualization.ts
++++ b/visualization/src/types/visualization.ts
+@@ -1,4 +1,5 @@
+ import type { RecordedPendulumDisplay } from '../scientific/recordedPendulumDisplay';
++import type { PlaybackPlan } from '../scientific/playbackPlan';
+ import type { SimulationResult, PhysicsProblem, ModelType, Vector2D } from 'physics-core';
+ import type { PhotogateMeasurement } from '../utils/photogate';
+ 
+@@ -114,6 +115,8 @@ export interface SimulationState {
+     /** 已加载的场景配置(懒加载后缓存),未就绪时为空数组 */
+     scenes: SceneConfig[];
+     simulationResult: SimulationResult | null;
++    /** 当前结果的播放计划(时长/采样时刻/A–E 分类), 由 store 在写入结果时解析一次。 */
++    playbackPlan: PlaybackPlan | null;
+     recordedPendulum: RecordedPendulumDisplay | null;
+     currentTime: number;
+     currentFrameIndex: number;
+diff --git a/visualization/src/utils/frameUtils.ts b/visualization/src/utils/frameUtils.ts
+index a816b79..9e34b5f 100644
+--- a/visualization/src/utils/frameUtils.ts
++++ b/visualization/src/utils/frameUtils.ts
+@@ -145,3 +145,15 @@ export function configuredDemoDuration({ currentScene, parameters }: DemoState)
+         ? seconds
+         : undefined;
+ }
++
++/**
++ * 统一的播放时间读数：`t = 2.50 / 5.00 s`。
++ *
++ * 画布板书与播放控件共用同一格式与同一个总时长来源(播放计划), 避免同屏出现
++ * 「当前 / 总长 / 另一位小数」三种写法。`total` 不可用时返回 `t = —`。
++ */
++export function formatPlaybackClock(currentS: number, totalS: number | null | undefined): string {
++    if (totalS == null || !Number.isFinite(totalS) || totalS <= 0) return 't = —';
++    const current = Number.isFinite(currentS) ? Math.min(Math.max(0, currentS), totalS) : 0;
++    return `t = ${current.toFixed(2)} / ${totalS.toFixed(2)} s`;
++}
+diff --git a/visualization/tests/unit/playback-plan.test.ts b/visualization/tests/unit/playback-plan.test.ts
+new file mode 100644
+index 0000000..01104b4
+--- /dev/null
++++ b/visualization/tests/unit/playback-plan.test.ts
+@@ -0,0 +1,232 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import { solveProblem } from 'physics-core';
++import { alpha_scatteringScene } from '../../src/scenes/scenes/modern/alpha-scattering';
++import { water_diffractionScene } from '../../src/scenes/scenes/mechanics/water-diffraction';
++import { mechanical_waveScene } from '../../src/scenes/scenes/mechanics/mechanical-wave';
++import { collisionScene } from '../../src/scenes/scenes/mechanics/collision';
++import { oil_filmScene } from '../../src/scenes/scenes/thermodynamics/oil-film';
++import { attachPlaybackPlan, getPlaybackPlan, resolvePlaybackPlan } from '../../src/scientific/playbackPlan';
++import { resolveScenePlaybackMode } from '../../src/scientific/playbackRegistry';
++import {
++    createDeltaClampedClock,
++    createPlaybackTimeline,
++    MAX_PLAYBACK_FRAME_STEP_MS
++} from '../../src/scientific/playbackTimeline';
++import { formatPlaybackClock } from '../../src/utils/frameUtils';
++import { ownsManagedPlayback, useSimulationStore } from '../../src/store/simulationStore';
++
++const state = useSimulationStore.getState;
++const defaults = (scene: { parameters: Array<{ name: string; default: number }> }) => {
++    const params: Record<string, number> = {};
++    for (const p of scene.parameters) params[p.name] = p.default;
++    return params;
++};
++
++afterEach(() => {
++    state().setScene('projectile');
++    state().setAppMode('scenes');
++    state().setPlaybackSpeed(1);
++    vi.unstubAllGlobals();
++    vi.restoreAllMocks();
++});
++
++describe('播放计划：时长与采样的单一真源', () => {
++    it('轨迹场景用引擎时间轴，首末采样与引擎一致', () => {
++        const params = defaults(alpha_scatteringScene);
++        const result = solveProblem(alpha_scatteringScene.buildProblem(params));
++        const plan = resolvePlaybackPlan(result, { currentScene: 'alpha-scattering', parameters: params });
++        expect(plan.kind).toBe('trajectory');
++        expect(plan.playable).toBe(true);
++        expect(plan.durationS).toBeCloseTo(params['duration']!, 10);
++        expect(plan.sampleTimesS[0]).toBe(0);
++        expect(plan.sampleTimesS.at(-1)).toBeCloseTo(params['duration']!, 10);
++        // α 模型每条轨迹 21 点，时间轴按引擎采样时刻切分。
++        expect(plan.sampleTimesS.length).toBe(21);
++    });
++
++    it('改「模拟时长」后计划时长同步，不再出现第二个总时长口径', () => {
++        const params = { ...defaults(alpha_scatteringScene), duration: 10 };
++        const result = solveProblem(alpha_scatteringScene.buildProblem(params));
++        const plan = resolvePlaybackPlan(result, { currentScene: 'alpha-scattering', parameters: params });
++        expect(plan.durationS).toBe(10);
++        expect(plan.sampleTimesS.at(-1)).toBe(10);
++        const sliderMax = plan.durationS;
++        expect(sliderMax).toBe(plan.sampleTimesS.at(-1));
++    });
++
++    it('示意场景使用配置的演示时长，而不是引擎占位时间轴', () => {
++        const params = defaults(water_diffractionScene);
++        const result = solveProblem(water_diffractionScene.buildProblem(params));
++        const total = result.trajectories[0]?.at(-1)?.t ?? 0;
++        const plan = resolvePlaybackPlan(result, {
++            currentScene: 'water-diffraction',
++            parameters: params
++        });
++        expect(plan.kind).toBe('demo');
++        expect(plan.durationS).toBe(params['duration']);
++        // 引擎占位时间轴远长于演示时长，控件必须与该演示时长一致。
++        expect(total).toBeGreaterThan(plan.durationS);
++        expect(plan.sampleTimesS.at(-1)).toBe(plan.durationS);
++    });
++
++    it('碰撞场景把事件时刻并进时间轴', () => {
++        const params = defaults(collisionScene);
++        const result = solveProblem(collisionScene.buildProblem(params));
++        const plan = resolvePlaybackPlan(result, { currentScene: 'collision', parameters: params });
++        const event = result.diagnostics.maxValues['collisionTime'];
++        expect(plan.kind).toBe('event');
++        expect(event).toBeDefined();
++        expect(plan.sampleTimesS).toContain(event);
++    });
++
++    it('负相位时间的轨迹从 0 起播，避免控件下限与轨迹起点冲突', () => {
++        const params = defaults(mechanical_waveScene);
++        const result = solveProblem(mechanical_waveScene.buildProblem(params));
++        const firstEngineTime = Math.min(...result.trajectories.flat().map(point => point.t));
++        expect(firstEngineTime).toBeLessThan(0);
++        const plan = resolvePlaybackPlan(result, { currentScene: 'mechanical-wave', parameters: params });
++        expect(plan.playable).toBe(true);
++        expect(plan.sampleTimesS[0]).toBe(0);
++        expect(plan.sampleTimesS.at(-1)).toBeCloseTo(params['duration']!, 6);
++    });
++
++    it('静态示意场景不提供播放', () => {
++        const params = defaults(oil_filmScene);
++        const result = solveProblem(oil_filmScene.buildProblem(params));
++        const plan = resolvePlaybackPlan(result, { currentScene: 'oil-film', parameters: params });
++        expect(plan.kind).toBe('static');
++        expect(plan.playable).toBe(false);
++        expect(plan.sampleTimesS).toHaveLength(0);
++    });
++
++    it('计划按结果身份写入元数据，不会被另一个结果误读', () => {
++        const params = defaults(alpha_scatteringScene);
++        const first = solveProblem(alpha_scatteringScene.buildProblem(params));
++        const second = solveProblem(alpha_scatteringScene.buildProblem(params));
++        const plan = attachPlaybackPlan(
++            first,
++            resolvePlaybackPlan(first, { currentScene: 'alpha-scattering', parameters: params })
++        );
++        expect(getPlaybackPlan(first)).toBe(plan);
++        expect(getPlaybackPlan(second)).toBeUndefined();
++    });
++});
++
++describe('播放策略注册表 A–E 分类', () => {
++    const flags = { pendulum: true, collision: true, projectile: true };
++    const plan = (scene: string, params: Record<string, number>) => {
++        const sceneConfig = { 'alpha-scattering': alpha_scatteringScene }[scene];
++        const result = solveProblem(sceneConfig!.buildProblem(params));
++        return { result, plan: resolvePlaybackPlan(result, { currentScene: scene, parameters: params }) };
++    };
++
++    it('有轨迹的场景走通用托管，专用场景按回退开关选择', () => {
++        const { plan: alphaPlan } = plan('alpha-scattering', defaults(alpha_scatteringScene));
++        expect(resolveScenePlaybackMode('alpha-scattering', 'alpha-scattering', alphaPlan, flags)).toBe('generic');
++        expect(resolveScenePlaybackMode('projectile', 'projectile', alphaPlan, flags)).toBe('projectile');
++        expect(resolveScenePlaybackMode('projectile', 'projectile', alphaPlan, { ...flags, projectile: false })).toBe(
++            'legacy'
++        );
++        expect(
++            resolveScenePlaybackMode('simple-pendulum', 'simple-pendulum', alphaPlan, { ...flags, pendulum: false })
++        ).toBe('legacy');
++    });
++
++    it('不可播放的结果判为 disabled', () => {
++        expect(resolveScenePlaybackMode('oil-film', 'oil-film', undefined, flags)).toBe('disabled');
++    });
++});
++
++describe('时钟与读数格式', () => {
++    it('长任务后的单帧推进被钳制，跳过的内容不追补', () => {
++        let now = 0;
++        const clock = createDeltaClampedClock({
++            nowMs: () => now,
++            request: () => 1,
++            cancel: () => {}
++        });
++        expect(clock.nowMs()).toBe(0);
++        now = 600;
++        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS);
++        // 连续长间隔时上限按上一帧放大 4 倍: 50 → 200, 仍远小于一次 600 ms 跳变。
++        now = 1200;
++        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + 200);
++        // 正常帧间隔原样通过。
++        now = 1216;
++        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + 200 + 16);
++    });
++
++    it('持续低帧率不被钳成慢放', () => {
++        let now = 0;
++        const clock = createDeltaClampedClock({ nowMs: () => now, request: () => 1, cancel: () => {} });
++        expect(clock.nowMs()).toBe(0);
++        // 5 FPS 设备：首帧按 50 ms 起步，之后 200 ms 的节奏原样推进，不变成慢放。
++        now = 200;
++        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS);
++        for (let frame = 2; frame <= 5; frame++) {
++            now = frame * 200;
++            expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + (frame - 1) * 200);
++        }
++    });
++
++    it('时间轴在钳制时钟下按上限推进', () => {
++        let now = 0;
++        let pending: (() => void) | null = null;
++        const timeline = createPlaybackTimeline(
++            createDeltaClampedClock({
++                nowMs: () => now,
++                request: callback => {
++                    pending = callback;
++                    return 1;
++                },
++                cancel: () => {
++                    pending = null;
++                }
++            })
++        );
++        expect(timeline.loadRun(1, [0, 1, 2])).toBe(true);
++        timeline.play();
++        now = 600;
++        pending!();
++        expect(timeline.view.getSnapshot()?.timeS).toBeCloseTo(0.05, 10);
++    });
++
++    it('读数格式统一为 t = 当前 / 总长 s', () => {
++        expect(formatPlaybackClock(2.5, 5)).toBe('t = 2.50 / 5.00 s');
++        expect(formatPlaybackClock(10, 10)).toBe('t = 10.00 / 10.00 s');
++        expect(formatPlaybackClock(0, 3.0212477109261133)).toBe('t = 0.00 / 3.02 s');
++        expect(formatPlaybackClock(0, null)).toBe('t = —');
++        expect(formatPlaybackClock(0, 0)).toBe('t = —');
++        // 越界读数夹在时间轴内，不显示超出总长的时刻。
++        expect(formatPlaybackClock(9, 5)).toBe('t = 5.00 / 5.00 s');
++    });
++});
++
++describe('store 接入播放计划', () => {
++    it('α 散射进入托管时间轴，时长与控件一致', () => {
++        state().setScene('alpha-scattering');
++        const params = defaults(alpha_scatteringScene);
++        state().applyPreset(params);
++        const result = solveProblem(alpha_scatteringScene.buildProblem(params));
++        state().setSimulationResult(result);
++        expect(ownsManagedPlayback(result)).toBe(true);
++        const plan = state().playbackPlan;
++        expect(plan?.durationS).toBeCloseTo(params['duration']!, 10);
++        state().setCurrentTime(1.5);
++        expect(state().currentTime).toBeCloseTo(1.5, 10);
++        state().setCurrentTime(999);
++        expect(state().currentTime).toBeCloseTo(plan!.durationS, 10);
++    });
++
++    it('静态示意场景拒绝播放，时间停在起点', () => {
++        state().setScene('oil-film');
++        const params = defaults(oil_filmScene);
++        const result = solveProblem(oil_filmScene.buildProblem(params));
++        state().setSimulationResult(result);
++        expect(state().playbackPlan?.playable).toBe(false);
++        state().play();
++        expect(state().isPlaying).toBe(false);
++        state().setCurrentTime(3);
++        expect(state().currentTime).toBe(0);
++    });
++});
+diff --git a/visualization/tests/workbench/pendulum-playback-store.test.ts b/visualization/tests/workbench/pendulum-playback-store.test.ts
+index 3265717..9b2ca44 100644
+--- a/visualization/tests/workbench/pendulum-playback-store.test.ts
++++ b/visualization/tests/workbench/pendulum-playback-store.test.ts
+@@ -35,7 +35,8 @@ describe('单摆工作台时间所有权', () => {
+         const queued = [...jobs.values()][0]!;
+         jobs.clear();
+         queued(now);
+-        expect(state().currentTime).toBeCloseTo(1, 10);
++        // 单帧推进上限 50 ms（MAX_PLAYBACK_FRAME_STEP_MS）: 1000 ms 的长间隔不再整段追补。
++        expect(state().currentTime).toBeCloseTo(0.05, 10);
+         expect(jobs.size).toBe(1);
+ 
+         state().pause();
+@@ -78,26 +79,29 @@ describe('单摆工作台时间所有权', () => {
+         state().play();
+         now = 250;
+         tick();
+-        expect(state()).toMatchObject({ currentTime: 0.25, isPlaying: true });
++        // 250 ms 的 rAF 间隔被钳到 50 ms, 播放按时间膨胀推进。
++        expect(state()).toMatchObject({ currentTime: 0.05, isPlaying: true });
+ 
+         const staleTick = [...jobs.values()][0]!;
+         now += 5000;
+         visibility = 'hidden';
+         event();
+         expect(jobs.size).toBe(0);
+-        expect(state()).toMatchObject({ currentTime: 0.25, isPlaying: false });
++        expect(state()).toMatchObject({ currentTime: 0.05, isPlaying: false });
+ 
+         now += 5000;
+         visibility = 'visible';
+         event();
+         staleTick(now);
+         expect(jobs.size).toBe(0);
+-        expect(state()).toMatchObject({ currentTime: 0.25, isPlaying: false });
++        expect(state()).toMatchObject({ currentTime: 0.05, isPlaying: false });
+ 
+         state().play();
+         now += 500;
+         tick();
+-        expect(state()).toMatchObject({ currentTime: 0.75, isPlaying: true });
++        // 恢复后按正常帧间隔推进（首帧被钳到 50 ms），隐藏期间 5 s 的间隔不补算。
++        expect(state().currentTime).toBeCloseTo(0.55, 10);
++        expect(state().isPlaying).toBe(true);
+     });
+ 
+     it('共享物理读数拒绝旧时刻与旧求解结果，坐标采用支点为原点', () => {
+diff --git a/visualization/tests/workbench/projectile-playback-store.test.ts b/visualization/tests/workbench/projectile-playback-store.test.ts
+index d02e5d0..c4e3e4a 100644
+--- a/visualization/tests/workbench/projectile-playback-store.test.ts
++++ b/visualization/tests/workbench/projectile-playback-store.test.ts
+@@ -62,16 +62,17 @@ describe('抛体共用时间轴', () => {
+         const firstTick = [...jobs.values()][0]!;
+         jobs.clear();
+         firstTick(now);
+-        expect(state().currentTime).toBeCloseTo(0.25, 10);
++        // 250 ms 的间隔被单帧上限 50 ms 截断（MAX_PLAYBACK_FRAME_STEP_MS）。
++        expect(state().currentTime).toBeCloseTo(0.05, 10);
+         const staleTick = [...jobs.values()][0]!;
+-        const oldFrame = readProjectileFrame(original, 0.25)!;
++        const oldFrame = readProjectileFrame(original, state().currentTime)!;
+         const changed = solveProblem(projectileScene.buildProblem({ ...params, v0: 20 }));
+         state().setSimulationResult(changed);
+         expect(jobs.size).toBe(1);
+         now = 350;
+         staleTick(now);
+         expect(state().currentTime).toBe(0);
+-        expect(readProjectileFrame(original, 0.25)).toBeNull();
++        expect(readProjectileFrame(original, 0.05)).toBeNull();
+         expect(readProjectileFrame(changed, 0)!.runId).toBeGreaterThan(oldFrame.runId);
+         state().setAppMode('composition-lab');
+         expect(jobs.size).toBe(0);
