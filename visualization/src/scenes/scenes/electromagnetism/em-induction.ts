@@ -25,7 +25,6 @@ export const em_inductionScene: SceneConfig = {
             min: 0.0001,
             max: 1,
             step: 0.0001,
-            scale: 'log',
             default: 0.01,
             description: '线圈面积'
         },

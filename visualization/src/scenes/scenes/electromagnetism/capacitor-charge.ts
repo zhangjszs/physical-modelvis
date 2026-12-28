@@ -14,7 +14,6 @@ export const capacitor_chargeScene: SceneConfig = {
             min: 100,
             max: 1e6,
             step: 100,
-            scale: 'log',
             default: 1000,
             description: '回路电阻'
         },

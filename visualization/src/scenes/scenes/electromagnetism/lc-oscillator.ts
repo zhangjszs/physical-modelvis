@@ -14,7 +14,6 @@ export const lc_oscillatorScene: SceneConfig = {
             min: 1,
             max: 1e6,
             step: 1,
-            scale: 'log',
             default: 100,
             description: '电容值 (pF)'
         },
@@ -26,7 +25,6 @@ export const lc_oscillatorScene: SceneConfig = {
             min: 0.001,
             max: 100000,
             step: 0.001,
-            scale: 'log',
             default: 10,
             description: '电感值 (μH)'
         },
@@ -38,7 +36,6 @@ export const lc_oscillatorScene: SceneConfig = {
             min: 0.001,
             max: 100,
             step: 0.001,
-            scale: 'log',
             default: 1,
             description: '电容初始充电量'
         }

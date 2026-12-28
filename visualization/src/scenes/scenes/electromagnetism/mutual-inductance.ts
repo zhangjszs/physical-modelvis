@@ -14,7 +14,6 @@ export const mutual_inductanceScene: SceneConfig = {
             min: 0.1,
             max: 1000,
             step: 0.01,
-            scale: 'log',
             default: 0.1,
             description: '原线圈自感 L1'
         },
@@ -26,7 +25,6 @@ export const mutual_inductanceScene: SceneConfig = {
             min: 0.01,
             max: 1000,
             step: 0.01,
-            scale: 'log',
             default: 0.05,
             description: '副线圈自感 L2'
         },
@@ -49,7 +47,6 @@ export const mutual_inductanceScene: SceneConfig = {
             min: 1,
             max: 1e5,
             step: 1,
-            scale: 'log',
             default: 50,
             description: '原边交流频率'
         },

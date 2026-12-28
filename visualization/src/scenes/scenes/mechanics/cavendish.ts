@@ -14,7 +14,6 @@ export const cavendishScene: SceneConfig = {
             min: 0.1,
             max: 1000,
             step: 0.1,
-            scale: 'log',
             default: 10,
             description: '大铅球质量'
         },
@@ -47,16 +46,16 @@ export const cavendishScene: SceneConfig = {
             value: 1e-4,
             // 下限定在 1e-6: k 更小时 θ = G·m₁m₂L/(k·r²) 会达到数百 rad,
             // 远超扭秤的小角近似 (也远超光杠杆的 π/4 几何上限), 属于无物理意义的输入。
+            // 上限 1e-3: 再大时 θ < 1e-5 rad, 光点位移已不可见。
             min: 1e-6,
-            max: 1e-2,
-            // 有效区间跨 8 个数量级: 用对数滑块 (scale: 'log')。线性 step 在本量程
-            // 无意义, 因此保持连续可调 (step: 0, 已在 parameter-ranges 门禁登记),
-            // 由 NumberField 的对数映射负责拖动; 旧版 step=0 直接让原生 range
-            // 退化为整数步进并把 1e-4 夹到 min (1e-10), 拖动完全无效。
-            step: 0,
-            scale: 'log',
+            max: 1e-3,
+            // 旧版 step=0 让原生 range 退化为整数步进, 把 1e-4 夹到 min (1e-10),
+            // 滑块拖不动。这里给 step 一个能落在默认值网格上的真实步长 (1e-7),
+            // DOM 的 min/max/value 与 Scene Schema 完全一致 (不经对数坐标改写),
+            // 拖动 1 格 = 1e-7, 默认值位于行程 10% 处, 可正常调节。
+            step: 1e-7,
             default: 1e-4,
-            description: '悬丝的扭转常数 (torsion wire stiffness), 对数刻度'
+            description: '悬丝的扭转常数 (torsion wire stiffness)'
         },
         {
             name: 'mirrorDist',

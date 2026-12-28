@@ -25,7 +25,6 @@ export const energy_transformationScene: SceneConfig = {
             min: 1,
             max: 100000,
             step: 1,
-            scale: 'log',
             default: 100,
             description: '输入能量的大小 (J)'
         },

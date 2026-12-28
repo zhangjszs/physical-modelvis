@@ -14,7 +14,6 @@ export const parallel_plate_capacitorScene: SceneConfig = {
             min: 1e-4,
             max: 1,
             step: 1e-4,
-            scale: 'log',
             default: 0.01,
             description: '极板面积'
         },

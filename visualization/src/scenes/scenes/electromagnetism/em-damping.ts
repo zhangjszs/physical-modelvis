@@ -47,7 +47,6 @@ export const em_dampingScene: SceneConfig = {
             min: 1e-9,
             max: 100,
             step: 0.01,
-            scale: 'log',
             default: 0.01,
             description: '导体盘转动惯量'
         },

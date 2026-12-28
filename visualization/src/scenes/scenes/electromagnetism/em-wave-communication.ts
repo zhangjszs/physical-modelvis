@@ -14,7 +14,6 @@ export const em_wave_communicationScene: SceneConfig = {
             min: 0.1,
             max: 10000,
             step: 0.1,
-            scale: 'log',
             default: 1,
             description: '载波频率 fc (MHz)'
         },
@@ -48,7 +47,6 @@ export const em_wave_communicationScene: SceneConfig = {
             min: 0.1,
             max: 1000,
             step: 0.1,
-            scale: 'log',
             default: 1,
             description: '载波峰值电压 Vc'
         },
@@ -60,7 +58,6 @@ export const em_wave_communicationScene: SceneConfig = {
             min: 1,
             max: 1e5,
             step: 1,
-            scale: 'log',
             default: 10,
             description: '发射-接收距离 (km)'
         },
@@ -72,7 +69,6 @@ export const em_wave_communicationScene: SceneConfig = {
             min: 0.1,
             max: 1000,
             step: 0.1,
-            scale: 'log',
             default: 10,
             description: '仿真总时长 (用于显示多个周期)'
         }

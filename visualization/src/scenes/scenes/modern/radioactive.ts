@@ -25,7 +25,6 @@ export const radioactiveScene: SceneConfig = {
             min: 0.1,
             max: 3600,
             step: 0.1,
-            scale: 'log',
             default: 10,
             description: '半衰期 (秒)'
         },
@@ -37,7 +36,6 @@ export const radioactiveScene: SceneConfig = {
             min: 1,
             max: 10000,
             step: 1,
-            scale: 'log',
             default: 50,
             description: '模拟时间 (建议 ≥ 3×T₁/₂)'
         },

@@ -91,7 +91,6 @@ export const magnetic_forceScene: SceneConfig = {
             min: 0.01,
             max: 100,
             step: 0.01,
-            scale: 'log',
             default: 9.1,
             description: '粒子质量 (电子 = 9.1×10⁻³¹ kg)'
         }

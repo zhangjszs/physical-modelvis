@@ -25,7 +25,6 @@ export const multimeter_toolScene: SceneConfig = {
             min: 0.001,
             max: 1e6,
             step: 0.001,
-            scale: 'log',
             default: 10,
             description: '量程设置值 (V/Ω/A 取决于档位)'
         },
