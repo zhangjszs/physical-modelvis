@@ -1,5 +1,7 @@
 # WP02–WP03 第二增量代码补丁 (5ce9f71..HEAD, 不含 .wp02wp03-ext 证据)
 
+8031c1a docs(wp02-wp03): 修正能力矩阵轴口径与提交清单
+ee2a1ac chore(wp02-wp03): 刷新代码补丁
 a3d7a86 docs(wp02-wp03): 独立物理正确性测试报告与 issues.json 交付名
 270e380 chore(wp02-wp03): 刷新代码补丁 (含格式提交)
 046cdb5 style: 统一 prettier 格式 (导入换行/断言排版)
