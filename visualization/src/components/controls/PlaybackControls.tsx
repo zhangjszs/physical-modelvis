@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useSimulationStore } from '../../store/simulationStore';
 import { planStepSeconds } from '../../scientific/playbackPlan';
-import { formatPlaybackClock } from '../../utils/frameUtils';
+import { formatPlaybackClock, playbackTimeDecimals } from '../../utils/frameUtils';
 
 const SPEED_OPTIONS = [0.25, 0.5, 1, 2, 5];
 
@@ -64,10 +64,6 @@ export function PlaybackControls() {
     const canTimeline = simulationResult !== null && !!caps?.supportsTimeline;
     const canReset = simulationResult !== null && !!caps?.supportsReset;
     const stepS = planStepSeconds(playbackPlan);
-    // title 保持固定文案, 步长放进 aria-label/说明行: 外部审计与自动化脚本按
-    // title="前进一步" 定位按钮, 改文案会让检查被静默跳过 (口径不可比)。
-    const stepAria = canStep ? `前进一步 (步长 ${stepS.toFixed(3)} s)` : '前进一步 (该场景无时间过程)';
-    const backAria = canStep ? `后退一步 (步长 ${stepS.toFixed(3)} s)` : '后退一步 (该场景无时间过程)';
     /**
      * 时间读数精度随步长自适应。
      *
@@ -75,7 +71,14 @@ export function PlaybackControls() {
      * 单步后仍显示「0.00 s」, 看起来"前进一步无效"; 时间轴滑块 step=0.001
      * 还会把 1e-4 吸附回 0。两者都导致审计误判为「时间轴 0 → 0」。
      */
-    const timeDecimals = stepS > 0 ? Math.min(5, Math.max(2, Math.ceil(-Math.log10(stepS)))) : 2;
+    const timeDecimals = Math.max(
+        playbackTimeDecimals(totalDuration),
+        stepS > 0 ? Math.min(6, Math.max(0, Math.ceil(-Math.log10(stepS)))) : 0
+    );
+    // title 保持固定文案, 步长放进 aria-label/说明行: 外部审计与自动化脚本按
+    // title="前进一步" 定位按钮, 改文案会让检查被静默跳过 (口径不可比)。
+    const stepAria = canStep ? `前进一步 (步长 ${stepS.toFixed(timeDecimals)} s)` : '前进一步 (该场景无时间过程)';
+    const backAria = canStep ? `后退一步 (步长 ${stepS.toFixed(timeDecimals)} s)` : '后退一步 (该场景无时间过程)';
     const timelineStep = stepS > 0 ? Math.min(0.001, stepS) : 0.001;
     const clockText = formatPlaybackClock(currentTime, totalDuration);
 

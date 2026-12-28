@@ -7,15 +7,19 @@ import { collisionScene } from '../../src/scenes/scenes/mechanics/collision';
 import { oil_filmScene } from '../../src/scenes/scenes/thermodynamics/oil-film';
 import { orbitalScene } from '../../src/scenes/scenes/mechanics/orbital';
 import { thermistorScene } from '../../src/scenes/scenes/electromagnetism/thermistor';
+import { magnetic_fieldScene } from '../../src/scenes/scenes/electromagnetism/magnetic-field';
+import { em_combinedScene } from '../../src/scenes/scenes/electromagnetism/em-combined';
+import { mutual_inductanceScene } from '../../src/scenes/scenes/electromagnetism/mutual-inductance';
 import { attachPlaybackPlan, getPlaybackPlan, resolvePlaybackPlan } from '../../src/scientific/playbackPlan';
 import { resolveScenePlaybackMode } from '../../src/scientific/playbackRegistry';
 import { planStepSeconds } from '../../src/scientific/playbackPlan';
 import {
     createDeltaClampedClock,
     createPlaybackTimeline,
-    MAX_PLAYBACK_FRAME_STEP_MS
+    MAX_PLAYBACK_FRAME_STEP_MS,
+    MAX_PLAYBACK_HARD_STEP_MS
 } from '../../src/scientific/playbackTimeline';
-import { formatPlaybackClock } from '../../src/utils/frameUtils';
+import { formatPlaybackClock, playbackTimeDecimals } from '../../src/utils/frameUtils';
 import { ownsManagedPlayback, useSimulationStore } from '../../src/store/simulationStore';
 
 const state = useSimulationStore.getState;
@@ -248,6 +252,48 @@ describe('时钟与读数格式', () => {
         // 越界读数夹在时间轴内，不显示超出总长的时刻。
         expect(formatPlaybackClock(9, 5)).toBe('t = 5.00 / 5.00 s');
     });
+
+    it('亚毫秒时间轴按总时长加深精度，单步不会显示成 0', () => {
+        // 旧格式固定两位小数: 0.3 s / 1001 点的单步 3e-4 s 读作「0.00」,
+        // 电磁复合场 (0.1 s) 与互感 (0.2 s) 同样被判成「单步 0」。
+        expect(formatPlaybackClock(3e-4, 0.3)).toBe('t = 0.0003 / 0.3000 s');
+        expect(formatPlaybackClock(1e-4, 0.1)).toBe('t = 0.0001 / 0.1000 s');
+        expect(formatPlaybackClock(2e-4, 0.2)).toBe('t = 0.0002 / 0.2000 s');
+        // 正常尺度仍保持两位，不引入无意义的长尾。
+        expect(formatPlaybackClock(2.5, 5)).toBe('t = 2.50 / 5.00 s');
+    });
+});
+
+describe('亚毫秒采样场景的单步真实推进', () => {
+    const cases = [
+        { name: 'magnetic-field', scene: magnetic_fieldScene },
+        { name: 'em-combined', scene: em_combinedScene },
+        { name: 'mutual-inductance', scene: mutual_inductanceScene }
+    ];
+
+    for (const { name, scene } of cases) {
+        it(`${name}: 单步落在播放计划的下一个采样时刻，读数不为 0`, () => {
+            const params = defaults(scene);
+            state().setScene(name);
+            state().applyPreset(params);
+            const result = solveProblem(scene.buildProblem(params));
+            state().setSimulationResult(result);
+            const plan = state().playbackPlan!;
+            expect(plan.capabilities.supportsStep).toBe(true);
+            const stepS = planStepSeconds(plan);
+            expect(stepS).toBeGreaterThan(0);
+            expect(stepS).toBeLessThan(1e-3);
+
+            state().setCurrentTime(0);
+            state().stepForward();
+            const after = state().currentTime;
+            expect(after).toBeGreaterThan(0);
+            expect(after).toBeCloseTo(plan.sampleTimesS[1]!, 12);
+            const clock = formatPlaybackClock(after, plan.durationS);
+            expect(clock).toContain(after.toFixed(playbackTimeDecimals(plan.durationS)));
+            expect(clock).not.toContain('t = 0.000 / ');
+        });
+    }
 });
 
 describe('store 接入播放计划', () => {

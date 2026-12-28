@@ -147,6 +147,19 @@ export function configuredDemoDuration({ currentScene, parameters }: DemoState) 
 }
 
 /**
+ * 时间读数的小数位数 — 随总时长自适应。
+ *
+ * 磁场 (0.3 s) / 电磁复合场 (0.1 s) / 互感 (0.2 s) 的单步是 1e-4~3e-4 s,
+ * 固定两位小数会把一步显示成 `0.00`, 被误判为「单步无效」。亚秒场景至少
+ * 保留到能看见引擎采样步的位数 (总时长量级 + 3 位)。
+ */
+export function playbackTimeDecimals(totalS: number | null | undefined): number {
+    if (totalS == null || !Number.isFinite(totalS) || totalS <= 0) return 2;
+    if (totalS >= 1) return 2;
+    return Math.min(6, Math.ceil(-Math.log10(totalS)) + 3);
+}
+
+/**
  * 统一的播放时间读数：`t = 2.50 / 5.00 s`。
  *
  * 画布板书与播放控件共用同一格式与同一个总时长来源(播放计划), 避免同屏出现
@@ -155,5 +168,6 @@ export function configuredDemoDuration({ currentScene, parameters }: DemoState) 
 export function formatPlaybackClock(currentS: number, totalS: number | null | undefined): string {
     if (totalS == null || !Number.isFinite(totalS) || totalS <= 0) return 't = —';
     const current = Number.isFinite(currentS) ? Math.min(Math.max(0, currentS), totalS) : 0;
-    return `t = ${current.toFixed(2)} / ${totalS.toFixed(2)} s`;
+    const digits = playbackTimeDecimals(totalS);
+    return `t = ${current.toFixed(digits)} / ${totalS.toFixed(digits)} s`;
 }
