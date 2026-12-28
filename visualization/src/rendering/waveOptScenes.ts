@@ -150,8 +150,8 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
 export function drawWaterDiffractionScene(o: WaveOptSceneOptions) {
     const { ctx, width: w, height: h, isDark, params, currentTime: t, simulationResult } = o;
     clearScene(ctx, w, h, isDark);
-    const lambda = params.wavelength ?? 4;
-    const slitWidth = params.slitWidth ?? 5;
+    const lambda = Math.max(0.5, params.wavelength ?? 4);
+    const slitWidth = Math.max(0.5, params.slitWidth ?? 5);
     const borderTop = 48,
         borderBottom = h - 47;
     const sourceY = (borderTop + borderBottom) / 2;
@@ -1076,19 +1076,19 @@ export function drawHologramScene(o: WaveOptSceneOptions) {
     ctx.stroke();
     ctx.restore();
     // 以干板法线为零度，正角从上方入射，保持像素坐标等比例。
-    for (const [angle, color] of [
-        [thr, RED],
-        [tho, GREEN]
-    ] as const) {
-        const dx = Math.min(hitX - 14, (plateH * 0.46) / Math.max(1e-6, Math.abs(Math.tan(angle))));
-        drawArrow(ctx, hitX - dx, hitY - dx * Math.tan(angle), hitX, hitY, color);
-    }
     ctx.font = 'bold 13px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = RED;
-    ctx.fillText('参考光', 12, plateTop + 4);
-    ctx.fillStyle = GREEN;
-    ctx.fillText('物光', 12, plateTop + plateH);
+    ctx.textAlign = 'right';
+    for (const [angle, color, label, offset] of [
+        [thr, RED, '参考光', -7],
+        [tho, GREEN, '物光', 14]
+    ] as const) {
+        const dx = Math.min(hitX - 64, (plateH * 0.42) / Math.max(1e-6, Math.abs(Math.tan(angle))));
+        const x = hitX - dx,
+            y = hitY - dx * Math.tan(angle);
+        drawArrow(ctx, x, y, hitX, hitY, color);
+        ctx.fillStyle = color;
+        ctx.fillText(label, x - 6, y + offset);
+    }
     // 干板
     ctx.fillStyle = isDark ? '#1e293b' : '#e2e8f0';
     ctx.strokeStyle = isDark ? '#64748b' : '#475569';

@@ -81,7 +81,7 @@ export const hologramScene: SceneConfig = {
             max: 5,
             step: 0.1,
             default: 1,
-            description: '静态场景 (仅显示记录/再现条纹)'
+            description: '2D 条纹相位演示时长，光路由入射角决定'
         }
     ],
     buildProblem: params => {

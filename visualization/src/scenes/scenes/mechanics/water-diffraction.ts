@@ -59,7 +59,7 @@ export const water_diffractionScene: SceneConfig = {
             max: 5,
             step: 0.1,
             default: 1,
-            description: '静态场景 (仅显示衍射强度图样)'
+            description: '2D 波前传播演示时长，波速仅作示意'
         }
     ],
     buildProblem: params => {
