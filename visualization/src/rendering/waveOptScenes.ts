@@ -74,7 +74,14 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
      * 2.27 ms 同量级错拍, 波形被采样成恒定相位, 画面退化为一条直线。
      */
     const PX_PER_METER = 40;
-    const tAt = (xPx: number): number => t - xPx / (waveSpeed * PX_PER_METER);
+    /**
+     * 空间比例自适应: 保证一个波长至少 24 px, 否则高频 (λ≈3 px) 会被逐像素采样
+     * 成锯齿/直线。比例变化不影响物理量, 只改变"演示缩放", 并在画布上标注实际比例。
+     */
+    const MIN_WAVELENGTH_PX = 24;
+    const zoomFactor = Math.min(40, Math.max(1, MIN_WAVELENGTH_PX / Math.max(1e-9, lambda * PX_PER_METER)));
+    const pxPerMeter = PX_PER_METER * zoomFactor;
+    const tAt = (xPx: number): number => t - xPx / (waveSpeed * pxPerMeter);
 
     // 引擎波形 (时域, ms 轴): y(x) = engine_wave[(t - x/v) mod duration] — 行波快照等效时移
     // 波形数组已含 duration 跨度, 用二分+线性插值采样
@@ -121,7 +128,7 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
         if (enginePts) {
             y = centerY + amp * sampleWave(tAt(x));
         } else {
-            y = centerY + amp * Math.sin(k * (x / PX_PER_METER) - omega * t);
+            y = centerY + amp * Math.sin(k * (x / pxPerMeter) - omega * t);
         }
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
@@ -129,7 +136,7 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
     ctx.stroke();
 
     // 波长标注 (一个完整周期)
-    const pixelLambda = lambda * PX_PER_METER;
+    const pixelLambda = lambda * pxPerMeter;
     if (pixelLambda > 20 && pixelLambda < w) {
         ctx.strokeStyle = isDark ? '#fbbf24' : '#d97706';
         ctx.setLineDash([4, 4]);
@@ -146,12 +153,33 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
         ctx.textAlign = 'left';
     }
 
-    // HUD
+    // HUD: 频率/波速/波长 + 采样信息 (采样间隔与每周期点数决定波形是否可信)
+    const engMax = simulationResult?.diagnostics?.maxValues as Record<string, number> | undefined;
+    const sampleIntervalMs = engMax?.['sampleIntervalMs'];
+    const samplesPerPeriod = engMax?.['samplesPerPeriod'];
     drawSubtitle(ctx, `频率 f = ${freq.toFixed(0)} Hz`, 20, h - 80, isDark);
     drawSubtitle(ctx, `波速 v = ${waveSpeed} m/s`, 20, h - 60, isDark);
     drawSubtitle(ctx, `波长 λ = v/f = ${lambda.toFixed(3)} m`, 20, h - 40, isDark);
     // 横轴为空间距离, 且为演示比例 (非等比实景), 需明示
-    drawSubtitle(ctx, `横轴: 距离 x (演示比例 1 m = ${PX_PER_METER} px)`, 20, h - 100, isDark);
+    drawSubtitle(ctx, `横轴: 距离 x (演示比例 1 m = ${pxPerMeter.toFixed(0)} px)`, 20, h - 100, isDark);
+    if (sampleIntervalMs !== undefined && samplesPerPeriod !== undefined) {
+        const undersampled = samplesPerPeriod < 8;
+        ctx.fillStyle = undersampled ? '#ef4444' : isDark ? '#94a3b8' : '#64748b';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(
+            `引擎采样: Δt = ${sampleIntervalMs.toFixed(3)} ms · 每周期 ${samplesPerPeriod.toFixed(1)} 点${undersampled ? ' (采样不足, 波形混叠)' : ''}`,
+            20,
+            h - 120
+        );
+    }
+    if (Math.abs(amp * (params['amplitude'] ?? 1)) < 0.5) {
+        // 零振幅不是"画不出来": 静止介质就是一条基线, 必须说明而不是让人误以为渲染失败
+        ctx.fillStyle = isDark ? '#fbbf24' : '#b45309';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('振幅 A = 0 · 无声波 (介质无位移)', 20, h - 140);
+    }
 }
 
 // ========== 2. 水波+单缝衍射 ==========
