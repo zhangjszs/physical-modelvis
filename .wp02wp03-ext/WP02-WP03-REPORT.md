@@ -411,7 +411,23 @@ git apply .wp02wp03-ext/wp02wp03-cumulative-fa8d487.patch
 npm ci && npm run build:core && npm run precheck                    # 期望 exit 0
 ```
 
-说明：补丁包含代码、测试、README 与 `docs/plan.md` 的统计行，因此应用后 `count:check` 的文档数字与实跑一致（3624）；不包含本证据目录（截图与报告体积大，单独同步到 `/home/trae/shared/stage1-ext/`）。
+说明：补丁包含代码、测试、README 与 `docs/plan.md` 的统计行，因此应用后 `count:check` 的文档数字与实跑一致（3624）；不包含证据目录（`.wp02wp03-ext/`、`.wp02-evidence/`、`.wp03-evidence/`，体积大，单独同步到 `/home/trae/shared/stage1-ext/`）。
+
+干净基线自测（本轮实测，`/tmp/base-fa8d487` = `git worktree add --detach fa8d487`）：
+
+```
+$ cd /tmp/base-fa8d487 && git apply --check .../wp02wp03-cumulative-fa8d487.patch
+APPLY_CHECK_OK                      # 退出码 0
+$ git apply ... && git write-tree
+TREE=1d17e67418e0d96f12558c06c9b0fa1e13fe5ff7
+$ git diff $TREE HEAD -- . ':(exclude)证据目录'      # 主仓库 HEAD 对比
+DIFF_LINES=0                        # 应用结果与 HEAD 逐字节一致
+$ npm ci && npm run precheck
+CI_EXIT=0
+BASE_PRECHECK_EXIT=0                # 基线+补丁 完整 precheck 通过
+   11 层: 11 PASS, 0 FAIL
+✅ 文档测试数与实跑一致 (13 个数字, 3 处标记)
+```
 
 ### 15.4 验证输出（实测贴出）
 
