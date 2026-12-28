@@ -1,0 +1,127 @@
+{
+  "at": "2026-12-28T15:46:01.938Z",
+  "results": [
+    {
+      "name": "force-composition-2d",
+      "labels": [
+        "0.000s",
+        "1.000s"
+      ],
+      "notes": [
+        "教学演示轴 · 单步 0.003 s"
+      ]
+    },
+    {
+      "name": "thermistor-3d-step",
+      "before": [
+        "0.00s",
+        "6.00s"
+      ],
+      "after": [
+        "0.10s",
+        "6.00s"
+      ],
+      "notes": [
+        "教学演示时间 · 非物理时刻",
+        "教学演示轴 · 单步 0.050 s"
+      ]
+    },
+    {
+      "name": "em-combined-3d-step",
+      "before": [
+        "0.0000s",
+        "0.1000s"
+      ],
+      "after": [
+        "0.0001s",
+        "0.1000s"
+      ],
+      "slider": "0.000100000000000002",
+      "notes": [
+        "物理时间轴 · 引擎求解时长"
+      ]
+    },
+    {
+      "name": "radioactive-3d-step",
+      "before": [
+        "0.00s",
+        "39.00s"
+      ],
+      "after": [
+        "1.00s",
+        "39.00s"
+      ],
+      "notes": [
+        "物理时间轴 · 引擎求解时长"
+      ]
+    },
+    {
+      "name": "bohr-static",
+      "notes": [
+        "静态示意 · 调参更新",
+        "无时间过程 · 调参更新画面"
+      ],
+      "sliderCount": 0,
+      "playDisabled": true,
+      "stepDisabled": true
+    },
+    {
+      "name": "cavendish-slider",
+      "before": {
+        "range": "0.0001",
+        "num": "0.0001"
+      },
+      "after": {
+        "range": "0.0005",
+        "num": "0.0005"
+      }
+    },
+    {
+      "name": "chart-light-control-switch",
+      "labels": [
+        "0.00s",
+        "6.00s"
+      ]
+    },
+    {
+      "name": "chart-photoresistor",
+      "labels": [
+        "0.00s",
+        "5.00s"
+      ]
+    },
+    {
+      "name": "chart-thermistor-2d",
+      "labels": [
+        "0.00s",
+        "6.00s"
+      ]
+    },
+    {
+      "name": "sound-440",
+      "labels": [
+        "0.000s",
+        "0.050s"
+      ]
+    },
+    {
+      "name": "sound-5000",
+      "labels": [
+        "0.000s",
+        "0.050s"
+      ]
+    },
+    {
+      "name": "mobile-g1-force-390.png",
+      "ok": true
+    },
+    {
+      "name": "mobile-g2-light-control-390.png",
+      "ok": true
+    },
+    {
+      "name": "mobile-g3-sound-320.png",
+      "ok": true
+    }
+  ]
+}

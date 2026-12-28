@@ -1,0 +1,22 @@
+import path from 'node:path';
+import { chromium } from 'playwright';
+const OUT = '/workspace/physical-modelvis-h8jlev41/.wp02wp03-ext/screens';
+const b = await chromium.launch({ headless: true, executablePath: '/opt/google/chrome/chrome' });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('http://localhost:4173/', { waitUntil: 'domcontentloaded' });
+await p.locator('.directory-scene span:first-child').first().waitFor({ state: 'attached' });
+await p.locator('.directory-scene').evaluateAll(els => {
+  els.find(e => e.querySelector('span')?.textContent.trim() === '卡文迪什扭秤测 G')?.click();
+});
+await p.waitForTimeout(900);
+const panel = p.locator('.param-item').filter({ hasText: '悬丝扭转常数' });
+const range = panel.locator('input[type=range]');
+const num = panel.locator('input[type=number]');
+const before = { min: await range.getAttribute('min'), max: await range.getAttribute('max'), step: await range.getAttribute('step'), value: await range.inputValue(), num: await num.inputValue() };
+await p.screenshot({ path: path.join(OUT, 'd1-cavendish-param.png') });
+await range.fill('0.0005');
+await p.waitForTimeout(600);
+const after = { value: await range.inputValue(), num: await num.inputValue() };
+await p.screenshot({ path: path.join(OUT, 'd2-cavendish-param-dragged.png') });
+console.log(JSON.stringify({ before, after }));
+await b.close();
