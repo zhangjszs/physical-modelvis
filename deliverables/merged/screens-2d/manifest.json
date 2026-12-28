@@ -1,0 +1,860 @@
+[
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "projectile-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 413
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "projectile-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 413
+    }
+  },
+  {
+    "scene": "free-fall",
+    "title": "自由落体",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "free-fall-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 413
+    }
+  },
+  {
+    "scene": "free-fall",
+    "title": "自由落体",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "free-fall-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 413
+    }
+  },
+  {
+    "scene": "simple-pendulum",
+    "title": "单摆 (简谐运动)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "simple-pendulum-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 413
+    }
+  },
+  {
+    "scene": "simple-pendulum",
+    "title": "单摆 (简谐运动)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "simple-pendulum-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 413
+    }
+  },
+  {
+    "scene": "spring",
+    "title": "弹簧振子",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "spring-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 413
+    }
+  },
+  {
+    "scene": "spring",
+    "title": "弹簧振子",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "spring-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 413
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "collision-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 413
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "collision-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "circular-motion",
+    "title": "匀速圆周运动 (向心力)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "circular-motion-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "circular-motion",
+    "title": "匀速圆周运动 (向心力)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "circular-motion-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "magnetic-field",
+    "title": "匀强磁场",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "magnetic-field-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "magnetic-field",
+    "title": "匀强磁场",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "magnetic-field-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "interference-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "interference-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "single-slit",
+    "title": "单缝衍射 (光强分布)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "single-slit-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "single-slit",
+    "title": "单缝衍射 (光强分布)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "single-slit-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "water-diffraction",
+    "title": "水波衍射 (遇障碍物)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "water-diffraction-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "water-diffraction",
+    "title": "水波衍射 (遇障碍物)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "water-diffraction-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "hologram",
+    "title": "全息照相 (干涉记录)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "hologram-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "hologram",
+    "title": "全息照相 (干涉记录)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "hologram-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "em-induction",
+    "title": "电磁感应 (法拉第定律)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "em-induction-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "em-induction",
+    "title": "电磁感应 (法拉第定律)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "em-induction-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "bohr",
+    "title": "玻尔氢原子模型 (能级与发射光谱)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "bohr-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "bohr",
+    "title": "玻尔氢原子模型 (能级与发射光谱)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "bohr-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 281.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "electron-diffraction",
+    "title": "电子衍射",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "electron-diffraction-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "electron-diffraction",
+    "title": "电子衍射",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "electron-diffraction-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "alpha-scattering",
+    "title": "α 粒子散射实验",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "alpha-scattering-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "alpha-scattering",
+    "title": "α 粒子散射实验",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "alpha-scattering-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "320x640",
+    "theme": "dark",
+    "file": "projectile-320x640-dark.png",
+    "box": {
+      "x": 11,
+      "y": 371.5,
+      "width": 298,
+      "height": 460
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "projectile-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "768x1024",
+    "theme": "dark",
+    "file": "projectile-768x1024-dark.png",
+    "box": {
+      "x": 11,
+      "y": 174,
+      "width": 746,
+      "height": 460
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "1366x768",
+    "theme": "dark",
+    "file": "projectile-1366x768-dark.png",
+    "box": {
+      "x": 297,
+      "y": 183,
+      "width": 246,
+      "height": 460
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "projectile-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "1920x1080",
+    "theme": "dark",
+    "file": "projectile-1920x1080-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 1306,
+      "height": 480
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "320x640",
+    "theme": "light",
+    "file": "projectile-320x640-light.png",
+    "box": {
+      "x": 11,
+      "y": 371.5,
+      "width": 298,
+      "height": 480
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "390x844",
+    "theme": "light",
+    "file": "projectile-390x844-light.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 480
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "768x1024",
+    "theme": "light",
+    "file": "projectile-768x1024-light.png",
+    "box": {
+      "x": 11,
+      "y": 174,
+      "width": 746,
+      "height": 480
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "1366x768",
+    "theme": "light",
+    "file": "projectile-1366x768-light.png",
+    "box": {
+      "x": 297,
+      "y": 183,
+      "width": 246,
+      "height": 480
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "1440x900",
+    "theme": "light",
+    "file": "projectile-1440x900-light.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 480
+    }
+  },
+  {
+    "scene": "projectile",
+    "title": "抛体运动 (平抛+斜抛)",
+    "viewport": "1920x1080",
+    "theme": "light",
+    "file": "projectile-1920x1080-light.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 1306,
+      "height": 480
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "320x640",
+    "theme": "dark",
+    "file": "collision-320x640-dark.png",
+    "box": {
+      "x": 11,
+      "y": 303.5,
+      "width": 298,
+      "height": 460
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "collision-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 218.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "768x1024",
+    "theme": "dark",
+    "file": "collision-768x1024-dark.png",
+    "box": {
+      "x": 11,
+      "y": 174,
+      "width": 746,
+      "height": 460
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "1366x768",
+    "theme": "dark",
+    "file": "collision-1366x768-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 752,
+      "height": 460
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "collision-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "1920x1080",
+    "theme": "dark",
+    "file": "collision-1920x1080-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 1306,
+      "height": 480
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "320x640",
+    "theme": "light",
+    "file": "collision-320x640-light.png",
+    "box": {
+      "x": 11,
+      "y": 303.5,
+      "width": 298,
+      "height": 460
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "390x844",
+    "theme": "light",
+    "file": "collision-390x844-light.png",
+    "box": {
+      "x": 11,
+      "y": 218.5,
+      "width": 368,
+      "height": 460
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "768x1024",
+    "theme": "light",
+    "file": "collision-768x1024-light.png",
+    "box": {
+      "x": 11,
+      "y": 174,
+      "width": 746,
+      "height": 460
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "1366x768",
+    "theme": "light",
+    "file": "collision-1366x768-light.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 752,
+      "height": 460
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "1440x900",
+    "theme": "light",
+    "file": "collision-1440x900-light.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 460
+    }
+  },
+  {
+    "scene": "collision",
+    "title": "碰撞",
+    "viewport": "1920x1080",
+    "theme": "light",
+    "file": "collision-1920x1080-light.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 1306,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "320x640",
+    "theme": "dark",
+    "file": "interference-320x640-dark.png",
+    "box": {
+      "x": 11,
+      "y": 327.5,
+      "width": 298,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "390x844",
+    "theme": "dark",
+    "file": "interference-390x844-dark.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "768x1024",
+    "theme": "dark",
+    "file": "interference-768x1024-dark.png",
+    "box": {
+      "x": 11,
+      "y": 174,
+      "width": 746,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "1366x768",
+    "theme": "dark",
+    "file": "interference-1366x768-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 246,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "file": "interference-1440x900-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "1920x1080",
+    "theme": "dark",
+    "file": "interference-1920x1080-dark.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 1306,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "320x640",
+    "theme": "light",
+    "file": "interference-320x640-light.png",
+    "box": {
+      "x": 11,
+      "y": 327.5,
+      "width": 298,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "390x844",
+    "theme": "light",
+    "file": "interference-390x844-light.png",
+    "box": {
+      "x": 11,
+      "y": 257.5,
+      "width": 368,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "768x1024",
+    "theme": "light",
+    "file": "interference-768x1024-light.png",
+    "box": {
+      "x": 11,
+      "y": 174,
+      "width": 746,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "1366x768",
+    "theme": "light",
+    "file": "interference-1366x768-light.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 246,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "1440x900",
+    "theme": "light",
+    "file": "interference-1440x900-light.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 826,
+      "height": 480
+    }
+  },
+  {
+    "scene": "interference",
+    "title": "双缝干涉 (杨氏实验)",
+    "viewport": "1920x1080",
+    "theme": "light",
+    "file": "interference-1920x1080-light.png",
+    "box": {
+      "x": 297,
+      "y": 133,
+      "width": 1306,
+      "height": 480
+    }
+  }
+]
