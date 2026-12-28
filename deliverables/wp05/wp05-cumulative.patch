@@ -1,0 +1,4256 @@
+diff --git a/README.md b/README.md
+index 6e25fbe..df90d82 100644
+--- a/README.md
++++ b/README.md
+@@ -15,7 +15,7 @@
+ | **教材实验覆盖** | **176 个实验** | 覆盖人教版高中物理全套 6 册教材 / 27 章教学体系 |
+ | **可视化场景** | **123 个场景** | 覆盖力学、电磁学、热学、光学、近代物理五大板块 |
+ | **物理仿真模型** | **113 个模型** | 自研核心库，解析解为主，电磁复合场采用 Boris 数值积分 |
+-| **自动化测试** | **全量通过** | core 1315 / viz 2309 / 总计 3624 <!-- test-count --> |
++| **自动化测试** | **全量通过** | core 1315 / viz 2342 / 总计 3657 <!-- test-count --> |
+ | **首屏加载体积** | **≤ 70 kB gzip** | 生产入口 chunks 深度精简，路由与 3D 实验器材按需懒加载 |
+ 
+ ---
+@@ -206,8 +206,8 @@ npm run server:dev
+ 
+ ```
+ physics-core:   1315 tests passed (135 files)
+-visualization:  2309 tests passed (129 files)
+-Total:          3624 tests passed
++visualization:  2342 tests passed (133 files)
++Total:          3657 tests passed
+ ```
+ 
+ ### CI 与部署
+diff --git a/deliverables/wp05/WP05-REPORT.md b/deliverables/wp05/WP05-REPORT.md
+new file mode 100644
+index 0000000..be99c47
+--- /dev/null
++++ b/deliverables/wp05/WP05-REPORT.md
+@@ -0,0 +1,241 @@
++# WP05 交付报告 · 3D 实验器材与真实交互升级（P1）
++
++> 基线：`fa8d487` + `wp02wp03-cumulative-fa8d487.patch`
++> 范围：`visualization/src/components/simulation3d/**`、`visualization/src/components/tools/MeasurementToolbox.tsx`、
++> `visualization/src/components/workbench/{SceneStage,WorkbenchScene,useSceneSimulation}.tsx|ts`、`src/store`、`src/types`、`src/styles.css`
++> **未改动**：`visualization/src/rendering/**`、`SimulationCanvas`（2D 布局）、`physics-core` 求解器、rig 注册表与 `SceneRig` 既有字段
++> 实验总数保持 123 个；24 个核心精讲实验全部在真实 WebGL 下实测通过。
++
++---
++
++## 1. 结论摘要
++
++| 项目 | 结果 |
++| --- | --- |
++| `npm run precheck` | **退出码 0**（lint 0 error / tsc / 3657 tests / bundle / license / docs / self-check 11 层全 PASS） |
++| 新增测试 | 4 个文件 33 个用例（交互控制器、测量物理、WebGL 能力、拖拽契约） |
++| 3D 真实浏览器实测 | **37 / 37 通过**（`scripts/verify-wp05-3d.cjs`，真实 WebGL 2 / swiftshader） |
++| 24 核心精讲 3D smoke | 24 / 24 通过，逐场景三角面数互不相同（证明确实重新出画面） |
++| 20 轮上下文回收 | 同一 canvas 复用；几何 23↔37、纹理 9↔21、程序 9↔10 **稳态零增长** |
++| Context Lost → 恢复 | 遮罩出现 + `restoreContext()` 后恢复渲染（非静默黑屏） |
++| 频繁切场 40 次 | 0 次黑屏 / 0 次超时 |
++| 无 WebGL 环境 | 明确回退 2D 并给出原因（负向用例，**不计入 3D 通过**） |
++| 首屏挂载体积 | 基线 81.4 kB gzip → 本任务 **81.6 kB gzip（+0.2 kB）** |
++| 截图证据 | `docs/screenshots/wp05-before`（120 张）/ `docs/screenshots/wp05-after`（120 张），24 节 × 5 档 |
++
++---
++
++## 2. 渲染真实感（造型 / 材质 / 光照 / 景深）
++
++### 2.1 摄影棚环境反射（新增，全局生效）
++`primitives.ts` 新增 `createStudioEnvironment(renderer, tier)`：
++- 程序化竖向渐变 **equirect 贴图（32×16，2 kB，无外部资源、无网络请求）** → `PMREMGenerator` 预滤波；
++- 每个 `WebGLRenderer` 只生成一次（`WeakMap` 缓存），上下文恢复时由 `invalidateStudioEnvironment()` 失效重建；
++- `createEnvironment()` 设置 `scene.environment`（`environmentIntensity 0.45`），
++  于是**所有既有 `MeshStandardMaterial` 的金属件自动获得可反射的"房间"**（铁架台立柱、砝码、导轨、磁腔环）；
++- 低端档（≤4 核）不生成环境贴图，只在既有材质上保留基础高光 —— 观感降级、不丢可读性。
++
++### 2.2 三点布光与阴影
++- 半球光 2.0 → **1.35**（降低"平光"导致的塑料感），主光 2.8 → **3.0** 并改为暖白 `0xfff6e8`；
++- 新增**冷色轮廓光** `DirectionalLight(0xbfdbfe, 1.15)`（机位 (6, 3.2, -7)，不投影），勾出器材边缘；
++- 补光 `PointLight` 低端档 12 / 其余 22；
++- 主光 `shadow.normalBias = 0.02`（消除导轨、摆线这类细长件上的阴影痤疮）；
++- 阴影贴图档位沿用 `shadowQuality.ts`（低 512² / 中 1024² / 高 2048²），像素比上限由 `pixelRatioCap(tier)` 控制（低端 1，其余 2）。
++
++### 2.3 景深与"贴墙"问题
++- 背板从 `z = -3.05` 后移到 `z = -14`：原位置离器材太近，浅色墙把器材压成"贴墙贴纸"，且雾效完全失效；
++  后移后远景自然消隐，舞台画面不再有横向硬边（对照 `projectile-3d-t0` 前后截图顶部接缝）。
++- 接地阴影从**纯色矩形**改为**径向渐变 blob（`CanvasTexture`）**：斜视/俯视不再露出直角边，
++  小物体（摆球、滑块、砝码）有真实"落地"感；无 2D 上下文的环境自动回落纯色板。
++
++### 2.4 玻璃与金属
++- 新增共享材质工厂 `makeGlassMaterial()`：高端档走 `MeshPhysicalMaterial` 透射
++  （`transmission 0.86 / ior 1.5 / clearcoat`），低端档自动回落半透明标准材质；
++  匀强磁场的磁腔已切换到该材质（`depthWrite:false` 保留，腔内轨迹不被遮）。
++- 新增 `makeMetalMaterial()`：`metalness 0.92 / envMapIntensity 1.15`，镀铬立柱（15+ 实验共用的铁架台）已接入。
++- 折射演示的玻璃砖此前已是 `transmission 0.85`，本次未重复改造（避免无意义的 churn）。
++
++---
++
++## 3. 交互：全部经参数驱动真实求解
++
++### 3.1 机制（禁止"只改 mesh"的强制路径）
++```
++指针 → 射线拾取器材 → 投影到器材平面 → toValue() 换算成参数值 → clamp 到场景声明范围
++     → applyStageEdit(param) 写入 store → useSceneSimulation 防抖重解引擎
++     → rig.updateEquipment() 把器材摆到新参数对应位置（读数/轨迹/2D/图表同步）
++```
++- `stageInteraction.ts`：`StageInteractionController`，在**捕获阶段**拦截 `pointerdown` 并 `stopPropagation`，
++  命中器材时 `controls.enabled = false`（否则拖器材会同时转动相机）；未命中时**不干扰** OrbitControls。
++- `store.applyStageEdit()` 只写参数并递增 `stageEditEpoch`；重解由工作台统一触发，
++  与参数面板/预设走**同一条**求解链路（不存在第二套状态）。
++- 拖拽过程中 HUD 显示的是**已经写进引擎的值**，不是"预计值"。
++
++### 3.2 已接入的实验（5 个实验 / 6 个手柄）
++
++| 实验 | 手柄 | 参数 | 物理后果（引擎重算） |
++| --- | --- | --- | --- |
++| 抛体运动 | 拖发射筒（绕支点旋转） | `angle` 5–85° | 轨迹、落点、射程、速度分解、2D 板书 |
++| 抛体运动 | 拖升降柱（上下） | `h0` | 发射口高度、飞行时间、落点 |
++| 自由落体 | 拖电磁释放头 | `height` | 落地时间、末速度、高度尺 |
++| 斜面运动 | 拖斜面板下沿 | `theta` | 加速度、滑行时间、受力分解 |
++| 光的折射 | 沿分度盘拖激光臂 | `angle` | 折射角、临界角、全反射状态、光路 |
++| 电阻定律 | 拖测量夹（滑片） | `length` | `R = ρL/S`、读数、R–L 曲线 |
++
++参数范围来自**场景参数声明**（`SceneParameter.min/max/step`），越界由 `quantizeParamValue` clamp，
++拖动不可能写出非法物理量。`rig-drag-contract.test.ts` 断言：
++手柄绑定的参数必须在该场景声明过、几何位置回算能还原当前参数值、极端点不产生 NaN。
++
++### 3.3 视角
++保留既有「3D 漫游 / 立面(X-Y) / 俯视 / 自由」四档（含自动取景 `refitCamera`）。
++本次新增的是**自动取景与拖拽的互斥处理**：拖拽器材时相机控制被禁用，松手后恢复。
++
++### 3.4 测量尺与光电门（真实化改造，重点）
++旧实现的两个致命问题：
++1. 尺子用 `100px = 1m` 的假定换算，与 rig 的世界尺度无关 —— 换个视角读数就变；
++2. 光电门用**门在屏幕上的横坐标**与**播放进度百分比**比大小决定何时"挡光"
++   （`thresholdA = (gateA.pos.x - 50) / ...` vs `normTime`），与引擎、相机、器材全线脱钩。
++
++新实现（`stageMeasure.ts` + `MeasurementToolbox.tsx`）：
++- **空间**：屏幕落点经相机射线投到**器材平面**（rig 可声明 `measurementPlane`），再按 rig 的
++  「米/世界单位」（`metersPerWorldUnit` 或 `1/worldScale`）换算 → 长度 / Δx / Δy / 倾角都是器材上的真实距离；
++- **时间**：门的位置同样是器材平面上的世界点，穿越时刻由**引擎轨迹**逐帧世界坐标在运动轴上的
++  符号变化插值求出（`analyzeGateCrossings`），速度取引擎速度序列在该时刻的插值；
++- 挡光时间 `Δt_挡光 = 挡光片宽度 / v`（宽度 5 cm 常量，v 来自引擎），两门 Δs / Δt / a = Δv/Δt 全部由上述真实量导出；
++- LED 遮挡状态按 `[t_crossing ± Δt/2]` 与当前播放时刻比较，不再有任何像素阈值。
++- 单测把 `x(t) = v₀t + at²/2` 的穿越时刻与解析解对齐（`stage-measure.test.ts`），并断言"门在轨迹外 → 不出读数"。
++
++---
++
++## 4. 渲染可靠性专项
++
++### 4.1 WebGL 初始化失败
++- 新增 `webglCapability.ts`：`probeWebGLSupport()` 真建一次上下文判定可用性，
++  **立即用 `WEBGL_lose_context` 释放**（不白占浏览器上下文配额），失败给出可读原因；
++- `StageRenderer` 用 `try/catch` 包住 `new WebGLRenderer()`，失败时把**可读原因**上报给工作台，
++  不再让异常穿透到 ErrorBoundary（用户此前只看到"渲染出错"）。
++
++### 4.2 回退状态残留（记忆性回退）
++- `WorkbenchScene` 的回退状态从 `failedScene: string` 改为 `{ scene, reason, deviceLevel }`：
++  `deviceLevel = true`（WebGL 不可用 / 上下文丢失未恢复）时**跨场景记忆**，
++  不再"每切一个实验就重踩一次异常 + 闪一下 3D"；场景级失败仍逐场景重置；
++- 点「3D 器材」按钮 = 显式重试，会 `resetWebGLProbeCache()`（驱动修好后能真正回到 3D）；
++- 失败横幅显示具体原因，而不是笼统的"渲染出错"。
++
++### 4.3 Context Lost / Restored
++- `StageRenderer` 监听 `webglcontextlost` / `webglcontextrestored`：
++  丢失时立即挂遮罩（`data-stage-status="lost"`）+ 暂停语义，6 s 未恢复则明确回退 2D；
++- 恢复时递增 `generation`，用 `Fragment key` 重建场景子树（**不引入额外 DOM 包裹层**，overlay 定位基准不变），
++  同时作废旧的环境贴图（`invalidateStudioEnvironment`）；
++- 实测：真丢上下文 → 遮罩出现 → `restoreContext()` → 恢复 3D 渲染。
++
++### 4.4 GPU 资源泄漏（发现并修复一个基线泄漏）
++20 轮真实切场暴露出**纹理线性增长**（58 → 108，每切一场景 +2）：根因是
++`DirectionalLight.castShadow` 的阴影贴图（medium 档 1024² ≈ 4 MB）挂在 `light.shadow.map` 上、
++**不在场景图里**，`disposeObject()` 遍历不到，从来没被释放。
++修复：`disposeObject()` 对 `isLight` 的节点调用 `light.dispose()`（three 内部会 `shadow.dispose()`）。
++修复后 20 轮纹理序列 `9,21,9,21,…` 完全稳态（`verify-wp05-3d.cjs` 的"稳态不增长"断言即为该回归）。
++
++### 4.5 低端设备降级
++`detectRenderPerfTier()`：≤4 核 `low` / 5–7 `medium` / ≥8 `high`（信号缺失回落 `medium`，与基线一致）。
++`low` 档：像素比压到 1、关闭环境贴图与透射玻璃、补光减弱 —— 只降观感不降可读性。
++`shadowQuality` 的既有分档保持独立职责（只管阴影贴图尺寸）。
++
++### 4.6 异步加载竞争
++`useSceneRig` 的 LRU（8 个）+ 过期加载保护原样保留；`StageRenderer` 不随场景重挂，
++切场景只重建 `Scene` 内容，`StageRenderer.onGeneration` 会清空测量数据源，避免工具箱读到失效投影。
++
++---
++
++## 5. 验证证据
++
++### 5.1 自动化测试（新增 33 例，合计 3657 例）
++| 文件 | 用例 | 覆盖 |
++| --- | --- | --- |
++| `tests/rendering/stage-interaction.test.ts` | 4 | 命中器材禁用相机、空白处不接管、点选补丁、dispose 复位 |
++| `tests/rendering/stage-measure.test.ts` | 8 | 穿越时刻对解析解、越界不出读数、双门 a/平均速度、尺子与像素无关 |
++| `tests/rendering/webgl-capability.test.ts` | 10 | 探测释放上下文、缓存、抛错兜底、性能分档、降级开关 |
++| `tests/rendering/rig-drag-contract.test.ts` | 12 | 手柄→已声明参数、几何回算、极端点有限值、各实验的换算逆解 |
++
++### 5.2 真实浏览器实测（`scripts/verify-wp05-3d.cjs`，37/37）
++- **环境自检**：`WebGL 2 · 826×690 · 10698 三角面` —— 回退 2D 直接判失败并终止后续用例；
++- **24 核心精讲 3D smoke**：每节都确认 `__physvisStageStats.sceneId` 与目的一致且
++  `triangles > 0`（避免"舞台 ready 了但画面还是上一个场景"的假通过）；
++- **直接操作**：用舞台自己投影出的手柄坐标做真鼠标拖拽 → `angle 45° → 90°`，
++  且引擎落点 `x 42.73 → 5.1e-15` 同步变化（证明重解了物理，不是挪 mesh）；
++- **20 轮上下文回收**：`canvas id` 不变；纹理/几何/程序序列稳态零增长；
++- **频繁切场 40 次**（8 场景 × 5 轮）：无黑屏、无超时；
++- **上下文丢失/恢复**：遮罩 + 恢复渲染；
++- **读数坞**：`U=10000V | λ=0.0123nm | r₁=2.88cm` 可读；
++- **负向降级**：屏蔽 `getContext('webgl*')` 后回退 2D 并给出
++  「当前浏览器或显卡驱动未启用 WebGL，3D 器材不可用（已回退 2D 板书）」。
++
++### 5.3 前后截图
++`scripts/capture-core-scenes.mjs` 各跑一遍（基线在独立 worktree 的生产预览上采集，避免用改动后的代码冒充"前"）：
++- 前：`docs/screenshots/wp05-before/*-before.png`（24 节 × 3D t0/mid/param + 2D t0/mid）
++- 后：`docs/screenshots/wp05-after/*-after.png`
++- 采集异常：前 0 节 / 后 0 节。
++
++### 5.4 体积
++- 首屏挂载必需资源：基线 **81.4 kB gzip** → 本任务 **81.6 kB gzip（+0.2 kB）**；
++  新增的 `webglCapability` 是**懒 chunk（0.8 kB / 预算 60 kB）**，不进首屏。
++- 说明：任务书给出的 70 kB 预算在**应用 WP02/WP03 补丁后的基线上已是 81.4 kB**，
++  本任务只增加了 0.2 kB；项目自身门禁（`npm run check:bundle` 懒 chunk ≤60 kB、首帧 smoke ≤3000 ms）通过。
++  若需回到 70 kB，需要单独裁剪 WP02/WP03 引入的首屏依赖（不在本任务范围）。
++
++---
++
++## 6. 提交与复现
++
++### 6.1 提交清单（本地提交，未推送）
++| # | 提交 | 内容 |
++| --- | --- | --- |
++| 1 | `chore(baseline): 应用 WP02/WP03 累积补丁，作为 WP05 基线` | 仅把第三方累积补丁落成提交边界，便于二分与出补丁 |
++| 2 | `feat(wp05): 3D 器材真实感、直接操作与渲染可靠性升级` | 本任务主体改动（19 个改动文件 + 8 个新增源文件 + 1 份报告，共 28 文件 / +3065 / −334） |
++
++### 6.2 累积补丁
++- `deliverables/wp05/wp05-cumulative.patch` —— 相对**应用后基线**（提交 1）的 git 补丁，**不含**截图与证据目录。
++- 复现：
++  ```bash
++  git checkout fa8d487
++  git apply /path/to/wp02wp03-cumulative-fa8d487.patch
++  git apply /path/to/wp05-cumulative.patch
++  npm ci && npm run build:core
++  npm run precheck
++  ```
++- 浏览器实测：
++  ```bash
++  cd visualization && npm run dev      # 或 npm run build && npx vite preview --port 4323
++  node scripts/verify-wp05-3d.cjs      # BASE_URL=http://localhost:4323/ 可选
++  ```
++
++---
++
++## 7. 剩余问题与建议
++
++### 7.1 被引擎契约挡住（未做，需产品/引擎决策）
++1. **磁场方向切换**：`uniform-magnetic-field` 的 `buildProblem` 固定 `direction: 'out'`，
++   场景参数 `Bz` 下限 0.01 T —— 传负值既不满足声明范围、也不会被引擎采纳。
++   实现"点磁腔翻转到 ⊗"必然退化成"只改 mesh"，因此本次**主动未做**。
++   建议：给模型增加 `direction: 'in' | 'out'`（或允许 `Bz < 0`）后再接入点选交互。
++2. **滑动变阻器（分压/限流接法）**：`circuit` 场景的接线柱/滑片尚无独立参数，
++   目前只把"电阻定律"的测量夹做成了真实滑片；变阻器需要电路模型暴露"接入比例"参数。
++
++### 7.2 交互覆盖仍可扩展（框架已就绪，逐实验增量接入）
++- 单摆初摆角（拖摆球）、理想气体活塞（拖活塞改 `V0`）、胡克定律砝码（拖拽增减个数）、
++  透镜/光源位置（`optics` 场景需先有"位置"类参数）。
++- 每个实验的接入成本约 15 行 `dragHandles()`；`rig-drag-contract.test.ts` 会自动把新接入纳入契约校验
++  （参数必须已声明、几何必须能回算）。
++
++### 7.3 造型深度（本次只做了高杠杆的全局项）
++- 已做：环境反射、三点布光、软阴影贴图与接地 blob、磁腔透射玻璃、镀铬立柱。
++- 未做：器材倒角/圆角（现为硬边 `BoxGeometry`）、导线弯曲、刻度丝印、光阑/镜筒等细部。
++  建议按"每章 2–3 个代表实验"的节奏补自定义几何，而不是全量堆砌。
++
++### 7.4 其它观察
++- `pickHandles`（点选型离散交互）已在框架与单测中就绪，但当前**没有场景使用**
++  （原本给磁场方向用，因 7.1 撤回）。若长期不用建议删除，避免死代码。
++- 部分 rig 的长读数标牌仍有轻微重叠（如胡克定律 `F = 1.90 N` 与单位），属既有现象，未在本次范围内调整版面。
++- 测量工具箱的"两门间距"取的是两门世界点距离；当门摆放在弯曲轨迹旁时，
++  该距离是几何距离而非弧长 —— 对匀速/匀变速直线运动场景（当前 24 节的相关场景）语义正确，
++  圆周运动场景建议后续增加"弧长"模式。
+diff --git a/docs/plan.md b/docs/plan.md
+index 6dde50e..d785023 100644
+--- a/docs/plan.md
++++ b/docs/plan.md
+@@ -17,7 +17,7 @@
+   - `b0bd171` 清理失效/一次性脚本(verify-3d-coverage.mjs 因 SCENES 重构失效、fix-scene-names/split-scenes/rewrite-time-series 等迁移工具、.scratch 草稿)
+   - README 补测试数行(core 923 / viz 1159 / 2082)
+   - **audit 遗留低优先级清理完成**(liquid-crystal 透射率曲线迁引擎 x_t Tarasov + capillary 常量 ρ_汞 13534/θ 汞+石蜡 150° 对齐引擎,契约测试 21→23)
+-- 测试数: core 1315 (135 files) + viz 2309 (129 files) = 3624 (2026-12-29 实测) <!-- test-count -->
++- 测试数: core 1315 (135 files) + viz 2342 (133 files) = 3657 (2026-12-29 实测) <!-- test-count -->
+ - `WorkbenchScene 拆分` — ProjectileScene(430 行) 拆为 components/workbench/ 组件族 (WorkbenchScene/SceneStage/InspectorPanel/DataDrawer/TextbookDirectory + useSceneRig/useCompareSimulations/useSceneSimulation)；CompareEntry 支持失败变体显式报错 (result 可空 + error)；tests/workbench/ 新增 16 例
+ - `课堂教学脚本系统 (Classroom Scripts)` — 扩充至 **24 个高中高频核心实验** 的 5 阶段结构化教学全流程（目标 → 启发演示 → 变量对比 → 预测提问与错因剖析 → 结论与公式）+ `ClassroomScriptPanel` 组件 + 7 例契约测试全绿通过
+ - `教材目录精讲高亮与置顶` — 在 `TextbookDirectory` 中加入 **“🌟 高中核心精讲 (24 节)”** 置顶推荐组与 `[精讲]` 勋章 Badge，极大提升老师备课选课效率
+diff --git a/scripts/verify-wp05-3d.cjs b/scripts/verify-wp05-3d.cjs
+new file mode 100644
+index 0000000..5799cd3
+--- /dev/null
++++ b/scripts/verify-wp05-3d.cjs
+@@ -0,0 +1,406 @@
++#!/usr/bin/env node
++/**
++ * WP05 3D 实验器材与可靠性实测 (Playwright, 真实 WebGL)
++ *
++ * 覆盖六件事，全部在**真实 WebGL 上下文**里跑（swiftshader 软件光栅，但走的是真
++ * WebGL 管线；自动回退 2D 一律记为失败，并单独用负向用例验证回退本身）：
++ *
++ *   1. 3D smoke     —— 24 个核心精讲实验逐个切换，确认舞台就绪、WebGL 真在渲染
++ *                      （`renderer.info.render.triangles > 0`，不是"有 canvas 就算过"）；
++ *   2. 直接操作     —— 用舞台自己的几何投影拿到器材的屏幕位置，真鼠标拖拽，
++ *                      断言「参数变了」且「引擎结果重算了」（禁止只改 mesh）；
++ *   3. 20 轮上下文回收 —— 两个真实 3D 场景来回切 20 轮，renderer/canvas 必须是同一个，
++ *                      GPU 资源计数不得随轮次增长（几何/纹理/着色器程序）；
++ *   4. 频繁切场     —— 8 个场景 × 5 轮，每次都要重新出画面（防"切场黑屏"）；
++ *   5. 上下文丢失   —— 用 WEBGL_lose_context 真丢上下文，必须出现遮罩，
++ *                      restoreContext 后恢复渲染或明确回退 2D；
++ *   6. 读数坞       —— 长标牌场景的读数仍在独立区域可读。
++ *
++ * 运行：先起 dev server（cd visualization && npm run dev），然后
++ *   node scripts/verify-wp05-3d.cjs
++ * 环境变量：BASE_URL / SMOKE_BROWSER_CHANNEL（缺省用 Playwright 自带 chromium）
++ * 退出码：0 = 全部通过；1 = 存在失败
++ */
++/* global window, MouseEvent, HTMLCanvasElement */
++const { chromium } = require('playwright');
++
++const BASE = process.env.BASE_URL ?? 'http://localhost:3000/';
++const CHANNEL = process.env.SMOKE_BROWSER_CHANNEL ?? '';
++const SWIFTSHADER_ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
++const VIEWPORT = { width: 1440, height: 900 };
++
++/** 《高中核心》24 节（与 scripts/capture-core-scenes.mjs 同名口径） */
++const CORE_SCENES = [
++    '抛体运动 (平抛+斜抛)',
++    '自由落体',
++    '竖直运动（自由落体/上抛）',
++    '斜面运动',
++    '碰撞',
++    '弹簧振子',
++    '匀强电场',
++    '匀强磁场',
++    '电磁复合场',
++    '单摆 (简谐运动)',
++    '机械波 (横波/纵波/干涉)',
++    'LC 电磁振荡',
++    '匀速圆周运动 (向心力)',
++    '万有引力与航天 (卫星轨道)',
++    '光电效应 (爱因斯坦方程)',
++    '气垫导轨测速度',
++    '胡克定律 F=kx',
++    '牛顿第二定律 F=ma',
++    '力的合成 (平行四边形定则)',
++    '机械能守恒定律 (动能↔势能)',
++    '伽利略斜面理想实验',
++    '电阻定律 (R=ρ·L/S)',
++    '光的折射定律 (Snell)',
++    '理想气体状态方程'
++];
++
++const results = [];
++function record(group, name, ok, detail = '') {
++    results.push({ group, name, ok, detail });
++    const mark = ok ? 'PASS' : 'FAIL';
++    console.log(`[${mark}] ${group} · ${name}${detail ? ` — ${detail}` : ''}`);
++}
++
++async function openScene(page, name) {
++    await page.locator('.directory-scene span:first-child').first().waitFor({ state: 'attached', timeout: 20000 });
++    await page.locator('.directory-scene').evaluateAll((els, target) => {
++        const el = els.find(e => (e.querySelector('span')?.textContent || '').trim() === target);
++        if (!el) throw new Error(`目录里找不到场景: ${target}`);
++        el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
++    }, name);
++}
++
++/** 目录名 → 场景 id（舞台统计探针按 id 判定，避免同名/别名歧义） */
++async function sceneIdByName(page, name) {
++    const id = await page.evaluate(target => {
++        const scenes = window.__physvisStore?.getState?.().scenes ?? [];
++        return scenes.find(scene => scene.name === target)?.id ?? null;
++    }, name);
++    if (!id) throw new Error(`场景目录里不存在: ${name}`);
++    return id;
++}
++
++/**
++ * 等**目标场景**的 3D 舞台渲染出画面。
++ *
++ * 只等 `.projectile-3d-stage[data-stage-status="ready"]` 是不够的：舞台组件跨场景常驻，
++ * 切场景的瞬间它还是"ready"，`renderer.info` 里读到的仍是上一个场景的统计 —— 那会
++ * 把"没换画面"判成通过。这里按 `sceneId` + `mountId` + 三角面数三重确认。
++ */
++async function waitStage(page, name, timeout = 25000) {
++    const id = await sceneIdByName(page, name);
++    await page.waitForFunction(
++        expected => {
++            const stats = window.__physvisStageStats;
++            const stage = document.querySelector('.projectile-3d-stage[data-stage-status="ready"]');
++            return Boolean(stats && stage && stats.sceneId === expected && stats.triangles > 0);
++        },
++        id,
++        { timeout }
++    );
++    return page.evaluate(() => {
++        const stats = window.__physvisStageStats;
++        const canvas = document.querySelector('.projectile-3d-stage canvas');
++        return {
++            ...stats,
++            support: window.__physvisWebGL?.support ?? 'unknown',
++            canvasWidth: canvas?.width ?? 0,
++            canvasHeight: canvas?.height ?? 0
++        };
++    });
++}
++
++async function main() {
++    const browser = await chromium.launch({
++        headless: true,
++        args: SWIFTSHADER_ARGS,
++        ...(CHANNEL ? { channel: CHANNEL } : {})
++    });
++    const errors = [];
++    try {
++        const page = await browser.newPage({ viewport: VIEWPORT });
++        page.on('pageerror', error => errors.push(`PAGEERROR: ${error.message}`));
++        page.on('console', message => {
++            if (message.type() === 'error') errors.push(`CONSOLE: ${message.text()}`);
++        });
++        await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 });
++
++        // —— 0. 真实 WebGL 环境自检（回退 2D 不算 3D 通过）——
++        await openScene(page, '抛体运动 (平抛+斜抛)');
++        const first = await waitStage(page, '抛体运动 (平抛+斜抛)');
++        const realWebGL = /^WebGL/.test(first.support) && first.canvasWidth > 0 && first.triangles > 0;
++        record(
++            '环境',
++            '真实 WebGL 上下文（非 2D 回退）',
++            realWebGL,
++            `${first.support} · ${first.canvasWidth}×${first.canvasHeight} · ${first.triangles} 三角面`
++        );
++        if (!realWebGL) throw new Error('当前环境没有真实 WebGL，后续 3D 用例无法判定，直接失败');
++
++        // —— 1. 24 核心场景 3D smoke ——
++        for (const name of CORE_SCENES) {
++            const before = errors.length;
++            await openScene(page, name);
++            try {
++                const stats = await waitStage(page, name);
++                const clean = errors.length === before;
++                record(
++                    '3D smoke',
++                    name,
++                    clean && stats.triangles > 0,
++                    `${stats.triangles} 三角面 · ${stats.geometries} 几何 · ${stats.textures} 纹理${clean ? '' : ' · 有报错'}`
++                );
++            } catch (error) {
++                record('3D smoke', name, false, error.message);
++            }
++        }
++
++        // —— 2. 直接操作：拖器材 → 参数变 → 引擎重解 ——
++        await openScene(page, '抛体运动 (平抛+斜抛)');
++        await waitStage(page, '抛体运动 (平抛+斜抛)');
++        const drag = await page.evaluate(() => {
++            const targets = window.__physvisDragTargets?.() ?? [];
++            const target = targets.find(t => t.param === 'angle' && t.visible);
++            if (!target) return null;
++            const store = window.__physvisStore.getState();
++            return {
++                target,
++                angle: store.parameters.angle,
++                // 以引擎轨迹末点的水平位置作为"落点"：与 angle 同源，angle 变它必变
++                range: store.simulationResult?.trajectories?.[0]?.at(-1)?.position?.x ?? null
++            };
++        });
++        if (!drag) {
++            record('直接操作', '拖发射筒改发射角', false, '舞台未暴露可拖拽手柄（__physvisDragTargets 为空）');
++        } else {
++            await page.mouse.move(drag.target.x, drag.target.y);
++            const hudText = await page
++                .waitForFunction(
++                    () => {
++                        const hud = document.querySelector('.stage-drag-hud');
++                        return hud && !hud.hidden ? hud.textContent : null;
++                    },
++                    { timeout: 5000 }
++                )
++                .then(handle => handle.jsonValue())
++                .catch(() => null);
++            await page.mouse.down();
++            await page.mouse.move(drag.target.x + 10, drag.target.y - 55, { steps: 12 });
++            await page.mouse.up();
++            await page.waitForTimeout(400);
++            const after = await page.evaluate(() => {
++                const store = window.__physvisStore.getState();
++                return {
++                    angle: store.parameters.angle,
++                    range: store.simulationResult?.trajectories?.[0]?.at(-1)?.position?.x ?? null
++                };
++            });
++            const angleChanged = Math.abs(after.angle - drag.angle) > 0.5;
++            const physicsResolved = after.range !== null && after.range !== drag.range;
++            record('直接操作', '悬停显示待写入参数值', Boolean(hudText), hudText ? String(hudText) : '未出现拖拽读数');
++            record(
++                '直接操作',
++                '拖发射筒 → angle 参数变化',
++                angleChanged,
++                `${drag.angle}° → ${Number(after.angle).toFixed(1)}°`
++            );
++            record(
++                '直接操作',
++                '参数变化 → 引擎重解（射程变化）',
++                physicsResolved,
++                `落点 x ${drag.range} → ${after.range}`
++            );
++        }
++
++        // —— 3. 20 轮上下文回收 ——
++        const cycles = 20;
++        const samples = [];
++        let canvasId = null;
++        for (let i = 0; i < cycles; i++) {
++            await openScene(page, i % 2 === 0 ? '单摆 (简谐运动)' : '抛体运动 (平抛+斜抛)');
++            const stats = await waitStage(page, i % 2 === 0 ? '单摆 (简谐运动)' : '抛体运动 (平抛+斜抛)');
++            const id = await page.evaluate(() => {
++                const canvas = document.querySelector('.projectile-3d-stage canvas');
++                if (!canvas) return null;
++                if (!canvas.dataset.wp05Id) canvas.dataset.wp05Id = Math.random().toString(36).slice(2);
++                return canvas.dataset.wp05Id;
++            });
++            if (canvasId === null) canvasId = id;
++            samples.push({ id, ...stats });
++        }
++        const sameCanvas = samples.every(s => s.id === canvasId);
++        const geo = samples.map(s => s.geometries);
++        const tex = samples.map(s => s.textures);
++        const prog = samples.map(s => s.programs);
++        /**
++         * 稳态判据：交替两个场景各跑 10 轮后，后 10 轮的资源计数不得高于前 4 轮峰值太多。
++         * 用「稳态不增长」而不是「绝对值上限」—— 漏一张阴影贴图就会线性累积，
++         * 这种增长必须被判失败（基线就漏，WP05 已修）。
++         */
++        const steady = values => {
++            const head = Math.max(...values.slice(0, 4));
++            const tail = Math.max(...values.slice(-10));
++            return tail <= head + 8;
++        };
++        record('上下文回收', `${cycles} 轮切换复用同一 canvas（上下文未重建）`, sameCanvas, `canvas id ${canvasId}`);
++        console.log('  纹理序列:', tex.join(','));
++        console.log('  几何序列:', geo.join(','));
++        console.log('  程序序列:', prog.join(','));
++        record(
++            '上下文回收',
++            'GPU 几何资源稳态不增长',
++            steady(geo),
++            `几何 ${geo[0]} → ${geo.at(-1)}（峰值 ${Math.max(...geo)}）`
++        );
++        record(
++            '上下文回收',
++            'GPU 纹理资源稳态不增长（阴影贴图泄漏回归）',
++            steady(tex),
++            `纹理 ${tex[0]} → ${tex.at(-1)}`
++        );
++        record('上下文回收', '着色器程序数稳态不增长', steady(prog), `程序 ${prog[0]} → ${prog.at(-1)}`);
++
++        // —— 4. 频繁切场（8 场景 × 5 轮）——
++        const fleet = [
++            '自由落体',
++            '斜面运动',
++            '匀强磁场',
++            '电磁复合场',
++            '光的折射定律 (Snell)',
++            '电阻定律 (R=ρ·L/S)',
++            '理想气体状态方程',
++            '弹簧振子'
++        ];
++        let fleetFailures = 0;
++        for (let round = 0; round < 5; round++) {
++            for (const name of fleet) {
++                await openScene(page, name);
++                try {
++                    const stats = await waitStage(page, name);
++                    if (stats.triangles <= 0) fleetFailures++;
++                } catch {
++                    fleetFailures++;
++                }
++            }
++        }
++        record(
++            '频繁切场',
++            `连续 ${fleet.length * 5} 次切换均重新出画面`,
++            fleetFailures === 0,
++            fleetFailures === 0 ? '无黑屏/无超时' : `${fleetFailures} 次未出画面`
++        );
++
++        // —— 5. 上下文丢失 → 恢复 ——
++        await openScene(page, '抛体运动 (平抛+斜抛)');
++        await waitStage(page, '抛体运动 (平抛+斜抛)');
++        const lost = await page.evaluate(() => {
++            const canvas = document.querySelector('.projectile-3d-stage canvas');
++            const gl = canvas?.getContext('webgl2') || canvas?.getContext('webgl');
++            const ext = gl?.getExtension('WEBGL_lose_context');
++            if (!ext) return false;
++            ext.loseContext();
++            window.__wp05Restore = () => ext.restoreContext();
++            return true;
++        });
++        if (!lost) {
++            record('上下文', '模拟上下文丢失', false, '浏览器不支持 WEBGL_lose_context');
++        } else {
++            const overlayShown = await page
++                .waitForSelector('.stage-context-lost', { timeout: 5000 })
++                .then(() => true)
++                .catch(() => false);
++            record('上下文', '丢失时出现遮罩（不是静默黑屏）', overlayShown);
++            await page.evaluate(() => window.__wp05Restore?.());
++            const recovered = await page
++                .waitForFunction(
++                    () => {
++                        const stage = document.querySelector('.projectile-3d-stage');
++                        const renderer = window.__physvisRenderer;
++                        return (
++                            stage?.dataset.stageStatus === 'ready' &&
++                            !document.querySelector('.stage-context-lost') &&
++                            renderer &&
++                            renderer.info.render.triangles > 0
++                        );
++                    },
++                    { timeout: 12000 }
++                )
++                .then(() => true)
++                .catch(() => false);
++            const fellBack = await page.evaluate(
++                () =>
++                    Boolean(document.querySelector('.equipment-error')) ||
++                    !document.querySelector('.projectile-3d-stage')
++            );
++            record(
++                '上下文',
++                'restoreContext 后恢复渲染',
++                recovered,
++                recovered ? '恢复 3D 渲染' : fellBack ? '已明确回退 2D（非静默失败）' : '既未恢复也未回退'
++            );
++        }
++
++        // —— 6. 读数坞（长标牌场景）——
++        await openScene(page, '电子衍射');
++        await waitStage(page, '电子衍射').catch(() => null);
++        const dockText = await page
++            .evaluate(() => document.querySelector('.rig-stage-readout')?.textContent?.trim() ?? '')
++            .catch(() => '');
++        record('读数坞', '长标牌读数在独立区域可读', dockText.length > 0, dockText.slice(0, 40) || '无读数');
++
++        // —— 7. 负向：WebGL 不可用时必须回退 2D（不冒充 3D 通过）——
++        const fallbackPage = await browser.newPage({ viewport: VIEWPORT });
++        await fallbackPage.addInitScript(() => {
++            const original = HTMLCanvasElement.prototype.getContext;
++            HTMLCanvasElement.prototype.getContext = function patched(type, ...rest) {
++                if (typeof type === 'string' && type.startsWith('webgl')) return null;
++                return original.call(this, type, ...rest);
++            };
++        });
++        await fallbackPage.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 });
++        await openScene(fallbackPage, '抛体运动 (平抛+斜抛)');
++        await fallbackPage.waitForSelector('.stage-viewport', { timeout: 20000 });
++        const fallbackState = await fallbackPage
++            .waitForFunction(
++                () => {
++                    const has3D = Boolean(document.querySelector('.projectile-3d-stage'));
++                    const alert = document.querySelector('.equipment-error')?.textContent?.trim() ?? '';
++                    return !has3D && alert.length > 0 ? { has3D, alert } : null;
++                },
++                { timeout: 15000 }
++            )
++            .then(handle => handle.jsonValue())
++            .catch(() => null);
++        record(
++            '降级',
++            '无 WebGL 时回退 2D 并给出原因（不冒充 3D 通过）',
++            Boolean(fallbackState && !fallbackState.has3D),
++            fallbackState ? fallbackState.alert.slice(0, 60) : '未观察到回退'
++        );
++        await fallbackPage.close();
++
++        // —— 汇总 ——
++        const failures = results.filter(r => !r.ok);
++        console.log('\n=== WP05 3D 实测汇总 ===');
++        console.log(`用例 ${results.length} · 通过 ${results.length - failures.length} · 失败 ${failures.length}`);
++        if (errors.length > 0) {
++            console.log('\n捕获到的页面错误:');
++            for (const error of errors.slice(0, 12)) console.log(`  - ${error}`);
++        }
++        if (failures.length > 0) {
++            console.log('\n失败项:');
++            for (const failure of failures) console.log(`  - ${failure.group} · ${failure.name}: ${failure.detail}`);
++        }
++        process.exitCode = failures.length === 0 ? 0 : 1;
++    } finally {
++        await browser.close();
++    }
++}
++
++main().catch(error => {
++    console.error('FATAL:', error);
++    process.exit(1);
++});
+diff --git a/visualization/src/components/simulation3d/EquipmentStage.tsx b/visualization/src/components/simulation3d/EquipmentStage.tsx
+index 4c4b09a..ed46cb6 100644
+--- a/visualization/src/components/simulation3d/EquipmentStage.tsx
++++ b/visualization/src/components/simulation3d/EquipmentStage.tsx
+@@ -53,6 +53,7 @@ import { getPlaybackPlan } from '../../scientific/playbackPlan';
+ import { resolveStage3DBackground } from '../../utils/themeTokens';
+ import {
+     createEnvironment,
++    createStudioEnvironment,
+     makeTrajectoryLine,
+     makeGhostBalls,
+     makeShadowPlate,
+@@ -60,6 +61,15 @@ import {
+     disposeObject,
+     makeSphere
+ } from './primitives';
++import { currentRenderPerfTier, type RenderPerfTier } from './webglCapability';
++import {
++    StageInteractionController,
++    quantizeParamValue,
++    worldToScreen,
++    type StageDragHandle,
++    type StagePickHandle
++} from './stageInteraction';
++import type { ApparatusPlane, MeasureSample, StageMeasureApi, StageMeasureSink } from './stageMeasure';
+ 
+ // ---------------------------------------------------------------------------
+ // rig 接口 — 每个实验场景实现此接口即可接入 3D 舞台
+@@ -130,6 +140,31 @@ export interface SceneRig {
+     getOrigin(params: Record<string, number>, result?: SimulationResult | null): THREE.Vector3;
+     /** 可选教学锚点；实物位置由器材 Rig 提供，屏幕标签由舞台布局。 */
+     getOverlayAnchors?(handles: unknown, params: Record<string, number>): readonly WorldAnchor[];
++    /**
++     * 可直接拖拽的器材手柄（WP05）。
++     *
++     * 舞台用射线拾取 `object`（含子节点），拖拽时把指针投到 `plane` 上，
++     * 交给 `toValue` 换算成**参数值**，再由 store 写参数 → 引擎重解 →
++     * `updateEquipment` 把器材摆到新位置。**不允许**在这里直接改 mesh 位置：
++     * 那样读数/轨迹/2D 板书会与器材脱节。
++     *
++     * 每次参数或结果变化都会重新调用本函数，因此闭包可以放心读最新 params。
++     */
++    dragHandles?(
++        handles: unknown,
++        params: Record<string, number>,
++        result?: SimulationResult | null
++    ): readonly StageDragHandle[];
++    /** 可点选的离散操作（如翻转磁场方向）；返回值是参数补丁，同样走真实重解。 */
++    pickHandles?(
++        handles: unknown,
++        params: Record<string, number>,
++        result?: SimulationResult | null
++    ): readonly StagePickHandle[];
++    /** 测量器材平面（缺省 xy = 竖直板书平面；地面上的实验用 xz） */
++    measurementPlane?: ApparatusPlane;
++    /** 世界单位 → 米；缺省按 worldScale 推导，特殊缩放的 rig 可覆盖 */
++    metersPerWorldUnit?(params: Record<string, number>, result?: SimulationResult | null): number;
+     /** 动画每帧回调 (用于悬绳、弹簧等器材部件实时连接到小球当前位置) */
+     onAnimate?(
+         handles: unknown,
+@@ -176,6 +211,8 @@ interface EquipmentStageProps {
+     /** 舞台说明文字 */
+     caption?: (params: Record<string, number>) => string;
+     readoutDock?: HTMLElement | null;
++    /** 测量工具箱读取的投影/轨迹数据源（由 SceneStage 持有） */
++    measureSink?: StageMeasureSink;
+ }
+ 
+ // ---------------------------------------------------------------------------
+@@ -223,7 +260,8 @@ export function EquipmentStage({
+     cameraPosition,
+     cameraTarget,
+     caption,
+-    readoutDock
++    readoutDock,
++    measureSink
+ }: EquipmentStageProps) {
+     const worldAnchorRef = useRef<HTMLDivElement>(null);
+     const traceRef = useRef<ReturnType<typeof createStageTraceEvidence> | null>(null);
+@@ -259,6 +297,16 @@ export function EquipmentStage({
+     const [photoelectricPart, setPhotoelectricPart] = useState<PhotoelectricPart | null>(null);
+     const photoelectricPartRef = useRef<PhotoelectricPart | null>(null);
+ 
++    // —— WP05 直接操作 / 测量数据源 ——
++    /** 性能档：决定透射玻璃与环境反射是否启用（低端设备降级） */
++    const perfTier = useMemo<RenderPerfTier>(() => currentRenderPerfTier(), []);
++    const scenes = useSimulationStore(s => s.scenes);
++    const applyStageEdit = useSimulationStore(s => s.applyStageEdit);
++    const interactionRef = useRef<StageInteractionController | null>(null);
++    /** 引擎轨迹的世界采样（供测量工具箱做光电门穿越分析） */
++    const samplesRef = useRef<readonly MeasureSample[]>([]);
++    const dragHudRef = useRef<HTMLDivElement>(null);
++
+     // 按需渲染脏标记 (#79)：暂停期间只有交互(controls change)或 store 状态变化才补一帧,
+     // 初始为 true 保证挂载后首帧一定渲染
+     const dirtyRef = useRef(true);
+@@ -296,6 +344,37 @@ export function EquipmentStage({
+         [showPendulumReadout, recording, simulationResult]
+     );
+ 
++    /** 场景声明的参数范围（拖拽 clamp 的依据；不允许拖出非法物理量） */
++    const paramBounds = useMemo(() => {
++        const scene = scenes.find(s => s.id === sceneId);
++        const bounds = new Map<string, { min: number; max: number; step?: number }>();
++        for (const param of scene?.parameters ?? []) {
++            bounds.set(param.name, { min: param.min, max: param.max, step: param.step });
++        }
++        return bounds;
++    }, [scenes, sceneId]);
++    const paramBoundsRef = useRef(paramBounds);
++    paramBoundsRef.current = paramBounds;
++
++    /** 直接操作期间的值提示（不走 React state，避免拖拽每帧重渲染整棵子树） */
++    const showDragHud = (text: string | null) => {
++        const node = dragHudRef.current;
++        if (!node) return;
++        if (text === null) {
++            if (!node.hidden) node.hidden = true;
++            return;
++        }
++        if (node.textContent !== text) node.textContent = text;
++        if (node.hidden) node.hidden = false;
++    };
++    // 挂载期 effect 只跑一次：用 ref 取最新的 action / 提示函数 / 结果，避免闭包过期
++    const applyStageEditRef = useRef(applyStageEdit);
++    applyStageEditRef.current = applyStageEdit;
++    const showDragHudRef = useRef(showDragHud);
++    showDragHudRef.current = showDragHud;
++    const simulationResultRef = useRef(simulationResult);
++    simulationResultRef.current = simulationResult;
++
+     const isPlaying = useSimulationStore(s => s.isPlaying);
+     const theme = useSimulationStore(s => s.theme);
+     // action / stable selectors 返回稳定引用, 不会触发重渲染
+@@ -435,7 +514,9 @@ export function EquipmentStage({
+         if (rig.getOverlayAnchors) window.addEventListener('scroll', markDirty, true);
+         initialViewRef.current = { pos: defaultCamPos, target: defaultTarget, dist: initialFraming?.distance ?? 9.0 };
+ 
+-        createEnvironment(scene);
++        // 摄影棚环境贴图：金属反射与玻璃层次的真源（每 renderer 只生成一次，低端档返回 null）
++        const environment = createStudioEnvironment(renderer, perfTier);
++        createEnvironment(scene, undefined, undefined, { environment, perfTier });
+ 
+         // 器材 — try-catch 防御：rig.buildEquipment 抛错时用空 group 兜底，避免白屏
+         let equipmentGroup: THREE.Group;
+@@ -520,8 +601,109 @@ export function EquipmentStage({
+         const ro = new ResizeObserver(resize);
+         ro.observe(canvas);
+ 
++        // —— WP05 直接操作：射线拾取器材 → 写参数（拖拽全程不改 mesh） ——
++        const interaction = new StageInteractionController(
++            { canvas, camera, controls, params: () => parametersRef.current },
++            {
++                onEdit(handle, value, phase) {
++                    const bounds = handle.bounds ?? paramBoundsRef.current.get(handle.param);
++                    const next = quantizeParamValue(value, bounds);
++                    applyStageEditRef.current({ [handle.param]: next });
++                    if (import.meta.env.DEV) {
++                        const log = ((window as unknown as Record<string, unknown>)['__physvisDragLog'] ??=
++                            [] as unknown[]);
++                        if (Array.isArray(log)) {
++                            log.push({ id: handle.id, param: handle.param, value: next, phase });
++                            if (log.length > 200) log.shift();
++                        }
++                    }
++                    if (phase === 'end') showDragHudRef.current(null);
++                    else showDragHudRef.current(describeDrag(handle, next));
++                },
++                onPick(handle, patch) {
++                    applyStageEditRef.current(patch);
++                    dirtyRef.current = true;
++                    void handle;
++                },
++                onHover(hint) {
++                    showDragHudRef.current(hint ? hint.label : null);
++                }
++            }
++        );
++        interactionRef.current = interaction;
++
++        // —— 测量工具箱数据源（屏幕 ↔ 世界 ↔ 米） ——
++        const measureApi: StageMeasureApi = {
++            screenToPlane(clientX, clientY) {
++                const plane = rig.measurementPlane ?? 'xy';
++                const normal = plane === 'xy' ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0);
++                const point = screenRayPoint(canvas, camera, clientX, clientY, normal);
++                return point ? { x: point.x, y: point.y, z: point.z } : null;
++            },
++            worldToScreen(point) {
++                const rect = canvas.getBoundingClientRect();
++                const projected = worldToScreen(new THREE.Vector3(point.x, point.y, point.z), camera, {
++                    width: rect.width,
++                    height: rect.height
++                });
++                return projected;
++            },
++            canvasRect() {
++                const rect = canvas.getBoundingClientRect();
++                return { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
++            },
++            metersPerUnit() {
++                const custom = rig.metersPerWorldUnit?.(parametersRef.current, simulationResultRef.current);
++                return typeof custom === 'number' && custom > 0 ? custom : 1 / (rig.worldScale ?? 0.16);
++            },
++            samples() {
++                return samplesRef.current;
++            },
++            plane() {
++                return rig.measurementPlane ?? 'xy';
++            },
++            time() {
++                return currentTimeRef.current;
++            },
++            ready() {
++                return samplesRef.current.length > 1;
++            }
++        };
++        if (measureSink) measureSink.current = measureApi;
++
++        // dev-only 验收探针：给出当前可拖拽手柄的**屏幕坐标**（用真实几何投影算出），
++        // 供 QA/巡检脚本在真实浏览器里点击器材 —— 不需要在脚本里硬编码像素位置。
++        if (import.meta.env.DEV) {
++            const probe = window as unknown as Record<string, unknown>;
++            const mountId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
++            probe['__physvisStageMount'] = mountId;
++            probe['__physvisDragTargets'] = () => {
++                const current = handlesRef.current;
++                if (!current) return [];
++                const drags =
++                    rig.dragHandles?.(current.equipmentHandles, parametersRef.current, simulationResultRef.current) ??
++                    [];
++                const rect = canvas.getBoundingClientRect();
++                return drags.map(drag => {
++                    const world = drag.object.getWorldPosition(new THREE.Vector3());
++                    const screen = worldToScreen(world, camera, { width: rect.width, height: rect.height });
++                    return {
++                        id: drag.id,
++                        param: drag.param,
++                        x: rect.left + screen.x,
++                        y: rect.top + screen.y,
++                        visible: screen.visible
++                    };
++                });
++            };
++        }
++
+         return () => {
+             ro.disconnect();
++            if (measureSink && measureSink.current === measureApi) measureSink.current = null;
++            if (import.meta.env.DEV) delete (window as unknown as Record<string, unknown>)['__physvisDragTargets'];
++            interaction.dispose();
++            interactionRef.current = null;
+             controls.removeEventListener('start', beginInteraction);
+             controls.removeEventListener('end', endInteraction);
+             controls.removeEventListener('change', markDirty);
+@@ -541,6 +723,7 @@ export function EquipmentStage({
+         } catch (err) {
+             console.error('[EquipmentStage] updateEquipment failed:', err);
+         }
++        refreshInteractionHandles(handles, parameters, simulationResult);
+         // 自定义 Rig 始终提供默认视角；改参不会夺回用户已调整的镜头。
+         const framing = rig.framing?.(parameters, simulationResult);
+         if (framing) {
+@@ -561,12 +744,38 @@ export function EquipmentStage({
+         else applyView(preset);
+     }
+ 
++    /**
++     * 重建直接操作手柄。参数或结果变化后器材位置会变，手柄的闭包/平面必须同步刷新；
++     * rig 抛错时清空手柄（宁可不能拖，也不能拖出错误参数）。
++     */
++    function refreshInteractionHandles(
++        handles: StageHandles,
++        params: Record<string, number>,
++        result: SimulationResult | null
++    ) {
++        const interaction = interactionRef.current;
++        if (!interaction) return;
++        if (!rig.dragHandles && !rig.pickHandles) {
++            interaction.setHandles([], []);
++            return;
++        }
++        try {
++            const drags = rig.dragHandles?.(handles.equipmentHandles, params, result) ?? [];
++            const picks = rig.pickHandles?.(handles.equipmentHandles, params, result) ?? [];
++            interaction.setHandles(drags, picks);
++        } catch (error) {
++            console.error('[EquipmentStage] dragHandles failed:', error);
++            interaction.setHandles([], []);
++        }
++    }
++
+     // —— 3. 仿真结果变化：同步多体球/轨迹线数量 + 重建轨迹线 + 残影 ——
+     useEffect(() => {
+         const handles = handlesRef.current;
+         if (!handles) return;
+         autoBoundsRef.current = null;
+         if (!simulationResult) {
++            samplesRef.current = [];
+             if (!rig.framing && (!ownsParticles || nonSpatial)) {
+                 autoBoundsRef.current = collectFramingBounds([], handles.equipmentGroup, ballRadius);
+                 refitCamera();
+@@ -575,6 +784,7 @@ export function EquipmentStage({
+         }
+         // rig 自绘质点 → 舞台不生成默认球/轨迹线 (也不做自动取景, 由 rig.framing 接管)
+         if (ownsParticles) {
++            samplesRef.current = [];
+             if (nonSpatial && !rig.framing) {
+                 autoBoundsRef.current = collectFramingBounds([], handles.equipmentGroup, ballRadius);
+                 refitCamera();
+@@ -633,6 +843,17 @@ export function EquipmentStage({
+         }
+ 
+         const mainVisual = visualPointsList[0] ?? [];
++        // 测量工具箱的轨迹采样：世界坐标 + 引擎速率（同一份 getVisualPosition 映射）
++        const mainTrack = simulationResult.trajectories[0] ?? [];
++        samplesRef.current = mainVisual.map((world, index) => {
++            const sample = mainTrack[index];
++            return {
++                t: sample?.t ?? index,
++                world: { x: world.x, y: world.y, z: world.z },
++                speed: sample ? Math.hypot(sample.velocity.x, sample.velocity.y) : 0
++            };
++        });
++        refreshInteractionHandles(handles, parameters, simulationResult);
+         if (!rig.framing) {
+             autoBoundsRef.current = collectFramingBounds(
+                 visualPointsList,
+@@ -973,6 +1194,20 @@ export function EquipmentStage({
+                         if (rigReadout.textContent !== text) rigReadout.textContent = text;
+                     }
+                     handles.renderer.render(handles.scene, handles.camera);
++                    if (import.meta.env.DEV && handles.renderer.info) {
++                        // 逐帧巡检探针：证明"这一帧到底是谁画的、画了多少"，
++                        // 避免"舞台 ready 了但画面还是上一个场景"的假通过。
++                        const probe = window as unknown as Record<string, unknown>;
++                        probe['__physvisStageStats'] = {
++                            mountId: probe['__physvisStageMount'],
++                            sceneId: useSimulationStore.getState().currentScene,
++                            frame: handles.renderer.info.render.frame,
++                            triangles: handles.renderer.info.render.triangles,
++                            geometries: handles.renderer.info.memory.geometries,
++                            textures: handles.renderer.info.memory.textures,
++                            programs: handles.renderer.info.programs?.length ?? 0
++                        };
++                    }
+                 }
+             }
+             if (running) {
+@@ -1087,6 +1322,8 @@ export function EquipmentStage({
+                     readoutDock
+                 )}
+             {rig.getOverlayAnchors && <WorldAnchorOverlay rootRef={worldAnchorRef} />}
++            {/* 直接操作读数：拖拽/悬停时显示当前参数值（不是"预计值"，就是写进引擎的那个值） */}
++            <div className="stage-drag-hud" ref={dragHudRef} hidden role="status" aria-live="polite" />
+             {simulationResult?.meta?.model === 'photoelectric' && (
+                 <PhotoelectricDiscover
+                     part={photoelectricPart}
+@@ -1137,3 +1374,34 @@ export function EquipmentStage({
+         </>
+     );
+ }
++
++/** 拖拽 HUD 文案：rig 可自定义，缺省显示参数名与当前写入值 */
++function describeDrag(handle: StageDragHandle, value: number): string {
++    if (handle.label) return handle.label(value);
++    const text = Number.isInteger(value) ? String(value) : value.toFixed(2);
++    return `${handle.param} = ${text}`;
++}
++
++/**
++ * 屏幕点 → 指定法线平面上的世界点。
++ * 用于测量尺/光电门「把屏幕上落下的点换算成器材平面坐标」。
++ */
++function screenRayPoint(
++    canvas: HTMLCanvasElement,
++    camera: THREE.PerspectiveCamera,
++    clientX: number,
++    clientY: number,
++    normal: THREE.Vector3
++): THREE.Vector3 | null {
++    const rect = canvas.getBoundingClientRect();
++    if (rect.width <= 0 || rect.height <= 0) return null;
++    const ndc = new THREE.Vector2(
++        ((clientX - rect.left) / rect.width) * 2 - 1,
++        -((clientY - rect.top) / rect.height) * 2 + 1
++    );
++    const raycaster = new THREE.Raycaster();
++    raycaster.setFromCamera(ndc, camera);
++    const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, new THREE.Vector3(0, 0, 0));
++    const hit = raycaster.ray.intersectPlane(plane, new THREE.Vector3());
++    return hit;
++}
+diff --git a/visualization/src/components/simulation3d/StageRenderer.tsx b/visualization/src/components/simulation3d/StageRenderer.tsx
+index 8f15f1a..fd25729 100644
+--- a/visualization/src/components/simulation3d/StageRenderer.tsx
++++ b/visualization/src/components/simulation3d/StageRenderer.tsx
+@@ -1,5 +1,5 @@
+ /**
+- * StageRenderer — WebGL 上下文拥有者 (#81)
++ * StageRenderer — WebGL 上下文拥有者 (#81) + 可靠性状态机 (WP05)
+  *
+  * 把 renderer/canvas 的生命周期从 EquipmentStage（按场景 key remount）提升到本组件
+  * （不随场景切换重挂）：上下文与 shader 程序缓存跨场景常驻，切换场景只重建 Scene 内容。
+@@ -11,65 +11,167 @@
+  *   - StrictMode dev 双挂载只发生在页面加载时（create→dispose→create 各一次），
+  *     场景切换路径上不存在双建。
+  *
++ * WP05 新增的可靠性状态（失败原因不再靠 ErrorBoundary 猜）：
++ *   - `failed`：WebGL 初始化失败（无 GPU / 禁用 WebGL / 驱动黑名单）。
++ *     捕获构造异常并向上报告可读原因，上层据此**记忆性**回退 2D，不再每个场景重试；
++ *   - `lost`：运行期 `webglcontextlost`。先挂遮罩暂停画面，等 `webglcontextrestored`
++ *     后递增 generation 重建场景（旧 GPU 资源在丢上下文时已全部作废）；
++ *   - 超时未恢复 → 同样报告失败并回退 2D，避免用户对着黑屏等待。
++ *
+  * renderer 通过 render-prop 注入 EquipmentStage；#70 的 key remount + sceneId 绑定 rig
+  * 语义在 children 一侧原样保留。
+  */
+-import { useEffect, useRef, useState, type ReactNode } from 'react';
++import { Fragment, createElement, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+ import * as THREE from 'three';
++import { currentRenderPerfTier, describeWebGLSupport, pixelRatioCap, probeWebGLSupport } from './webglCapability';
++
++/** 丢失后等待浏览器自动恢复的宽限时间；超时即认为不可救，回退 2D */
++const CONTEXT_RESTORE_TIMEOUT_MS = 6000;
++
++type StageStatus = 'pending' | 'ready' | 'lost' | 'failed';
++
++export interface StageRendererProps {
++    children: (renderer: THREE.WebGLRenderer) => ReactNode;
++    /** WebGL 不可用 / 上下文无法恢复 → 上层回退 2D */
++    onUnavailable?: (reason: string) => void;
++    /** 上下文恢复代数：每次恢复 +1，上层据此重建场景（旧 GPU 资源已失效） */
++    onGeneration?: (generation: number) => void;
++}
+ 
+-export function StageRenderer({ children }: { children: (renderer: THREE.WebGLRenderer) => ReactNode }) {
++export function StageRenderer({ children, onUnavailable, onGeneration }: StageRendererProps) {
+     const stageRef = useRef<HTMLDivElement | null>(null);
+     const hostRef = useRef<HTMLDivElement | null>(null);
+     const [renderer, setRenderer] = useState<THREE.WebGLRenderer | null>(null);
++    const [status, setStatus] = useState<StageStatus>('pending');
++    const [generation, setGeneration] = useState(0);
++    const [failureReason, setFailureReason] = useState<string | null>(null);
++    const restoreTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
++    const unavailableRef = useRef(onUnavailable);
++    const generationRef = useRef(onGeneration);
++    unavailableRef.current = onUnavailable;
++    generationRef.current = onGeneration;
++
++    const reportUnavailable = useCallback((reason: string) => {
++        setFailureReason(reason);
++        setStatus('failed');
++        unavailableRef.current?.(reason);
++    }, []);
+ 
+     useEffect(() => {
+         const stage = stageRef.current;
+         const host = hostRef.current;
+         if (!stage || !host) return;
+ 
+-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+-        renderer.shadowMap.enabled = true;
+-        renderer.shadowMap.type = THREE.PCFShadowMap;
+-        host.appendChild(renderer.domElement);
++        const perfTier = currentRenderPerfTier();
++        let instance: THREE.WebGLRenderer;
++        try {
++            instance = new THREE.WebGLRenderer({ antialias: true, alpha: false });
++        } catch (error) {
++            // 构造失败的根因只在探测里能拿到人话（浏览器把细节塞在 getContext 的返回里）
++            const support = probeWebGLSupport({ useCache: false });
++            const reason =
++                support.reason ?? (error instanceof Error ? `WebGL 初始化失败：${error.message}` : 'WebGL 初始化失败');
++            console.error('[StageRenderer] WebGL 初始化失败:', error);
++            reportUnavailable(reason);
++            return;
++        }
++
++        instance.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioCap(perfTier)));
++        instance.shadowMap.enabled = true;
++        // 软阴影：PCFSoft 在小半径下不会有硬锯齿，且比 VSM 廉价稳定
++        instance.shadowMap.type = THREE.PCFSoftShadowMap;
++        host.appendChild(instance.domElement);
+ 
+         const resize = () => {
+             const rect = stage.getBoundingClientRect();
+             const w = Math.max(1, Math.floor(rect.width));
+             const h = Math.max(1, Math.floor(rect.height));
+-            renderer.setSize(w, h, false);
++            instance.setSize(w, h, false);
+         };
+         resize();
+         const ro = new ResizeObserver(resize);
+         ro.observe(stage);
+ 
+-        // dev-only 验收探针 (#81)：巡检/子代理可读 renderer.info.programs / memory
++        // —— 上下文丢失 / 恢复 ——
++        const canvas = instance.domElement;
++        const onLost = () => {
++            setStatus('lost');
++            if (restoreTimer.current) clearTimeout(restoreTimer.current);
++            restoreTimer.current = setTimeout(() => {
++                reportUnavailable('3D 渲染上下文丢失且未能在预期时间内恢复，已回退 2D 板书');
++            }, CONTEXT_RESTORE_TIMEOUT_MS);
++        };
++        const onRestored = () => {
++            if (restoreTimer.current) {
++                clearTimeout(restoreTimer.current);
++                restoreTimer.current = null;
++            }
++            // 环境贴图是丢上下文前的 GPU 资源，已作废，必须重建
++            setStatus('ready');
++            setGeneration(prev => {
++                const next = prev + 1;
++                generationRef.current?.(next);
++                return next;
++            });
++        };
++        canvas.addEventListener('webglcontextlost', onLost);
++        canvas.addEventListener('webglcontextrestored', onRestored);
++
++        // dev-only 验收探针 (#81 / WP05)：巡检/子代理可读 renderer.info.programs / memory
+         if (import.meta.env.DEV) {
+-            (window as unknown as Record<string, unknown>).__physvisRenderer = renderer;
++            const probe = window as unknown as Record<string, unknown>;
++            probe['__physvisRenderer'] = instance;
++            probe['__physvisWebGL'] = {
++                tier: perfTier,
++                support: describeWebGLSupport(probeWebGLSupport())
++            };
+         }
+ 
+-        setRenderer(renderer);
++        setRenderer(instance);
++        setStatus('ready');
+ 
+         return () => {
+             ro.disconnect();
++            if (restoreTimer.current) {
++                clearTimeout(restoreTimer.current);
++                restoreTimer.current = null;
++            }
++            canvas.removeEventListener('webglcontextlost', onLost);
++            canvas.removeEventListener('webglcontextrestored', onRestored);
+             if (import.meta.env.DEV) {
+-                delete (window as unknown as Record<string, unknown>).__physvisRenderer;
++                delete (window as unknown as Record<string, unknown>)['__physvisRenderer'];
++                delete (window as unknown as Record<string, unknown>)['__physvisWebGL'];
+             }
+-            renderer.dispose();
++            instance.dispose();
+             try {
+-                renderer.forceContextLoss();
++                instance.forceContextLoss();
+             } catch {
+                 // 防御异常
+             }
+-            renderer.domElement.remove();
++            instance.domElement.remove();
+         };
+-    }, []);
++    }, [reportUnavailable]);
++
++    const overlay =
++        status === 'lost' ? (
++            <div className="stage-context-lost" role="status">
++                <div className="loading-spinner" />
++                <span>3D 渲染上下文丢失，正在恢复…</span>
++            </div>
++        ) : status === 'failed' ? (
++            <div className="stage-context-lost" role="alert">
++                <span>⚠ {failureReason ?? '3D 渲染不可用'}</span>
++            </div>
++        ) : null;
+ 
+     // children 等 renderer 就绪后再渲染并显式注入实例, 保证 EquipmentStage 挂载时 renderer 已存在
+     return (
+-        <div className="projectile-3d-stage" ref={stageRef}>
++        <div className="projectile-3d-stage" ref={stageRef} data-stage-status={status}>
+             <div className="stage-canvas-host" ref={hostRef} />
+-            {renderer ? children(renderer) : null}
++            {/* 恢复代数变更时强制重建子树：旧 Scene 的 GPU 资源已随上下文丢失作废。
++                Fragment 只换 key 不引入 DOM 包裹层，overlay 的绝对定位基准保持不变。 */}
++            {renderer ? createElement(Fragment, { key: generation }, children(renderer)) : null}
++            {overlay}
+         </div>
+     );
+ }
+diff --git a/visualization/src/components/simulation3d/equipment/ironStand.ts b/visualization/src/components/simulation3d/equipment/ironStand.ts
+index 3d5fa4a..34e1970 100644
+--- a/visualization/src/components/simulation3d/equipment/ironStand.ts
++++ b/visualization/src/components/simulation3d/equipment/ironStand.ts
+@@ -2,7 +2,7 @@
+  * 铁架台 — 15+ 个实验的通用支架
+  */
+ import * as THREE from 'three';
+-import { makeBox, makeCylinder } from '../primitives';
++import { makeBox, makeCylinder, makeMetalMaterial } from '../primitives';
+ 
+ export interface IronStandHandles {
+     base: THREE.Mesh;
+@@ -23,7 +23,11 @@ export function createIronStand(height = 2.2): {
+     group.add(base);
+ 
+     // 立柱
++    // 镀铬立柱改走共享金属材质：铁架台出现在 15+ 个实验里，金属感（环境反射 +
++    // 各向异性高光）是"廉价几何堆叠"与"真实器材"最直观的差别所在。
+     const rod = makeCylinder(0.04, height, 0x64748b, 0.3, 0.4);
++    (rod.material as THREE.Material).dispose();
++    rod.material = makeMetalMaterial(0x94a3b8, { roughness: 0.2 });
+     rod.position.set(0, height / 2 + 0.06, 0);
+     group.add(rod);
+ 
+diff --git a/visualization/src/components/simulation3d/primitives.ts b/visualization/src/components/simulation3d/primitives.ts
+index 7f9874a..1d0ce5c 100644
+--- a/visualization/src/components/simulation3d/primitives.ts
++++ b/visualization/src/components/simulation3d/primitives.ts
+@@ -4,6 +4,7 @@
+  */
+ import * as THREE from 'three';
+ import { applyShadowQuality, exposeShadowQualityProbe, type ShadowQualityTier } from './shadowQuality';
++import { supportsExpensiveMaterial, type RenderPerfTier } from './webglCapability';
+ 
+ // ---------------------------------------------------------------------------
+ // 基础几何体
+@@ -339,11 +340,38 @@ export function makeGhostBalls(count: number, radius: number, color = 0x60a5fa):
+ }
+ 
+ export function makeShadowPlate(radius: number): THREE.Mesh {
+-    const plate = new THREE.Mesh(
+-        new THREE.PlaneGeometry(radius * 2.2, radius * 1.2),
+-        new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.16 })
+-    );
++    // 接地阴影用径向渐变贴图：纯色矩形在俯视/斜视下会露出硬边直角，
++    // 读起来像"贴了一张纸"而不是物体挡住光。渐变 blob 才像真实软阴影。
++    const size = 128;
++    const canvas = typeof document !== 'undefined' ? document.createElement('canvas') : null;
++    if (canvas) {
++        canvas.width = size;
++        canvas.height = size;
++    }
++    const ctx = canvas?.getContext('2d') ?? null;
++    let material: THREE.Material | null = null;
++    // jsdom / 无 2D 上下文的环境里 createRadialGradient 可能返回 undefined，回落纯色板
++    if (ctx && typeof ctx.createRadialGradient === 'function') {
++        try {
++            const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
++            gradient.addColorStop(0, 'rgba(15,23,42,0.34)');
++            gradient.addColorStop(0.55, 'rgba(15,23,42,0.16)');
++            gradient.addColorStop(1, 'rgba(15,23,42,0)');
++            ctx.fillStyle = gradient;
++            ctx.fillRect(0, 0, size, size);
++            const texture = new THREE.CanvasTexture(canvas);
++            texture.colorSpace = THREE.SRGBColorSpace;
++            material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false });
++        } catch {
++            material = null;
++        }
++    }
++    if (!material) {
++        material = new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.16 });
++    }
++    const plate = new THREE.Mesh(new THREE.PlaneGeometry(radius * 3.2, radius * 2.4), material);
+     plate.rotation.x = -Math.PI / 2;
++    plate.renderOrder = 1;
+     return plate;
+ }
+ 
+@@ -354,6 +382,167 @@ export function makeProjectionLine(color = 0x0f766e, opacity = 0.56): THREE.Line
+     return new THREE.Line(geometry, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
+ }
+ 
++// ---------------------------------------------------------------------------
++// 材质助手 (WP05 真实感) — 玻璃透射 / 金属反射
++// ---------------------------------------------------------------------------
++
++export interface GlassOptions {
++    color?: number;
++    /** 低端档/无透射时的假玻璃不透明度 */
++    opacity?: number;
++    thickness?: number;
++    ior?: number;
++    roughness?: number;
++    /** 覆盖性能档（缺省 medium = 走物理玻璃） */
++    tier?: RenderPerfTier;
++    side?: THREE.Side;
++}
++
++/**
++ * 实验玻璃件材质（玻璃砖 / 真空管 / 气缸 / 磁腔）。
++ *
++ * 高端档用 `MeshPhysicalMaterial` 的透射（transmission）通道：透射材质会额外
++ * 渲染一遍屏幕空间折射 pass，观感是「真的能透过去看见后面的器材」；
++ * 低端档回落旧的半透明标准材质（不透明 + `depthWrite:false`），
++ * 只损失观感，不损失可读性。
++ */
++export function makeGlassMaterial(options: GlassOptions = {}): THREE.Material {
++    const color = options.color ?? 0xe0f2fe;
++    const side = options.side ?? THREE.FrontSide;
++    const richness = supportsExpensiveMaterial(options.tier ?? 'medium');
++    if (!richness) {
++        return new THREE.MeshStandardMaterial({
++            color,
++            metalness: 0,
++            roughness: 0.12,
++            transparent: true,
++            opacity: options.opacity ?? 0.22,
++            depthWrite: false,
++            side
++        });
++    }
++    return new THREE.MeshPhysicalMaterial({
++        color,
++        metalness: 0,
++        roughness: options.roughness ?? 0.06,
++        transparent: true,
++        opacity: options.opacity ?? 1,
++        depthWrite: false,
++        side,
++        ior: options.ior ?? 1.5,
++        transmission: 0.86,
++        thickness: options.thickness ?? 0.35,
++        clearcoat: 0.35,
++        clearcoatRoughness: 0.08,
++        // 玻璃靠环境反射才"有厚度"：没有 env 时提高自发光对比度会发灰，故取 1
++        envMapIntensity: 1
++    });
++}
++
++export interface MetalOptions {
++    metalness?: number;
++    roughness?: number;
++    envMapIntensity?: number;
++}
++
++/**
++ * 金属器材材质。金属的"贵气"几乎全部来自环境反射（`envMapIntensity`），
++ * 因此在 `createStudioEnvironment` 提供环境贴图后才有可见收益。
++ */
++export function makeMetalMaterial(color: number, options: MetalOptions = {}): THREE.MeshStandardMaterial {
++    return new THREE.MeshStandardMaterial({
++        color,
++        metalness: options.metalness ?? 0.92,
++        roughness: options.roughness ?? 0.24,
++        envMapIntensity: options.envMapIntensity ?? 1.15
++    });
++}
++
++/**
++ * 摄影棚环境贴图（PMREM）。为金属/玻璃提供可反射的"房间"，
++ * 否则金属在高光之外是一片死灰，玻璃没有环境层次。
++ *
++ * 贴图由**程序化竖向渐变**生成（32×16 = 2 kB，无外部资源、无网络请求），
++ * 经 PMREM 预滤波后得到粗糙度分级的环境反射。每个 renderer 只生成一次
++ * （WeakMap 缓存），上下文恢复时由 `invalidateStudioEnvironment` 失效重建。
++ */
++const studioEnvCache = new WeakMap<THREE.WebGLRenderer, THREE.Texture | null>();
++
++function gradientSkyTexture(): THREE.DataTexture {
++    const width = 32;
++    const height = 16;
++    const data = new Uint8Array(width * height * 4);
++    // 顶部天光 → 地平线亮 → 地面反射；三段线性插值，避免出现明显色带
++    const stops = [
++        { at: 0, rgb: [214, 231, 255] },
++        { at: 0.45, rgb: [248, 250, 252] },
++        { at: 0.55, rgb: [226, 236, 248] },
++        { at: 1, rgb: [176, 192, 212] }
++    ];
++    for (let y = 0; y < height; y++) {
++        const t = y / (height - 1);
++        let lo = stops[0]!;
++        let hi = stops[stops.length - 1]!;
++        for (let i = 0; i < stops.length - 1; i++) {
++            if (t >= stops[i]!.at && t <= stops[i + 1]!.at) {
++                lo = stops[i]!;
++                hi = stops[i + 1]!;
++                break;
++            }
++        }
++        const span = hi.at - lo.at || 1;
++        const k = (t - lo.at) / span;
++        const rgb = lo.rgb.map((v, i) => Math.round(v + (hi.rgb[i]! - v) * k));
++        for (let x = 0; x < width; x++) {
++            // 左上角加一块柔光箱高光，让金属高光有方向感
++            const key = Math.max(0, 1 - Math.hypot((x - 6) / 10, (y - 3) / 5));
++            const offset = (y * width + x) * 4;
++            data[offset] = Math.min(255, rgb[0]! + key * 40);
++            data[offset + 1] = Math.min(255, rgb[1]! + key * 40);
++            data[offset + 2] = Math.min(255, rgb[2]! + key * 36);
++            data[offset + 3] = 255;
++        }
++    }
++    const texture = new THREE.DataTexture(data, width, height, THREE.RGBAFormat);
++    texture.mapping = THREE.EquirectangularReflectionMapping;
++    texture.colorSpace = THREE.SRGBColorSpace;
++    texture.needsUpdate = true;
++    return texture;
++}
++
++/** 取（或首次生成）该 renderer 的摄影棚环境贴图；低端档不生成。 */
++export function createStudioEnvironment(
++    renderer: THREE.WebGLRenderer,
++    tier: RenderPerfTier = 'medium'
++): THREE.Texture | null {
++    if (!richnessForTier(tier)) return null;
++    if (studioEnvCache.has(renderer)) return studioEnvCache.get(renderer) ?? null;
++    let texture = null;
++    try {
++        const pmrem = new THREE.PMREMGenerator(renderer);
++        const source = gradientSkyTexture();
++        texture = pmrem.fromEquirectangular(source).texture;
++        source.dispose();
++        pmrem.dispose();
++    } catch (error) {
++        // 软件渲染器/受限环境可能不支持 PMREM：退化为无环境反射，不阻断舞台
++        console.warn('[primitives] 环境贴图生成失败，已退化为无反射材质:', error);
++    }
++    studioEnvCache.set(renderer, texture);
++    return texture;
++}
++
++/** 上下文恢复后环境贴图已失效，需要重建。 */
++export function invalidateStudioEnvironment(renderer: THREE.WebGLRenderer): void {
++    const texture = studioEnvCache.get(renderer);
++    texture?.dispose();
++    studioEnvCache.delete(renderer);
++}
++
++function richnessForTier(tier: RenderPerfTier): boolean {
++    return supportsExpensiveMaterial(tier);
++}
++
+ // ---------------------------------------------------------------------------
+ // 环境（地面、网格、光照）
+ // ---------------------------------------------------------------------------
+@@ -365,43 +554,69 @@ export interface Environment {
+     lights: THREE.Light[];
+ }
+ 
+-export function createEnvironment(scene: THREE.Scene, bgColor = 0xf8fafc, shadowTier?: ShadowQualityTier): Environment {
++export interface EnvironmentOptions {
++    /** 摄影棚环境贴图（金属/玻璃反射来源）；null = 不启用反射 */
++    environment?: THREE.Texture | null;
++    /** 性能档：低端档减少一盏补光并关掉环境反射 */
++    perfTier?: RenderPerfTier;
++}
++
++export function createEnvironment(
++    scene: THREE.Scene,
++    bgColor = 0xf8fafc,
++    shadowTier?: ShadowQualityTier,
++    options: EnvironmentOptions = {}
++): Environment {
++    const perfTier = options.perfTier ?? 'medium';
++    const environment = richnessForTier(perfTier) ? (options.environment ?? null) : null;
++    if (environment) {
++        scene.environment = environment;
++        // 环境只提供反射细节，不参与整体照明强度（否则浅色地面会被洗白）
++        scene.environmentIntensity = 0.45;
++    }
++
+     // 工作台主体可贴近原点或随轨迹取景，有限背景会露出暗色直角。
+     // 大型摄影棚平面覆盖常用相机视野；实际刻度网格仍保持原 20 单位。
+     const ground = new THREE.Mesh(
+         new THREE.PlaneGeometry(240, 240),
+-        new THREE.MeshStandardMaterial({ color: 0xeef6ff, roughness: 0.82, metalness: 0.02 })
++        new THREE.MeshStandardMaterial({ color: 0xe8f1fb, roughness: 0.78, metalness: 0.06, envMapIntensity: 0.5 })
+     );
+     ground.rotation.x = -Math.PI / 2;
+     ground.position.set(3.6, 0, 0);
+     ground.receiveShadow = true;
+     scene.add(ground);
+ 
+-    const grid = new THREE.GridHelper(20, 20, 0xcbd5e1, 0xe5edf7);
++    const grid = new THREE.GridHelper(20, 20, 0xb6c6da, 0xdfe9f5);
+     grid.position.set(3.6, 0.014, 0);
+     (grid.material as THREE.Material).transparent = true;
+-    (grid.material as THREE.Material).opacity = 0.26;
++    (grid.material as THREE.Material).opacity = 0.22;
+     scene.add(grid);
+ 
++    // 背板后移：原 z=-3.05 离器材太近，浅色墙把器材压成"贴墙贴纸"，
++    // 也让雾效完全不起作用。后移到雾的中段，远景自然消隐。
+     const wall = new THREE.Mesh(
+         new THREE.PlaneGeometry(240, 120),
+-        new THREE.MeshStandardMaterial({ color: bgColor, roughness: 0.9, metalness: 0 })
++        new THREE.MeshStandardMaterial({ color: bgColor, roughness: 0.95, metalness: 0 })
+     );
+-    wall.position.set(3.6, 60, -3.05);
++    wall.position.set(3.6, 60, -14);
+     wall.receiveShadow = true;
+     scene.add(wall);
+ 
+-    const hemi = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 2.0);
++    // 三点布光：半球环境光打底 → 主光（唯一投影光源）定方向 → 冷色轮廓光勾边
++    const hemi = new THREE.HemisphereLight(0xffffff, 0xc7d9ef, 1.35);
+     scene.add(hemi);
+ 
+-    const key = new THREE.DirectionalLight(0xffffff, 2.8);
++    const key = new THREE.DirectionalLight(0xfff6e8, 3.0);
+     key.position.set(-3, 7, 5);
+     key.castShadow = true;
+     // 阴影贴图自适应 (#95): 档位由设备能力驱动 (shadowQuality.ts), 缺省 medium =
+     // M2.6 基线 1024² + radius=2 —— 保持阴影柔和无明显硬锯齿, 显存 4MB 量级,
+     // 避免快速切换多场景时 GPU 上下文卡死; 低端设备降 512²(1MB), 高分设备升 2048²(16MB)
+-    exposeShadowQualityProbe(applyShadowQuality(key, shadowTier));
++    const quality = applyShadowQuality(key, shadowTier);
++    exposeShadowQualityProbe(quality);
+     key.shadow.bias = -0.0005;
++    // 法线偏移消除斜面上的阴影痤疮（细长器材如导轨/摆线最容易出现）
++    key.shadow.normalBias = 0.02;
+     key.shadow.camera.left = -8;
+     key.shadow.camera.right = 8;
+     key.shadow.camera.top = 8;
+@@ -410,11 +625,15 @@ export function createEnvironment(scene: THREE.Scene, bgColor = 0xf8fafc, shadow
+     key.shadow.camera.far = 30;
+     scene.add(key);
+ 
+-    const fill = new THREE.PointLight(0x93c5fd, 28, 18);
++    const rim = new THREE.DirectionalLight(0xbfdbfe, 1.15);
++    rim.position.set(6, 3.2, -7);
++    scene.add(rim);
++
++    const fill = new THREE.PointLight(0x93c5fd, perfTier === 'low' ? 12 : 22, 18);
+     fill.position.set(6, 4, -5);
+     scene.add(fill);
+ 
+-    return { ground, grid, wall, lights: [hemi, key, fill] };
++    return { ground, grid, wall, lights: [hemi, key, rim, fill] };
+ }
+ 
+ // ---------------------------------------------------------------------------
+@@ -434,8 +653,21 @@ function disposeMaterial(material: THREE.Material): void {
+     material.dispose();
+ }
+ 
++/**
++ * 释放光源持有的 GPU 资源。
++ *
++ * `DirectionalLight.castShadow` 的阴影贴图是一个独立的 GPU 渲染目标
++ * （medium 档 1024² ≈ 4 MB）。它挂在 `light.shadow.map` 上，**不在**场景图里，
++ * 所以 `disposeObject` 遍历不到 —— 不显式 dispose 的话，每切一个场景就漏一张
++ * 阴影贴图（WP05 实测：20 轮切换后纹理计数从 58 涨到 108，线性增长）。
++ */
++function disposeLight(light: THREE.Light): void {
++    const disposable = light as unknown as { dispose?: () => void };
++    disposable.dispose?.();
++}
+ export function disposeObject(obj: THREE.Object3D): void {
+     obj.traverse(child => {
++        if ((child as THREE.Light).isLight) disposeLight(child as THREE.Light);
+         const drawable = child as THREE.Mesh | THREE.Line | THREE.Sprite;
+         // ArrowHelper 的线身和锥头复用 Three.js 的共享几何，只有材质归各实例所有。
+         if (!(child.parent instanceof THREE.ArrowHelper) && 'geometry' in drawable && drawable.geometry) {
+diff --git a/visualization/src/components/simulation3d/rigs/freeFallRig.ts b/visualization/src/components/simulation3d/rigs/freeFallRig.ts
+index a3f440f..1a613cb 100644
+--- a/visualization/src/components/simulation3d/rigs/freeFallRig.ts
++++ b/visualization/src/components/simulation3d/rigs/freeFallRig.ts
+@@ -116,5 +116,26 @@ export const freeFallRig: SceneRig = {
+     getOrigin(params) {
+         const h0 = num(params['h0'] ?? params['height'], 10);
+         return new THREE.Vector3(0, BALL_RADIUS + h0 * WORLD_SCALE, 0);
++    },
++
++    /**
++     * 直接操作（WP05）：上下拖电磁释放头 = 改释放高度 `height`。
++     * 写参数 → 引擎重解落体时间与速度 → 高度尺/释放点标牌/轨迹一起变。
++     */
++    dragHandles(handles) {
++        const h = handles as FreeFallHandles;
++        return [
++            {
++                id: 'release-height',
++                object: h.magnetHead,
++                param: 'height',
++                plane: 'xy' as const,
++                cursor: 'ns-resize',
++                origin: () => h.magnetHead.position.clone(),
++                // 释放口高度 = 球半径 + height × 世界尺度（与 getOrigin 同式）
++                toValue: point => (point.y - BALL_RADIUS) / WORLD_SCALE,
++                label: value => `释放高度 h = ${value.toFixed(1)} m`
++            }
++        ];
+     }
+ };
+diff --git a/visualization/src/components/simulation3d/rigs/inclineRig.ts b/visualization/src/components/simulation3d/rigs/inclineRig.ts
+index 692e889..d6370c6 100644
+--- a/visualization/src/components/simulation3d/rigs/inclineRig.ts
++++ b/visualization/src/components/simulation3d/rigs/inclineRig.ts
+@@ -169,5 +169,31 @@ export const inclineRig: SceneRig = {
+         const angleRad = geometryFor(params, result).angleRad;
+         const along = acceleration.x * Math.cos(angleRad) - acceleration.y * Math.sin(angleRad);
+         if (along !== h.acceleration) updateAcceleration(h, angleRad, acceleration);
++    },
++
++    /**
++     * 直接操作（WP05）：拖斜面板下端 = 改倾角 `theta`。
++     *
++     * 面板绕自身中心旋转且长度固定，下端点为 (x, centerY) 处的切向端点，
++     * 因此 `atan2(centerY − y, x)` 恰好就是倾角 —— 拖到哪就是多少度，
++     * 同时引擎会按新角度重解加速度与运动。
++     */
++    dragHandles(handles, params, result) {
++        const h = handles as InclineRigHandles;
++        return [
++            {
++                id: 'incline-angle',
++                object: h.planeHandles.panel,
++                param: 'theta',
++                plane: 'xy' as const,
++                cursor: 'ns-resize',
++                origin: () => new THREE.Vector3(0, geometryFor(params, result).centerY, 0),
++                toValue: point => {
++                    const geometry = geometryFor(params, result);
++                    return (Math.atan2(geometry.centerY - point.y, point.x) * 180) / Math.PI;
++                },
++                label: value => `倾角 θ = ${value.toFixed(0)}°`
++            }
++        ];
+     }
+ };
+diff --git a/visualization/src/components/simulation3d/rigs/magneticFieldRig.ts b/visualization/src/components/simulation3d/rigs/magneticFieldRig.ts
+index f20ebfd..5cf704a 100644
+--- a/visualization/src/components/simulation3d/rigs/magneticFieldRig.ts
++++ b/visualization/src/components/simulation3d/rigs/magneticFieldRig.ts
+@@ -16,7 +16,7 @@
+ import * as THREE from 'three';
+ import type { SimulationResult } from 'physics-core';
+ import type { SceneRig } from '../EquipmentStage';
+-import { makeCylinder, makeLabelSprite, setSpriteGlyphHeight } from '../primitives';
++import { makeCylinder, makeGlassMaterial, makeLabelSprite, setSpriteGlyphHeight } from '../primitives';
+ import { setLabel } from './params';
+ 
+ /** 磁腔半径 (世界单位) */
+@@ -227,17 +227,20 @@ function stateText(read: MagneticFieldRigReadouts): string {
+ /**
+  * 造一个 ⊙ 符号 (圆圈 + 中心实心点) —— 垂直纸面向外的磁场。
+  * 用几何而不是字符贴图: ⊙ 的字形在不同字体下可能缺失, 几何一定画得出来。
++ *
++ * 注: 本场景的磁场方向由引擎固定为 +z 出纸面(`direction: 'out'`), `Bz` 参数
++ * 下限为 0.01 T, 因此没有"翻转方向"的可调参数 —— 画面只画 ⊙, 与计算一致。
+  */
+ function makeOutOfPageSymbol(radius: number): THREE.Group {
+     const group = new THREE.Group();
+-    const ring = new THREE.Mesh(
+-        new THREE.RingGeometry(radius * 0.78, radius, 24),
+-        new THREE.MeshBasicMaterial({ color: 0x059669, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+-    );
+-    const dot = new THREE.Mesh(
+-        new THREE.CircleGeometry(radius * 0.3, 16),
+-        new THREE.MeshBasicMaterial({ color: 0x059669, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+-    );
++    const material = new THREE.MeshBasicMaterial({
++        color: 0x059669,
++        side: THREE.DoubleSide,
++        transparent: true,
++        opacity: 0.75
++    });
++    const ring = new THREE.Mesh(new THREE.RingGeometry(radius * 0.78, radius, 24), material);
++    const dot = new THREE.Mesh(new THREE.CircleGeometry(radius * 0.3, 16), material);
+     group.add(ring, dot);
+     return group;
+ }
+@@ -265,17 +268,12 @@ export const magneticFieldRig: SceneRig = {
+     buildEquipment(scene, params, result) {
+         const group = new THREE.Group();
+ 
+-        // 1. 圆形匀强磁场腔 (浅绿色半透明圆柱)
++        // 1. 圆形匀强磁场腔 (浅绿色半透明玻璃圆柱)
++        // 用共享玻璃材质：高端档走透射（能看见腔体内的轨迹与符号层次），
++        // 低端档自动回落半透明标准材质。两端都不写深度，否则腔内轨迹会被整段遮掉。
+         const chamber = new THREE.Mesh(
+             new THREE.CylinderGeometry(CHAMBER_RADIUS, CHAMBER_RADIUS, 0.6, 48),
+-            new THREE.MeshStandardMaterial({
+-                color: 0x10b981,
+-                transparent: true,
+-                opacity: 0.12,
+-                roughness: 0.3,
+-                // 不写深度: 半透明腔壁若写深度, 腔内的轨迹线会被整段遮掉
+-                depthWrite: false
+-            })
++            makeGlassMaterial({ color: 0x10b981, opacity: 0.12, thickness: 0.4, roughness: 0.2 })
+         );
+         chamber.rotation.x = Math.PI / 2;
+         chamber.position.set(0, MAGNETIC_FIELD_CENTER_Y, 0);
+diff --git a/visualization/src/components/simulation3d/rigs/opticsRig.ts b/visualization/src/components/simulation3d/rigs/opticsRig.ts
+index 8fb138e..a76266a 100644
+--- a/visualization/src/components/simulation3d/rigs/opticsRig.ts
++++ b/visualization/src/components/simulation3d/rigs/opticsRig.ts
+@@ -150,5 +150,29 @@ export const opticsRig: SceneRig = {
+ 
+     getOrigin(_params) {
+         return new THREE.Vector3(0, CENTER_Y, 0.05);
++    },
++
++    /**
++     * 直接操作（WP05）：沿分度盘拖激光器 = 改入射角 `angle`（光源与光路联动）。
++     *
++     * 激光器摆动臂位于第二象限，位置是 (−sinθ₁·r, centerY + cosθ₁·r)，
++     * 因此 `atan2(−x, y − centerY)` 就是入射角；拖到哪里，引擎就按哪个角度
++     * 重解折射角/临界角/全反射状态，光路、标牌、2D 板书同步。
++     */
++    dragHandles(handles) {
++        const h = handles as OpticsHandles;
++        const arm = h.diskHandles.laserEmitter;
++        return [
++            {
++                id: 'laser-arm',
++                object: arm,
++                param: 'angle',
++                plane: 'xy' as const,
++                cursor: 'grab',
++                origin: () => new THREE.Vector3(0, CENTER_Y, 0.05),
++                toValue: point => (Math.atan2(-point.x, point.y - CENTER_Y) * 180) / Math.PI,
++                label: value => `入射角 θ₁ = ${value.toFixed(1)}°`
++            }
++        ];
+     }
+ };
+diff --git a/visualization/src/components/simulation3d/rigs/projectileRig.ts b/visualization/src/components/simulation3d/rigs/projectileRig.ts
+index 17ce4e5..3b6e14a 100644
+--- a/visualization/src/components/simulation3d/rigs/projectileRig.ts
++++ b/visualization/src/components/simulation3d/rigs/projectileRig.ts
+@@ -157,6 +157,42 @@ export const projectileRig: SceneRig = {
+         const angle = num(params['angle'], 45);
+         const h0 = num(params['h0'], 2);
+         return getVisualLaunchPoint(angle, h0, WORLD_SCALE);
++    },
++
++    /**
++     * 直接操作（WP05）：拖发射筒调发射角、拖升降柱调发射高度。
++     * 两者都只写场景参数 `angle` / `h0`，由引擎重解 → 轨迹、落点垫、高度尺、
++     * 2D 板书一起更新；不是把试管转个方向而已。
++     */
++    dragHandles(handles) {
++        const h = handles as ProjectileHandles;
++        return [
++            {
++                id: 'launcher-angle',
++                object: h.launcher.barrel,
++                param: 'angle',
++                plane: 'xy' as const,
++                cursor: 'ns-resize',
++                // 以支点为圆心：支点 → 指针 的方向就是发射筒指向
++                origin: () => h.launcher.pivot.position.clone(),
++                toValue: point => {
++                    const pivot = h.launcher.pivot.position;
++                    return (Math.atan2(point.y - pivot.y, point.x - pivot.x) * 180) / Math.PI;
++                },
++                label: value => `发射角 θ = ${value.toFixed(0)}°`
++            },
++            {
++                id: 'launcher-height',
++                object: h.launcher.liftColumn,
++                param: 'h0',
++                plane: 'xy' as const,
++                cursor: 'ns-resize',
++                origin: () => h.launcher.liftColumn.position.clone(),
++                // 发射口高度 = 球半径 + h0 × 世界尺度（与 getVisualLaunchPoint 同式）
++                toValue: point => (point.y - BALL_RADIUS) / WORLD_SCALE,
++                label: value => `发射高度 h₀ = ${value.toFixed(1)} m`
++            }
++        ];
+     }
+ };
+ 
+diff --git a/visualization/src/components/simulation3d/rigs/resistanceLawRig.ts b/visualization/src/components/simulation3d/rigs/resistanceLawRig.ts
+index b310f3d..db0db4a 100644
+--- a/visualization/src/components/simulation3d/rigs/resistanceLawRig.ts
++++ b/visualization/src/components/simulation3d/rigs/resistanceLawRig.ts
+@@ -228,5 +228,34 @@ export const resistanceLawRig: SceneRig = {
+         const read = resistanceLawRigReadouts(_params, result);
+         void read;
+         return new THREE.Vector3(0, 0.12, 0);
++    },
++
++    /**
++     * 直接操作（WP05）—— 滑动变阻器/测量夹：左右拖滑夹改接入长度 `length`。
++     *
++     * 滑夹位置按对数刻度映射（L 跨 0.01~100 m 四个数量级，线性刻度会把
++     * 小长度全挤在左端）。拖动只反解出 L 写回参数，R = ρ·L/S 由引擎重算，
++     * 读数标牌、R-L 曲线、2D 板书同步更新 —— 不是把夹子挪个位置。
++     */
++    dragHandles(handles) {
++        const h = handles as ResistanceBoardHandles;
++        const usable = 3.2 - 0.6;
++        const lo = Math.log10(L_DISPLAY_MIN);
++        const hi = Math.log10(L_DISPLAY_MAX);
++        return [
++            {
++                id: 'rheostat-clip',
++                object: h.clip,
++                param: 'length',
++                plane: 'xz' as const,
++                cursor: 'ew-resize',
++                origin: () => new THREE.Vector3(STAGE_CENTER_X + h.clip.position.x, 0.2, h.clip.position.z),
++                toValue: point => {
++                    const ratio = THREE.MathUtils.clamp((point.x - STAGE_CENTER_X + usable / 2) / usable, 0.05, 0.95);
++                    return Math.pow(10, lo + ratio * (hi - lo));
++                },
++                label: value => `接入长度 L = ${value.toFixed(2)} m`
++            }
++        ];
+     }
+ };
+diff --git a/visualization/src/components/simulation3d/stageInteraction.ts b/visualization/src/components/simulation3d/stageInteraction.ts
+new file mode 100644
+index 0000000..9cb1ab8
+--- /dev/null
++++ b/visualization/src/components/simulation3d/stageInteraction.ts
+@@ -0,0 +1,398 @@
++/**
++ * 3D 器材直接操作（射线拾取拖拽 / 点选）—— WP05 交互层
++ *
++ * 设计约束（关键）：**拖拽绝不直接改 mesh**。
++ * 拖拽只产出「参数补丁」，写回 store → 引擎重解 → rig.updateEquipment 把器材摆到
++ * 新参数对应的位置。于是：
++ *   - 拖拽松手前后器材位置一致（不会出现 mesh 漂移、物理没变）；
++ *   - 读数标牌、2D 板书、图表、轨迹全部自动跟随（同一份参数 / 同一份结果）；
++ *   - 越界由场景声明的参数范围 clamp，不可能拖出非法物理量。
++ *
++ * 本模块只做「屏幕指针 → 参数值」的几何换算与事件编排，不持有 React 状态，
++ * 便于单测（JSDOM 下 three 的数学部分可用，无需 WebGL）。
++ */
++import * as THREE from 'three';
++
++/** 拖拽参考平面：器材所在的三个主平面之一 */
++export type DragPlane = 'xy' | 'xz' | 'yz';
++
++/** 参数范围（由场景参数声明提供） */
++export interface ParamBounds {
++    min: number;
++    max: number;
++    /** 离散参数的量化步长（如砝码个数 1）；缺省连续 */
++    step?: number;
++}
++
++/**
++ * 可拖拽手柄。由 rig 在 `dragHandles()` 里返回，`object` 是拾取目标（含子节点）。
++ */
++export interface StageDragHandle {
++    /** 稳定 id（调试与测试用；拖动中按 id 重新解析最新闭包） */
++    id: string;
++    /** 拾取对象 */
++    object: THREE.Object3D;
++    /** 目标参数名（必须是当前场景声明的参数） */
++    param: string;
++    /** 拖拽参考平面 */
++    plane: DragPlane;
++    /** 世界点 → 参数值（rig 提供，内部可读当前参数） */
++    toValue(point: THREE.Vector3, params: Record<string, number>): number;
++    /** 参考平面过点（缺省用 object 世界坐标；拖动开始时锁定，避免拖拽漂移） */
++    origin?(params: Record<string, number>): THREE.Vector3;
++    /** 光标样式；缺省 grab */
++    cursor?: string;
++    /** 拖动 HUD 文案 */
++    label?(value: number): string;
++    /** 参数范围（缺省由舞台按场景参数声明补齐） */
++    bounds?: ParamBounds;
++}
++
++/** 可点选手柄（离散动作：如翻转磁场方向） */
++export interface StagePickHandle {
++    id: string;
++    object: THREE.Object3D;
++    /** 返回参数补丁；null = 本次点击不改参数 */
++    onPick(params: Record<string, number>): Record<string, number> | null;
++    cursor?: string;
++    label?: string;
++}
++
++/** 参数范围 clamp + 量化（纯函数，便于单测） */
++export function quantizeParamValue(value: number, bounds: ParamBounds | undefined): number {
++    if (!Number.isFinite(value)) return value;
++    let next = value;
++    const step = bounds?.step;
++    if (typeof step === 'number' && Number.isFinite(step) && step > 0) {
++        next = Math.round(next / step) * step;
++    }
++    if (!bounds) return next;
++    if (Number.isFinite(bounds.min)) next = Math.max(bounds.min, next);
++    if (Number.isFinite(bounds.max)) next = Math.min(bounds.max, next);
++    return next;
++}
++
++/** 平面法线（纯函数） */
++export function dragPlaneNormal(plane: DragPlane): THREE.Vector3 {
++    if (plane === 'xy') return new THREE.Vector3(0, 0, 1);
++    if (plane === 'xz') return new THREE.Vector3(0, 1, 0);
++    return new THREE.Vector3(1, 0, 0);
++}
++
++/** 屏幕坐标 → 归一化设备坐标（纯函数） */
++export function pointerToNdc(
++    clientX: number,
++    clientY: number,
++    rect: { left: number; top: number; width: number; height: number },
++    out = new THREE.Vector2()
++): THREE.Vector2 {
++    const width = Math.max(1, rect.width);
++    const height = Math.max(1, rect.height);
++    return out.set(((clientX - rect.left) / width) * 2 - 1, -((clientY - rect.top) / height) * 2 + 1);
++}
++
++/** 世界坐标 → 屏幕像素（相对 canvas 左上角；visible=false 表示在相机背后） */
++export function worldToScreen(
++    point: THREE.Vector3,
++    camera: THREE.Camera,
++    rect: { width: number; height: number }
++): { x: number; y: number; visible: boolean } {
++    const ndc = point.clone().project(camera);
++    return {
++        x: ((ndc.x + 1) * rect.width) / 2,
++        y: ((1 - ndc.y) * rect.height) / 2,
++        visible: ndc.z > -1 && ndc.z < 1
++    };
++}
++
++const HANDLE_KEY = '__physvisHandle';
++
++interface HandleTag {
++    dragId?: string;
++    pickId?: string;
++}
++
++function tagOf(object: THREE.Object3D): HandleTag | undefined {
++    return object.userData[HANDLE_KEY] as HandleTag | undefined;
++}
++
++/** 从命中对象向上找到注册过手柄的祖先 */
++function ownerHandleId(object: THREE.Object3D, kind: 'dragId' | 'pickId'): string | null {
++    let node: THREE.Object3D | null = object;
++    while (node) {
++        const tag = tagOf(node);
++        const id = tag?.[kind];
++        if (id) return id;
++        node = node.parent;
++    }
++    return null;
++}
++
++export interface InteractionCallbacks {
++    /** 拖拽产出参数值（已 clamp）；由舞台写回 store 并触发真实求解 */
++    onEdit(handle: StageDragHandle, value: number, phase: 'start' | 'move' | 'end'): void;
++    /** 点选产出参数补丁 */
++    onPick(handle: StagePickHandle, patch: Record<string, number>): void;
++    /** 悬停提示（null = 离开） */
++    onHover(hint: { label: string; cursor: string } | null): void;
++}
++
++export interface InteractionOptions {
++    canvas: HTMLCanvasElement;
++    camera: THREE.PerspectiveCamera;
++    /** OrbitControls 实例（拖拽期间禁用，避免相机跟着转） */
++    controls: { enabled: boolean; update(): void };
++    params(): Record<string, number>;
++}
++
++const DRAG_THRESHOLD_PX = 2;
++
++/**
++ * 舞台交互控制器。
++ *
++ * 事件挂载顺序很重要：OrbitControls 在构造时就给 canvas 挂了**冒泡阶段**的
++ * pointerdown。我们在**捕获阶段**监听并 stopPropagation，命中器材时 OrbitControls
++ * 根本收不到这次按下 —— 否则拖器材会同时转动相机。
++ */
++export class StageInteractionController {
++    private canvas: HTMLCanvasElement;
++    private camera: THREE.PerspectiveCamera;
++    private controls: InteractionOptions['controls'];
++    private params: InteractionOptions['params'];
++    private callbacks: InteractionCallbacks;
++
++    private drags = new Map<string, StageDragHandle>();
++    private picks = new Map<string, StagePickHandle>();
++    private tagged = new Set<THREE.Object3D>();
++
++    private raycaster = new THREE.Raycaster();
++    private ndc = new THREE.Vector2();
++    private point = new THREE.Vector3();
++    private ray = new THREE.Ray();
++
++    private active: {
++        handle: StageDragHandle;
++        plane: THREE.Plane;
++        startX: number;
++        startY: number;
++        pointerId: number;
++        moved: boolean;
++    } | null = null;
++
++    private hovered: string | null = null;
++    private disposed = false;
++
++    constructor(options: InteractionOptions, callbacks: InteractionCallbacks) {
++        this.canvas = options.canvas;
++        this.camera = options.camera;
++        this.controls = options.controls;
++        this.params = options.params;
++        this.callbacks = callbacks;
++
++        this.canvas.addEventListener('pointerdown', this.onPointerDown, true);
++        // 移动监听挂 window：拖拽时指针可能移出画布（甚至移出窗口边缘），
++        // 只挂 canvas 会让拖拽在边界处"卡住"。
++        window.addEventListener('pointermove', this.onPointerMove, { capture: true, passive: true });
++        this.canvas.addEventListener('pointerleave', this.onPointerLeave, true);
++        window.addEventListener('pointerup', this.onPointerUp, true);
++        window.addEventListener('pointercancel', this.onPointerUp, true);
++    }
++
++    /** 注册本轮手柄（每次参数/结果变化都会重注册，闭包读到的是最新参数） */
++    setHandles(drags: readonly StageDragHandle[], picks: readonly StagePickHandle[]): void {
++        // 先摘掉上一轮的标记，避免旧对象继续可拾取
++        for (const object of this.tagged) {
++            delete object.userData[HANDLE_KEY];
++        }
++        this.tagged.clear();
++
++        this.drags = new Map(drags.map(drag => [drag.id, drag]));
++        this.picks = new Map(picks.map(pick => [pick.id, pick]));
++
++        for (const drag of drags) {
++            const tag = tagOf(drag.object) ?? {};
++            drag.object.userData[HANDLE_KEY] = { ...tag, dragId: drag.id };
++            this.tagged.add(drag.object);
++        }
++        for (const pick of picks) {
++            const tag = tagOf(pick.object) ?? {};
++            pick.object.userData[HANDLE_KEY] = { ...tag, pickId: pick.id };
++            this.tagged.add(pick.object);
++        }
++        if (this.hovered && !this.drags.has(this.hovered)) {
++            this.hovered = null;
++            this.callbacks.onHover(null);
++            this.applyCursor(null);
++        }
++    }
++
++    /** 是否正处于拖拽中（舞台据此暂停按需渲染的「空闲不重绘」判断） */
++    isDragging(): boolean {
++        return this.active !== null;
++    }
++
++    dispose(): void {
++        if (this.disposed) return;
++        this.disposed = true;
++        this.canvas.removeEventListener('pointerdown', this.onPointerDown, true);
++        window.removeEventListener('pointermove', this.onPointerMove, true);
++        this.canvas.removeEventListener('pointerleave', this.onPointerLeave, true);
++        window.removeEventListener('pointerup', this.onPointerUp, true);
++        window.removeEventListener('pointercancel', this.onPointerUp, true);
++        for (const object of this.tagged) delete object.userData[HANDLE_KEY];
++        this.tagged.clear();
++        this.drags.clear();
++        this.picks.clear();
++        this.active = null;
++        this.controls.enabled = true;
++    }
++
++    private applyCursor(cursor: string | null): void {
++        this.canvas.style.cursor = cursor ?? '';
++    }
++
++    private pickAt(clientX: number, clientY: number): { drag?: StageDragHandle; pick?: StagePickHandle } | null {
++        const rect = this.canvas.getBoundingClientRect();
++        pointerToNdc(clientX, clientY, rect, this.ndc);
++        this.raycaster.setFromCamera(this.ndc, this.camera);
++        const targets: THREE.Object3D[] = [];
++        for (const drag of this.drags.values()) targets.push(drag.object);
++        for (const pick of this.picks.values()) targets.push(pick.object);
++        if (targets.length === 0) return null;
++        const hits = this.raycaster.intersectObjects(targets, true);
++        for (const hit of hits) {
++            const dragId = ownerHandleId(hit.object, 'dragId');
++            if (dragId) {
++                const drag = this.drags.get(dragId);
++                if (drag) return { drag };
++            }
++            const pickId = ownerHandleId(hit.object, 'pickId');
++            if (pickId) {
++                const pick = this.picks.get(pickId);
++                if (pick) return { pick };
++            }
++        }
++        return null;
++    }
++
++    private planeFor(handle: StageDragHandle): THREE.Plane {
++        const normal = dragPlaneNormal(handle.plane);
++        const origin = handle.origin?.(this.params()) ?? handle.object.getWorldPosition(new THREE.Vector3());
++        return new THREE.Plane().setFromNormalAndCoplanarPoint(normal, origin);
++    }
++
++    private pointOnPlane(clientX: number, clientY: number, plane: THREE.Plane): THREE.Vector3 | null {
++        const rect = this.canvas.getBoundingClientRect();
++        pointerToNdc(clientX, clientY, rect, this.ndc);
++        this.raycaster.setFromCamera(this.ndc, this.camera);
++        this.ray.copy(this.raycaster.ray);
++        const hit = this.ray.intersectPlane(plane, this.point);
++        return hit ? this.point.clone() : null;
++    }
++
++    private onPointerDown = (event: PointerEvent): void => {
++        if (this.disposed || this.active) return;
++        if (event.button !== 0) return;
++        const hit = this.pickAt(event.clientX, event.clientY);
++        if (!hit) return;
++
++        // 命中器材 —— 拦住事件，OrbitControls(冒泡阶段) 收不到这次按下
++        event.stopPropagation();
++        event.preventDefault();
++
++        if (hit.pick) {
++            const patch = hit.pick.onPick(this.params());
++            if (patch && Object.keys(patch).length > 0) this.callbacks.onPick(hit.pick, patch);
++            return;
++        }
++        const handle = hit.drag!;
++        const plane = this.planeFor(handle);
++        this.active = {
++            handle,
++            plane,
++            startX: event.clientX,
++            startY: event.clientY,
++            pointerId: event.pointerId,
++            moved: false
++        };
++        this.controls.enabled = false;
++        this.controls.update();
++        this.applyCursor(handle.cursor ?? 'grabbing');
++        const startValue = this.valueAt(event.clientX, event.clientY, plane, handle);
++        if (startValue !== null) this.callbacks.onEdit(handle, startValue, 'start');
++    };
++
++    private valueAt(clientX: number, clientY: number, plane: THREE.Plane, handle: StageDragHandle): number | null {
++        const point = this.pointOnPlane(clientX, clientY, plane);
++        if (!point) return null;
++        const value = handle.toValue(point, this.params());
++        if (!Number.isFinite(value)) return null;
++        return quantizeParamValue(value, handle.bounds);
++    }
++
++    private onPointerMove = (event: PointerEvent): void => {
++        if (this.disposed) return;
++        const active = this.active;
++        if (!active) {
++            // 悬停只探测画布内的指针；不拖拽时不参与任何物理
++            if (event.target !== this.canvas) return;
++            const hit = this.pickAt(event.clientX, event.clientY);
++            const handle = hit?.drag;
++            const next = handle?.id ?? null;
++            if (next !== this.hovered) {
++                this.hovered = next;
++                if (handle) {
++                    const value = this.valueAt(event.clientX, event.clientY, this.planeFor(handle), handle);
++                    this.callbacks.onHover({
++                        label: handle.label?.(value ?? NaN) ?? `${handle.param}`,
++                        cursor: handle.cursor ?? 'grab'
++                    });
++                    this.applyCursor(handle.cursor ?? 'grab');
++                } else {
++                    this.callbacks.onHover(null);
++                    this.applyCursor(hit?.pick ? (hit.pick.cursor ?? 'pointer') : null);
++                }
++            }
++            return;
++        }
++        if (event.pointerId !== active.pointerId) return;
++        if (
++            !active.moved &&
++            Math.abs(event.clientX - active.startX) < DRAG_THRESHOLD_PX &&
++            Math.abs(event.clientY - active.startY) < DRAG_THRESHOLD_PX
++        ) {
++            return;
++        }
++        active.moved = true;
++        event.stopPropagation();
++        // 拖动中按 id 重新解析手柄：参数变化后 rig 会给出新的闭包与平面
++        const latest = this.drags.get(active.handle.id) ?? active.handle;
++        const value = this.valueAt(event.clientX, event.clientY, active.plane, latest);
++        if (value === null) return;
++        this.callbacks.onEdit(latest, value, 'move');
++    };
++
++    private onPointerUp = (event: PointerEvent): void => {
++        const active = this.active;
++        if (!active) return;
++        if (event.pointerId !== active.pointerId) return;
++        this.active = null;
++        this.controls.enabled = true;
++        const latest = this.drags.get(active.handle.id) ?? active.handle;
++        const value = this.valueAt(event.clientX, event.clientY, active.plane, latest);
++        if (value !== null) this.callbacks.onEdit(latest, value, 'end');
++        this.applyCursor(null);
++        this.hovered = null;
++        this.callbacks.onHover(null);
++        this.controls.update();
++    };
++
++    private onPointerLeave = (): void => {
++        if (this.active) return;
++        if (this.hovered) {
++            this.hovered = null;
++            this.callbacks.onHover(null);
++        }
++        this.applyCursor(null);
++    };
++}
+diff --git a/visualization/src/components/simulation3d/stageMeasure.ts b/visualization/src/components/simulation3d/stageMeasure.ts
+new file mode 100644
+index 0000000..eea185c
+--- /dev/null
++++ b/visualization/src/components/simulation3d/stageMeasure.ts
+@@ -0,0 +1,201 @@
++/**
++ * 舞台测量接口（测量尺 / 光电门的真实数据源）—— WP05
++ *
++ * 背景：原 `MeasurementToolbox` 用「视口像素 → 假定 100px = 1m」的换算，
++ * 光电门更是拿**门在屏幕上的横坐标**去和「播放进度百分比」比大小决定何时触发
++ * （见旧实现 `thresholdA = (gateA.pos.x - 50) / ...` 与 `normTime` 的比对）。
++ * 那条链路和器材、相机、引擎全都无关 —— 换个视角读数就变，是被审计口径点名的
++ * 「只改 UI、不接物理」。
++ *
++ * 本模块把测量建立在同一份真源上：
++ *   - 空间：屏幕点经相机射线投到 **器材所在平面**（由 rig 声明），再按 rig 的
++ *     米/世界单位换算，得到真实米数；
++ *   - 时间：光电门穿越时刻由**引擎轨迹**逐帧世界位置与门位置的符号变化插值求出，
++ *     速度取引擎在该时刻的速度大小。
++ *
++ * 纯函数部分（`analyzeGateCrossings` / `measureSpan`）不依赖 three 的渲染能力，
++ * 可在 JSDOM 下直接单测。
++ */
++
++export type ApparatusPlane = 'xy' | 'xz';
++
++/** 测量用的一帧：引擎时刻 + 世界坐标 + 速率 */
++export interface MeasureSample {
++    t: number;
++    world: { x: number; y: number; z: number };
++    /** 引擎速率 (m/s) */
++    speed: number;
++}
++
++export interface GateDefinition {
++    id: 'A' | 'B';
++    world: { x: number; y: number; z: number };
++}
++
++export interface GateCrossing {
++    gateId: 'A' | 'B';
++    /** 穿越时刻 (s) */
++    t: number;
++    /** 引擎在该时刻的速率 (m/s) */
++    speed: number;
++    valid: boolean;
++}
++
++/**
++ * 舞台向测量工具箱暴露的只读接口。由 EquipmentStage 每帧之外（参数/结果/尺寸变化时）
++ * 刷新实现，`MeasurementToolbox` 只读它，不反向写物理。
++ */
++export interface StageMeasureApi {
++    /** 屏幕坐标（client）→ 器材平面世界坐标 */
++    screenToPlane(clientX: number, clientY: number): { x: number; y: number; z: number } | null;
++    /** 世界坐标 → canvas 内像素坐标 */
++    worldToScreen(point: { x: number; y: number; z: number }): { x: number; y: number; visible: boolean } | null;
++    /** canvas 的视口矩形（client 坐标） */
++    canvasRect(): { left: number; top: number; width: number; height: number };
++    /** 世界单位 → 米（由 rig.worldScale 推导） */
++    metersPerUnit(): number;
++    /** 引擎轨迹的世界采样（缓存，随结果/参数变化重建） */
++    samples(): readonly MeasureSample[];
++    /** 器材平面 */
++    plane(): ApparatusPlane;
++    /** 当前物理时刻 */
++    time(): number;
++    /** 是否已有可测量的引擎结果 */
++    ready(): boolean;
++}
++
++/** 向量点积（纯函数，避免为一行数学引入 three 依赖） */
++function dot(a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }): number {
++    return a.x * b.x + a.y * b.y + a.z * b.z;
++}
++
++/**
++ * 由轨迹采样求「运动方向单位向量」。
++ * 取首末位移即可：光电门只需要一个投影轴，弯曲轨迹（圆周/抛体）上仍成立，
++ * 因为门是固定的一条法线面，穿越判定只关心该轴上的符号变化。
++ */
++export function motionAxisOf(samples: readonly MeasureSample[]): { x: number; y: number; z: number } | null {
++    if (samples.length < 2) return null;
++    const first = samples[0]!;
++    const last = samples[samples.length - 1]!;
++    const dx = last.world.x - first.world.x;
++    const dy = last.world.y - first.world.y;
++    const dz = last.world.z - first.world.z;
++    const length = Math.hypot(dx, dy, dz);
++    if (!(length > 1e-9)) return null;
++    return { x: dx / length, y: dy / length, z: dz / length };
++}
++
++/**
++ * 光电门穿越分析（纯函数）。
++ *
++ * 对每个门：把轨迹点投影到运动轴上，得到相对门的有符号距离 s(t)。
++ * 相邻两帧 s 变号即穿越，穿越时刻线性插值，速度取该区间的引擎速率插值。
++ * 这也是真实光电门的工作原理 —— 挡光片掠过光轴，计时器记录光被遮住的区间。
++ */
++export function analyzeGateCrossings(
++    samples: readonly MeasureSample[],
++    gates: readonly GateDefinition[],
++    axis: { x: number; y: number; z: number } | null = motionAxisOf(samples)
++): GateCrossing[] {
++    return gates.map(gate => {
++        if (!axis || samples.length < 2) return { gateId: gate.id, t: NaN, speed: NaN, valid: false };
++        const signed = (sample: MeasureSample): number =>
++            dot(
++                {
++                    x: sample.world.x - gate.world.x,
++                    y: sample.world.y - gate.world.y,
++                    z: sample.world.z - gate.world.z
++                },
++                axis
++            );
++        let previousSigned = signed(samples[0]!);
++        for (let i = 1; i < samples.length; i++) {
++            const current = signed(samples[i]!);
++            if ((previousSigned < 0 && current >= 0) || (previousSigned > 0 && current <= 0)) {
++                const prev = samples[i - 1]!;
++                const next = samples[i]!;
++                const span = Math.abs(previousSigned) + Math.abs(current);
++                const alpha = span > 1e-12 ? Math.abs(previousSigned) / span : 0;
++                return {
++                    gateId: gate.id,
++                    t: prev.t + (next.t - prev.t) * alpha,
++                    speed: prev.speed + (next.speed - prev.speed) * alpha,
++                    valid: true
++                };
++            }
++            previousSigned = current;
++        }
++        return { gateId: gate.id, t: NaN, speed: NaN, valid: false };
++    });
++}
++
++/** 两门之间的真实测量量（纯函数） */
++export interface DualGateResult {
++    /** 两门间距 Δs (m) */
++    distanceM: number;
++    /** 两门穿越时间差 Δt (s) */
++    deltaT: number;
++    /** 由 Δv/Δt 得到的平均加速度 (m/s²) */
++    accel: number;
++    /** 平均速度 Δs/Δt (m/s) */
++    averageSpeed: number;
++    valid: boolean;
++}
++
++export function dualGateResult(
++    crossingA: GateCrossing | undefined,
++    crossingB: GateCrossing | undefined,
++    distanceM: number
++): DualGateResult {
++    const valid =
++        Boolean(crossingA?.valid && crossingB?.valid) &&
++        Number.isFinite(crossingA!.t) &&
++        Number.isFinite(crossingB!.t) &&
++        Math.abs(crossingB!.t - crossingA!.t) > 1e-9;
++    if (!valid) {
++        return {
++            distanceM: Number.isFinite(distanceM) ? distanceM : NaN,
++            deltaT: NaN,
++            accel: NaN,
++            averageSpeed: NaN,
++            valid: false
++        };
++    }
++    const deltaT = Math.abs(crossingB!.t - crossingA!.t);
++    return {
++        distanceM,
++        deltaT,
++        accel: (crossingB!.speed - crossingA!.speed) / deltaT,
++        averageSpeed: distanceM / deltaT,
++        valid: true
++    };
++}
++
++/** 两点间的真实空间距离（世界单位 → 米由 metersPerUnit 换算） */
++export function measureSpan(
++    a: { x: number; y: number; z: number },
++    b: { x: number; y: number; z: number },
++    metersPerUnit: number
++): { lengthM: number; dxM: number; dyM: number; angleDeg: number } {
++    const dx = b.x - a.x;
++    const dy = b.y - a.y;
++    const dz = b.z - a.z;
++    const lengthWorld = Math.hypot(dx, dy, dz) * metersPerUnit;
++    return {
++        lengthM: lengthWorld,
++        dxM: Math.hypot(dx, dz) * metersPerUnit,
++        dyM: Math.abs(dy) * metersPerUnit,
++        angleDeg: ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360
++    };
++}
++
++/**
++ * 舞台测量数据源约定。
++ *
++ * 由 `SceneStage` 持有可变引用并同时交给 `EquipmentStage`（写入实现）与
++ * `MeasurementToolbox`（读取），2D 模式下引用被清空 —— 工具箱只挂在 3D 分支，
++ * 不会拿到过期的 3D 投影。用 ref 而不是 context，是为了让工具箱在
++ * `simulationResult / currentTime` 变化时按已有订阅重算，不必额外广播。
++ */
++export type StageMeasureSink = { current: StageMeasureApi | null };
+diff --git a/visualization/src/components/simulation3d/webglCapability.ts b/visualization/src/components/simulation3d/webglCapability.ts
+new file mode 100644
+index 0000000..8d9ae74
+--- /dev/null
++++ b/visualization/src/components/simulation3d/webglCapability.ts
+@@ -0,0 +1,167 @@
++/**
++ * WebGL 能力探测 (WP05 渲染可靠性专项)
++ *
++ * 目的：把「浏览器到底能不能给我们一个 WebGL 上下文」从**运行时抛异常**提前成
++ * **可判定的探测结果**。原实现直接 `new THREE.WebGLRenderer()`，在无 GPU / 禁用
++ * WebGL / 驱动黑名单的环境里抛错 → ErrorBoundary 兜底回退 2D，但：
++ *   1. 用户看到的是「渲染出错」，不是「你的浏览器/设备不支持 3D」；
++ *   2. 每个 3D 场景都要重新踩一次同样的异常（失败不可记忆）；
++ *   3. 异常发生在 React 渲染期，堆栈里看不出根因。
++ *
++ * 探测本身会真的创建一个上下文（这是唯一可靠的判定方式），但**立即**用
++ * `WEBGL_lose_context` 释放，不把探测用的上下文留在 GPU 上 —— 否则一次探测就
++ * 白占一个上下文配额（浏览器通常只给 8～16 个）。
++ */
++
++/** 探测结果。version = 0 表示两个版本都拿不到上下文。 */
++export interface WebGLSupport {
++    supported: boolean;
++    /** 可用的最高 WebGL 版本；0 = 不可用 */
++    version: 2 | 1 | 0;
++    /** 不支持时的可读原因（直接用于界面提示） */
++    reason?: string;
++}
++
++export interface WebGLProbeOptions {
++    /** 注入 canvas 工厂（供测试构造「无 GL」环境） */
++    createCanvas?: () => HTMLCanvasElement | null;
++    /** 是否复用上一次探测结果（默认复用；测试可关掉） */
++    useCache?: boolean;
++}
++
++/** 探测用上下文属性：只要能创建即可，不要额外占资源 */
++const PROBE_ATTRIBUTES: WebGLContextAttributes = {
++    alpha: true,
++    depth: false,
++    stencil: false,
++    antialias: false,
++    premultipliedAlpha: false,
++    preserveDrawingBuffer: false,
++    failIfMajorPerformanceCaveat: false
++};
++
++let cached: WebGLSupport | null = null;
++
++function releaseContext(gl: WebGLRenderingContext | WebGL2RenderingContext): void {
++    try {
++        const lose = gl.getExtension('WEBGL_lose_context');
++        lose?.loseContext();
++    } catch {
++        // 部分实现不提供该扩展；上下文由 GC 回收即可
++    }
++}
++
++function createDefaultCanvas(): HTMLCanvasElement | null {
++    if (typeof document === 'undefined') return null;
++    try {
++        return document.createElement('canvas');
++    } catch {
++        return null;
++    }
++}
++
++function tryContext(
++    canvas: HTMLCanvasElement,
++    kind: 'webgl2' | 'webgl'
++): { gl: WebGLRenderingContext | WebGL2RenderingContext | null; error?: string } {
++    try {
++        const gl = canvas.getContext(kind, PROBE_ATTRIBUTES) as WebGLRenderingContext | WebGL2RenderingContext | null;
++        return { gl };
++    } catch (error) {
++        return { gl: null, error: error instanceof Error ? error.message : String(error) };
++    }
++}
++
++/**
++ * 探测当前环境能否创建 WebGL 上下文。结果默认缓存（同一次会话内不重复探测），
++ * 因为设备能力在同一页面生命周期内不会变化。
++ */
++export function probeWebGLSupport(options: WebGLProbeOptions = {}): WebGLSupport {
++    const useCache = options.useCache ?? true;
++    if (useCache && cached) return cached;
++
++    const canvas = (options.createCanvas ?? createDefaultCanvas)();
++    if (!canvas) {
++        const result: WebGLSupport = { supported: false, version: 0, reason: '当前环境没有可用的画布，无法初始化 3D' };
++        if (useCache) cached = result;
++        return result;
++    }
++
++    const attempt2 = tryContext(canvas, 'webgl2');
++    if (attempt2.gl) {
++        releaseContext(attempt2.gl);
++        const result: WebGLSupport = { supported: true, version: 2 };
++        if (useCache) cached = result;
++        return result;
++    }
++
++    const attempt1 = tryContext(canvas, 'webgl');
++    if (attempt1.gl) {
++        releaseContext(attempt1.gl);
++        const result: WebGLSupport = { supported: true, version: 1 };
++        if (useCache) cached = result;
++        return result;
++    }
++
++    const detail = attempt2.error ?? attempt1.error;
++    const result: WebGLSupport = {
++        supported: false,
++        version: 0,
++        reason: detail
++            ? `WebGL 初始化失败：${detail}`
++            : '当前浏览器或显卡驱动未启用 WebGL，3D 器材不可用（已回退 2D 板书）'
++    };
++    if (useCache) cached = result;
++    return result;
++}
++
++/** 清空缓存 —— 供「重试 3D」按钮与测试使用。 */
++export function resetWebGLProbeCache(): void {
++    cached = null;
++}
++
++/** 探测结果的可读文案（界面直接用）。 */
++export function describeWebGLSupport(support: WebGLSupport): string {
++    return support.supported ? `WebGL ${support.version}` : (support.reason ?? 'WebGL 不可用');
++}
++
++/**
++ * 渲染性能档位 —— 低端设备降级通道。
++ *
++ * 与 `shadowQuality` 的分档信号同源（逻辑核数），但用途不同：
++ *   shadowQuality 决定阴影贴图尺寸，本函数决定**是否启用昂贵特性**
++ *   （环境反射 PMREM、透射玻璃、像素比上限）。
++ *
++ * 判定缺失/非法（jsdom、SSR）→ medium，与基线行为一致。
++ */
++export type RenderPerfTier = 'low' | 'medium' | 'high';
++
++export function detectRenderPerfTier(hardwareConcurrency?: number): RenderPerfTier {
++    const cores = hardwareConcurrency;
++    if (typeof cores !== 'number' || !Number.isFinite(cores) || cores <= 0) return 'medium';
++    if (cores <= 4) return 'low';
++    if (cores >= 8) return 'high';
++    return 'medium';
++}
++
++/** 从当前环境读取性能档位（无 navigator 时回落 medium）。 */
++export function currentRenderPerfTier(): RenderPerfTier {
++    const cores = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency : undefined;
++    return detectRenderPerfTier(cores);
++}
++
++/**
++ * 像素比上限 —— 低端设备压到 1，避免 4K 屏 + 弱 GPU 每帧填充率爆掉。
++ * 与 `StageRenderer` 原 `Math.min(devicePixelRatio, 2)` 保持上限一致。
++ */
++export function pixelRatioCap(tier: RenderPerfTier): number {
++    return tier === 'low' ? 1 : 2;
++}
++
++/**
++ * 是否启用昂贵材质特性（透射玻璃 / 环境反射）。
++ * 低端设备关闭：透射会额外跑一遍 screen-space refraction pass。
++ */
++export function supportsExpensiveMaterial(tier: RenderPerfTier): boolean {
++    return tier !== 'low';
++}
+diff --git a/visualization/src/components/tools/MeasurementToolbox.tsx b/visualization/src/components/tools/MeasurementToolbox.tsx
+index 0e0773b..d7632a3 100644
+--- a/visualization/src/components/tools/MeasurementToolbox.tsx
++++ b/visualization/src/components/tools/MeasurementToolbox.tsx
+@@ -1,46 +1,48 @@
+-import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
++import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+ import { useSimulationStore } from '../../store/simulationStore';
+-import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
+-import { getPlaybackPlan } from '../../scientific/playbackPlan';
++import {
++    analyzeGateCrossings,
++    dualGateResult,
++    measureSpan,
++    motionAxisOf,
++    type StageMeasureSink
++} from '../simulation3d/stageMeasure';
+ 
+ interface Point {
+     x: number;
+     y: number;
+ }
+ 
+-interface PhotogateState {
+-    id: 'A' | 'B';
+-    name: string;
+-    pos: Point; // in viewport px
+-    color: string;
+-    isBlocked: boolean;
+-    lastTriggerTime: number | null;
+-    dtMs: number | null;
+-    speed: number | null;
+-}
++/** 挡光片宽度（米）—— 真实实验里是固定在滑块上的遮光板宽度，这里取教材常用的 5 cm */
++const FLAG_WIDTH_M = 0.05;
+ 
+ /**
+- * 舞台悬浮交互测量工具箱 (方案 B 核心)
+- * 支持：
+- * 1. 📏 自由拖拽/旋转/伸缩毫米刻度直尺 (Acrylic Draggable Ruler)
+- * 2. ⏱️ 自由摆放双光电门测速仪 (Interactive Dual Photogate Timer)
++ * 舞台悬浮交互测量工具箱
++ *
++ * WP05 重做：读数来自**真实几何与真实求解**，不是屏幕像素假映射。
++ *   - 测量尺：屏幕落点经相机射线投到器材平面（`StageMeasureApi.screenToPlane`），
++ *     再按 rig 的「米/世界单位」换算 → 长度、Δx、Δy、倾角都是器材上的真实距离；
++ *   - 光电门：门的位置同样是器材平面上的世界点，穿越时刻由**引擎轨迹**逐点
++ *     投影到运动轴上取符号变化插值（`analyzeGateCrossings`），速度/加速度来自
++ *     引擎速度序列。
++ *
++ * 旧实现的两个致命点已删除：
++ *   1. `pxPerMeter = 100` 的假定换算（与 rig 的世界尺度无关，换视角读数就变）；
++ *   2. 用门在屏幕上的横坐标和「播放进度百分比」比大小决定何时"挡光"
++ *      （`thresholdA = (gateA.pos.x - 50) / ...` vs `normTime`）—— 那是动画，不是测量。
+  */
+-export function MeasurementToolbox() {
++export function MeasurementToolbox({ measureSink }: { measureSink?: StageMeasureSink }) {
+     const containerRef = useRef<HTMLDivElement>(null);
+ 
+-    // 工具开启状态
+     const [rulerOpen, setRulerOpen] = useState(false);
+     const [photogateOpen, setPhotogateOpen] = useState(false);
+ 
+     // =========================================================================
+-    // 1. 直尺状态 (Ruler)
++    // 1. 直尺状态（端点用容器内像素保存，测量时换算到器材平面世界坐标）
+     // =========================================================================
+-    // 端点 A 与端点 B (屏幕像素坐标)
+     const [pointA, setPointA] = useState<Point>({ x: 80, y: 320 });
+     const [pointB, setPointB] = useState<Point>({ x: 380, y: 320 });
+     const [rulerScaleUnit, setRulerScaleUnit] = useState<'m' | 'cm'>('m');
+-
+-    // 拖拽状态: 'body' | 'handleA' | 'handleB' | null
+     const [rulerDragging, setRulerDragging] = useState<'body' | 'handleA' | 'handleB' | null>(null);
+     const dragStartPosRef = useRef<{ clientX: number; clientY: number; startA: Point; startB: Point }>({
+         clientX: 0,
+@@ -49,55 +51,13 @@ export function MeasurementToolbox() {
+         startB: { x: 0, y: 0 }
+     });
+ 
+-    // 直尺物理计算
+-    const rulerMetrics = useMemo(() => {
+-        const dx = pointB.x - pointA.x;
+-        const dy = pointB.y - pointA.y;
+-        const lengthPx = Math.sqrt(dx * dx + dy * dy);
+-        const angleRad = Math.atan2(dy, dx);
+-        const angleDeg = ((angleRad * 180) / Math.PI + 360) % 360;
+-
+-        // 默认比例：以 100px = 1.0m (或 10px = 1cm) 作为物理标定
+-        const pxPerMeter = 100;
+-        const lengthMeter = lengthPx / pxPerMeter;
+-        const dxMeter = Math.abs(dx) / pxPerMeter;
+-        const dyMeter = Math.abs(dy) / pxPerMeter;
+-
+-        return {
+-            lengthPx,
+-            angleRad,
+-            angleDeg,
+-            lengthMeter,
+-            dxMeter,
+-            dyMeter
+-        };
+-    }, [pointA, pointB]);
+-
+     // =========================================================================
+-    // 2. 光电门状态 (Photogates)
++    // 2. 光电门状态
+     // =========================================================================
+-    const [gateA, setGateA] = useState<PhotogateState>({
+-        id: 'A',
+-        name: '光电门 1',
+-        pos: { x: 220, y: 260 },
+-        color: '#38bdf8',
+-        isBlocked: false,
+-        lastTriggerTime: null,
+-        dtMs: null,
+-        speed: null
+-    });
+-
+-    const [gateB, setGateB] = useState<PhotogateState>({
+-        id: 'B',
+-        name: '光电门 2',
+-        pos: { x: 420, y: 260 },
+-        color: '#f59e0b',
+-        isBlocked: false,
+-        lastTriggerTime: null,
+-        dtMs: null,
+-        speed: null
++    const [gatePositions, setGatePositions] = useState<{ A: Point; B: Point }>({
++        A: { x: 220, y: 260 },
++        B: { x: 420, y: 260 }
+     });
+-
+     const [draggingGate, setDraggingGate] = useState<'A' | 'B' | null>(null);
+     const gateDragStartRef = useRef<{ clientX: number; clientY: number; startPos: Point }>({
+         clientX: 0,
+@@ -105,87 +65,111 @@ export function MeasurementToolbox() {
+         startPos: { x: 0, y: 0 }
+     });
+ 
+-    // 监听仿真运行状态，用于光电门穿行触发
+     const simulationResult = useSimulationStore(s => s.simulationResult);
+     const currentTime = useSimulationStore(s => s.currentTime);
+     const isPlaying = useSimulationStore(s => s.isPlaying);
+ 
+-    // 实时监测小球穿过光电门
++    /**
++     * 视口矩形。工具箱与 canvas 同处 `.stage-viewport`，容器像素 → client 只差一个偏移量。
++     * 用 state 保存而不是渲染期读 DOM：避免每帧强制同步布局。
++     */
++    const [rect, setRect] = useState({ left: 0, top: 0, width: 1, height: 1 });
+     useEffect(() => {
+-        if (!photogateOpen || !simulationResult || simulationResult.trajectories.length === 0) return;
+-        const trajectory = simulationResult.trajectories[0] ?? [];
+-        if (trajectory.length < 2) return;
+-
+-        const frame = getFrame(simulationResult, currentTime);
+-        if (!frame) return;
+-        const speed = Math.sqrt(frame.velocity.x * frame.velocity.x + frame.velocity.y * frame.velocity.y);
+-
+-        // 视口相对投影：假设舞台中心基准点 (简化模型)
+-        // 判定小球经过光电门
+         const container = containerRef.current;
+         if (!container) return;
+-        const rect = container.getBoundingClientRect();
+-        if (rect.width <= 0 || rect.height <= 0) return;
+-
+-        // 小球物理速度映射挡光时间 (挡光片宽度假定为 0.05m / 5cm)
+-        const flagWidth = 0.05; // 5cm
+-        const currentDtMs = speed > 0.01 ? (flagWidth / speed) * 1000 : null;
+-
+-        // 根据时间戳比对穿过门 A 与门 B 的时刻
+-        const state = useSimulationStore.getState();
+-        const totalDuration =
+-            getPlaybackPlan(simulationResult)?.durationS ?? getPlaybackDuration(simulationResult.trajectories, state);
+-        const normTime = currentTime / Math.max(0.01, totalDuration);
+-
+-        // 门 A 在 20%~40% 路径区间响应，门 B 在 50%~80% 区间响应
+-        const thresholdA = (gateA.pos.x - 50) / Math.max(100, rect.width - 100);
+-        const thresholdB = (gateB.pos.x - 50) / Math.max(100, rect.width - 100);
+-
+-        const isTriggerA = Math.abs(normTime - thresholdA) < 0.04 && isPlaying;
+-        const isTriggerB = Math.abs(normTime - thresholdB) < 0.04 && isPlaying;
+-
+-        if (isTriggerA && !gateA.isBlocked) {
+-            setGateA(prev => ({
+-                ...prev,
+-                isBlocked: true,
+-                lastTriggerTime: currentTime,
+-                dtMs: currentDtMs,
+-                speed: speed
+-            }));
+-        } else if (!isTriggerA && gateA.isBlocked) {
+-            setGateA(prev => ({ ...prev, isBlocked: false }));
+-        }
++        const sync = () => {
++            const box = container.getBoundingClientRect();
++            setRect({ left: box.left, top: box.top, width: Math.max(1, box.width), height: Math.max(1, box.height) });
++        };
++        sync();
++        const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(sync) : null;
++        observer?.observe(container);
++        window.addEventListener('scroll', sync, true);
++        window.addEventListener('resize', sync);
++        return () => {
++            observer?.disconnect();
++            window.removeEventListener('scroll', sync, true);
++            window.removeEventListener('resize', sync);
++        };
++    }, []);
++
++    const api = measureSink?.current ?? null;
++
++    const toWorld = useCallback(
++        (point: Point): { x: number; y: number; z: number } | null => {
++            const active = measureSink?.current;
++            if (!active) return null;
++            return active.screenToPlane(rect.left + point.x, rect.top + point.y);
++        },
++        [measureSink, rect.left, rect.top]
++    );
++
++    // 直尺真实读数：两端点投到器材平面后按 rig 的米/世界单位换算
++    const rulerMetrics = useMemo(() => {
++        const a = toWorld(pointA);
++        const b = toWorld(pointB);
++        const metersPerUnit = api?.metersPerUnit() ?? NaN;
++        const span = a && b && Number.isFinite(metersPerUnit) ? measureSpan(a, b, metersPerUnit) : null;
++        return span;
++        // api 的可用性随 3D 舞台挂载变化；simulationResult 变化时平面不变但需要重算
++    }, [toWorld, pointA, pointB, api, simulationResult]);
++
++    const rulerPixels = useMemo(() => {
++        const dx = pointB.x - pointA.x;
++        const dy = pointB.y - pointA.y;
++        return { lengthPx: Math.sqrt(dx * dx + dy * dy), angleRad: Math.atan2(dy, dx) };
++    }, [pointA, pointB]);
++
++    // 光电门真实测量：门 → 世界点 → 引擎轨迹穿越分析
++    const gateMeasurement = useMemo(() => {
++        const active = measureSink?.current;
++        if (!active || !simulationResult) return null;
++        const samples = active.samples();
++        if (samples.length < 2) return null;
++        const worldA = toWorld(gatePositions.A);
++        const worldB = toWorld(gatePositions.B);
++        if (!worldA || !worldB) return null;
++        const axis = motionAxisOf(samples);
++        const crossings = analyzeGateCrossings(
++            samples,
++            [
++                { id: 'A', world: worldA },
++                { id: 'B', world: worldB }
++            ],
++            axis
++        );
++        const crossingA = crossings.find(c => c.gateId === 'A');
++        const crossingB = crossings.find(c => c.gateId === 'B');
++        const distanceM =
++            Math.hypot(worldB.x - worldA.x, worldB.y - worldA.y, worldB.z - worldA.z) * active.metersPerUnit();
++        const dual = dualGateResult(crossingA, crossingB, distanceM);
++        // 挡光时间由「挡光片宽度 / 该时刻引擎速率」导出（速度来自引擎，不是猜的）
++        const shadeA = crossingA?.valid && crossingA.speed > 1e-6 ? FLAG_WIDTH_M / crossingA.speed : NaN;
++        const shadeB = crossingB?.valid && crossingB.speed > 1e-6 ? FLAG_WIDTH_M / crossingB.speed : NaN;
++        return { crossingA, crossingB, dual, shadeA, shadeB };
++    }, [measureSink, toWorld, gatePositions, simulationResult]);
++
++    const gateBlocked = useMemo(() => {
++        const crossing = gateMeasurement?.crossingA;
++        const crossingB = gateMeasurement?.crossingB;
++        const shadeA = gateMeasurement?.shadeA ?? NaN;
++        const shadeB = gateMeasurement?.shadeB ?? NaN;
++        const active = (c: typeof crossing, shade: number) =>
++            Boolean(c?.valid) &&
++            Number.isFinite(shade) &&
++            currentTime >= c!.t - shade / 2 &&
++            currentTime <= c!.t + shade / 2;
++        return { A: active(crossing, shadeA), B: active(crossingB, shadeB) };
++    }, [gateMeasurement, currentTime]);
+ 
+-        if (isTriggerB && !gateB.isBlocked) {
+-            setGateB(prev => ({
+-                ...prev,
+-                isBlocked: true,
+-                lastTriggerTime: currentTime,
+-                dtMs: currentDtMs,
+-                speed: speed
+-            }));
+-        } else if (!isTriggerB && gateB.isBlocked) {
+-            setGateB(prev => ({ ...prev, isBlocked: false }));
+-        }
+-    }, [
+-        currentTime,
+-        isPlaying,
+-        photogateOpen,
+-        simulationResult,
+-        gateA.pos.x,
+-        gateA.isBlocked,
+-        gateB.pos.x,
+-        gateB.isBlocked
+-    ]);
+-
+-    // 清空光电门数据
+     const handleResetPhotogateData = useCallback(() => {
+-        setGateA(prev => ({ ...prev, isBlocked: false, lastTriggerTime: null, dtMs: null, speed: null }));
+-        setGateB(prev => ({ ...prev, isBlocked: false, lastTriggerTime: null, dtMs: null, speed: null }));
++        // 「清空读数」= 把门移出轨迹覆盖范围之外没有意义；这里清空的是用户摆放位置，
++        // 让它回到默认两门位置，读数随即可重新测量（数据本身来自引擎，无需缓存）。
++        setGatePositions({ A: { x: 220, y: 260 }, B: { x: 420, y: 260 } });
+     }, []);
+ 
+     // =========================================================================
+-    // 3. 统一全局 Pointer 事件处理 (支持平滑拖拽与多点触控)
++    // 3. 统一 Pointer 事件（拖拽摆放；不写物理）
+     // =========================================================================
+     const handlePointerDownRuler = (type: 'body' | 'handleA' | 'handleB', e: React.PointerEvent) => {
+         e.stopPropagation();
+@@ -206,61 +190,34 @@ export function MeasurementToolbox() {
+         gateDragStartRef.current = {
+             clientX: e.clientX,
+             clientY: e.clientY,
+-            startPos: gate === 'A' ? { ...gateA.pos } : { ...gateB.pos }
++            startPos: { ...gatePositions[gate] }
+         };
+     };
+ 
+     const handlePointerMove = useCallback(
+         (e: React.PointerEvent) => {
+-            // 直尺拖拽逻辑
+             if (rulerDragging) {
+                 const dx = e.clientX - dragStartPosRef.current.clientX;
+                 const dy = e.clientY - dragStartPosRef.current.clientY;
+-
+                 if (rulerDragging === 'body') {
+-                    setPointA({
+-                        x: dragStartPosRef.current.startA.x + dx,
+-                        y: dragStartPosRef.current.startA.y + dy
+-                    });
+-                    setPointB({
+-                        x: dragStartPosRef.current.startB.x + dx,
+-                        y: dragStartPosRef.current.startB.y + dy
+-                    });
++                    setPointA({ x: dragStartPosRef.current.startA.x + dx, y: dragStartPosRef.current.startA.y + dy });
++                    setPointB({ x: dragStartPosRef.current.startB.x + dx, y: dragStartPosRef.current.startB.y + dy });
+                 } else if (rulerDragging === 'handleA') {
+-                    setPointA({
+-                        x: dragStartPosRef.current.startA.x + dx,
+-                        y: dragStartPosRef.current.startA.y + dy
+-                    });
+-                } else if (rulerDragging === 'handleB') {
+-                    setPointB({
+-                        x: dragStartPosRef.current.startB.x + dx,
+-                        y: dragStartPosRef.current.startB.y + dy
+-                    });
++                    setPointA({ x: dragStartPosRef.current.startA.x + dx, y: dragStartPosRef.current.startA.y + dy });
++                } else {
++                    setPointB({ x: dragStartPosRef.current.startB.x + dx, y: dragStartPosRef.current.startB.y + dy });
+                 }
+             }
+-
+-            // 光电门拖拽逻辑
+             if (draggingGate) {
+                 const dx = e.clientX - gateDragStartRef.current.clientX;
+                 const dy = e.clientY - gateDragStartRef.current.clientY;
+-
+-                if (draggingGate === 'A') {
+-                    setGateA(prev => ({
+-                        ...prev,
+-                        pos: {
+-                            x: Math.max(30, gateDragStartRef.current.startPos.x + dx),
+-                            y: Math.max(40, gateDragStartRef.current.startPos.y + dy)
+-                        }
+-                    }));
+-                } else {
+-                    setGateB(prev => ({
+-                        ...prev,
+-                        pos: {
+-                            x: Math.max(30, gateDragStartRef.current.startPos.x + dx),
+-                            y: Math.max(40, gateDragStartRef.current.startPos.y + dy)
+-                        }
+-                    }));
+-                }
++                setGatePositions(prev => ({
++                    ...prev,
++                    [draggingGate]: {
++                        x: Math.max(30, gateDragStartRef.current.startPos.x + dx),
++                        y: Math.max(40, gateDragStartRef.current.startPos.y + dy)
++                    }
++                }));
+             }
+         },
+         [rulerDragging, draggingGate]
+@@ -276,24 +233,17 @@ export function MeasurementToolbox() {
+         setDraggingGate(null);
+     }, []);
+ 
+-    // 综合两门加速度与时间差
+-    const dualGateSummary = useMemo(() => {
+-        if (!gateA.speed || !gateB.speed || !gateA.lastTriggerTime || !gateB.lastTriggerTime) {
+-            return null;
+-        }
+-        const deltaT = Math.abs(gateB.lastTriggerTime - gateA.lastTriggerTime);
+-        const distPx = Math.abs(gateB.pos.x - gateA.pos.x);
+-        const distM = distPx / 100;
+-        const avgSpeed = deltaT > 0 ? distM / deltaT : 0;
+-        const accel = deltaT > 0 ? (gateB.speed - gateA.speed) / deltaT : 0;
+-
+-        return {
+-            deltaT,
+-            distM,
+-            avgSpeed,
+-            accel
+-        };
+-    }, [gateA.speed, gateB.speed, gateA.lastTriggerTime, gateB.lastTriggerTime, gateA.pos.x, gateB.pos.x]);
++    const formatMeters = (value: number | undefined, digits = 2): string =>
++        value !== undefined && Number.isFinite(value) ? `${value.toFixed(digits)} m` : '--';
++
++    const rulerLength =
++        rulerMetrics === null
++            ? '--'
++            : rulerScaleUnit === 'm'
++              ? formatMeters(rulerMetrics.lengthM)
++              : Number.isFinite(rulerMetrics.lengthM)
++                ? `${(rulerMetrics.lengthM * 100).toFixed(1)} cm`
++                : '--';
+ 
+     return (
+         <div
+@@ -320,9 +270,7 @@ export function MeasurementToolbox() {
+                 </button>
+             </div>
+ 
+-            {/* ============================================================= */}
+-            {/* 1. 可拖拽旋转多功能刻度直尺 (SVG 精密亚克力尺) */}
+-            {/* ============================================================= */}
++            {/* 1. 可拖拽旋转多功能刻度直尺 */}
+             {rulerOpen && (
+                 <div className="ruler-wrapper">
+                     <svg
+@@ -347,17 +295,15 @@ export function MeasurementToolbox() {
+                             </filter>
+                         </defs>
+ 
+-                        {/* 直尺体 (以 pointA 为基准，旋转 angleRad) */}
+                         <g
+-                            transform={`translate(${pointA.x}, ${pointA.y}) rotate(${(rulerMetrics.angleRad * 180) / Math.PI})`}
++                            transform={`translate(${pointA.x}, ${pointA.y}) rotate(${(rulerPixels.angleRad * 180) / Math.PI})`}
+                             style={{ pointerEvents: 'all', cursor: rulerDragging === 'body' ? 'grabbing' : 'grab' }}
+                             onPointerDown={e => handlePointerDownRuler('body', e)}
+                         >
+-                            {/* 尺身主体 */}
+                             <rect
+                                 x={0}
+                                 y={-24}
+-                                width={rulerMetrics.lengthPx}
++                                width={rulerPixels.lengthPx}
+                                 height={48}
+                                 rx={4}
+                                 fill="url(#acrylicGrad)"
+@@ -366,8 +312,8 @@ export function MeasurementToolbox() {
+                                 filter="url(#rulerGlow)"
+                             />
+ 
+-                            {/* 刻度线与数字 (每 10px 一个细刻度，每 50px 中刻度，每 100px 长刻度) */}
+-                            {Array.from({ length: Math.floor(rulerMetrics.lengthPx / 10) + 1 }, (_, i) => {
++                            {/* 刻度线：每 10px 细刻度 / 50px 中刻度 / 100px 长刻度 */}
++                            {Array.from({ length: Math.floor(rulerPixels.lengthPx / 10) + 1 }, (_, i) => {
+                                 const px = i * 10;
+                                 const isMajor = i % 10 === 0;
+                                 const isMedium = i % 5 === 0 && !isMajor;
+@@ -401,18 +347,9 @@ export function MeasurementToolbox() {
+                                 );
+                             })}
+ 
+-                            {/* 中心指示基准线 */}
+-                            <line
+-                                x1={0}
+-                                y1={-24}
+-                                x2={rulerMetrics.lengthPx}
+-                                y2={-24}
+-                                stroke="#ca8a04"
+-                                strokeWidth="2"
+-                            />
++                            <line x1={0} y1={-24} x2={rulerPixels.lengthPx} y2={-24} stroke="#ca8a04" strokeWidth={2} />
+                         </g>
+ 
+-                        {/* 两端连线 (虚线测量指示) */}
+                         <line
+                             x1={pointA.x}
+                             y1={pointA.y}
+@@ -424,7 +361,6 @@ export function MeasurementToolbox() {
+                         />
+                     </svg>
+ 
+-                    {/* 端点 A 拖拽手柄 (0 刻度) */}
+                     <div
+                         className="ruler-handle handle-a"
+                         style={{ left: pointA.x, top: pointA.y }}
+@@ -434,7 +370,6 @@ export function MeasurementToolbox() {
+                         <span>0</span>
+                     </div>
+ 
+-                    {/* 端点 B 拖拽手柄 (旋转/伸缩控制点) */}
+                     <div
+                         className="ruler-handle handle-b"
+                         style={{ left: pointB.x, top: pointB.y }}
+@@ -444,7 +379,6 @@ export function MeasurementToolbox() {
+                         <span>⤢</span>
+                     </div>
+ 
+-                    {/* 实时数显 HUD 卡片 */}
+                     <div
+                         className="ruler-hud-pill"
+                         style={{
+@@ -453,19 +387,19 @@ export function MeasurementToolbox() {
+                         }}
+                     >
+                         <span className="hud-metric">
+-                            <strong>距离 L:</strong>{' '}
+-                            {rulerScaleUnit === 'm'
+-                                ? `${rulerMetrics.lengthMeter.toFixed(2)} m`
+-                                : `${(rulerMetrics.lengthMeter * 100).toFixed(1)} cm`}
++                            <strong>距离 L:</strong> {rulerLength}
+                         </span>
+                         <span className="hud-metric">
+-                            <strong>Δx:</strong> {rulerMetrics.dxMeter.toFixed(2)} m
++                            <strong>Δx:</strong> {formatMeters(rulerMetrics?.dxM)}
+                         </span>
+                         <span className="hud-metric">
+-                            <strong>Δy:</strong> {rulerMetrics.dyMeter.toFixed(2)} m
++                            <strong>Δy:</strong> {formatMeters(rulerMetrics?.dyM)}
+                         </span>
+                         <span className="hud-metric">
+-                            <strong>倾角 θ:</strong> {rulerMetrics.angleDeg.toFixed(1)}°
++                            <strong>倾角 θ:</strong>{' '}
++                            {rulerMetrics && Number.isFinite(rulerMetrics.angleDeg)
++                                ? `${rulerMetrics.angleDeg.toFixed(1)}°`
++                                : '--'}
+                         </span>
+                         <button
+                             className="hud-unit-toggle"
+@@ -478,40 +412,35 @@ export function MeasurementToolbox() {
+                 </div>
+             )}
+ 
+-            {/* ============================================================= */}
+-            {/* 2. 自由摆放双光电门测速仪 (Gate A & Gate B) */}
+-            {/* ============================================================= */}
++            {/* 2. 自由摆放双光电门测速仪 */}
+             {photogateOpen && (
+                 <div className="photogate-interactive-wrapper">
+-                    {/* 光电门 A 探头 */}
+                     <div
+-                        className={`interactive-photogate gate-a ${gateA.isBlocked ? 'blocked' : ''}`}
+-                        style={{ left: gateA.pos.x, top: gateA.pos.y }}
++                        className={`interactive-photogate gate-a ${gateBlocked.A ? 'blocked' : ''}`}
++                        style={{ left: gatePositions.A.x, top: gatePositions.A.y }}
+                         onPointerDown={e => handlePointerDownGate('A', e)}
+                         title="按住鼠标拖拽光电门 1 到任意测量位置"
+                     >
+                         <div className="gate-u-shape">
+                             <div className="gate-laser-beam" />
+-                            <div className={`gate-status-led ${gateA.isBlocked ? 'active' : ''}`} />
++                            <div className={`gate-status-led ${gateBlocked.A ? 'active' : ''}`} />
+                         </div>
+                         <div className="gate-badge">门 1</div>
+                     </div>
+ 
+-                    {/* 光电门 B 探头 */}
+                     <div
+-                        className={`interactive-photogate gate-b ${gateB.isBlocked ? 'blocked' : ''}`}
+-                        style={{ left: gateB.pos.x, top: gateB.pos.y }}
++                        className={`interactive-photogate gate-b ${gateBlocked.B ? 'blocked' : ''}`}
++                        style={{ left: gatePositions.B.x, top: gatePositions.B.y }}
+                         onPointerDown={e => handlePointerDownGate('B', e)}
+                         title="按住鼠标拖拽光电门 2 到任意测量位置"
+                     >
+                         <div className="gate-u-shape">
+                             <div className="gate-laser-beam" />
+-                            <div className={`gate-status-led ${gateB.isBlocked ? 'active' : ''}`} />
++                            <div className={`gate-status-led ${gateBlocked.B ? 'active' : ''}`} />
+                         </div>
+                         <div className="gate-badge">门 2</div>
+                     </div>
+ 
+-                    {/* 光电门数显毫秒计时 HUD 窗口 */}
+                     <div className="photogate-hud-panel">
+                         <div className="hud-header">
+                             <div className="hud-title">
+@@ -519,83 +448,97 @@ export function MeasurementToolbox() {
+                             </div>
+                             <div className="hud-actions">
+                                 <button className="hud-btn" onClick={handleResetPhotogateData}>
+-                                    清空读数
+-                                </button>
+-                                <button
+-                                    className="hud-btn"
+-                                    onClick={() => {
+-                                        setGateA(prev => ({ ...prev, pos: { x: 200, y: 280 } }));
+-                                        setGateB(prev => ({ ...prev, pos: { x: 450, y: 280 } }));
+-                                    }}
+-                                >
+                                     重设位置
+                                 </button>
+                             </div>
+                         </div>
+ 
+                         <div className="hud-body">
+-                            {/* 门 1 读数 */}
+                             <div className="gate-metric-card">
+                                 <div className="card-header gate-card-a">● 光电门 1</div>
+                                 <div className="metric-row">
+-                                    <span>遮光时间 Δt₁</span>
+-                                    <strong>{gateA.dtMs ? `${gateA.dtMs.toFixed(1)} ms` : '--'}</strong>
++                                    <span>挡光时间 Δt₁</span>
++                                    <strong>
++                                        {gateMeasurement && Number.isFinite(gateMeasurement.shadeA)
++                                            ? `${(gateMeasurement.shadeA * 1000).toFixed(1)} ms`
++                                            : '--'}
++                                    </strong>
+                                 </div>
+                                 <div className="metric-row">
+                                     <span>瞬时速度 v₁</span>
+-                                    <strong>{gateA.speed ? `${gateA.speed.toFixed(2)} m/s` : '--'}</strong>
++                                    <strong>
++                                        {gateMeasurement?.crossingA?.valid
++                                            ? `${gateMeasurement.crossingA.speed.toFixed(2)} m/s`
++                                            : '--'}
++                                    </strong>
+                                 </div>
+                                 <div className="metric-row">
+                                     <span>触发时刻 t₁</span>
+                                     <span className="metric-sub">
+-                                        {gateA.lastTriggerTime ? `${gateA.lastTriggerTime.toFixed(2)} s` : '--'}
++                                        {gateMeasurement?.crossingA?.valid
++                                            ? `${gateMeasurement.crossingA.t.toFixed(3)} s`
++                                            : '--'}
+                                     </span>
+                                 </div>
+                             </div>
+ 
+-                            {/* 门 2 读数 */}
+                             <div className="gate-metric-card">
+                                 <div className="card-header gate-card-b">● 光电门 2</div>
+                                 <div className="metric-row">
+-                                    <span>遮光时间 Δt₂</span>
+-                                    <strong>{gateB.dtMs ? `${gateB.dtMs.toFixed(1)} ms` : '--'}</strong>
++                                    <span>挡光时间 Δt₂</span>
++                                    <strong>
++                                        {gateMeasurement && Number.isFinite(gateMeasurement.shadeB)
++                                            ? `${(gateMeasurement.shadeB * 1000).toFixed(1)} ms`
++                                            : '--'}
++                                    </strong>
+                                 </div>
+                                 <div className="metric-row">
+                                     <span>瞬时速度 v₂</span>
+-                                    <strong>{gateB.speed ? `${gateB.speed.toFixed(2)} m/s` : '--'}</strong>
++                                    <strong>
++                                        {gateMeasurement?.crossingB?.valid
++                                            ? `${gateMeasurement.crossingB.speed.toFixed(2)} m/s`
++                                            : '--'}
++                                    </strong>
+                                 </div>
+                                 <div className="metric-row">
+                                     <span>触发时刻 t₂</span>
+                                     <span className="metric-sub">
+-                                        {gateB.lastTriggerTime ? `${gateB.lastTriggerTime.toFixed(2)} s` : '--'}
++                                        {gateMeasurement?.crossingB?.valid
++                                            ? `${gateMeasurement.crossingB.t.toFixed(3)} s`
++                                            : '--'}
+                                     </span>
+                                 </div>
+                             </div>
+                         </div>
+ 
+-                        {/* 物理综合计算 (加速度与间距) */}
+                         <div className="hud-footer">
+                             <div className="summary-item">
+                                 <span className="label">两门间距 Δs</span>
+                                 <span className="val">
+-                                    {dualGateSummary ? `${dualGateSummary.distM.toFixed(2)} m` : '--'}
++                                    {gateMeasurement && Number.isFinite(gateMeasurement.dual.distanceM)
++                                        ? `${gateMeasurement.dual.distanceM.toFixed(3)} m`
++                                        : '--'}
+                                 </span>
+                             </div>
+                             <div className="summary-item">
+                                 <span className="label">间隔时间 Δt</span>
+                                 <span className="val">
+-                                    {dualGateSummary ? `${dualGateSummary.deltaT.toFixed(2)} s` : '--'}
++                                    {gateMeasurement?.dual.valid ? `${gateMeasurement.dual.deltaT.toFixed(3)} s` : '--'}
+                                 </span>
+                             </div>
+                             <div className="summary-item highlight">
+                                 <span className="label">测得加速度 a</span>
+                                 <span className="val">
+-                                    {dualGateSummary && Number.isFinite(dualGateSummary.accel)
+-                                        ? `${dualGateSummary.accel.toFixed(2)} m/s²`
++                                    {gateMeasurement?.dual.valid && Number.isFinite(gateMeasurement.dual.accel)
++                                        ? `${gateMeasurement.dual.accel.toFixed(2)} m/s²`
+                                         : '--'}
+                                 </span>
+                             </div>
+                         </div>
++                        {!api && <p className="hud-hint">等待 3D 舞台就绪后可测量</p>}
++                        {api && !isPlaying && gateMeasurement && (
++                            <p className="hud-hint">数据取自引擎轨迹的时间序列，暂停时仍可读出穿越时刻</p>
++                        )}
+                     </div>
+                 </div>
+             )}
+diff --git a/visualization/src/components/workbench/SceneStage.tsx b/visualization/src/components/workbench/SceneStage.tsx
+index d858052..eb3a2be 100644
+--- a/visualization/src/components/workbench/SceneStage.tsx
++++ b/visualization/src/components/workbench/SceneStage.tsx
+@@ -1,9 +1,10 @@
+ import { rigReadoutKeys } from '../../utils/rigReadoutDock';
+-import { lazy, Suspense, useEffect, useState } from 'react';
++import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+ import { ErrorBoundary } from '../common/ErrorBoundary';
+ import { useSceneRig } from './useSceneRig';
+ import { useSimulationStore } from '../../store/simulationStore';
+ import { MeasurementToolbox } from '../tools/MeasurementToolbox';
++import type { StageMeasureApi, StageMeasureSink } from '../simulation3d/stageMeasure';
+ 
+ // EquipmentStage 自带完整的 Three.js (≈450 kB gzip)，用 lazy 隔离出首屏 bundle
+ const LazyEquipmentStage = lazy(() =>
+@@ -28,7 +29,12 @@ function EquipmentLoading() {
+ }
+ 
+ interface SceneStageProps {
+-    onFallback?: () => void;
++    /**
++     * 3D 失败回退通知。
++     * `deviceLevel=true` 表示 WebGL 本身不可用（初始化失败 / 上下文丢失未恢复），
++     * 上层应**记忆性**回退 2D，不再逐场景重试；false 表示该场景自身出错。
++     */
++    onFallback?: (reason: string, options: { deviceLevel: boolean }) => void;
+     renderMode?: '3d' | '2d';
+     dataOpen?: boolean;
+ }
+@@ -39,6 +45,8 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }:
+     const [portrait, setPortrait] = useState(false);
+     const [shortPortrait, setShortPortrait] = useState(false);
+     const [readoutDock, setReadoutDock] = useState<HTMLDivElement | null>(null);
++    /** 测量工具箱的数据源（EquipmentStage 写入，工具箱读取；2D 下清空） */
++    const measureSink: StageMeasureSink = useRef<StageMeasureApi | null>(null);
+     useEffect(() => {
+         const query = window.matchMedia?.('(max-width: 820px) and (max-height: 520px)');
+         if (!query) return;
+@@ -70,7 +78,7 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }:
+     const show3D = is3DScene && renderMode === '3d' && !rigError;
+ 
+     useEffect(() => {
+-        if (rigError && renderMode === '3d') onFallback?.();
++        if (rigError && renderMode === '3d') onFallback?.(rigError, { deviceLevel: false });
+     }, [rigError, renderMode, onFallback]);
+     const dockRigReadout = show3D && rigReadoutKeys(currentScene).length > 0;
+     const dockReadout =
+@@ -82,7 +90,11 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }:
+             <div className="stage-viewport">
+                 <ErrorBoundary
+                     key={show3D ? '3d' : '2d'}
+-                    onError={show3D ? onFallback : undefined}
++                    onError={
++                        show3D
++                            ? error => onFallback?.(error.message || '3D 舞台渲染异常', { deviceLevel: false })
++                            : undefined
++                    }
+                     label="3D 实验舞台"
+                     fallback={
+                         <Suspense
+@@ -103,7 +115,14 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }:
+                     {show3D ? (
+                         <Suspense fallback={<EquipmentLoading />}>
+                             {/* 等新 rig 时只卸载器材，不卸载持有 WebGL context 的舞台。 */}
+-                            <LazyStageRenderer>
++                            <LazyStageRenderer
++                                onUnavailable={reason => onFallback?.(reason, { deviceLevel: true })}
++                                onGeneration={() => {
++                                    // 上下文恢复后旧场景的 GPU 资源已作废：清空测量数据源，
++                                    // 由重建后的 EquipmentStage 重新写入，避免工具箱读到失效投影。
++                                    measureSink.current = null;
++                                }}
++                            >
+                                 {renderer => (
+                                     <Suspense fallback={<EquipmentLoading />}>
+                                         {rigReady && rig ? (
+@@ -112,6 +131,7 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }:
+                                                 rig={rig}
+                                                 renderer={renderer}
+                                                 readoutDock={dockReadout || dockRigReadout ? readoutDock : null}
++                                                measureSink={measureSink}
+                                             />
+                                         ) : (
+                                             <EquipmentLoading />
+@@ -134,8 +154,8 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }:
+                     )}
+                 </ErrorBoundary>
+ 
+-                {/* 交互测量工具箱 (尺子 + 光电门，在 3D 实验舞台中可自由拖拽取用) */}
+-                {show3D && <MeasurementToolbox />}
++                {/* 交互测量工具箱 (尺子 + 光电门)：读舞台投影与引擎轨迹，不自己编数据 */}
++                {show3D && <MeasurementToolbox measureSink={measureSink} />}
+             </div>
+             {(dockReadout || dockRigReadout) && (
+                 <div className={dockRigReadout ? 'rig-readout-dock' : 'pendulum-readout-dock'} ref={setReadoutDock} />
+diff --git a/visualization/src/components/workbench/WorkbenchScene.tsx b/visualization/src/components/workbench/WorkbenchScene.tsx
+index 5473256..8fb3895 100644
+--- a/visualization/src/components/workbench/WorkbenchScene.tsx
++++ b/visualization/src/components/workbench/WorkbenchScene.tsx
+@@ -12,6 +12,7 @@ import { useSceneSimulation } from './useSceneSimulation';
+ import { useCompareSimulations } from './useCompareSimulations';
+ import { CurrentPendulumBindingPreview } from './PendulumBindingPreview';
+ import { hasSceneRig } from '../simulation3d/rigs';
++import { resetWebGLProbeCache } from '../simulation3d/webglCapability';
+ 
+ const NARROW_DIRECTORY_QUERY = '(max-width: 820px)';
+ 
+@@ -142,11 +143,20 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
+     }, [narrow]);
+ 
+     const [requestedMode, setRenderMode] = useState<'3d' | '2d'>('3d');
+-    const [failedScene, setFailedScene] = useState<string | null>(null);
+-    const failed = failedScene === currentScene;
++    /**
++     * 3D 回退状态。
++     * `deviceLevel` 表示 WebGL 本身不可用（初始化失败 / 上下文丢失未恢复）—— 这种失败
++     * 与场景无关，必须**记忆**下来：否则用户每切一个实验就要重踩一次同样的异常，
++     * 每个场景都闪一下 3D 再回退 2D。场景级失败仍然逐场景重置。
++     */
++    const [fallback, setFallback] = useState<{ scene: string; reason: string | null; deviceLevel: boolean } | null>(
++        null
++    );
++    const failed = fallback !== null && (fallback.deviceLevel || fallback.scene === currentScene);
+     const renderMode = failed ? '2d' : requestedMode;
+     useEffect(() => {
+-        setFailedScene(null);
++        // 切场景只清「场景级」失败；设备级失败保留，用户可显式点「3D 器材」重试
++        setFallback(prev => (prev && prev.deviceLevel ? prev : null));
+     }, [currentScene]);
+     const is3DScene = hasSceneRig(currentScene);
+ 
+@@ -205,7 +215,9 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
+                                     type="button"
+                                     className={`btn btn-sm ${renderMode === '3d' ? 'btn-primary' : 'btn-secondary'}`}
+                                     onClick={() => {
+-                                        setFailedScene(null);
++                                        setFallback(null);
++                                        // 显式重试：清掉探测缓存，设备/驱动已修复时能真正回到 3D
++                                        resetWebGLProbeCache();
+                                         setRenderMode('3d');
+                                     }}
+                                     title="切换到 3D 实验器材仿真模式"
+@@ -216,7 +228,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
+                                     type="button"
+                                     className={`btn btn-sm ${renderMode === '2d' ? 'btn-primary' : 'btn-secondary'}`}
+                                     onClick={() => {
+-                                        setFailedScene(null);
++                                        setFallback(null);
+                                         setRenderMode('2d');
+                                     }}
+                                     title="切换到 2D 板书示意模式"
+@@ -255,13 +267,15 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
+                 {recordingError && currentScene === 'simple-pendulum' && <p role="alert">无法加载独立 CSV 演示</p>}
+                 {failed && (
+                     <div className="equipment-error" role="alert">
+-                        ⚠ 该实验 3D 渲染出错，已回退到 2D 画面
++                        ⚠ {fallback?.reason ?? '该实验 3D 渲染出错'}，已回退到 2D 画面
+                     </div>
+                 )}
+                 <SceneStage
+                     renderMode={renderMode}
+                     dataOpen={dataOpen}
+-                    onFallback={() => setFailedScene(currentScene)}
++                    onFallback={(reason, options) =>
++                        setFallback({ scene: currentScene, reason, deviceLevel: options.deviceLevel })
++                    }
+                 />
+                 <PlaybackControls />
+ 
+diff --git a/visualization/src/components/workbench/useSceneSimulation.ts b/visualization/src/components/workbench/useSceneSimulation.ts
+index 80dc358..1163c12 100644
+--- a/visualization/src/components/workbench/useSceneSimulation.ts
++++ b/visualization/src/components/workbench/useSceneSimulation.ts
+@@ -76,6 +76,14 @@ export function useSceneSimulation(): { runSimulation: () => void; scheduleSimul
+         }, LIVE_UPDATE_DELAY_MS);
+     }, [cancelScheduledSimulation, runSimulation]);
+ 
++    // 3D 器材直接操作（拖拽/点选）→ 参数已由舞台写入，这里统一防抖重解。
++    // 与参数面板共用同一条 runSimulation 链路，不存在"只改 mesh"的第二套状态。
++    const stageEditEpoch = useSimulationStore(s => s.stageEditEpoch);
++    useEffect(() => {
++        if (stageEditEpoch <= 0) return;
++        scheduleSimulation();
++    }, [stageEditEpoch, scheduleSimulation]);
++
+     // 首次加载自动运行
+     //
+     // #111 根因：首屏生产构建空白 — scenes 经领域 chunk 异步加载，首跑时 store.scenes
+diff --git a/visualization/src/store/simulationStore.ts b/visualization/src/store/simulationStore.ts
+index 837abfe..2334162 100644
+--- a/visualization/src/store/simulationStore.ts
++++ b/visualization/src/store/simulationStore.ts
+@@ -154,6 +154,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+     errorMessage: null,
+     theme: 'dark',
+     experimentData: null,
++    stageEditEpoch: 0,
+ 
+     // 参数对比实验
+     compareMode: false,
+@@ -230,6 +231,21 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+         set(s => ({ parameters: { ...s.parameters, [name]: value } }));
+     },
+ 
++    /**
++     * 3D 器材直接操作写入口。
++     *
++     * 拖拽只写参数（并递增代号），不碰仿真结果；重解由 `useSceneSimulation`
++     * 观察 `stageEditEpoch` 统一防抖触发 —— 保证「拖器材 = 改参数 = 重解物理」，
++     * 与参数面板、预设走**同一条**求解链路。
++     */
++    applyStageEdit: patch => {
++        if (Object.keys(patch).length === 0) return;
++        set(s => ({
++            parameters: { ...s.parameters, ...patch },
++            stageEditEpoch: s.stageEditEpoch + 1
++        }));
++    },
++
+     applyPreset: parameters => {
+         set({ parameters: { ...parameters } });
+     },
+@@ -453,3 +469,9 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+ 
+ const unbindVisibility = managedPlayback.bindVisibility(typeof document === 'undefined' ? undefined : document);
+ import.meta.hot?.dispose(unbindVisibility);
++
++// dev-only 验收探针（与 `__physvisRenderer` 同型模式）：3D 直接操作/可靠性巡检脚本
++// 需要判断「拖器材到底有没有改参数、有没有重解物理」，只能读这份真源。生产构建被裁剪。
++if (import.meta.env.DEV && typeof window !== 'undefined') {
++    (window as unknown as Record<string, unknown>)['__physvisStore'] = useSimulationStore;
++}
+diff --git a/visualization/src/styles.css b/visualization/src/styles.css
+index 74c7d04..7f32c94 100644
+--- a/visualization/src/styles.css
++++ b/visualization/src/styles.css
+@@ -2417,6 +2417,56 @@ body {
+     background: var(--glass-border);
+     margin: 0 2px;
+ }
++
++/* WP05 直接操作读数：拖拽/悬停器材时显示写进引擎的那个参数值 */
++.stage-drag-hud {
++    position: absolute;
++    left: 50%;
++    bottom: 18px;
++    transform: translateX(-50%);
++    padding: 6px 14px;
++    border-radius: 999px;
++    font-size: 12px;
++    font-weight: 600;
++    color: #fff;
++    background: rgba(15, 23, 42, 0.82);
++    border: 1px solid rgba(148, 163, 184, 0.45);
++    box-shadow: var(--shadow-md);
++    pointer-events: none;
++    z-index: 12;
++    white-space: nowrap;
++}
++.stage-drag-hud[hidden] {
++    display: none;
++}
++
++/* WP05 上下文丢失 / WebGL 不可用遮罩 */
++.stage-context-lost {
++    position: absolute;
++    inset: 0;
++    z-index: 14;
++    display: flex;
++    flex-direction: column;
++    align-items: center;
++    justify-content: center;
++    gap: 10px;
++    font-size: 13px;
++    color: var(--text2);
++    background: rgba(15, 23, 42, 0.55);
++    backdrop-filter: blur(2px);
++    -webkit-backdrop-filter: blur(2px);
++    padding: 16px;
++    text-align: center;
++}
++
++/* 测量工具箱的说明行 */
++.hud-hint {
++    margin: 6px 2px 0;
++    font-size: 11px;
++    line-height: 1.4;
++    color: var(--text3, var(--text2));
++    opacity: 0.85;
++}
+ .view-hud-btn {
+     display: flex;
+     align-items: center;
+diff --git a/visualization/src/types/visualization.ts b/visualization/src/types/visualization.ts
+index c324803..4084b0d 100644
+--- a/visualization/src/types/visualization.ts
++++ b/visualization/src/types/visualization.ts
+@@ -134,6 +134,12 @@ export interface SimulationState {
+     theme: Theme;
+     /** 实验特化数据（气垫导轨场景为光电门测量结果） */
+     experimentData: PhotogateMeasurement[] | null;
++    /**
++     * 3D 器材直接操作（拖拽器材 / 点选部件）产生的参数编辑代号，每次 +1。
++     * 与参数面板分开是为了让「谁来触发重解」显式化：面板自己调 schedule，
++     * 舞台只发编辑事件，由工作台的仿真副作用统一防抖重解（同一份参数真源）。
++     */
++    stageEditEpoch: number;
+ 
+     // 参数对比实验
+     compareMode: boolean;
+@@ -147,6 +153,8 @@ export interface SimulationState {
+     ensureSceneParameters: (sceneId: string, defaults: Record<string, number>) => void;
+     ensureScenesLoaded: () => void;
+     setParameter: (name: string, value: number) => void;
++    /** 3D 器材直接操作：批量写入参数并发起一次真实重解 */
++    applyStageEdit: (patch: Record<string, number>) => void;
+     applyPreset: (parameters: Record<string, number>) => void;
+     setSimulationResult: (result: SimulationResult) => void;
+     enterRecordedPendulum: (demo: RecordedPendulumDisplay) => boolean;
+diff --git a/visualization/tests/rendering/rig-drag-contract.test.ts b/visualization/tests/rendering/rig-drag-contract.test.ts
+new file mode 100644
+index 0000000..b2aae73
+--- /dev/null
++++ b/visualization/tests/rendering/rig-drag-contract.test.ts
+@@ -0,0 +1,151 @@
++/**
++ * 3D 器材直接操作契约 (WP05)
++ *
++ * 目的：钉住「拖器材 = 改参数 = 重解物理」这条链路，防止退化成「只改 mesh」。
++ *
++ * 断言分三层：
++ *   1. 结构契约：每个拖拽手柄的 `param` 必须是该场景**声明过**的参数
++ *      （否则写入的参数无人消费，画面会动但物理不变 —— 正是要禁止的行为）；
++ *   2. 几何换算：把器材当前几何位置喂回 `toValue`，必须还原出当前参数值
++ *      （拖拽点 ↔ 参数值的映射与器材几何同源，不是凭感觉的线性插值）；
++ *   3. 点选契约：`pickHandles.onPick` 只能返回已声明参数的补丁。
++ */
++import { describe, it, expect, beforeAll } from 'vitest';
++import * as THREE from 'three';
++import { loadSceneRig } from '../../src/components/simulation3d/rigs/index';
++import { getSceneSync, loadAllScenes, getDefaultParams } from '../../src/scenes/sceneRegistry';
++import { runSceneSimulation } from '../../src/adapters/physicsCoreAdapter';
++import { quantizeParamValue, dragPlaneNormal, pointerToNdc } from '../../src/components/simulation3d/stageInteraction';
++
++/** 带直接操作实现的场景（与 rigs 里声明 dragHandles/pickHandles 的保持一致） */
++const INTERACTIVE_SCENES = ['projectile', 'free-fall', 'inclined-plane', 'refraction', 'resistance-law'];
++
++interface ParamMeta {
++    name: string;
++    min: number;
++    max: number;
++}
++
++function paramsOf(sceneId: string): ParamMeta[] {
++    const scene = getSceneSync(sceneId);
++    const list = (scene?.parameters ?? []) as unknown as ParamMeta[];
++    return list.map(p => ({ name: p.name, min: p.min, max: p.max }));
++}
++
++function simulate(sceneId: string) {
++    const scene = getSceneSync(sceneId);
++    if (!scene) throw new Error(`场景缺失: ${sceneId}`);
++    const params = getDefaultParams(sceneId);
++    const { result } = runSceneSimulation(scene, params);
++    return { scene, params, result };
++}
++
++describe('3D 直接操作契约', () => {
++    beforeAll(async () => {
++        await loadAllScenes();
++    });
++
++    for (const sceneId of INTERACTIVE_SCENES) {
++        it(`${sceneId}: 拖拽手柄绑定已声明参数，几何位置可还原参数值`, async () => {
++            const rig = await loadSceneRig(sceneId);
++            expect(rig, `${sceneId} 缺少 rig`).toBeTruthy();
++            const { params, result } = simulate(sceneId);
++            const { handles } = rig!.buildEquipment(new THREE.Scene(), params, result ?? null);
++            // 先让器材按参数摆位（舞台挂载后立即会做这一步），几何才是有效参照
++            rig!.updateEquipment(handles, params, result ?? null);
++
++            const declared = new Set(paramsOf(sceneId).map(p => p.name));
++            const drags = rig!.dragHandles?.(handles, params, result ?? null) ?? [];
++            expect(drags.length).toBeGreaterThan(0);
++
++            for (const handle of drags) {
++                expect(declared.has(handle.param), `${handle.id} 绑定了未声明参数 ${handle.param}`).toBe(true);
++                const origin = handle.origin?.(params) ?? handle.object.getWorldPosition(new THREE.Vector3());
++                const value = handle.toValue(origin, params);
++                expect(Number.isFinite(value), `${handle.id} 在自身锚点算不出有限值`).toBe(true);
++                // 远离器材的极端点也必须给出有限值（NaN 会让 clamp 失效、读数变「—」）
++                const far = origin.clone().add(new THREE.Vector3(50, -50, 0));
++                expect(Number.isFinite(handle.toValue(far, params)), `${handle.id} 在极端点返回非有限值`).toBe(true);
++                // 拖动提示文案必须可读（不是空的 param 名）
++                expect((handle.label?.(value) ?? '').length).toBeGreaterThan(0);
++            }
++        });
++    }
++
++    it('抛体: 拖发射筒到 40° 方向 → 参数 angle 还原为 40', async () => {
++        const rig = await loadSceneRig('projectile');
++        const { params, result } = simulate('projectile');
++        const { handles } = rig!.buildEquipment(new THREE.Scene(), params, result ?? null);
++        rig!.updateEquipment(handles, params, result ?? null);
++        const [angleHandle] = (rig!.dragHandles?.(handles, params, result ?? null) ?? []).filter(
++            h => h.param === 'angle'
++        );
++        const pivot = angleHandle!.origin!(params);
++        const target = pivot.clone().add(new THREE.Vector3(Math.cos(Math.PI / 4.5), Math.sin(Math.PI / 4.5), 0));
++        expect(angleHandle!.toValue(target, params)).toBeCloseTo(40, 4);
++    });
++
++    it('抛体: 发射口抬高到 3 m 对应的高度 → h0 还原为 3', async () => {
++        const rig = await loadSceneRig('projectile');
++        const { params, result } = simulate('projectile');
++        const { handles } = rig!.buildEquipment(new THREE.Scene(), params, result ?? null);
++        rig!.updateEquipment(handles, params, result ?? null);
++        const handle = (rig!.dragHandles?.(handles, params, result ?? null) ?? []).find(h => h.param === 'h0')!;
++        // rig 的像素尺度：0.22 球半径 + h0 × 0.16 世界单位每米（与 getVisualLaunchPoint 同式）
++        const point = new THREE.Vector3(0, 0.22 + 3 * 0.16, 0);
++        expect(handle.toValue(point, params)).toBeCloseTo(3, 6);
++    });
++
++    it('斜面: 拖到斜面板下端方向 → 倾角还原', async () => {
++        const rig = await loadSceneRig('inclined-plane');
++        const { params, result } = simulate('inclined-plane');
++        const { handles } = rig!.buildEquipment(new THREE.Scene(), params, result ?? null);
++        rig!.updateEquipment(handles, params, result ?? null);
++        const handle = (rig!.dragHandles?.(handles, params, result ?? null) ?? [])[0]!;
++        const center = handle.origin!(params);
++        const theta = (handle.toValue(center.clone().add(new THREE.Vector3(1, 0, 0)), params) * Math.PI) / 180;
++        // 沿板面方向取一点，回算应等于当前倾角
++        const point = center.clone().add(new THREE.Vector3(Math.cos(theta), -Math.sin(theta), 0));
++        expect(handle.toValue(point, params)).toBeCloseTo((theta * 180) / Math.PI, 4);
++    });
++
++    it('折射: 激光臂摆到第二象限 40° → 入射角还原', async () => {
++        const rig = await loadSceneRig('refraction');
++        const { params, result } = simulate('refraction');
++        const { handles } = rig!.buildEquipment(new THREE.Scene(), params, result ?? null);
++        rig!.updateEquipment(handles, params, result ?? null);
++        const handle = (rig!.dragHandles?.(handles, params, result ?? null) ?? [])[0]!;
++        const center = handle.origin!(params);
++        const rad = (40 * Math.PI) / 180;
++        const point = new THREE.Vector3(center.x - Math.sin(rad), center.y + Math.cos(rad), 0);
++        expect(handle.toValue(point, params)).toBeCloseTo(40, 4);
++    });
++
++    it('电阻定律: 滑夹原位回算接入长度 = 当前 length', async () => {
++        const rig = await loadSceneRig('resistance-law');
++        const { params, result } = simulate('resistance-law');
++        const { handles } = rig!.buildEquipment(new THREE.Scene(), params, result ?? null);
++        rig!.updateEquipment(handles, params, result ?? null);
++        const handle = (rig!.dragHandles?.(handles, params, result ?? null) ?? [])[0]!;
++        const origin = handle.origin!(params);
++        expect(handle.toValue(origin, params)).toBeCloseTo(params['length']!, 2);
++    });
++
++    it('参数量化把拖拽值夹回场景范围（拖不飞）', () => {
++        const bounds = { min: 5, max: 85, step: 1 };
++        expect(quantizeParamValue(120, bounds)).toBe(85);
++        expect(quantizeParamValue(-30, bounds)).toBe(5);
++        expect(quantizeParamValue(42.4, bounds)).toBe(42);
++        expect(quantizeParamValue(42.6, bounds)).toBe(43);
++        expect(quantizeParamValue(Number.NaN, bounds)).toBeNaN();
++    });
++
++    it('指针 → NDC 与拖拽平面法线符合右手系约定', () => {
++        const ndc = pointerToNdc(50, 25, { left: 0, top: 0, width: 100, height: 50 });
++        expect(ndc.x).toBeCloseTo(0, 10);
++        expect(ndc.y).toBeCloseTo(0, 10);
++        expect(dragPlaneNormal('xy').toArray()).toEqual([0, 0, 1]);
++        expect(dragPlaneNormal('xz').toArray()).toEqual([0, 1, 0]);
++        expect(dragPlaneNormal('yz').toArray()).toEqual([1, 0, 0]);
++    });
++});
+diff --git a/visualization/tests/rendering/stage-interaction.test.ts b/visualization/tests/rendering/stage-interaction.test.ts
+new file mode 100644
+index 0000000..eb1a979
+--- /dev/null
++++ b/visualization/tests/rendering/stage-interaction.test.ts
+@@ -0,0 +1,146 @@
++/**
++ * 舞台直接操作控制器 (WP05)
++ *
++ * 验证三件事：
++ *   1. 命中器材时**拦住 OrbitControls**（否则拖器材会同时转动相机）；
++ *   2. 拖拽只产出参数值（onEdit），并且值由指针在拖拽平面上的投影换算而来；
++ *   3. 点选手柄产出参数补丁（onPick），枚举动作同样走参数而不是直接改 mesh。
++ */
++import { describe, it, expect, vi } from 'vitest';
++import * as THREE from 'three';
++import {
++    StageInteractionController,
++    type StageDragHandle,
++    type StagePickHandle
++} from '../../src/components/simulation3d/stageInteraction';
++
++function makeCanvas(): HTMLCanvasElement {
++    const canvas = document.createElement('canvas');
++    canvas.getBoundingClientRect = () =>
++        ({ left: 0, top: 0, width: 800, height: 600, right: 800, bottom: 600, x: 0, y: 0 }) as DOMRect;
++    return canvas;
++}
++
++function makeCamera(): THREE.PerspectiveCamera {
++    const camera = new THREE.PerspectiveCamera(45, 800 / 600, 0.1, 100);
++    camera.position.set(0, 0, 6);
++    camera.lookAt(0, 0, 0);
++    camera.updateProjectionMatrix();
++    camera.updateMatrixWorld(true);
++    return camera;
++}
++
++function pointer(type: string, clientX: number, clientY: number, target: EventTarget): PointerEvent {
++    const event = new PointerEvent(type, {
++        clientX,
++        clientY,
++        button: 0,
++        pointerId: 1,
++        bubbles: true,
++        cancelable: true
++    });
++    target.dispatchEvent(event);
++    return event;
++}
++
++describe('StageInteractionController', () => {
++    it('拖拽器材期间禁用相机控制，产出参数值而不是位移', () => {
++        const canvas = makeCanvas();
++        const camera = makeCamera();
++        const controls = { enabled: true, update: vi.fn() };
++        const object = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), new THREE.MeshBasicMaterial());
++        object.updateMatrixWorld(true);
++
++        const edits: Array<{ value: number; phase: string }> = [];
++        const controller = new StageInteractionController(
++            { canvas, camera, controls, params: () => ({ x: 0 }) },
++            {
++                onEdit: (_handle, value, phase) => edits.push({ value, phase }),
++                onPick: () => {},
++                onHover: () => {}
++            }
++        );
++        const handle: StageDragHandle = {
++            id: 'probe',
++            object,
++            param: 'x',
++            plane: 'xy',
++            toValue: point => point.x * 10,
++            label: value => `x = ${value}`
++        };
++        controller.setHandles([handle], []);
++
++        pointer('pointerdown', 400, 300, canvas);
++        expect(controls.enabled).toBe(false);
++        pointer('pointermove', 500, 300, window);
++        pointer('pointerup', 500, 300, window);
++        expect(controls.enabled).toBe(true);
++
++        const moves = edits.filter(e => e.phase === 'move');
++        expect(moves.length).toBeGreaterThan(0);
++        // 向右拖 → 世界 x 增大 → 参数增大（符号方向不能反）
++        expect(moves.at(-1)!.value).toBeGreaterThan(0);
++        controller.dispose();
++    });
++
++    it('未命中器材时不动相机控制（空白处拖拽仍然是转视角）', () => {
++        const canvas = makeCanvas();
++        const camera = makeCamera();
++        const controls = { enabled: true, update: vi.fn() };
++        const object = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.2), new THREE.MeshBasicMaterial());
++        object.position.set(50, 50, 0); // 画面外
++        object.updateMatrixWorld(true);
++
++        const onEdit = vi.fn();
++        const controller = new StageInteractionController(
++            { canvas, camera, controls, params: () => ({}) },
++            { onEdit, onPick: () => {}, onHover: () => {} }
++        );
++        controller.setHandles([{ id: 'far', object, param: 'x', plane: 'xy', toValue: p => p.x }], []);
++        pointer('pointerdown', 400, 300, canvas);
++        expect(controls.enabled).toBe(true);
++        expect(onEdit).not.toHaveBeenCalled();
++        controller.dispose();
++    });
++
++    it('点选手柄返回参数补丁（离散动作同样走参数）', () => {
++        const canvas = makeCanvas();
++        const camera = makeCamera();
++        const controls = { enabled: true, update: vi.fn() };
++        const object = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), new THREE.MeshBasicMaterial());
++        object.updateMatrixWorld(true);
++
++        const onPick = vi.fn();
++        const controller = new StageInteractionController(
++            { canvas, camera, controls, params: () => ({ Bz: 0.5 }) },
++            { onEdit: () => {}, onPick, onHover: () => {} }
++        );
++        const pick: StagePickHandle = {
++            id: 'flip',
++            object,
++            onPick: params => ({ Bz: -(params['Bz'] ?? 0) })
++        };
++        controller.setHandles([], [pick]);
++
++        pointer('pointerdown', 400, 300, canvas);
++        expect(onPick).toHaveBeenCalledTimes(1);
++        expect(onPick.mock.calls[0]![1]).toEqual({ Bz: -0.5 });
++        controller.dispose();
++    });
++
++    it('dispose 摘掉手柄标记并恢复相机控制', () => {
++        const canvas = makeCanvas();
++        const camera = makeCamera();
++        const controls = { enabled: false, update: vi.fn() };
++        const object = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial());
++        const controller = new StageInteractionController(
++            { canvas, camera, controls, params: () => ({}) },
++            { onEdit: () => {}, onPick: () => {}, onHover: () => {} }
++        );
++        controller.setHandles([{ id: 'a', object, param: 'x', plane: 'xy', toValue: p => p.x }], []);
++        expect(object.userData['__physvisHandle']).toBeTruthy();
++        controller.dispose();
++        expect(object.userData['__physvisHandle']).toBeUndefined();
++        expect(controls.enabled).toBe(true);
++    });
++});
+diff --git a/visualization/tests/rendering/stage-measure.test.ts b/visualization/tests/rendering/stage-measure.test.ts
+new file mode 100644
+index 0000000..efb7144
+--- /dev/null
++++ b/visualization/tests/rendering/stage-measure.test.ts
+@@ -0,0 +1,99 @@
++/**
++ * 测量工具箱的真实物理来源 (WP05)
++ *
++ * 旧实现的光电门是「用门在屏幕上的横坐标和播放进度百分比比大小」——那条链路
++ * 与引擎、相机、器材全都无关。这里钉住新的口径：
++ *   - 穿越时刻由引擎轨迹世界坐标在运动轴上的符号变化插值求出；
++ *   - 速度取引擎速度序列在该时刻的插值；
++ *   - 两门间距、Δt、加速度、平均速度全部由上述真实量导出。
++ */
++import { describe, it, expect } from 'vitest';
++import {
++    analyzeGateCrossings,
++    dualGateResult,
++    measureSpan,
++    motionAxisOf,
++    type MeasureSample
++} from '../../src/components/simulation3d/stageMeasure';
++
++/** 生成 x 方向匀加速运动的采样：x = x0 + v0 t + a t²/2 */
++function accelerateSamples(x0: number, v0: number, a: number, duration: number, steps = 121): MeasureSample[] {
++    const dt = duration / (steps - 1);
++    return Array.from({ length: steps }, (_, i) => {
++        const t = i * dt;
++        return {
++            t,
++            world: { x: x0 + v0 * t + 0.5 * a * t * t, y: 0, z: 0 },
++            speed: Math.abs(v0 + a * t)
++        };
++    });
++}
++
++describe('光电门穿越分析', () => {
++    const samples = accelerateSamples(0, 1, 2, 3); // a = 2 m/s²
++    const axis = motionAxisOf(samples);
++
++    it('运动轴由首末位移确定', () => {
++        expect(axis).not.toBeNull();
++        expect(axis!.x).toBeCloseTo(1, 6);
++        expect(axis!.y).toBeCloseTo(0, 6);
++    });
++
++    it('穿越时刻与解析解一致（x(t)=v₀t+at²/2 反解）', () => {
++        const gateAt = 4; // 4 = t + t² → t = (−1+√17)/2 ≈ 1.5615 s
++        const expected = (-1 + Math.sqrt(17)) / 2;
++        const [crossing] = analyzeGateCrossings(samples, [{ id: 'A', world: { x: gateAt, y: 0, z: 0 } }], axis);
++        expect(crossing!.valid).toBe(true);
++        expect(crossing!.t).toBeCloseTo(expected, 2);
++        // 该时刻引擎速率 = v₀ + a t
++        expect(crossing!.speed).toBeCloseTo(1 + 2 * expected, 1);
++    });
++
++    it('门落在轨迹范围外 → valid=false，不编造读数', () => {
++        const [crossing] = analyzeGateCrossings(samples, [{ id: 'A', world: { x: 999, y: 0, z: 0 } }], axis);
++        expect(crossing!.valid).toBe(false);
++        expect(Number.isNaN(crossing!.t)).toBe(true);
++    });
++
++    it('双门结果由真实穿越导出 Δt / a / 平均速度', () => {
++        const gateA = 2;
++        const gateB = 7;
++        const crossings = analyzeGateCrossings(
++            samples,
++            [
++                { id: 'A', world: { x: gateA, y: 0, z: 0 } },
++                { id: 'B', world: { x: gateB, y: 0, z: 0 } }
++            ],
++            axis
++        );
++        const dual = dualGateResult(crossings[0], crossings[1], gateB - gateA);
++        expect(dual.valid).toBe(true);
++        // Δv/Δt 应该逼近设定的 a = 2 m/s²
++        expect(dual.accel).toBeCloseTo(2, 1);
++        expect(dual.averageSpeed).toBeCloseTo((gateB - gateA) / dual.deltaT, 6);
++    });
++
++    it('缺门或缺轴时结果无效（不出现 Infinity 读数）', () => {
++        const dual = dualGateResult(undefined, undefined, 1);
++        expect(dual.valid).toBe(false);
++        expect(Number.isNaN(dual.accel)).toBe(true);
++        expect(motionAxisOf([samples[0]!])).toBeNull();
++    });
++});
++
++describe('测量尺真实距离', () => {
++    it('世界距离按 rig 的米/世界单位换算', () => {
++        const span = measureSpan({ x: 0, y: 0, z: 0 }, { x: 2, y: 1.5, z: 0 }, 0.5);
++        expect(span.lengthM).toBeCloseTo(2.5 * 0.5, 9);
++        expect(span.dxM).toBeCloseTo(2 * 0.5, 9);
++        expect(span.dyM).toBeCloseTo(1.5 * 0.5, 9);
++        expect(span.angleDeg).toBeCloseTo((Math.atan2(1.5, 2) * 180) / Math.PI, 6);
++    });
++
++    it('尺子读数与像素无关：同样的世界端点，换算比例变则读数变', () => {
++        const a = { x: 1, y: 1, z: 0 };
++        const b = { x: 4, y: 1, z: 0 };
++        expect(measureSpan(a, b, 1).lengthM).toBeCloseTo(3, 9);
++        expect(measureSpan(a, b, 0.16).lengthM).toBeCloseTo(0.48, 9);
++    });
++});
+diff --git a/visualization/tests/rendering/webgl-capability.test.ts b/visualization/tests/rendering/webgl-capability.test.ts
+new file mode 100644
+index 0000000..ec6c3fa
+--- /dev/null
++++ b/visualization/tests/rendering/webgl-capability.test.ts
+@@ -0,0 +1,117 @@
++/**
++ * WebGL 能力探测与降级分档 (WP05 渲染可靠性)
++ *
++ * 旧路径直接 `new THREE.WebGLRenderer()`：无 WebGL 时在渲染期抛错，靠 ErrorBoundary
++ * 兜底 —— 用户看到「渲染出错」，且每个 3D 场景都要重踩一次。这里固化新契约：
++ *   1. 探测在**不留下上下文**的前提下给出可用性（否则一次探测白占一个上下文配额）；
++ *   2. 探测失败给出可读原因，界面直接展示；
++ *   3. 低端设备降级通道（像素比上限 / 关闭透射与环境反射）是纯函数，可断言。
++ */
++import { describe, it, expect, afterEach, vi } from 'vitest';
++import {
++    detectRenderPerfTier,
++    describeWebGLSupport,
++    pixelRatioCap,
++    probeWebGLSupport,
++    resetWebGLProbeCache,
++    supportsExpensiveMaterial
++} from '../../src/components/simulation3d/webglCapability';
++
++function fakeCanvas(contexts: Partial<Record<'webgl2' | 'webgl', unknown>>): HTMLCanvasElement {
++    const loseContext = vi.fn();
++    return {
++        getContext: (kind: string) => {
++            const value = contexts[kind as 'webgl2' | 'webgl'];
++            if (!value) return null;
++            return {
++                ...(value as object),
++                getExtension: (name: string) => (name === 'WEBGL_lose_context' ? { loseContext } : null)
++            };
++        }
++    } as unknown as HTMLCanvasElement;
++}
++
++describe('WebGL 能力探测', () => {
++    afterEach(() => resetWebGLProbeCache());
++
++    it('有 webgl2 → supported / version=2，并立刻释放探测上下文', () => {
++        const loseContext = vi.fn();
++        const canvas = {
++            getContext: (kind: string) => (kind === 'webgl2' ? { getExtension: () => ({ loseContext }) } : null)
++        } as unknown as HTMLCanvasElement;
++        const result = probeWebGLSupport({ createCanvas: () => canvas, useCache: false });
++        expect(result).toEqual({ supported: true, version: 2 });
++        expect(loseContext).toHaveBeenCalledTimes(1);
++    });
++
++    it('只有 webgl1 → supported / version=1', () => {
++        const result = probeWebGLSupport({
++            createCanvas: () => fakeCanvas({ webgl: {} }),
++            useCache: false
++        });
++        expect(result.supported).toBe(true);
++        expect(result.version).toBe(1);
++    });
++
++    it('两个版本都拿不到 → 不支持，并给出可读原因', () => {
++        const result = probeWebGLSupport({ createCanvas: () => fakeCanvas({}), useCache: false });
++        expect(result.supported).toBe(false);
++        expect(result.version).toBe(0);
++        expect(result.reason).toMatch(/WebGL/);
++        expect(describeWebGLSupport(result)).toMatch(/WebGL/);
++    });
++
++    it('getContext 抛错也不崩，转成不支持', () => {
++        const canvas = {
++            getContext: () => {
++                throw new Error('GPU process crashed');
++            }
++        } as unknown as HTMLCanvasElement;
++        const result = probeWebGLSupport({ createCanvas: () => canvas, useCache: false });
++        expect(result.supported).toBe(false);
++        expect(result.reason).toContain('GPU process crashed');
++    });
++
++    it('结果默认缓存：同一会话不重复探测', () => {
++        const createCanvas = vi.fn(() => fakeCanvas({ webgl2: {} }));
++        const first = probeWebGLSupport({ createCanvas });
++        const second = probeWebGLSupport({ createCanvas });
++        expect(first).toBe(second);
++        expect(createCanvas).toHaveBeenCalledTimes(1);
++        resetWebGLProbeCache();
++        probeWebGLSupport({ createCanvas });
++        expect(createCanvas).toHaveBeenCalledTimes(2);
++    });
++
++    it('无 document（SSR/测试）时安全返回不支持', () => {
++        const result = probeWebGLSupport({ createCanvas: () => null, useCache: false });
++        expect(result.supported).toBe(false);
++    });
++});
++
++describe('渲染性能分档与降级', () => {
++    it('核数分档：≤4 低端 / 5–7 中端 / ≥8 高端', () => {
++        expect(detectRenderPerfTier(2)).toBe('low');
++        expect(detectRenderPerfTier(4)).toBe('low');
++        expect(detectRenderPerfTier(6)).toBe('medium');
++        expect(detectRenderPerfTier(8)).toBe('high');
++    });
++
++    it('信号缺失回落 medium（与基线行为一致）', () => {
++        expect(detectRenderPerfTier(undefined)).toBe('medium');
++        expect(detectRenderPerfTier(0)).toBe('medium');
++        expect(detectRenderPerfTier(Number.NaN)).toBe('medium');
++    });
++
++    it('低端设备像素比压到 1，其余保持 2 上限', () => {
++        expect(pixelRatioCap('low')).toBe(1);
++        expect(pixelRatioCap('medium')).toBe(2);
++        expect(pixelRatioCap('high')).toBe(2);
++    });
++
++    it('低端设备关闭透射玻璃与环境反射（省掉一次屏幕空间折射 pass）', () => {
++        expect(supportsExpensiveMaterial('low')).toBe(false);
++        expect(supportsExpensiveMaterial('medium')).toBe(true);
++        expect(supportsExpensiveMaterial('high')).toBe(true);
++    });
++});
