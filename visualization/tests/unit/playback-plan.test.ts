@@ -6,8 +6,10 @@ import { mechanical_waveScene } from '../../src/scenes/scenes/mechanics/mechanic
 import { collisionScene } from '../../src/scenes/scenes/mechanics/collision';
 import { oil_filmScene } from '../../src/scenes/scenes/thermodynamics/oil-film';
 import { orbitalScene } from '../../src/scenes/scenes/mechanics/orbital';
+import { thermistorScene } from '../../src/scenes/scenes/electromagnetism/thermistor';
 import { attachPlaybackPlan, getPlaybackPlan, resolvePlaybackPlan } from '../../src/scientific/playbackPlan';
 import { resolveScenePlaybackMode } from '../../src/scientific/playbackRegistry';
+import { planStepSeconds } from '../../src/scientific/playbackPlan';
 import {
     createDeltaClampedClock,
     createPlaybackTimeline,
@@ -266,5 +268,65 @@ describe('store 接入播放计划', () => {
         expect(state().isPlaying).toBe(false);
         state().setCurrentTime(3);
         expect(state().currentTime).toBe(0);
+    });
+
+    it('静态示意场景的能力声明全部关闭, 单步不再"看起来能点但没有反应"', () => {
+        state().setScene('oil-film');
+        const result = solveProblem(oil_filmScene.buildProblem(defaults(oil_filmScene)));
+        state().setSimulationResult(result);
+        const caps = state().playbackPlan!.capabilities;
+        expect(caps.supportsPlayback).toBe(false);
+        expect(caps.supportsPause).toBe(false);
+        expect(caps.supportsStep).toBe(false);
+        expect(caps.supportsTimeline).toBe(false);
+        expect(caps.supportsReset).toBe(false);
+        state().stepForward();
+        expect(state().currentTime).toBe(0);
+    });
+});
+
+describe('单步推进: 一个定义明确的步长 (50 个"单步无效"场景的根因)', () => {
+    it('教学演示轴场景: 单步推进一个演示采样, 不再是 0 → 0', () => {
+        state().setScene('thermistor');
+        const params = defaults(thermistorScene);
+        state().applyPreset(params);
+        state().setSimulationResult(solveProblem(thermistorScene.buildProblem(params)));
+        const plan = state().playbackPlan!;
+        expect(plan.kind).toBe('demo');
+        expect(plan.capabilities.supportsStep).toBe(true);
+        const step = planStepSeconds(plan);
+        expect(step).toBeGreaterThan(0);
+        const t0 = state().currentTime;
+        state().stepForward();
+        expect(state().currentTime).toBeCloseTo(t0 + step, 10);
+        state().stepForward();
+        expect(state().currentTime).toBeCloseTo(t0 + 2 * step, 10);
+        state().stepBackward();
+        expect(state().currentTime).toBeCloseTo(t0 + step, 10);
+    });
+
+    it('动态场景: 单步等于一个引擎采样间隔, 且不越过时间轴末点', () => {
+        state().setScene('alpha-scattering');
+        const params = defaults(alpha_scatteringScene);
+        state().applyPreset(params);
+        state().setSimulationResult(solveProblem(alpha_scatteringScene.buildProblem(params)));
+        const plan = state().playbackPlan!;
+        const step = planStepSeconds(plan);
+        state().stepForward();
+        expect(state().currentTime).toBeCloseTo(plan.sampleTimesS[1]!, 10);
+        // 连点到底: 停在末点, 不越界也不回零
+        for (let i = 0; i < plan.sampleTimesS.length + 5; i++) state().stepForward();
+        expect(state().currentTime).toBeCloseTo(plan.durationS, 10);
+        expect(step).toBeGreaterThan(0);
+    });
+
+    it('播放中单步先暂停, 保持暂停后状态稳定', () => {
+        state().setScene('alpha-scattering');
+        const params = defaults(alpha_scatteringScene);
+        state().setSimulationResult(solveProblem(alpha_scatteringScene.buildProblem(params)));
+        state().play();
+        expect(state().isPlaying).toBe(true);
+        state().stepForward();
+        expect(state().isPlaying).toBe(false);
     });
 });

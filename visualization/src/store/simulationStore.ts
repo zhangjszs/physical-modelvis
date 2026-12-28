@@ -2,17 +2,36 @@ import { create } from 'zustand';
 import type { SimulationResult, TrajectoryPoint } from 'physics-core';
 import { createPhysicsPendulumSource } from '../scientific/physicsPendulumSource';
 import { createManagedPlaybackController } from '../scientific/managedPlaybackController';
-import {
-    attachPlaybackPlan,
-    getPlaybackPlan,
-    recordedPlaybackPlan,
-    resolvePlaybackPlan
-} from '../scientific/playbackPlan';
+import { attachPlaybackPlan, getPlaybackPlan, planStepSeconds, recordedPlaybackPlan, resolvePlaybackPlan } from '../scientific/playbackPlan';
+import type { PlaybackPlan } from '../scientific/playbackPlan';
 import { frameSceneId, isManagedMode, resolveScenePlaybackMode } from '../scientific/playbackRegistry';
 import { createDeltaClampedClock } from '../scientific/playbackTimeline';
 import type { SimulationState, VisibleLayers, GraphType } from '../types/visualization';
 import { loadAllScenes, getDefaultParams } from '../scenes/sceneRegistry';
-import { configuredDemoDuration, getPlaybackDuration, findFrameIndex, getFrame } from '../utils/frameUtils';
+import { getPlaybackDuration, findFrameIndex, getFrame } from '../utils/frameUtils';
+
+/**
+ * 在播放计划的采样时刻上取相邻一步。
+ *
+ * 旧实现用 `trajectories[0][currentFrameIndex ± 1]`: 静态/近零时长场景的轨迹只有
+ * 一个占位点 (或为空), `next` 永远等于 0, 于是「前进一步」时间轴 0 → 0 不动
+ * (WP01 审计 50 个单步异常场景的共同根因)。计划里已有权威的采样时刻, 单步应直接读它:
+ * 动态场景 = 一个轨迹采样间隔, 教学演示轴 = duration/120 的演示步长。
+ */
+function planStepTime(plan: PlaybackPlan | null | undefined, currentTime: number, direction: 1 | -1): number | null {
+    if (!plan || !plan.capabilities.supportsStep) return null;
+    const times = plan.sampleTimesS;
+    if (times.length < 2) return null;
+    const epsilon = Math.max(1e-9, planStepSeconds(plan) * 1e-6);
+    if (direction > 0) {
+        const next = times.find(t => t > currentTime + epsilon);
+        return next ?? times[times.length - 1]!;
+    }
+    for (let i = times.length - 1; i >= 0; i--) {
+        if (times[i]! < currentTime - epsilon) return times[i]!;
+    }
+    return times[0]!;
+}
 
 // 出现回归时可用 VITE_PENDULUM_TIMELINE=off 构建退回旧播放路径。
 export const enablePendulumTimeline = import.meta.env.VITE_PENDULUM_TIMELINE !== 'off';
@@ -372,38 +391,24 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     },
 
     stepForward: () => {
-        const { simulationResult, currentFrameIndex } = get();
-        const playbackPlan = getPlaybackPlan(simulationResult);
+        const { simulationResult, currentTime } = get();
         if (!simulationResult) return;
-        if (ownsManagedPlayback(simulationResult)) {
-            playbackTimeline.step(1);
-            return;
-        }
-        const demo = configuredDemoDuration(get());
-        if (demo !== undefined) {
-            get().setCurrentTime(get().currentTime + demo / 100);
-            return;
-        }
-        const points = simulationResult.trajectories[0] ?? [];
-        const next = Math.min(currentFrameIndex + 1, points.length - 1);
-        set({ currentFrameIndex: next, currentTime: points[next]?.t ?? playbackPlan?.sampleTimesS[next] ?? 0 });
+        const plan = getPlaybackPlan(simulationResult);
+        const target = planStepTime(plan, currentTime, 1);
+        if (target === null) return;
+        // 播放中单步先暂停, 保证「暂停后状态稳定」: 否则时钟会在下一步继续跑。
+        if (get().isPlaying) get().pause();
+        get().setCurrentTime(target);
     },
 
     stepBackward: () => {
-        const { simulationResult, currentFrameIndex } = get();
+        const { simulationResult, currentTime } = get();
         if (!simulationResult) return;
-        if (ownsManagedPlayback(simulationResult)) {
-            playbackTimeline.step(-1);
-            return;
-        }
-        const demo = configuredDemoDuration(get());
-        if (demo !== undefined) {
-            get().setCurrentTime(get().currentTime - demo / 100);
-            return;
-        }
-        const points = simulationResult.trajectories[0] ?? [];
-        const prev = Math.max(currentFrameIndex - 1, 0);
-        set({ currentFrameIndex: prev, currentTime: points[prev]?.t ?? 0 });
+        const plan = getPlaybackPlan(simulationResult);
+        const target = planStepTime(plan, currentTime, -1);
+        if (target === null) return;
+        if (get().isPlaying) get().pause();
+        get().setCurrentTime(target);
     },
 
     setPlaybackSpeed: speed => {

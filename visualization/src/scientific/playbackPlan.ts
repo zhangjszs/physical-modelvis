@@ -31,6 +31,55 @@ export type PlaybackKind = 'trajectory' | 'event' | 'demo' | 'recorded' | 'stati
  */
 export type PlaybackAxisKind = 'physical' | 'demonstration' | 'none';
 
+/**
+ * 场景能力声明 — 控件据此后隐藏/禁用无意义的交互。
+ *
+ * 命名沿用播放计划/注册表既有语义: 能力是**声明式**的, 由计划推导一次,
+ * 控件不再各自用 `duration>0`、`kind==='static'` 之类的隐式条件猜测。
+ */
+export interface PlaybackCapabilities {
+    /** 提供播放/暂停语义 */
+    readonly supportsPlayback: boolean;
+    /** 暂停后状态稳定 (可停在任意采样点上) */
+    readonly supportsPause: boolean;
+    /** 「前进一步/后退一步」推进一个定义明确的步长 */
+    readonly supportsStep: boolean;
+    /** 时间轴可拖动 */
+    readonly supportsTimeline: boolean;
+    /** 参数改变后可重新求解并同步时间轴/画面 */
+    readonly supportsParameterSweep: boolean;
+    /** 可重置到初始状态 */
+    readonly supportsReset: boolean;
+}
+
+const NO_CAPABILITIES: PlaybackCapabilities = Object.freeze({
+    supportsPlayback: false,
+    supportsPause: false,
+    supportsStep: false,
+    supportsTimeline: false,
+    supportsParameterSweep: true,
+    supportsReset: false
+});
+
+const FULL_CAPABILITIES: PlaybackCapabilities = Object.freeze({
+    supportsPlayback: true,
+    supportsPause: true,
+    supportsStep: true,
+    supportsTimeline: true,
+    supportsParameterSweep: true,
+    supportsReset: true
+});
+
+/** 录制回放: 采样时刻由录制源提供, 缺测窗口不可单步跨越。 */
+const RECORDED_CAPABILITIES: PlaybackCapabilities = Object.freeze({
+    supportsPlayback: true,
+    supportsPause: true,
+    supportsStep: false,
+    supportsTimeline: true,
+    supportsParameterSweep: false,
+    supportsReset: true
+});
+
 export interface PlaybackPlan {
     readonly kind: PlaybackKind;
     /** 时间轴末点(秒); `static` 为 0。 */
@@ -43,7 +92,30 @@ export interface PlaybackPlan {
     readonly axisKind: PlaybackAxisKind;
     /** 口径说明 (含时长与人读换算), 供控件 tooltip 与画布标注共用。 */
     readonly axisNote: string;
+    /** 能力声明: 控件按此启用/禁用交互。 */
+    readonly capabilities: PlaybackCapabilities;
 }
+
+/** 单步步长 (秒): 相邻采样时刻的中位间隔, 供读数与测试说明"一步是什么"。 */
+export function planStepSeconds(plan: PlaybackPlan | null | undefined): number {
+    if (!plan || plan.sampleTimesS.length < 2) return 0;
+    const diffs: number[] = [];
+    for (let i = 1; i < plan.sampleTimesS.length; i++) {
+        const d = plan.sampleTimesS[i]! - plan.sampleTimesS[i - 1]!;
+        if (d > 0) diffs.push(d);
+    }
+    if (diffs.length === 0) return 0;
+    diffs.sort((a, b) => a - b);
+    return diffs[Math.floor(diffs.length / 2)]!;
+}
+
+/**
+ * 教学演示轴场景: 引擎轨迹的 t 是"扫描变量"而不是物理时刻。
+ *
+ * 力的合成的伪轨迹用 t 扫过 θ=0°→180° (F-θ 曲线), 时长参数本身也写着
+ * 「教学演示轴, 非物理时间」; 若沿用 `physical` 会让学生把扫描时长当成真实过程。
+ */
+const DEMONSTRATION_SCENES = new Set(['force-composition']);
 
 /** 静态示意场景: 画面随参数更新, 但没有可播放的时间过程。 */
 const STATIC_SCENES = new Set(['oil-film', 'electron-diffraction', 'bohr']);
@@ -62,7 +134,8 @@ const EMPTY_PLAN: PlaybackPlan = Object.freeze({
     sampleTimesS: Object.freeze([]) as readonly number[],
     playable: false,
     axisKind: 'none' as const,
-    axisNote: '静态示意: 画面随参数更新, 没有可播放的时间过程'
+    axisNote: '静态示意: 画面随参数更新, 没有可播放的时间过程',
+    capabilities: NO_CAPABILITIES
 });
 
 /** 物理时长的口径说明 (含人读换算), 例如「T = 7200.00 s ≈ 2.00 h」。 */
@@ -95,7 +168,8 @@ export function recordedPlaybackPlan(durationS: number): PlaybackPlan {
         sampleTimesS: Object.freeze([]) as readonly number[],
         playable: total > 0,
         axisKind: 'physical' as const,
-        axisNote: '录制数据时间轴: 采样来自实测 CSV, 空段表示无观测'
+        axisNote: '录制数据时间轴: 采样来自实测 CSV, 空段表示无观测',
+        capabilities: RECORDED_CAPABILITIES
     });
 }
 
@@ -171,12 +245,20 @@ export function resolvePlaybackPlan(result: SimulationResult, state: PlaybackSta
     // 单点轨迹没有可细分的物理时间轴: 保留演示时间轴, 而不是把控件判成不可播放。
     const resolvedSamples = sampleTimesS.length >= 2 ? sampleTimesS : demoSamples(durationS);
     const isPhysical = kind === 'trajectory' || kind === 'event';
+    const demonstrationScene = DEMONSTRATION_SCENES.has(state.currentScene);
+    const axisKind = isPhysical && !demonstrationScene ? ('physical' as const) : ('demonstration' as const);
     return Object.freeze({
         kind,
         durationS,
         sampleTimesS: Object.freeze(resolvedSamples),
         playable: true,
-        axisKind: isPhysical ? ('physical' as const) : ('demonstration' as const),
-        axisNote: isPhysical ? physicalAxisNote(durationS) : demonstrationAxisNote(durationS, demo !== undefined)
+        axisKind,
+        axisNote:
+            axisKind === 'physical'
+                ? physicalAxisNote(durationS)
+                : demonstrationScene
+                  ? `教学演示轴: 扫描时长 ${durationS.toFixed(2)} s, 不对应物理时刻`
+                  : demonstrationAxisNote(durationS, demo !== undefined),
+        capabilities: FULL_CAPABILITIES
     });
 }
