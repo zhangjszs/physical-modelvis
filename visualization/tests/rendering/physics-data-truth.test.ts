@@ -337,7 +337,9 @@ describe('α 散射: 读数分母与播放计划同源', () => {
             currentTime: plan.durationS / 2
         });
         const clock = formatPlaybackClock(plan.durationS / 2, plan.durationS);
-        expect(rec.texts).toContain(clock);
+        // 统一板书把标签与数值分列绘制：标签 t + 独立数值列。
+        expect(rec.texts).toContain('t');
+        expect(rec.texts).toContain(clock.replace(/^t = /, ''));
         expect(rec.texts).toContain('引擎示意径迹（非实际飞行时间）');
     });
 });
@@ -375,14 +377,18 @@ describe('亚秒场景板书 t 行与播放控件同精度', () => {
             const digits = playbackTimeDecimals(plan.durationS);
             expect(formatPlaybackClock(stepS, plan.durationS)).toContain(stepS.toFixed(digits));
 
-            // drawHud 非两列模式渲染成「label = value」。
+            // magnetic-field 已迁移到统一板书（标签 t + 数值列）；em-combined 仍为 drawHud 单行。
+            const tText = (time: number) =>
+                sceneId === 'magnetic-field' ? `${time.toFixed(digits)} s` : `t = ${time.toFixed(digits)} s`;
             const first = drawAt(stepS);
-            expect(first.texts).toContain(`t = ${stepS.toFixed(digits)} s`);
+            expect(first.texts).toContain(tText(stepS));
             expect(first.texts).not.toContain('t = 0.000 s');
+            if (sceneId === 'magnetic-field') expect(first.texts).not.toContain('0.000 s');
 
             const second = drawAt(2 * stepS);
-            expect(second.texts).toContain(`t = ${(2 * stepS).toFixed(digits)} s`);
+            expect(second.texts).toContain(tText(2 * stepS));
             expect(second.texts).not.toContain('t = 0.000 s');
+            if (sceneId === 'magnetic-field') expect(second.texts).not.toContain('0.000 s');
         });
     }
 });

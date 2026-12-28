@@ -22,7 +22,7 @@ import type { SimulationResult } from 'physics-core';
 import { E_CHARGE } from './constants';
 import { getFrame, formatPlaybackClock } from '../utils/frameUtils';
 import { getPlaybackPlan } from '../scientific/playbackPlan';
-import { createBoardReadoutBands } from './boardReadoutBands';
+import { createBoardLayout } from './boardLayout';
 import { roundRectPath, clearScene, drawTitle, drawHud, drawArrow, drawGlowCircle } from './renderingUtils';
 
 // ========== 共享类型 ==========
@@ -96,18 +96,28 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
     // 总时长与播放控件同源: 优先读结果元数据里的播放计划, 无计划时回退轨迹末点。
     const duration = getPlaybackPlan(simulationResult)?.durationS ?? tracks[0]?.at(-1)?.t;
     const clock = formatPlaybackClock(currentTime, duration);
-    const bands = createBoardReadoutBands(ctx, w, h, isDark, {
+    const board = createBoardLayout(ctx, w, h, isDark, {
         title: 'α 粒子卢瑟福散射',
         subtitle: '引擎示意径迹（非实际飞行时间）',
-        rows: [
+        readouts: [
             { label: 'Eₖ', value: `${E_MeV.toFixed(1)} MeV` },
             { label: 'Z', value: String(Z) },
             { label: 'k', value: `${k.toFixed(2)} fm` },
             { label: 'N', value: total == null ? '暂无结果' : String(total) },
             { label: 't', value: clock === 't = —' ? '—' : clock.slice(4) }
         ],
-        footer: 'θ = 2·arctan(k/b)； 虚线为入射，实线为出射。 径迹为分段示意，非精确库仑积分。'
+        legend: [
+            { label: '入射段', color: '#60a5fa', style: 'dashed' },
+            { label: '出射段', color: '#60a5fa', style: 'solid' },
+            { label: '当前粒子', color: '#22c55e', style: 'swatch' }
+        ],
+        formula: 'θ = 2·arctan(k/b)    k = 2Ze²/(4πε₀Eₖ)',
+        conclusion:
+            '绝大多数 α 粒子几乎不偏转，少数发生大角度偏转甚至反弹 —— 说明原子内部存在体积很小、集中正电荷的核。'
     });
+    board.drawChrome();
+
+    const plot = board.plot;
     const points = tracks.flat();
     const left = Math.min(0, ...points.map(p => p.position.x));
     const right = Math.max(0, ...points.map(p => p.position.x));
@@ -115,10 +125,9 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
     const high = Math.max(0, ...points.map(p => p.position.y));
     const spanX = Math.max(1, right - left);
     const spanY = Math.max(1, high - low);
-    const areaH = Math.max(1, bands.bottom - bands.top);
-    const scale = Math.min(Math.max(1, w - 44) / spanX, Math.max(1, areaH - 52) / spanY);
-    const sx = (x: number) => w / 2 + (x - (left + right) / 2) * scale;
-    const sy = (y: number) => bands.top + areaH / 2 - (y - (low + high) / 2) * scale;
+    const scale = Math.min((plot.w - 40) / spanX, (plot.h - 40) / spanY);
+    const sx = (x: number) => plot.x + plot.w / 2 + (x - (left + right) / 2) * scale;
+    const sy = (y: number) => plot.y + plot.h / 2 - (y - (low + high) / 2) * scale;
 
     // 核发光是装饰动画豁免；位置始终与引擎坐标原点一致。
     drawGlowCircle(ctx, sx(0), sy(0), 12, '#ef4444', 0.7 + 0.3 * Math.sin(currentTime * 2.2));
@@ -174,10 +183,9 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
         ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
         ctx.font = '12px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('暂无引擎径迹', w / 2, bands.top + 16);
+        ctx.fillText('暂无引擎径迹', plot.x + plot.w / 2, plot.y + plot.h / 2);
         ctx.textAlign = 'left';
     }
-    bands.draw();
 }
 
 // =====================================================================

@@ -17,12 +17,14 @@ import {
     drawTitle,
     drawHud,
     drawInfoBar,
+    drawEmptyState,
     drawArrow,
     drawMeter,
     drawText,
     interpSeries,
     getFrame
 } from './renderingUtils';
+import { createBoardLayout } from './boardLayout';
 
 export interface ElectromagnetismSceneOptions {
     ctx: CanvasRenderingContext2D;
@@ -41,53 +43,138 @@ const RED = COLORS.RED;
 
 export function drawEmInductionScene(opts: ElectromagnetismSceneOptions): void {
     const { ctx, width, height, isDark, params, currentTime, simulationResult } = opts;
-    clearScene(ctx, width, height, isDark);
-    drawTitle(ctx, '电磁感应', width, isDark, { size: 18, y: 28 });
     const b = params['Bind'] ?? 0.5;
     const area = params['A'] ?? 0.01;
     const n = params['Nturns'] ?? 100;
-    // 线圈摆角: 引擎 ω=2π·50 rad/s (20ms 周期), 画面用慢速示意摆动; HUD 数值读引擎
     const angle = ((params['angleBind'] ?? 0) * Math.PI) / 180 + Math.sin(currentTime * 2) * 0.35;
     const fluxSelf = n * b * area * Math.cos(angle);
 
-    // 引擎逐时数据: x_t = Φ(t) mWb, y_t = ε(t) mV (x 轴 ms, 20ms 周期)
     const engCharts = simulationResult ? chartsOf(simulationResult, 'em-induction') : undefined;
     const engMax = simulationResult?.diagnostics?.maxValues as { emfPeak?: number; fluxTotal?: number } | undefined;
+    const periodMs = 20;
     const tMs = (((currentTime % 0.02) + 0.02) % 0.02) * 1000;
-    // 引擎 x_t 为单匝磁通 B·A·cos(ωt) (mWb), HUD 显示总磁通需乘匝数 N
     const flux = engCharts?.x_t ? (interpSeries(engCharts.x_t, tMs) / 1000) * n : fluxSelf;
     const emfMv = engCharts?.y_t ? interpSeries(engCharts.y_t, tMs) : null;
     const emfPeakV = engMax?.emfPeak ?? n * b * area * 2 * Math.PI * 50;
-    const meterVal =
-        emfMv !== null
-            ? clamp(Math.abs(emfMv / (emfPeakV * 1000)), 0, 1)
-            : clamp(Math.abs(Math.sin(currentTime * 2)), 0, 1);
+    const meterVal = emfMv !== null ? clamp(Math.abs(emfMv / (emfPeakV * 1000)), 0, 1) : 0;
 
-    const cx = width * 0.5;
-    const cy = height * 0.52;
-    for (let x = width * 0.18; x < width * 0.86; x += 42) {
-        drawArrow(ctx, x, height * 0.25, x, height * 0.78, CYAN);
+    const board = createBoardLayout(ctx, width, height, isDark, {
+        title: '电磁感应：磁通量变化产生感应电动势',
+        subtitle: `B = ${b.toFixed(2)} T · S = ${area} m² · N = ${n} 匝 · 线圈匀速转动`,
+        readouts: [
+            { label: 'B', value: `${b.toFixed(2)} T`, color: CYAN },
+            { label: 'S', value: `${area} m²` },
+            { label: 'N', value: `${n.toFixed(0)}` },
+            { label: 'Φ', value: `${flux.toFixed(3)} Wb`, color: ORANGE },
+            {
+                label: 'ε',
+                value: emfMv === null ? '—' : `${Math.abs(emfMv) < 0.05 ? '0.0' : emfMv.toFixed(1)} mV`,
+                color: COLORS.GREEN
+            }
+        ],
+        legend: [
+            { label: '磁通量 Φ(t)', color: ORANGE, style: 'solid' },
+            { label: '感应电动势 ε(t)', color: COLORS.GREEN, style: 'solid' },
+            { label: '磁场 B', color: CYAN, style: 'solid' }
+        ],
+        formula: 'ε = −N·dΦ/dt    Φ = B·S·cos(ωt)    ε₀ = NBSω',
+        conclusion: `线圈平面与磁场平行时磁通量为零、磁通变化率最大，感应电动势达到峰值 ${emfPeakV.toFixed(2)} V；与磁场垂直时磁通最大、电动势为零。`
+    });
+    board.drawChrome();
+
+    const plot = board.plot;
+    const coilW = plot.w * 0.52;
+    const cx = plot.x + coilW * 0.52;
+    const cy = plot.y + plot.h * 0.55;
+    const coilHalfW = Math.min(coilW * 0.28, plot.h * 0.3);
+    const coilHalfH = coilHalfW * 0.58;
+
+    // 磁场（左区）
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(plot.x, plot.y, coilW, plot.h);
+    ctx.clip();
+    const fieldTop = plot.y + 10;
+    const fieldBottom = plot.y + plot.h - 10;
+    const fieldStep = Math.max(34, coilW / 6);
+    for (let x = plot.x + 16; x < plot.x + coilW; x += fieldStep) {
+        drawArrow(ctx, x, fieldBottom, x, fieldTop, CYAN);
     }
+    ctx.restore();
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(angle);
     ctx.strokeStyle = ORANGE;
     ctx.lineWidth = 4;
-    roundRectPath(ctx, -80, -48, 160, 96, 12);
+    roundRectPath(ctx, -coilHalfW, -coilHalfH, coilHalfW * 2, coilHalfH * 2, 10);
+    ctx.stroke();
+    ctx.fillStyle = isDark ? 'rgba(245,158,11,0.08)' : 'rgba(245,158,11,0.12)';
+    ctx.fill();
+    ctx.restore();
+    drawMeter(ctx, plot.x + coilW * 0.82, cy, Math.min(30, plot.h * 0.11), meterVal, isDark, 'G', '感应电流');
+
+    // 右侧 Φ(t)、ε(t) 曲线
+    const chartX = plot.x + coilW + 16;
+    const chartW = plot.x + plot.w - chartX - 4;
+    const chartY = plot.y + 20;
+    const chartH = plot.h - 44;
+    ctx.save();
+    ctx.strokeStyle = board.colors.border;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(chartX, chartY);
+    ctx.lineTo(chartX, chartY + chartH);
+    ctx.lineTo(chartX + chartW, chartY + chartH);
+    ctx.stroke();
+    ctx.fillStyle = board.colors.muted;
+    ctx.font = '10px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('t / ms', chartX + chartW / 2, chartY + chartH + 16);
+    ctx.textAlign = 'left';
+    ctx.fillText('0', chartX, chartY + chartH + 16);
+    ctx.textAlign = 'right';
+    ctx.fillText(String(periodMs), chartX + chartW, chartY + chartH + 16);
+    ctx.restore();
+
+    const drawSeries = (points: ReadonlyArray<{ x: number; y: number }>, color: string, scaleY: number) => {
+        if (points.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        points.forEach((p, i) => {
+            const x = chartX + (p.x / periodMs) * chartW;
+            const y = chartY + chartH / 2 - (p.y / Math.max(1e-9, scaleY)) * (chartH / 2 - 6);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+    };
+    const fluxPts = engCharts?.x_t?.points ?? [];
+    const emfPts = engCharts?.y_t?.points ?? [];
+    drawSeries(fluxPts, ORANGE, Math.max(1e-9, ...fluxPts.map(p => Math.abs(p.y))));
+    drawSeries(emfPts, COLORS.GREEN, Math.max(1e-9, ...emfPts.map(p => Math.abs(p.y))));
+
+    // 零线与当前时刻
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = board.colors.border;
+    ctx.beginPath();
+    ctx.moveTo(chartX, chartY + chartH / 2);
+    ctx.lineTo(chartX + chartW, chartY + chartH / 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const nowX = chartX + (tMs / periodMs) * chartW;
+    ctx.strokeStyle = board.colors.accent;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(nowX, chartY);
+    ctx.lineTo(nowX, chartY + chartH);
     ctx.stroke();
     ctx.restore();
-    drawMeter(ctx, width * 0.77, cy, 38, meterVal, isDark, 'G', '感应电流');
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: 'B', value: `${b.toFixed(2)} T` },
-            { label: 'N', value: `${n.toFixed(0)}` },
-            { label: 'Phi', value: `${flux.toFixed(3)} Wb` }
-        ],
-        { boxW: 214 }
-    );
-    drawInfoBar(ctx, width, height, '磁通量变化产生感应电动势: E = -N dPhi/dt', isDark);
+
+    if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
 export function drawEddyCurrentScene(opts: ElectromagnetismSceneOptions): void {

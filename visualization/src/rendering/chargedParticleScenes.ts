@@ -32,9 +32,10 @@ import {
     drawTitle,
     getFrame,
     mutedColor,
-    roundRectPath,
-    textColor
+    roundRectPath
 } from './renderingUtils';
+import { createBoardLayout } from './boardLayout';
+import { createLabelPlacer, drawTracePath, drawVector, drawReferenceLine, drawKeyMoment } from './boardKit';
 
 export interface ChargedParticleSceneOptions {
     ctx: CanvasRenderingContext2D;
@@ -424,44 +425,48 @@ export function drawMagneticFieldScene(opts: ChargedParticleSceneOptions): void 
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
     const read = magneticFieldReadouts(params, simulationResult, currentTime);
     const tokens = getThemeTokens(isDark);
-    // 0.3 s / 1001 点: 单步 3e-4 s, 固定 3 位小数会显示成 0.000 s。
     const totalS = simulationResult ? getTotalDuration(simulationResult.trajectories) : null;
+    const vColor = COLORS.CYAN;
 
-    const title = '带电粒子在匀强磁场中的匀速圆周运动';
-    const subtitle =
-        `q = ${(read.q * 1e6).toFixed(2)}×10⁻⁶ C   m = ${(read.m * 1e8).toFixed(2)}×10⁻⁸ kg   ` +
-        `B = ${read.B.toFixed(2)} T (⊙ 出纸面)`;
-    const rows = [
-        { label: 't', value: formatBoardSeconds(read.t, totalS) },
-        { label: '回旋角', value: `${((read.angle * 180) / Math.PI).toFixed(0)}°` },
-        { label: 'R', value: `${read.radius.toFixed(3)} m` },
-        { label: 'T', value: `${read.period.toFixed(4)} s` },
-        { label: 'v', value: `${read.v.toFixed(1)} m/s` },
-        { label: 'f=qvB', value: `${read.force.toExponential(2)} N` }
-    ];
-    const footer =
-        `洛伦兹力提供向心力: R = mv/(qB) = ${read.radius.toFixed(3)} m, ` +
-        `T = 2πm/(qB) = ${read.period.toFixed(4)} s, 洛伦兹力不做功 → 速率不变`;
-    const bands =
-        width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, subtitle, rows, footer }) : null;
+    const board = createBoardLayout(ctx, width, height, isDark, {
+        title: '带电粒子在匀强磁场中的匀速圆周运动',
+        subtitle: `q = ${(read.q * 1e6).toFixed(2)}×10⁻⁶ C · m = ${(read.m * 1e8).toFixed(2)}×10⁻⁸ kg · B = ${read.B.toFixed(2)} T（⊙ 出纸面）`,
+        readouts: [
+            { label: 't', value: formatBoardSeconds(read.t, totalS) },
+            { label: '回旋角', value: `${((read.angle * 180) / Math.PI).toFixed(0)}°` },
+            { label: 'R', value: `${read.radius.toFixed(3)} m`, color: COLORS.GREEN },
+            { label: 'T', value: `${read.period.toFixed(4)} s` },
+            { label: 'v', value: `${read.v.toFixed(1)} m/s`, color: vColor },
+            { label: 'f = qvB', value: `${read.force.toExponential(2)} N`, color: COLORS.RED }
+        ],
+        legend: [
+            { label: '已发生轨迹', color: vColor, style: 'solid' },
+            { label: '预测轨迹', color: mutedColor(isDark), style: 'dashed' },
+            { label: '速度 v', color: vColor, style: 'solid' },
+            { label: '洛伦兹力 f', color: COLORS.RED, style: 'dashdot' }
+        ],
+        formula: 'R = mv/(qB)    T = 2πm/(qB)    f = qvB',
+        conclusion: `洛伦兹力始终垂直于速度并指向圆心，只改变速度方向、不做功，因此速率 ${read.v.toFixed(1)} m/s 与周期 ${read.period.toFixed(4)} s 保持不变。`
+    });
+    board.drawChrome();
 
-    // —— 布局: 圆形磁腔居中 ——
-    const chamberTop = bands ? bands.top + 10 : 74;
-    const chamberBottom = bands ? bands.bottom - 22 : height - 62;
-    const chamberR = Math.min(width * 0.3, (chamberBottom - chamberTop) / 2 - 8);
-    const cx = width * 0.5;
-    const cy = (chamberTop + chamberBottom) / 2;
-    // 引擎坐标 → 屏幕: 圆心对齐磁腔中心, 轨道半径占磁腔 80%
-    const scale = read.radius > 0 ? (chamberR * 0.8) / read.radius : 1;
+    const plot = board.plot;
+    const chamberR = Math.min(plot.w * 0.36, plot.h * 0.46);
+    const cx = plot.x + plot.w / 2;
+    const cy = plot.y + plot.h / 2;
+    const traj = simulationResult?.trajectories?.[0] ?? [];
+    let maxTrajR = 0;
+    for (const p of traj) {
+        maxTrajR = Math.max(maxTrajR, Math.hypot(p.position.x - read.center.x, p.position.y - read.center.y));
+    }
+    const orbitR = maxTrajR > 0 ? maxTrajR : read.radius;
+    const scale = orbitR > 0 ? (chamberR * 0.8) / orbitR : 1;
     const xPx = (x: number): number => cx + (x - read.center.x) * scale;
     const yPx = (y: number): number => cy - (y - read.center.y) * scale;
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
 
-    if (!bands) {
-        drawTitle(ctx, title, width, isDark, { size: 17, y: 26 });
-        drawSubtitle(ctx, subtitle, width / 2, 46, isDark);
-    }
-
-    // —— 磁腔 ——
+    // 磁腔
+    ctx.save();
     ctx.fillStyle = isDark ? 'rgba(16,185,129,0.08)' : 'rgba(16,185,129,0.12)';
     ctx.beginPath();
     ctx.arc(cx, cy, chamberR, 0, Math.PI * 2);
@@ -469,117 +474,123 @@ export function drawMagneticFieldScene(opts: ChargedParticleSceneOptions): void 
     ctx.strokeStyle = tokens.canvasBFieldLine;
     ctx.lineWidth = 1.6;
     ctx.stroke();
-
-    // —— ⊙ 出纸面符号 (引擎 B 恒为 +z = 出纸面) ——
-    const symGap = 34;
-    const symR = 8;
+    ctx.clip();
+    // ⊙ 出纸面符号
+    const symGap = Math.max(24, Math.min(38, chamberR / 3.2));
+    const symR = Math.max(4, Math.min(8, symGap * 0.24));
     for (let gx = cx - chamberR + symGap / 2; gx <= cx + chamberR; gx += symGap) {
         for (let gy = cy - chamberR + symGap / 2; gy <= cy + chamberR; gy += symGap) {
-            if ((gx - cx) ** 2 + (gy - cy) ** 2 > (chamberR - 8) ** 2) continue;
             ctx.strokeStyle = tokens.canvasBFieldLine;
-            ctx.lineWidth = 1.2;
+            ctx.globalAlpha = 0.55;
+            ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.arc(gx, gy, symR, 0, Math.PI * 2);
             ctx.stroke();
-            // 中心实心点 = 出纸面 (⊗ 才是入纸面, 与引擎的 +z 相反)
             ctx.fillStyle = tokens.canvasBFieldLine;
             ctx.beginPath();
-            ctx.arc(gx, gy, 2.6, 0, Math.PI * 2);
+            ctx.arc(gx, gy, Math.max(1.4, symR * 0.32), 0, Math.PI * 2);
             ctx.fill();
         }
     }
+    ctx.globalAlpha = 1;
+    ctx.restore();
 
-    // —— 轨道圆 (由引擎回旋半径还原) ——
-    if (read.radius > 0) {
-        ctx.setLineDash([6, 5]);
+    // 轨道圆（由引擎轨迹回旋半径还原）
+    if (orbitR > 0) {
+        ctx.save();
+        ctx.setLineDash([5, 5]);
         ctx.strokeStyle = tokens.canvasBFieldCircle;
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.arc(cx, cy, read.radius * scale, 0, Math.PI * 2);
+        ctx.arc(cx, cy, orbitR * scale, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.setLineDash([]);
+        ctx.restore();
     }
 
-    // —— 准直管 (入射口: 粒子起点在轨道圆顶部, 管子伸到腔外) ——
+    // 准直管（入射口）
     const entryX = xPx(0);
     const entryY = yPx(0);
+    ctx.save();
     ctx.strokeStyle = isDark ? '#334155' : '#475569';
-    ctx.lineWidth = 11;
+    ctx.lineWidth = 9;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(entryX - 74, entryY);
-    ctx.lineTo(entryX - 16, entryY);
+    ctx.moveTo(entryX - Math.min(70, plot.w * 0.12), entryY);
+    ctx.lineTo(entryX - 14, entryY);
     ctx.stroke();
-    ctx.lineCap = 'butt';
+    ctx.restore();
 
-    // —— 轨迹 (引擎结果) ——
-    const traj = simulationResult?.trajectories?.[0] ?? [];
-    if (traj.length > 1) {
-        ctx.strokeStyle = COLORS.ORANGE;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        for (let i = 0; i < traj.length; i++) {
-            const p = traj[i]!;
-            const px = xPx(p.position.x);
-            const py = yPx(p.position.y);
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
+    // 轨迹：预测虚线 + 已发生实线
+    const points = traj.map(p => ({ x: xPx(p.position.x), y: yPx(p.position.y) }));
+    if (points.length > 1) {
+        drawTracePath(ctx, points, 'dashed', mutedColor(isDark), { width: 1.4 });
+        let played = 0;
+        while (played + 1 < traj.length && traj[played + 1]!.t <= currentTime + 1e-9) played += 1;
+        if (played > 0) drawTracePath(ctx, points, 'solid', vColor, { to: played });
+        drawKeyMoment(ctx, {
+            at: points[0]!,
+            label: '入射点',
+            color: '#38bdf8',
+            placer,
+            side: 'left',
+            radius: 3.6
+        });
     }
 
-    // —— 当前质点 + 速度矢量 + 洛伦兹力 (指向圆心) ——
     const px = xPx(read.x);
     const py = yPx(read.y);
-    const vLen = 40;
+
+    // 半径参考线（R 读数在顶部读数条，避免与入射点标签重叠）
+    drawReferenceLine(ctx, {
+        from: { x: cx, y: cy },
+        to: { x: px, y: py },
+        color: mutedColor(isDark),
+        dash: [3, 4]
+    });
+    drawKeyMoment(ctx, {
+        at: { x: cx, y: cy },
+        color: COLORS.GREEN,
+        label: '圆心 O',
+        placer,
+        side: 'below',
+        radius: 3.5
+    });
+
+    // 当前质点 + 速度 + 洛伦兹力
     const vMag = Math.hypot(read.vx, read.vy);
     if (vMag > 1e-9) {
-        drawArrow(ctx, px, py, px + (read.vx / vMag) * vLen, py - (read.vy / vMag) * vLen, COLORS.CYAN, 'v');
+        drawVector(ctx, {
+            from: { x: px, y: py },
+            to: { x: px + (read.vx / vMag) * 42, y: py - (read.vy / vMag) * 42 },
+            color: vColor,
+            label: 'v',
+            placer,
+            labelSide: 'right'
+        });
     }
-    // 洛伦兹力方向: 由圆心指向质点的反方向 (指向圆心)
     const toCenterX = cx - px;
     const toCenterY = cy - py;
     const tcLen = Math.hypot(toCenterX, toCenterY);
     if (tcLen > 1e-6) {
-        drawArrow(ctx, px, py, px + (toCenterX / tcLen) * 36, py + (toCenterY / tcLen) * 36, COLORS.RED, 'F=qvB');
+        drawVector(ctx, {
+            from: { x: px, y: py },
+            to: { x: px + (toCenterX / tcLen) * 34, y: py + (toCenterY / tcLen) * 34 },
+            color: COLORS.RED,
+            dash: [8, 3, 1, 3],
+            label: 'f = qvB',
+            placer,
+            labelSide: 'below'
+        });
     }
-    // 半径指示 (质点 → 圆心)
-    ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = mutedColor(isDark);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(px, py);
-    ctx.lineTo(cx, cy);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
+    ctx.save();
     ctx.fillStyle = COLORS.ORANGE;
     ctx.beginPath();
-    ctx.arc(px, py, 7, 0, Math.PI * 2);
+    ctx.arc(px, py, 6.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = '#fff';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-
-    // —— 圆心标记 + 半径标注 ——
-    ctx.fillStyle = COLORS.GREEN;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = textColor(isDark);
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('圆心', cx, cy + 16);
-    ctx.fillText(`R = ${read.radius.toFixed(3)} m`, cx, cy + chamberR + 16);
-    ctx.textAlign = 'left';
-
-    // —— HUD 读数 ——
-
-    if (bands) bands.draw();
-    else {
-        drawHud(ctx, isDark, rows);
-        drawInfoBar(ctx, width, height, footer, isDark);
-    }
+    ctx.restore();
 
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }

@@ -75,6 +75,7 @@ import {
 } from '../../rendering/waveParticleDualityScenes';
 import { drawPhotoelectricScene } from '../../rendering/photoelectricScenes';
 import { drawBohrScene, drawBohrOrbitScene } from '../../rendering/atomicModelScenes';
+import { drawCircularMotionScene } from '../../rendering/circularMotionScenes';
 import {
     drawRadioactiveScene,
     drawRadiationDeflectionScene,
@@ -1149,6 +1150,20 @@ export function SimulationCanvas() {
             ctx.font = '16px sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('点击「运行仿真」开始', cssW / 2, cssH / 2);
+            return;
+        }
+
+        // 2D 圆周运动板书（WP04）：统一板书版面 + 引擎轨迹，替代通用坐标轴渲染。
+        if (currentScene === 'circular-motion') {
+            drawCircularMotionScene({
+                ctx,
+                width: cssW,
+                height: cssH,
+                isDark,
+                params: parameters,
+                simulationResult,
+                currentTime
+            });
             return;
         }
 
