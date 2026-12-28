@@ -1,5 +1,7 @@
 # WP02–WP03 第二增量代码补丁 (5ce9f71..HEAD, 不含 .wp02wp03-ext 证据)
 
+a3d7a86 docs(wp02-wp03): 独立物理正确性测试报告与 issues.json 交付名
+270e380 chore(wp02-wp03): 刷新代码补丁 (含格式提交)
 046cdb5 style: 统一 prettier 格式 (导入换行/断言排版)
 75bb517 docs(wp02-wp03): 补全 11 个提交清单与 5ce9f71..HEAD 代码补丁
 20670df docs(wp02-wp03): 第二增量报告、问题状态、能力矩阵与浏览器证据
