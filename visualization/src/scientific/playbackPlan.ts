@@ -110,12 +110,21 @@ export function planStepSeconds(plan: PlaybackPlan | null | undefined): number {
 }
 
 /**
- * 教学演示轴场景: 引擎轨迹的 t 是"扫描变量"而不是物理时刻。
+ * 教学演示轴场景 → 口径说明。
  *
- * 力的合成的伪轨迹用 t 扫过 θ=0°→180° (F-θ 曲线), 时长参数本身也写着
- * 「教学演示轴, 非物理时间」; 若沿用 `physical` 会让学生把扫描时长当成真实过程。
+ * - `force-composition`: 伪轨迹的 t 是扫描变量 (θ=0°→180°), 时长参数也写着演示轴;
+ * - `alpha-scattering`: 引擎按 `duration` 生成**示意径迹**的播放时刻, 既不是
+ *   α 粒子的实际飞行时间, 也不是能量/角度扫描; 读数与分母都用演示秒, 但不能
+ *   在控件上标成「物理时间轴: 引擎求解时长」。
+ *
+ * 其它场景的轨迹 t 就是物理时间, 不进这张表。
  */
-const DEMONSTRATION_SCENES = new Set(['force-composition']);
+const DEMONSTRATION_NOTES: Record<string, (durationS: number) => string> = {
+    'force-composition': durationS => `教学演示轴: 扫描时长 ${durationS.toFixed(2)} s, 不对应物理时刻`,
+    'alpha-scattering': durationS => `教学演示轴: 示意径迹播放时长 ${durationS.toFixed(2)} s, 不对应 α 粒子实际飞行时间`
+};
+
+const DEMONSTRATION_SCENES = new Set(Object.keys(DEMONSTRATION_NOTES));
 
 /** 静态示意场景: 画面随参数更新, 但没有可播放的时间过程。 */
 const STATIC_SCENES = new Set(['oil-film', 'electron-diffraction', 'bohr']);
@@ -256,9 +265,8 @@ export function resolvePlaybackPlan(result: SimulationResult, state: PlaybackSta
         axisNote:
             axisKind === 'physical'
                 ? physicalAxisNote(durationS)
-                : demonstrationScene
-                  ? `教学演示轴: 扫描时长 ${durationS.toFixed(2)} s, 不对应物理时刻`
-                  : demonstrationAxisNote(durationS, demo !== undefined),
+                : (DEMONSTRATION_NOTES[state.currentScene]?.(durationS) ??
+                  demonstrationAxisNote(durationS, demo !== undefined)),
         capabilities: FULL_CAPABILITIES
     });
 }

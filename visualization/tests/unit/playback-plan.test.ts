@@ -116,13 +116,21 @@ describe('播放计划：时长与采样的单一真源', () => {
 });
 
 describe('时间轴口径: 物理轴与教学演示轴显式区分', () => {
-    it('真实轨迹 → physical, 说明里带引擎时长', () => {
+    it('α 散射的 t 是示意径迹播放时刻 → demonstration, 不冒充物理时间', () => {
         const params = defaults(alpha_scatteringScene);
         const result = solveProblem(alpha_scatteringScene.buildProblem(params));
         const plan = resolvePlaybackPlan(result, { currentScene: 'alpha-scattering', parameters: params });
-        expect(plan.axisKind).toBe('physical');
-        expect(plan.axisNote).toContain('物理时间轴');
+        // 引擎按 duration 生成示意径迹的播放时刻, 不是 α 粒子实际飞行时间。
+        expect(plan.axisKind).toBe('demonstration');
+        expect(plan.axisNote).toContain('教学演示轴');
+        expect(plan.axisNote).toContain('示意径迹');
+        expect(plan.axisNote).toContain('α 粒子实际飞行时间');
+        // 读数与分母仍用演示秒: 分母即 plan.durationS, 与滑块上限一致。
         expect(plan.axisNote).toContain(plan.durationS.toFixed(2));
+        expect(plan.sampleTimesS.at(-1)).toBeCloseTo(plan.durationS, 10);
+        expect(formatPlaybackClock(plan.durationS, plan.durationS)).toBe(
+            `t = ${plan.durationS.toFixed(2)} / ${plan.durationS.toFixed(2)} s`
+        );
     });
 
     it('长物理时长给出人读换算 (卫星轨道 120 min → 7200 s ≈ 2 h)', () => {

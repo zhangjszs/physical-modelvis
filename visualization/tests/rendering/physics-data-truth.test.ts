@@ -13,7 +13,10 @@ import { drawSoundWaveformScene } from '../../src/rendering/waveOptScenes';
 import { drawBulbVIScene } from '../../src/rendering/electricCircuitScenes';
 import { drawLightControlSwitchScene } from '../../src/rendering/sensorApplicationScenes';
 import { drawThermistorScene, drawPhotoresistorScene } from '../../src/rendering/sensorElementScenes';
-import { miniChartDomain, miniChartY } from '../../src/rendering/renderingUtils';
+import { drawAlphaScatteringScene } from '../../src/rendering/nuclearScenes';
+import { miniChartDomain, miniChartX, miniChartY } from '../../src/rendering/renderingUtils';
+import { attachPlaybackPlan, resolvePlaybackPlan } from '../../src/scientific/playbackPlan';
+import { formatPlaybackClock } from '../../src/utils/frameUtils';
 import { createRecordingCanvas } from '../utils/canvasMock';
 import type { CanvasCall } from '../utils/canvasMock';
 
@@ -214,4 +217,126 @@ describe('热敏/光敏电阻: 对数轴不出现负电阻刻度', () => {
             expect(rec.texts.some(t => /^-\d/.test(t))).toBe(false);
         });
     }
+});
+
+describe('光控开关: 当前时刻点与曲线共用同一坐标域', () => {
+    const CHART_X = 0.42 * W;
+    const CHART_Y = 50;
+    const CHART_W = 0.55 * W;
+    const CHART_H = 0.42 * H;
+
+    /** 图表框内的折线主体 (排除灯罩/电路等框外折线) */
+    function curveInFrame(calls: CanvasCall[]): Array<[number, number]> {
+        const runs: Array<Array<[number, number]>> = [];
+        let run: Array<[number, number]> = [];
+        let pen: [number, number] | null = null;
+        for (const call of calls) {
+            if (call.name === 'moveTo') {
+                if (run.length) runs.push(run);
+                pen = [Number(call.args[0]), Number(call.args[1])];
+                run = pen ? [pen] : [];
+            } else if (call.name === 'lineTo' && pen) {
+                pen = [Number(call.args[0]), Number(call.args[1])];
+                run.push(pen);
+            } else if (call.name === 'stroke') {
+                // 只取被 stroke 的折线: fillUnder 的填充多边形也落在框内且更长,
+                // 取错会把游标与「曲线下沿」比较。
+                if (run.length) runs.push(run);
+                run = [];
+                pen = null;
+            } else if (call.name === 'fill') {
+                run = [];
+                pen = null;
+            }
+        }
+        if (run.length) runs.push(run);
+        const inside = runs.filter(points =>
+            points.every(
+                ([x, y]) =>
+                    x >= CHART_X - 1 && x <= CHART_X + CHART_W + 1 && y >= CHART_Y - 1 && y <= CHART_Y + CHART_H + 1
+            )
+        );
+        return inside.sort((a, b) => b.length - a.length)[0] ?? [];
+    }
+
+    it('0/25/50/75/100% 进度下, 游标同时在曲线上且落在读数对应的小时位置', () => {
+        const { params, result } = simulate('light-control-switch');
+        // 生产路径上结果带着播放计划: 播放轴单位是秒, 曲线横轴是小时。
+        const plan = resolvePlaybackPlan(result, { currentScene: 'light-control-switch', parameters: params });
+        attachPlaybackPlan(result, plan);
+        const playbackS = plan.durationS > 0 ? plan.durationS : 24;
+        const chart = result.charts.x_t!;
+        const xs = chart.points.map(p => p.x);
+        const ys = chart.points.map(p => p.y);
+        const domain = miniChartDomain({ xs, ys, logY: true })!;
+        const spanH = xs.at(-1)!;
+
+        for (const fraction of [0, 0.25, 0.5, 0.75, 1]) {
+            const rec = createRecordingCanvas({ width: W, height: H });
+            drawLightControlSwitchScene({
+                ctx: rec.ctx,
+                width: W,
+                height: H,
+                isDark: true,
+                params,
+                simulationResult: result,
+                currentTime: fraction * playbackS
+            });
+            const note = rec.texts.find(t => t.startsWith('播放 ') && t.includes(' s ≈ '));
+            expect(note).toBeDefined();
+            const hour = Number(/≈ ([\d.]+) h/.exec(note!)![1]);
+            // 播放进度百分比 = 曲线小时百分比; 旧实现把秒直接当小时, 6 s 演示轴只走完 1/4。
+            expect(hour).toBeCloseTo(fraction * spanH, 1);
+
+            const dots = rec.calls.filter(
+                c => c.name === 'arc' && Number(c.args[2]) === 4 && Number(c.args[0]) >= CHART_X - 0.5
+            );
+            expect(dots).toHaveLength(1);
+            const cx = Number(dots[0]!.args[0]);
+            const cy = Number(dots[0]!.args[1]);
+
+            // 横轴同域: 游标像素位置必须由同一 domain 反投影得到 (旧版偏移 18.5 px)
+            expect(Math.abs(cx - miniChartX(domain, hour, CHART_X, CHART_W))).toBeLessThan(0.5);
+            expect(cx).toBeGreaterThanOrEqual(CHART_X - 0.5);
+            expect(cx).toBeLessThanOrEqual(CHART_X + CHART_W + 0.5);
+
+            // 纵轴同域: 游标必须落在实际绘制的曲线上 (逐像素插值)
+            const curve = curveInFrame(rec.calls);
+            expect(curve.length).toBeGreaterThan(50);
+            let above: [number, number] | null = null;
+            let below: [number, number] | null = null;
+            for (const p of curve) {
+                if (p[0] <= cx) above = p;
+                if (p[0] >= cx && !below) below = p;
+            }
+            expect(above).not.toBeNull();
+            expect(below).not.toBeNull();
+            const t = above![0] === below![0] ? 0 : (cx - above![0]) / (below![0] - above![0]);
+            const curveY = above![1] + t * (below![1] - above![1]);
+            expect(Math.abs(cy - curveY)).toBeLessThan(0.5);
+        }
+    });
+});
+
+describe('α 散射: 读数分母与播放计划同源', () => {
+    it('画布时间分母 = plan.durationS, 且标注不为物理时间', () => {
+        const { params, result } = simulate('alpha-scattering');
+        const plan = resolvePlaybackPlan(result, { currentScene: 'alpha-scattering', parameters: params });
+        attachPlaybackPlan(result, plan);
+        expect(plan.axisKind).toBe('demonstration');
+
+        const rec = createRecordingCanvas({ width: W, height: H });
+        drawAlphaScatteringScene({
+            ctx: rec.ctx,
+            width: W,
+            height: H,
+            isDark: true,
+            params,
+            simulationResult: result,
+            currentTime: plan.durationS / 2
+        });
+        const clock = formatPlaybackClock(plan.durationS / 2, plan.durationS);
+        expect(rec.texts).toContain(clock);
+        expect(rec.texts).toContain('引擎示意径迹（非实际飞行时间）');
+    });
 });
