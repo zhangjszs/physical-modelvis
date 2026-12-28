@@ -14,9 +14,10 @@ import { drawBulbVIScene } from '../../src/rendering/electricCircuitScenes';
 import { drawLightControlSwitchScene } from '../../src/rendering/sensorApplicationScenes';
 import { drawThermistorScene, drawPhotoresistorScene } from '../../src/rendering/sensorElementScenes';
 import { drawAlphaScatteringScene } from '../../src/rendering/nuclearScenes';
+import { drawMagneticFieldScene, drawEMCombinedScene } from '../../src/rendering/chargedParticleScenes';
 import { miniChartDomain, miniChartX, miniChartY } from '../../src/rendering/renderingUtils';
-import { attachPlaybackPlan, resolvePlaybackPlan } from '../../src/scientific/playbackPlan';
-import { formatPlaybackClock } from '../../src/utils/frameUtils';
+import { attachPlaybackPlan, planStepSeconds, resolvePlaybackPlan } from '../../src/scientific/playbackPlan';
+import { formatPlaybackClock, playbackTimeDecimals } from '../../src/utils/frameUtils';
 import { createRecordingCanvas } from '../utils/canvasMock';
 import type { CanvasCall } from '../utils/canvasMock';
 
@@ -339,4 +340,49 @@ describe('α 散射: 读数分母与播放计划同源', () => {
         expect(rec.texts).toContain(clock);
         expect(rec.texts).toContain('引擎示意径迹（非实际飞行时间）');
     });
+});
+
+describe('亚秒场景板书 t 行与播放控件同精度', () => {
+    const cases = [
+        { sceneId: 'magnetic-field', draw: drawMagneticFieldScene },
+        { sceneId: 'em-combined', draw: drawEMCombinedScene }
+    ] as const;
+
+    for (const { sceneId, draw } of cases) {
+        it(`${sceneId}: 单步后 t 行不为 0.000 s, 与控件位数一致`, () => {
+            const { params, result } = simulate(sceneId);
+            const plan = resolvePlaybackPlan(result, { currentScene: sceneId, parameters: params });
+            attachPlaybackPlan(result, plan);
+            const stepS = planStepSeconds(plan);
+            expect(stepS).toBeGreaterThan(0);
+            expect(stepS).toBeLessThan(1e-3);
+
+            const drawAt = (time: number) => {
+                const rec = createRecordingCanvas({ width: W, height: H });
+                draw({
+                    ctx: rec.ctx,
+                    width: W,
+                    height: H,
+                    isDark: true,
+                    params,
+                    simulationResult: result,
+                    currentTime: time
+                });
+                return rec;
+            };
+
+            // 控件读数 (formatPlaybackClock) 的位数是唯一口径, 板书 t 行必须同位数。
+            const digits = playbackTimeDecimals(plan.durationS);
+            expect(formatPlaybackClock(stepS, plan.durationS)).toContain(stepS.toFixed(digits));
+
+            // drawHud 非两列模式渲染成「label = value」。
+            const first = drawAt(stepS);
+            expect(first.texts).toContain(`t = ${stepS.toFixed(digits)} s`);
+            expect(first.texts).not.toContain('t = 0.000 s');
+
+            const second = drawAt(2 * stepS);
+            expect(second.texts).toContain(`t = ${(2 * stepS).toFixed(digits)} s`);
+            expect(second.texts).not.toContain('t = 0.000 s');
+        });
+    }
 });

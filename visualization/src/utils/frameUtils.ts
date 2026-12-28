@@ -171,3 +171,16 @@ export function formatPlaybackClock(currentS: number, totalS: number | null | un
     const digits = playbackTimeDecimals(totalS);
     return `t = ${current.toFixed(digits)} / ${totalS.toFixed(digits)} s`;
 }
+
+/**
+ * 板书 HUD 里的秒值读数 (如 `t` 行) — 与播放控件同一精度, 但不低于 3 位。
+ *
+ * 磁场 / 电磁复合场 / 互感这类亚秒场景固定 `toFixed(3)` 时, 亚毫秒单步
+ * (1e-4~3e-4 s) 仍显示 `0.000 s`; 这里按总时长加深到与控件一致 (0.1 s → 4 位),
+ * 常规场景 (总时长 ≥ 1 s) 仍是最少 3 位, 不改变既有观感。
+ */
+export function formatBoardSeconds(currentS: number, totalS?: number | null): string {
+    const digits = Math.max(3, playbackTimeDecimals(totalS));
+    const value = Number.isFinite(currentS) ? currentS : 0;
+    return `${value.toFixed(digits)} s`;
+}

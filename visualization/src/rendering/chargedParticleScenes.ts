@@ -19,6 +19,7 @@ import { createBoardReadoutBands } from './boardReadoutBands';
  * 比例尺由引擎轨迹的最大跨度推导 —— 改引擎公式画面自动跟随。
  */
 import type { SimulationResult } from 'physics-core';
+import { getTotalDuration, formatBoardSeconds } from '../utils/frameUtils';
 import { getThemeTokens } from '../utils/themeTokens';
 import {
     COLORS,
@@ -423,13 +424,15 @@ export function drawMagneticFieldScene(opts: ChargedParticleSceneOptions): void 
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
     const read = magneticFieldReadouts(params, simulationResult, currentTime);
     const tokens = getThemeTokens(isDark);
+    // 0.3 s / 1001 点: 单步 3e-4 s, 固定 3 位小数会显示成 0.000 s。
+    const totalS = simulationResult ? getTotalDuration(simulationResult.trajectories) : null;
 
     const title = '带电粒子在匀强磁场中的匀速圆周运动';
     const subtitle =
         `q = ${(read.q * 1e6).toFixed(2)}×10⁻⁶ C   m = ${(read.m * 1e8).toFixed(2)}×10⁻⁸ kg   ` +
         `B = ${read.B.toFixed(2)} T (⊙ 出纸面)`;
     const rows = [
-        { label: 't', value: `${read.t.toFixed(3)} s` },
+        { label: 't', value: formatBoardSeconds(read.t, totalS) },
         { label: '回旋角', value: `${((read.angle * 180) / Math.PI).toFixed(0)}°` },
         { label: 'R', value: `${read.radius.toFixed(3)} m` },
         { label: 'T', value: `${read.period.toFixed(4)} s` },
@@ -669,13 +672,15 @@ export function drawEMCombinedScene(opts: ChargedParticleSceneOptions): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
     const read = emCombinedReadouts(params, simulationResult, currentTime);
     const tokens = getThemeTokens(isDark);
+    // 0.1 s / 1001 点: 单步 1e-4 s, 固定 3 位小数会显示成 0.000 s。
+    const totalS = simulationResult ? getTotalDuration(simulationResult.trajectories) : null;
 
     const title = '电磁复合场中的带电粒子运动 (速度选择器)';
     const subtitle =
         `E = ${read.E.toFixed(1)} N/C (${read.E >= 0 ? '向上' : '向下'})   B = ${read.B.toFixed(2)} T (⊙ 出纸面)   ` +
         `v₀ = ${read.v0.toFixed(1)} m/s`;
     const rows = [
-        { label: 't', value: `${read.t.toFixed(3)} s` },
+        { label: 't', value: formatBoardSeconds(read.t, totalS) },
         { label: 'x', value: `${read.x.toFixed(2)} m` },
         { label: 'y', value: `${read.y.toFixed(3)} m` },
         { label: 'v', value: `${read.v.toFixed(1)} m/s` },
