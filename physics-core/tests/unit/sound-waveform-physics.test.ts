@@ -8,12 +8,12 @@
  *   - 零振幅 = 无声 (全零), 不得出现 NaN。
  */
 import { describe, expect, it } from 'vitest';
-import type { PhysicsProblem } from '../../src/types/problem.js';
+import type { PhysicsProblem, SoundWaveformConstraint } from '../../src/types/problem.js';
 import { SoundWaveformModel } from '../../src/models/sound-waveform.js';
 
 const model = new SoundWaveformModel();
 
-function solve(soundWaveform: Record<string, unknown>, duration = 0.05, sampleCount?: number) {
+function solve(soundWaveform: SoundWaveformConstraint, duration = 0.05, sampleCount?: number) {
     const problem: PhysicsProblem = {
         id: 'sound-test',
         model: 'sound-waveform' as PhysicsProblem['model'],
