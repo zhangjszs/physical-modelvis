@@ -1,0 +1,1456 @@
+{
+ "sceneId": "electron-diffraction",
+ "name": "电子衍射",
+ "model": "electron-diffraction",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:30:59.018Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/electron-diffraction/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0.073,
+    "meanLum": 217.3,
+    "stdLum": 69.3,
+    "uniqueColors": 411,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.729,
+    "nonBgRatio": 0.2691,
+    "inkRatio": 0.2341,
+    "saturatedRatio": 0.0348,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.728,
+    "edgeRatio": 0.0492,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1.078
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "stageReadout": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.99
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/electron-diffraction/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 379.7
+   },
+   "pixels": {
+    "w": 370,
+    "h": 380,
+    "maskedRatio": 0.136,
+    "meanLum": 237,
+    "stdLum": 53,
+    "uniqueColors": 270,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.848,
+    "nonBgRatio": 0.1496,
+    "inkRatio": 0.1051,
+    "saturatedRatio": 0.01,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.846,
+    "edgeRatio": 0.0318,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 380,
+     "areaRatio": 1.158
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "stageReadout": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/electron-diffraction/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 688.2
+   },
+   "pixels": {
+    "w": 748,
+    "h": 688,
+    "maskedRatio": 0.037,
+    "meanLum": 240.8,
+    "stdLum": 49.5,
+    "uniqueColors": 335,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.91,
+    "nonBgRatio": 0.0892,
+    "inkRatio": 0.0769,
+    "saturatedRatio": 0.0061,
+    "darkRatio": 0,
+    "whiteRatio": 0.91,
+    "edgeRatio": 0.0138,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 688,
+     "areaRatio": 1.039
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "stageReadout": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/electron-diffraction/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 471.2
+   },
+   "pixels": {
+    "w": 754,
+    "h": 471,
+    "maskedRatio": 0.054,
+    "meanLum": 242.1,
+    "stdLum": 46.5,
+    "uniqueColors": 325,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.911,
+    "nonBgRatio": 0.0883,
+    "inkRatio": 0.0707,
+    "saturatedRatio": 0.0064,
+    "darkRatio": 0,
+    "whiteRatio": 0.909,
+    "edgeRatio": 0.0166,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 471,
+     "areaRatio": 1.057
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "stageReadout": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/electron-diffraction/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 649.2
+   },
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 240.4,
+    "stdLum": 50.1,
+    "uniqueColors": 358,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.908,
+    "nonBgRatio": 0.0911,
+    "inkRatio": 0.079,
+    "saturatedRatio": 0.0069,
+    "darkRatio": 0,
+    "whiteRatio": 0.907,
+    "edgeRatio": 0.0137,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "stageReadout": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/electron-diffraction/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 829.2
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 829,
+    "maskedRatio": 0.018,
+    "meanLum": 243.5,
+    "stdLum": 44.9,
+    "uniqueColors": 379,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.933,
+    "nonBgRatio": 0.0668,
+    "inkRatio": 0.0605,
+    "saturatedRatio": 0.0044,
+    "darkRatio": 0,
+    "whiteRatio": 0.933,
+    "edgeRatio": 0.0089,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 829,
+     "areaRatio": 1.018
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "stageReadout": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/electron-diffraction/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0,
+    "meanLum": 30.4,
+    "stdLum": 32.4,
+    "uniqueColors": 274,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.837,
+    "nonBgRatio": 0.1254,
+    "inkRatio": 0.0699,
+    "saturatedRatio": 0.0247,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0839,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.52
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/electron-diffraction/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 422.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 423,
+    "maskedRatio": 0,
+    "meanLum": 31.1,
+    "stdLum": 32.1,
+    "uniqueColors": 486,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.769,
+    "nonBgRatio": 0.1749,
+    "inkRatio": 0.0804,
+    "saturatedRatio": 0.0743,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0994,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/electron-diffraction/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 731
+   },
+   "pixels": {
+    "w": 748,
+    "h": 731,
+    "maskedRatio": 0,
+    "meanLum": 26.7,
+    "stdLum": 21.4,
+    "uniqueColors": 483,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.86,
+    "nonBgRatio": 0.1012,
+    "inkRatio": 0.0403,
+    "saturatedRatio": 0.0492,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0477,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 731,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/electron-diffraction/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 514
+   },
+   "pixels": {
+    "w": 754,
+    "h": 514,
+    "maskedRatio": 0,
+    "meanLum": 25.7,
+    "stdLum": 18.9,
+    "uniqueColors": 480,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.915,
+    "nonBgRatio": 0.0639,
+    "inkRatio": 0.0314,
+    "saturatedRatio": 0.0207,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0364,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 514,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/electron-diffraction/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 26.7,
+    "stdLum": 21.5,
+    "uniqueColors": 503,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.853,
+    "nonBgRatio": 0.109,
+    "inkRatio": 0.0407,
+    "saturatedRatio": 0.054,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0498,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/electron-diffraction/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 25.1,
+    "stdLum": 16.4,
+    "uniqueColors": 497,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.908,
+    "nonBgRatio": 0.0661,
+    "inkRatio": 0.0256,
+    "saturatedRatio": 0.0327,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0305,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "5.00s",
+   "sliderValue": 0,
+   "sliderMax": 5,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "during": {
+    "current": "2.30s",
+    "total": "5.00s",
+    "sliderValue": 2.3,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "paused": {
+    "current": "3.77s",
+    "total": "5.00s",
+    "sliderValue": 3.767,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "3.77s",
+    "total": "5.00s",
+    "sliderValue": 3.767,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0062,
+    "strongRatio": 0.0014
+   },
+   "timeAdvanced": 2.3
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "5.00s",
+   "sliderValue": 0,
+   "sliderMax": 5,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.05s",
+    "total": "5.00s",
+    "sliderValue": 0.05,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0023,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0.05
+  },
+  "timeline": {
+   "target": 3,
+   "read": {
+    "current": "3.00s",
+    "total": "5.00s",
+    "sliderValue": 3,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0046,
+    "strongRatio": 0.001
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.42s",
+    "total": "5.00s",
+    "sliderValue": 1.417,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0062,
+    "strongRatio": 0.0016
+   }
+  },
+  "params": [
+   {
+    "label": "加速电压",
+    "unit": "V",
+    "min": "100",
+    "max": "50000",
+    "step": "100",
+    "value": "10000",
+    "desc": "电子加速电压",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "2",
+    "max": "10",
+    "step": "0.5",
+    "value": "5",
+    "desc": "仿真总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "加速电压",
+   "from": "10000",
+   "to": "15100",
+   "diff": {
+    "changedRatio": 0.006,
+    "strongRatio": 0.0019
+   },
+   "totalBefore": "5.00s",
+   "totalAfter": "5.00s"
+  },
+  "paramExtremes": {
+   "min": 100,
+   "max": 50000,
+   "minStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 235.5,
+    "stdLum": 56,
+    "uniqueColors": 502,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.876,
+    "nonBgRatio": 0.1231,
+    "inkRatio": 0.11,
+    "saturatedRatio": 0.0091,
+    "darkRatio": 0,
+    "whiteRatio": 0.876,
+    "edgeRatio": 0.0221,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 235.4,
+    "stdLum": 56.2,
+    "uniqueColors": 525,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.876,
+    "nonBgRatio": 0.1231,
+    "inkRatio": 0.11,
+    "saturatedRatio": 0.0084,
+    "darkRatio": 0,
+    "whiteRatio": 0.876,
+    "edgeRatio": 0.0205,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/electron-diffraction/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 241.7,
+    "stdLum": 48,
+    "uniqueColors": 350,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.917,
+    "nonBgRatio": 0.0815,
+    "inkRatio": 0.0693,
+    "saturatedRatio": 0.0069,
+    "darkRatio": 0,
+    "whiteRatio": 0.917,
+    "edgeRatio": 0.0133,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "stageReadout": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/electron-diffraction/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 380,
+    "maskedRatio": 0.136,
+    "meanLum": 241.4,
+    "stdLum": 46.5,
+    "uniqueColors": 268,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.887,
+    "nonBgRatio": 0.1089,
+    "inkRatio": 0.0694,
+    "saturatedRatio": 0.01,
+    "darkRatio": 0,
+    "whiteRatio": 0.884,
+    "edgeRatio": 0.0277,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 380,
+     "areaRatio": 1.158
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "stageReadout": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/electron-diffraction/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242,
+    "stdLum": 14.1,
+    "uniqueColors": 358,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.835,
+    "nonBgRatio": 0.0293,
+    "inkRatio": 0.0166,
+    "saturatedRatio": 0.0081,
+    "darkRatio": 0,
+    "whiteRatio": 0.141,
+    "edgeRatio": 0.0199,
+    "bbox": {
+     "x": 10,
+     "y": 13,
+     "width": 229,
+     "height": 353,
+     "areaRatio": 0.141
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/electron-diffraction/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 423,
+    "maskedRatio": 0,
+    "meanLum": 241.5,
+    "stdLum": 30,
+    "uniqueColors": 329,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.771,
+    "nonBgRatio": 0.2243,
+    "inkRatio": 0.0856,
+    "saturatedRatio": 0.0421,
+    "darkRatio": 0,
+    "whiteRatio": 0.79,
+    "edgeRatio": 0.0901,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 423,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电子衍射",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "电子衍射",
+  "kicker": "课堂演示模式",
+  "readoutDock": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+  "stageReadout": "U=10000V | λ=0.0123nm | r₁=2.88cm",
+  "timeCurrent": "0.00s",
+  "timeTotal": "5.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 2
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 2,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "波长 λ (nm) / 加速电压 U (V)",
+   "衍射环半径 (cm) / 级次 n"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 309,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线波长 λ (nm) / 加速电压 U (V)0.00548474 – 0.0385943 nm1009.8 V50000 V衍射环半径 (cm) / 级次 n2.883 – 11.751 cm1 4 实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型electron-diffraction计算耗时0.10 ms极值统计U10000.000lambdaNm0.012d_nm0.213firstRingRadiusCm2.883visibleRingCount4.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/electron-diffraction/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 338
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 105.2,
+   "stdLum": 101.8,
+   "uniqueColors": 1004,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.269,
+   "nonBgRatio": 0.7291,
+   "inkRatio": 0.7059,
+   "saturatedRatio": 0.0757,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.268,
+   "edgeRatio": 0.1004,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 207,
+  "text": "按需讲解公式推导关闭公式说明电子衍射: U=10000V, λ=0.012nm, d=0.213nm推导过程1德布罗意波长λ = h/√(2meU)λ = 0.012 nm2布拉格条件2d·sinθ = nλ (前向屏需 2θ < 90°)前向可见 4 级衍射环，r₁=2.883 cm核心公式德布罗意λ = h/√(2meU)U = 10000 Vlambda = 0.012264259661581492 nm",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "electron-diffraction",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.3,
+   "stdLum": 42.2,
+   "uniqueColors": 1338,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.386,
+   "nonBgRatio": 0.5207,
+   "inkRatio": 0.0897,
+   "saturatedRatio": 0.0541,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0712,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

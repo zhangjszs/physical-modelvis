@@ -1,0 +1,1514 @@
+{
+ "sceneId": "electric-field",
+ "name": "匀强电场",
+ "model": "uniform-electric-field",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:02:26.775Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/electric-field/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0.073,
+    "meanLum": 204.9,
+    "stdLum": 68.5,
+    "uniqueColors": 466,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.578,
+    "nonBgRatio": 0.4193,
+    "inkRatio": 0.3757,
+    "saturatedRatio": 0.0524,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.583,
+    "edgeRatio": 0.0925,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1.078
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.99
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/electric-field/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 224.9,
+    "stdLum": 55.3,
+    "uniqueColors": 380,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.696,
+    "nonBgRatio": 0.3006,
+    "inkRatio": 0.2489,
+    "saturatedRatio": 0.0282,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.701,
+    "edgeRatio": 0.0646,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/electric-field/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 233.3,
+    "stdLum": 48.7,
+    "uniqueColors": 478,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.799,
+    "nonBgRatio": 0.2,
+    "inkRatio": 0.1802,
+    "saturatedRatio": 0.0194,
+    "darkRatio": 0,
+    "whiteRatio": 0.803,
+    "edgeRatio": 0.0307,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/electric-field/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 238.1,
+    "stdLum": 43.5,
+    "uniqueColors": 421,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.838,
+    "nonBgRatio": 0.1606,
+    "inkRatio": 0.1385,
+    "saturatedRatio": 0.0158,
+    "darkRatio": 0,
+    "whiteRatio": 0.84,
+    "edgeRatio": 0.0308,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/electric-field/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 237,
+    "stdLum": 44.9,
+    "uniqueColors": 483,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.1667,
+    "inkRatio": 0.1476,
+    "saturatedRatio": 0.0163,
+    "darkRatio": 0,
+    "whiteRatio": 0.835,
+    "edgeRatio": 0.0277,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/electric-field/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 241,
+    "stdLum": 40.2,
+    "uniqueColors": 498,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.875,
+    "nonBgRatio": 0.1246,
+    "inkRatio": 0.1135,
+    "saturatedRatio": 0.0124,
+    "darkRatio": 0,
+    "whiteRatio": 0.877,
+    "edgeRatio": 0.0184,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/electric-field/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 462
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0,
+    "meanLum": 37.4,
+    "stdLum": 41.6,
+    "uniqueColors": 742,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.505,
+    "nonBgRatio": 0.4193,
+    "inkRatio": 0.1798,
+    "saturatedRatio": 0.0697,
+    "darkRatio": 0.013,
+    "whiteRatio": 0.001,
+    "edgeRatio": 0.1355,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.73
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/electric-field/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 462
+   },
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 35.2,
+    "stdLum": 35.6,
+    "uniqueColors": 749,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.375,
+    "nonBgRatio": 0.5549,
+    "inkRatio": 0.1408,
+    "saturatedRatio": 0.055,
+    "darkRatio": 0.008,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1197,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/electric-field/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 29,
+    "stdLum": 25.2,
+    "uniqueColors": 735,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.623,
+    "nonBgRatio": 0.332,
+    "inkRatio": 0.0738,
+    "saturatedRatio": 0.0285,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0538,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/electric-field/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 31.4,
+    "stdLum": 29.3,
+    "uniqueColors": 749,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.487,
+    "nonBgRatio": 0.4518,
+    "inkRatio": 0.102,
+    "saturatedRatio": 0.0412,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0734,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/electric-field/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 29.4,
+    "stdLum": 25.7,
+    "uniqueColors": 724,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.589,
+    "nonBgRatio": 0.3647,
+    "inkRatio": 0.0801,
+    "saturatedRatio": 0.0287,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0562,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/electric-field/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 27.1,
+    "stdLum": 20,
+    "uniqueColors": 710,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.672,
+    "nonBgRatio": 0.2935,
+    "inkRatio": 0.0562,
+    "saturatedRatio": 0.016,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0344,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "1.50s",
+   "sliderValue": 0,
+   "sliderMax": 1.5,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "1.50s",
+    "sliderValue": 0,
+    "sliderMax": 1.5,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.50s",
+    "total": "1.50s",
+    "sliderValue": 1.5,
+    "sliderMax": 1.5,
+    "disabled": false
+   },
+   "paused": {
+    "current": "1.50s",
+    "total": "1.50s",
+    "sliderValue": 1.5,
+    "sliderMax": 1.5,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "1.50s",
+    "total": "1.50s",
+    "sliderValue": 1.5,
+    "sliderMax": 1.5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0087,
+    "strongRatio": 0.0033
+   },
+   "timeAdvanced": 1.5
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "1.50s",
+   "sliderValue": 0,
+   "sliderMax": 1.5,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "1.50s",
+    "sliderValue": 0,
+    "sliderMax": 1.5,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "1.50s",
+    "sliderValue": 0.002,
+    "sliderMax": 1.5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0035,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0.002
+  },
+  "timeline": {
+   "target": 0.9,
+   "read": {
+    "current": "0.90s",
+    "total": "1.50s",
+    "sliderValue": 0.9,
+    "sliderMax": 1.5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0072,
+    "strongRatio": 0.0026
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "1.50s",
+    "sliderValue": 0,
+    "sliderMax": 1.5,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.35s",
+    "total": "1.50s",
+    "sliderValue": 1.35,
+    "sliderMax": 1.5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0098,
+    "strongRatio": 0.0034
+   }
+  },
+  "params": [
+   {
+    "label": "水平初速度 vx₀",
+    "unit": "m/s",
+    "min": "-20",
+    "max": "20",
+    "step": "0.5",
+    "value": "4",
+    "desc": "水平方向初速度",
+    "disabled": false
+   },
+   {
+    "label": "竖直初速度 vy₀",
+    "unit": "m/s",
+    "min": "-20",
+    "max": "20",
+    "step": "0.5",
+    "value": "0",
+    "desc": "竖直方向初速度",
+    "disabled": false
+   },
+   {
+    "label": "电荷量 q",
+    "unit": "×10⁻⁸ C",
+    "min": "-10",
+    "max": "10",
+    "step": "0.5",
+    "value": "2",
+    "desc": "带电小球电荷量（正=正电荷，负=负电荷）",
+    "disabled": false
+   },
+   {
+    "label": "质量 m",
+    "unit": "×10⁻⁷ kg",
+    "min": "0.1",
+    "max": "20",
+    "step": "0.1",
+    "value": "2",
+    "desc": "带电小球质量",
+    "disabled": false
+   },
+   {
+    "label": "电场强度 Ey",
+    "unit": "N/C",
+    "min": "-100",
+    "max": "100",
+    "step": "1",
+    "value": "10",
+    "desc": "匀强电场的 y 分量（正=向上，负=向下）",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.1",
+    "max": "20",
+    "step": "0.1",
+    "value": "1.5",
+    "desc": "仿真的总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "水平初速度 vx₀",
+   "from": "4",
+   "to": "-8",
+   "diff": {
+    "changedRatio": 0.1252,
+    "strongRatio": 0.0668
+   },
+   "totalBefore": "1.50s",
+   "totalAfter": "1.50s"
+  },
+  "paramExtremes": {
+   "min": -20,
+   "max": 20,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 232.6,
+    "stdLum": 51.2,
+    "uniqueColors": 567,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.806,
+    "nonBgRatio": 0.1926,
+    "inkRatio": 0.1741,
+    "saturatedRatio": 0.0159,
+    "darkRatio": 0,
+    "whiteRatio": 0.809,
+    "edgeRatio": 0.0316,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 232.5,
+    "stdLum": 51.2,
+    "uniqueColors": 568,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.804,
+    "nonBgRatio": 0.1942,
+    "inkRatio": 0.175,
+    "saturatedRatio": 0.0171,
+    "darkRatio": 0,
+    "whiteRatio": 0.807,
+    "edgeRatio": 0.0322,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/electric-field/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 238.3,
+    "stdLum": 42.7,
+    "uniqueColors": 469,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.841,
+    "nonBgRatio": 0.1576,
+    "inkRatio": 0.1377,
+    "saturatedRatio": 0.0163,
+    "darkRatio": 0,
+    "whiteRatio": 0.844,
+    "edgeRatio": 0.0274,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.3",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/electric-field/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 228.7,
+    "stdLum": 50.8,
+    "uniqueColors": 369,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.729,
+    "nonBgRatio": 0.2663,
+    "inkRatio": 0.2184,
+    "saturatedRatio": 0.0287,
+    "darkRatio": 0,
+    "whiteRatio": 0.733,
+    "edgeRatio": 0.0606,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.3",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/electric-field/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.2,
+    "stdLum": 22.9,
+    "uniqueColors": 590,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.545,
+    "nonBgRatio": 0.4425,
+    "inkRatio": 0.0648,
+    "saturatedRatio": 0.025,
+    "darkRatio": 0,
+    "whiteRatio": 0.499,
+    "edgeRatio": 0.049,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.3",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/electric-field/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 238.9,
+    "stdLum": 35.1,
+    "uniqueColors": 596,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.81,
+    "nonBgRatio": 0.1789,
+    "inkRatio": 0.1195,
+    "saturatedRatio": 0.0399,
+    "darkRatio": 0,
+    "whiteRatio": 0.761,
+    "edgeRatio": 0.1112,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.3",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "匀强电场",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "匀强电场",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "1.50s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 6
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 292,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty00.40.81.21.5t (s)00.30.60.91.2y (m)当前实时状态时间 t0 s位置 x0 m位置 y0 m速度 vx4.000 m/s速度 vy0 m/s速率 |v|4.000 m/s加速度 |a|1.000 m/s²动能 Ek1.600e-6 J势能 Ep0 J机械能 E1.600e-6 J诊断报告求解方法解析解模型uniform-electric-field计算耗时0.60 ms守恒量检查总能量（动能+电势能）✓ 守恒极值统计maxSpeed4.272maxDistance6.105✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/electric-field/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 91.3,
+   "stdLum": 93.3,
+   "uniqueColors": 1037,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.192,
+   "nonBgRatio": 0.8066,
+   "inkRatio": 0.7849,
+   "saturatedRatio": 0.0865,
+   "darkRatio": 0.039,
+   "whiteRatio": 0.194,
+   "edgeRatio": 0.0998,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 301,
+  "text": "按需讲解公式推导关闭公式说明带电粒子 (q=2e-8C, m=2e-7kg) 在匀强电场 E=(0, 10) N/C 中做抛物线运动推导过程1电场力F = qEF = 2e-8 × (0, 10) = (0.00e+0, 2.00e-7) N2加速度a = qE/ma = (0.00e+0, 1.00e+0) m/s²3水平位移x = x₀ + v₀x·t4竖直位移y = y₀ + v₀y·t + ½at²核心公式电场力F = qEq = 2e-8 CE = 10 N/C加速度a = qE/ma = 1 m/s²电势能U = -q(Ex·x + Ey·y)q = 2e-8 CE = 10 N/C",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "electric-field",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 39,
+   "stdLum": 43.1,
+   "uniqueColors": 1265,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.269,
+   "nonBgRatio": 0.3618,
+   "inkRatio": 0.1036,
+   "saturatedRatio": 0.0669,
+   "darkRatio": 0.019,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0783,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

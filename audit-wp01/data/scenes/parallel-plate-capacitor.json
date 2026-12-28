@@ -1,0 +1,1510 @@
+{
+ "sceneId": "parallel-plate-capacitor",
+ "name": "平行板电容器因素 (C=εr·S/4πkd)",
+ "model": "parallel-plate-capacitor",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:16:47.183Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/parallel-plate-capacitor/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 350.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 289,
+    "maskedRatio": 0.085,
+    "meanLum": 190.7,
+    "stdLum": 84.8,
+    "uniqueColors": 505,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.573,
+    "nonBgRatio": 0.4256,
+    "inkRatio": 0.3846,
+    "saturatedRatio": 0.098,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.569,
+    "edgeRatio": 0.09,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 289,
+     "areaRatio": 1.093
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 415.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 415.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.85
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/parallel-plate-capacitor/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 220.4,
+    "stdLum": 72.6,
+    "uniqueColors": 362,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.756,
+    "nonBgRatio": 0.2428,
+    "inkRatio": 0.1938,
+    "saturatedRatio": 0.0591,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.754,
+    "edgeRatio": 0.0594,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/parallel-plate-capacitor/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 228,
+    "stdLum": 66.8,
+    "uniqueColors": 465,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.836,
+    "nonBgRatio": 0.1629,
+    "inkRatio": 0.1445,
+    "saturatedRatio": 0.0509,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.836,
+    "edgeRatio": 0.0285,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/parallel-plate-capacitor/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 182,
+    "w": 754,
+    "h": 510
+   },
+   "pixels": {
+    "w": 754,
+    "h": 510,
+    "maskedRatio": 0.05,
+    "meanLum": 235.8,
+    "stdLum": 56.6,
+    "uniqueColors": 386,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.874,
+    "nonBgRatio": 0.1251,
+    "inkRatio": 0.1048,
+    "saturatedRatio": 0.0336,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.873,
+    "edgeRatio": 0.0292,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 510,
+     "areaRatio": 1.053
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 197,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 197,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 197,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 197,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/parallel-plate-capacitor/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 232.8,
+    "stdLum": 61.1,
+    "uniqueColors": 452,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.863,
+    "nonBgRatio": 0.1359,
+    "inkRatio": 0.1189,
+    "saturatedRatio": 0.041,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.863,
+    "edgeRatio": 0.0262,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/parallel-plate-capacitor/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 237.7,
+    "stdLum": 54.8,
+    "uniqueColors": 480,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.898,
+    "nonBgRatio": 0.1013,
+    "inkRatio": 0.0909,
+    "saturatedRatio": 0.032,
+    "darkRatio": 0,
+    "whiteRatio": 0.898,
+    "edgeRatio": 0.0173,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/parallel-plate-capacitor/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 350.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 289,
+    "maskedRatio": 0,
+    "meanLum": 25.2,
+    "stdLum": 17.1,
+    "uniqueColors": 152,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.912,
+    "nonBgRatio": 0.0606,
+    "inkRatio": 0.0355,
+    "saturatedRatio": 0.0081,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0332,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 289,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.44
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/parallel-plate-capacitor/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0,
+    "meanLum": 27.7,
+    "stdLum": 21,
+    "uniqueColors": 322,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.867,
+    "nonBgRatio": 0.0994,
+    "inkRatio": 0.0726,
+    "saturatedRatio": 0.0568,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0349,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 421,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/parallel-plate-capacitor/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 24.5,
+    "stdLum": 13.8,
+    "uniqueColors": 322,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.956,
+    "nonBgRatio": 0.0332,
+    "inkRatio": 0.0249,
+    "saturatedRatio": 0.015,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.016,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/parallel-plate-capacitor/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 182,
+    "w": 754,
+    "h": 510
+   },
+   "pixels": {
+    "w": 754,
+    "h": 510,
+    "maskedRatio": 0,
+    "meanLum": 24.7,
+    "stdLum": 13.1,
+    "uniqueColors": 324,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.946,
+    "nonBgRatio": 0.0425,
+    "inkRatio": 0.0317,
+    "saturatedRatio": 0.0229,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0146,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 510,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/parallel-plate-capacitor/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 24.5,
+    "stdLum": 13.9,
+    "uniqueColors": 297,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.951,
+    "nonBgRatio": 0.0408,
+    "inkRatio": 0.025,
+    "saturatedRatio": 0.0158,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0165,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/parallel-plate-capacitor/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 23.7,
+    "stdLum": 10,
+    "uniqueColors": 309,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.971,
+    "nonBgRatio": 0.0217,
+    "inkRatio": 0.0139,
+    "saturatedRatio": 0.0079,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0092,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0069,
+    "strongRatio": 0.0021
+   },
+   "timeAdvanced": 6
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.003,
+    "strongRatio": 0.0003
+   },
+   "advanced": 0
+  },
+  "timeline": {
+   "target": 3.6,
+   "read": {
+    "current": "3.60s",
+    "total": "6.00s",
+    "sliderValue": 3.6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0052,
+    "strongRatio": 0.0013
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.40s",
+    "total": "6.00s",
+    "sliderValue": 1.4,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.0016
+   }
+  },
+  "params": [
+   {
+    "label": "极板面积 S",
+    "unit": "m²",
+    "min": "0.0001",
+    "max": "1",
+    "step": "0.0001",
+    "value": "0.01",
+    "desc": "极板面积",
+    "disabled": false
+   },
+   {
+    "label": "极板距离 d",
+    "unit": "mm",
+    "min": "0.01",
+    "max": "10",
+    "step": "0.01",
+    "value": "1",
+    "desc": "极板间距 (mm)",
+    "disabled": false
+   },
+   {
+    "label": "相对介电常数 εr",
+    "unit": "",
+    "min": "1",
+    "max": "100",
+    "step": "1",
+    "value": "3",
+    "desc": "介质相对介电常数 (空气≈1)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "2",
+    "max": "10",
+    "step": "0.5",
+    "value": "5",
+    "desc": "仿真总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "极板面积 S",
+   "from": "0.01",
+   "to": "0.3001",
+   "diff": {
+    "changedRatio": 0.0475,
+    "strongRatio": 0.0335
+   },
+   "totalBefore": "6.00s",
+   "totalAfter": "6.00s"
+  },
+  "paramExtremes": {
+   "min": 0.0001,
+   "max": 1,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 232,
+    "stdLum": 60.5,
+    "uniqueColors": 581,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.852,
+    "nonBgRatio": 0.147,
+    "inkRatio": 0.1285,
+    "saturatedRatio": 0.0265,
+    "darkRatio": 0,
+    "whiteRatio": 0.852,
+    "edgeRatio": 0.0339,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 224.6,
+    "stdLum": 69.4,
+    "uniqueColors": 563,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.816,
+    "nonBgRatio": 0.1832,
+    "inkRatio": 0.1666,
+    "saturatedRatio": 0.0655,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.815,
+    "edgeRatio": 0.0311,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/parallel-plate-capacitor/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 233.9,
+    "stdLum": 59.5,
+    "uniqueColors": 448,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.867,
+    "nonBgRatio": 0.1313,
+    "inkRatio": 0.111,
+    "saturatedRatio": 0.041,
+    "darkRatio": 0,
+    "whiteRatio": 0.867,
+    "edgeRatio": 0.0259,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/parallel-plate-capacitor/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 224.3,
+    "stdLum": 69.2,
+    "uniqueColors": 360,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.787,
+    "nonBgRatio": 0.2094,
+    "inkRatio": 0.1632,
+    "saturatedRatio": 0.0591,
+    "darkRatio": 0,
+    "whiteRatio": 0.783,
+    "edgeRatio": 0.0558,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/parallel-plate-capacitor/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.4,
+    "stdLum": 12.1,
+    "uniqueColors": 263,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.026,
+    "inkRatio": 0.0167,
+    "saturatedRatio": 0.0137,
+    "darkRatio": 0,
+    "whiteRatio": 0.143,
+    "edgeRatio": 0.0081,
+    "bbox": {
+     "x": 0,
+     "y": 22,
+     "width": 247,
+     "height": 338,
+     "areaRatio": 0.146
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/parallel-plate-capacitor/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0,
+    "meanLum": 243.8,
+    "stdLum": 24.5,
+    "uniqueColors": 268,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.816,
+    "nonBgRatio": 0.1827,
+    "inkRatio": 0.0722,
+    "saturatedRatio": 0.0507,
+    "darkRatio": 0,
+    "whiteRatio": 0.82,
+    "edgeRatio": 0.0417,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [
+  {
+   "sceneId": "parallel-plate-capacitor",
+   "category": "单步无效",
+   "severity": "major",
+   "mode": "3d",
+   "viewport": "1440x900",
+   "reproduction": "打开「平行板电容器因素 (C=εr·S/4πkd)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/parallel-plate-capacitor/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   }
+  }
+ ],
+ "initial": {
+  "heading": "平行板电容器因素 (C=εr·S/4πkd)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "6.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 4
+ },
+ "dataDrawer": {
+  "svgCount": 3,
+  "pathCount": 3,
+  "polylineCount": 3,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "电容 C (F) / 1/d (m⁻¹)",
+   "电容 C (F) / 面积 S (m²)",
+   "电容 C (F) / 相对介电常数 εr"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 446,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线电容 C (F) / 1/d (m⁻¹)3.32032e-10 – 2.65626e-9 F1250 m⁻¹10000 m⁻¹电容 C (F) / 面积 S (m²)2.65626e-11 – 1.32813e-9 F0.001 m²0.05 m²电容 C (F) / 相对介电常数 εr8.85419e-11 – 8.85419e-10 F1 10 实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型parallel-plate-capacitor计算耗时0.10 ms极值统计area0.010distance0.001epsilonR3.000baseCapacitance2.656e-10slope_C_inv_d0slope_C_S2.656e-8slope_C_epsilonR0epsilon00kCoulomb8.988e+9✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/parallel-plate-capacitor/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 280.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 92.3,
+   "stdLum": 95.6,
+   "uniqueColors": 1004,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.206,
+   "nonBgRatio": 0.7929,
+   "inkRatio": 0.7662,
+   "saturatedRatio": 0.0816,
+   "darkRatio": 0.045,
+   "whiteRatio": 0.205,
+   "edgeRatio": 0.1183,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 478,
+  "text": "按需讲解公式推导关闭公式说明平行板电容: S=0.01m², d=0.001m, εr=3 → C₀=2.656e-10F推导过程1电容决定式C = εr·S / (4π·k·d) = εr·ε₀·S/dC₀ = 3×0.01 / (4π×8.988e+9×0.001) = 2.656e-10 F2控制变量 — 改变 dC = (εr·ε₀·S) · (1/d) → C ∝ 1/d斜率 = εr·ε₀·S = 2.656e-13 F·m3控制变量 — 改变 SC = (εr·ε₀/d) · S → C ∝ S斜率 = εr·ε₀/d = 2.656e-8 F/m4控制变量 — 改变 εrC = (ε₀·S/d) · εr → C ∝ εr斜率 = ε₀·S/d = 8.854e-11 F核心公式电容决定式C = εr·S/(4πkd)εr = 3 S = 0.01 m²d = 0.001 mC = 2.6562563438285247e-10 F真空介电常数ε₀ = 1/(4πk)epsilon0 = 8.8541878128e-12 F/m",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "parallel-plate-capacitor",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.3,
+   "stdLum": 42.2,
+   "uniqueColors": 1196,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.417,
+   "nonBgRatio": 0.4987,
+   "inkRatio": 0.0918,
+   "saturatedRatio": 0.051,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0634,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

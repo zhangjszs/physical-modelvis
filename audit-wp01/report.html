@@ -1,0 +1,3184 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>PhysVis WP01 全量实验真实浏览器审计报告</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0b1020;--panel:#111a2e;--line:#22304a;--text:#e2e8f0;--muted:#8fa3bf;--accent:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,"Segoe UI","Noto Sans CJK SC",sans-serif}
+header{padding:28px 32px 12px}
+h1{margin:0 0 6px;font-size:26px}
+h2{margin:32px 0 12px;font-size:19px;border-left:3px solid var(--accent);padding-left:10px}
+.wrap{padding:0 32px 60px;max-width:1680px}
+.muted{color:var(--muted);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 8px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:24px}
+.kpi span{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:13px}
+th{position:sticky;top:0;background:#152036;z-index:1;cursor:pointer}
+tr:hover td{background:#16233a}
+.sev{display:inline-block;color:#08101f;font-weight:700;border-radius:6px;padding:1px 6px;font-size:12px}
+.repro{min-width:260px;color:#cbd5e1}
+.thumb{width:180px;border:1px solid var(--line);border-radius:6px;display:block}
+.mu{display:inline-block;margin-top:6px;color:#7dd3fc;font-size:12px;text-decoration:none}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+select,input[type=search]{background:#0f172a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.note{background:#0f1b30;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+code{background:#0f172a;padding:1px 5px;border-radius:4px}
+.tabs{display:flex;gap:8px;margin:8px 0 14px}
+.tabs button{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:6px 14px;border-radius:8px;cursor:pointer}
+.tabs button.active{border-color:var(--accent);color:var(--accent)}
+.hidden{display:none}
+</style></head><body>
+<header>
+  <h1>PhysVis WP01｜全量实验真实浏览器审计（P0）</h1>
+  <div class="muted">基线提交 <code>fa8d4877bb74bef47929b270c1d86cb1497c93f2</code> · 生成于 2026-12-28T13:46:29.851Z · 生产构建 <code>vite build</code> + <code>vite preview</code> · headless Chrome + SwiftShader</div>
+  <div class="kpis">
+    <div class="kpi"><b>123/123</b><span>已审计场景</span></div>
+    <div class="kpi"><b>3690</b><span>截图</span></div>
+    <div class="kpi"><b>2460</b><span>审计矩阵行</span></div>
+    <div class="kpi"><b>80</b><span>去重问题</span></div>
+    <div class="kpi"><b>0</b><span>阻断</span></div>
+    <div class="kpi"><b>16</b><span>严重</span></div>
+    <div class="kpi"><b>62</b><span>一般</span></div>
+  </div>
+  <div class="note">判定口径：只读审计，不修改业务代码；<code>status</code> 为 <code>pass/fail/warn/not-audited</code>，<code>severity</code> 为 <code>blocker/major/minor/info</code>；<code>fixCommit</code> 留空表示本轮未修复；<code>verificationStatus</code> 记录「已复现·未修复 / 通过」。自动检测仅覆盖像素与 DOM 可判定的问题，文字级与语义级问题由人工逐图视觉审查补充。</div>
+  <div class="note">交付物：<a href="matrix.csv">matrix.csv</a> · <a href="matrix.json">matrix.json</a> · <a href="issues.md">issues.md</a> · <a href="issues.json">issues.json</a> · <a href="coverage.md">coverage.md</a> · <a href="shots.html">截图索引（全部场景 × 6 视口 × 2 模式）</a> · <a href="sheets/">审查拼图</a> · <a href="evidence/">放大取证件</a></div>
+</header>
+<div class="wrap">
+<h2>人工视觉审查（123 场景逐图复核 · 发现 29 项）</h2>
+<div class="note">审查方式：① 按 1440×900 生成 3D/2D 成对拼图（<code>sheets/pairs</code>）与 390×844 移动端拼图（<code>sheets/mobile390</code>）逐张浏览；② 对每个自动标记项、每处可疑重叠/遮挡/空白的场景，用 <code>tools/crop.mjs</code> 裁原图放大 3-6 倍复核文字与坐标轴读数；③ 对读数类问题回到 <code>physics-core</code> 引擎独立求解比对（如热敏电阻 R(T)、力的合成余弦定理、声波波形采样）。拼图共 41 张，未把缩略图伪影当作缺陷，误报记入 <code>data/manual-review.json</code> 的 <code>dismissed</code>。</div>
+<table id="t-manual"><thead><tr><th>严重度</th><th>场景</th><th>问题类别</th><th>复现</th><th>预期</th><th>实际</th><th>取证</th></tr></thead><tbody><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>卡文迪什扭秤测 G</b><div class="muted">cavendish · cavendish</div></td>
+  <td>参数滑块与数值不一致/无法调节<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「卡文迪什扭秤测 G」→ 右侧「参数调试」，观察「悬丝扭转常数 k」滑块位置与数值框，并尝试拖动</td>
+  <td>滑块位置与数值框一致（默认 0.0001），可平滑调节</td>
+  <td>滑块把手停在最左端（min=1e-10），数值框显示 0.0001；拖动滑块位置不变（读回仍为 1e-10）。原因：该参数 step=0，range 输入退化为整数步进并把 1e-4 夹到 min</td>
+  <td><a href="evidence/cavendish-panel.png" target="_blank"><img class="thumb" src="evidence/cavendish-panel.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/cavendish/param_panel.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>匀速圆周运动 (向心力)</b><div class="muted">circular-motion · uniform-circular-motion</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「匀速圆周运动 (向心力)」，默认 3D 器材模式，默认参数 r=1.00 m</td>
+  <td>器材与关键标注（圆心、F_n、ω）在默认视口下清晰可读，主体占据合理画面比例</td>
+  <td>器材（支架+圆环+小球）仅占舞台宽度约 30%、高度约 35%，四周大面积空白；「F=1.80N」「圆心 O」等标注约 8px 不可读；顶部三行公式文字却有 24-30px，层级失衡</td>
+  <td><a class="mu" href="shots/circular-motion/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>碰撞</b><div class="muted">collision · collision-elastic</div></td>
+  <td>浅色主题下器材标注不可读<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「碰撞」，切浅色主题（3D 器材模式），观察器材上的「挡门」「光电门」标注与动量公式行</td>
+  <td>浅色主题下文字保持足够对比度</td>
+  <td>「挡门」「光电门」为浅灰字压在白底上，几乎不可见；绿色动量公式「总动量 p = m₁v₁ + m₂v₂ = 5.00 kg·m/s | 碰撞动量守恒」压在白底且被小球遮挡，无法阅读</td>
+  <td><a href="evidence/collision-light-labels.png" target="_blank"><img class="thumb" src="evidence/collision-light-labels.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/collision/theme_light_3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>万有引力与航天 (卫星轨道)</b><div class="muted">orbital · orbital</div></td>
+  <td>标注过小/主体过细<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「万有引力与航天 (卫星轨道)」，默认参数 h=400 km</td>
+  <td>轨道、卫星与状态标注在 1440×900 下可辨识</td>
+  <td>顶部状态条「h = 400 km | v = 7.67 km/s | e = 0.00 | 圆轨道」约 10px 浅灰字；轨道线为 1px 细线、卫星为 6px 圆点，在 826×690 舞台中辨识度低</td>
+  <td><a class="mu" href="shots/orbital/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>小灯泡伏安特性</b><div class="muted">bulb-vi · circuit</div></td>
+  <td>图表纵轴量程错误/曲线被压扁<div class="muted">2d · 1366x768 1440x900</div></td>
+  <td class="repro">打开「小灯泡伏安特性」，切 2D 板书，默认 E=12 V、r=1 Ω、R₀=10 Ω，观察 I-U 图（t=0 与播放中）</td>
+  <td>纵轴按实际电流上限（≈1.1 A）取量程，能看清非线性弯曲、负载线交点（工作点）与刻度数值</td>
+  <td>纵轴量程取 E/r=12 A，而曲线实际最大电流约 1.09 A，整条伏安曲线被压在图底部约 9% 高度、近乎水平；负载线与曲线交点标记不可见；两轴只有轴名「电压 U (V)」「电流 I (A)」而无任何数值刻度</td>
+  <td><a href="evidence/bulb-vi-axis.png" target="_blank"><img class="thumb" src="evidence/bulb-vi-axis.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/bulb-vi/interact_2d_playing.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>气垫导轨测速度</b><div class="muted">air-track · uniform-linear</div></td>
+  <td>文字重叠<div class="muted">2d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「气垫导轨测速度」，切 2D 板书，默认 t=0，观察滑块上方速度/动量标注</td>
+  <td>速度与动量标注分离、可读</td>
+  <td>「v=0.50 m/s」与下方动量标注（P≈0.10 kg·m/s）重叠，并与绿色速度箭头交叠，放大后仍无法辨认</td>
+  <td><a href="evidence/air-track-label.png" target="_blank"><img class="thumb" src="evidence/air-track-label.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/air-track/2d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>力的合成 (平行四边形定则)</b><div class="muted">force-composition · force-composition</div></td>
+  <td>参数与画面不一致/公式数值错误<div class="muted">2d · 1366x768 1440x900 1920x1080</div></td>
+  <td class="repro">打开「力的合成 (平行四边形定则)」，切 2D 板书，保持默认 f₁=3 N、f₂=4 N、θ=90°、t=0，读取左上 HUD、右侧公式框与底部信息条</td>
+  <td>θ=90° 时按余弦定理 F=√(F₁²+F₂²)=5.000 N、φ=53.13°；文字标注角度与所画分力夹角一致</td>
+  <td>t=0 时画布按引擎扫掠角 0° 画出共线分力，但 HUD/信息条仍标「θ=90°」，并显示「F=7.000 N」「φ=0.00°」；公式框把「√(3²+4²+2×3×4×cos90°)」与「= 7.000 N」并列，数学上应为 5.000 N。同帧 3D 器材正确显示「θ=0°, F≈7.00N」，2D 与 3D 读数互相矛盾</td>
+  <td><a href="evidence/force-composition-formula.png" target="_blank"><img class="thumb" src="evidence/force-composition-formula.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/force-composition/2d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>弹簧振子</b><div class="muted">spring · spring-oscillator</div></td>
+  <td>文字被器材遮挡<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「弹簧振子」，默认 3D 器材模式，观察舞台顶部参数注释；再切浅色主题重复</td>
+  <td>注释完整可读</td>
+  <td>「A=0.500m, T=1.99s (k=10N/m, m=1kg) | 简谐振动」左半段被左侧黑色墙面挡住，「A=0.500m」与「T=」不可读；浅色主题下该行蓝字压在白底上，对比度进一步下降</td>
+  <td><a href="evidence/spring-label.png" target="_blank"><img class="thumb" src="evidence/spring-label.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/spring/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>竖直运动（自由落体/上抛）</b><div class="muted">uniform-accelerated · uniform-accelerated</div></td>
+  <td>文字重叠/被器材遮挡<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「竖直运动（自由落体/上抛）」，保持默认 3D 器材模式与默认参数，观察 h₀ 标注与水平指示线</td>
+  <td>释放高度标注与指示线互不遮挡，标尺数值可读</td>
+  <td>左侧「h₀=20.0 m」被水平黑线穿过；右侧「释放高度 h₀ = 20.0 m」与「H = 40.4 m」字号约 8-10px、浅灰低对比，1440×900 下不可读；器材仅占舞台中间约 8% 宽度，其余为空白</td>
+  <td><a href="evidence/uniform-accelerated-label.png" target="_blank"><img class="thumb" src="evidence/uniform-accelerated-label.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/uniform-accelerated/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>全站（系统性）</b><div class="muted">* · </div></td>
+  <td>移动端 2D 板书整体缩放导致文字不可读<div class="muted">2d · 320x640 390x844</div></td>
+  <td class="repro">在 390×844 打开任意非 wideBoard 场景（如「打点计时器测瞬时速度」「超重与失重」），切 2D 板书，观察板书正文与小标注</td>
+  <td>移动端保持可读字号，必要时横向滚动（如 wideBoard 场景）或重排</td>
+  <td>2D 画布按 2:1 缩放到 370×185，仅占 690px 高舞台的 27%，整幅板书等比缩至 0.45，正文与小标注仅 4-6px；仅 14 个 wideBoard 场景提供「窄屏可左右滑动」的横向滚动，其余场景直接缩放</td>
+  <td><a href="evidence/air-track-390-2d.png" target="_blank"><img class="thumb" src="evidence/air-track-390-2d.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/ticker-timer/2d_390x844.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>全站（系统性）</b><div class="muted">* · </div></td>
+  <td>3D 器材取景过小（系统性）<div class="muted">3d · 1366x768 1440x900 1920x1080</div></td>
+  <td class="repro">在 1440×900 下依次打开电学/传感器/热学场景的 3D 器材模式，观察器材在舞台中的占比</td>
+  <td>3D 相机取景应按器材包围盒自适应取景，主体占比与留白平衡</td>
+  <td>多数场景器材仅占舞台宽度 10%~35%、高度不足 40%，四周留白 60%~80%；饱和主体面积 &lt;5% 的场景达 15 个（liquid-mixing 0.3%、vernier-caliper 0.6%、black-body 2.0%、photoresistor 2.4%、reed-switch 2.9%、geiger-counter 3.0%、micrometer-tool 3.1%、melting-curve 3.2%、thermistor 3.3%…），与 circular-motion/orbital 已记录的人工发现同源</td>
+  <td><a class="mu" href="sheets/small3d/00.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>光控开关 (光敏+继电器)</b><div class="muted">light-control-switch · light-control-switch</div></td>
+  <td>图表阈值线与曲线不一致<div class="muted">2d · 1440x900</div></td>
+  <td class="repro">打开「光控开关 (光敏+继电器)」，切 2D 板书，默认 L=0.5 lx、R_fix=10 kΩ，观察右侧 24h 照度曲线与「等效临界照度 L_crit=10.0 lx」虚线</td>
+  <td>临界照度虚线与曲线在 10 lx 处相交，纵轴为对数刻度</td>
+  <td>曲线按线性坐标绘制（顶部刻度 5.6e+4），而临界照度虚线位置按 log10(0.5..50000) 单独计算，两者坐标系不一致，虚线并未落在曲线 10 lx 位置；纵轴仅一个科学计数刻度，无法读数</td>
+  <td><a class="mu" href="shots/light-control-switch/2d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>光敏电阻 (R-L特性)</b><div class="muted">photoresistor · photoresistor</div></td>
+  <td>图表坐标轴错误（对数轴失效）<div class="muted">2d · 1366x768 1440x900</div></td>
+  <td class="repro">打开「光敏电阻 (R-L特性)」，切 2D 板书，默认参数，观察右侧「R-E 阻值-照度(双对数)」图</td>
+  <td>标题声明为双对数，横纵轴应按 log 标注，曲线为直线，无负电阻刻度</td>
+  <td>纵轴刻度「-1.2e+5」为负电阻，曲线为陡降双曲线（线性坐标），与「双对数」标题不符；红色「阈值 E&lt;5lx」文字与两条虚线重叠</td>
+  <td><a href="evidence/photoresistor-chart.png" target="_blank"><img class="thumb" src="evidence/photoresistor-chart.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/photoresistor/2d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>热敏电阻 (R-T特性)</b><div class="muted">thermistor · thermistor</div></td>
+  <td>图表坐标轴错误（对数轴失效）<div class="muted">2d · 1366x768 1440x900</div></td>
+  <td class="repro">打开「热敏电阻 (R-T特性)」，切 2D 板书，默认 T=300 K、R₀=10000 Ω、B=3950，观察右侧 R-T 曲线纵轴刻度与曲线形状</td>
+  <td>纵轴按对数刻度标注（如 10³/10⁴/10⁵ Ω），曲线呈对数直线，不出现负电阻</td>
+  <td>纵轴刻度为「7.5e+6」与「-8.0e+5」（负电阻），曲线按线性坐标绘制并在大部分温区压成贴底直线；原因是 drawMiniChart 先给 y 加 12% 余量使 yMin&lt;0，随后 logY 判定失败静默退化为线性</td>
+  <td><a href="evidence/thermistor-chart.png" target="_blank"><img class="thumb" src="evidence/thermistor-chart.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/thermistor/2d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>声音波形 (纯音+复合)</b><div class="muted">sound-waveform · sound-waveform</div></td>
+  <td>板书核心内容缺失/波形退化为直线<div class="muted">2d · 1366x768 1440x900 1920x1080</div></td>
+  <td class="repro">打开「声音波形 (纯音+复合)」，切 2D 板书，默认 f=440 Hz、A=0.8、纯音，t=0 与播放中观察波形</td>
+  <td>画布上呈现正弦/复合波曲线，幅度与振幅参数对应，可读出波长标注</td>
+  <td>画布只有声源三角、一条水平基线与「λ」虚线标记，波形曲线始终是一条 1px 直线：逐列扫描 826×413 画布，蓝色曲线像素 y 恒为 206（振幅 0）；引擎波形数据本身正常（501 点，y∈[-0.8,0.8]）</td>
+  <td><a href="evidence/sound-waveform-2d.png" target="_blank"><img class="thumb" src="evidence/sound-waveform-2d.png" loading="lazy" alt="crop"></a><a class="mu" href="shots/sound-waveform/2d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>力的合成 (平行四边形定则)</b><div class="muted">force-composition · force-composition</div></td>
+  <td>板书横向溢出/内容被裁<div class="muted">2d · 1366x768 1440x900</div></td>
+  <td class="repro">1440×900 打开「力的合成 (平行四边形定则)」2D 板书，观察右侧公式框</td>
+  <td>桌面视口下板书完整可见</td>
+  <td>板书按固定 1000×400 渲染，舞台仅 826px 宽，公式框右半（「θ=90°: F=√(F₁²+F₂…」等）默认被裁在滚动区之外，需横向滚动才能看到；提示语固定为「窄屏可左右滑动查看完整板书」，在 1440 桌面语义不符</td>
+  <td><a class="mu" href="shots/force-composition/2d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>螺旋测微器读数</b><div class="muted">micrometer-tool · micrometer</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「螺旋测微器读数」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 3.1%（宽度 22%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a class="mu" href="shots/micrometer-tool/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电磁阻尼/驱动</b><div class="muted">em-damping · em-damping</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「电磁阻尼/驱动」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 4.8%（宽度 16%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a class="mu" href="shots/em-damping/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电磁感应 (法拉第定律)</b><div class="muted">em-induction · em-induction</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「电磁感应 (法拉第定律)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 4.0%（宽度 18%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a class="mu" href="shots/em-induction/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>互感现象 (双线圈)</b><div class="muted">mutual-inductance · mutual-inductance</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「互感现象 (双线圈)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 8.6%（宽度 36%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a class="mu" href="shots/mutual-inductance/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>光敏电阻 (R-L特性)</b><div class="muted">photoresistor · photoresistor</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「光敏电阻 (R-L特性)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 2.4%（宽度 28%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a class="mu" href="shots/photoresistor/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>干簧管 (磁控开关)</b><div class="muted">reed-switch · reed-switch</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「干簧管 (磁控开关)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 2.9%（宽度 33%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a class="mu" href="shots/reed-switch/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>自感现象 (断电自感)</b><div class="muted">self-inductance · self-inductance</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「自感现象 (断电自感)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 6.2%（宽度 54%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a class="mu" href="shots/self-inductance/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>热敏电阻 (R-T特性)</b><div class="muted">thermistor · thermistor</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「热敏电阻 (R-T特性)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 3.3%（宽度 21%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a class="mu" href="shots/thermistor/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>盖革计数器</b><div class="muted">geiger-counter · radioactive-decay</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「盖革计数器」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 3.0%（宽度 20%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a class="mu" href="shots/geiger-counter/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>液体混合 (扩散)</b><div class="muted">liquid-mixing · liquid-mixing</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「液体混合 (扩散)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 0.3%（宽度 10%），背景占比 89%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a class="mu" href="shots/liquid-mixing/3d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>放射线磁场偏转</b><div class="muted">radiation-deflection · radiation-deflection</div></td>
+  <td>板书内容过少/缺少必要标注<div class="muted">2d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「放射线磁场偏转」，切 2D 板书，默认 B=0.5 T、Ek=5 MeV、α 粒子，观察 t=0 与播放中</td>
+  <td>应画出放射源、入射方向、粒子实体、磁场区域与轨迹标注（r、圆心），可读出偏转方向</td>
+  <td>画布仅有一条约 60px 的橙色圆弧与虚线场区边界，无粒子标记、无放射源与入射方向箭头、无轨迹标注；HUD 三行参数在左上角，画面 90% 以上空白</td>
+  <td><a class="mu" href="shots/radiation-deflection/2d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#38bdf8">提示</span></td>
+  <td><b>全站（系统性）</b><div class="muted">* · </div></td>
+  <td>「前进一步」在图表型模型场景无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开仅有图表/标量数据、无质点轨迹的场景（电容充放电、电路、磁场、变压器、传感器、气体状态方程等 20 个），点击播放条「前进一步」</td>
+  <td>时间推进一帧；或对不支持单步的场景禁用该按钮</td>
+  <td>按钮可点但时间轴与画面均不变（0.00 s → 0.00 s），同场景播放与时间轴拖动正常；根因是 stepForward 在无 demo 时长且 trajectories[0] 为空时取 points[-1].t=0</td>
+  <td><a class="mu" href="shots/capacitor-charge/interact_3d_step_after.jpg" target="_blank">整屏截图</a></td>
+</tr><tr>
+  <td><span class="sev" style="background:#38bdf8">提示</span></td>
+  <td><b>全站（系统性）</b><div class="muted">* · </div></td>
+  <td>2D 板书画布未填满舞台（已知取舍）<div class="muted">2d · 320x640 390x844 768x1024 1366x768 1440x900 1920x1080</div></td>
+  <td class="repro">任意场景切 2D 板书，观察画布底边与舞台底边之间区域</td>
+  <td>2D 板书与 3D 器材视口等高，充分利用舞台高度</td>
+  <td>2D 画布固定为 2:1（1440×900 下 826×413），舞台高 690px，底部约 277px（40%）为空白；styles.css 注释明确记录为有意保留（16 节板书按 393px 高度写死），属已知取舍而非本轮回归</td>
+  <td><a class="mu" href="shots/collision/2d_1440x900.jpg" target="_blank">整屏截图</a></td>
+</tr></tbody></table>
+
+<h2>问题清单（80）</h2>
+<div class="filters">
+  <select id="f-sev"><option value="">全部严重度</option><option value="blocker">阻断</option><option value="major">严重</option><option value="minor">一般</option><option value="info">提示</option></select>
+  <select id="f-domain"><option value="">全部领域</option><option>必修二 (曲线运动/能量)</option><option>必修三 (电磁学)</option><option>必修一 (力学基础)</option><option>未分类</option><option>选必二 (电磁感应/传感器)</option><option>选必一 (振动/波/光)</option><option>选必三 (热学/量子/原子)</option></select>
+  <input type="search" id="f-q" placeholder="搜索场景 / 类别 / 描述">
+</div>
+<table id="t-issues"><thead><tr><th>严重度</th><th>场景</th><th>问题类别</th><th>复现</th><th>预期</th><th>实际</th><th>证据</th></tr></thead><tbody><tr data-sev="major" data-domain="必修二 (曲线运动/能量)" data-scene="cavendish">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>卡文迪什扭秤测 G</b><div class="muted">cavendish · cavendish</div></td>
+  <td>参数与配置不一致<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「卡文迪什扭秤测 G」→ 右侧「⚙️ 参数调试」</td>
+  <td>参数名称/单位/默认值/范围与场景声明一致</td>
+  <td>{&quot;mismatched&quot;:[{&quot;label&quot;:&quot;悬丝扭转常数 k&quot;,&quot;issue&quot;:&quot;默认值不一致 DOM=1e-10 声明=0.0001&quot;}],&quot;extra&quot;:[]}</td>
+  <td><a href="shots/cavendish/param_panel.jpg" target="_blank"><img class="thumb" src="shots/cavendish/param_panel.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="必修二 (曲线运动/能量)" data-scene="cavendish">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>卡文迪什扭秤测 G</b><div class="muted">cavendish · cavendish</div></td>
+  <td>参数滑块与数值不一致/无法调节<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「卡文迪什扭秤测 G」→ 右侧「参数调试」，观察「悬丝扭转常数 k」滑块位置与数值框，并尝试拖动</td>
+  <td>滑块位置与数值框一致（默认 0.0001），可平滑调节</td>
+  <td>滑块把手停在最左端（min=1e-10），数值框显示 0.0001；拖动滑块位置不变（读回仍为 1e-10）。原因：该参数 step=0，range 输入退化为整数步进并把 1e-4 夹到 min</td>
+  <td><a href="shots/cavendish/param_panel.jpg" target="_blank"><img class="thumb" src="shots/cavendish/param_panel.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="必修二 (曲线运动/能量)" data-scene="circular-motion">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>匀速圆周运动 (向心力)</b><div class="muted">circular-motion · uniform-circular-motion</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「匀速圆周运动 (向心力)」，默认 3D 器材模式，默认参数 r=1.00 m</td>
+  <td>器材与关键标注（圆心、F_n、ω）在默认视口下清晰可读，主体占据合理画面比例</td>
+  <td>器材（支架+圆环+小球）仅占舞台宽度约 30%、高度约 35%，四周大面积空白；「F=1.80N」「圆心 O」等标注约 8px 不可读；顶部三行公式文字却有 24-30px，层级失衡</td>
+  <td><a href="shots/circular-motion/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/circular-motion/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="必修二 (曲线运动/能量)" data-scene="collision">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>碰撞</b><div class="muted">collision · collision-elastic</div></td>
+  <td>浅色主题下器材标注不可读<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「碰撞」，切浅色主题（3D 器材模式），观察器材上的「挡门」「光电门」标注与动量公式行</td>
+  <td>浅色主题下文字保持足够对比度</td>
+  <td>「挡门」「光电门」为浅灰字压在白底上，几乎不可见；绿色动量公式「总动量 p = m₁v₁ + m₂v₂ = 5.00 kg·m/s | 碰撞动量守恒」压在白底且被小球遮挡，无法阅读</td>
+  <td><a href="shots/collision/theme_light_3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/collision/theme_light_3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="必修二 (曲线运动/能量)" data-scene="orbital">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>万有引力与航天 (卫星轨道)</b><div class="muted">orbital · orbital</div></td>
+  <td>标注过小/主体过细<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「万有引力与航天 (卫星轨道)」，默认参数 h=400 km</td>
+  <td>轨道、卫星与状态标注在 1440×900 下可辨识</td>
+  <td>顶部状态条「h = 400 km | v = 7.67 km/s | e = 0.00 | 圆轨道」约 10px 浅灰字；轨道线为 1px 细线、卫星为 6px 圆点，在 826×690 舞台中辨识度低</td>
+  <td><a href="shots/orbital/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/orbital/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="必修三 (电磁学)" data-scene="bulb-vi">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>小灯泡伏安特性</b><div class="muted">bulb-vi · circuit</div></td>
+  <td>图表纵轴量程错误/曲线被压扁<div class="muted">2d · 1366x768 1440x900</div></td>
+  <td class="repro">打开「小灯泡伏安特性」，切 2D 板书，默认 E=12 V、r=1 Ω、R₀=10 Ω，观察 I-U 图（t=0 与播放中）</td>
+  <td>纵轴按实际电流上限（≈1.1 A）取量程，能看清非线性弯曲、负载线交点（工作点）与刻度数值</td>
+  <td>纵轴量程取 E/r=12 A，而曲线实际最大电流约 1.09 A，整条伏安曲线被压在图底部约 9% 高度、近乎水平；负载线与曲线交点标记不可见；两轴只有轴名「电压 U (V)」「电流 I (A)」而无任何数值刻度</td>
+  <td><a href="shots/bulb-vi/interact_2d_playing.jpg" target="_blank"><img class="thumb" src="shots/bulb-vi/interact_2d_playing.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="必修一 (力学基础)" data-scene="air-track">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>气垫导轨测速度</b><div class="muted">air-track · uniform-linear</div></td>
+  <td>文字重叠<div class="muted">2d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「气垫导轨测速度」，切 2D 板书，默认 t=0，观察滑块上方速度/动量标注</td>
+  <td>速度与动量标注分离、可读</td>
+  <td>「v=0.50 m/s」与下方动量标注（P≈0.10 kg·m/s）重叠，并与绿色速度箭头交叠，放大后仍无法辨认</td>
+  <td><a href="shots/air-track/2d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/air-track/2d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="必修一 (力学基础)" data-scene="force-composition">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>力的合成 (平行四边形定则)</b><div class="muted">force-composition · force-composition</div></td>
+  <td>参数与画面不一致/公式数值错误<div class="muted">2d · 1366x768 1440x900 1920x1080</div></td>
+  <td class="repro">打开「力的合成 (平行四边形定则)」，切 2D 板书，保持默认 f₁=3 N、f₂=4 N、θ=90°、t=0，读取左上 HUD、右侧公式框与底部信息条</td>
+  <td>θ=90° 时按余弦定理 F=√(F₁²+F₂²)=5.000 N、φ=53.13°；文字标注角度与所画分力夹角一致</td>
+  <td>t=0 时画布按引擎扫掠角 0° 画出共线分力，但 HUD/信息条仍标「θ=90°」，并显示「F=7.000 N」「φ=0.00°」；公式框把「√(3²+4²+2×3×4×cos90°)」与「= 7.000 N」并列，数学上应为 5.000 N。同帧 3D 器材正确显示「θ=0°, F≈7.00N」，2D 与 3D 读数互相矛盾</td>
+  <td><a href="shots/force-composition/2d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/force-composition/2d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="必修一 (力学基础)" data-scene="spring">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>弹簧振子</b><div class="muted">spring · spring-oscillator</div></td>
+  <td>文字被器材遮挡<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「弹簧振子」，默认 3D 器材模式，观察舞台顶部参数注释；再切浅色主题重复</td>
+  <td>注释完整可读</td>
+  <td>「A=0.500m, T=1.99s (k=10N/m, m=1kg) | 简谐振动」左半段被左侧黑色墙面挡住，「A=0.500m」与「T=」不可读；浅色主题下该行蓝字压在白底上，对比度进一步下降</td>
+  <td><a href="shots/spring/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/spring/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="必修一 (力学基础)" data-scene="uniform-accelerated">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>竖直运动（自由落体/上抛）</b><div class="muted">uniform-accelerated · uniform-accelerated</div></td>
+  <td>文字重叠/被器材遮挡<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「竖直运动（自由落体/上抛）」，保持默认 3D 器材模式与默认参数，观察 h₀ 标注与水平指示线</td>
+  <td>释放高度标注与指示线互不遮挡，标尺数值可读</td>
+  <td>左侧「h₀=20.0 m」被水平黑线穿过；右侧「释放高度 h₀ = 20.0 m」与「H = 40.4 m」字号约 8-10px、浅灰低对比，1440×900 下不可读；器材仅占舞台中间约 8% 宽度，其余为空白</td>
+  <td><a href="shots/uniform-accelerated/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/uniform-accelerated/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="未分类" data-scene="*">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>全站（系统性）</b><div class="muted">* · </div></td>
+  <td>移动端 2D 板书整体缩放导致文字不可读<div class="muted">2d · 320x640 390x844</div></td>
+  <td class="repro">在 390×844 打开任意非 wideBoard 场景（如「打点计时器测瞬时速度」「超重与失重」），切 2D 板书，观察板书正文与小标注</td>
+  <td>移动端保持可读字号，必要时横向滚动（如 wideBoard 场景）或重排</td>
+  <td>2D 画布按 2:1 缩放到 370×185，仅占 690px 高舞台的 27%，整幅板书等比缩至 0.45，正文与小标注仅 4-6px；仅 14 个 wideBoard 场景提供「窄屏可左右滑动」的横向滚动，其余场景直接缩放</td>
+  <td><a href="shots/ticker-timer/2d_390x844.jpg" target="_blank"><img class="thumb" src="shots/ticker-timer/2d_390x844.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="未分类" data-scene="*">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>全站（系统性）</b><div class="muted">* · </div></td>
+  <td>3D 器材取景过小（系统性）<div class="muted">3d · 1366x768 1440x900 1920x1080</div></td>
+  <td class="repro">在 1440×900 下依次打开电学/传感器/热学场景的 3D 器材模式，观察器材在舞台中的占比</td>
+  <td>3D 相机取景应按器材包围盒自适应取景，主体占比与留白平衡</td>
+  <td>多数场景器材仅占舞台宽度 10%~35%、高度不足 40%，四周留白 60%~80%；饱和主体面积 &lt;5% 的场景达 15 个（liquid-mixing 0.3%、vernier-caliper 0.6%、black-body 2.0%、photoresistor 2.4%、reed-switch 2.9%、geiger-counter 3.0%、micrometer-tool 3.1%、melting-curve 3.2%、thermistor 3.3%…），与 circular-motion/orbital 已记录的人工发现同源</td>
+  <td><a href="sheets/small3d/00.jpg" target="_blank"><img class="thumb" src="sheets/small3d/00.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="选必二 (电磁感应/传感器)" data-scene="light-control-switch">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>光控开关 (光敏+继电器)</b><div class="muted">light-control-switch · light-control-switch</div></td>
+  <td>图表阈值线与曲线不一致<div class="muted">2d · 1440x900</div></td>
+  <td class="repro">打开「光控开关 (光敏+继电器)」，切 2D 板书，默认 L=0.5 lx、R_fix=10 kΩ，观察右侧 24h 照度曲线与「等效临界照度 L_crit=10.0 lx」虚线</td>
+  <td>临界照度虚线与曲线在 10 lx 处相交，纵轴为对数刻度</td>
+  <td>曲线按线性坐标绘制（顶部刻度 5.6e+4），而临界照度虚线位置按 log10(0.5..50000) 单独计算，两者坐标系不一致，虚线并未落在曲线 10 lx 位置；纵轴仅一个科学计数刻度，无法读数</td>
+  <td><a href="shots/light-control-switch/2d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/light-control-switch/2d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="选必二 (电磁感应/传感器)" data-scene="photoresistor">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>光敏电阻 (R-L特性)</b><div class="muted">photoresistor · photoresistor</div></td>
+  <td>图表坐标轴错误（对数轴失效）<div class="muted">2d · 1366x768 1440x900</div></td>
+  <td class="repro">打开「光敏电阻 (R-L特性)」，切 2D 板书，默认参数，观察右侧「R-E 阻值-照度(双对数)」图</td>
+  <td>标题声明为双对数，横纵轴应按 log 标注，曲线为直线，无负电阻刻度</td>
+  <td>纵轴刻度「-1.2e+5」为负电阻，曲线为陡降双曲线（线性坐标），与「双对数」标题不符；红色「阈值 E&lt;5lx」文字与两条虚线重叠</td>
+  <td><a href="shots/photoresistor/2d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/photoresistor/2d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="选必二 (电磁感应/传感器)" data-scene="thermistor">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>热敏电阻 (R-T特性)</b><div class="muted">thermistor · thermistor</div></td>
+  <td>图表坐标轴错误（对数轴失效）<div class="muted">2d · 1366x768 1440x900</div></td>
+  <td class="repro">打开「热敏电阻 (R-T特性)」，切 2D 板书，默认 T=300 K、R₀=10000 Ω、B=3950，观察右侧 R-T 曲线纵轴刻度与曲线形状</td>
+  <td>纵轴按对数刻度标注（如 10³/10⁴/10⁵ Ω），曲线呈对数直线，不出现负电阻</td>
+  <td>纵轴刻度为「7.5e+6」与「-8.0e+5」（负电阻），曲线按线性坐标绘制并在大部分温区压成贴底直线；原因是 drawMiniChart 先给 y 加 12% 余量使 yMin&lt;0，随后 logY 判定失败静默退化为线性</td>
+  <td><a href="shots/thermistor/2d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/thermistor/2d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="major" data-domain="选必一 (振动/波/光)" data-scene="sound-waveform">
+  <td><span class="sev" style="background:#f97316">严重</span></td>
+  <td><b>声音波形 (纯音+复合)</b><div class="muted">sound-waveform · sound-waveform</div></td>
+  <td>板书核心内容缺失/波形退化为直线<div class="muted">2d · 1366x768 1440x900 1920x1080</div></td>
+  <td class="repro">打开「声音波形 (纯音+复合)」，切 2D 板书，默认 f=440 Hz、A=0.8、纯音，t=0 与播放中观察波形</td>
+  <td>画布上呈现正弦/复合波曲线，幅度与振幅参数对应，可读出波长标注</td>
+  <td>画布只有声源三角、一条水平基线与「λ」虚线标记，波形曲线始终是一条 1px 直线：逐列扫描 826×413 画布，蓝色曲线像素 y 恒为 206（振幅 0）；引擎波形数据本身正常（501 点，y∈[-0.8,0.8]）</td>
+  <td><a href="shots/sound-waveform/2d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/sound-waveform/2d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="ampere-force">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>安培力因素 (F=BIL·sinθ)</b><div class="muted">ampere-force · ampere-force</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「安培力因素 (F=BIL·sinθ)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/ampere-force/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/ampere-force/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="bulb-vi">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>小灯泡伏安特性</b><div class="muted">bulb-vi · circuit</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「小灯泡伏安特性」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/bulb-vi/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/bulb-vi/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="capacitor-charge">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电容充放电 (RC 暂态电路)</b><div class="muted">capacitor-charge · capacitor-charge</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「电容充放电 (RC 暂态电路)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/capacitor-charge/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/capacitor-charge/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="circuit">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>直流电路分析 (串并联)</b><div class="muted">circuit · circuit</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「直流电路分析 (串并联)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/circuit/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/circuit/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="current-magnetic">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电流的磁场</b><div class="muted">current-magnetic · current-magnetic-field</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「电流的磁场」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/current-magnetic/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/current-magnetic/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="efield-lines">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电场线分布</b><div class="muted">efield-lines · electric-field-lines</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「电场线分布」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/efield-lines/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/efield-lines/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="electrostatic-shielding">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>静电屏蔽 (接地 vs 不接地)</b><div class="muted">electrostatic-shielding · electrostatic-shielding</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「静电屏蔽 (接地 vs 不接地)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/electrostatic-shielding/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/electrostatic-shielding/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="em-combined">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电磁复合场</b><div class="muted">em-combined · em-combined-field</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「电磁复合场」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/em-combined/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/em-combined/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="em-wave-hertz">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>赫兹电磁波实验 (LC振荡+驻波)</b><div class="muted">em-wave-hertz · em-wave-hertz</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「赫兹电磁波实验 (LC振荡+驻波)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/em-wave-hertz/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/em-wave-hertz/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="faraday-cup">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>法拉第圆筒 (内表面电荷=0)</b><div class="muted">faraday-cup · faraday-cup</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「法拉第圆筒 (内表面电荷=0)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/faraday-cup/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/faraday-cup/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="magnetic-field">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>匀强磁场</b><div class="muted">magnetic-field · uniform-magnetic-field</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「匀强磁场」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/magnetic-field/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/magnetic-field/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="parallel-plate-capacitor">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>平行板电容器因素 (C=εr·S/4πkd)</b><div class="muted">parallel-plate-capacitor · parallel-plate-capacitor</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「平行板电容器因素 (C=εr·S/4πkd)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/parallel-plate-capacitor/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/parallel-plate-capacitor/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修三 (电磁学)" data-scene="resistance-law">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电阻定律 (R=ρ·L/S)</b><div class="muted">resistance-law · resistance-law</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「电阻定律 (R=ρ·L/S)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/resistance-law/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/resistance-law/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修一 (力学基础)" data-scene="center-of-gravity">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>悬挂法确定重心</b><div class="muted">center-of-gravity · center-of-gravity</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「悬挂法确定重心」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/center-of-gravity/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/center-of-gravity/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修一 (力学基础)" data-scene="force-composition">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>力的合成 (平行四边形定则)</b><div class="muted">force-composition · force-composition</div></td>
+  <td>板书横向溢出/内容被裁<div class="muted">2d · 1366x768 1440x900</div></td>
+  <td class="repro">1440×900 打开「力的合成 (平行四边形定则)」2D 板书，观察右侧公式框</td>
+  <td>桌面视口下板书完整可见</td>
+  <td>板书按固定 1000×400 渲染，舞台仅 826px 宽，公式框右半（「θ=90°: F=√(F₁²+F₂…」等）默认被裁在滚动区之外，需横向滚动才能看到；提示语固定为「窄屏可左右滑动查看完整板书」，在 1440 桌面语义不符</td>
+  <td><a href="shots/force-composition/2d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/force-composition/2d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修一 (力学基础)" data-scene="micro-deformation">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>光杠杆放大微小形变</b><div class="muted">micro-deformation · micro-deformation</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「光杠杆放大微小形变」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/micro-deformation/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/micro-deformation/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修一 (力学基础)" data-scene="micrometer-tool">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>螺旋测微器读数</b><div class="muted">micrometer-tool · micrometer</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「螺旋测微器读数」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/micrometer-tool/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/micrometer-tool/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修一 (力学基础)" data-scene="micrometer-tool">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>螺旋测微器读数</b><div class="muted">micrometer-tool · micrometer</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「螺旋测微器读数」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 3.1%（宽度 22%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/micrometer-tool/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/micrometer-tool/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修一 (力学基础)" data-scene="multimeter-tool">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>多用电表 (选档读数)</b><div class="muted">multimeter-tool · multimeter</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「多用电表 (选档读数)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/multimeter-tool/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/multimeter-tool/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="必修一 (力学基础)" data-scene="vernier-caliper-tool">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>游标卡尺读数</b><div class="muted">vernier-caliper-tool · vernier-caliper</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「游标卡尺读数」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/vernier-caliper-tool/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/vernier-caliper-tool/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="ac-current">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>交变电流与变压器 (选必二§3)</b><div class="muted">ac-current · ac-current</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「交变电流与变压器 (选必二§3)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/ac-current/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/ac-current/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="em-damping">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电磁阻尼/驱动</b><div class="muted">em-damping · em-damping</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「电磁阻尼/驱动」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 4.8%（宽度 16%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/em-damping/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/em-damping/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="em-induction">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电磁感应 (法拉第定律)</b><div class="muted">em-induction · em-induction</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「电磁感应 (法拉第定律)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/em-induction/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/em-induction/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="em-induction">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电磁感应 (法拉第定律)</b><div class="muted">em-induction · em-induction</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「电磁感应 (法拉第定律)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 4.0%（宽度 18%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/em-induction/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/em-induction/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="em-wave-communication">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电磁波发射接收</b><div class="muted">em-wave-communication · em-wave-communication</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「电磁波发射接收」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/em-wave-communication/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/em-wave-communication/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="hall-effect">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>霍尔元件 (VH-IS)</b><div class="muted">hall-effect · hall-effect</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「霍尔元件 (VH-IS)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/hall-effect/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/hall-effect/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="lc-oscillator">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>LC 电磁振荡</b><div class="muted">lc-oscillator · lc-oscillator</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「LC 电磁振荡」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/lc-oscillator/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/lc-oscillator/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="light-control-switch">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>光控开关 (光敏+继电器)</b><div class="muted">light-control-switch · light-control-switch</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「光控开关 (光敏+继电器)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/light-control-switch/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/light-control-switch/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="magnetic-force">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>安培力与洛伦兹力</b><div class="muted">magnetic-force · magnetic-force</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「安培力与洛伦兹力」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/magnetic-force/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/magnetic-force/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="mutual-inductance">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>互感现象 (双线圈)</b><div class="muted">mutual-inductance · mutual-inductance</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「互感现象 (双线圈)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/mutual-inductance/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/mutual-inductance/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="mutual-inductance">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>互感现象 (双线圈)</b><div class="muted">mutual-inductance · mutual-inductance</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「互感现象 (双线圈)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 8.6%（宽度 36%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/mutual-inductance/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/mutual-inductance/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="photoresistor">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>光敏电阻 (R-L特性)</b><div class="muted">photoresistor · photoresistor</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「光敏电阻 (R-L特性)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 2.4%（宽度 28%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/photoresistor/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/photoresistor/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="reed-switch">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>干簧管 (磁控开关)</b><div class="muted">reed-switch · reed-switch</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「干簧管 (磁控开关)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 2.9%（宽度 33%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/reed-switch/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/reed-switch/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="security-alarm">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>门窗防盗报警 (磁控)</b><div class="muted">security-alarm · security-alarm</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「门窗防盗报警 (磁控)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/security-alarm/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/security-alarm/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="self-inductance">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>自感现象 (断电自感)</b><div class="muted">self-inductance · self-inductance</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「自感现象 (断电自感)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 6.2%（宽度 54%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/self-inductance/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/self-inductance/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="strain-gauge">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>电阻应变片 (惠斯通电桥)</b><div class="muted">strain-gauge · strain-gauge</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「电阻应变片 (惠斯通电桥)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/strain-gauge/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/strain-gauge/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="thermistor">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>热敏电阻 (R-T特性)</b><div class="muted">thermistor · thermistor</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「热敏电阻 (R-T特性)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/thermistor/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/thermistor/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必二 (电磁感应/传感器)" data-scene="thermistor">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>热敏电阻 (R-T特性)</b><div class="muted">thermistor · thermistor</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「热敏电阻 (R-T特性)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 3.3%（宽度 21%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/thermistor/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/thermistor/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="adiabatic-compression">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>绝热压缩 (气体点火)</b><div class="muted">adiabatic-compression · adiabatic-compression</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「绝热压缩 (气体点火)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/adiabatic-compression/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/adiabatic-compression/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="bohr">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>玻尔氢原子模型 (能级与光谱)</b><div class="muted">bohr · bohr-model</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「玻尔氢原子模型 (能级与光谱)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/bohr/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/bohr/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="capillary">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>毛细现象 (液面升降)</b><div class="muted">capillary · capillary</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「毛细现象 (液面升降)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/capillary/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/capillary/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="diffusion">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>扩散现象 (浓度梯度)</b><div class="muted">diffusion · diffusion</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「扩散现象 (浓度梯度)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/diffusion/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/diffusion/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="energy-transformation">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>能量转化 (能量守恒)</b><div class="muted">energy-transformation · energy-transformation</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「能量转化 (能量守恒)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/energy-transformation/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/energy-transformation/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="gas-law">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>理想气体状态方程</b><div class="muted">gas-law · gas-law</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「理想气体状态方程」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/gas-law/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/gas-law/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="geiger-counter">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>盖革计数器</b><div class="muted">geiger-counter · radioactive-decay</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「盖革计数器」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/geiger-counter/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/geiger-counter/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="geiger-counter">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>盖革计数器</b><div class="muted">geiger-counter · radioactive-decay</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「盖革计数器」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 3.0%（宽度 20%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/geiger-counter/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/geiger-counter/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="joule-electrical">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>探究做功与内能关系 (电功)</b><div class="muted">joule-electrical · joule-electrical</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「探究做功与内能关系 (电功)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/joule-electrical/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/joule-electrical/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="joule-mechanical">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>探究做功与内能关系 (机械功)</b><div class="muted">joule-mechanical · joule-mechanical</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「探究做功与内能关系 (机械功)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/joule-mechanical/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/joule-mechanical/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="liquid-crystal">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>液晶 (光学各向异性)</b><div class="muted">liquid-crystal · liquid-crystal</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「液晶 (光学各向异性)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/liquid-crystal/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/liquid-crystal/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="liquid-mixing">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>液体混合 (扩散)</b><div class="muted">liquid-mixing · liquid-mixing</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「液体混合 (扩散)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/liquid-mixing/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/liquid-mixing/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="liquid-mixing">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>液体混合 (扩散)</b><div class="muted">liquid-mixing · liquid-mixing</div></td>
+  <td>模型过小/画面空白过大<div class="muted">3d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「液体混合 (扩散)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比</td>
+  <td>器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面</td>
+  <td>彩色主体包围盒仅占舞台面积 0.3%（宽度 10%），背景占比 89%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/liquid-mixing/3d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/liquid-mixing/3d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="molecular-force">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>分子力曲线 (F-r)</b><div class="muted">molecular-force · molecular-force</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「分子力曲线 (F-r)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/molecular-force/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/molecular-force/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="perpetuum-mobile">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>永动机不可能 (热二律)</b><div class="muted">perpetuum-mobile · perpetuum-mobile</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「永动机不可能 (热二律)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/perpetuum-mobile/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/perpetuum-mobile/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="radiation-deflection">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>放射线磁场偏转</b><div class="muted">radiation-deflection · radiation-deflection</div></td>
+  <td>板书内容过少/缺少必要标注<div class="muted">2d · 1440x900 1920x1080</div></td>
+  <td class="repro">打开「放射线磁场偏转」，切 2D 板书，默认 B=0.5 T、Ek=5 MeV、α 粒子，观察 t=0 与播放中</td>
+  <td>应画出放射源、入射方向、粒子实体、磁场区域与轨迹标注（r、圆心），可读出偏转方向</td>
+  <td>画布仅有一条约 60px 的橙色圆弧与虚线场区边界，无粒子标记、无放射源与入射方向箭头、无轨迹标注；HUD 三行参数在左上角，画面 90% 以上空白</td>
+  <td><a href="shots/radiation-deflection/2d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/radiation-deflection/2d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="radioactive">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>放射性衰变 (云室径迹)</b><div class="muted">radioactive · radioactive-decay</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「放射性衰变 (云室径迹)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/radioactive/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/radioactive/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="surface-tension">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>表面张力 (膜收缩)</b><div class="muted">surface-tension · surface-tension</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「表面张力 (膜收缩)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/surface-tension/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/surface-tension/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必三 (热学/量子/原子)" data-scene="wetting">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>润湿/不润湿 (接触角)</b><div class="muted">wetting · wetting</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「润湿/不润湿 (接触角)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/wetting/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/wetting/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必一 (振动/波/光)" data-scene="interference">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>双缝干涉 (杨氏实验)</b><div class="muted">interference · interference</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「双缝干涉 (杨氏实验)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/interference/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/interference/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必一 (振动/波/光)" data-scene="refraction">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>光的折射定律 (Snell)</b><div class="muted">refraction · refraction</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「光的折射定律 (Snell)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/refraction/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/refraction/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必一 (振动/波/光)" data-scene="resonance-curve">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>共振曲线 (幅-频)</b><div class="muted">resonance-curve · resonance</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「共振曲线 (幅-频)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/resonance-curve/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/resonance-curve/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必一 (振动/波/光)" data-scene="single-slit">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>单缝衍射 (光强分布)</b><div class="muted">single-slit · single-slit</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「单缝衍射 (光强分布)」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/single-slit/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/single-slit/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="minor" data-domain="选必一 (振动/波/光)" data-scene="total-internal-reflection">
+  <td><span class="sev" style="background:#eab308">一般</span></td>
+  <td><b>全反射与光导</b><div class="muted">total-internal-reflection · refraction</div></td>
+  <td>单步无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开「全反射与光导」→ 点击前进一步</td>
+  <td>时间前进一个步长</td>
+  <td>时间轴值 0 → 0</td>
+  <td><a href="shots/total-internal-reflection/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/total-internal-reflection/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="info" data-domain="未分类" data-scene="*">
+  <td><span class="sev" style="background:#38bdf8">提示</span></td>
+  <td><b>全站（系统性）</b><div class="muted">* · </div></td>
+  <td>「前进一步」在图表型模型场景无效<div class="muted">3d · 1440x900</div></td>
+  <td class="repro">打开仅有图表/标量数据、无质点轨迹的场景（电容充放电、电路、磁场、变压器、传感器、气体状态方程等 20 个），点击播放条「前进一步」</td>
+  <td>时间推进一帧；或对不支持单步的场景禁用该按钮</td>
+  <td>按钮可点但时间轴与画面均不变（0.00 s → 0.00 s），同场景播放与时间轴拖动正常；根因是 stepForward 在无 demo 时长且 trajectories[0] 为空时取 points[-1].t=0</td>
+  <td><a href="shots/capacitor-charge/interact_3d_step_after.jpg" target="_blank"><img class="thumb" src="shots/capacitor-charge/interact_3d_step_after.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr><tr data-sev="info" data-domain="未分类" data-scene="*">
+  <td><span class="sev" style="background:#38bdf8">提示</span></td>
+  <td><b>全站（系统性）</b><div class="muted">* · </div></td>
+  <td>2D 板书画布未填满舞台（已知取舍）<div class="muted">2d · 320x640 390x844 768x1024 1366x768 1440x900 1920x1080</div></td>
+  <td class="repro">任意场景切 2D 板书，观察画布底边与舞台底边之间区域</td>
+  <td>2D 板书与 3D 器材视口等高，充分利用舞台高度</td>
+  <td>2D 画布固定为 2:1（1440×900 下 826×413），舞台高 690px，底部约 277px（40%）为空白；styles.css 注释明确记录为有意保留（16 节板书按 393px 高度写死），属已知取舍而非本轮回归</td>
+  <td><a href="shots/collision/2d_1440x900.jpg" target="_blank"><img class="thumb" src="shots/collision/2d_1440x900.jpg" loading="lazy" alt="screenshot"></a></td>
+</tr></tbody></table>
+
+<h2>非通过矩阵行（247）</h2>
+<table id="t-rows"><thead><tr><th>sceneId</th><th>viewport</th><th>renderMode</th><th>检查</th><th>状态</th><th>自动标记</th><th>实际</th><th>截图</th></tr></thead><tbody><tr data-status="warn" data-sev="none" data-scene="projectile">
+  <td>projectile</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/projectile/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="uniform-accelerated">
+  <td>uniform-accelerated</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">左侧「h₀=20.0 m」被水平黑线穿过；右侧「释放高度 h₀ = 20.0 m」与「H = 40.4 m」字号约 8-10px、浅灰低对比，1440×900 下不可读；器材仅占舞台中间约 8% 宽度，其余为空白</td>
+  <td><a href="shots/uniform-accelerated/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="uniform-accelerated">
+  <td>uniform-accelerated</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">左侧「h₀=20.0 m」被水平黑线穿过；右侧「释放高度 h₀ = 20.0 m」与「H = 40.4 m」字号约 8-10px、浅灰低对比，1440×900 下不可读；器材仅占舞台中间约 8% 宽度，其余为空白</td>
+  <td><a href="shots/uniform-accelerated/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="free-fall">
+  <td>free-fall</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/free-fall/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="collision">
+  <td>collision</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">「挡门」「光电门」为浅灰字压在白底上，几乎不可见；绿色动量公式「总动量 p = m₁v₁ + m₂v₂ = 5.00 kg·m/s | 碰撞动量守恒」压在白底且被小球遮挡，无法阅读</td>
+  <td><a href="shots/collision/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="collision">
+  <td>collision</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>深/浅主题</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">「挡门」「光电门」为浅灰字压在白底上，几乎不可见；绿色动量公式「总动量 p = m₁v₁ + m₂v₂ = 5.00 kg·m/s | 碰撞动量守恒」压在白底且被小球遮挡，无法阅读</td>
+  <td><a href="shots/collision/theme_light_3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="spring">
+  <td>spring</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">「A=0.500m, T=1.99s (k=10N/m, m=1kg) | 简谐振动」左半段被左侧黑色墙面挡住，「A=0.500m」与「T=」不可读；浅色主题下该行蓝字压在白底上，对比度进一步下降</td>
+  <td><a href="shots/spring/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="spring">
+  <td>spring</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">「A=0.500m, T=1.99s (k=10N/m, m=1kg) | 简谐振动」左半段被左侧黑色墙面挡住，「A=0.500m」与「T=」不可读；浅色主题下该行蓝字压在白底上，对比度进一步下降</td>
+  <td><a href="shots/spring/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="spring">
+  <td>spring</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/spring/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="inclined-plane">
+  <td>inclined-plane</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/inclined-plane/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="circular-motion">
+  <td>circular-motion</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">器材（支架+圆环+小球）仅占舞台宽度约 30%、高度约 35%，四周大面积空白；「F=1.80N」「圆心 O」等标注约 8px 不可读；顶部三行公式文字却有 24-30px，层级失衡</td>
+  <td><a href="shots/circular-motion/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="circular-motion">
+  <td>circular-motion</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">器材（支架+圆环+小球）仅占舞台宽度约 30%、高度约 35%，四周大面积空白；「F=1.80N」「圆心 O」等标注约 8px 不可读；顶部三行公式文字却有 24-30px，层级失衡</td>
+  <td><a href="shots/circular-motion/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="circular-motion">
+  <td>circular-motion</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/circular-motion/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="orbital">
+  <td>orbital</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">顶部状态条「h = 400 km | v = 7.67 km/s | e = 0.00 | 圆轨道」约 10px 浅灰字；轨道线为 1px 细线、卫星为 6px 圆点，在 826×690 舞台中辨识度低</td>
+  <td><a href="shots/orbital/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="air-track">
+  <td>air-track</td>
+  <td>1440x900</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">「v=0.50 m/s」与下方动量标注（P≈0.10 kg·m/s）重叠，并与绿色速度箭头交叠，放大后仍无法辨认</td>
+  <td><a href="shots/air-track/2d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="air-track">
+  <td>air-track</td>
+  <td>1920x1080</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">「v=0.50 m/s」与下方动量标注（P≈0.10 kg·m/s）重叠，并与绿色速度箭头交叠，放大后仍无法辨认</td>
+  <td><a href="shots/air-track/2d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="momentum">
+  <td>momentum</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/momentum/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="sliding-friction">
+  <td>sliding-friction</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/sliding-friction/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="force-composition">
+  <td>force-composition</td>
+  <td>1366x768</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">t=0 时画布按引擎扫掠角 0° 画出共线分力，但 HUD/信息条仍标「θ=90°」，并显示「F=7.000 N」「φ=0.00°」；公式框把「√(3²+4²+2×3×4×cos90°)」与「= 7.000 N」并列，数学上应为 5.000 N。同帧 3D 器材正确显示「θ=0°, F≈7.00N」，2D 与 3D 读数互相矛盾；板书按固定 1000×400 渲染，舞台仅 826px 宽，公式框右半（「θ=90°: F=√(F₁²+F₂…」等）默认被裁在滚动区之外，需横向滚动才能看到；提示语固定为「窄屏可左右滑动查</td>
+  <td><a href="shots/force-composition/2d_1366x768.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="force-composition">
+  <td>force-composition</td>
+  <td>1440x900</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">t=0 时画布按引擎扫掠角 0° 画出共线分力，但 HUD/信息条仍标「θ=90°」，并显示「F=7.000 N」「φ=0.00°」；公式框把「√(3²+4²+2×3×4×cos90°)」与「= 7.000 N」并列，数学上应为 5.000 N。同帧 3D 器材正确显示「θ=0°, F≈7.00N」，2D 与 3D 读数互相矛盾；板书按固定 1000×400 渲染，舞台仅 826px 宽，公式框右半（「θ=90°: F=√(F₁²+F₂…」等）默认被裁在滚动区之外，需横向滚动才能看到；提示语固定为「窄屏可左右滑动查</td>
+  <td><a href="shots/force-composition/2d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="force-composition">
+  <td>force-composition</td>
+  <td>1920x1080</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">t=0 时画布按引擎扫掠角 0° 画出共线分力，但 HUD/信息条仍标「θ=90°」，并显示「F=7.000 N」「φ=0.00°」；公式框把「√(3²+4²+2×3×4×cos90°)」与「= 7.000 N」并列，数学上应为 5.000 N。同帧 3D 器材正确显示「θ=0°, F≈7.00N」，2D 与 3D 读数互相矛盾</td>
+  <td><a href="shots/force-composition/2d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="force-composition">
+  <td>force-composition</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>参数修改</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">t=0 时画布按引擎扫掠角 0° 画出共线分力，但 HUD/信息条仍标「θ=90°」，并显示「F=7.000 N」「φ=0.00°」；公式框把「√(3²+4²+2×3×4×cos90°)」与「= 7.000 N」并列，数学上应为 5.000 N。同帧 3D 器材正确显示「θ=0°, F≈7.00N」，2D 与 3D 读数互相矛盾</td>
+  <td><a href="shots/force-composition/interact_3d_param.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="newton-third-law">
+  <td>newton-third-law</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/newton-third-law/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="center-of-gravity">
+  <td>center-of-gravity</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/center-of-gravity/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="center-of-gravity">
+  <td>center-of-gravity</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/center-of-gravity/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="center-of-gravity">
+  <td>center-of-gravity</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/center-of-gravity/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="curve-velocity-direction">
+  <td>curve-velocity-direction</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/curve-velocity-direction/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="curve-condition">
+  <td>curve-condition</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/curve-condition/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="motion-composition">
+  <td>motion-composition</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/motion-composition/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="transmission-belt">
+  <td>transmission-belt</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/transmission-belt/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="vertical-circle">
+  <td>vertical-circle</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/vertical-circle/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="centrifugal">
+  <td>centrifugal</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/centrifugal/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="cavendish">
+  <td>cavendish</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">{&quot;mismatched&quot;:[{&quot;label&quot;:&quot;悬丝扭转常数 k&quot;,&quot;issue&quot;:&quot;默认值不一致 DOM=1e-10 声明=0.0001&quot;}],&quot;extra&quot;:[]}；滑块把手停在最左端（min=1e-10），数值框显示 0.0001；拖动滑块位置不变（读回仍为 1e-10）。原因：该参数 step=0，range 输入退化为整数步进并把 1e-4 夹到 min</td>
+  <td><a href="shots/cavendish/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="cavendish">
+  <td>cavendish</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/cavendish/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="cavendish">
+  <td>cavendish</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>参数修改</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">{&quot;mismatched&quot;:[{&quot;label&quot;:&quot;悬丝扭转常数 k&quot;,&quot;issue&quot;:&quot;默认值不一致 DOM=1e-10 声明=0.0001&quot;}],&quot;extra&quot;:[]}；滑块把手停在最左端（min=1e-10），数值框显示 0.0001；拖动滑块位置不变（读回仍为 1e-10）。原因：该参数 step=0，range 输入退化为整数步进并把 1e-4 夹到 min</td>
+  <td><a href="shots/cavendish/interact_3d_param.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="moon-earth-test">
+  <td>moon-earth-test</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/moon-earth-test/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="double-pendulum-sync">
+  <td>double-pendulum-sync</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/double-pendulum-sync/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="forced-vibration-freq">
+  <td>forced-vibration-freq</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/forced-vibration-freq/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="resonance-curve">
+  <td>resonance-curve</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/resonance-curve/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="resonance-curve">
+  <td>resonance-curve</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/resonance-curve/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="resonance-curve">
+  <td>resonance-curve</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/resonance-curve/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="sound-waveform">
+  <td>sound-waveform</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/sound-waveform/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="sound-waveform">
+  <td>sound-waveform</td>
+  <td>1366x768</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">画布只有声源三角、一条水平基线与「λ」虚线标记，波形曲线始终是一条 1px 直线：逐列扫描 826×413 画布，蓝色曲线像素 y 恒为 206（振幅 0）；引擎波形数据本身正常（501 点，y∈[-0.8,0.8]）</td>
+  <td><a href="shots/sound-waveform/2d_1366x768.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="sound-waveform">
+  <td>sound-waveform</td>
+  <td>1440x900</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">画布只有声源三角、一条水平基线与「λ」虚线标记，波形曲线始终是一条 1px 直线：逐列扫描 826×413 画布，蓝色曲线像素 y 恒为 206（振幅 0）；引擎波形数据本身正常（501 点，y∈[-0.8,0.8]）</td>
+  <td><a href="shots/sound-waveform/2d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="sound-waveform">
+  <td>sound-waveform</td>
+  <td>1920x1080</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">画布只有声源三角、一条水平基线与「λ」虚线标记，波形曲线始终是一条 1px 直线：逐列扫描 826×413 画布，蓝色曲线像素 y 恒为 206（振幅 0）；引擎波形数据本身正常（501 点，y∈[-0.8,0.8]）</td>
+  <td><a href="shots/sound-waveform/2d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="doppler-effect">
+  <td>doppler-effect</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/doppler-effect/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="water-diffraction">
+  <td>water-diffraction</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/water-diffraction/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="sound-interference">
+  <td>sound-interference</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/sound-interference/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="projectile-collision">
+  <td>projectile-collision</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/projectile-collision/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="work-energy">
+  <td>work-energy</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/work-energy/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="ball-xt">
+  <td>ball-xt</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/ball-xt/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="magnetic-field">
+  <td>magnetic-field</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/magnetic-field/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="magnetic-field">
+  <td>magnetic-field</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/magnetic-field/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-combined">
+  <td>em-combined</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/em-combined/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-combined">
+  <td>em-combined</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/em-combined/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="circuit">
+  <td>circuit</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/circuit/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="circuit">
+  <td>circuit</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/circuit/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="circuit">
+  <td>circuit</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/circuit/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="magnetic-force">
+  <td>magnetic-force</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/magnetic-force/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="magnetic-force">
+  <td>magnetic-force</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/magnetic-force/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="magnetic-force">
+  <td>magnetic-force</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/magnetic-force/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-induction">
+  <td>em-induction</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0；彩色主体包围盒仅占舞台面积 4.0%（宽度 18%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/em-induction/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-induction">
+  <td>em-induction</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 4.0%（宽度 18%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/em-induction/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="em-induction">
+  <td>em-induction</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/em-induction/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-induction">
+  <td>em-induction</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/em-induction/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="ac-current">
+  <td>ac-current</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/ac-current/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="ac-current">
+  <td>ac-current</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/ac-current/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="ac-current">
+  <td>ac-current</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/ac-current/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="lc-oscillator">
+  <td>lc-oscillator</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/lc-oscillator/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="lc-oscillator">
+  <td>lc-oscillator</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/lc-oscillator/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="current-balance">
+  <td>current-balance</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/current-balance/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="eddy-current">
+  <td>eddy-current</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/eddy-current/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-damping">
+  <td>em-damping</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 4.8%（宽度 16%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/em-damping/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-damping">
+  <td>em-damping</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 4.8%（宽度 16%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/em-damping/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="em-damping">
+  <td>em-damping</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/em-damping/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="mutual-inductance">
+  <td>mutual-inductance</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0；彩色主体包围盒仅占舞台面积 8.6%（宽度 36%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/mutual-inductance/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="mutual-inductance">
+  <td>mutual-inductance</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 8.6%（宽度 36%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/mutual-inductance/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="mutual-inductance">
+  <td>mutual-inductance</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/mutual-inductance/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="mutual-inductance">
+  <td>mutual-inductance</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/mutual-inductance/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="self-inductance">
+  <td>self-inductance</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 6.2%（宽度 54%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/self-inductance/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="self-inductance">
+  <td>self-inductance</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 6.2%（宽度 54%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/self-inductance/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="self-inductance">
+  <td>self-inductance</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/self-inductance/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-wave-communication">
+  <td>em-wave-communication</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/em-wave-communication/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="em-wave-communication">
+  <td>em-wave-communication</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/em-wave-communication/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-wave-communication">
+  <td>em-wave-communication</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/em-wave-communication/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="em-spectrum">
+  <td>em-spectrum</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/em-spectrum/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="hall-effect">
+  <td>hall-effect</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/hall-effect/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="hall-effect">
+  <td>hall-effect</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/hall-effect/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="hall-effect">
+  <td>hall-effect</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/hall-effect/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="reed-switch">
+  <td>reed-switch</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 2.9%（宽度 33%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/reed-switch/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="reed-switch">
+  <td>reed-switch</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 2.9%（宽度 33%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/reed-switch/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="reed-switch">
+  <td>reed-switch</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/reed-switch/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="photoresistor">
+  <td>photoresistor</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 2.4%（宽度 28%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/photoresistor/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="photoresistor">
+  <td>photoresistor</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 2.4%（宽度 28%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/photoresistor/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="photoresistor">
+  <td>photoresistor</td>
+  <td>1366x768</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">纵轴刻度「-1.2e+5」为负电阻，曲线为陡降双曲线（线性坐标），与「双对数」标题不符；红色「阈值 E&lt;5lx」文字与两条虚线重叠</td>
+  <td><a href="shots/photoresistor/2d_1366x768.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="photoresistor">
+  <td>photoresistor</td>
+  <td>1440x900</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">纵轴刻度「-1.2e+5」为负电阻，曲线为陡降双曲线（线性坐标），与「双对数」标题不符；红色「阈值 E&lt;5lx」文字与两条虚线重叠</td>
+  <td><a href="shots/photoresistor/2d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="photoresistor">
+  <td>photoresistor</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>数据抽屉/图表</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">纵轴刻度「-1.2e+5」为负电阻，曲线为陡降双曲线（线性坐标），与「双对数」标题不符；红色「阈值 E&lt;5lx」文字与两条虚线重叠</td>
+  <td><a href="shots/photoresistor/data_drawer.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="thermistor">
+  <td>thermistor</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0；彩色主体包围盒仅占舞台面积 3.3%（宽度 21%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/thermistor/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="thermistor">
+  <td>thermistor</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 3.3%（宽度 21%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/thermistor/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="thermistor">
+  <td>thermistor</td>
+  <td>1366x768</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">纵轴刻度为「7.5e+6」与「-8.0e+5」（负电阻），曲线按线性坐标绘制并在大部分温区压成贴底直线；原因是 drawMiniChart 先给 y 加 12% 余量使 yMin&lt;0，随后 logY 判定失败静默退化为线性</td>
+  <td><a href="shots/thermistor/2d_1366x768.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="thermistor">
+  <td>thermistor</td>
+  <td>1440x900</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">纵轴刻度为「7.5e+6」与「-8.0e+5」（负电阻），曲线按线性坐标绘制并在大部分温区压成贴底直线；原因是 drawMiniChart 先给 y 加 12% 余量使 yMin&lt;0，随后 logY 判定失败静默退化为线性</td>
+  <td><a href="shots/thermistor/2d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="thermistor">
+  <td>thermistor</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/thermistor/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="thermistor">
+  <td>thermistor</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>数据抽屉/图表</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">纵轴刻度为「7.5e+6」与「-8.0e+5」（负电阻），曲线按线性坐标绘制并在大部分温区压成贴底直线；原因是 drawMiniChart 先给 y 加 12% 余量使 yMin&lt;0，随后 logY 判定失败静默退化为线性</td>
+  <td><a href="shots/thermistor/data_drawer.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="strain-gauge">
+  <td>strain-gauge</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/strain-gauge/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="strain-gauge">
+  <td>strain-gauge</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/strain-gauge/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="security-alarm">
+  <td>security-alarm</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/security-alarm/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="security-alarm">
+  <td>security-alarm</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/security-alarm/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="security-alarm">
+  <td>security-alarm</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/security-alarm/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="light-control-switch">
+  <td>light-control-switch</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/light-control-switch/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="light-control-switch">
+  <td>light-control-switch</td>
+  <td>1440x900</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">曲线按线性坐标绘制（顶部刻度 5.6e+4），而临界照度虚线位置按 log10(0.5..50000) 单独计算，两者坐标系不一致，虚线并未落在曲线 10 lx 位置；纵轴仅一个科学计数刻度，无法读数</td>
+  <td><a href="shots/light-control-switch/2d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="light-control-switch">
+  <td>light-control-switch</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/light-control-switch/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="light-control-switch">
+  <td>light-control-switch</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>数据抽屉/图表</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">曲线按线性坐标绘制（顶部刻度 5.6e+4），而临界照度虚线位置按 log10(0.5..50000) 单独计算，两者坐标系不一致，虚线并未落在曲线 10 lx 位置；纵轴仅一个科学计数刻度，无法读数</td>
+  <td><a href="shots/light-control-switch/data_drawer.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="capacitor-charge">
+  <td>capacitor-charge</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/capacitor-charge/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="capacitor-charge">
+  <td>capacitor-charge</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/capacitor-charge/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="capacitor-charge">
+  <td>capacitor-charge</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/capacitor-charge/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="parallel-plate-capacitor">
+  <td>parallel-plate-capacitor</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/parallel-plate-capacitor/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="parallel-plate-capacitor">
+  <td>parallel-plate-capacitor</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/parallel-plate-capacitor/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="parallel-plate-capacitor">
+  <td>parallel-plate-capacitor</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/parallel-plate-capacitor/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="load-voltage">
+  <td>load-voltage</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/load-voltage/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="resistance-law">
+  <td>resistance-law</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/resistance-law/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="resistance-law">
+  <td>resistance-law</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/resistance-law/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="coulomb-force-explore">
+  <td>coulomb-force-explore</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/coulomb-force-explore/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="electroscope">
+  <td>electroscope</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/electroscope/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="electrostatic-induction">
+  <td>electrostatic-induction</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/electrostatic-induction/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="electrostatic-shielding">
+  <td>electrostatic-shielding</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/electrostatic-shielding/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="electrostatic-shielding">
+  <td>electrostatic-shielding</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/electrostatic-shielding/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="electrostatic-shielding">
+  <td>electrostatic-shielding</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/electrostatic-shielding/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="faraday-cup">
+  <td>faraday-cup</td>
+  <td>1366x768</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>no-3d-equipment</td>
+  <td class="repro"></td>
+  <td><a href="shots/faraday-cup/3d_1366x768.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="faraday-cup">
+  <td>faraday-cup</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/faraday-cup/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="faraday-cup">
+  <td>faraday-cup</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>no-3d-equipment</td>
+  <td class="repro"></td>
+  <td><a href="shots/faraday-cup/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="faraday-cup">
+  <td>faraday-cup</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/faraday-cup/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="faraday-cup">
+  <td>faraday-cup</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/faraday-cup/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="ampere-force">
+  <td>ampere-force</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/ampere-force/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="ampere-force">
+  <td>ampere-force</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/ampere-force/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="ampere-force">
+  <td>ampere-force</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/ampere-force/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-wave-hertz">
+  <td>em-wave-hertz</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/em-wave-hertz/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="em-wave-hertz">
+  <td>em-wave-hertz</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/em-wave-hertz/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="em-wave-hertz">
+  <td>em-wave-hertz</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/em-wave-hertz/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="multimeter-tool">
+  <td>multimeter-tool</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/multimeter-tool/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="multimeter-tool">
+  <td>multimeter-tool</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/multimeter-tool/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="multimeter-tool">
+  <td>multimeter-tool</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/multimeter-tool/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="vernier-caliper-tool">
+  <td>vernier-caliper-tool</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/vernier-caliper-tool/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="vernier-caliper-tool">
+  <td>vernier-caliper-tool</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/vernier-caliper-tool/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="vernier-caliper-tool">
+  <td>vernier-caliper-tool</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/vernier-caliper-tool/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="micrometer-tool">
+  <td>micrometer-tool</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0；彩色主体包围盒仅占舞台面积 3.1%（宽度 22%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/micrometer-tool/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="micrometer-tool">
+  <td>micrometer-tool</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 3.1%（宽度 22%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/micrometer-tool/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="micrometer-tool">
+  <td>micrometer-tool</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/micrometer-tool/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="micrometer-tool">
+  <td>micrometer-tool</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/micrometer-tool/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="current-magnetic">
+  <td>current-magnetic</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/current-magnetic/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="current-magnetic">
+  <td>current-magnetic</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/current-magnetic/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="current-magnetic">
+  <td>current-magnetic</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/current-magnetic/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="efield-lines">
+  <td>efield-lines</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/efield-lines/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="efield-lines">
+  <td>efield-lines</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/efield-lines/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="efield-lines">
+  <td>efield-lines</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/efield-lines/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="bulb-vi">
+  <td>bulb-vi</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/bulb-vi/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="bulb-vi">
+  <td>bulb-vi</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/bulb-vi/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="bulb-vi">
+  <td>bulb-vi</td>
+  <td>1366x768</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">纵轴量程取 E/r=12 A，而曲线实际最大电流约 1.09 A，整条伏安曲线被压在图底部约 9% 高度、近乎水平；负载线与曲线交点标记不可见；两轴只有轴名「电压 U (V)」「电流 I (A)」而无任何数值刻度</td>
+  <td><a href="shots/bulb-vi/2d_1366x768.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="bulb-vi">
+  <td>bulb-vi</td>
+  <td>1440x900</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">纵轴量程取 E/r=12 A，而曲线实际最大电流约 1.09 A，整条伏安曲线被压在图底部约 9% 高度、近乎水平；负载线与曲线交点标记不可见；两轴只有轴名「电压 U (V)」「电流 I (A)」而无任何数值刻度</td>
+  <td><a href="shots/bulb-vi/2d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="bulb-vi">
+  <td>bulb-vi</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/bulb-vi/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="major" data-scene="bulb-vi">
+  <td>bulb-vi</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>数据抽屉/图表</td>
+  <td><span class="sev" style="background:#f97316">严重</span> fail</td>
+  <td></td>
+  <td class="repro">纵轴量程取 E/r=12 A，而曲线实际最大电流约 1.09 A，整条伏安曲线被压在图底部约 9% 高度、近乎水平；负载线与曲线交点标记不可见；两轴只有轴名「电压 U (V)」「电流 I (A)」而无任何数值刻度</td>
+  <td><a href="shots/bulb-vi/data_drawer.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="refraction">
+  <td>refraction</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/refraction/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="refraction">
+  <td>refraction</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/refraction/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="interference">
+  <td>interference</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/interference/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="interference">
+  <td>interference</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/interference/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="interference">
+  <td>interference</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/interference/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="thin-film">
+  <td>thin-film</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/thin-film/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="single-slit">
+  <td>single-slit</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/single-slit/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="single-slit">
+  <td>single-slit</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/single-slit/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="single-slit">
+  <td>single-slit</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/single-slit/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="diffraction-grating">
+  <td>diffraction-grating</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/diffraction-grating/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="polarization-malus">
+  <td>polarization-malus</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/polarization-malus/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="hologram">
+  <td>hologram</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/hologram/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="total-internal-reflection">
+  <td>total-internal-reflection</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/total-internal-reflection/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="total-internal-reflection">
+  <td>total-internal-reflection</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/total-internal-reflection/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="total-internal-reflection">
+  <td>total-internal-reflection</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/total-internal-reflection/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="gas-law">
+  <td>gas-law</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/gas-law/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="gas-law">
+  <td>gas-law</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/gas-law/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="diffusion">
+  <td>diffusion</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/diffusion/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="diffusion">
+  <td>diffusion</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/diffusion/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="diffusion">
+  <td>diffusion</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/diffusion/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="brownian-motion">
+  <td>brownian-motion</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/brownian-motion/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="oil-film">
+  <td>oil-film</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/oil-film/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="liquid-mixing">
+  <td>liquid-mixing</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0；彩色主体包围盒仅占舞台面积 0.3%（宽度 10%），背景占比 89%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/liquid-mixing/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="liquid-mixing">
+  <td>liquid-mixing</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 0.3%（宽度 10%），背景占比 89%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/liquid-mixing/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="liquid-mixing">
+  <td>liquid-mixing</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/liquid-mixing/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="liquid-mixing">
+  <td>liquid-mixing</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/liquid-mixing/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="molecular-force">
+  <td>molecular-force</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/molecular-force/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="molecular-force">
+  <td>molecular-force</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/molecular-force/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="molecular-force">
+  <td>molecular-force</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/molecular-force/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="melting-curve">
+  <td>melting-curve</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/melting-curve/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="surface-tension">
+  <td>surface-tension</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/surface-tension/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="surface-tension">
+  <td>surface-tension</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/surface-tension/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="surface-tension">
+  <td>surface-tension</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/surface-tension/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="capillary">
+  <td>capillary</td>
+  <td>390x844</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>no-3d-equipment</td>
+  <td class="repro"></td>
+  <td><a href="shots/capillary/3d_390x844.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="capillary">
+  <td>capillary</td>
+  <td>768x1024</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>no-3d-equipment</td>
+  <td class="repro"></td>
+  <td><a href="shots/capillary/3d_768x1024.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="capillary">
+  <td>capillary</td>
+  <td>1366x768</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>no-3d-equipment</td>
+  <td class="repro"></td>
+  <td><a href="shots/capillary/3d_1366x768.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="capillary">
+  <td>capillary</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td>no-3d-equipment</td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/capillary/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="capillary">
+  <td>capillary</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>no-3d-equipment</td>
+  <td class="repro"></td>
+  <td><a href="shots/capillary/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="capillary">
+  <td>capillary</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/capillary/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="wetting">
+  <td>wetting</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/wetting/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="wetting">
+  <td>wetting</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/wetting/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="wetting">
+  <td>wetting</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/wetting/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="liquid-crystal">
+  <td>liquid-crystal</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/liquid-crystal/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="liquid-crystal">
+  <td>liquid-crystal</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/liquid-crystal/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="joule-mechanical">
+  <td>joule-mechanical</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/joule-mechanical/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="joule-mechanical">
+  <td>joule-mechanical</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/joule-mechanical/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="joule-mechanical">
+  <td>joule-mechanical</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/joule-mechanical/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="joule-electrical">
+  <td>joule-electrical</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/joule-electrical/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="joule-electrical">
+  <td>joule-electrical</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/joule-electrical/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="joule-electrical">
+  <td>joule-electrical</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/joule-electrical/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="adiabatic-compression">
+  <td>adiabatic-compression</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/adiabatic-compression/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="adiabatic-compression">
+  <td>adiabatic-compression</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/adiabatic-compression/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="adiabatic-compression">
+  <td>adiabatic-compression</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/adiabatic-compression/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="heat-transfer">
+  <td>heat-transfer</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/heat-transfer/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="energy-transformation">
+  <td>energy-transformation</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/energy-transformation/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="energy-transformation">
+  <td>energy-transformation</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/energy-transformation/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="energy-transformation">
+  <td>energy-transformation</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/energy-transformation/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="perpetuum-mobile">
+  <td>perpetuum-mobile</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/perpetuum-mobile/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="perpetuum-mobile">
+  <td>perpetuum-mobile</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/perpetuum-mobile/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="perpetuum-mobile">
+  <td>perpetuum-mobile</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/perpetuum-mobile/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="heat-direction">
+  <td>heat-direction</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/heat-direction/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="photoelectric">
+  <td>photoelectric</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/photoelectric/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="bohr">
+  <td>bohr</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/bohr/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="bohr">
+  <td>bohr</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/bohr/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="bohr">
+  <td>bohr</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/bohr/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="radioactive">
+  <td>radioactive</td>
+  <td>1366x768</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>no-3d-equipment</td>
+  <td class="repro"></td>
+  <td><a href="shots/radioactive/3d_1366x768.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="radioactive">
+  <td>radioactive</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td>no-3d-equipment</td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/radioactive/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="radioactive">
+  <td>radioactive</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>no-3d-equipment</td>
+  <td class="repro"></td>
+  <td><a href="shots/radioactive/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="radioactive">
+  <td>radioactive</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/radioactive/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="radioactive">
+  <td>radioactive</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/radioactive/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="micro-deformation">
+  <td>micro-deformation</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/micro-deformation/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="micro-deformation">
+  <td>micro-deformation</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/micro-deformation/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="micro-deformation">
+  <td>micro-deformation</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/micro-deformation/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="black-body">
+  <td>black-body</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/black-body/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="electron-diffraction">
+  <td>electron-diffraction</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/electron-diffraction/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="radiation-deflection">
+  <td>radiation-deflection</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/radiation-deflection/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="radiation-deflection">
+  <td>radiation-deflection</td>
+  <td>1440x900</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">画布仅有一条约 60px 的橙色圆弧与虚线场区边界，无粒子标记、无放射源与入射方向箭头、无轨迹标注；HUD 三行参数在左上角，画面 90% 以上空白</td>
+  <td><a href="shots/radiation-deflection/2d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="radiation-deflection">
+  <td>radiation-deflection</td>
+  <td>1920x1080</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">画布仅有一条约 60px 的橙色圆弧与虚线场区边界，无粒子标记、无放射源与入射方向箭头、无轨迹标注；HUD 三行参数在左上角，画面 90% 以上空白</td>
+  <td><a href="shots/radiation-deflection/2d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="decay-statistics">
+  <td>decay-statistics</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/decay-statistics/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="cosmic-ray">
+  <td>cosmic-ray</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/cosmic-ray/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="neutron-discovery">
+  <td>neutron-discovery</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/neutron-discovery/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="fission-chain">
+  <td>fission-chain</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/fission-chain/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="bohr-orbit">
+  <td>bohr-orbit</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/bohr-orbit/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="geiger-counter">
+  <td>geiger-counter</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0；彩色主体包围盒仅占舞台面积 3.0%（宽度 20%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/geiger-counter/3d_1440x900.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="geiger-counter">
+  <td>geiger-counter</td>
+  <td>1920x1080</td>
+  <td>3d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">彩色主体包围盒仅占舞台面积 3.0%（宽度 20%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小</td>
+  <td><a href="shots/geiger-counter/3d_1920x1080.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="warn" data-sev="none" data-scene="geiger-counter">
+  <td>geiger-counter</td>
+  <td>320x640</td>
+  <td>2d</td>
+  <td>静态首帧</td>
+  <td><span class="sev" style="background:#22c55e">通过</span> warn</td>
+  <td>stage-below-fold</td>
+  <td class="repro"></td>
+  <td><a href="shots/geiger-counter/2d_320x640.jpg" target="_blank">截图</a></td>
+</tr><tr data-status="fail" data-sev="minor" data-scene="geiger-counter">
+  <td>geiger-counter</td>
+  <td>1440x900</td>
+  <td>3d</td>
+  <td>单步</td>
+  <td><span class="sev" style="background:#eab308">一般</span> fail</td>
+  <td></td>
+  <td class="repro">时间轴值 0 → 0</td>
+  <td><a href="shots/geiger-counter/interact_3d_step_after.jpg" target="_blank">截图</a></td>
+</tr></tbody></table>
+
+<h2>覆盖率</h2>
+<div class="kpis">
+  <div class="kpi"><b>2213</b><span>pass 行</span></div>
+  <div class="kpi"><b>147</b><span>fail 行</span></div>
+  <div class="kpi"><b>100</b><span>warn 行</span></div>
+  <div class="kpi"><b>0</b><span>未审计行</span></div>
+  <div class="kpi"><b>122/123</b><span>3D 回退通过</span></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+<div><h3>按教材分册</h3><table><thead><tr><th>分册</th><th>场景</th><th>已采集</th><th>精讲</th><th>问题</th></tr></thead><tbody><tr><td>必修一 (力学基础)</td><td>23</td><td>23</td><td>10</td><td>11</td></tr><tr><td>必修二 (曲线运动/能量)</td><td>13</td><td>13</td><td>4</td><td>5</td></tr><tr><td>选必一 (振动/波/光)</td><td>20</td><td>20</td><td>3</td><td>6</td></tr><tr><td>必修三 (电磁学)</td><td>18</td><td>18</td><td>4</td><td>14</td></tr><tr><td>选必二 (电磁感应/传感器)</td><td>18</td><td>18</td><td>1</td><td>21</td></tr><tr><td>选必三 (热学/量子/原子)</td><td>31</td><td>31</td><td>2</td><td>19</td></tr></tbody></table></div>
+<div><h3>交互检查覆盖（场景数）</h3><table><thead><tr><th>检查项</th><th>已执行</th></tr></thead><tbody><tr><td>play</td><td>123</td></tr><tr><td>pause</td><td>123</td></tr><tr><td>reset</td><td>123</td></tr><tr><td>step</td><td>123</td></tr><tr><td>timeline</td><td>123</td></tr><tr><td>param</td><td>123</td></tr><tr><td>paramExtremes</td><td>123</td></tr><tr><td>dataDrawer</td><td>123</td></tr><tr><td>dataDrawerMobile</td><td>123</td></tr><tr><td>themeLight</td><td>492</td></tr><tr><td>fallback</td><td>123</td></tr><tr><td>formula</td><td>123</td></tr></tbody></table></div>
+</div>
+<div class="note"><b>方法</b>：每个场景在 320×640 / 390×844 / 768×1024 / 1366×768 / 1440×900 / 1920×1080 六档视口下分别采集 3D 器材与 2D 板书整屏截图，并做像素统计（背景占比、ink 覆盖率、饱和度、边缘密度、主色）与 DOM 几何检查（滚动裁剪后的文字包围盒两两重叠、越界、裁切）。交互检查在 1440×900 下执行播放/暂停/重置/单步/时间轴 60%/首个参数 30% 与极值/数据抽屉/浅色主题；3D 回退通过拦截 rig bundle 强制加载失败验证。截图目录 <code>shots/&lt;sceneId&gt;/</code>。</div>
+<div class="note"><b>限制</b>：截图在 headless Chrome + SwiftShader 下生成，彩色 emoji 图标（➕➖🎯）在无彩色字体的环境中显示为单色细线，属环境差异未计入缺陷；2D 板书画布固定 2:1、舞台下方留白为 <code>styles.css:2158-2168</code> 记录的既有取舍；物理数值正确性以引擎独立求解比对为限，不替代 <code>physics-core</code> 单测。</div>
+<p class="muted">截图均为相对路径，直接在文件系统打开本 HTML 即可查看。</p>
+</div>
+<script>
+const t=document.getElementById('t-issues'),rows=[...t.tBodies[0].rows];
+const fs=document.getElementById('f-sev'),fd=document.getElementById('f-domain'),fq=document.getElementById('f-q');
+function apply(){const s=fs.value,d=fd.value,q=fq.value.trim().toLowerCase();
+ rows.forEach(r=>{const ok=(!s||r.dataset.sev===s)&&(!d||r.dataset.domain===d)&&(!q||r.textContent.toLowerCase().includes(q));r.style.display=ok?'':'none';});}
+fs.onchange=apply;fd.onchange=apply;fq.oninput=apply;
+document.querySelectorAll('#t-rows th').forEach((th,i)=>{th.onclick=()=>{const tb=document.querySelector('#t-rows tbody');const rs=[...tb.rows];const dir=th.dataset.dir==='asc'?-1:1;th.dataset.dir=dir===1?'asc':'desc';rs.sort((a,b)=>(a.cells[i].textContent.trim()>b.cells[i].textContent.trim()?1:-1)*dir);rs.forEach(r=>tb.appendChild(r));};});
+</script>
+</body></html>

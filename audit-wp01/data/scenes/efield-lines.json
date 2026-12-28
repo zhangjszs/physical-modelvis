@@ -1,0 +1,1538 @@
+{
+ "sceneId": "efield-lines",
+ "name": "电场线分布",
+ "model": "electric-field-lines",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:21:49.065Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/efield-lines/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0.073,
+    "meanLum": 225.5,
+    "stdLum": 59.4,
+    "uniqueColors": 373,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.763,
+    "nonBgRatio": 0.2339,
+    "inkRatio": 0.1939,
+    "saturatedRatio": 0.0358,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.761,
+    "edgeRatio": 0.0551,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1.078
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.99
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/efield-lines/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 247.7,
+    "stdLum": 28.8,
+    "uniqueColors": 205,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.907,
+    "nonBgRatio": 0.0896,
+    "inkRatio": 0.049,
+    "saturatedRatio": 0.0113,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.905,
+    "edgeRatio": 0.0365,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/efield-lines/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 251.5,
+    "stdLum": 18.7,
+    "uniqueColors": 234,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.965,
+    "nonBgRatio": 0.0335,
+    "inkRatio": 0.0205,
+    "saturatedRatio": 0.0053,
+    "darkRatio": 0,
+    "whiteRatio": 0.965,
+    "edgeRatio": 0.0176,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/efield-lines/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 251.2,
+    "stdLum": 19.4,
+    "uniqueColors": 212,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.96,
+    "nonBgRatio": 0.039,
+    "inkRatio": 0.0223,
+    "saturatedRatio": 0.0051,
+    "darkRatio": 0,
+    "whiteRatio": 0.958,
+    "edgeRatio": 0.0182,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/efield-lines/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 251.6,
+    "stdLum": 18.2,
+    "uniqueColors": 235,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.967,
+    "nonBgRatio": 0.0321,
+    "inkRatio": 0.0194,
+    "saturatedRatio": 0.0044,
+    "darkRatio": 0,
+    "whiteRatio": 0.966,
+    "edgeRatio": 0.0163,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/efield-lines/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 252.5,
+    "stdLum": 15.3,
+    "uniqueColors": 244,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.98,
+    "nonBgRatio": 0.0192,
+    "inkRatio": 0.0125,
+    "saturatedRatio": 0.0031,
+    "darkRatio": 0,
+    "whiteRatio": 0.98,
+    "edgeRatio": 0.0109,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/efield-lines/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0,
+    "meanLum": 31,
+    "stdLum": 31.5,
+    "uniqueColors": 282,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.676,
+    "nonBgRatio": 0.259,
+    "inkRatio": 0.0975,
+    "saturatedRatio": 0.0842,
+    "darkRatio": 0.006,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1002,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.52
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/efield-lines/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 29.7,
+    "stdLum": 28.2,
+    "uniqueColors": 304,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.691,
+    "nonBgRatio": 0.2366,
+    "inkRatio": 0.087,
+    "saturatedRatio": 0.0793,
+    "darkRatio": 0.007,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0946,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/efield-lines/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 25.8,
+    "stdLum": 18.5,
+    "uniqueColors": 285,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.84,
+    "nonBgRatio": 0.1233,
+    "inkRatio": 0.0431,
+    "saturatedRatio": 0.0437,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0446,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/efield-lines/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 25.4,
+    "stdLum": 17.7,
+    "uniqueColors": 289,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.888,
+    "nonBgRatio": 0.0897,
+    "inkRatio": 0.0347,
+    "saturatedRatio": 0.0301,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0354,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/efield-lines/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 25.9,
+    "stdLum": 18.9,
+    "uniqueColors": 305,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.83,
+    "nonBgRatio": 0.1339,
+    "inkRatio": 0.0445,
+    "saturatedRatio": 0.0443,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0473,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/efield-lines/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24.6,
+    "stdLum": 14.4,
+    "uniqueColors": 308,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.897,
+    "nonBgRatio": 0.0794,
+    "inkRatio": 0.027,
+    "saturatedRatio": 0.0266,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0291,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "3.50s",
+    "total": "6.00s",
+    "sliderValue": 3.5,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0065,
+    "strongRatio": 0.0018
+   },
+   "timeAdvanced": 3.5
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0024,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0
+  },
+  "timeline": {
+   "target": 3.6,
+   "read": {
+    "current": "3.60s",
+    "total": "6.00s",
+    "sliderValue": 3.6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0052,
+    "strongRatio": 0.0013
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.42s",
+    "total": "6.00s",
+    "sliderValue": 1.416,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.0016
+   }
+  },
+  "params": [
+   {
+    "label": "模式 (0点电荷 1偶极 2平行板)",
+    "unit": "",
+    "min": "0",
+    "max": "2",
+    "step": "1",
+    "value": "0",
+    "desc": "0=点电荷; 1=电偶极; 2=平行板电容器",
+    "disabled": false
+   },
+   {
+    "label": "点电荷电量 q",
+    "unit": "nC",
+    "min": "1",
+    "max": "10",
+    "step": "0.5",
+    "value": "5",
+    "desc": "点电荷模式下的正电荷量",
+    "disabled": false
+   },
+   {
+    "label": "偶极电荷量",
+    "unit": "nC",
+    "min": "1",
+    "max": "10",
+    "step": "0.5",
+    "value": "5",
+    "desc": "电偶极模式下的 ±q 大小",
+    "disabled": false
+   },
+   {
+    "label": "偶极间距 (场景)",
+    "unit": "",
+    "min": "0.4",
+    "max": "2",
+    "step": "0.1",
+    "value": "1",
+    "desc": "电偶极两电荷间距 (归一化场景单位)",
+    "disabled": false
+   },
+   {
+    "label": "平行板电压 U",
+    "unit": "V",
+    "min": "1",
+    "max": "50",
+    "step": "1",
+    "value": "12",
+    "desc": "平行板模式下的极板电压",
+    "disabled": false
+   },
+   {
+    "label": "平行板间距 (场景)",
+    "unit": "",
+    "min": "0.4",
+    "max": "2",
+    "step": "0.1",
+    "value": "1.2",
+    "desc": "平行板两板间距 (归一化场景单位)",
+    "disabled": false
+   },
+   {
+    "label": "动画时长",
+    "unit": "s",
+    "min": "1",
+    "max": "10",
+    "step": "0.5",
+    "value": "5",
+    "desc": "动画播放时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "模式 (0点电荷 1偶极 2平行板)",
+   "from": "0",
+   "to": "1",
+   "diff": {
+    "changedRatio": 0.005,
+    "strongRatio": 0.0017
+   },
+   "totalBefore": "6.00s",
+   "totalAfter": "6.00s"
+  },
+  "paramExtremes": {
+   "min": 0,
+   "max": 2,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 246.7,
+    "stdLum": 33.2,
+    "uniqueColors": 416,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.935,
+    "nonBgRatio": 0.0642,
+    "inkRatio": 0.0505,
+    "saturatedRatio": 0.0076,
+    "darkRatio": 0,
+    "whiteRatio": 0.934,
+    "edgeRatio": 0.0237,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 246.7,
+    "stdLum": 33.2,
+    "uniqueColors": 416,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.934,
+    "nonBgRatio": 0.0644,
+    "inkRatio": 0.0506,
+    "saturatedRatio": 0.0076,
+    "darkRatio": 0,
+    "whiteRatio": 0.934,
+    "edgeRatio": 0.0238,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/efield-lines/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 252.9,
+    "stdLum": 9.9,
+    "uniqueColors": 214,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.974,
+    "nonBgRatio": 0.0241,
+    "inkRatio": 0.0095,
+    "saturatedRatio": 0.0044,
+    "darkRatio": 0,
+    "whiteRatio": 0.974,
+    "edgeRatio": 0.016,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/efield-lines/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 251.4,
+    "stdLum": 13,
+    "uniqueColors": 184,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.939,
+    "nonBgRatio": 0.0567,
+    "inkRatio": 0.0208,
+    "saturatedRatio": 0.0113,
+    "darkRatio": 0,
+    "whiteRatio": 0.936,
+    "edgeRatio": 0.0333,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/efield-lines/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 241.8,
+    "stdLum": 15.6,
+    "uniqueColors": 293,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.834,
+    "nonBgRatio": 0.0533,
+    "inkRatio": 0.0147,
+    "saturatedRatio": 0.0109,
+    "darkRatio": 0,
+    "whiteRatio": 0.135,
+    "edgeRatio": 0.0193,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 247,
+     "height": 381,
+     "areaRatio": 0.164
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/efield-lines/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 240.9,
+    "stdLum": 31.1,
+    "uniqueColors": 282,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.732,
+    "nonBgRatio": 0.2609,
+    "inkRatio": 0.0677,
+    "saturatedRatio": 0.0486,
+    "darkRatio": 0,
+    "whiteRatio": 0.728,
+    "edgeRatio": 0.0855,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电场线分布",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [
+  {
+   "sceneId": "efield-lines",
+   "category": "单步无效",
+   "severity": "major",
+   "mode": "3d",
+   "viewport": "1440x900",
+   "reproduction": "打开「电场线分布」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/efield-lines/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0024,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   }
+  }
+ ],
+ "initial": {
+  "heading": "电场线分布",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "6.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 7
+ },
+ "dataDrawer": {
+  "svgCount": 1,
+  "pathCount": 1,
+  "polylineCount": 1,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "|E| (相对) (a.u.) / x (场景) (scene)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 212,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线|E| (相对) (a.u.) / x (场景) (scene)0 – 40444 a.u.-1 scene1 scene实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型electric-field-lines计算耗时0.80 ms极值统计maxField40443.983✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/efield-lines/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 96.6,
+   "stdLum": 97.7,
+   "uniqueColors": 1034,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.226,
+   "nonBgRatio": 0.772,
+   "inkRatio": 0.7466,
+   "saturatedRatio": 0.0743,
+   "darkRatio": 0.039,
+   "whiteRatio": 0.226,
+   "edgeRatio": 0.1117,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 181,
+  "text": "按需讲解公式推导关闭公式说明静电场 (1 个电荷): 电场线从正电荷发出、负电荷汇入, 不相交推导过程1电场叠加E = Σ k·q_i·r̂_i / r_i²共 1 个电荷源参与叠加2电场线积分dr/ds = E / |E|从每个正电荷周围按 16 个方向播种并积分 600 步核心公式库仑定律E = k·q/r²k = 8987551792.3 N·m²/C²",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "efield-lines",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37,
+   "stdLum": 43.1,
+   "uniqueColors": 1220,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.384,
+   "nonBgRatio": 0.5192,
+   "inkRatio": 0.0989,
+   "saturatedRatio": 0.0606,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0783,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

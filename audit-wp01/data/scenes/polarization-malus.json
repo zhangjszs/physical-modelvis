@@ -1,0 +1,1507 @@
+{
+ "sceneId": "polarization-malus",
+ "name": "偏振光 (马吕斯定律)",
+ "model": "polarization",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:24:01.238Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/polarization-malus/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 223.1,
+    "stdLum": 61.2,
+    "uniqueColors": 361,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.743,
+    "nonBgRatio": 0.2526,
+    "inkRatio": 0.2146,
+    "saturatedRatio": 0.0458,
+    "darkRatio": 0,
+    "whiteRatio": 0.744,
+    "edgeRatio": 0.0503,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/polarization-malus/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 247,
+    "stdLum": 30.2,
+    "uniqueColors": 236,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.899,
+    "nonBgRatio": 0.099,
+    "inkRatio": 0.0581,
+    "saturatedRatio": 0.0187,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.898,
+    "edgeRatio": 0.0324,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/polarization-malus/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 250.8,
+    "stdLum": 20.6,
+    "uniqueColors": 277,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.957,
+    "nonBgRatio": 0.0421,
+    "inkRatio": 0.0287,
+    "saturatedRatio": 0.0125,
+    "darkRatio": 0,
+    "whiteRatio": 0.958,
+    "edgeRatio": 0.0159,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/polarization-malus/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 250.8,
+    "stdLum": 20.7,
+    "uniqueColors": 256,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.954,
+    "nonBgRatio": 0.0446,
+    "inkRatio": 0.0278,
+    "saturatedRatio": 0.0096,
+    "darkRatio": 0,
+    "whiteRatio": 0.954,
+    "edgeRatio": 0.0161,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/polarization-malus/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 251.1,
+    "stdLum": 19.7,
+    "uniqueColors": 271,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.96,
+    "nonBgRatio": 0.0388,
+    "inkRatio": 0.0258,
+    "saturatedRatio": 0.0102,
+    "darkRatio": 0,
+    "whiteRatio": 0.96,
+    "edgeRatio": 0.0146,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/polarization-malus/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 252.1,
+    "stdLum": 16.9,
+    "uniqueColors": 313,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.974,
+    "nonBgRatio": 0.0249,
+    "inkRatio": 0.0177,
+    "saturatedRatio": 0.0076,
+    "darkRatio": 0,
+    "whiteRatio": 0.975,
+    "edgeRatio": 0.01,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/polarization-malus/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 31.5,
+    "stdLum": 32,
+    "uniqueColors": 225,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.821,
+    "nonBgRatio": 0.1401,
+    "inkRatio": 0.0875,
+    "saturatedRatio": 0.0546,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0643,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/polarization-malus/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 28.2,
+    "stdLum": 25.2,
+    "uniqueColors": 245,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.859,
+    "nonBgRatio": 0.0982,
+    "inkRatio": 0.0589,
+    "saturatedRatio": 0.0398,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0436,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/polarization-malus/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 24.7,
+    "stdLum": 15.3,
+    "uniqueColors": 204,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.95,
+    "nonBgRatio": 0.0361,
+    "inkRatio": 0.0231,
+    "saturatedRatio": 0.014,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0173,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/polarization-malus/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 24.7,
+    "stdLum": 15.4,
+    "uniqueColors": 201,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.948,
+    "nonBgRatio": 0.0397,
+    "inkRatio": 0.0223,
+    "saturatedRatio": 0.0128,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0176,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/polarization-malus/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 24.8,
+    "stdLum": 15.4,
+    "uniqueColors": 208,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.945,
+    "nonBgRatio": 0.0442,
+    "inkRatio": 0.0239,
+    "saturatedRatio": 0.014,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0174,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/polarization-malus/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 23.8,
+    "stdLum": 11,
+    "uniqueColors": 209,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.969,
+    "nonBgRatio": 0.0234,
+    "inkRatio": 0.0132,
+    "saturatedRatio": 0.007,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0099,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "10.00s",
+   "sliderValue": 0,
+   "sliderMax": 10,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "during": {
+    "current": "4.22s",
+    "total": "10.00s",
+    "sliderValue": 4.217,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.73s",
+    "total": "10.00s",
+    "sliderValue": 6.733,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.73s",
+    "total": "10.00s",
+    "sliderValue": 6.733,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.0017
+   },
+   "timeAdvanced": 4.22
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "10.00s",
+   "sliderValue": 0,
+   "sliderMax": 10,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.20s",
+    "total": "10.00s",
+    "sliderValue": 0.2,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0036,
+    "strongRatio": 0.0005
+   },
+   "advanced": 0.2
+  },
+  "timeline": {
+   "target": 6,
+   "read": {
+    "current": "6.00s",
+    "total": "10.00s",
+    "sliderValue": 6,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0051,
+    "strongRatio": 0.0013
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.40s",
+    "total": "10.00s",
+    "sliderValue": 1.4,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0063,
+    "strongRatio": 0.0016
+   }
+  },
+  "params": [
+   {
+    "label": "入射光强 I₀",
+    "unit": "",
+    "min": "0",
+    "max": "1",
+    "step": "0.05",
+    "value": "1",
+    "desc": "入射光强相对值",
+    "disabled": false
+   },
+   {
+    "label": "偏振片数量 n",
+    "unit": "",
+    "min": "1",
+    "max": "5",
+    "step": "1",
+    "value": "2",
+    "desc": "偏振片数目 (1=检偏, ≥2=多级系统)",
+    "disabled": false
+   },
+   {
+    "label": "第 1 片角度",
+    "unit": "°",
+    "min": "0",
+    "max": "360",
+    "step": "1",
+    "value": "0",
+    "desc": "第一片偏振片透振方向 (相对入射偏振)",
+    "disabled": false
+   },
+   {
+    "label": "第 2 片角度",
+    "unit": "°",
+    "min": "0",
+    "max": "360",
+    "step": "1",
+    "value": "45",
+    "desc": "第二片偏振片透振方向 (≥2 片时有效)",
+    "disabled": false
+   },
+   {
+    "label": "第 3 片角度",
+    "unit": "°",
+    "min": "0",
+    "max": "360",
+    "step": "1",
+    "value": "90",
+    "desc": "第三片偏振片透振方向 (≥3 片时有效)",
+    "disabled": false
+   },
+   {
+    "label": "入射偏振方向",
+    "unit": "°",
+    "min": "0",
+    "max": "360",
+    "step": "1",
+    "value": "0",
+    "desc": "入射光偏振方向 (仅参考)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "5",
+    "step": "0.1",
+    "value": "1",
+    "desc": "静态场景 (仅显示光强曲线)",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "入射光强 I₀",
+   "from": "1",
+   "to": "0.3",
+   "diff": {
+    "changedRatio": 0.0044,
+    "strongRatio": 0.001
+   },
+   "totalBefore": "10.00s",
+   "totalAfter": "10.00s"
+  },
+  "paramExtremes": {
+   "min": 0,
+   "max": 1,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 246.2,
+    "stdLum": 34,
+    "uniqueColors": 426,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.93,
+    "nonBgRatio": 0.0691,
+    "inkRatio": 0.0555,
+    "saturatedRatio": 0.0121,
+    "darkRatio": 0,
+    "whiteRatio": 0.929,
+    "edgeRatio": 0.0214,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 246.2,
+    "stdLum": 34,
+    "uniqueColors": 447,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.928,
+    "nonBgRatio": 0.0706,
+    "inkRatio": 0.0567,
+    "saturatedRatio": 0.0132,
+    "darkRatio": 0,
+    "whiteRatio": 0.928,
+    "edgeRatio": 0.022,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/polarization-malus/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 252.3,
+    "stdLum": 12.7,
+    "uniqueColors": 254,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.967,
+    "nonBgRatio": 0.0322,
+    "inkRatio": 0.0162,
+    "saturatedRatio": 0.0102,
+    "darkRatio": 0,
+    "whiteRatio": 0.967,
+    "edgeRatio": 0.0143,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/polarization-malus/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 250.7,
+    "stdLum": 16,
+    "uniqueColors": 222,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.93,
+    "nonBgRatio": 0.066,
+    "inkRatio": 0.0301,
+    "saturatedRatio": 0.0187,
+    "darkRatio": 0,
+    "whiteRatio": 0.93,
+    "edgeRatio": 0.0292,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/polarization-malus/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.2,
+    "stdLum": 14.3,
+    "uniqueColors": 180,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.0228,
+    "inkRatio": 0.0115,
+    "saturatedRatio": 0.0053,
+    "darkRatio": 0,
+    "whiteRatio": 0.146,
+    "edgeRatio": 0.0117,
+    "bbox": {
+     "x": 18,
+     "y": 14,
+     "width": 229,
+     "height": 350,
+     "areaRatio": 0.14
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/polarization-malus/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 242.4,
+    "stdLum": 28.6,
+    "uniqueColors": 189,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.777,
+    "nonBgRatio": 0.2212,
+    "inkRatio": 0.0576,
+    "saturatedRatio": 0.0241,
+    "darkRatio": 0,
+    "whiteRatio": 0.778,
+    "edgeRatio": 0.0471,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "偏振光 (马吕斯定律)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "偏振光 (马吕斯定律)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "10.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 7
+ },
+ "dataDrawer": {
+  "svgCount": 3,
+  "pathCount": 3,
+  "polylineCount": 3,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "透射光强 I/I0 / 偏振片角度 (度) (°)",
+   "透射光强 (极径) / 角度 (度) (°)",
+   "透射光强 / 第 2 片角度 (度) (°)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 322,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线透射光强 I/I0 / 偏振片角度 (度) (°)0 – 1 0 °360 °透射光强 (极径) / 角度 (度) (°)0 – 1 0 °360 °透射光强 / 第 2 片角度 (度) (°)0 – 1 0 °360 °实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型polarization计算耗时1.40 ms极值统计I01.000Ifinal0.500transmission0.500nPolarizers2.000maxIntensity1.000minIntensity0.500✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/polarization-malus/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 97.1,
+   "stdLum": 97.9,
+   "uniqueColors": 980,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.227,
+   "nonBgRatio": 0.7714,
+   "inkRatio": 0.7453,
+   "saturatedRatio": 0.0748,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.228,
+   "edgeRatio": 0.1122,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 342,
+  "text": "按需讲解公式推导关闭公式说明偏振: I0=1, n=2片, 角度=[0, 45]deg; I_final=0.5000, T=50.00%推导过程1马吕斯定律I = I_0 * cos^2(theta)线偏振光通过偏振片后强度按 cos^2 衰减2多偏振片系统I_i = I_{i-1} * cos^2(theta_i - theta_{i-1})n=2 片, 最终 I=0.50003透射率T = I_final / I_0T = 0.5000 / 1 = 50.00%核心公式马吕斯定律I = I_0*cos^2(theta)I0 = 1 I = 0.5000000000000001 多片系统I_n = I_0 * prod(cos^2(delta_theta_i))n = 2",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "polarization-malus",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.8,
+   "stdLum": 43.1,
+   "uniqueColors": 1099,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.418,
+   "nonBgRatio": 0.493,
+   "inkRatio": 0.0934,
+   "saturatedRatio": 0.0458,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0705,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

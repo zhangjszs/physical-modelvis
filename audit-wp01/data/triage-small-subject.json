@@ -1,0 +1,2462 @@
+[
+ {
+  "sceneId": "newton-tube",
+  "name": "牛顿管 (真空 vs 空气)",
+  "mode": "2d",
+  "satRatio": 0.001,
+  "satBBoxArea": 0.002,
+  "satBBoxW": 0.07,
+  "bgShare": 0.812,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "liquid-mixing",
+  "name": "液体混合 (扩散)",
+  "mode": "3d",
+  "satRatio": 0.0026,
+  "satBBoxArea": 0.003,
+  "satBBoxW": 0.103,
+  "bgShare": 0.89,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "micrometer-tool",
+  "name": "螺旋测微器读数",
+  "mode": "2d",
+  "satRatio": 0.0029,
+  "satBBoxArea": 0.004,
+  "satBBoxW": 0.077,
+  "bgShare": 0.94,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "adiabatic-compression",
+  "name": "绝热压缩 (气体点火)",
+  "mode": "2d",
+  "satRatio": 0.0006,
+  "satBBoxArea": 0.004,
+  "satBBoxW": 0.053,
+  "bgShare": 0.849,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "work-energy",
+  "name": "动能定理 W = ΔEk",
+  "mode": "2d",
+  "satRatio": 0.0026,
+  "satBBoxArea": 0.006,
+  "satBBoxW": 0.094,
+  "bgShare": 0.96,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "eddy-current",
+  "name": "涡流现象 (阻尼摆动)",
+  "mode": "2d",
+  "satRatio": 0.0015,
+  "satBBoxArea": 0.006,
+  "satBBoxW": 0.039,
+  "bgShare": 0.952,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "vernier-caliper-tool",
+  "name": "游标卡尺读数",
+  "mode": "3d",
+  "satRatio": 0.0036,
+  "satBBoxArea": 0.006,
+  "satBBoxW": 0.103,
+  "bgShare": 0.957,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "electroscope",
+  "name": "验电器 (箔片张角 vs 电量)",
+  "mode": "2d",
+  "satRatio": 0.0016,
+  "satBBoxArea": 0.008,
+  "satBBoxW": 0.217,
+  "bgShare": 0.955,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "momentum",
+  "name": "动量定理与反冲",
+  "mode": "2d",
+  "satRatio": 0.0054,
+  "satBBoxArea": 0.011,
+  "satBBoxW": 0.159,
+  "bgShare": 0.513,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "multimeter-tool",
+  "name": "多用电表 (选档读数)",
+  "mode": "2d",
+  "satRatio": 0.001,
+  "satBBoxArea": 0.012,
+  "satBBoxW": 0.025,
+  "bgShare": 0.955,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "ticker-timer",
+  "name": "打点计时器测瞬时速度",
+  "mode": "2d",
+  "satRatio": 0.0039,
+  "satBBoxArea": 0.013,
+  "satBBoxW": 0.163,
+  "bgShare": 0.663,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "newton-first-law",
+  "name": "牛顿第一定律 (惯性)",
+  "mode": "2d",
+  "satRatio": 0.0095,
+  "satBBoxArea": 0.014,
+  "satBBoxW": 0.227,
+  "bgShare": 0.665,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "parallel-plate-capacitor",
+  "name": "平行板电容器因素 (C=εr·S/4πkd)",
+  "mode": "2d",
+  "satRatio": 0.0133,
+  "satBBoxArea": 0.017,
+  "satBBoxW": 0.097,
+  "bgShare": 0.951,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "vernier-caliper-tool",
+  "name": "游标卡尺读数",
+  "mode": "2d",
+  "satRatio": 0.0077,
+  "satBBoxArea": 0.017,
+  "satBBoxW": 0.12,
+  "bgShare": 0.947,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "black-body",
+  "name": "黑体辐射",
+  "mode": "3d",
+  "satRatio": 0.0066,
+  "satBBoxArea": 0.02,
+  "satBBoxW": 0.198,
+  "bgShare": 0.88,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "photoresistor",
+  "name": "光敏电阻 (R-L特性)",
+  "mode": "3d",
+  "satRatio": 0.0014,
+  "satBBoxArea": 0.024,
+  "satBBoxW": 0.275,
+  "bgShare": 0.953,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "newton-second-law",
+  "name": "牛顿第二定律 F=ma",
+  "mode": "2d",
+  "satRatio": 0.0076,
+  "satBBoxArea": 0.029,
+  "satBBoxW": 0.329,
+  "bgShare": 0.663,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "reed-switch",
+  "name": "干簧管 (磁控开关)",
+  "mode": "3d",
+  "satRatio": 0.0052,
+  "satBBoxArea": 0.029,
+  "satBBoxW": 0.332,
+  "bgShare": 0.955,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "geiger-counter",
+  "name": "盖革计数器",
+  "mode": "3d",
+  "satRatio": 0.0011,
+  "satBBoxArea": 0.03,
+  "satBBoxW": 0.197,
+  "bgShare": 0.961,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "micrometer-tool",
+  "name": "螺旋测微器读数",
+  "mode": "3d",
+  "satRatio": 0.0011,
+  "satBBoxArea": 0.031,
+  "satBBoxW": 0.216,
+  "bgShare": 0.962,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "melting-curve",
+  "name": "熔化/凝固曲线 (T-t)",
+  "mode": "3d",
+  "satRatio": 0.0185,
+  "satBBoxArea": 0.032,
+  "satBBoxW": 0.132,
+  "bgShare": 0.92,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "thermistor",
+  "name": "热敏电阻 (R-T特性)",
+  "mode": "3d",
+  "satRatio": 0.0056,
+  "satBBoxArea": 0.033,
+  "satBBoxW": 0.207,
+  "bgShare": 0.957,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "orbital",
+  "name": "万有引力与航天 (卫星轨道)",
+  "mode": "2d",
+  "satRatio": 0.0129,
+  "satBBoxArea": 0.035,
+  "satBBoxW": 0.242,
+  "bgShare": 0.648,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "wetting",
+  "name": "润湿/不润湿 (接触角)",
+  "mode": "2d",
+  "satRatio": 0.0163,
+  "satBBoxArea": 0.035,
+  "satBBoxW": 0.272,
+  "bgShare": 0.936,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "hooke-law",
+  "name": "胡克定律 F=kx",
+  "mode": "2d",
+  "satRatio": 0.0045,
+  "satBBoxArea": 0.038,
+  "satBBoxW": 0.245,
+  "bgShare": 0.655,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "em-induction",
+  "name": "电磁感应 (法拉第定律)",
+  "mode": "3d",
+  "satRatio": 0.0052,
+  "satBBoxArea": 0.04,
+  "satBBoxW": 0.181,
+  "bgShare": 0.963,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "electrostatic-induction",
+  "name": "静电感应 (近/远端感应电荷)",
+  "mode": "2d",
+  "satRatio": 0.0031,
+  "satBBoxArea": 0.04,
+  "satBBoxW": 0.258,
+  "bgShare": 0.927,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "diffusion",
+  "name": "扩散现象 (浓度梯度)",
+  "mode": "3d",
+  "satRatio": 0.0009,
+  "satBBoxArea": 0.04,
+  "satBBoxW": 0.207,
+  "bgShare": 0.877,
+  "hudAreaRatio": 0.071
+ },
+ {
+  "sceneId": "em-spectrum",
+  "name": "电磁波谱 (频段分布)",
+  "mode": "3d",
+  "satRatio": 0.0209,
+  "satBBoxArea": 0.041,
+  "satBBoxW": 0.587,
+  "bgShare": 0.923,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "capillary",
+  "name": "毛细现象 (液面升降)",
+  "mode": "3d",
+  "satRatio": 0.0005,
+  "satBBoxArea": 0.041,
+  "satBBoxW": 0.237,
+  "bgShare": 0.89,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "newton-tube",
+  "name": "牛顿管 (真空 vs 空气)",
+  "mode": "3d",
+  "satRatio": 0.0019,
+  "satBBoxArea": 0.042,
+  "satBBoxW": 0.107,
+  "bgShare": 0.951,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "coulomb-force-explore",
+  "name": "探究电荷间作用力 (库仑定律)",
+  "mode": "3d",
+  "satRatio": 0.0078,
+  "satBBoxArea": 0.044,
+  "satBBoxW": 0.29,
+  "bgShare": 0.964,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "em-damping",
+  "name": "电磁阻尼/驱动",
+  "mode": "3d",
+  "satRatio": 0.0077,
+  "satBBoxArea": 0.048,
+  "satBBoxW": 0.163,
+  "bgShare": 0.958,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "joule-electrical",
+  "name": "探究做功与内能关系 (电功)",
+  "mode": "3d",
+  "satRatio": 0.0036,
+  "satBBoxArea": 0.048,
+  "satBBoxW": 0.234,
+  "bgShare": 0.855,
+  "hudAreaRatio": 0.071
+ },
+ {
+  "sceneId": "joule-electrical",
+  "name": "探究做功与内能关系 (电功)",
+  "mode": "2d",
+  "satRatio": 0.0247,
+  "satBBoxArea": 0.049,
+  "satBBoxW": 0.406,
+  "bgShare": 0.938,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "strain-gauge",
+  "name": "电阻应变片 (惠斯通电桥)",
+  "mode": "3d",
+  "satRatio": 0.0031,
+  "satBBoxArea": 0.05,
+  "satBBoxW": 0.279,
+  "bgShare": 0.919,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "load-voltage",
+  "name": "路端电压与负载 (U=E−Ir)",
+  "mode": "2d",
+  "satRatio": 0.0001,
+  "satBBoxArea": 0.054,
+  "satBBoxW": 0.494,
+  "bgShare": 0.953,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "eddy-current",
+  "name": "涡流现象 (阻尼摆动)",
+  "mode": "3d",
+  "satRatio": 0.0091,
+  "satBBoxArea": 0.056,
+  "satBBoxW": 0.175,
+  "bgShare": 0.933,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "bohr",
+  "name": "玻尔氢原子模型 (能级与光谱)",
+  "mode": "3d",
+  "satRatio": 0.0053,
+  "satBBoxArea": 0.057,
+  "satBBoxW": 0.227,
+  "bgShare": 0.97,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "bohr-orbit",
+  "name": "玻尔氢原子模型 (轨道能级)",
+  "mode": "3d",
+  "satRatio": 0.0053,
+  "satBBoxArea": 0.057,
+  "satBBoxW": 0.227,
+  "bgShare": 0.97,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "reaction-time",
+  "name": "测反应时间",
+  "mode": "2d",
+  "satRatio": 0.0019,
+  "satBBoxArea": 0.061,
+  "satBBoxW": 0.197,
+  "bgShare": 0.665,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "em-spectrum",
+  "name": "电磁波谱 (频段分布)",
+  "mode": "2d",
+  "satRatio": 0.0477,
+  "satBBoxArea": 0.061,
+  "satBBoxW": 0.801,
+  "bgShare": 0.902,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "self-inductance",
+  "name": "自感现象 (断电自感)",
+  "mode": "3d",
+  "satRatio": 0.0174,
+  "satBBoxArea": 0.062,
+  "satBBoxW": 0.543,
+  "bgShare": 0.95,
+  "hudAreaRatio": 0.073
+ },
+ {
+  "sceneId": "multimeter-tool",
+  "name": "多用电表 (选档读数)",
+  "mode": "3d",
+  "satRatio": 0.0425,
+  "satBBoxArea": 0.062,
+  "satBBoxW": 0.246,
+  "bgShare": 0.914,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "wetting",
+  "name": "润湿/不润湿 (接触角)",
+  "mode": "3d",
+  "satRatio": 0.0439,
+  "satBBoxArea": 0.062,
+  "satBBoxW": 0.425,
+  "bgShare": 0.849,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "micro-deformation",
+  "name": "光杠杆放大微小形变",
+  "mode": "2d",
+  "satRatio": 0.0036,
+  "satBBoxArea": 0.063,
+  "satBBoxW": 0.784,
+  "bgShare": 0.941,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "centrifugal",
+  "name": "离心现象",
+  "mode": "3d",
+  "satRatio": 0.0035,
+  "satBBoxArea": 0.065,
+  "satBBoxW": 0.274,
+  "bgShare": 0.846,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "vertical-circle",
+  "name": "竖直圆周最高点条件",
+  "mode": "2d",
+  "satRatio": 0.0048,
+  "satBBoxArea": 0.066,
+  "satBBoxW": 0.103,
+  "bgShare": 0.512,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "projectile-collision",
+  "name": "平抛碰撞 (验证动量守恒)",
+  "mode": "2d",
+  "satRatio": 0.0023,
+  "satBBoxArea": 0.067,
+  "satBBoxW": 0.226,
+  "bgShare": 0.513,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "centrifugal",
+  "name": "离心现象",
+  "mode": "2d",
+  "satRatio": 0.0037,
+  "satBBoxArea": 0.068,
+  "satBBoxW": 0.248,
+  "bgShare": 0.489,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "reaction-time",
+  "name": "测反应时间",
+  "mode": "3d",
+  "satRatio": 0.0129,
+  "satBBoxArea": 0.072,
+  "satBBoxW": 0.139,
+  "bgShare": 0.962,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "surface-tension",
+  "name": "表面张力 (膜收缩)",
+  "mode": "3d",
+  "satRatio": 0.0132,
+  "satBBoxArea": 0.072,
+  "satBBoxW": 0.238,
+  "bgShare": 0.926,
+  "hudAreaRatio": 0.071
+ },
+ {
+  "sceneId": "adiabatic-compression",
+  "name": "绝热压缩 (气体点火)",
+  "mode": "3d",
+  "satRatio": 0.0025,
+  "satBBoxArea": 0.075,
+  "satBBoxW": 0.173,
+  "bgShare": 0.853,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "oil-film",
+  "name": "油膜法测分子直径",
+  "mode": "2d",
+  "satRatio": 0.06,
+  "satBBoxArea": 0.078,
+  "satBBoxW": 0.377,
+  "bgShare": 0.904,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "electron-diffraction",
+  "name": "电子衍射",
+  "mode": "3d",
+  "satRatio": 0.0023,
+  "satBBoxArea": 0.079,
+  "satBBoxW": 0.452,
+  "bgShare": 0.908,
+  "hudAreaRatio": 0.071
+ },
+ {
+  "sceneId": "overweight",
+  "name": "超重与失重 (电梯台秤)",
+  "mode": "2d",
+  "satRatio": 0.008,
+  "satBBoxArea": 0.08,
+  "satBBoxW": 0.232,
+  "bgShare": 0.607,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "polarization-malus",
+  "name": "偏振光 (马吕斯定律)",
+  "mode": "2d",
+  "satRatio": 0.0086,
+  "satBBoxArea": 0.08,
+  "satBBoxW": 0.551,
+  "bgShare": 0.945,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "joule-mechanical",
+  "name": "探究做功与内能关系 (机械功)",
+  "mode": "2d",
+  "satRatio": 0.0265,
+  "satBBoxArea": 0.08,
+  "satBBoxW": 0.424,
+  "bgShare": 0.927,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "radioactive",
+  "name": "放射性衰变 (云室径迹)",
+  "mode": "3d",
+  "satRatio": 0.0012,
+  "satBBoxArea": 0.082,
+  "satBBoxW": 0.443,
+  "bgShare": 0.964,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "em-wave-hertz",
+  "name": "赫兹电磁波实验 (LC振荡+驻波)",
+  "mode": "2d",
+  "satRatio": 0.0095,
+  "satBBoxArea": 0.083,
+  "satBBoxW": 0.715,
+  "bgShare": 0.926,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "faraday-cup",
+  "name": "法拉第圆筒 (内表面电荷=0)",
+  "mode": "3d",
+  "satRatio": 0.0017,
+  "satBBoxArea": 0.084,
+  "satBBoxW": 0.182,
+  "bgShare": 0.906,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "cavendish",
+  "name": "卡文迪什扭秤测 G",
+  "mode": "2d",
+  "satRatio": 0.0098,
+  "satBBoxArea": 0.086,
+  "satBBoxW": 0.69,
+  "bgShare": 0.503,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "doppler-effect",
+  "name": "多普勒效应 (声源运动)",
+  "mode": "3d",
+  "satRatio": 0.0058,
+  "satBBoxArea": 0.086,
+  "satBBoxW": 0.618,
+  "bgShare": 0.961,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "mutual-inductance",
+  "name": "互感现象 (双线圈)",
+  "mode": "3d",
+  "satRatio": 0.0202,
+  "satBBoxArea": 0.086,
+  "satBBoxW": 0.364,
+  "bgShare": 0.95,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "efield-lines",
+  "name": "电场线分布",
+  "mode": "3d",
+  "satRatio": 0.0025,
+  "satBBoxArea": 0.087,
+  "satBBoxW": 0.279,
+  "bgShare": 0.967,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "decay-statistics",
+  "name": "衰变统计规律",
+  "mode": "3d",
+  "satRatio": 0.0202,
+  "satBBoxArea": 0.087,
+  "satBBoxW": 0.279,
+  "bgShare": 0.947,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "transmission-belt",
+  "name": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+  "mode": "3d",
+  "satRatio": 0.039,
+  "satBBoxArea": 0.088,
+  "satBBoxW": 0.405,
+  "bgShare": 0.874,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "liquid-mixing",
+  "name": "液体混合 (扩散)",
+  "mode": "2d",
+  "satRatio": 0.0229,
+  "satBBoxArea": 0.09,
+  "satBBoxW": 0.261,
+  "bgShare": 0.861,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "cosmic-ray",
+  "name": "宇宙射线",
+  "mode": "3d",
+  "satRatio": 0.0008,
+  "satBBoxArea": 0.09,
+  "satBBoxW": 0.242,
+  "bgShare": 0.749,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "inertia",
+  "name": "惯性实验 (棋子/鸡蛋/小车)",
+  "mode": "2d",
+  "satRatio": 0.0111,
+  "satBBoxArea": 0.092,
+  "satBBoxW": 0.447,
+  "bgShare": 0.665,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "transmission-belt",
+  "name": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+  "mode": "2d",
+  "satRatio": 0.0203,
+  "satBBoxArea": 0.093,
+  "satBBoxW": 0.512,
+  "bgShare": 0.5,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "sound-waveform",
+  "name": "声音波形 (纯音+复合)",
+  "mode": "3d",
+  "satRatio": 0.0104,
+  "satBBoxArea": 0.095,
+  "satBBoxW": 0.403,
+  "bgShare": 0.867,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "newton-second-law",
+  "name": "牛顿第二定律 F=ma",
+  "mode": "3d",
+  "satRatio": 0.025,
+  "satBBoxArea": 0.096,
+  "satBBoxW": 0.82,
+  "bgShare": 0.949,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "center-of-gravity",
+  "name": "悬挂法确定重心",
+  "mode": "2d",
+  "satRatio": 0.0078,
+  "satBBoxArea": 0.096,
+  "satBBoxW": 0.364,
+  "bgShare": 0.499,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "electrostatic-induction",
+  "name": "静电感应 (近/远端感应电荷)",
+  "mode": "3d",
+  "satRatio": 0.0041,
+  "satBBoxArea": 0.096,
+  "satBBoxW": 0.442,
+  "bgShare": 0.881,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "collision",
+  "name": "碰撞",
+  "mode": "2d",
+  "satRatio": 0.0082,
+  "satBBoxArea": 0.097,
+  "satBBoxW": 0.533,
+  "bgShare": 0.659,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "electroscope",
+  "name": "验电器 (箔片张角 vs 电量)",
+  "mode": "3d",
+  "satRatio": 0.0052,
+  "satBBoxArea": 0.101,
+  "satBBoxW": 0.453,
+  "bgShare": 0.881,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "faraday-cup",
+  "name": "法拉第圆筒 (内表面电荷=0)",
+  "mode": "2d",
+  "satRatio": 0.0026,
+  "satBBoxArea": 0.102,
+  "satBBoxW": 0.258,
+  "bgShare": 0.934,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "curve-velocity-direction",
+  "name": "曲线运动速度方向",
+  "mode": "3d",
+  "satRatio": 0.0097,
+  "satBBoxArea": 0.104,
+  "satBBoxW": 0.287,
+  "bgShare": 0.885,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "total-internal-reflection",
+  "name": "全反射与光导",
+  "mode": "3d",
+  "satRatio": 0.0034,
+  "satBBoxArea": 0.104,
+  "satBBoxW": 0.486,
+  "bgShare": 0.683,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "inertia",
+  "name": "惯性实验 (棋子/鸡蛋/小车)",
+  "mode": "3d",
+  "satRatio": 0.0125,
+  "satBBoxArea": 0.105,
+  "satBBoxW": 0.472,
+  "bgShare": 0.904,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "energy-transformation",
+  "name": "能量转化 (能量守恒)",
+  "mode": "2d",
+  "satRatio": 0.0266,
+  "satBBoxArea": 0.105,
+  "satBBoxW": 0.546,
+  "bgShare": 0.927,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "heat-direction",
+  "name": "热力学方向性 (热二定律)",
+  "mode": "2d",
+  "satRatio": 0.0489,
+  "satBBoxArea": 0.105,
+  "satBBoxW": 0.593,
+  "bgShare": 0.907,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "ac-current",
+  "name": "交变电流与变压器 (选必二§3)",
+  "mode": "3d",
+  "satRatio": 0.0233,
+  "satBBoxArea": 0.111,
+  "satBBoxW": 0.49,
+  "bgShare": 0.932,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "center-of-gravity",
+  "name": "悬挂法确定重心",
+  "mode": "3d",
+  "satRatio": 0.024,
+  "satBBoxArea": 0.113,
+  "satBBoxW": 0.361,
+  "bgShare": 0.93,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "circular-motion",
+  "name": "匀速圆周运动 (向心力)",
+  "mode": "3d",
+  "satRatio": 0.0102,
+  "satBBoxArea": 0.118,
+  "satBBoxW": 0.337,
+  "bgShare": 0.938,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "sound-interference",
+  "name": "声波干涉 (双喇叭)",
+  "mode": "3d",
+  "satRatio": 0.0026,
+  "satBBoxArea": 0.119,
+  "satBBoxW": 0.444,
+  "bgShare": 0.957,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "capacitor-charge",
+  "name": "电容充放电 (RC 暂态电路)",
+  "mode": "3d",
+  "satRatio": 0.039,
+  "satBBoxArea": 0.121,
+  "satBBoxW": 0.39,
+  "bgShare": 0.863,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "parallel-plate-capacitor",
+  "name": "平行板电容器因素 (C=εr·S/4πkd)",
+  "mode": "3d",
+  "satRatio": 0.0379,
+  "satBBoxArea": 0.121,
+  "satBBoxW": 0.389,
+  "bgShare": 0.863,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "momentum",
+  "name": "动量定理与反冲",
+  "mode": "3d",
+  "satRatio": 0.0037,
+  "satBBoxArea": 0.125,
+  "satBBoxW": 0.734,
+  "bgShare": 0.942,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "diffraction-grating",
+  "name": "光栅衍射 (光栅方程)",
+  "mode": "3d",
+  "satRatio": 0.0039,
+  "satBBoxArea": 0.126,
+  "satBBoxW": 0.469,
+  "bgShare": 0.914,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "spring",
+  "name": "弹簧振子",
+  "mode": "2d",
+  "satRatio": 0.0096,
+  "satBBoxArea": 0.127,
+  "satBBoxW": 0.523,
+  "bgShare": 0.526,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "cavendish",
+  "name": "卡文迪什扭秤测 G",
+  "mode": "3d",
+  "satRatio": 0.0035,
+  "satBBoxArea": 0.128,
+  "satBBoxW": 0.4,
+  "bgShare": 0.899,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "ticker-timer",
+  "name": "打点计时器测瞬时速度",
+  "mode": "3d",
+  "satRatio": 0.0458,
+  "satBBoxArea": 0.13,
+  "satBBoxW": 0.598,
+  "bgShare": 0.923,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "single-slit",
+  "name": "单缝衍射 (光强分布)",
+  "mode": "2d",
+  "satRatio": 0.0081,
+  "satBBoxArea": 0.13,
+  "satBBoxW": 0.153,
+  "bgShare": 0.941,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "hall-effect",
+  "name": "霍尔元件 (VH-IS)",
+  "mode": "2d",
+  "satRatio": 0.0303,
+  "satBBoxArea": 0.132,
+  "satBBoxW": 0.527,
+  "bgShare": 0.894,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "interference",
+  "name": "双缝干涉 (杨氏实验)",
+  "mode": "3d",
+  "satRatio": 0.0042,
+  "satBBoxArea": 0.134,
+  "satBBoxW": 0.473,
+  "bgShare": 0.919,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "double-pendulum-sync",
+  "name": "双单摆步调比较",
+  "mode": "2d",
+  "satRatio": 0.0048,
+  "satBBoxArea": 0.136,
+  "satBBoxW": 0.382,
+  "bgShare": 0.503,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "load-voltage",
+  "name": "路端电压与负载 (U=E−Ir)",
+  "mode": "3d",
+  "satRatio": 0.0071,
+  "satBBoxArea": 0.137,
+  "satBBoxW": 0.359,
+  "bgShare": 0.883,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "single-slit",
+  "name": "单缝衍射 (光强分布)",
+  "mode": "3d",
+  "satRatio": 0.0085,
+  "satBBoxArea": 0.137,
+  "satBBoxW": 0.473,
+  "bgShare": 0.914,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "orbital",
+  "name": "万有引力与航天 (卫星轨道)",
+  "mode": "3d",
+  "satRatio": 0.0151,
+  "satBBoxArea": 0.139,
+  "satBBoxW": 0.345,
+  "bgShare": 0.953,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "em-wave-communication",
+  "name": "电磁波发射接收",
+  "mode": "3d",
+  "satRatio": 0.0081,
+  "satBBoxArea": 0.139,
+  "satBBoxW": 0.536,
+  "bgShare": 0.881,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "moon-earth-test",
+  "name": "月地检验 (牛顿)",
+  "mode": "3d",
+  "satRatio": 0.0235,
+  "satBBoxArea": 0.14,
+  "satBBoxW": 0.447,
+  "bgShare": 0.934,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "brownian-motion",
+  "name": "布朗运动 (微粒抖动)",
+  "mode": "3d",
+  "satRatio": 0.0144,
+  "satBBoxArea": 0.141,
+  "satBBoxW": 0.347,
+  "bgShare": 0.848,
+  "hudAreaRatio": 0.071
+ },
+ {
+  "sceneId": "light-control-switch",
+  "name": "光控开关 (光敏+继电器)",
+  "mode": "3d",
+  "satRatio": 0.0072,
+  "satBBoxArea": 0.144,
+  "satBBoxW": 0.368,
+  "bgShare": 0.884,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "current-magnetic",
+  "name": "电流的磁场",
+  "mode": "3d",
+  "satRatio": 0.0193,
+  "satBBoxArea": 0.145,
+  "satBBoxW": 0.402,
+  "bgShare": 0.77,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "bohr-orbit",
+  "name": "玻尔氢原子模型 (轨道能级)",
+  "mode": "2d",
+  "satRatio": 0.0016,
+  "satBBoxArea": 0.145,
+  "satBBoxW": 0.396,
+  "bgShare": 0.901,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "work-energy",
+  "name": "动能定理 W = ΔEk",
+  "mode": "3d",
+  "satRatio": 0.0079,
+  "satBBoxArea": 0.148,
+  "satBBoxW": 0.647,
+  "bgShare": 0.917,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "overweight",
+  "name": "超重与失重 (电梯台秤)",
+  "mode": "3d",
+  "satRatio": 0.0092,
+  "satBBoxArea": 0.15,
+  "satBBoxW": 0.252,
+  "bgShare": 0.759,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "lc-oscillator",
+  "name": "LC 电磁振荡",
+  "mode": "3d",
+  "satRatio": 0.0124,
+  "satBBoxArea": 0.151,
+  "satBBoxW": 0.63,
+  "bgShare": 0.866,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "circuit",
+  "name": "直流电路分析 (串并联)",
+  "mode": "2d",
+  "satRatio": 0.0009,
+  "satBBoxArea": 0.157,
+  "satBBoxW": 0.356,
+  "bgShare": 0.94,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "heat-direction",
+  "name": "热力学方向性 (热二定律)",
+  "mode": "3d",
+  "satRatio": 0.1153,
+  "satBBoxArea": 0.157,
+  "satBBoxW": 0.452,
+  "bgShare": 0.796,
+  "hudAreaRatio": 0.071
+ },
+ {
+  "sceneId": "curve-velocity-direction",
+  "name": "曲线运动速度方向",
+  "mode": "2d",
+  "satRatio": 0.0035,
+  "satBBoxArea": 0.158,
+  "satBBoxW": 0.368,
+  "bgShare": 0.518,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "collision",
+  "name": "碰撞",
+  "mode": "3d",
+  "satRatio": 0.0075,
+  "satBBoxArea": 0.161,
+  "satBBoxW": 0.752,
+  "bgShare": 0.928,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "double-pendulum-sync",
+  "name": "双单摆步调比较",
+  "mode": "3d",
+  "satRatio": 0.0096,
+  "satBBoxArea": 0.161,
+  "satBBoxW": 0.527,
+  "bgShare": 0.919,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "spring",
+  "name": "弹簧振子",
+  "mode": "3d",
+  "satRatio": 0.0168,
+  "satBBoxArea": 0.167,
+  "satBBoxW": 0.685,
+  "bgShare": 0.877,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "forced-vibration-freq",
+  "name": "受迫振动 (频率响应)",
+  "mode": "3d",
+  "satRatio": 0.0113,
+  "satBBoxArea": 0.167,
+  "satBBoxW": 0.417,
+  "bgShare": 0.884,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "resonance-curve",
+  "name": "共振曲线 (幅-频)",
+  "mode": "3d",
+  "satRatio": 0.006,
+  "satBBoxArea": 0.167,
+  "satBBoxW": 0.417,
+  "bgShare": 0.887,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "magnetic-field",
+  "name": "匀强磁场",
+  "mode": "2d",
+  "satRatio": 0.0148,
+  "satBBoxArea": 0.167,
+  "satBBoxW": 0.373,
+  "bgShare": 0.581,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "galileo-incline",
+  "name": "伽利略斜面理想实验",
+  "mode": "2d",
+  "satRatio": 0.0116,
+  "satBBoxArea": 0.169,
+  "satBBoxW": 0.847,
+  "bgShare": 0.624,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "sound-waveform",
+  "name": "声音波形 (纯音+复合)",
+  "mode": "2d",
+  "satRatio": 0.011,
+  "satBBoxArea": 0.169,
+  "satBBoxW": 0.999,
+  "bgShare": 0.954,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "hologram",
+  "name": "全息照相 (干涉记录)",
+  "mode": "3d",
+  "satRatio": 0.0363,
+  "satBBoxArea": 0.171,
+  "satBBoxW": 0.518,
+  "bgShare": 0.714,
+  "hudAreaRatio": 0.071
+ },
+ {
+  "sceneId": "newton-third-law",
+  "name": "牛顿第三定律",
+  "mode": "3d",
+  "satRatio": 0.0209,
+  "satBBoxArea": 0.172,
+  "satBBoxW": 0.536,
+  "bgShare": 0.933,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "molecular-force",
+  "name": "分子力曲线 (F-r)",
+  "mode": "3d",
+  "satRatio": 0.0196,
+  "satBBoxArea": 0.172,
+  "satBBoxW": 0.412,
+  "bgShare": 0.901,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "em-wave-hertz",
+  "name": "赫兹电磁波实验 (LC振荡+驻波)",
+  "mode": "3d",
+  "satRatio": 0.0097,
+  "satBBoxArea": 0.174,
+  "satBBoxW": 0.674,
+  "bgShare": 0.878,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "air-track",
+  "name": "气垫导轨测速度",
+  "mode": "3d",
+  "satRatio": 0.0094,
+  "satBBoxArea": 0.175,
+  "satBBoxW": 0.99,
+  "bgShare": 0.902,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "energy-conservation",
+  "name": "机械能守恒定律 (动能↔势能)",
+  "mode": "3d",
+  "satRatio": 0.0178,
+  "satBBoxArea": 0.175,
+  "satBBoxW": 0.348,
+  "bgShare": 0.916,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "thin-film",
+  "name": "薄膜干涉 (等厚)",
+  "mode": "3d",
+  "satRatio": 0.0463,
+  "satBBoxArea": 0.175,
+  "satBBoxW": 0.461,
+  "bgShare": 0.87,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "polarization-malus",
+  "name": "偏振光 (马吕斯定律)",
+  "mode": "3d",
+  "satRatio": 0.0072,
+  "satBBoxArea": 0.177,
+  "satBBoxW": 0.534,
+  "bgShare": 0.96,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "current-balance",
+  "name": "电流天平 (安培力测量)",
+  "mode": "2d",
+  "satRatio": 0.007,
+  "satBBoxArea": 0.184,
+  "satBBoxW": 0.47,
+  "bgShare": 0.488,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "neutron-discovery",
+  "name": "中子发现 (查德威克实验)",
+  "mode": "3d",
+  "satRatio": 0.0272,
+  "satBBoxArea": 0.187,
+  "satBBoxW": 0.754,
+  "bgShare": 0.902,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "circuit",
+  "name": "直流电路分析 (串并联)",
+  "mode": "3d",
+  "satRatio": 0.0072,
+  "satBBoxArea": 0.19,
+  "satBBoxW": 0.499,
+  "bgShare": 0.879,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "security-alarm",
+  "name": "门窗防盗报警 (磁控)",
+  "mode": "3d",
+  "satRatio": 0.0443,
+  "satBBoxArea": 0.191,
+  "satBBoxW": 0.403,
+  "bgShare": 0.837,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "liquid-crystal",
+  "name": "液晶 (光学各向异性)",
+  "mode": "3d",
+  "satRatio": 0.0334,
+  "satBBoxArea": 0.191,
+  "satBBoxW": 0.511,
+  "bgShare": 0.749,
+  "hudAreaRatio": 0.073
+ },
+ {
+  "sceneId": "moon-earth-test",
+  "name": "月地检验 (牛顿)",
+  "mode": "2d",
+  "satRatio": 0.0548,
+  "satBBoxArea": 0.195,
+  "satBBoxW": 0.524,
+  "bgShare": 0.466,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "bulb-vi",
+  "name": "小灯泡伏安特性",
+  "mode": "3d",
+  "satRatio": 0.0081,
+  "satBBoxArea": 0.195,
+  "satBBoxW": 0.51,
+  "bgShare": 0.88,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "force-composition",
+  "name": "力的合成 (平行四边形定则)",
+  "mode": "2d",
+  "satRatio": 0.0095,
+  "satBBoxArea": 0.198,
+  "satBBoxW": 0.531,
+  "bgShare": 0.523,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "neutron-discovery",
+  "name": "中子发现 (查德威克实验)",
+  "mode": "2d",
+  "satRatio": 0.0062,
+  "satBBoxArea": 0.2,
+  "satBBoxW": 0.54,
+  "bgShare": 0.936,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "electrostatic-shielding",
+  "name": "静电屏蔽 (接地 vs 不接地)",
+  "mode": "3d",
+  "satRatio": 0.0287,
+  "satBBoxArea": 0.201,
+  "satBBoxW": 0.434,
+  "bgShare": 0.858,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "perpetuum-mobile",
+  "name": "永动机不可能 (热二律)",
+  "mode": "2d",
+  "satRatio": 0.0076,
+  "satBBoxArea": 0.202,
+  "satBBoxW": 0.64,
+  "bgShare": 0.936,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "sliding-friction",
+  "name": "滑动摩擦力 f=μN",
+  "mode": "3d",
+  "satRatio": 0.0102,
+  "satBBoxArea": 0.203,
+  "satBBoxW": 0.662,
+  "bgShare": 0.914,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "newton-first-law",
+  "name": "牛顿第一定律 (惯性)",
+  "mode": "3d",
+  "satRatio": 0.0151,
+  "satBBoxArea": 0.205,
+  "satBBoxW": 0.644,
+  "bgShare": 0.897,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "vertical-circle",
+  "name": "竖直圆周最高点条件",
+  "mode": "3d",
+  "satRatio": 0.0094,
+  "satBBoxArea": 0.214,
+  "satBBoxW": 0.342,
+  "bgShare": 0.925,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "projectile-collision",
+  "name": "平抛碰撞 (验证动量守恒)",
+  "mode": "3d",
+  "satRatio": 0.006,
+  "satBBoxArea": 0.226,
+  "satBBoxW": 0.609,
+  "bgShare": 0.948,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "micro-deformation",
+  "name": "光杠杆放大微小形变",
+  "mode": "3d",
+  "satRatio": 0.005,
+  "satBBoxArea": 0.226,
+  "satBBoxW": 0.697,
+  "bgShare": 0.835,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "free-fall",
+  "name": "自由落体",
+  "mode": "3d",
+  "satRatio": 0.0247,
+  "satBBoxArea": 0.227,
+  "satBBoxW": 0.275,
+  "bgShare": 0.911,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "capacitor-charge",
+  "name": "电容充放电 (RC 暂态电路)",
+  "mode": "2d",
+  "satRatio": 0.0038,
+  "satBBoxArea": 0.227,
+  "satBBoxW": 0.686,
+  "bgShare": 0.949,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "simple-pendulum",
+  "name": "单摆 (简谐运动)",
+  "mode": "3d",
+  "satRatio": 0.0066,
+  "satBBoxArea": 0.232,
+  "satBBoxW": 0.533,
+  "bgShare": 0.779,
+  "hudAreaRatio": 0.073
+ },
+ {
+  "sceneId": "fission-chain",
+  "name": "核裂变链式反应",
+  "mode": "3d",
+  "satRatio": 0.0495,
+  "satBBoxArea": 0.233,
+  "satBBoxW": 0.543,
+  "bgShare": 0.905,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "em-combined",
+  "name": "电磁复合场",
+  "mode": "3d",
+  "satRatio": 0.0178,
+  "satBBoxArea": 0.234,
+  "satBBoxW": 0.604,
+  "bgShare": 0.805,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "refraction",
+  "name": "光的折射定律 (Snell)",
+  "mode": "3d",
+  "satRatio": 0.0039,
+  "satBBoxArea": 0.236,
+  "satBBoxW": 0.486,
+  "bgShare": 0.686,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "uniform-accelerated",
+  "name": "竖直运动（自由落体/上抛）",
+  "mode": "3d",
+  "satRatio": 0.0094,
+  "satBBoxArea": 0.238,
+  "satBBoxW": 0.287,
+  "bgShare": 0.955,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "curve-condition",
+  "name": "曲线运动条件",
+  "mode": "2d",
+  "satRatio": 0.0036,
+  "satBBoxArea": 0.239,
+  "satBBoxW": 0.463,
+  "bgShare": 0.515,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "photoelectric",
+  "name": "光电效应 (爱因斯坦方程)",
+  "mode": "3d",
+  "satRatio": 0.0237,
+  "satBBoxArea": 0.244,
+  "satBBoxW": 0.714,
+  "bgShare": 0.827,
+  "hudAreaRatio": 0.085
+ },
+ {
+  "sceneId": "mechanical-wave",
+  "name": "机械波 (横波/纵波/干涉)",
+  "mode": "3d",
+  "satRatio": 0.0101,
+  "satBBoxArea": 0.245,
+  "satBBoxW": 0.749,
+  "bgShare": 0.911,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "simple-pendulum",
+  "name": "单摆 (简谐运动)",
+  "mode": "2d",
+  "satRatio": 0.0196,
+  "satBBoxArea": 0.246,
+  "satBBoxW": 0.438,
+  "bgShare": 0.464,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "energy-transformation",
+  "name": "能量转化 (能量守恒)",
+  "mode": "3d",
+  "satRatio": 0.0918,
+  "satBBoxArea": 0.25,
+  "satBBoxW": 0.594,
+  "bgShare": 0.734,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "magnetic-force",
+  "name": "安培力与洛伦兹力",
+  "mode": "3d",
+  "satRatio": 0.0402,
+  "satBBoxArea": 0.251,
+  "satBBoxW": 0.612,
+  "bgShare": 0.859,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "current-balance",
+  "name": "电流天平 (安培力测量)",
+  "mode": "3d",
+  "satRatio": 0.0379,
+  "satBBoxArea": 0.251,
+  "satBBoxW": 0.612,
+  "bgShare": 0.861,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "ampere-force",
+  "name": "安培力因素 (F=BIL·sinθ)",
+  "mode": "3d",
+  "satRatio": 0.0379,
+  "satBBoxArea": 0.251,
+  "satBBoxW": 0.612,
+  "bgShare": 0.861,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "mechanical-wave",
+  "name": "机械波 (横波/纵波/干涉)",
+  "mode": "2d",
+  "satRatio": 0.0185,
+  "satBBoxArea": 0.254,
+  "satBBoxW": 0.857,
+  "bgShare": 0.635,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "motion-composition",
+  "name": "运动的合成与分解",
+  "mode": "2d",
+  "satRatio": 0.0033,
+  "satBBoxArea": 0.255,
+  "satBBoxW": 0.431,
+  "bgShare": 0.515,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "electric-field",
+  "name": "匀强电场",
+  "mode": "3d",
+  "satRatio": 0.0114,
+  "satBBoxArea": 0.257,
+  "satBBoxW": 0.556,
+  "bgShare": 0.832,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "galileo-incline",
+  "name": "伽利略斜面理想实验",
+  "mode": "3d",
+  "satRatio": 0.0216,
+  "satBBoxArea": 0.262,
+  "satBBoxW": 0.762,
+  "bgShare": 0.952,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "oil-film",
+  "name": "油膜法测分子直径",
+  "mode": "3d",
+  "satRatio": 0.127,
+  "satBBoxArea": 0.262,
+  "satBBoxW": 0.475,
+  "bgShare": 0.84,
+  "hudAreaRatio": 0.071
+ },
+ {
+  "sceneId": "heat-transfer",
+  "name": "热传递 (三种模式对比)",
+  "mode": "3d",
+  "satRatio": 0.1061,
+  "satBBoxArea": 0.269,
+  "satBBoxW": 0.714,
+  "bgShare": 0.735,
+  "hudAreaRatio": 0.071
+ },
+ {
+  "sceneId": "newton-third-law",
+  "name": "牛顿第三定律",
+  "mode": "2d",
+  "satRatio": 0.0144,
+  "satBBoxArea": 0.277,
+  "satBBoxW": 0.513,
+  "bgShare": 0.524,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "hooke-law",
+  "name": "胡克定律 F=kx",
+  "mode": "3d",
+  "satRatio": 0.0034,
+  "satBBoxArea": 0.285,
+  "satBBoxW": 0.415,
+  "bgShare": 0.917,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "resistance-law",
+  "name": "电阻定律 (R=ρ·L/S)",
+  "mode": "3d",
+  "satRatio": 0.0832,
+  "satBBoxArea": 0.287,
+  "satBBoxW": 0.723,
+  "bgShare": 0.814,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "alpha-scattering",
+  "name": "α 粒子散射实验",
+  "mode": "2d",
+  "satRatio": 0.0092,
+  "satBBoxArea": 0.287,
+  "satBBoxW": 0.656,
+  "bgShare": 0.915,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "energy-conservation",
+  "name": "机械能守恒定律 (动能↔势能)",
+  "mode": "2d",
+  "satRatio": 0.0626,
+  "satBBoxArea": 0.289,
+  "satBBoxW": 0.519,
+  "bgShare": 0.437,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "ampere-force",
+  "name": "安培力因素 (F=BIL·sinθ)",
+  "mode": "2d",
+  "satRatio": 0.0356,
+  "satBBoxArea": 0.296,
+  "satBBoxW": 0.617,
+  "bgShare": 0.88,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "radioactive",
+  "name": "放射性衰变 (云室径迹)",
+  "mode": "2d",
+  "satRatio": 0.0046,
+  "satBBoxArea": 0.3,
+  "satBBoxW": 0.418,
+  "bgShare": 0.597,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "sliding-friction",
+  "name": "滑动摩擦力 f=μN",
+  "mode": "2d",
+  "satRatio": 0.0061,
+  "satBBoxArea": 0.302,
+  "satBBoxW": 0.56,
+  "bgShare": 0.53,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "ac-current",
+  "name": "交变电流与变压器 (选必二§3)",
+  "mode": "2d",
+  "satRatio": 0.0121,
+  "satBBoxArea": 0.303,
+  "satBBoxW": 0.767,
+  "bgShare": 0.928,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "joule-mechanical",
+  "name": "探究做功与内能关系 (机械功)",
+  "mode": "3d",
+  "satRatio": 0.0674,
+  "satBBoxArea": 0.303,
+  "satBBoxW": 0.681,
+  "bgShare": 0.856,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "magnetic-field",
+  "name": "匀强磁场",
+  "mode": "3d",
+  "satRatio": 0.0211,
+  "satBBoxArea": 0.308,
+  "satBBoxW": 0.449,
+  "bgShare": 0.761,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "water-diffraction",
+  "name": "水波衍射 (遇障碍物)",
+  "mode": "3d",
+  "satRatio": 0.2196,
+  "satBBoxArea": 0.316,
+  "satBBoxW": 0.766,
+  "bgShare": 0.701,
+  "hudAreaRatio": 0.073
+ },
+ {
+  "sceneId": "hall-effect",
+  "name": "霍尔元件 (VH-IS)",
+  "mode": "3d",
+  "satRatio": 0.1208,
+  "satBBoxArea": 0.317,
+  "satBBoxW": 0.568,
+  "bgShare": 0.662,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "alpha-scattering",
+  "name": "α 粒子散射实验",
+  "mode": "3d",
+  "satRatio": 0.006,
+  "satBBoxArea": 0.323,
+  "satBBoxW": 0.687,
+  "bgShare": 0.958,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "projectile",
+  "name": "抛体运动 (平抛+斜抛)",
+  "mode": "3d",
+  "satRatio": 0.0176,
+  "satBBoxArea": 0.326,
+  "satBBoxW": 0.748,
+  "bgShare": 0.846,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "inclined-plane",
+  "name": "斜面运动",
+  "mode": "3d",
+  "satRatio": 0.0097,
+  "satBBoxArea": 0.338,
+  "satBBoxW": 0.546,
+  "bgShare": 0.849,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "inclined-plane",
+  "name": "斜面运动",
+  "mode": "2d",
+  "satRatio": 0.0066,
+  "satBBoxArea": 0.339,
+  "satBBoxW": 0.68,
+  "bgShare": 0.489,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "em-induction",
+  "name": "电磁感应 (法拉第定律)",
+  "mode": "2d",
+  "satRatio": 0.0468,
+  "satBBoxArea": 0.341,
+  "satBBoxW": 0.671,
+  "bgShare": 0.85,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "thin-film",
+  "name": "薄膜干涉 (等厚)",
+  "mode": "2d",
+  "satRatio": 0.1797,
+  "satBBoxArea": 0.349,
+  "satBBoxW": 0.907,
+  "bgShare": 0.71,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "coulomb-force-explore",
+  "name": "探究电荷间作用力 (库仑定律)",
+  "mode": "2d",
+  "satRatio": 0.0113,
+  "satBBoxArea": 0.35,
+  "satBBoxW": 0.743,
+  "bgShare": 0.925,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "motion-composition",
+  "name": "运动的合成与分解",
+  "mode": "3d",
+  "satRatio": 0.0045,
+  "satBBoxArea": 0.353,
+  "satBBoxW": 0.676,
+  "bgShare": 0.955,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "perpetuum-mobile",
+  "name": "永动机不可能 (热二律)",
+  "mode": "3d",
+  "satRatio": 0.1085,
+  "satBBoxArea": 0.354,
+  "satBBoxW": 0.603,
+  "bgShare": 0.722,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "reed-switch",
+  "name": "干簧管 (磁控开关)",
+  "mode": "2d",
+  "satRatio": 0.0354,
+  "satBBoxArea": 0.356,
+  "satBBoxW": 0.756,
+  "bgShare": 0.882,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "diffraction-grating",
+  "name": "光栅衍射 (光栅方程)",
+  "mode": "2d",
+  "satRatio": 0.0097,
+  "satBBoxArea": 0.363,
+  "satBBoxW": 0.744,
+  "bgShare": 0.915,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "ball-xt",
+  "name": "小球 x-t 图像 (简谐运动)",
+  "mode": "3d",
+  "satRatio": 0.0137,
+  "satBBoxArea": 0.369,
+  "satBBoxW": 0.592,
+  "bgShare": 0.91,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "molecular-force",
+  "name": "分子力曲线 (F-r)",
+  "mode": "2d",
+  "satRatio": 0.0098,
+  "satBBoxArea": 0.385,
+  "satBBoxW": 0.761,
+  "bgShare": 0.926,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "em-combined",
+  "name": "电磁复合场",
+  "mode": "2d",
+  "satRatio": 0.0178,
+  "satBBoxArea": 0.388,
+  "satBBoxW": 0.864,
+  "bgShare": 0.561,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "radiation-deflection",
+  "name": "放射线磁场偏转",
+  "mode": "2d",
+  "satRatio": 0.0061,
+  "satBBoxArea": 0.393,
+  "satBBoxW": 0.501,
+  "bgShare": 0.574,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "ball-xt",
+  "name": "小球 x-t 图像 (简谐运动)",
+  "mode": "2d",
+  "satRatio": 0.0239,
+  "satBBoxArea": 0.394,
+  "satBBoxW": 0.704,
+  "bgShare": 0.863,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "magnetic-force",
+  "name": "安培力与洛伦兹力",
+  "mode": "2d",
+  "satRatio": 0.0493,
+  "satBBoxArea": 0.401,
+  "satBBoxW": 0.773,
+  "bgShare": 0.796,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "em-wave-communication",
+  "name": "电磁波发射接收",
+  "mode": "2d",
+  "satRatio": 0.0393,
+  "satBBoxArea": 0.404,
+  "satBBoxW": 0.804,
+  "bgShare": 0.816,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "electric-field",
+  "name": "匀强电场",
+  "mode": "2d",
+  "satRatio": 0.0168,
+  "satBBoxArea": 0.413,
+  "satBBoxW": 0.908,
+  "bgShare": 0.589,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "resistance-law",
+  "name": "电阻定律 (R=ρ·L/S)",
+  "mode": "2d",
+  "satRatio": 0.0204,
+  "satBBoxArea": 0.436,
+  "satBBoxW": 0.842,
+  "bgShare": 0.82,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "curve-condition",
+  "name": "曲线运动条件",
+  "mode": "3d",
+  "satRatio": 0.1412,
+  "satBBoxArea": 0.437,
+  "satBBoxW": 0.78,
+  "bgShare": 0.799,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "capillary",
+  "name": "毛细现象 (液面升降)",
+  "mode": "2d",
+  "satRatio": 0.075,
+  "satBBoxArea": 0.437,
+  "satBBoxW": 0.738,
+  "bgShare": 0.446,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "current-magnetic",
+  "name": "电流的磁场",
+  "mode": "2d",
+  "satRatio": 0.0374,
+  "satBBoxArea": 0.438,
+  "satBBoxW": 0.605,
+  "bgShare": 0.83,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "total-internal-reflection",
+  "name": "全反射与光导",
+  "mode": "2d",
+  "satRatio": 0.0123,
+  "satBBoxArea": 0.441,
+  "satBBoxW": 0.953,
+  "bgShare": 0.459,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "interference",
+  "name": "双缝干涉 (杨氏实验)",
+  "mode": "2d",
+  "satRatio": 0.0135,
+  "satBBoxArea": 0.451,
+  "satBBoxW": 0.545,
+  "bgShare": 0.883,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "electrostatic-shielding",
+  "name": "静电屏蔽 (接地 vs 不接地)",
+  "mode": "2d",
+  "satRatio": 0.0205,
+  "satBBoxArea": 0.463,
+  "satBBoxW": 0.981,
+  "bgShare": 0.871,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "security-alarm",
+  "name": "门窗防盗报警 (磁控)",
+  "mode": "2d",
+  "satRatio": 0.0666,
+  "satBBoxArea": 0.47,
+  "satBBoxW": 0.848,
+  "bgShare": 0.645,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "decay-statistics",
+  "name": "衰变统计规律",
+  "mode": "2d",
+  "satRatio": 0.0651,
+  "satBBoxArea": 0.473,
+  "satBBoxW": 0.784,
+  "bgShare": 0.835,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "bohr",
+  "name": "玻尔氢原子模型 (能级与光谱)",
+  "mode": "2d",
+  "satRatio": 0.0059,
+  "satBBoxArea": 0.478,
+  "satBBoxW": 0.769,
+  "bgShare": 0.918,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "electron-diffraction",
+  "name": "电子衍射",
+  "mode": "2d",
+  "satRatio": 0.0237,
+  "satBBoxArea": 0.478,
+  "satBBoxW": 0.848,
+  "bgShare": 0.853,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "strain-gauge",
+  "name": "电阻应变片 (惠斯通电桥)",
+  "mode": "2d",
+  "satRatio": 0.0611,
+  "satBBoxArea": 0.479,
+  "satBBoxW": 0.716,
+  "bgShare": 0.768,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "gas-law",
+  "name": "理想气体状态方程",
+  "mode": "3d",
+  "satRatio": 0.0333,
+  "satBBoxArea": 0.479,
+  "satBBoxW": 0.647,
+  "bgShare": 0.812,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "photoresistor",
+  "name": "光敏电阻 (R-L特性)",
+  "mode": "2d",
+  "satRatio": 0.0156,
+  "satBBoxArea": 0.487,
+  "satBBoxW": 0.89,
+  "bgShare": 0.743,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "geiger-counter",
+  "name": "盖革计数器",
+  "mode": "2d",
+  "satRatio": 0.0175,
+  "satBBoxArea": 0.513,
+  "satBBoxW": 0.86,
+  "bgShare": 0.773,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "force-composition",
+  "name": "力的合成 (平行四边形定则)",
+  "mode": "3d",
+  "satRatio": 0.0987,
+  "satBBoxArea": 0.515,
+  "satBBoxW": 0.754,
+  "bgShare": 0.537,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "gas-law",
+  "name": "理想气体状态方程",
+  "mode": "2d",
+  "satRatio": 0.078,
+  "satBBoxArea": 0.524,
+  "satBBoxW": 0.889,
+  "bgShare": 0.78,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "radiation-deflection",
+  "name": "放射线磁场偏转",
+  "mode": "3d",
+  "satRatio": 0.1541,
+  "satBBoxArea": 0.552,
+  "satBBoxW": 0.717,
+  "bgShare": 0.754,
+  "hudAreaRatio": 0.067
+ },
+ {
+  "sceneId": "projectile",
+  "name": "抛体运动 (平抛+斜抛)",
+  "mode": "2d",
+  "satRatio": 0.4283,
+  "satBBoxArea": 0.555,
+  "satBBoxW": 0.995,
+  "bgShare": 0.285,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "thermistor",
+  "name": "热敏电阻 (R-T特性)",
+  "mode": "2d",
+  "satRatio": 0.0123,
+  "satBBoxArea": 0.58,
+  "satBBoxW": 0.845,
+  "bgShare": 0.829,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "uniform-accelerated",
+  "name": "竖直运动（自由落体/上抛）",
+  "mode": "2d",
+  "satRatio": 0.3014,
+  "satBBoxArea": 0.597,
+  "satBBoxW": 0.995,
+  "bgShare": 0.373,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "mutual-inductance",
+  "name": "互感现象 (双线圈)",
+  "mode": "2d",
+  "satRatio": 0.0211,
+  "satBBoxArea": 0.603,
+  "satBBoxW": 0.855,
+  "bgShare": 0.544,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "liquid-crystal",
+  "name": "液晶 (光学各向异性)",
+  "mode": "2d",
+  "satRatio": 0.0153,
+  "satBBoxArea": 0.604,
+  "satBBoxW": 0.93,
+  "bgShare": 0.455,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "photoelectric",
+  "name": "光电效应 (爱因斯坦方程)",
+  "mode": "2d",
+  "satRatio": 0.0159,
+  "satBBoxArea": 0.62,
+  "satBBoxW": 0.914,
+  "bgShare": 0.756,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "light-control-switch",
+  "name": "光控开关 (光敏+继电器)",
+  "mode": "2d",
+  "satRatio": 0.0141,
+  "satBBoxArea": 0.659,
+  "satBBoxW": 0.853,
+  "bgShare": 0.577,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "heat-transfer",
+  "name": "热传递 (三种模式对比)",
+  "mode": "2d",
+  "satRatio": 0.025,
+  "satBBoxArea": 0.662,
+  "satBBoxW": 0.925,
+  "bgShare": 0.432,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "black-body",
+  "name": "黑体辐射",
+  "mode": "2d",
+  "satRatio": 0.1668,
+  "satBBoxArea": 0.671,
+  "satBBoxW": 0.879,
+  "bgShare": 0.647,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "lc-oscillator",
+  "name": "LC 电磁振荡",
+  "mode": "2d",
+  "satRatio": 0.0701,
+  "satBBoxArea": 0.674,
+  "satBBoxW": 0.905,
+  "bgShare": 0.467,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "cosmic-ray",
+  "name": "宇宙射线",
+  "mode": "2d",
+  "satRatio": 0.0184,
+  "satBBoxArea": 0.679,
+  "satBBoxW": 0.861,
+  "bgShare": 0.606,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "melting-curve",
+  "name": "熔化/凝固曲线 (T-t)",
+  "mode": "2d",
+  "satRatio": 0.1251,
+  "satBBoxArea": 0.684,
+  "satBBoxW": 0.896,
+  "bgShare": 0.597,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "self-inductance",
+  "name": "自感现象 (断电自感)",
+  "mode": "2d",
+  "satRatio": 0.0129,
+  "satBBoxArea": 0.685,
+  "satBBoxW": 0.888,
+  "bgShare": 0.502,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "brownian-motion",
+  "name": "布朗运动 (微粒抖动)",
+  "mode": "2d",
+  "satRatio": 0.027,
+  "satBBoxArea": 0.688,
+  "satBBoxW": 0.935,
+  "bgShare": 0.565,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "em-damping",
+  "name": "电磁阻尼/驱动",
+  "mode": "2d",
+  "satRatio": 0.0076,
+  "satBBoxArea": 0.7,
+  "satBBoxW": 0.906,
+  "bgShare": 0.736,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "hologram",
+  "name": "全息照相 (干涉记录)",
+  "mode": "2d",
+  "satRatio": 0.0124,
+  "satBBoxArea": 0.705,
+  "satBBoxW": 0.942,
+  "bgShare": 0.904,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "bulb-vi",
+  "name": "小灯泡伏安特性",
+  "mode": "2d",
+  "satRatio": 0.0088,
+  "satBBoxArea": 0.706,
+  "satBBoxW": 0.879,
+  "bgShare": 0.922,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "surface-tension",
+  "name": "表面张力 (膜收缩)",
+  "mode": "2d",
+  "satRatio": 0.1806,
+  "satBBoxArea": 0.719,
+  "satBBoxW": 0.931,
+  "bgShare": 0.39,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "forced-vibration-freq",
+  "name": "受迫振动 (频率响应)",
+  "mode": "2d",
+  "satRatio": 0.0157,
+  "satBBoxArea": 0.728,
+  "satBBoxW": 0.921,
+  "bgShare": 0.511,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "diffusion",
+  "name": "扩散现象 (浓度梯度)",
+  "mode": "2d",
+  "satRatio": 0.2233,
+  "satBBoxArea": 0.75,
+  "satBBoxW": 0.932,
+  "bgShare": 0.437,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "resonance-curve",
+  "name": "共振曲线 (幅-频)",
+  "mode": "2d",
+  "satRatio": 0.015,
+  "satBBoxArea": 0.755,
+  "satBBoxW": 0.947,
+  "bgShare": 0.516,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "fission-chain",
+  "name": "核裂变链式反应",
+  "mode": "2d",
+  "satRatio": 0.0313,
+  "satBBoxArea": 0.779,
+  "satBBoxW": 0.839,
+  "bgShare": 0.892,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "sound-interference",
+  "name": "声波干涉 (双喇叭)",
+  "mode": "2d",
+  "satRatio": 0.5448,
+  "satBBoxArea": 0.791,
+  "satBBoxW": 0.995,
+  "bgShare": 0.337,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "air-track",
+  "name": "气垫导轨测速度",
+  "mode": "2d",
+  "satRatio": 0.0145,
+  "satBBoxArea": 0.792,
+  "satBBoxW": 0.902,
+  "bgShare": 0.394,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "refraction",
+  "name": "光的折射定律 (Snell)",
+  "mode": "2d",
+  "satRatio": 0.02,
+  "satBBoxArea": 0.847,
+  "satBBoxW": 0.993,
+  "bgShare": 0.348,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "doppler-effect",
+  "name": "多普勒效应 (声源运动)",
+  "mode": "2d",
+  "satRatio": 0.0164,
+  "satBBoxArea": 0.862,
+  "satBBoxW": 0.909,
+  "bgShare": 0.913,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "circular-motion",
+  "name": "匀速圆周运动 (向心力)",
+  "mode": "2d",
+  "satRatio": 0.3336,
+  "satBBoxArea": 0.886,
+  "satBBoxW": 0.995,
+  "bgShare": 0.283,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "free-fall",
+  "name": "自由落体",
+  "mode": "2d",
+  "satRatio": 0.4498,
+  "satBBoxArea": 0.889,
+  "satBBoxW": 0.995,
+  "bgShare": 0.305,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "efield-lines",
+  "name": "电场线分布",
+  "mode": "2d",
+  "satRatio": 0.02,
+  "satBBoxArea": 0.936,
+  "satBBoxW": 0.995,
+  "bgShare": 0.83,
+  "hudAreaRatio": 0
+ },
+ {
+  "sceneId": "water-diffraction",
+  "name": "水波衍射 (遇障碍物)",
+  "mode": "2d",
+  "satRatio": 0.9394,
+  "satBBoxArea": 0.947,
+  "satBBoxW": 1,
+  "bgShare": 0.377,
+  "hudAreaRatio": 0
+ }
+]

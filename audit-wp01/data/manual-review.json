@@ -1,0 +1,730 @@
+{
+ "reviewed": [
+  "projectile",
+  "uniform-accelerated",
+  "free-fall",
+  "collision",
+  "spring",
+  "inclined-plane",
+  "circular-motion",
+  "orbital",
+  "air-track",
+  "energy-conservation",
+  "momentum",
+  "mechanical-wave",
+  "simple-pendulum",
+  "hooke-law",
+  "sliding-friction",
+  "force-composition",
+  "newton-second-law",
+  "newton-first-law",
+  "newton-third-law",
+  "ticker-timer",
+  "reaction-time",
+  "galileo-incline",
+  "center-of-gravity",
+  "inertia",
+  "overweight",
+  "curve-velocity-direction",
+  "curve-condition",
+  "motion-composition",
+  "transmission-belt",
+  "vertical-circle",
+  "centrifugal",
+  "cavendish",
+  "moon-earth-test",
+  "double-pendulum-sync",
+  "forced-vibration-freq",
+  "resonance-curve",
+  "sound-waveform",
+  "doppler-effect",
+  "water-diffraction",
+  "sound-interference",
+  "projectile-collision",
+  "newton-tube",
+  "work-energy",
+  "ball-xt",
+  "electric-field",
+  "magnetic-field",
+  "em-combined",
+  "circuit",
+  "magnetic-force",
+  "em-induction",
+  "ac-current",
+  "lc-oscillator",
+  "current-balance",
+  "eddy-current",
+  "em-damping",
+  "mutual-inductance",
+  "self-inductance",
+  "em-wave-communication",
+  "em-spectrum",
+  "hall-effect",
+  "reed-switch",
+  "photoresistor",
+  "thermistor",
+  "strain-gauge",
+  "security-alarm",
+  "light-control-switch",
+  "capacitor-charge",
+  "parallel-plate-capacitor",
+  "load-voltage",
+  "resistance-law",
+  "coulomb-force-explore",
+  "electroscope",
+  "electrostatic-induction",
+  "electrostatic-shielding",
+  "faraday-cup",
+  "ampere-force",
+  "em-wave-hertz",
+  "multimeter-tool",
+  "vernier-caliper-tool",
+  "micrometer-tool",
+  "current-magnetic",
+  "efield-lines",
+  "bulb-vi",
+  "refraction",
+  "interference",
+  "thin-film",
+  "single-slit",
+  "diffraction-grating",
+  "polarization-malus",
+  "hologram",
+  "total-internal-reflection",
+  "gas-law",
+  "diffusion",
+  "brownian-motion",
+  "oil-film",
+  "liquid-mixing",
+  "molecular-force",
+  "melting-curve",
+  "surface-tension",
+  "capillary",
+  "wetting",
+  "liquid-crystal",
+  "joule-mechanical",
+  "joule-electrical",
+  "adiabatic-compression",
+  "heat-transfer",
+  "energy-transformation",
+  "perpetuum-mobile",
+  "heat-direction",
+  "photoelectric",
+  "bohr",
+  "radioactive",
+  "micro-deformation",
+  "alpha-scattering",
+  "black-body",
+  "electron-diffraction",
+  "radiation-deflection",
+  "decay-statistics",
+  "cosmic-ray",
+  "neutron-discovery",
+  "fission-chain",
+  "bohr-orbit",
+  "geiger-counter"
+ ],
+ "findings": [
+  {
+   "sceneId": "uniform-accelerated",
+   "category": "文字重叠/被器材遮挡",
+   "severity": "major",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「竖直运动（自由落体/上抛）」，保持默认 3D 器材模式与默认参数，观察 h₀ 标注与水平指示线",
+   "expected": "释放高度标注与指示线互不遮挡，标尺数值可读",
+   "actual": "左侧「h₀=20.0 m」被水平黑线穿过；右侧「释放高度 h₀ = 20.0 m」与「H = 40.4 m」字号约 8-10px、浅灰低对比，1440×900 下不可读；器材仅占舞台中间约 8% 宽度，其余为空白",
+   "screenshot": "shots/uniform-accelerated/3d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/uniform-accelerated-label.png",
+    "fontPxApprox": 9
+   }
+  },
+  {
+   "sceneId": "spring",
+   "category": "文字被器材遮挡",
+   "severity": "major",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「弹簧振子」，默认 3D 器材模式，观察舞台顶部参数注释；再切浅色主题重复",
+   "expected": "注释完整可读",
+   "actual": "「A=0.500m, T=1.99s (k=10N/m, m=1kg) | 简谐振动」左半段被左侧黑色墙面挡住，「A=0.500m」与「T=」不可读；浅色主题下该行蓝字压在白底上，对比度进一步下降",
+   "screenshot": "shots/spring/3d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/spring-label.png"
+   }
+  },
+  {
+   "sceneId": "circular-motion",
+   "category": "模型过小/画面空白过大",
+   "severity": "major",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「匀速圆周运动 (向心力)」，默认 3D 器材模式，默认参数 r=1.00 m",
+   "expected": "器材与关键标注（圆心、F_n、ω）在默认视口下清晰可读，主体占据合理画面比例",
+   "actual": "器材（支架+圆环+小球）仅占舞台宽度约 30%、高度约 35%，四周大面积空白；「F=1.80N」「圆心 O」等标注约 8px 不可读；顶部三行公式文字却有 24-30px，层级失衡",
+   "screenshot": "shots/circular-motion/3d_1440x900.jpg",
+   "evidence": {}
+  },
+  {
+   "sceneId": "orbital",
+   "category": "标注过小/主体过细",
+   "severity": "major",
+   "mode": "3d",
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「万有引力与航天 (卫星轨道)」，默认参数 h=400 km",
+   "expected": "轨道、卫星与状态标注在 1440×900 下可辨识",
+   "actual": "顶部状态条「h = 400 km | v = 7.67 km/s | e = 0.00 | 圆轨道」约 10px 浅灰字；轨道线为 1px 细线、卫星为 6px 圆点，在 826×690 舞台中辨识度低",
+   "screenshot": "shots/orbital/3d_1440x900.jpg",
+   "evidence": {}
+  },
+  {
+   "sceneId": "air-track",
+   "category": "文字重叠",
+   "severity": "major",
+   "mode": "2d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「气垫导轨测速度」，切 2D 板书，默认 t=0，观察滑块上方速度/动量标注",
+   "expected": "速度与动量标注分离、可读",
+   "actual": "「v=0.50 m/s」与下方动量标注（P≈0.10 kg·m/s）重叠，并与绿色速度箭头交叠，放大后仍无法辨认",
+   "screenshot": "shots/air-track/2d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/air-track-label.png"
+   }
+  },
+  {
+   "sceneId": "force-composition",
+   "category": "参数与画面不一致/公式数值错误",
+   "severity": "major",
+   "mode": "2d",
+   "viewports": [
+    "1440x900",
+    "1366x768",
+    "1920x1080"
+   ],
+   "reproduction": "打开「力的合成 (平行四边形定则)」，切 2D 板书，保持默认 f₁=3 N、f₂=4 N、θ=90°、t=0，读取左上 HUD、右侧公式框与底部信息条",
+   "expected": "θ=90° 时按余弦定理 F=√(F₁²+F₂²)=5.000 N、φ=53.13°；文字标注角度与所画分力夹角一致",
+   "actual": "t=0 时画布按引擎扫掠角 0° 画出共线分力，但 HUD/信息条仍标「θ=90°」，并显示「F=7.000 N」「φ=0.00°」；公式框把「√(3²+4²+2×3×4×cos90°)」与「= 7.000 N」并列，数学上应为 5.000 N。同帧 3D 器材正确显示「θ=0°, F≈7.00N」，2D 与 3D 读数互相矛盾",
+   "screenshot": "shots/force-composition/2d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/force-composition-formula.png",
+    "hudCrop": "evidence/force-composition-hud.png",
+    "code": "visualization/src/rendering/chapter3Scenes.ts:512-661（HUD 用 params.angleDeg，绘制与公式用引擎 sweepAngle 与 Fmag）"
+   }
+  },
+  {
+   "sceneId": "force-composition",
+   "category": "板书横向溢出/内容被裁",
+   "severity": "minor",
+   "mode": "2d",
+   "viewports": [
+    "1440x900",
+    "1366x768"
+   ],
+   "reproduction": "1440×900 打开「力的合成 (平行四边形定则)」2D 板书，观察右侧公式框",
+   "expected": "桌面视口下板书完整可见",
+   "actual": "板书按固定 1000×400 渲染，舞台仅 826px 宽，公式框右半（「θ=90°: F=√(F₁²+F₂…」等）默认被裁在滚动区之外，需横向滚动才能看到；提示语固定为「窄屏可左右滑动查看完整板书」，在 1440 桌面语义不符",
+   "screenshot": "shots/force-composition/2d_1440x900.jpg",
+   "evidence": {
+    "layout": "visualization/src/utils/wideBoardLayout.ts:10",
+    "scrollContainer": ".wide-board-scroll scrollWidth=1000 clientWidth=826"
+   }
+  },
+  {
+   "sceneId": "sound-waveform",
+   "category": "板书核心内容缺失/波形退化为直线",
+   "severity": "major",
+   "mode": "2d",
+   "viewports": [
+    "1440x900",
+    "1366x768",
+    "1920x1080"
+   ],
+   "reproduction": "打开「声音波形 (纯音+复合)」，切 2D 板书，默认 f=440 Hz、A=0.8、纯音，t=0 与播放中观察波形",
+   "expected": "画布上呈现正弦/复合波曲线，幅度与振幅参数对应，可读出波长标注",
+   "actual": "画布只有声源三角、一条水平基线与「λ」虚线标记，波形曲线始终是一条 1px 直线：逐列扫描 826×413 画布，蓝色曲线像素 y 恒为 206（振幅 0）；引擎波形数据本身正常（501 点，y∈[-0.8,0.8]）",
+   "screenshot": "shots/sound-waveform/2d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/sound-waveform-2d.png",
+    "pixelScan": {
+     "bluePixels": 19,
+     "yRange": [
+      206,
+      206
+     ]
+    },
+    "code": "visualization/src/rendering/waveOptScenes.ts:56-146（k=2π/max(λ,1)、vPx=ω/k 使 440Hz 时每像素恰为 1 个波长）"
+   }
+  },
+  {
+   "sceneId": "cavendish",
+   "category": "参数滑块与数值不一致/无法调节",
+   "severity": "major",
+   "mode": "3d",
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「卡文迪什扭秤测 G」→ 右侧「参数调试」，观察「悬丝扭转常数 k」滑块位置与数值框，并尝试拖动",
+   "expected": "滑块位置与数值框一致（默认 0.0001），可平滑调节",
+   "actual": "滑块把手停在最左端（min=1e-10），数值框显示 0.0001；拖动滑块位置不变（读回仍为 1e-10）。原因：该参数 step=0，range 输入退化为整数步进并把 1e-4 夹到 min",
+   "screenshot": "shots/cavendish/param_panel.jpg",
+   "evidence": {
+    "crop": "evidence/cavendish-panel.png",
+    "dom": {
+     "min": "1e-10",
+     "max": "0.01",
+     "step": "0",
+     "sliderValue": "1e-10",
+     "numberValue": "0.0001"
+    },
+    "code": "visualization/src/scenes/scenes/mechanics/cavendish.ts:42-52"
+   }
+  },
+  {
+   "sceneId": "collision",
+   "category": "浅色主题下器材标注不可读",
+   "severity": "major",
+   "mode": "3d",
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「碰撞」，切浅色主题（3D 器材模式），观察器材上的「挡门」「光电门」标注与动量公式行",
+   "expected": "浅色主题下文字保持足够对比度",
+   "actual": "「挡门」「光电门」为浅灰字压在白底上，几乎不可见；绿色动量公式「总动量 p = m₁v₁ + m₂v₂ = 5.00 kg·m/s | 碰撞动量守恒」压在白底且被小球遮挡，无法阅读",
+   "screenshot": "shots/collision/theme_light_3d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/collision-light-labels.png"
+   }
+  },
+  {
+   "sceneId": "thermistor",
+   "category": "图表坐标轴错误（对数轴失效）",
+   "severity": "major",
+   "mode": "2d",
+   "viewports": [
+    "1440x900",
+    "1366x768"
+   ],
+   "reproduction": "打开「热敏电阻 (R-T特性)」，切 2D 板书，默认 T=300 K、R₀=10000 Ω、B=3950，观察右侧 R-T 曲线纵轴刻度与曲线形状",
+   "expected": "纵轴按对数刻度标注（如 10³/10⁴/10⁵ Ω），曲线呈对数直线，不出现负电阻",
+   "actual": "纵轴刻度为「7.5e+6」与「-8.0e+5」（负电阻），曲线按线性坐标绘制并在大部分温区压成贴底直线；原因是 drawMiniChart 先给 y 加 12% 余量使 yMin<0，随后 logY 判定失败静默退化为线性",
+   "screenshot": "shots/thermistor/2d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/thermistor-chart.png",
+    "code": "visualization/src/rendering/renderingUtils.ts:498-521（先 padY 再判 useLogY）"
+   }
+  },
+  {
+   "sceneId": "photoresistor",
+   "category": "图表坐标轴错误（对数轴失效）",
+   "severity": "major",
+   "mode": "2d",
+   "viewports": [
+    "1440x900",
+    "1366x768"
+   ],
+   "reproduction": "打开「光敏电阻 (R-L特性)」，切 2D 板书，默认参数，观察右侧「R-E 阻值-照度(双对数)」图",
+   "expected": "标题声明为双对数，横纵轴应按 log 标注，曲线为直线，无负电阻刻度",
+   "actual": "纵轴刻度「-1.2e+5」为负电阻，曲线为陡降双曲线（线性坐标），与「双对数」标题不符；红色「阈值 E<5lx」文字与两条虚线重叠",
+   "screenshot": "shots/photoresistor/2d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/photoresistor-chart.png",
+    "code": "visualization/src/rendering/sensorElementScenes.ts:422"
+   }
+  },
+  {
+   "sceneId": "light-control-switch",
+   "category": "图表阈值线与曲线不一致",
+   "severity": "major",
+   "mode": "2d",
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「光控开关 (光敏+继电器)」，切 2D 板书，默认 L=0.5 lx、R_fix=10 kΩ，观察右侧 24h 照度曲线与「等效临界照度 L_crit=10.0 lx」虚线",
+   "expected": "临界照度虚线与曲线在 10 lx 处相交，纵轴为对数刻度",
+   "actual": "曲线按线性坐标绘制（顶部刻度 5.6e+4），而临界照度虚线位置按 log10(0.5..50000) 单独计算，两者坐标系不一致，虚线并未落在曲线 10 lx 位置；纵轴仅一个科学计数刻度，无法读数",
+   "screenshot": "shots/light-control-switch/2d_1440x900.jpg",
+   "evidence": {
+    "code": "visualization/src/rendering/sensorApplicationScenes.ts:574-595（图 logY 失效 + 阈值线手工 log 定位）"
+   }
+  },
+  {
+   "sceneId": "*",
+   "category": "移动端 2D 板书整体缩放导致文字不可读",
+   "severity": "major",
+   "mode": "2d",
+   "viewports": [
+    "320x640",
+    "390x844"
+   ],
+   "reproduction": "在 390×844 打开任意非 wideBoard 场景（如「打点计时器测瞬时速度」「超重与失重」），切 2D 板书，观察板书正文与小标注",
+   "expected": "移动端保持可读字号，必要时横向滚动（如 wideBoard 场景）或重排",
+   "actual": "2D 画布按 2:1 缩放到 370×185，仅占 690px 高舞台的 27%，整幅板书等比缩至 0.45，正文与小标注仅 4-6px；仅 14 个 wideBoard 场景提供「窄屏可左右滑动」的横向滚动，其余场景直接缩放",
+   "screenshot": "shots/ticker-timer/2d_390x844.jpg",
+   "evidence": {
+    "also": [
+     "shots/air-track/2d_390x844.jpg",
+     "shots/overweight/2d_390x844.jpg"
+    ],
+    "crop": "evidence/air-track-390-2d.png",
+    "code": "visualization/src/utils/wideBoardLayout.ts:10（仅部分场景登记固定宽度）"
+   }
+  },
+  {
+   "sceneId": "*",
+   "category": "「前进一步」在图表型模型场景无效",
+   "severity": "info",
+   "mode": "3d",
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开仅有图表/标量数据、无质点轨迹的场景（电容充放电、电路、磁场、变压器、传感器、气体状态方程等 20 个），点击播放条「前进一步」",
+   "expected": "时间推进一帧；或对不支持单步的场景禁用该按钮",
+   "actual": "按钮可点但时间轴与画面均不变（0.00 s → 0.00 s），同场景播放与时间轴拖动正常；根因是 stepForward 在无 demo 时长且 trajectories[0] 为空时取 points[-1].t=0",
+   "screenshot": "shots/capacitor-charge/interact_3d_step_after.jpg",
+   "evidence": {
+    "code": "visualization/src/store/simulationStore.ts:349-364",
+    "affected": [
+     "capacitor-charge",
+     "circuit",
+     "em-combined",
+     "magnetic-field",
+     "parallel-plate-capacitor",
+     "center-of-gravity",
+     "ac-current",
+     "em-induction",
+     "em-wave-communication",
+     "hall-effect",
+     "lc-oscillator",
+     "light-control-switch",
+     "magnetic-force",
+     "mutual-inductance",
+     "security-alarm",
+     "strain-gauge",
+     "thermistor",
+     "gas-law",
+     "resonance-curve"
+    ]
+   }
+  },
+  {
+   "sceneId": "*",
+   "category": "2D 板书画布未填满舞台（已知取舍）",
+   "severity": "info",
+   "mode": "2d",
+   "viewports": [
+    "320x640",
+    "390x844",
+    "768x1024",
+    "1366x768",
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "任意场景切 2D 板书，观察画布底边与舞台底边之间区域",
+   "expected": "2D 板书与 3D 器材视口等高，充分利用舞台高度",
+   "actual": "2D 画布固定为 2:1（1440×900 下 826×413），舞台高 690px，底部约 277px（40%）为空白；styles.css 注释明确记录为有意保留（16 节板书按 393px 高度写死），属已知取舍而非本轮回归",
+   "screenshot": "shots/collision/2d_1440x900.jpg",
+   "evidence": {
+    "css": "visualization/src/styles.css:2158-2168"
+   }
+  },
+  {
+   "sceneId": "mutual-inductance",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「互感现象 (双线圈)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 8.6%（宽度 36%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/mutual-inductance/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.086,
+     "satBBoxW": 0.364,
+     "bgShare": 0.95
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   }
+  },
+  {
+   "sceneId": "self-inductance",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「自感现象 (断电自感)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 6.2%（宽度 54%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/self-inductance/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.062,
+     "satBBoxW": 0.543,
+     "bgShare": 0.95
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   }
+  },
+  {
+   "sceneId": "reed-switch",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「干簧管 (磁控开关)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 2.9%（宽度 33%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/reed-switch/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.029,
+     "satBBoxW": 0.332,
+     "bgShare": 0.955
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   }
+  },
+  {
+   "sceneId": "photoresistor",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「光敏电阻 (R-L特性)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 2.4%（宽度 28%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/photoresistor/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.024,
+     "satBBoxW": 0.275,
+     "bgShare": 0.953
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   }
+  },
+  {
+   "sceneId": "thermistor",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「热敏电阻 (R-T特性)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 3.3%（宽度 21%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/thermistor/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.033,
+     "satBBoxW": 0.207,
+     "bgShare": 0.957
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   }
+  },
+  {
+   "sceneId": "micrometer-tool",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「螺旋测微器读数」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 3.1%（宽度 22%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/micrometer-tool/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.031,
+     "satBBoxW": 0.216,
+     "bgShare": 0.962
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   }
+  },
+  {
+   "sceneId": "liquid-mixing",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「液体混合 (扩散)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 0.3%（宽度 10%），背景占比 89%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/liquid-mixing/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.003,
+     "satBBoxW": 0.103,
+     "bgShare": 0.89
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   }
+  },
+  {
+   "sceneId": "geiger-counter",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「盖革计数器」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 3.0%（宽度 20%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/geiger-counter/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.03,
+     "satBBoxW": 0.197,
+     "bgShare": 0.961
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   }
+  },
+  {
+   "sceneId": "em-induction",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「电磁感应 (法拉第定律)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 4.0%（宽度 18%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/em-induction/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.04,
+     "satBBoxW": 0.181,
+     "bgShare": 0.963
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   }
+  },
+  {
+   "sceneId": "em-damping",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「电磁阻尼/驱动」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 4.8%（宽度 16%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/em-damping/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.048,
+     "satBBoxW": 0.163,
+     "bgShare": 0.958
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   }
+  },
+  {
+   "sceneId": "*",
+   "category": "3D 器材取景过小（系统性）",
+   "severity": "major",
+   "mode": "3d",
+   "viewports": [
+    "1440x900",
+    "1366x768",
+    "1920x1080"
+   ],
+   "reproduction": "在 1440×900 下依次打开电学/传感器/热学场景的 3D 器材模式，观察器材在舞台中的占比",
+   "expected": "3D 相机取景应按器材包围盒自适应取景，主体占比与留白平衡",
+   "actual": "多数场景器材仅占舞台宽度 10%~35%、高度不足 40%，四周留白 60%~80%；饱和主体面积 <5% 的场景达 15 个（liquid-mixing 0.3%、vernier-caliper 0.6%、black-body 2.0%、photoresistor 2.4%、reed-switch 2.9%、geiger-counter 3.0%、micrometer-tool 3.1%、melting-curve 3.2%、thermistor 3.3%…），与 circular-motion/orbital 已记录的人工发现同源",
+   "screenshot": "sheets/small3d/00.jpg",
+   "evidence": {
+    "metrics": "audit-wp01/data/triage-small-subject.json",
+    "code": "visualization/src/components/workbench/useSceneRig.ts（相机取景）"
+   }
+  },
+  {
+   "sceneId": "bulb-vi",
+   "category": "图表纵轴量程错误/曲线被压扁",
+   "severity": "major",
+   "mode": "2d",
+   "viewports": [
+    "1440x900",
+    "1366x768"
+   ],
+   "reproduction": "打开「小灯泡伏安特性」，切 2D 板书，默认 E=12 V、r=1 Ω、R₀=10 Ω，观察 I-U 图（t=0 与播放中）",
+   "expected": "纵轴按实际电流上限（≈1.1 A）取量程，能看清非线性弯曲、负载线交点（工作点）与刻度数值",
+   "actual": "纵轴量程取 E/r=12 A，而曲线实际最大电流约 1.09 A，整条伏安曲线被压在图底部约 9% 高度、近乎水平；负载线与曲线交点标记不可见；两轴只有轴名「电压 U (V)」「电流 I (A)」而无任何数值刻度",
+   "screenshot": "shots/bulb-vi/interact_2d_playing.jpg",
+   "evidence": {
+    "crop": "evidence/bulb-vi-axis.png",
+    "code": "visualization/src/rendering/electricCircuitScenes.ts:377-381（iMax=E/r）"
+   }
+  },
+  {
+   "sceneId": "radiation-deflection",
+   "category": "板书内容过少/缺少必要标注",
+   "severity": "minor",
+   "mode": "2d",
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「放射线磁场偏转」，切 2D 板书，默认 B=0.5 T、Ek=5 MeV、α 粒子，观察 t=0 与播放中",
+   "expected": "应画出放射源、入射方向、粒子实体、磁场区域与轨迹标注（r、圆心），可读出偏转方向",
+   "actual": "画布仅有一条约 60px 的橙色圆弧与虚线场区边界，无粒子标记、无放射源与入射方向箭头、无轨迹标注；HUD 三行参数在左上角，画面 90% 以上空白",
+   "screenshot": "shots/radiation-deflection/2d_1440x900.jpg",
+   "evidence": {}
+  }
+ ],
+ "dismissed": [
+  {
+   "sceneId": "collision",
+   "category": "浅色主题下画面异常",
+   "reason": "浅色主题舞台白色属正常；自动阈值把白底高亮度误判为异常，已复采确认"
+  },
+  {
+   "sceneId": "gas-law",
+   "category": "图表缺失/为空",
+   "reason": "抽屉内「本实验的模型数据不是统一的质点运动状态，请查看原始物理量图表」是该模型的设计提示，非同点轨迹图表；p-V/等温线图正常渲染，属自动检查误报"
+  }
+ ]
+}

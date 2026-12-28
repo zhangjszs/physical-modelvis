@@ -1,0 +1,1477 @@
+{
+ "sceneId": "melting-curve",
+ "name": "熔化/凝固曲线 (T-t)",
+ "model": "melting-curve",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:27:18.412Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/melting-curve/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 218.7,
+    "stdLum": 64,
+    "uniqueColors": 425,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.697,
+    "nonBgRatio": 0.2977,
+    "inkRatio": 0.2558,
+    "saturatedRatio": 0.069,
+    "darkRatio": 0,
+    "whiteRatio": 0.697,
+    "edgeRatio": 0.0564,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/melting-curve/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 241.7,
+    "stdLum": 39.4,
+    "uniqueColors": 259,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.84,
+    "nonBgRatio": 0.1575,
+    "inkRatio": 0.1094,
+    "saturatedRatio": 0.0423,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.841,
+    "edgeRatio": 0.0412,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/melting-curve/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 246.4,
+    "stdLum": 32.2,
+    "uniqueColors": 302,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.91,
+    "nonBgRatio": 0.0889,
+    "inkRatio": 0.0694,
+    "saturatedRatio": 0.0357,
+    "darkRatio": 0,
+    "whiteRatio": 0.912,
+    "edgeRatio": 0.0224,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/melting-curve/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 247.4,
+    "stdLum": 29.7,
+    "uniqueColors": 292,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.918,
+    "nonBgRatio": 0.0801,
+    "inkRatio": 0.059,
+    "saturatedRatio": 0.0252,
+    "darkRatio": 0,
+    "whiteRatio": 0.918,
+    "edgeRatio": 0.0238,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/melting-curve/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 247.3,
+    "stdLum": 30.3,
+    "uniqueColors": 300,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.92,
+    "nonBgRatio": 0.0791,
+    "inkRatio": 0.0604,
+    "saturatedRatio": 0.0287,
+    "darkRatio": 0,
+    "whiteRatio": 0.92,
+    "edgeRatio": 0.0226,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/melting-curve/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 249,
+    "stdLum": 26.9,
+    "uniqueColors": 308,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.943,
+    "nonBgRatio": 0.0562,
+    "inkRatio": 0.0451,
+    "saturatedRatio": 0.0229,
+    "darkRatio": 0,
+    "whiteRatio": 0.944,
+    "edgeRatio": 0.0157,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/melting-curve/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 31.5,
+    "stdLum": 27.4,
+    "uniqueColors": 383,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.6,
+    "nonBgRatio": 0.3078,
+    "inkRatio": 0.2131,
+    "saturatedRatio": 0.2131,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0878,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/melting-curve/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 31.5,
+    "stdLum": 26.9,
+    "uniqueColors": 422,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.603,
+    "nonBgRatio": 0.3261,
+    "inkRatio": 0.1981,
+    "saturatedRatio": 0.181,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0871,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/melting-curve/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 29,
+    "stdLum": 19.1,
+    "uniqueColors": 493,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.619,
+    "nonBgRatio": 0.3495,
+    "inkRatio": 0.1402,
+    "saturatedRatio": 0.1325,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0441,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/melting-curve/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 26.3,
+    "stdLum": 17.5,
+    "uniqueColors": 513,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.838,
+    "nonBgRatio": 0.1396,
+    "inkRatio": 0.063,
+    "saturatedRatio": 0.0547,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0379,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/melting-curve/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 29.4,
+    "stdLum": 19.4,
+    "uniqueColors": 509,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.597,
+    "nonBgRatio": 0.3751,
+    "inkRatio": 0.1568,
+    "saturatedRatio": 0.1496,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0467,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/melting-curve/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 27,
+    "stdLum": 14.9,
+    "uniqueColors": 521,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.744,
+    "nonBgRatio": 0.2405,
+    "inkRatio": 0.1266,
+    "saturatedRatio": 0.119,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0281,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "1200.00s",
+   "sliderValue": 0,
+   "sliderMax": 1200,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "1200.00s",
+    "sliderValue": 0,
+    "sliderMax": 1200,
+    "disabled": false
+   },
+   "during": {
+    "current": "7.35s",
+    "total": "1200.00s",
+    "sliderValue": 7.35,
+    "sliderMax": 1200,
+    "disabled": false
+   },
+   "paused": {
+    "current": "21.43s",
+    "total": "1200.00s",
+    "sliderValue": 21.433,
+    "sliderMax": 1200,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "21.43s",
+    "total": "1200.00s",
+    "sliderValue": 21.433,
+    "sliderMax": 1200,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.0015
+   },
+   "timeAdvanced": 7.35
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "1200.00s",
+   "sliderValue": 0,
+   "sliderMax": 1200,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "1200.00s",
+    "sliderValue": 0,
+    "sliderMax": 1200,
+    "disabled": false
+   },
+   "after": {
+    "current": "6.00s",
+    "total": "1200.00s",
+    "sliderValue": 6,
+    "sliderMax": 1200,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0035,
+    "strongRatio": 0.0004
+   },
+   "advanced": 6
+  },
+  "timeline": {
+   "target": 720,
+   "read": {
+    "current": "720.00s",
+    "total": "1200.00s",
+    "sliderValue": 720,
+    "sliderMax": 1200,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0077,
+    "strongRatio": 0.0033
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "1200.00s",
+    "sliderValue": 0,
+    "sliderMax": 1200,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.40s",
+    "total": "1200.00s",
+    "sliderValue": 1.4,
+    "sliderMax": 1200,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0102,
+    "strongRatio": 0.0036
+   }
+  },
+  "params": [
+   {
+    "label": "物质 (0=晶体 1=非晶体)",
+    "unit": "",
+    "min": "0",
+    "max": "1",
+    "step": "1",
+    "value": "0",
+    "desc": "晶体有平台 (T=T_m 熔化)；非晶体连续软化",
+    "disabled": false
+   },
+   {
+    "label": "熔点 T_m",
+    "unit": "°C",
+    "min": "-50",
+    "max": "2000",
+    "step": "5",
+    "value": "0",
+    "desc": "冰=0°C, 海波=48°C, 铅=327°C, 铁=1538°C",
+    "disabled": false
+   },
+   {
+    "label": "加热速率",
+    "unit": "°C/min",
+    "min": "0.5",
+    "max": "20",
+    "step": "0.5",
+    "value": "5",
+    "desc": "恒定加热速率",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "min",
+    "min": "5",
+    "max": "60",
+    "step": "1",
+    "value": "20",
+    "desc": "温度-时间曲线总时长 (min)",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "物质 (0=晶体 1=非晶体)",
+   "from": "0",
+   "to": "0",
+   "diff": {
+    "changedRatio": 0.0034,
+    "strongRatio": 0.0005
+   },
+   "totalBefore": "1200.00s",
+   "totalAfter": "1200.00s"
+  },
+  "paramExtremes": {
+   "min": 0,
+   "max": 1,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.5,
+    "stdLum": 40.3,
+    "uniqueColors": 504,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.889,
+    "nonBgRatio": 0.1095,
+    "inkRatio": 0.0902,
+    "saturatedRatio": 0.0311,
+    "darkRatio": 0,
+    "whiteRatio": 0.89,
+    "edgeRatio": 0.0297,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.4,
+    "stdLum": 40.4,
+    "uniqueColors": 494,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.889,
+    "nonBgRatio": 0.1098,
+    "inkRatio": 0.0904,
+    "saturatedRatio": 0.0311,
+    "darkRatio": 0,
+    "whiteRatio": 0.89,
+    "edgeRatio": 0.0298,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/melting-curve/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 248.4,
+    "stdLum": 26.4,
+    "uniqueColors": 293,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.924,
+    "nonBgRatio": 0.0745,
+    "inkRatio": 0.0525,
+    "saturatedRatio": 0.0287,
+    "darkRatio": 0,
+    "whiteRatio": 0.925,
+    "edgeRatio": 0.0222,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/melting-curve/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 244.9,
+    "stdLum": 30.9,
+    "uniqueColors": 256,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.851,
+    "nonBgRatio": 0.1454,
+    "inkRatio": 0.0865,
+    "saturatedRatio": 0.0423,
+    "darkRatio": 0,
+    "whiteRatio": 0.852,
+    "edgeRatio": 0.0376,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/melting-curve/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242,
+    "stdLum": 13.9,
+    "uniqueColors": 456,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.839,
+    "nonBgRatio": 0.0472,
+    "inkRatio": 0.013,
+    "saturatedRatio": 0.0109,
+    "darkRatio": 0,
+    "whiteRatio": 0.123,
+    "edgeRatio": 0.0168,
+    "bbox": {
+     "x": 17,
+     "y": 13,
+     "width": 206,
+     "height": 348,
+     "areaRatio": 0.125
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/melting-curve/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 241.3,
+    "stdLum": 28.6,
+    "uniqueColors": 439,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.647,
+    "nonBgRatio": 0.3445,
+    "inkRatio": 0.0644,
+    "saturatedRatio": 0.064,
+    "darkRatio": 0,
+    "whiteRatio": 0.636,
+    "edgeRatio": 0.0716,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "熔化/凝固曲线 (T-t)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1200.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "熔化/凝固曲线 (T-t)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "1200.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 4
+ },
+ "dataDrawer": {
+  "svgCount": 3,
+  "pathCount": 3,
+  "polylineCount": 3,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "温度 T (°C) / 时间 t (min)",
+   "加热功率 P (W) / 时间 t (min)",
+   "液相分数 / 时间 t (min)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 455,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线温度 T (°C) / 时间 t (min)-10 – 56.6 °C0 min20 min加热功率 P (W) / 时间 t (min)0.833333 – 0.833333 W0 min20 min液相分数 / 时间 t (min)0 – 1 0 min20 min实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型melting-curve计算耗时0.10 ms极值统计modeCode1.000meltingPoint0heatingRate5.000initialTemp-10.000durationMin20.000latentHeat334.000heatingPower0.833tMeltDuration400.800meltStartMin2.000meltEndMin8.680finalTemp56.600finalPhase1.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/melting-curve/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 96.2,
+   "stdLum": 97.1,
+   "uniqueColors": 1012,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.218,
+   "nonBgRatio": 0.7806,
+   "inkRatio": 0.7531,
+   "saturatedRatio": 0.079,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.217,
+   "edgeRatio": 0.1132,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 267,
+  "text": "按需讲解公式推导关闭公式说明熔化曲线: 晶体, T_m=0°C, 速率 5°C/min, 时长 20min推导过程1晶体熔化特点T = T_m (平台, 固液共存)温度恒定在 0°C, 吸热用于相变2加热功率P = constP = 0.83 W, 熔化时间 ≈ 400.8 s3相变潜热Q = m·LL = 334 J/g (示例: 冰 334 J/g)吸收热量用于破坏晶格, 温度不变核心公式加热公式T = T₀ + r·t (T<T_m)T0 = -10 °Cr = 5 °C/min相变潜热Q = m·LL = 334 J/g",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "melting-curve",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.6,
+   "stdLum": 43.1,
+   "uniqueColors": 1216,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.338,
+   "nonBgRatio": 0.566,
+   "inkRatio": 0.1266,
+   "saturatedRatio": 0.0796,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.0771,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

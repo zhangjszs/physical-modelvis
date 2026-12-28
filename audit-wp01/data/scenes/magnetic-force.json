@@ -1,0 +1,1569 @@
+{
+ "sceneId": "magnetic-force",
+ "name": "安培力与洛伦兹力",
+ "model": "magnetic-force",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:04:31.105Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/magnetic-force/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 194.3,
+    "stdLum": 82.5,
+    "uniqueColors": 704,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.597,
+    "nonBgRatio": 0.3984,
+    "inkRatio": 0.3582,
+    "saturatedRatio": 0.1038,
+    "darkRatio": 0,
+    "whiteRatio": 0.597,
+    "edgeRatio": 0.0702,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/magnetic-force/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 217.6,
+    "stdLum": 73.3,
+    "uniqueColors": 687,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.744,
+    "nonBgRatio": 0.2545,
+    "inkRatio": 0.2111,
+    "saturatedRatio": 0.0789,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.745,
+    "edgeRatio": 0.0482,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/magnetic-force/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 227,
+    "stdLum": 66,
+    "uniqueColors": 849,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.1673,
+    "inkRatio": 0.1513,
+    "saturatedRatio": 0.0594,
+    "darkRatio": 0,
+    "whiteRatio": 0.832,
+    "edgeRatio": 0.0257,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/magnetic-force/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 233.7,
+    "stdLum": 58,
+    "uniqueColors": 746,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.863,
+    "nonBgRatio": 0.1351,
+    "inkRatio": 0.1161,
+    "saturatedRatio": 0.0442,
+    "darkRatio": 0,
+    "whiteRatio": 0.864,
+    "edgeRatio": 0.0257,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/magnetic-force/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 232,
+    "stdLum": 60.4,
+    "uniqueColors": 831,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.859,
+    "nonBgRatio": 0.1397,
+    "inkRatio": 0.1244,
+    "saturatedRatio": 0.0486,
+    "darkRatio": 0,
+    "whiteRatio": 0.86,
+    "edgeRatio": 0.0231,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/magnetic-force/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 237.1,
+    "stdLum": 54.3,
+    "uniqueColors": 879,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.895,
+    "nonBgRatio": 0.1041,
+    "inkRatio": 0.0951,
+    "saturatedRatio": 0.0369,
+    "darkRatio": 0,
+    "whiteRatio": 0.896,
+    "edgeRatio": 0.0159,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/magnetic-force/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 28.8,
+    "stdLum": 24.3,
+    "uniqueColors": 579,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.708,
+    "nonBgRatio": 0.2138,
+    "inkRatio": 0.0988,
+    "saturatedRatio": 0.1323,
+    "darkRatio": 0.006,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0947,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/magnetic-force/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 28.7,
+    "stdLum": 23.8,
+    "uniqueColors": 656,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.695,
+    "nonBgRatio": 0.2248,
+    "inkRatio": 0.1,
+    "saturatedRatio": 0.1575,
+    "darkRatio": 0.009,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1008,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/magnetic-force/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 26.4,
+    "stdLum": 18.9,
+    "uniqueColors": 693,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.811,
+    "nonBgRatio": 0.1402,
+    "inkRatio": 0.0617,
+    "saturatedRatio": 0.1077,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0626,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/magnetic-force/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 24.8,
+    "stdLum": 13.9,
+    "uniqueColors": 649,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.889,
+    "nonBgRatio": 0.0847,
+    "inkRatio": 0.0386,
+    "saturatedRatio": 0.0555,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.037,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/magnetic-force/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 26.6,
+    "stdLum": 19.5,
+    "uniqueColors": 652,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.796,
+    "nonBgRatio": 0.1555,
+    "inkRatio": 0.0665,
+    "saturatedRatio": 0.1144,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.067,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/magnetic-force/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 25.6,
+    "stdLum": 16.3,
+    "uniqueColors": 664,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.843,
+    "nonBgRatio": 0.1167,
+    "inkRatio": 0.0502,
+    "saturatedRatio": 0.0912,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0498,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "3.65s",
+    "total": "6.00s",
+    "sliderValue": 3.65,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0082,
+    "strongRatio": 0.0026
+   },
+   "timeAdvanced": 3.65
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0031,
+    "strongRatio": 0.0003
+   },
+   "advanced": 0
+  },
+  "timeline": {
+   "target": 3.6,
+   "read": {
+    "current": "3.60s",
+    "total": "6.00s",
+    "sliderValue": 3.6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0067,
+    "strongRatio": 0.0019
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.43s",
+    "total": "6.00s",
+    "sliderValue": 1.433,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.0016
+   }
+  },
+  "params": [
+   {
+    "label": "磁感应强度 B",
+    "unit": "T",
+    "min": "0.01",
+    "max": "5",
+    "step": "0.01",
+    "value": "0.5",
+    "desc": "匀强磁场磁感应强度",
+    "disabled": false
+   },
+   {
+    "label": "电流 I (安培力)",
+    "unit": "A",
+    "min": "0",
+    "max": "30",
+    "step": "0.1",
+    "value": "2",
+    "desc": "通电导线电流 (A)",
+    "disabled": false
+   },
+   {
+    "label": "导线长度 L",
+    "unit": "m",
+    "min": "0.01",
+    "max": "5",
+    "step": "0.01",
+    "value": "0.3",
+    "desc": "导线在磁场中的有效长度",
+    "disabled": false
+   },
+   {
+    "label": "导线与磁场夹角 θ",
+    "unit": "°",
+    "min": "0",
+    "max": "180",
+    "step": "1",
+    "value": "90",
+    "desc": "导线与磁场方向的夹角",
+    "disabled": false
+   },
+   {
+    "label": "粒子电荷 q (洛伦兹力)",
+    "unit": "×10⁻¹⁹ C",
+    "min": "0.1",
+    "max": "10",
+    "step": "0.1",
+    "value": "1.6",
+    "desc": "运动粒子电荷 (元电荷 e = 1.6×10⁻¹⁹ C)",
+    "disabled": false
+   },
+   {
+    "label": "粒子速度 v",
+    "unit": "×10⁶ m/s",
+    "min": "0",
+    "max": "100",
+    "step": "0.1",
+    "value": "1",
+    "desc": "粒子运动速度",
+    "disabled": false
+   },
+   {
+    "label": "速度与磁场夹角 φ",
+    "unit": "°",
+    "min": "0",
+    "max": "180",
+    "step": "1",
+    "value": "90",
+    "desc": "速度方向与磁场方向夹角",
+    "disabled": false
+   },
+   {
+    "label": "粒子质量 m",
+    "unit": "×10⁻³¹ kg",
+    "min": "0.01",
+    "max": "100",
+    "step": "0.01",
+    "value": "9.1",
+    "desc": "粒子质量 (电子 = 9.1×10⁻³¹ kg)",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "磁感应强度 B",
+   "from": "0.5",
+   "to": "1.51",
+   "diff": {
+    "changedRatio": 0.0274,
+    "strongRatio": 0.0156
+   },
+   "totalBefore": "6.00s",
+   "totalAfter": "6.00s"
+  },
+  "paramExtremes": {
+   "min": 0.01,
+   "max": 5,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 227.8,
+    "stdLum": 64.3,
+    "uniqueColors": 807,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.1673,
+    "inkRatio": 0.1516,
+    "saturatedRatio": 0.0501,
+    "darkRatio": 0,
+    "whiteRatio": 0.832,
+    "edgeRatio": 0.0299,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 227.1,
+    "stdLum": 64.9,
+    "uniqueColors": 927,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.827,
+    "nonBgRatio": 0.1721,
+    "inkRatio": 0.1553,
+    "saturatedRatio": 0.0521,
+    "darkRatio": 0,
+    "whiteRatio": 0.828,
+    "edgeRatio": 0.0309,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/magnetic-force/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 233,
+    "stdLum": 59.2,
+    "uniqueColors": 805,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.865,
+    "nonBgRatio": 0.133,
+    "inkRatio": 0.116,
+    "saturatedRatio": 0.0491,
+    "darkRatio": 0,
+    "whiteRatio": 0.866,
+    "edgeRatio": 0.0235,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-0.00001",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/magnetic-force/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 220.9,
+    "stdLum": 70.7,
+    "uniqueColors": 674,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.769,
+    "nonBgRatio": 0.2261,
+    "inkRatio": 0.1815,
+    "saturatedRatio": 0.0808,
+    "darkRatio": 0,
+    "whiteRatio": 0.771,
+    "edgeRatio": 0.0439,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-0.00001",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/magnetic-force/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.4,
+    "stdLum": 12.2,
+    "uniqueColors": 560,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.0327,
+    "inkRatio": 0.013,
+    "saturatedRatio": 0.0106,
+    "darkRatio": 0,
+    "whiteRatio": 0.141,
+    "edgeRatio": 0.017,
+    "bbox": {
+     "x": 17,
+     "y": 22,
+     "width": 212,
+     "height": 338,
+     "areaRatio": 0.125
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-0.00001",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/magnetic-force/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 242.6,
+    "stdLum": 26,
+    "uniqueColors": 552,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.748,
+    "nonBgRatio": 0.2471,
+    "inkRatio": 0.0661,
+    "saturatedRatio": 0.0508,
+    "darkRatio": 0,
+    "whiteRatio": 0.749,
+    "edgeRatio": 0.0799,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-0.00001",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "安培力与洛伦兹力",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [
+  {
+   "sceneId": "magnetic-force",
+   "category": "单步无效",
+   "severity": "major",
+   "mode": "3d",
+   "viewport": "1440x900",
+   "reproduction": "打开「安培力与洛伦兹力」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/magnetic-force/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   }
+  }
+ ],
+ "initial": {
+  "heading": "安培力与洛伦兹力",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "6.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 8
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 356,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty02e-114e-116e-117.14712e-11t (s)-0.00001-0.00000500.0000050.00001y (m)当前实时状态时间 t0 s位置 x1.000e-5 m位置 y0 m速度 vx0 m/s速度 vy1.000e+6 m/s速率 |v|1.000e+6 m/s加速度 |a|—动能 Ek0 J势能 Ep0 J机械能 E0 J诊断报告求解方法解析解模型magnetic-force计算耗时0.20 ms极值统计magneticField0.500ampereForce0.300lorentzForce0radius1.137e-5period0hasAmpere1.000hasLorentz1.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/magnetic-force/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 90.4,
+   "stdLum": 93.7,
+   "uniqueColors": 1181,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.199,
+   "nonBgRatio": 0.7996,
+   "inkRatio": 0.7765,
+   "saturatedRatio": 0.0967,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.199,
+   "edgeRatio": 0.0983,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 481,
+  "text": "按需讲解公式推导关闭公式说明安培力 F=0.30N, 洛伦兹力 F=0.00N, 回旋 r=0.000m, T=0.000s推导过程1安培力公式F = B·I·L·sinθF = 0.5 × 2 × 0.3 × sin90° = 0.30 N2左手定则磁穿掌心, 四指电流, 拇指 = FF 垂直于 B 与 I 所确定的平面3洛伦兹力公式F = |q|·v·B·sinφF = 1.6000000000000002e-19 × 1000000 × 0.5 × sin90° = 0.00 N4洛伦兹力不做功F⊥v → P = F·v = 0只改变速度方向, 不改变速率5匀速圆周运动qvB = mv²/r → r = mv/(qB), T = 2πm/(qB)r=0.0000 m, T=0.0000 s核心公式安培力F=BIL·sinθB = 0.5 TF = 0.3 N洛伦兹力F=|q|vB·sinφB = 0.5 TF = 8.000000000000001e-14 N圆周半径r=mv/(qB)r = 0.000011374999999999999 m",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "magnetic-force",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.5,
+   "stdLum": 43.8,
+   "uniqueColors": 1397,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.376,
+   "nonBgRatio": 0.5225,
+   "inkRatio": 0.1073,
+   "saturatedRatio": 0.0775,
+   "darkRatio": 0.019,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.086,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

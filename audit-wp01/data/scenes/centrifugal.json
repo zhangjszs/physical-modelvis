@@ -1,0 +1,1506 @@
+{
+ "sceneId": "centrifugal",
+ "name": "离心现象",
+ "model": "centrifugal",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:55:23.152Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/centrifugal/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0.073,
+    "meanLum": 212.5,
+    "stdLum": 71.6,
+    "uniqueColors": 394,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.7,
+    "nonBgRatio": 0.2987,
+    "inkRatio": 0.2642,
+    "saturatedRatio": 0.0669,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.697,
+    "edgeRatio": 0.0483,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1.078
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.99
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/centrifugal/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 235.4,
+    "stdLum": 53.7,
+    "uniqueColors": 277,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.845,
+    "nonBgRatio": 0.1523,
+    "inkRatio": 0.1158,
+    "saturatedRatio": 0.0404,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.843,
+    "edgeRatio": 0.0272,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/centrifugal/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 236.7,
+    "stdLum": 53.3,
+    "uniqueColors": 493,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.885,
+    "nonBgRatio": 0.1147,
+    "inkRatio": 0.1041,
+    "saturatedRatio": 0.0484,
+    "darkRatio": 0,
+    "whiteRatio": 0.884,
+    "edgeRatio": 0.0155,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/centrifugal/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 229,
+    "stdLum": 61.5,
+    "uniqueColors": 496,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.83,
+    "nonBgRatio": 0.1689,
+    "inkRatio": 0.1538,
+    "saturatedRatio": 0.0788,
+    "darkRatio": 0,
+    "whiteRatio": 0.829,
+    "edgeRatio": 0.0207,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/centrifugal/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 230.4,
+    "stdLum": 60.7,
+    "uniqueColors": 511,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.846,
+    "nonBgRatio": 0.1536,
+    "inkRatio": 0.1423,
+    "saturatedRatio": 0.0702,
+    "darkRatio": 0,
+    "whiteRatio": 0.845,
+    "edgeRatio": 0.0179,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/centrifugal/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 232.9,
+    "stdLum": 57.6,
+    "uniqueColors": 603,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.865,
+    "nonBgRatio": 0.1351,
+    "inkRatio": 0.1289,
+    "saturatedRatio": 0.0704,
+    "darkRatio": 0,
+    "whiteRatio": 0.864,
+    "edgeRatio": 0.013,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/centrifugal/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0,
+    "meanLum": 28.3,
+    "stdLum": 25.7,
+    "uniqueColors": 321,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.762,
+    "nonBgRatio": 0.2082,
+    "inkRatio": 0.0849,
+    "saturatedRatio": 0.0193,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0635,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.52
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/centrifugal/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 26.4,
+    "stdLum": 21,
+    "uniqueColors": 347,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.618,
+    "nonBgRatio": 0.3045,
+    "inkRatio": 0.0562,
+    "saturatedRatio": 0.0133,
+    "darkRatio": 0.006,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0471,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/centrifugal/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 25.5,
+    "stdLum": 14.1,
+    "uniqueColors": 357,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.543,
+    "nonBgRatio": 0.4041,
+    "inkRatio": 0.0214,
+    "saturatedRatio": 0.0062,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0203,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/centrifugal/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 24.6,
+    "stdLum": 12.4,
+    "uniqueColors": 305,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.806,
+    "nonBgRatio": 0.1626,
+    "inkRatio": 0.0233,
+    "saturatedRatio": 0.0046,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0181,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/centrifugal/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 25.6,
+    "stdLum": 14.2,
+    "uniqueColors": 368,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.489,
+    "nonBgRatio": 0.4499,
+    "inkRatio": 0.0215,
+    "saturatedRatio": 0.0056,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0204,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/centrifugal/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24.5,
+    "stdLum": 10.4,
+    "uniqueColors": 365,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.607,
+    "nonBgRatio": 0.3462,
+    "inkRatio": 0.0121,
+    "saturatedRatio": 0.0029,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0114,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "3.00s",
+   "sliderValue": 0,
+   "sliderMax": 3,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "3.00s",
+    "sliderValue": 0,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "during": {
+    "current": "3.00s",
+    "total": "3.00s",
+    "sliderValue": 3,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "paused": {
+    "current": "3.00s",
+    "total": "3.00s",
+    "sliderValue": 3,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "3.00s",
+    "total": "3.00s",
+    "sliderValue": 3,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0119,
+    "strongRatio": 0.0059
+   },
+   "timeAdvanced": 3
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "3.00s",
+   "sliderValue": 0,
+   "sliderMax": 3,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "3.00s",
+    "sliderValue": 0,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.01s",
+    "total": "3.00s",
+    "sliderValue": 0.015,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0057,
+    "strongRatio": 0.0024
+   },
+   "advanced": 0.015
+  },
+  "timeline": {
+   "target": 1.8,
+   "read": {
+    "current": "1.80s",
+    "total": "3.00s",
+    "sliderValue": 1.8,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0119,
+    "strongRatio": 0.0054
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "3.00s",
+    "sliderValue": 0,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.38s",
+    "total": "3.00s",
+    "sliderValue": 1.383,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0089,
+    "strongRatio": 0.0033
+   }
+  },
+  "params": [
+   {
+    "label": "物块质量 m",
+    "unit": "kg",
+    "min": "0.1",
+    "max": "10",
+    "step": "0.1",
+    "value": "1",
+    "desc": "放置在转盘上的物体质量",
+    "disabled": false
+   },
+   {
+    "label": "转动半径 r",
+    "unit": "m",
+    "min": "0.05",
+    "max": "1",
+    "step": "0.05",
+    "value": "0.3",
+    "desc": "物块到转盘中心的距离",
+    "disabled": false
+   },
+   {
+    "label": "角速度 ω",
+    "unit": "rad/s",
+    "min": "1",
+    "max": "15",
+    "step": "0.5",
+    "value": "5",
+    "desc": "转盘角速度",
+    "disabled": false
+   },
+   {
+    "label": "摩擦系数 μ",
+    "unit": "",
+    "min": "0",
+    "max": "1",
+    "step": "0.05",
+    "value": "0.5",
+    "desc": "物块与转盘间的静摩擦系数",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "10",
+    "step": "0.5",
+    "value": "3",
+    "desc": "仿真的总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "物块质量 m",
+   "from": "1",
+   "to": "3.1",
+   "diff": {
+    "changedRatio": 0.0035,
+    "strongRatio": 0.0007
+   },
+   "totalBefore": "3.00s",
+   "totalAfter": "3.00s"
+  },
+  "paramExtremes": {
+   "min": 0.1,
+   "max": 10,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 226.2,
+    "stdLum": 64.4,
+    "uniqueColors": 631,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.818,
+    "nonBgRatio": 0.1815,
+    "inkRatio": 0.1692,
+    "saturatedRatio": 0.0712,
+    "darkRatio": 0,
+    "whiteRatio": 0.817,
+    "edgeRatio": 0.0253,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 226.2,
+    "stdLum": 64.4,
+    "uniqueColors": 631,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.818,
+    "nonBgRatio": 0.1815,
+    "inkRatio": 0.1692,
+    "saturatedRatio": 0.0712,
+    "darkRatio": 0,
+    "whiteRatio": 0.817,
+    "edgeRatio": 0.0253,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/centrifugal/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 231.7,
+    "stdLum": 59.2,
+    "uniqueColors": 503,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.854,
+    "nonBgRatio": 0.1447,
+    "inkRatio": 0.1325,
+    "saturatedRatio": 0.0702,
+    "darkRatio": 0,
+    "whiteRatio": 0.854,
+    "edgeRatio": 0.0177,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "2",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/centrifugal/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 239.2,
+    "stdLum": 48.2,
+    "uniqueColors": 272,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.878,
+    "nonBgRatio": 0.1184,
+    "inkRatio": 0.0853,
+    "saturatedRatio": 0.0404,
+    "darkRatio": 0,
+    "whiteRatio": 0.875,
+    "edgeRatio": 0.0237,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "2",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/centrifugal/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.5,
+    "stdLum": 11.6,
+    "uniqueColors": 261,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.836,
+    "nonBgRatio": 0.0405,
+    "inkRatio": 0.0099,
+    "saturatedRatio": 0.0024,
+    "darkRatio": 0,
+    "whiteRatio": 0.125,
+    "edgeRatio": 0.0102,
+    "bbox": {
+     "x": 0,
+     "y": 17,
+     "width": 245,
+     "height": 343,
+     "areaRatio": 0.147
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "2",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/centrifugal/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 244,
+    "stdLum": 23.4,
+    "uniqueColors": 269,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.763,
+    "nonBgRatio": 0.2305,
+    "inkRatio": 0.0502,
+    "saturatedRatio": 0.0105,
+    "darkRatio": 0,
+    "whiteRatio": 0.671,
+    "edgeRatio": 0.0446,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "2",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "离心现象",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "离心现象",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "3.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 406,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty00.751.52.253t (s)02468y (m)当前实时状态时间 t0 s位置 x0.300 m位置 y0 m速度 vx0 m/s速度 vy1.500 m/s速率 |v|1.500 m/s加速度 |a|0 m/s²动能 Ek1.125 J势能 Ep—机械能 E—诊断报告求解方法解析解模型centrifugal计算耗时0.20 ms极值统计F_required7.500F_fricMax4.900omegaCrit4.041vCrit1.212omega5.000r00.300safetyFactor0.653slipStartT0slipStartR0.300范围检查⚠ω=5.00rad/s > ω_crit=4.04rad/s: 物块会滑动 (F_需=7.50N > F_实,max=4.90N)警告⚠物块做离心运动: t=0s 起滑动",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/centrifugal/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 88.5,
+   "stdLum": 91.8,
+   "uniqueColors": 1019,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.187,
+   "nonBgRatio": 0.8123,
+   "inkRatio": 0.791,
+   "saturatedRatio": 0.105,
+   "darkRatio": 0.039,
+   "whiteRatio": 0.185,
+   "edgeRatio": 0.0947,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 675,
+  "text": "按需讲解公式推导关闭公式说明离心运动: m=1kg, r=0.3m, ω=5.00rad/s, F_需=7.50N > F_实,max=4.90N (μg=0.5×9.8)推导过程1物块在转盘上做圆周运动，所需向心力 F_需 = m·ω²·rF_需 = m·ω²·rF_需 = 1 × 5.00² × 0.3 = 7.50 NF_需 = 7.50 N2实际能提供的最大静摩擦 F_实,max = μ·m·gF_实,max = μ·m·gF_实,max = 0.5 × 1 × 9.8 = 4.90 NF_实,max = 4.90 N3离心判据: 是否 F_需 > F_实,maxF_需 > F_实,max → 离心7.50 N > 4.90 N物块做离心运动 (向外滑动)4临界角速度: ω_crit = √(μ·g/r)ω_crit = √(μ·g/r)ω_crit = √(0.5×9.8/0.3) = 4.04 rad/s临界线速度 v_crit = 1.21 m/s5应用实例: 棉花糖机、超速弯道打滑、洗衣机脱水离心现象随处可见核心公式所需向心力F_需 = m·ω²·rm = 1 kgω ",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "centrifugal",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.3,
+   "stdLum": 41.8,
+   "uniqueColors": 1215,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.315,
+   "nonBgRatio": 0.2834,
+   "inkRatio": 0.078,
+   "saturatedRatio": 0.0482,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0643,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

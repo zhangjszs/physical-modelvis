@@ -1,0 +1,1466 @@
+{
+ "sceneId": "neutron-discovery",
+ "name": "中子发现 (查德威克实验)",
+ "model": "neutron-discovery",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:31:52.289Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/neutron-discovery/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 219,
+    "stdLum": 63.7,
+    "uniqueColors": 539,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.698,
+    "nonBgRatio": 0.2975,
+    "inkRatio": 0.2575,
+    "saturatedRatio": 0.0717,
+    "darkRatio": 0,
+    "whiteRatio": 0.7,
+    "edgeRatio": 0.0512,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/neutron-discovery/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 243.8,
+    "stdLum": 36.4,
+    "uniqueColors": 439,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.863,
+    "nonBgRatio": 0.1344,
+    "inkRatio": 0.0934,
+    "saturatedRatio": 0.0394,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.865,
+    "edgeRatio": 0.0261,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/neutron-discovery/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 247,
+    "stdLum": 30.7,
+    "uniqueColors": 521,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.915,
+    "nonBgRatio": 0.084,
+    "inkRatio": 0.0708,
+    "saturatedRatio": 0.0414,
+    "darkRatio": 0,
+    "whiteRatio": 0.917,
+    "edgeRatio": 0.0115,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/neutron-discovery/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 245.2,
+    "stdLum": 33.8,
+    "uniqueColors": 530,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.89,
+    "nonBgRatio": 0.109,
+    "inkRatio": 0.0905,
+    "saturatedRatio": 0.052,
+    "darkRatio": 0,
+    "whiteRatio": 0.891,
+    "edgeRatio": 0.0145,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/neutron-discovery/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 246,
+    "stdLum": 32.5,
+    "uniqueColors": 527,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.902,
+    "nonBgRatio": 0.0967,
+    "inkRatio": 0.0825,
+    "saturatedRatio": 0.049,
+    "darkRatio": 0,
+    "whiteRatio": 0.904,
+    "edgeRatio": 0.0122,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/neutron-discovery/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 247.1,
+    "stdLum": 30.4,
+    "uniqueColors": 580,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.918,
+    "nonBgRatio": 0.0817,
+    "inkRatio": 0.0732,
+    "saturatedRatio": 0.0453,
+    "darkRatio": 0,
+    "whiteRatio": 0.919,
+    "edgeRatio": 0.0085,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/neutron-discovery/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 30.9,
+    "stdLum": 31.5,
+    "uniqueColors": 321,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.816,
+    "nonBgRatio": 0.1402,
+    "inkRatio": 0.0846,
+    "saturatedRatio": 0.0326,
+    "darkRatio": 0.005,
+    "whiteRatio": 0.001,
+    "edgeRatio": 0.0817,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/neutron-discovery/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 28.9,
+    "stdLum": 27.7,
+    "uniqueColors": 365,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.841,
+    "nonBgRatio": 0.1187,
+    "inkRatio": 0.0642,
+    "saturatedRatio": 0.0297,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0687,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/neutron-discovery/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 25.3,
+    "stdLum": 18.5,
+    "uniqueColors": 455,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.942,
+    "nonBgRatio": 0.0423,
+    "inkRatio": 0.0253,
+    "saturatedRatio": 0.0127,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.026,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/neutron-discovery/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 25.3,
+    "stdLum": 17.8,
+    "uniqueColors": 426,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.933,
+    "nonBgRatio": 0.0532,
+    "inkRatio": 0.0294,
+    "saturatedRatio": 0.0143,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0285,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/neutron-discovery/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 25.3,
+    "stdLum": 18.7,
+    "uniqueColors": 465,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.936,
+    "nonBgRatio": 0.0515,
+    "inkRatio": 0.0259,
+    "saturatedRatio": 0.0144,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0266,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/neutron-discovery/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24.1,
+    "stdLum": 13.7,
+    "uniqueColors": 411,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.961,
+    "nonBgRatio": 0.0298,
+    "inkRatio": 0.0151,
+    "saturatedRatio": 0.0093,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0154,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "1.40s",
+   "sliderValue": 0,
+   "sliderMax": 1.4000000000000001,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "1.40s",
+    "sliderValue": 0,
+    "sliderMax": 1.4000000000000001,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.40s",
+    "total": "1.40s",
+    "sliderValue": 1.4,
+    "sliderMax": 1.4000000000000001,
+    "disabled": false
+   },
+   "paused": {
+    "current": "1.40s",
+    "total": "1.40s",
+    "sliderValue": 1.4,
+    "sliderMax": 1.4000000000000001,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "1.40s",
+    "total": "1.40s",
+    "sliderValue": 1.4,
+    "sliderMax": 1.4000000000000001,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.0019
+   },
+   "timeAdvanced": 1.4
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "1.40s",
+   "sliderValue": 0,
+   "sliderMax": 1.4000000000000001,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "1.40s",
+    "sliderValue": 0,
+    "sliderMax": 1.4000000000000001,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.20s",
+    "total": "1.40s",
+    "sliderValue": 0.2,
+    "sliderMax": 1.4000000000000001,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0036,
+    "strongRatio": 0.0007
+   },
+   "advanced": 0.2
+  },
+  "timeline": {
+   "target": 0.84,
+   "read": {
+    "current": "0.84s",
+    "total": "1.40s",
+    "sliderValue": 0.84,
+    "sliderMax": 1.4000000000000001,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0052,
+    "strongRatio": 0.0013
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "1.40s",
+    "sliderValue": 0,
+    "sliderMax": 1.4000000000000001,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.38s",
+    "total": "1.40s",
+    "sliderValue": 1.383,
+    "sliderMax": 1.4000000000000001,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0073,
+    "strongRatio": 0.0023
+   }
+  },
+  "params": [
+   {
+    "label": "α 粒子能量",
+    "unit": "MeV",
+    "min": "1",
+    "max": "10",
+    "step": "0.5",
+    "value": "5",
+    "desc": "α 粒子入射动能",
+    "disabled": false
+   },
+   {
+    "label": "靶核质量",
+    "unit": "u",
+    "min": "1",
+    "max": "14",
+    "step": "1",
+    "value": "1",
+    "desc": "靶核质量数 (氢=1, 氮=14)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "2",
+    "max": "10",
+    "step": "0.5",
+    "value": "5",
+    "desc": "仿真总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "α 粒子能量",
+   "from": "5",
+   "to": "3.5",
+   "diff": {
+    "changedRatio": 0.0035,
+    "strongRatio": 0.0007
+   },
+   "totalBefore": "1.40s",
+   "totalAfter": "1.40s"
+  },
+  "paramExtremes": {
+   "min": 1,
+   "max": 10,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 241.2,
+    "stdLum": 41.8,
+    "uniqueColors": 667,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.872,
+    "nonBgRatio": 0.1265,
+    "inkRatio": 0.1115,
+    "saturatedRatio": 0.0507,
+    "darkRatio": 0,
+    "whiteRatio": 0.874,
+    "edgeRatio": 0.0197,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 241.2,
+    "stdLum": 41.8,
+    "uniqueColors": 666,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.872,
+    "nonBgRatio": 0.1266,
+    "inkRatio": 0.1115,
+    "saturatedRatio": 0.0507,
+    "darkRatio": 0,
+    "whiteRatio": 0.874,
+    "edgeRatio": 0.0198,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/neutron-discovery/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 247.1,
+    "stdLum": 29,
+    "uniqueColors": 508,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.906,
+    "nonBgRatio": 0.0921,
+    "inkRatio": 0.0746,
+    "saturatedRatio": 0.049,
+    "darkRatio": 0,
+    "whiteRatio": 0.908,
+    "edgeRatio": 0.0118,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/neutron-discovery/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 247.5,
+    "stdLum": 26.6,
+    "uniqueColors": 422,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.89,
+    "nonBgRatio": 0.1042,
+    "inkRatio": 0.0629,
+    "saturatedRatio": 0.0394,
+    "darkRatio": 0,
+    "whiteRatio": 0.891,
+    "edgeRatio": 0.0226,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/neutron-discovery/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242,
+    "stdLum": 15.4,
+    "uniqueColors": 404,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.833,
+    "nonBgRatio": 0.0257,
+    "inkRatio": 0.0133,
+    "saturatedRatio": 0.0046,
+    "darkRatio": 0,
+    "whiteRatio": 0.143,
+    "edgeRatio": 0.0147,
+    "bbox": {
+     "x": 16,
+     "y": 20,
+     "width": 231,
+     "height": 274,
+     "areaRatio": 0.11
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/neutron-discovery/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 242.2,
+    "stdLum": 30.1,
+    "uniqueColors": 411,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.772,
+    "nonBgRatio": 0.2253,
+    "inkRatio": 0.0598,
+    "saturatedRatio": 0.017,
+    "darkRatio": 0,
+    "whiteRatio": 0.774,
+    "edgeRatio": 0.0614,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "中子发现 (查德威克实验)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.40s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "中子发现 (查德威克实验)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "1.40s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 3
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 2,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "反冲核速度 (a.u.) / 靶核质量 (u)",
+   "反冲动能 (MeV) / 靶核"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 257,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线反冲核速度 (a.u.) / 靶核质量 (u)0.444 – 1.6 1 u14 u反冲动能 (MeV) / 靶核1.28 – 1.383 MeV1 2 实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型neutron-discovery计算耗时0.10 ms极值统计E_alpha5.000M1.000KE_H3.200KE_N3.457ratioKE51.840✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/neutron-discovery/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 95.6,
+   "stdLum": 96.4,
+   "uniqueColors": 1173,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.207,
+   "nonBgRatio": 0.7917,
+   "inkRatio": 0.7635,
+   "saturatedRatio": 0.0873,
+   "darkRatio": 0.041,
+   "whiteRatio": 0.208,
+   "edgeRatio": 0.1145,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 204,
+  "text": "按需讲解公式推导关闭公式说明中子发现: E_α=5MeV, M=1u, KE_H/KE_N≈(14)^2推导过程1弹性正碰v_recoil = 2m_α/(m_α+M) · v_α氢靶反冲速度 ≈ 氮靶的 14 倍2中子质量推断m_n ≈ m_H (动能比值)KE_H/KE_N ≈ 14² → m_n ≈ m_p核心公式反冲速度v_recoil = 2m_αv_α/(m_α+M)m_alpha = 4 u",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "neutron-discovery",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.5,
+   "stdLum": 42.9,
+   "uniqueColors": 1223,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.41,
+   "nonBgRatio": 0.5035,
+   "inkRatio": 0.0897,
+   "saturatedRatio": 0.0428,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.0675,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

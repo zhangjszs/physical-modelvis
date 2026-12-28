@@ -1,0 +1,1500 @@
+{
+ "sceneId": "adiabatic-compression",
+ "name": "绝热压缩 (气体点火)",
+ "model": "adiabatic-compression",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:27:39.247Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/adiabatic-compression/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 210.9,
+    "stdLum": 72.9,
+    "uniqueColors": 313,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.621,
+    "nonBgRatio": 0.3752,
+    "inkRatio": 0.2736,
+    "saturatedRatio": 0.031,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.645,
+    "edgeRatio": 0.0454,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/adiabatic-compression/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 233.1,
+    "stdLum": 57.8,
+    "uniqueColors": 212,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.756,
+    "nonBgRatio": 0.2421,
+    "inkRatio": 0.1212,
+    "saturatedRatio": 0.0076,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.782,
+    "edgeRatio": 0.0236,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/adiabatic-compression/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 238.7,
+    "stdLum": 50.3,
+    "uniqueColors": 299,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.824,
+    "nonBgRatio": 0.1759,
+    "inkRatio": 0.0907,
+    "saturatedRatio": 0.0062,
+    "darkRatio": 0,
+    "whiteRatio": 0.847,
+    "edgeRatio": 0.0109,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/adiabatic-compression/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 242.2,
+    "stdLum": 44.5,
+    "uniqueColors": 274,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.859,
+    "nonBgRatio": 0.1398,
+    "inkRatio": 0.0713,
+    "saturatedRatio": 0.0046,
+    "darkRatio": 0,
+    "whiteRatio": 0.876,
+    "edgeRatio": 0.0123,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/adiabatic-compression/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 241.5,
+    "stdLum": 46,
+    "uniqueColors": 259,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.853,
+    "nonBgRatio": 0.146,
+    "inkRatio": 0.0752,
+    "saturatedRatio": 0.0049,
+    "darkRatio": 0,
+    "whiteRatio": 0.872,
+    "edgeRatio": 0.0105,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/adiabatic-compression/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 244.5,
+    "stdLum": 40.9,
+    "uniqueColors": 285,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.89,
+    "nonBgRatio": 0.1099,
+    "inkRatio": 0.0573,
+    "saturatedRatio": 0.0039,
+    "darkRatio": 0,
+    "whiteRatio": 0.905,
+    "edgeRatio": 0.0069,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/adiabatic-compression/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 29.1,
+    "stdLum": 24,
+    "uniqueColors": 217,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.79,
+    "nonBgRatio": 0.1777,
+    "inkRatio": 0.1367,
+    "saturatedRatio": 0.0317,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0466,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/adiabatic-compression/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 28.4,
+    "stdLum": 21.6,
+    "uniqueColors": 227,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.77,
+    "nonBgRatio": 0.2015,
+    "inkRatio": 0.1734,
+    "saturatedRatio": 0.0192,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0403,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/adiabatic-compression/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 26,
+    "stdLum": 16.1,
+    "uniqueColors": 239,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.861,
+    "nonBgRatio": 0.1242,
+    "inkRatio": 0.1117,
+    "saturatedRatio": 0.0121,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0221,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/adiabatic-compression/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 24.7,
+    "stdLum": 13.3,
+    "uniqueColors": 228,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.924,
+    "nonBgRatio": 0.0656,
+    "inkRatio": 0.0527,
+    "saturatedRatio": 0.0067,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0179,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/adiabatic-compression/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 26.2,
+    "stdLum": 16.5,
+    "uniqueColors": 227,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.849,
+    "nonBgRatio": 0.1429,
+    "inkRatio": 0.1238,
+    "saturatedRatio": 0.0106,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0215,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/adiabatic-compression/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 25.2,
+    "stdLum": 13.2,
+    "uniqueColors": 226,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.885,
+    "nonBgRatio": 0.1086,
+    "inkRatio": 0.0977,
+    "saturatedRatio": 0.0084,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0136,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0207,
+    "strongRatio": 0.0144
+   },
+   "timeAdvanced": 6
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0031,
+    "strongRatio": 0.0003
+   },
+   "advanced": 0
+  },
+  "timeline": {
+   "target": 3.6,
+   "read": {
+    "current": "3.60s",
+    "total": "6.00s",
+    "sliderValue": 3.6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0052,
+    "strongRatio": 0.0013
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.38s",
+    "total": "6.00s",
+    "sliderValue": 1.383,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0356,
+    "strongRatio": 0.0098
+   }
+  },
+  "params": [
+   {
+    "label": "初始温度 T₁",
+    "unit": "K",
+    "min": "250",
+    "max": "400",
+    "step": "5",
+    "value": "300",
+    "desc": "压缩前气体初温 (K)",
+    "disabled": false
+   },
+   {
+    "label": "压缩比 r = V₁/V₂",
+    "unit": "",
+    "min": "3",
+    "max": "20",
+    "step": "0.5",
+    "value": "9",
+    "desc": "汽油机典型压缩比 8~12; 柴油机 15~22",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "1",
+    "max": "30",
+    "step": "0.5",
+    "value": "5",
+    "desc": "绝热 T-p-V 曲线展示时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "初始温度 T₁",
+   "from": "300",
+   "to": "295",
+   "diff": {
+    "changedRatio": 0.073,
+    "strongRatio": 0.0565
+   },
+   "totalBefore": "6.00s",
+   "totalAfter": "6.00s"
+  },
+  "paramExtremes": {
+   "min": 250,
+   "max": 400,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 234.5,
+    "stdLum": 55,
+    "uniqueColors": 555,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.824,
+    "nonBgRatio": 0.1749,
+    "inkRatio": 0.12,
+    "saturatedRatio": 0.015,
+    "darkRatio": 0,
+    "whiteRatio": 0.843,
+    "edgeRatio": 0.03,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 234.5,
+    "stdLum": 55,
+    "uniqueColors": 556,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.824,
+    "nonBgRatio": 0.1749,
+    "inkRatio": 0.12,
+    "saturatedRatio": 0.015,
+    "darkRatio": 0,
+    "whiteRatio": 0.843,
+    "edgeRatio": 0.03,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/adiabatic-compression/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 240.2,
+    "stdLum": 47.3,
+    "uniqueColors": 372,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.856,
+    "nonBgRatio": 0.1421,
+    "inkRatio": 0.0834,
+    "saturatedRatio": 0.012,
+    "darkRatio": 0,
+    "whiteRatio": 0.877,
+    "edgeRatio": 0.0225,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/adiabatic-compression/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 234.4,
+    "stdLum": 54.4,
+    "uniqueColors": 288,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.77,
+    "nonBgRatio": 0.2268,
+    "inkRatio": 0.1184,
+    "saturatedRatio": 0.0135,
+    "darkRatio": 0,
+    "whiteRatio": 0.799,
+    "edgeRatio": 0.0271,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/adiabatic-compression/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.5,
+    "stdLum": 10.8,
+    "uniqueColors": 182,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.0312,
+    "inkRatio": 0.0097,
+    "saturatedRatio": 0.0028,
+    "darkRatio": 0,
+    "whiteRatio": 0.138,
+    "edgeRatio": 0.0097,
+    "bbox": {
+     "x": 0,
+     "y": 20,
+     "width": 247,
+     "height": 341,
+     "areaRatio": 0.147
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/adiabatic-compression/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 243,
+    "stdLum": 22.7,
+    "uniqueColors": 176,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.726,
+    "nonBgRatio": 0.2731,
+    "inkRatio": 0.0497,
+    "saturatedRatio": 0.0134,
+    "darkRatio": 0,
+    "whiteRatio": 0.725,
+    "edgeRatio": 0.0463,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "绝热压缩 (气体点火)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [
+  {
+   "sceneId": "adiabatic-compression",
+   "category": "单步无效",
+   "severity": "major",
+   "mode": "3d",
+   "viewport": "1440x900",
+   "reproduction": "打开「绝热压缩 (气体点火)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/adiabatic-compression/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   }
+  }
+ ],
+ "initial": {
+  "heading": "绝热压缩 (气体点火)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "6.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 3
+ },
+ "dataDrawer": {
+  "svgCount": 3,
+  "pathCount": 3,
+  "polylineCount": 3,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "温度 T (K) / 压缩比 r = V1/V2",
+   "压强 p (kPa) / 体积 V (L)",
+   "绝热不变量 p·V^γ (kPa·L^γ) / 体积 V (L)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 430,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线温度 T (K) / 压缩比 r = V1/V2300 – 722.467 K1 9 压强 p (kPa) / 体积 V (L)101.3 – 2195.58 kPa2.73577 L24.6219 L绝热不变量 p·V^γ (kPa·L^γ) / 体积 V (L)8983.8 – 8983.8 kPa·L^γ2.73577 L24.6219 L实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型adiabatic-compression计算耗时0.00 ms极值统计gamma1.400compressionRatio9.000T1_K300.000T2_K722.467p1_Pa101300.000p2_Pa2.196e+6V1_L24.622V2_L2.736ignitionPossible1.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/adiabatic-compression/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 94,
+   "stdLum": 96,
+   "uniqueColors": 1013,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.204,
+   "nonBgRatio": 0.7945,
+   "inkRatio": 0.7599,
+   "saturatedRatio": 0.0732,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.208,
+   "edgeRatio": 0.1155,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 509,
+  "text": "按需讲解公式推导关闭公式说明绝热压缩: r=9, gamma=1.4, T1=300.0K -> T2=722.5K (449C) -> 可自燃推导过程1绝热方程 (泊松)T * V^(gamma-1) = constT2 = T1 * r^(gamma-1) = 300 * 9^(0.40) = 722.5 K2终态压强p * V^gamma = constp2 = p1 * r^gamma = 101.3 * 9^1.40 = 2196 kPa3绝热压缩功W = (p2*V2 - p1*V1) / (gamma - 1)V_ratio = 0.1114点火判定T2 > T_ignition (约 600K 柴油自燃)T2 = 449C -> 可以自燃核心公式Adiabatic temperatureT2 = T1 * r^(gamma-1)T1 = 300 Kr = 9 gammaMinus1 = 0.4 T2 = 722.47 KAdiabatic pressurep2 = p1 * r^gammap1 = 101300 Par = 9 gamma = 1.4 p2 = 2195",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "adiabatic-compression",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.6,
+   "stdLum": 42.2,
+   "uniqueColors": 1127,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.391,
+   "nonBgRatio": 0.524,
+   "inkRatio": 0.113,
+   "saturatedRatio": 0.0425,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0653,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

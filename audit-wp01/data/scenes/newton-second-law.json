@@ -1,0 +1,1514 @@
+{
+ "sceneId": "newton-second-law",
+ "name": "牛顿第二定律 F=ma",
+ "model": "newton-second-law",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:50:22.768Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/newton-second-law/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 221.8,
+    "stdLum": 62.3,
+    "uniqueColors": 464,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.741,
+    "nonBgRatio": 0.2545,
+    "inkRatio": 0.217,
+    "saturatedRatio": 0.0513,
+    "darkRatio": 0,
+    "whiteRatio": 0.741,
+    "edgeRatio": 0.0502,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/newton-second-law/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 246.5,
+    "stdLum": 32,
+    "uniqueColors": 296,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.903,
+    "nonBgRatio": 0.0946,
+    "inkRatio": 0.0558,
+    "saturatedRatio": 0.0197,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.902,
+    "edgeRatio": 0.0261,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/newton-second-law/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 249.8,
+    "stdLum": 24.9,
+    "uniqueColors": 379,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.956,
+    "nonBgRatio": 0.0439,
+    "inkRatio": 0.0321,
+    "saturatedRatio": 0.0205,
+    "darkRatio": 0,
+    "whiteRatio": 0.956,
+    "edgeRatio": 0.013,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/newton-second-law/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 248.4,
+    "stdLum": 28.2,
+    "uniqueColors": 383,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.94,
+    "nonBgRatio": 0.059,
+    "inkRatio": 0.0425,
+    "saturatedRatio": 0.027,
+    "darkRatio": 0,
+    "whiteRatio": 0.94,
+    "edgeRatio": 0.017,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/newton-second-law/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 249,
+    "stdLum": 26.7,
+    "uniqueColors": 422,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.949,
+    "nonBgRatio": 0.0504,
+    "inkRatio": 0.0376,
+    "saturatedRatio": 0.0264,
+    "darkRatio": 0,
+    "whiteRatio": 0.949,
+    "edgeRatio": 0.0143,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/newton-second-law/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 250,
+    "stdLum": 24.7,
+    "uniqueColors": 455,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.962,
+    "nonBgRatio": 0.0379,
+    "inkRatio": 0.0307,
+    "saturatedRatio": 0.0238,
+    "darkRatio": 0,
+    "whiteRatio": 0.962,
+    "edgeRatio": 0.0097,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/newton-second-law/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 462
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 29.8,
+    "stdLum": 33.1,
+    "uniqueColors": 322,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.68,
+    "nonBgRatio": 0.2078,
+    "inkRatio": 0.0705,
+    "saturatedRatio": 0.0408,
+    "darkRatio": 0.007,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0645,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.68
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/newton-second-law/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 462
+   },
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 29.6,
+    "stdLum": 27.2,
+    "uniqueColors": 346,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.465,
+    "nonBgRatio": 0.4513,
+    "inkRatio": 0.0601,
+    "saturatedRatio": 0.0334,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0524,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/newton-second-law/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 25.3,
+    "stdLum": 15.4,
+    "uniqueColors": 364,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.697,
+    "nonBgRatio": 0.2777,
+    "inkRatio": 0.023,
+    "saturatedRatio": 0.0105,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0221,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/newton-second-law/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 26.3,
+    "stdLum": 18,
+    "uniqueColors": 381,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.586,
+    "nonBgRatio": 0.3746,
+    "inkRatio": 0.0306,
+    "saturatedRatio": 0.0141,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0295,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/newton-second-law/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 25.4,
+    "stdLum": 15.6,
+    "uniqueColors": 383,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.663,
+    "nonBgRatio": 0.3056,
+    "inkRatio": 0.0236,
+    "saturatedRatio": 0.0098,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0229,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/newton-second-law/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24.4,
+    "stdLum": 11.5,
+    "uniqueColors": 333,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.72,
+    "nonBgRatio": 0.2558,
+    "inkRatio": 0.0132,
+    "saturatedRatio": 0.0053,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0121,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "5.00s",
+   "sliderValue": 0,
+   "sliderMax": 5,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "during": {
+    "current": "3.53s",
+    "total": "5.00s",
+    "sliderValue": 3.533,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "paused": {
+    "current": "5.00s",
+    "total": "5.00s",
+    "sliderValue": 5,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "5.00s",
+    "total": "5.00s",
+    "sliderValue": 5,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0079,
+    "strongRatio": 0.0027
+   },
+   "timeAdvanced": 3.53
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "5.00s",
+   "sliderValue": 0,
+   "sliderMax": 5,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.01s",
+    "total": "5.00s",
+    "sliderValue": 0.01,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0035,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0.01
+  },
+  "timeline": {
+   "target": 3,
+   "read": {
+    "current": "3.00s",
+    "total": "5.00s",
+    "sliderValue": 3,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.002
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.43s",
+    "total": "5.00s",
+    "sliderValue": 1.433,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0118,
+    "strongRatio": 0.0051
+   }
+  },
+  "params": [
+   {
+    "label": "合外力 F",
+    "unit": "N",
+    "min": "-100",
+    "max": "100",
+    "step": "0.5",
+    "value": "10",
+    "desc": "作用在物体上的合外力 (正=向右，负=向左)",
+    "disabled": false
+   },
+   {
+    "label": "物体质量 m",
+    "unit": "kg",
+    "min": "0.1",
+    "max": "50",
+    "step": "0.1",
+    "value": "2",
+    "desc": "物体质量 (kg)",
+    "disabled": false
+   },
+   {
+    "label": "初速度 v₀",
+    "unit": "m/s",
+    "min": "-50",
+    "max": "50",
+    "step": "0.5",
+    "value": "0",
+    "desc": "物体初始速度",
+    "disabled": false
+   },
+   {
+    "label": "考虑摩擦 (1=是 0=否)",
+    "unit": "",
+    "min": "0",
+    "max": "1",
+    "step": "1",
+    "value": "0",
+    "desc": "是否考虑地面滑动摩擦力",
+    "disabled": false
+   },
+   {
+    "label": "摩擦系数 μ",
+    "unit": "",
+    "min": "0",
+    "max": "1",
+    "step": "0.01",
+    "value": "0.2",
+    "desc": "地面与物体间的动摩擦因数",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "30",
+    "step": "0.5",
+    "value": "5",
+    "desc": "仿真的总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "合外力 F",
+   "from": "10",
+   "to": "-40",
+   "diff": {
+    "changedRatio": 0.3717,
+    "strongRatio": 0.2851
+   },
+   "totalBefore": "5.00s",
+   "totalAfter": "5.00s"
+  },
+  "paramExtremes": {
+   "min": -100,
+   "max": 100,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 29.9,
+    "stdLum": 30,
+    "uniqueColors": 325,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.709,
+    "nonBgRatio": 0.2493,
+    "inkRatio": 0.1722,
+    "saturatedRatio": 0.0036,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0142,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 29.9,
+    "stdLum": 30,
+    "uniqueColors": 325,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.709,
+    "nonBgRatio": 0.2493,
+    "inkRatio": 0.1722,
+    "saturatedRatio": 0.0036,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0142,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/newton-second-law/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 250.3,
+    "stdLum": 22.1,
+    "uniqueColors": 405,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.957,
+    "nonBgRatio": 0.0414,
+    "inkRatio": 0.0278,
+    "saturatedRatio": 0.0265,
+    "darkRatio": 0,
+    "whiteRatio": 0.958,
+    "edgeRatio": 0.0141,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/newton-second-law/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 250.3,
+    "stdLum": 19.6,
+    "uniqueColors": 275,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.936,
+    "nonBgRatio": 0.0608,
+    "inkRatio": 0.0251,
+    "saturatedRatio": 0.0197,
+    "darkRatio": 0,
+    "whiteRatio": 0.934,
+    "edgeRatio": 0.0226,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/newton-second-law/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 245.5,
+    "stdLum": 15.7,
+    "uniqueColors": 340,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.61,
+    "nonBgRatio": 0.3727,
+    "inkRatio": 0.0208,
+    "saturatedRatio": 0.008,
+    "darkRatio": 0,
+    "whiteRatio": 0.52,
+    "edgeRatio": 0.0203,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/newton-second-law/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 244.4,
+    "stdLum": 27.3,
+    "uniqueColors": 306,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.907,
+    "nonBgRatio": 0.0854,
+    "inkRatio": 0.0541,
+    "saturatedRatio": 0.0272,
+    "darkRatio": 0,
+    "whiteRatio": 0.789,
+    "edgeRatio": 0.0475,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "牛顿第二定律 F=ma",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "牛顿第二定律 F=ma",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "5.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 6
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 273,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty0245t (s)01234y (m)当前实时状态时间 t0 s位置 x0 m位置 y0 m速度 vx0 m/s速度 vy0 m/s速率 |v|0 m/s加速度 |a|5.000 m/s²动能 Ek0 J势能 Ep0 J机械能 E0 J诊断报告求解方法解析解模型newton-second-law计算耗时0.30 ms极值统计acceleration5.000maxSpeed25.000finalKineticEnergy625.000displacement62.500✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/newton-second-law/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 94.7,
+   "stdLum": 96.2,
+   "uniqueColors": 1054,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.218,
+   "nonBgRatio": 0.7801,
+   "inkRatio": 0.7566,
+   "saturatedRatio": 0.0903,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.218,
+   "edgeRatio": 0.0959,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 400,
+  "text": "按需讲解公式推导关闭公式说明物体 m=2kg 受合力 F=(10.00, 0.00)N 作用，产生加速度 a=(5.000, 0.000)m/s²推导过程1由牛顿第二定律求加速度a = F / ma = 10.00N / 2kg = 5.000 m/s²a = (5.000, 0.000) m/s²2速度变化规律v = v₀ + atv = 0 + 5.000 × 5v = 25.000 m/s3位移变化规律x = x₀ + v₀t + ½at²Δx = 0 × 5 + ½ × 5.000 × 5²Δx = 62.500 m核心公式牛顿第二定律a = F/mF = 10 Nm = 2 kga = 5 m/s²速度公式v = v₀ + atv₀ = 0 m/sa = 5 m/s²t = 5 s位移公式x = x₀ + v₀t + ½at²v₀ = 0 m/sa = 5 m/s²t = 5 s",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "newton-second-law",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.3,
+   "stdLum": 41.5,
+   "uniqueColors": 1126,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.295,
+   "nonBgRatio": 0.6149,
+   "inkRatio": 0.0938,
+   "saturatedRatio": 0.0543,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0644,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

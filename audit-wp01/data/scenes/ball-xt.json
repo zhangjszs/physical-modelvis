@@ -1,0 +1,1516 @@
+{
+ "sceneId": "ball-xt",
+ "name": "小球 x-t 图像 (简谐运动)",
+ "model": "simple-pendulum",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:04:13.005Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/ball-xt/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 213.6,
+    "stdLum": 70.1,
+    "uniqueColors": 508,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.69,
+    "nonBgRatio": 0.3053,
+    "inkRatio": 0.2644,
+    "saturatedRatio": 0.0455,
+    "darkRatio": 0,
+    "whiteRatio": 0.689,
+    "edgeRatio": 0.0859,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/ball-xt/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 236.4,
+    "stdLum": 52.2,
+    "uniqueColors": 455,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.837,
+    "nonBgRatio": 0.1598,
+    "inkRatio": 0.1147,
+    "saturatedRatio": 0.0215,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.837,
+    "edgeRatio": 0.0639,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/ball-xt/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 240.2,
+    "stdLum": 48.3,
+    "uniqueColors": 523,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.896,
+    "nonBgRatio": 0.1035,
+    "inkRatio": 0.0864,
+    "saturatedRatio": 0.0196,
+    "darkRatio": 0,
+    "whiteRatio": 0.895,
+    "edgeRatio": 0.0337,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/ball-xt/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 243.2,
+    "stdLum": 42.6,
+    "uniqueColors": 503,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.909,
+    "nonBgRatio": 0.0894,
+    "inkRatio": 0.0696,
+    "saturatedRatio": 0.0143,
+    "darkRatio": 0,
+    "whiteRatio": 0.909,
+    "edgeRatio": 0.0329,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/ball-xt/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 242.6,
+    "stdLum": 44.1,
+    "uniqueColors": 522,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.91,
+    "nonBgRatio": 0.0886,
+    "inkRatio": 0.0723,
+    "saturatedRatio": 0.0156,
+    "darkRatio": 0,
+    "whiteRatio": 0.91,
+    "edgeRatio": 0.0304,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/ball-xt/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 245.4,
+    "stdLum": 39.3,
+    "uniqueColors": 572,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.936,
+    "nonBgRatio": 0.0634,
+    "inkRatio": 0.0539,
+    "saturatedRatio": 0.0119,
+    "darkRatio": 0,
+    "whiteRatio": 0.936,
+    "edgeRatio": 0.0203,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/ball-xt/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 35.2,
+    "stdLum": 39,
+    "uniqueColors": 310,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.664,
+    "nonBgRatio": 0.2545,
+    "inkRatio": 0.1163,
+    "saturatedRatio": 0.1074,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1188,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/ball-xt/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 33.4,
+    "stdLum": 35.6,
+    "uniqueColors": 372,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.674,
+    "nonBgRatio": 0.2474,
+    "inkRatio": 0.1059,
+    "saturatedRatio": 0.1153,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1068,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/ball-xt/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 26.6,
+    "stdLum": 21.5,
+    "uniqueColors": 359,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.871,
+    "nonBgRatio": 0.0985,
+    "inkRatio": 0.0408,
+    "saturatedRatio": 0.0439,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0431,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/ball-xt/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 27.6,
+    "stdLum": 24.4,
+    "uniqueColors": 381,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.866,
+    "nonBgRatio": 0.1093,
+    "inkRatio": 0.0501,
+    "saturatedRatio": 0.0485,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0495,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/ball-xt/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 26.7,
+    "stdLum": 21.7,
+    "uniqueColors": 357,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.863,
+    "nonBgRatio": 0.108,
+    "inkRatio": 0.0414,
+    "saturatedRatio": 0.0461,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0433,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/ball-xt/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24.8,
+    "stdLum": 15.7,
+    "uniqueColors": 375,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.923,
+    "nonBgRatio": 0.0589,
+    "inkRatio": 0.0227,
+    "saturatedRatio": 0.0252,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0239,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "10.00s",
+   "sliderValue": 0,
+   "sliderMax": 10,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "during": {
+    "current": "2.92s",
+    "total": "10.00s",
+    "sliderValue": 2.917,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "paused": {
+    "current": "5.50s",
+    "total": "10.00s",
+    "sliderValue": 5.5,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "5.50s",
+    "total": "10.00s",
+    "sliderValue": 5.5,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0087,
+    "strongRatio": 0.0027
+   },
+   "timeAdvanced": 2.92
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "10.00s",
+   "sliderValue": 0,
+   "sliderMax": 10,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.01s",
+    "total": "10.00s",
+    "sliderValue": 0.01,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0034,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0.01
+  },
+  "timeline": {
+   "target": 6,
+   "read": {
+    "current": "6.00s",
+    "total": "10.00s",
+    "sliderValue": 6,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0071,
+    "strongRatio": 0.0019
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.40s",
+    "total": "10.00s",
+    "sliderValue": 1.4,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0087,
+    "strongRatio": 0.0031
+   }
+  },
+  "params": [
+   {
+    "label": "摆长 L",
+    "unit": "m",
+    "min": "0.2",
+    "max": "5",
+    "step": "0.05",
+    "value": "1",
+    "desc": "摆线长度 (m)",
+    "disabled": false
+   },
+   {
+    "label": "初始摆角 θ₀",
+    "unit": "°",
+    "min": "1",
+    "max": "80",
+    "step": "1",
+    "value": "15",
+    "desc": "初始偏离竖直方向角度",
+    "disabled": false
+   },
+   {
+    "label": "摆球质量 m",
+    "unit": "kg",
+    "min": "0.1",
+    "max": "5",
+    "step": "0.1",
+    "value": "1",
+    "desc": "摆球质量",
+    "disabled": false
+   },
+   {
+    "label": "重力加速度 g",
+    "unit": "m/s²",
+    "min": "1",
+    "max": "30",
+    "step": "0.1",
+    "value": "9.8",
+    "desc": "重力加速度",
+    "disabled": false
+   },
+   {
+    "label": "阻尼系数",
+    "unit": "",
+    "min": "0",
+    "max": "2",
+    "step": "0.05",
+    "value": "0",
+    "desc": "0=无阻尼",
+    "disabled": false
+   },
+   {
+    "label": "动画时长",
+    "unit": "s",
+    "min": "1",
+    "max": "60",
+    "step": "1",
+    "value": "10",
+    "desc": "动画播放时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "摆长 L",
+   "from": "1",
+   "to": "1.65",
+   "diff": {
+    "changedRatio": 0.0088,
+    "strongRatio": 0.0036
+   },
+   "totalBefore": "10.00s",
+   "totalAfter": "10.00s"
+  },
+  "paramExtremes": {
+   "min": 0.2,
+   "max": 5,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 238,
+    "stdLum": 50.8,
+    "uniqueColors": 647,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.881,
+    "nonBgRatio": 0.1183,
+    "inkRatio": 0.1014,
+    "saturatedRatio": 0.0185,
+    "darkRatio": 0,
+    "whiteRatio": 0.88,
+    "edgeRatio": 0.0369,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 237.4,
+    "stdLum": 51.4,
+    "uniqueColors": 682,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.874,
+    "nonBgRatio": 0.1247,
+    "inkRatio": 0.1066,
+    "saturatedRatio": 0.0216,
+    "darkRatio": 0,
+    "whiteRatio": 0.874,
+    "edgeRatio": 0.0381,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/ball-xt/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 243.8,
+    "stdLum": 41.7,
+    "uniqueColors": 517,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.914,
+    "nonBgRatio": 0.084,
+    "inkRatio": 0.0641,
+    "saturatedRatio": 0.0156,
+    "darkRatio": 0,
+    "whiteRatio": 0.915,
+    "edgeRatio": 0.03,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/ball-xt/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 239.6,
+    "stdLum": 46.6,
+    "uniqueColors": 453,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.849,
+    "nonBgRatio": 0.1476,
+    "inkRatio": 0.0918,
+    "saturatedRatio": 0.0214,
+    "darkRatio": 0,
+    "whiteRatio": 0.848,
+    "edgeRatio": 0.0604,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/ball-xt/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 241.9,
+    "stdLum": 14.3,
+    "uniqueColors": 216,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.0555,
+    "inkRatio": 0.0226,
+    "saturatedRatio": 0.0158,
+    "darkRatio": 0,
+    "whiteRatio": 0.135,
+    "edgeRatio": 0.0229,
+    "bbox": {
+     "x": 19,
+     "y": 13,
+     "width": 217,
+     "height": 348,
+     "areaRatio": 0.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/ball-xt/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 242,
+    "stdLum": 27.5,
+    "uniqueColors": 217,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.722,
+    "nonBgRatio": 0.274,
+    "inkRatio": 0.0916,
+    "saturatedRatio": 0.0597,
+    "darkRatio": 0,
+    "whiteRatio": 0.747,
+    "edgeRatio": 0.0887,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "小球 x-t 图像 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "小球 x-t 图像 (简谐运动)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "10.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 6
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 297,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty036910t (s)00.250.50.751y (m)当前实时状态时间 t0 s位置 x0.259 m位置 y0.966 m速度 vx0 m/s速度 vy0 m/s速率 |v|0 m/s加速度 |a|2.536 m/s²动能 Ek0 J势能 Ep0.334 J机械能 E0.334 J诊断报告求解方法数值积分模型simple-pendulum计算耗时0.70 ms守恒量检查机械能✓ 守恒极值统计periodSmall2.007omegaSmall3.130maxThetaDeg15.000maxOmega0.817✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/ball-xt/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 94,
+   "stdLum": 95.9,
+   "uniqueColors": 1036,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.215,
+   "nonBgRatio": 0.784,
+   "inkRatio": 0.7603,
+   "saturatedRatio": 0.0858,
+   "darkRatio": 0.041,
+   "whiteRatio": 0.214,
+   "edgeRatio": 0.1054,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 400,
+  "text": "按需讲解公式推导关闭公式说明单摆: L=1m, g=9.8m/s², θ₀=15.0°, T(小角度)=2.01s, f=0.498Hz推导过程1小角度周期公式T = 2π√(L/g)T = 2π√(1/9.8) = 2.007 s2角频率ω = √(g/L)ω = √(9.8/1) = 3.130 rad/s3最大回复力 (小角度)F_max = mg·sinθ₀F_max = 1×9.8×sin14.999999999999998° = 2.54 N4能量转换E = ½mv² + mgh = const无阻尼: 机械能守恒核心公式周期公式T = 2π√(L/g)L = 1 mg = 9.8 m/s²T = 2.007089923154493 s回复力F = −mg·sinθ ≈ −mgθ (小角度)m = 1 kgg = 9.8 m/s²能量E = ½mv² + mgh = const",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "ball-xt",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.1,
+   "stdLum": 43.5,
+   "uniqueColors": 1170,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.394,
+   "nonBgRatio": 0.5134,
+   "inkRatio": 0.0952,
+   "saturatedRatio": 0.0526,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0744,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

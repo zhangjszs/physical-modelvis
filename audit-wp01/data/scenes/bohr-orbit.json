@@ -1,0 +1,1466 @@
+{
+ "sceneId": "bohr-orbit",
+ "name": "玻尔氢原子模型 (轨道能级)",
+ "model": "bohr-model",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:37:12.733Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/bohr-orbit/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 223.7,
+    "stdLum": 61.6,
+    "uniqueColors": 454,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.753,
+    "nonBgRatio": 0.2426,
+    "inkRatio": 0.2027,
+    "saturatedRatio": 0.0378,
+    "darkRatio": 0,
+    "whiteRatio": 0.753,
+    "edgeRatio": 0.0425,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/bohr-orbit/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 247.8,
+    "stdLum": 30.1,
+    "uniqueColors": 343,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.908,
+    "nonBgRatio": 0.0903,
+    "inkRatio": 0.0438,
+    "saturatedRatio": 0.0088,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.907,
+    "edgeRatio": 0.0207,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/bohr-orbit/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 251.5,
+    "stdLum": 20.3,
+    "uniqueColors": 411,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.968,
+    "nonBgRatio": 0.0311,
+    "inkRatio": 0.0184,
+    "saturatedRatio": 0.0068,
+    "darkRatio": 0,
+    "whiteRatio": 0.968,
+    "edgeRatio": 0.0084,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/bohr-orbit/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 251.4,
+    "stdLum": 20.4,
+    "uniqueColors": 392,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.963,
+    "nonBgRatio": 0.0358,
+    "inkRatio": 0.0194,
+    "saturatedRatio": 0.0051,
+    "darkRatio": 0,
+    "whiteRatio": 0.963,
+    "edgeRatio": 0.0093,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/bohr-orbit/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 251.7,
+    "stdLum": 19.5,
+    "uniqueColors": 419,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.97,
+    "nonBgRatio": 0.0295,
+    "inkRatio": 0.0171,
+    "saturatedRatio": 0.0055,
+    "darkRatio": 0,
+    "whiteRatio": 0.969,
+    "edgeRatio": 0.0082,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/bohr-orbit/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 252.5,
+    "stdLum": 16.6,
+    "uniqueColors": 412,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.981,
+    "nonBgRatio": 0.0181,
+    "inkRatio": 0.0115,
+    "saturatedRatio": 0.0042,
+    "darkRatio": 0,
+    "whiteRatio": 0.981,
+    "edgeRatio": 0.0055,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/bohr-orbit/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 32.2,
+    "stdLum": 36.6,
+    "uniqueColors": 103,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.781,
+    "nonBgRatio": 0.1647,
+    "inkRatio": 0.0789,
+    "saturatedRatio": 0.002,
+    "darkRatio": 0.009,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1147,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/bohr-orbit/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0,
+    "meanLum": 30.3,
+    "stdLum": 31.3,
+    "uniqueColors": 240,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.773,
+    "nonBgRatio": 0.171,
+    "inkRatio": 0.0769,
+    "saturatedRatio": 0.0111,
+    "darkRatio": 0.008,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1051,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 421,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/bohr-orbit/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 25.2,
+    "stdLum": 17.1,
+    "uniqueColors": 227,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.91,
+    "nonBgRatio": 0.0679,
+    "inkRatio": 0.0291,
+    "saturatedRatio": 0.003,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0396,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/bohr-orbit/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 25.2,
+    "stdLum": 17.6,
+    "uniqueColors": 252,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.926,
+    "nonBgRatio": 0.059,
+    "inkRatio": 0.0279,
+    "saturatedRatio": 0.0051,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0366,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/bohr-orbit/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 25.3,
+    "stdLum": 17.3,
+    "uniqueColors": 230,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.901,
+    "nonBgRatio": 0.079,
+    "inkRatio": 0.0308,
+    "saturatedRatio": 0.0026,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0424,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/bohr-orbit/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24.1,
+    "stdLum": 12.5,
+    "uniqueColors": 230,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.939,
+    "nonBgRatio": 0.0467,
+    "inkRatio": 0.0182,
+    "saturatedRatio": 0.0014,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0249,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "2.00s",
+   "sliderValue": 0,
+   "sliderMax": 2,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "2.00s",
+    "sliderValue": 0,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "during": {
+    "current": "2.00s",
+    "total": "2.00s",
+    "sliderValue": 2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "paused": {
+    "current": "2.00s",
+    "total": "2.00s",
+    "sliderValue": 2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "2.00s",
+    "total": "2.00s",
+    "sliderValue": 2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0073,
+    "strongRatio": 0.0024
+   },
+   "timeAdvanced": 2
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "2.00s",
+   "sliderValue": 0,
+   "sliderMax": 2,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "2.00s",
+    "sliderValue": 0,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.02s",
+    "total": "2.00s",
+    "sliderValue": 0.02,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0035,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0.02
+  },
+  "timeline": {
+   "target": 1.2,
+   "read": {
+    "current": "1.20s",
+    "total": "2.00s",
+    "sliderValue": 1.2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0052,
+    "strongRatio": 0.0013
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "2.00s",
+    "sliderValue": 0,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.38s",
+    "total": "2.00s",
+    "sliderValue": 1.383,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0081,
+    "strongRatio": 0.0026
+   }
+  },
+  "params": [
+   {
+    "label": "线系 (0=赖曼 1=巴尔末 2=帕邢)",
+    "unit": "",
+    "min": "0",
+    "max": "2",
+    "step": "1",
+    "value": "1",
+    "desc": "0=赖曼系(紫外,n₁=1); 1=巴尔末系(可见,n₁=2); 2=帕邢系(红外,n₁=3)",
+    "disabled": false
+   },
+   {
+    "label": "最大主量子数 n_max",
+    "unit": "",
+    "min": "3",
+    "max": "10",
+    "step": "1",
+    "value": "6",
+    "desc": "决定计算多少条谱线",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "1",
+    "max": "5",
+    "step": "0.5",
+    "value": "2",
+    "desc": "仿真总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "线系 (0=赖曼 1=巴尔末 2=帕邢)",
+   "from": "1",
+   "to": "1",
+   "diff": {
+    "changedRatio": 0.0042,
+    "strongRatio": 0.0013
+   },
+   "totalBefore": "2.00s",
+   "totalAfter": "2.00s"
+  },
+  "paramExtremes": {
+   "min": 0,
+   "max": 2,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 246.8,
+    "stdLum": 33.9,
+    "uniqueColors": 566,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.938,
+    "nonBgRatio": 0.0616,
+    "inkRatio": 0.0482,
+    "saturatedRatio": 0.0087,
+    "darkRatio": 0,
+    "whiteRatio": 0.937,
+    "edgeRatio": 0.0158,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 246.8,
+    "stdLum": 33.9,
+    "uniqueColors": 566,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.938,
+    "nonBgRatio": 0.0616,
+    "inkRatio": 0.0482,
+    "saturatedRatio": 0.0087,
+    "darkRatio": 0,
+    "whiteRatio": 0.937,
+    "edgeRatio": 0.0158,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/bohr-orbit/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 253,
+    "stdLum": 12.1,
+    "uniqueColors": 375,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.978,
+    "nonBgRatio": 0.0206,
+    "inkRatio": 0.0072,
+    "saturatedRatio": 0.0055,
+    "darkRatio": 0,
+    "whiteRatio": 0.978,
+    "edgeRatio": 0.0079,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/bohr-orbit/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 251.7,
+    "stdLum": 14.9,
+    "uniqueColors": 302,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.943,
+    "nonBgRatio": 0.0534,
+    "inkRatio": 0.0135,
+    "saturatedRatio": 0.0088,
+    "darkRatio": 0,
+    "whiteRatio": 0.941,
+    "edgeRatio": 0.017,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/bohr-orbit/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.1,
+    "stdLum": 13.9,
+    "uniqueColors": 252,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.834,
+    "nonBgRatio": 0.0258,
+    "inkRatio": 0.0143,
+    "saturatedRatio": 0.0018,
+    "darkRatio": 0,
+    "whiteRatio": 0.138,
+    "edgeRatio": 0.0224,
+    "bbox": {
+     "x": 8,
+     "y": 13,
+     "width": 239,
+     "height": 281,
+     "areaRatio": 0.117
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/bohr-orbit/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0,
+    "meanLum": 241.6,
+    "stdLum": 29.8,
+    "uniqueColors": 234,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.796,
+    "nonBgRatio": 0.1993,
+    "inkRatio": 0.0702,
+    "saturatedRatio": 0.0065,
+    "darkRatio": 0,
+    "whiteRatio": 0.783,
+    "edgeRatio": 0.1041,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "玻尔氢原子模型 (轨道能级)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "玻尔氢原子模型 (轨道能级)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "2.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 3
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "能量 E (eV) / 主量子数 n",
+   "波长 λ (nm) / 跃迁"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 401,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线能量 E (eV) / 主量子数 n-13.6 – -0.378 eV1: -13.6 eV2: -3.4 eV3: -1.511 eV4: -0.85 eV5: -0.544 eV6: -0.378 eV1 6 波长 λ (nm) / 跃迁410.2 – 656.3 nm0: 656.3 nm1: 486.2 nm2: 434.1 nm3: 410.2 nm0 3 实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型bohr-model计算耗时0.00 ms极值统计R_inf1.097e+7E1_eV-13.600baseN2.000seriesName2.000transitionCount10.000visibleLineCount4.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/bohr-orbit/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 280.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 96.9,
+   "stdLum": 98.4,
+   "uniqueColors": 1025,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.229,
+   "nonBgRatio": 0.7697,
+   "inkRatio": 0.7415,
+   "saturatedRatio": 0.0734,
+   "darkRatio": 0.044,
+   "whiteRatio": 0.229,
+   "edgeRatio": 0.1102,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 407,
+  "text": "按需讲解公式推导关闭公式说明巴尔末系 (可见)：4 条谱线（上能级最高 n=6，下能级 n=2），可见巴尔末线 n=3→2 λ=656nm, n=4→2 λ=486nm, n=5→2 λ=434nm, n=6→2 λ=410nm推导过程1能级公式E_n = E₁/n² = −13.6/n² eVE₁=-13.6 eV, E₂=-3.4 eV, E₃=-1.51 eV2n=3→2 发射光子ΔE = E_{n_{high}} − E_{n_{low}}ΔE=1.89 eV，λ=656.3 nm巴尔末系 (可见) 包含 4 条谱线3波长 (巴尔末公式)1/λ = R∞·(1/n₁² − 1/n₂²)R∞ = 1.10e+7 m⁻¹核心公式能级公式E_n = −13.6/n² (eV)E₁ = -13.6 eVE∞ = 0 eV波长公式1/λ = R(1/n₁² − 1/n₂²)R = 10970000 m⁻¹",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "bohr-orbit",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.6,
+   "stdLum": 42.9,
+   "uniqueColors": 1144,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.398,
+   "nonBgRatio": 0.5131,
+   "inkRatio": 0.0945,
+   "saturatedRatio": 0.0451,
+   "darkRatio": 0.019,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.0751,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

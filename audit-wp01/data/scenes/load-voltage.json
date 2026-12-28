@@ -1,0 +1,1487 @@
+{
+ "sceneId": "load-voltage",
+ "name": "路端电压与负载 (U=E−Ir)",
+ "model": "load-voltage",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:14:20.069Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/load-voltage/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 200.9,
+    "stdLum": 80.1,
+    "uniqueColors": 569,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.632,
+    "nonBgRatio": 0.3635,
+    "inkRatio": 0.33,
+    "saturatedRatio": 0.061,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.633,
+    "edgeRatio": 0.0582,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/load-voltage/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 225.2,
+    "stdLum": 67.6,
+    "uniqueColors": 423,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.783,
+    "nonBgRatio": 0.2153,
+    "inkRatio": 0.1721,
+    "saturatedRatio": 0.031,
+    "darkRatio": 0.004,
+    "whiteRatio": 0.785,
+    "edgeRatio": 0.039,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/load-voltage/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 232.5,
+    "stdLum": 60.8,
+    "uniqueColors": 576,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.86,
+    "nonBgRatio": 0.139,
+    "inkRatio": 0.1267,
+    "saturatedRatio": 0.029,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.863,
+    "edgeRatio": 0.0199,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/load-voltage/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 237.7,
+    "stdLum": 53.5,
+    "uniqueColors": 501,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.885,
+    "nonBgRatio": 0.1137,
+    "inkRatio": 0.0984,
+    "saturatedRatio": 0.0197,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.887,
+    "edgeRatio": 0.0199,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/load-voltage/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 236.5,
+    "stdLum": 55.6,
+    "uniqueColors": 546,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.883,
+    "nonBgRatio": 0.1167,
+    "inkRatio": 0.1045,
+    "saturatedRatio": 0.0234,
+    "darkRatio": 0,
+    "whiteRatio": 0.885,
+    "edgeRatio": 0.0181,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/load-voltage/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 240.6,
+    "stdLum": 49.7,
+    "uniqueColors": 642,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.913,
+    "nonBgRatio": 0.0861,
+    "inkRatio": 0.0798,
+    "saturatedRatio": 0.0181,
+    "darkRatio": 0,
+    "whiteRatio": 0.916,
+    "edgeRatio": 0.0124,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/load-voltage/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 24.6,
+    "stdLum": 14.7,
+    "uniqueColors": 59,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.923,
+    "nonBgRatio": 0.0489,
+    "inkRatio": 0.0287,
+    "saturatedRatio": 0.0005,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0295,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/load-voltage/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0,
+    "meanLum": 26.2,
+    "stdLum": 21.7,
+    "uniqueColors": 82,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.9,
+    "nonBgRatio": 0.0683,
+    "inkRatio": 0.0375,
+    "saturatedRatio": 0.002,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0427,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 421,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/load-voltage/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 24.7,
+    "stdLum": 16.5,
+    "uniqueColors": 138,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.953,
+    "nonBgRatio": 0.0308,
+    "inkRatio": 0.0204,
+    "saturatedRatio": 0.0012,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0229,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/load-voltage/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 24.2,
+    "stdLum": 13.3,
+    "uniqueColors": 144,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.958,
+    "nonBgRatio": 0.033,
+    "inkRatio": 0.0188,
+    "saturatedRatio": 0.0017,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0202,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/load-voltage/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 24.8,
+    "stdLum": 16.9,
+    "uniqueColors": 144,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.953,
+    "nonBgRatio": 0.0385,
+    "inkRatio": 0.0212,
+    "saturatedRatio": 0.0006,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0235,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/load-voltage/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24,
+    "stdLum": 13.2,
+    "uniqueColors": 144,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.97,
+    "nonBgRatio": 0.0225,
+    "inkRatio": 0.0134,
+    "saturatedRatio": 0.0003,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.014,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "5.00s",
+   "sliderValue": 0,
+   "sliderMax": 5,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "during": {
+    "current": "5.00s",
+    "total": "5.00s",
+    "sliderValue": 5,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "paused": {
+    "current": "5.00s",
+    "total": "5.00s",
+    "sliderValue": 5,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "5.00s",
+    "total": "5.00s",
+    "sliderValue": 5,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0222,
+    "strongRatio": 0.0087
+   },
+   "timeAdvanced": 5
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "5.00s",
+   "sliderValue": 0,
+   "sliderMax": 5,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "after": {
+    "current": "5.00s",
+    "total": "5.00s",
+    "sliderValue": 5,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0186,
+    "strongRatio": 0.0083
+   },
+   "advanced": 5
+  },
+  "timeline": {
+   "target": 3,
+   "read": {
+    "current": "3.00s",
+    "total": "5.00s",
+    "sliderValue": 3,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0211,
+    "strongRatio": 0.0082
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.40s",
+    "total": "5.00s",
+    "sliderValue": 1.4,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.0017
+   }
+  },
+  "params": [
+   {
+    "label": "电动势 E",
+    "unit": "V",
+    "min": "0.5",
+    "max": "50",
+    "step": "0.5",
+    "value": "12",
+    "desc": "电源电动势",
+    "disabled": false
+   },
+   {
+    "label": "内阻 r",
+    "unit": "Ω",
+    "min": "0",
+    "max": "100",
+    "step": "0.5",
+    "value": "2",
+    "desc": "电源内阻",
+    "disabled": false
+   },
+   {
+    "label": "负载电阻下限",
+    "unit": "Ω",
+    "min": "0.5",
+    "max": "100",
+    "step": "0.5",
+    "value": "1",
+    "desc": "负载扫描范围下限",
+    "disabled": false
+   },
+   {
+    "label": "负载电阻上限",
+    "unit": "kΩ",
+    "min": "0.5",
+    "max": "100",
+    "step": "0.5",
+    "value": "10",
+    "desc": "负载扫描范围上限 (kΩ)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "2",
+    "max": "10",
+    "step": "0.5",
+    "value": "5",
+    "desc": "仿真总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "电动势 E",
+   "from": "12",
+   "to": "15.5",
+   "diff": {
+    "changedRatio": 0.0129,
+    "strongRatio": 0.0019
+   },
+   "totalBefore": "5.00s",
+   "totalAfter": "5.00s"
+  },
+  "paramExtremes": {
+   "min": 0.5,
+   "max": 50,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 230.7,
+    "stdLum": 62.6,
+    "uniqueColors": 639,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.852,
+    "nonBgRatio": 0.1467,
+    "inkRatio": 0.1332,
+    "saturatedRatio": 0.0322,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.853,
+    "edgeRatio": 0.0243,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 233.4,
+    "stdLum": 58,
+    "uniqueColors": 730,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.856,
+    "nonBgRatio": 0.1432,
+    "inkRatio": 0.1294,
+    "saturatedRatio": 0.0243,
+    "darkRatio": 0,
+    "whiteRatio": 0.859,
+    "edgeRatio": 0.0264,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/load-voltage/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 237.6,
+    "stdLum": 53.8,
+    "uniqueColors": 548,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.887,
+    "nonBgRatio": 0.112,
+    "inkRatio": 0.0965,
+    "saturatedRatio": 0.0235,
+    "darkRatio": 0,
+    "whiteRatio": 0.89,
+    "edgeRatio": 0.0178,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/load-voltage/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 228.6,
+    "stdLum": 63.8,
+    "uniqueColors": 424,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.795,
+    "nonBgRatio": 0.202,
+    "inkRatio": 0.1497,
+    "saturatedRatio": 0.0311,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.797,
+    "edgeRatio": 0.0352,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/load-voltage/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.8,
+    "stdLum": 11.4,
+    "uniqueColors": 129,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.0194,
+    "inkRatio": 0.0086,
+    "saturatedRatio": 0.0002,
+    "darkRatio": 0,
+    "whiteRatio": 0.148,
+    "edgeRatio": 0.0134,
+    "bbox": {
+     "x": 0,
+     "y": 16,
+     "width": 245,
+     "height": 347,
+     "areaRatio": 0.148
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/load-voltage/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0,
+    "meanLum": 244.8,
+    "stdLum": 24.2,
+    "uniqueColors": 126,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.84,
+    "nonBgRatio": 0.1588,
+    "inkRatio": 0.0441,
+    "saturatedRatio": 0.0011,
+    "darkRatio": 0,
+    "whiteRatio": 0.837,
+    "edgeRatio": 0.0596,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "路端电压与负载 (U=E−Ir)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "路端电压与负载 (U=E−Ir)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "5.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 3,
+  "pathCount": 3,
+  "polylineCount": 3,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "路端电压 U (V) / 负载电阻 R (Ω)",
+   "路端电压 U (V) / 电流 I (A)",
+   "电流 I (A) / 负载电阻 R (Ω)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 515,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线路端电压 U (V) / 负载电阻 R (Ω)4 – 11.9976 V1 Ω10000 Ω路端电压 U (V) / 电流 I (A)4 – 11.9976 V0.0012 A4 A电流 I (A) / 负载电阻 R (Ω)0.0012 – 4 A1 Ω10000 Ω实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型load-voltage计算耗时0.10 ms极值统计emf12.000internalResistance2.000loadResistanceMin1.000loadResistanceMax10000.000operatingCurrent0.118operatingVoltage11.765fittedEmf12.000fittedInternalResistance2.000rSquared1.000shortCircuitCurrent6.000maxOutputPower18.000efficiencyAtOperatingPoint0.980✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/load-voltage/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 280.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 92.5,
+   "stdLum": 95.8,
+   "uniqueColors": 1043,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.208,
+   "nonBgRatio": 0.7906,
+   "inkRatio": 0.7661,
+   "saturatedRatio": 0.0769,
+   "darkRatio": 0.045,
+   "whiteRatio": 0.207,
+   "edgeRatio": 0.1125,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 579,
+  "text": "按需讲解公式推导关闭公式说明路端电压: E=12V, r=2Ω, R∈[1,10000]Ω → 拟合 E_exp=12.000V, r_exp=2.000Ω (R²=1.0000)推导过程1全电路欧姆定律I = E / (R + r)工作点 R=100.00Ω → I₀=0.118A2路端电压 (U-R)U = E·R/(R+r)U₀=12×100.00/(100.00+2)=11.765V3U-I 直线U = E − I·r截距=E=12V, 斜率=−r=2Ω, 短路电流=E/r=6.000A4线性拟合验证U_I 拟合: E_exp=截距, r_exp=−斜率E_exp=12.000V (输入=12V), r_exp=2.000Ω (输入=2Ω), R²=1.0000005最大功率传输R=r 时输出功率最大, P_max=E²/(4r)P_max=12²/(4×2)=18.000W核心公式全电路欧姆定律I = E/(R+r)E = 12 VR = 100 Ωr = 2 ΩI = 0.11764705882352941 A路端电压U = E·R/(R+r) = E−IrU = 11.7",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "load-voltage",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.5,
+   "stdLum": 42.6,
+   "uniqueColors": 1082,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.414,
+   "nonBgRatio": 0.4961,
+   "inkRatio": 0.0904,
+   "saturatedRatio": 0.0452,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0679,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

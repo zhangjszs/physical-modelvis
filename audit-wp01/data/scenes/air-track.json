@@ -1,0 +1,1524 @@
+{
+ "sceneId": "air-track",
+ "name": "气垫导轨测速度",
+ "model": "uniform-linear",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:46:54.047Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/air-track/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0.073,
+    "meanLum": 221.5,
+    "stdLum": 61.8,
+    "uniqueColors": 395,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.724,
+    "nonBgRatio": 0.2742,
+    "inkRatio": 0.2346,
+    "saturatedRatio": 0.0498,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.723,
+    "edgeRatio": 0.0591,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1.078
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.99
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/air-track/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 243.8,
+    "stdLum": 35.6,
+    "uniqueColors": 278,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.867,
+    "nonBgRatio": 0.1301,
+    "inkRatio": 0.0892,
+    "saturatedRatio": 0.0252,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.866,
+    "edgeRatio": 0.0366,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/air-track/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 246.7,
+    "stdLum": 30.3,
+    "uniqueColors": 426,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.918,
+    "nonBgRatio": 0.0814,
+    "inkRatio": 0.0672,
+    "saturatedRatio": 0.0332,
+    "darkRatio": 0,
+    "whiteRatio": 0.918,
+    "edgeRatio": 0.0165,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/air-track/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 244.3,
+    "stdLum": 34.3,
+    "uniqueColors": 460,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.889,
+    "nonBgRatio": 0.1102,
+    "inkRatio": 0.0897,
+    "saturatedRatio": 0.0442,
+    "darkRatio": 0,
+    "whiteRatio": 0.888,
+    "edgeRatio": 0.0231,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/air-track/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 245.2,
+    "stdLum": 32.9,
+    "uniqueColors": 473,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.902,
+    "nonBgRatio": 0.0972,
+    "inkRatio": 0.0813,
+    "saturatedRatio": 0.042,
+    "darkRatio": 0,
+    "whiteRatio": 0.902,
+    "edgeRatio": 0.0184,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/air-track/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 246.3,
+    "stdLum": 31.2,
+    "uniqueColors": 592,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.917,
+    "nonBgRatio": 0.0826,
+    "inkRatio": 0.0725,
+    "saturatedRatio": 0.0411,
+    "darkRatio": 0,
+    "whiteRatio": 0.917,
+    "edgeRatio": 0.0146,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/air-track/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 410
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0,
+    "meanLum": 32.8,
+    "stdLum": 30.9,
+    "uniqueColors": 404,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.548,
+    "nonBgRatio": 0.3808,
+    "inkRatio": 0.1318,
+    "saturatedRatio": 0.0762,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0827,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.82
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/air-track/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 410
+   },
+   "pixels": {
+    "w": 370,
+    "h": 410,
+    "maskedRatio": 0,
+    "meanLum": 32.8,
+    "stdLum": 28.5,
+    "uniqueColors": 590,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.477,
+    "nonBgRatio": 0.4852,
+    "inkRatio": 0.1196,
+    "saturatedRatio": 0.0717,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0801,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 410,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/air-track/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 410
+   },
+   "pixels": {
+    "w": 748,
+    "h": 410,
+    "maskedRatio": 0,
+    "meanLum": 30.9,
+    "stdLum": 26.5,
+    "uniqueColors": 698,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.372,
+    "nonBgRatio": 0.548,
+    "inkRatio": 0.1143,
+    "saturatedRatio": 0.0625,
+    "darkRatio": 0.066,
+    "whiteRatio": 0,
+    "edgeRatio": 0.077,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 410,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/air-track/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 410
+   },
+   "pixels": {
+    "w": 754,
+    "h": 410,
+    "maskedRatio": 0,
+    "meanLum": 30.8,
+    "stdLum": 26.4,
+    "uniqueColors": 681,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.38,
+    "nonBgRatio": 0.5387,
+    "inkRatio": 0.1149,
+    "saturatedRatio": 0.0678,
+    "darkRatio": 0.066,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0753,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 410,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/air-track/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 410
+   },
+   "pixels": {
+    "w": 828,
+    "h": 410,
+    "maskedRatio": 0,
+    "meanLum": 30.6,
+    "stdLum": 25.7,
+    "uniqueColors": 693,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.394,
+    "nonBgRatio": 0.5316,
+    "inkRatio": 0.1111,
+    "saturatedRatio": 0.0668,
+    "darkRatio": 0.06,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0709,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 410,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/air-track/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 510
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 510,
+    "maskedRatio": 0,
+    "meanLum": 28.7,
+    "stdLum": 20.9,
+    "uniqueColors": 728,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.463,
+    "nonBgRatio": 0.4915,
+    "inkRatio": 0.0811,
+    "saturatedRatio": 0.0558,
+    "darkRatio": 0.031,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0447,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 510,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "2.00s",
+   "sliderValue": 0,
+   "sliderMax": 2,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "2.00s",
+    "sliderValue": 0,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "during": {
+    "current": "2.00s",
+    "total": "2.00s",
+    "sliderValue": 2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "paused": {
+    "current": "2.00s",
+    "total": "2.00s",
+    "sliderValue": 2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "2.00s",
+    "total": "2.00s",
+    "sliderValue": 2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0114,
+    "strongRatio": 0.0059
+   },
+   "timeAdvanced": 2
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "2.00s",
+   "sliderValue": 0,
+   "sliderMax": 2,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "2.00s",
+    "sliderValue": 0,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.01s",
+    "total": "2.00s",
+    "sliderValue": 0.005,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0038,
+    "strongRatio": 0.0005
+   },
+   "advanced": 0.005
+  },
+  "timeline": {
+   "target": 1.2,
+   "read": {
+    "current": "1.20s",
+    "total": "2.00s",
+    "sliderValue": 1.2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0093,
+    "strongRatio": 0.0048
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "2.00s",
+    "sliderValue": 0,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.37s",
+    "total": "2.00s",
+    "sliderValue": 1.367,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0145,
+    "strongRatio": 0.0058
+   }
+  },
+  "params": [
+   {
+    "label": "滑块质量 m",
+    "unit": "kg",
+    "min": "0.05",
+    "max": "2",
+    "step": "0.01",
+    "value": "0.2",
+    "desc": "滑块质量（仅展示，匀速运动不影响结果）",
+    "disabled": false
+   },
+   {
+    "label": "初速度 v₀",
+    "unit": "m/s",
+    "min": "0.05",
+    "max": "5",
+    "step": "0.05",
+    "value": "0.5",
+    "desc": "滑块在导轨上滑行的速度",
+    "disabled": false
+   },
+   {
+    "label": "挡光片宽度 Δx",
+    "unit": "m",
+    "min": "0.005",
+    "max": "0.1",
+    "step": "0.005",
+    "value": "0.02",
+    "desc": "挡光片宽度（推荐 0.01/0.02/0.05/0.10 m）",
+    "disabled": false
+   },
+   {
+    "label": "光电门1位置 x₁",
+    "unit": "m",
+    "min": "0",
+    "max": "1.5",
+    "step": "0.01",
+    "value": "0.3",
+    "desc": "第一个光电门距导轨起点的距离",
+    "disabled": false
+   },
+   {
+    "label": "光电门2位置 x₂",
+    "unit": "m",
+    "min": "0",
+    "max": "1.5",
+    "step": "0.01",
+    "value": "0.8",
+    "desc": "第二个光电门距导轨起点的距离",
+    "disabled": false
+   },
+   {
+    "label": "导轨长度",
+    "unit": "m",
+    "min": "0.5",
+    "max": "3",
+    "step": "0.1",
+    "value": "1.5",
+    "desc": "气垫导轨总长度",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "10",
+    "step": "0.5",
+    "value": "2",
+    "desc": "仿真总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "滑块质量 m",
+   "from": "0.2",
+   "to": "0.64",
+   "diff": {
+    "changedRatio": 0.08,
+    "strongRatio": 0.025
+   },
+   "totalBefore": "2.00s",
+   "totalAfter": "2.00s"
+  },
+  "paramExtremes": {
+   "min": 0.05,
+   "max": 2,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 240.5,
+    "stdLum": 42,
+    "uniqueColors": 570,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.872,
+    "nonBgRatio": 0.127,
+    "inkRatio": 0.1103,
+    "saturatedRatio": 0.0439,
+    "darkRatio": 0,
+    "whiteRatio": 0.872,
+    "edgeRatio": 0.0257,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 240.5,
+    "stdLum": 42,
+    "uniqueColors": 570,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.872,
+    "nonBgRatio": 0.127,
+    "inkRatio": 0.1103,
+    "saturatedRatio": 0.0439,
+    "darkRatio": 0,
+    "whiteRatio": 0.872,
+    "edgeRatio": 0.0257,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/air-track/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 246.5,
+    "stdLum": 29.4,
+    "uniqueColors": 460,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.91,
+    "nonBgRatio": 0.0883,
+    "inkRatio": 0.0715,
+    "saturatedRatio": 0.042,
+    "darkRatio": 0,
+    "whiteRatio": 0.911,
+    "edgeRatio": 0.018,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/air-track/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 247.6,
+    "stdLum": 25.4,
+    "uniqueColors": 267,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.9,
+    "nonBgRatio": 0.0962,
+    "inkRatio": 0.0586,
+    "saturatedRatio": 0.0252,
+    "darkRatio": 0,
+    "whiteRatio": 0.897,
+    "edgeRatio": 0.0331,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/air-track/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 410,
+    "maskedRatio": 0,
+    "meanLum": 217.3,
+    "stdLum": 71.3,
+    "uniqueColors": 759,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.664,
+    "nonBgRatio": 0.3144,
+    "inkRatio": 0.1975,
+    "saturatedRatio": 0.0364,
+    "darkRatio": 0.007,
+    "whiteRatio": 0.543,
+    "edgeRatio": 0.0688,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 410,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/air-track/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 410,
+    "maskedRatio": 0,
+    "meanLum": 239,
+    "stdLum": 31.1,
+    "uniqueColors": 590,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.743,
+    "nonBgRatio": 0.2376,
+    "inkRatio": 0.1111,
+    "saturatedRatio": 0.0347,
+    "darkRatio": 0,
+    "whiteRatio": 0.636,
+    "edgeRatio": 0.0769,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 410,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "气垫导轨测速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "气垫导轨测速度",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "2.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 7
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 354,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-tx00.511.52t (s)00.250.50.751x (m)当前数字毫秒计CH1 · G@0.30m待挡光Δt----msv=Δx/Δt----m/sCH2 · G@0.80m待挡光Δt----msv=Δx/Δt----m/s挡光片宽度 Δx = 0.020 m实时状态时间 t0 s位置 x0 m位置 y0 m速度 vx0.500 m/s速度 vy0 m/s速率 |v|0.500 m/s加速度 |a|0 m/s²动能 Ek0.025 J势能 Ep0 J机械能 E0.025 J诊断报告求解方法解析解模型uniform-linear计算耗时0.20 ms守恒量检查动能✓ 守恒极值统计speed0.500distance1.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/air-track/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 93.5,
+   "stdLum": 95,
+   "uniqueColors": 1027,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.204,
+   "nonBgRatio": 0.7948,
+   "inkRatio": 0.7712,
+   "saturatedRatio": 0.0918,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.204,
+   "edgeRatio": 0.1002,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 274,
+  "text": "按需讲解公式推导关闭公式说明气垫导轨测速度平均速度v̄ = Δx / ΔtΔx: 挡光片宽度, Δt: 挡光时间瞬时速度（近似）v ≈ Δx / Δt当 Δt 足够小时条件: 极限思想挡光时间Δt = Δx / v用于反推速度匀速判据v₁ ≈ v₂v₁,v₂ 为两光电门测得的速度条件: |v₁−v₂|/v̄ < 1%学习要点• 挡光片越窄（Δt 越小），平均速度越接近瞬时速度• 气垫导轨通过气孔喷气形成气垫，几乎消除摩擦，滑块可视为匀速运动• 调平导轨的判据：滑块经过两光电门时速度相等• 数字毫秒计精度通常为 1 ms，挡光时间通常为毫秒量级",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "air-track",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": "窄屏可左右滑动查看完整板书"
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.2,
+   "stdLum": 42.9,
+   "uniqueColors": 1323,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.24,
+   "nonBgRatio": 0.3841,
+   "inkRatio": 0.1031,
+   "saturatedRatio": 0.0702,
+   "darkRatio": 0.036,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0746,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

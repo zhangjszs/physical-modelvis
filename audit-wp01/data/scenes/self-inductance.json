@@ -1,0 +1,1476 @@
+{
+ "sceneId": "self-inductance",
+ "name": "自感现象 (断电自感)",
+ "model": "self-inductance",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:08:26.257Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/self-inductance/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 221.7,
+    "stdLum": 61.3,
+    "uniqueColors": 436,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.723,
+    "nonBgRatio": 0.2727,
+    "inkRatio": 0.2366,
+    "saturatedRatio": 0.0615,
+    "darkRatio": 0,
+    "whiteRatio": 0.722,
+    "edgeRatio": 0.0523,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "stageReadout": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/self-inductance/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 365
+   },
+   "pixels": {
+    "w": 370,
+    "h": 365,
+    "maskedRatio": 0.142,
+    "meanLum": 245.5,
+    "stdLum": 32,
+    "uniqueColors": 297,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.87,
+    "nonBgRatio": 0.127,
+    "inkRatio": 0.0797,
+    "saturatedRatio": 0.0292,
+    "darkRatio": 0.004,
+    "whiteRatio": 0.869,
+    "edgeRatio": 0.0302,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 365,
+     "areaRatio": 1.166
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "stageReadout": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/self-inductance/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 715.3
+   },
+   "pixels": {
+    "w": 748,
+    "h": 715,
+    "maskedRatio": 0.036,
+    "meanLum": 250.2,
+    "stdLum": 21.2,
+    "uniqueColors": 301,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.944,
+    "nonBgRatio": 0.0559,
+    "inkRatio": 0.0439,
+    "saturatedRatio": 0.0275,
+    "darkRatio": 0,
+    "whiteRatio": 0.944,
+    "edgeRatio": 0.0121,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 715,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "stageReadout": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/self-inductance/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 498.3
+   },
+   "pixels": {
+    "w": 754,
+    "h": 498,
+    "maskedRatio": 0.051,
+    "meanLum": 250.3,
+    "stdLum": 21.5,
+    "uniqueColors": 301,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.944,
+    "nonBgRatio": 0.0546,
+    "inkRatio": 0.0379,
+    "saturatedRatio": 0.0184,
+    "darkRatio": 0,
+    "whiteRatio": 0.944,
+    "edgeRatio": 0.0135,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 498,
+     "areaRatio": 1.054
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "stageReadout": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/self-inductance/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 630.3
+   },
+   "pixels": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0.037,
+    "meanLum": 250.6,
+    "stdLum": 20.4,
+    "uniqueColors": 309,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.95,
+    "nonBgRatio": 0.0497,
+    "inkRatio": 0.0376,
+    "saturatedRatio": 0.0217,
+    "darkRatio": 0,
+    "whiteRatio": 0.949,
+    "edgeRatio": 0.0116,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1.038
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "stageReadout": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/self-inductance/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 810.3
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 810,
+    "maskedRatio": 0.018,
+    "meanLum": 251.7,
+    "stdLum": 17.4,
+    "uniqueColors": 315,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.966,
+    "nonBgRatio": 0.0338,
+    "inkRatio": 0.0277,
+    "saturatedRatio": 0.0177,
+    "darkRatio": 0,
+    "whiteRatio": 0.966,
+    "edgeRatio": 0.0076,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 810,
+     "areaRatio": 1.018
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "stageReadout": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/self-inductance/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 31,
+    "stdLum": 33.8,
+    "uniqueColors": 553,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.758,
+    "nonBgRatio": 0.184,
+    "inkRatio": 0.1075,
+    "saturatedRatio": 0.0547,
+    "darkRatio": 0.008,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1009,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/self-inductance/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 28.4,
+    "stdLum": 28,
+    "uniqueColors": 758,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.665,
+    "nonBgRatio": 0.1885,
+    "inkRatio": 0.0789,
+    "saturatedRatio": 0.0526,
+    "darkRatio": 0.008,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0764,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/self-inductance/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 25.4,
+    "stdLum": 17.8,
+    "uniqueColors": 794,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.567,
+    "nonBgRatio": 0.3011,
+    "inkRatio": 0.0324,
+    "saturatedRatio": 0.0233,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0327,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/self-inductance/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 25.3,
+    "stdLum": 17.2,
+    "uniqueColors": 785,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.816,
+    "nonBgRatio": 0.1301,
+    "inkRatio": 0.0321,
+    "saturatedRatio": 0.021,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0309,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/self-inductance/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 25.5,
+    "stdLum": 18,
+    "uniqueColors": 816,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.502,
+    "nonBgRatio": 0.3477,
+    "inkRatio": 0.0332,
+    "saturatedRatio": 0.0265,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0339,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/self-inductance/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24.3,
+    "stdLum": 13.4,
+    "uniqueColors": 801,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.613,
+    "nonBgRatio": 0.2633,
+    "inkRatio": 0.02,
+    "saturatedRatio": 0.0173,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.02,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "0.50s",
+   "sliderValue": 0,
+   "sliderMax": 0.5,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "0.50s",
+    "sliderValue": 0,
+    "sliderMax": 0.5,
+    "disabled": false
+   },
+   "during": {
+    "current": "0.50s",
+    "total": "0.50s",
+    "sliderValue": 0.5,
+    "sliderMax": 0.5,
+    "disabled": false
+   },
+   "paused": {
+    "current": "0.50s",
+    "total": "0.50s",
+    "sliderValue": 0.5,
+    "sliderMax": 0.5,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "0.50s",
+    "total": "0.50s",
+    "sliderValue": 0.5,
+    "sliderMax": 0.5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0123,
+    "strongRatio": 0.0057
+   },
+   "timeAdvanced": 0.5
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "0.50s",
+   "sliderValue": 0,
+   "sliderMax": 0.5,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "0.50s",
+    "sliderValue": 0,
+    "sliderMax": 0.5,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "0.50s",
+    "sliderValue": 0.001,
+    "sliderMax": 0.5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0023,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0.001
+  },
+  "timeline": {
+   "target": 0.3,
+   "read": {
+    "current": "0.30s",
+    "total": "0.50s",
+    "sliderValue": 0.3,
+    "sliderMax": 0.5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0114,
+    "strongRatio": 0.0053
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "0.50s",
+    "sliderValue": 0,
+    "sliderMax": 0.5,
+    "disabled": false
+   },
+   "during": {
+    "current": "0.50s",
+    "total": "0.50s",
+    "sliderValue": 0.5,
+    "sliderMax": 0.5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0089,
+    "strongRatio": 0.0032
+   }
+  },
+  "params": [
+   {
+    "label": "自感 L",
+    "unit": "H",
+    "min": "0.01",
+    "max": "1000",
+    "step": "0.01",
+    "value": "0.5",
+    "desc": "线圈自感 L",
+    "disabled": false
+   },
+   {
+    "label": "电阻 R",
+    "unit": "Ω",
+    "min": "1",
+    "max": "1000000",
+    "step": "1",
+    "value": "10",
+    "desc": "电路电阻 R",
+    "disabled": false
+   },
+   {
+    "label": "电源电动势 E",
+    "unit": "V",
+    "min": "0",
+    "max": "1000",
+    "step": "0.5",
+    "value": "12",
+    "desc": "直流电源电动势 E",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.1",
+    "max": "5",
+    "step": "0.05",
+    "value": "0.5",
+    "desc": "仿真总时长 (含暂态过程)",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "自感 L",
+   "from": "0.5",
+   "to": "300.01",
+   "diff": {
+    "changedRatio": 0.0057,
+    "strongRatio": 0.002
+   },
+   "totalBefore": "0.50s",
+   "totalAfter": "0.50s"
+  },
+  "paramExtremes": {
+   "min": 0.01,
+   "max": 1000,
+   "minStats": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0,
+    "meanLum": 245.2,
+    "stdLum": 35.3,
+    "uniqueColors": 499,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.915,
+    "nonBgRatio": 0.0842,
+    "inkRatio": 0.0711,
+    "saturatedRatio": 0.0245,
+    "darkRatio": 0,
+    "whiteRatio": 0.915,
+    "edgeRatio": 0.0199,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0,
+    "meanLum": 245.2,
+    "stdLum": 35.3,
+    "uniqueColors": 499,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.915,
+    "nonBgRatio": 0.0842,
+    "inkRatio": 0.0711,
+    "saturatedRatio": 0.0245,
+    "darkRatio": 0,
+    "whiteRatio": 0.915,
+    "edgeRatio": 0.0199,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/self-inductance/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0.037,
+    "meanLum": 252,
+    "stdLum": 13.1,
+    "uniqueColors": 286,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.959,
+    "nonBgRatio": 0.0398,
+    "inkRatio": 0.027,
+    "saturatedRatio": 0.0217,
+    "darkRatio": 0,
+    "whiteRatio": 0.959,
+    "edgeRatio": 0.0113,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1.038
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "stageReadout": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/self-inductance/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 365,
+    "maskedRatio": 0.142,
+    "meanLum": 250,
+    "stdLum": 16.4,
+    "uniqueColors": 273,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.911,
+    "nonBgRatio": 0.0844,
+    "inkRatio": 0.0454,
+    "saturatedRatio": 0.0292,
+    "darkRatio": 0,
+    "whiteRatio": 0.909,
+    "edgeRatio": 0.0258,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 365,
+     "areaRatio": 1.166
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "stageReadout": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/self-inductance/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.3,
+    "stdLum": 13.6,
+    "uniqueColors": 582,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.836,
+    "nonBgRatio": 0.0597,
+    "inkRatio": 0.0144,
+    "saturatedRatio": 0.0069,
+    "darkRatio": 0,
+    "whiteRatio": 0.128,
+    "edgeRatio": 0.0168,
+    "bbox": {
+     "x": 0,
+     "y": 9,
+     "width": 247,
+     "height": 352,
+     "areaRatio": 0.152
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/self-inductance/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 243.3,
+    "stdLum": 28,
+    "uniqueColors": 594,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.74,
+    "nonBgRatio": 0.2544,
+    "inkRatio": 0.066,
+    "saturatedRatio": 0.028,
+    "darkRatio": 0,
+    "whiteRatio": 0.7,
+    "edgeRatio": 0.0745,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "自感现象 (断电自感)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.50s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "自感现象 (断电自感)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+  "stageReadout": "电流 I = 1.200 A   |   自感电动势 ε_L = -12.00 V\n断电自感衰减 | τ = L/R = 0.050 s | I₀ = 1.20 A | 读数源自引擎 charts",
+  "timeCurrent": "0.00s",
+  "timeTotal": "0.50s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 4
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 2,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "电流 i (A) / 时间 t (s)",
+   "电感电压 uL (V) / 时间 t (s)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 311,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线电流 i (A) / 时间 t (s)0.000054 – 1.2 A0 s0.5 s电感电压 uL (V) / 时间 t (s)-12 – -0.000545 V0 s0.5 s实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型self-inductance计算耗时0.40 ms极值统计L_H0.500R_Ohm10.000E_V12.000tau_s0.050Iss_A1.200I0_A1.200maxCurrent_A1.200maxVoltage_V12.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/self-inductance/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 338
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 109.1,
+   "stdLum": 103,
+   "uniqueColors": 962,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.282,
+   "nonBgRatio": 0.7169,
+   "inkRatio": 0.6918,
+   "saturatedRatio": 0.0815,
+   "darkRatio": 0.039,
+   "whiteRatio": 0.282,
+   "edgeRatio": 0.1054,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 361,
+  "text": "按需讲解公式推导关闭公式说明自感 断电: L=0.5H, R=10Ohm, E=12V, tau=0.050000s, I_ss=1.2000A推导过程1时间常数tau = L / Rtau = 0.5 / 10 = 0.050000 s2稳态电流I_ss = E / RI_ss = 12 / 10 = 1.2000 A3断电暂态i(t) = I0 * exp(-t/tau)i(t) = 1.2000 * exp(-t/0.050000)4电感电压uL = -E * exp(-t/tau)uL 从 -12V 指数衰减到 0核心公式时间常数tau = L/RL = 0.5 HR = 10 Ohmtau = 0.05 s断电电流i=I0*e^{-t/tau}E = 12 VR = 10 Ohmtau = 0.05 s",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "self-inductance",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.6,
+   "stdLum": 42.8,
+   "uniqueColors": 1345,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.341,
+   "nonBgRatio": 0.2648,
+   "inkRatio": 0.0823,
+   "saturatedRatio": 0.0467,
+   "darkRatio": 0.019,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0698,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

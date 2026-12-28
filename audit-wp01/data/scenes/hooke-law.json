@@ -1,0 +1,1514 @@
+{
+ "sceneId": "hooke-law",
+ "name": "胡克定律 F=kx",
+ "model": "spring-oscillator",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:49:28.757Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/hooke-law/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0.073,
+    "meanLum": 217,
+    "stdLum": 67.9,
+    "uniqueColors": 360,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.719,
+    "nonBgRatio": 0.279,
+    "inkRatio": 0.2395,
+    "saturatedRatio": 0.0462,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.718,
+    "edgeRatio": 0.0611,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1.078
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.99
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/hooke-law/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 236.5,
+    "stdLum": 51.5,
+    "uniqueColors": 192,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.848,
+    "nonBgRatio": 0.1492,
+    "inkRatio": 0.1096,
+    "saturatedRatio": 0.0289,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.847,
+    "edgeRatio": 0.0441,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/hooke-law/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 241.7,
+    "stdLum": 44.4,
+    "uniqueColors": 316,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.904,
+    "nonBgRatio": 0.0953,
+    "inkRatio": 0.0785,
+    "saturatedRatio": 0.0319,
+    "darkRatio": 0,
+    "whiteRatio": 0.905,
+    "edgeRatio": 0.0226,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/hooke-law/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 244.3,
+    "stdLum": 39.4,
+    "uniqueColors": 249,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.916,
+    "nonBgRatio": 0.0827,
+    "inkRatio": 0.0636,
+    "saturatedRatio": 0.0217,
+    "darkRatio": 0,
+    "whiteRatio": 0.916,
+    "edgeRatio": 0.0228,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/hooke-law/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 243.8,
+    "stdLum": 40.6,
+    "uniqueColors": 301,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.917,
+    "nonBgRatio": 0.0815,
+    "inkRatio": 0.0657,
+    "saturatedRatio": 0.0258,
+    "darkRatio": 0,
+    "whiteRatio": 0.918,
+    "edgeRatio": 0.0205,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/hooke-law/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 246.3,
+    "stdLum": 36,
+    "uniqueColors": 350,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.941,
+    "nonBgRatio": 0.0586,
+    "inkRatio": 0.0492,
+    "saturatedRatio": 0.0207,
+    "darkRatio": 0,
+    "whiteRatio": 0.941,
+    "edgeRatio": 0.0137,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/hooke-law/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 462
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0,
+    "meanLum": 29.2,
+    "stdLum": 28.2,
+    "uniqueColors": 468,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.576,
+    "nonBgRatio": 0.3481,
+    "inkRatio": 0.0818,
+    "saturatedRatio": 0.0424,
+    "darkRatio": 0.006,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0647,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.73
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/hooke-law/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 462
+   },
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 28.8,
+    "stdLum": 24.1,
+    "uniqueColors": 467,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.436,
+    "nonBgRatio": 0.4844,
+    "inkRatio": 0.0638,
+    "saturatedRatio": 0.0274,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0623,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/hooke-law/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 24.7,
+    "stdLum": 12.3,
+    "uniqueColors": 473,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.689,
+    "nonBgRatio": 0.2808,
+    "inkRatio": 0.0195,
+    "saturatedRatio": 0.0077,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0182,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/hooke-law/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 25.5,
+    "stdLum": 14.3,
+    "uniqueColors": 467,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.575,
+    "nonBgRatio": 0.3809,
+    "inkRatio": 0.0258,
+    "saturatedRatio": 0.0116,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0239,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/hooke-law/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 24.9,
+    "stdLum": 12.4,
+    "uniqueColors": 477,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.655,
+    "nonBgRatio": 0.3104,
+    "inkRatio": 0.0201,
+    "saturatedRatio": 0.0079,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.019,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/hooke-law/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24.1,
+    "stdLum": 9.1,
+    "uniqueColors": 475,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.714,
+    "nonBgRatio": 0.2585,
+    "inkRatio": 0.0111,
+    "saturatedRatio": 0.0041,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0106,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "4.00s",
+   "sliderValue": 0,
+   "sliderMax": 4,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "4.00s",
+    "sliderValue": 0,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "during": {
+    "current": "3.07s",
+    "total": "4.00s",
+    "sliderValue": 3.066,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "paused": {
+    "current": "4.00s",
+    "total": "4.00s",
+    "sliderValue": 4,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "4.00s",
+    "total": "4.00s",
+    "sliderValue": 4,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0124,
+    "strongRatio": 0.0063
+   },
+   "timeAdvanced": 3.07
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "4.00s",
+   "sliderValue": 0,
+   "sliderMax": 4,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "4.00s",
+    "sliderValue": 0,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.01s",
+    "total": "4.00s",
+    "sliderValue": 0.01,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0047,
+    "strongRatio": 0.0008
+   },
+   "advanced": 0.01
+  },
+  "timeline": {
+   "target": 2.4,
+   "read": {
+    "current": "2.40s",
+    "total": "4.00s",
+    "sliderValue": 2.4,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0104,
+    "strongRatio": 0.0054
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "4.00s",
+    "sliderValue": 0,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.38s",
+    "total": "4.00s",
+    "sliderValue": 1.383,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0111,
+    "strongRatio": 0.0049
+   }
+  },
+  "params": [
+   {
+    "label": "劲度系数 k",
+    "unit": "N/m",
+    "min": "1",
+    "max": "200",
+    "step": "1",
+    "value": "20",
+    "desc": "弹簧的劲度系数，反映弹簧\"软硬程度\"",
+    "disabled": false
+   },
+   {
+    "label": "钩码质量 m",
+    "unit": "g",
+    "min": "10",
+    "max": "200",
+    "step": "5",
+    "value": "50",
+    "desc": "每个钩码的质量 (常见 50g)",
+    "disabled": false
+   },
+   {
+    "label": "钩码数量 n",
+    "unit": "个",
+    "min": "1",
+    "max": "10",
+    "step": "1",
+    "value": "4",
+    "desc": "悬挂的钩码个数",
+    "disabled": false
+   },
+   {
+    "label": "重力加速度 g",
+    "unit": "m/s²",
+    "min": "1",
+    "max": "20",
+    "step": "0.1",
+    "value": "9.8",
+    "desc": "重力加速度",
+    "disabled": false
+   },
+   {
+    "label": "空气阻尼 c",
+    "unit": "N·s/m",
+    "min": "0",
+    "max": "2",
+    "step": "0.05",
+    "value": "0.2",
+    "desc": "空气阻尼系数 (c=0 时永不停息, 钩码持续等幅振动)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "10",
+    "step": "0.5",
+    "value": "4",
+    "desc": "仿真总时长 (钩码从原长释放到稳定所需时间)",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "劲度系数 k",
+   "from": "20",
+   "to": "61",
+   "diff": {
+    "changedRatio": 0.0816,
+    "strongRatio": 0.0249
+   },
+   "totalBefore": "4.00s",
+   "totalAfter": "4.00s"
+  },
+  "paramExtremes": {
+   "min": 1,
+   "max": 200,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 239,
+    "stdLum": 48,
+    "uniqueColors": 514,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.886,
+    "nonBgRatio": 0.1131,
+    "inkRatio": 0.0963,
+    "saturatedRatio": 0.0292,
+    "darkRatio": 0,
+    "whiteRatio": 0.886,
+    "edgeRatio": 0.0284,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 239.1,
+    "stdLum": 48,
+    "uniqueColors": 495,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.887,
+    "nonBgRatio": 0.1119,
+    "inkRatio": 0.0953,
+    "saturatedRatio": 0.0283,
+    "darkRatio": 0,
+    "whiteRatio": 0.887,
+    "edgeRatio": 0.0279,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/hooke-law/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 245.1,
+    "stdLum": 37.9,
+    "uniqueColors": 297,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.926,
+    "nonBgRatio": 0.0726,
+    "inkRatio": 0.0558,
+    "saturatedRatio": 0.0258,
+    "darkRatio": 0,
+    "whiteRatio": 0.927,
+    "edgeRatio": 0.0202,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/hooke-law/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 240.2,
+    "stdLum": 45.4,
+    "uniqueColors": 202,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.876,
+    "nonBgRatio": 0.1207,
+    "inkRatio": 0.0865,
+    "saturatedRatio": 0.0308,
+    "darkRatio": 0,
+    "whiteRatio": 0.875,
+    "edgeRatio": 0.041,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/hooke-law/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 245.9,
+    "stdLum": 13.4,
+    "uniqueColors": 410,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.62,
+    "nonBgRatio": 0.3681,
+    "inkRatio": 0.0166,
+    "saturatedRatio": 0.0055,
+    "darkRatio": 0,
+    "whiteRatio": 0.535,
+    "edgeRatio": 0.0161,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/hooke-law/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 244.7,
+    "stdLum": 25.5,
+    "uniqueColors": 422,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.907,
+    "nonBgRatio": 0.0836,
+    "inkRatio": 0.054,
+    "saturatedRatio": 0.0197,
+    "darkRatio": 0,
+    "whiteRatio": 0.827,
+    "edgeRatio": 0.0584,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "胡克定律 F=kx",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "胡克定律 F=kx",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "4.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 6
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 245,
+  "text": "x-tvx-tx01234t (s)01234x (m)当前实时状态时间 t0 s位置 x0 m位置 y-0.100 m速度 vx0 m/s速度 vy0 m/s速率 |v|0 m/s加速度 |a|9.800 m/s²动能 Ek0 J势能 Ep0 J机械能 E0 J诊断报告求解方法解析解模型spring-oscillator计算耗时0.30 ms极值统计maxSpeed0.908maxDisplacement0.182equilibriumDisplacement0.098✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/hooke-law/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 93.3,
+   "stdLum": 96.1,
+   "uniqueColors": 996,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.218,
+   "nonBgRatio": 0.7809,
+   "inkRatio": 0.76,
+   "saturatedRatio": 0.0847,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.217,
+   "edgeRatio": 0.0935,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 249,
+  "text": "按需讲解公式推导关闭公式说明欠阻尼弹簧振子: k=20N/m, m=0.2kg, c=0.2, β=0.5000, ω₀=10.0000rad/s推导过程1阻尼系数β = c/(2m)β = 0.2/(2×0.2) = 0.50002阻尼角频率ωd = √(ω₀² - β²)3运动方程x(t) = A·e^(-βt)·cos(ωd·t + φ)核心公式阻尼系数β = c/(2m)c = 0.2 N·s/mm = 0.2 kg固有频率ω₀ = √(k/m)k = 20 N/mm = 0.2 kg",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "hooke-law",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.1,
+   "stdLum": 41.2,
+   "uniqueColors": 1224,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.293,
+   "nonBgRatio": 0.6158,
+   "inkRatio": 0.092,
+   "saturatedRatio": 0.0534,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0631,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

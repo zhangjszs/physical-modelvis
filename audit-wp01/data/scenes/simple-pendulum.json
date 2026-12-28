@@ -1,0 +1,1605 @@
+{
+ "sceneId": "simple-pendulum",
+ "name": "单摆 (简谐运动)",
+ "model": "simple-pendulum",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:48:36.465Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/simple-pendulum/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 346.5,
+    "w": 300,
+    "h": 360
+   },
+   "pixels": {
+    "w": 300,
+    "h": 293,
+    "maskedRatio": 0.123,
+    "meanLum": 200,
+    "stdLum": 76.4,
+    "uniqueColors": 409,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.605,
+    "nonBgRatio": 0.393,
+    "inkRatio": 0.3484,
+    "saturatedRatio": 0.0782,
+    "darkRatio": 0,
+    "whiteRatio": 0.603,
+    "edgeRatio": 0.0795,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 293,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 411.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 197.3,
+      "y": 570.1,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 171,
+      "y": 469.3,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 411.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.82
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/simple-pendulum/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.127,
+    "meanLum": 193.9,
+    "stdLum": 82.3,
+    "uniqueColors": 237,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.594,
+    "nonBgRatio": 0.4036,
+    "inkRatio": 0.3599,
+    "saturatedRatio": 0.0148,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.592,
+    "edgeRatio": 0.0941,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.145
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 206,
+      "y": 416.9,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "摆长 1.00 m周期 2.02 s（仿真）摆角 15.0°速度 0.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/simple-pendulum/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.039,
+    "meanLum": 220.2,
+    "stdLum": 66.7,
+    "uniqueColors": 428,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.771,
+    "nonBgRatio": 0.2287,
+    "inkRatio": 0.2134,
+    "saturatedRatio": 0.0523,
+    "darkRatio": 0,
+    "whiteRatio": 0.771,
+    "edgeRatio": 0.037,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.041
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 452,
+      "y": 696.6,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 395,
+      "y": 478.4,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "摆长 1.00 m周期 2.02 s（仿真）摆角 15.0°速度 0.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/simple-pendulum/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 182,
+    "w": 754,
+    "h": 510
+   },
+   "pixels": {
+    "w": 754,
+    "h": 510,
+    "maskedRatio": 0.059,
+    "meanLum": 217.9,
+    "stdLum": 68.2,
+    "uniqueColors": 360,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.753,
+    "nonBgRatio": 0.2467,
+    "inkRatio": 0.2265,
+    "saturatedRatio": 0.0281,
+    "darkRatio": 0,
+    "whiteRatio": 0.751,
+    "edgeRatio": 0.0466,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 510,
+     "areaRatio": 1.063
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 197,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 197,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 721.3,
+      "y": 513.5,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 684,
+      "y": 370.5,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 197,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 197,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "摆长 1.00 m周期 2.02 s（仿真）摆角 15.0°速度 0.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/simple-pendulum/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.04,
+    "meanLum": 221.5,
+    "stdLum": 65.5,
+    "uniqueColors": 415,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.779,
+    "nonBgRatio": 0.2202,
+    "inkRatio": 0.2051,
+    "saturatedRatio": 0.0413,
+    "darkRatio": 0,
+    "whiteRatio": 0.778,
+    "edgeRatio": 0.0357,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.041
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 771.7,
+      "y": 594.4,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 721,
+      "y": 400.2,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "摆长 1.00 m周期 2.02 s（仿真）摆角 15.0°速度 0.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/simple-pendulum/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.09,
+    "meanLum": 241.5,
+    "stdLum": 44.6,
+    "uniqueColors": 422,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.912,
+    "nonBgRatio": 0.0873,
+    "inkRatio": 0.0793,
+    "saturatedRatio": 0.0357,
+    "darkRatio": 0,
+    "whiteRatio": 0.912,
+    "edgeRatio": 0.0129,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.099
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": ".pendulum-stage-readout-panel",
+      "x": 309,
+      "y": 915,
+      "w": 1053.7,
+      "h": 76
+     },
+     {
+      "sel": "abs:pendulum-stage-readout-panel",
+      "x": 309,
+      "y": 915,
+      "w": 1053.7,
+      "h": 76
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 1025,
+      "y": 723.9,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 961,
+      "y": 479,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "摆长 1.00 m周期 2.02 s（仿真）摆角 15.0°速度 0.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/simple-pendulum/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 346.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 293,
+    "maskedRatio": 0,
+    "meanLum": 40.3,
+    "stdLum": 47.1,
+    "uniqueColors": 551,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.616,
+    "nonBgRatio": 0.3123,
+    "inkRatio": 0.1865,
+    "saturatedRatio": 0.0818,
+    "darkRatio": 0.014,
+    "whiteRatio": 0.001,
+    "edgeRatio": 0.1594,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 293,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.86
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/simple-pendulum/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 34.9,
+    "stdLum": 38.2,
+    "uniqueColors": 637,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.532,
+    "nonBgRatio": 0.3709,
+    "inkRatio": 0.1391,
+    "saturatedRatio": 0.0795,
+    "darkRatio": 0.011,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0996,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/simple-pendulum/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 28.1,
+    "stdLum": 23.1,
+    "uniqueColors": 643,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.519,
+    "nonBgRatio": 0.4216,
+    "inkRatio": 0.047,
+    "saturatedRatio": 0.0248,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.036,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/simple-pendulum/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 182,
+    "w": 754,
+    "h": 510
+   },
+   "pixels": {
+    "w": 754,
+    "h": 510,
+    "maskedRatio": 0,
+    "meanLum": 28.7,
+    "stdLum": 27.8,
+    "uniqueColors": 629,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.567,
+    "nonBgRatio": 0.3627,
+    "inkRatio": 0.0664,
+    "saturatedRatio": 0.036,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0497,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 510,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/simple-pendulum/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 28.2,
+    "stdLum": 23.2,
+    "uniqueColors": 629,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.464,
+    "nonBgRatio": 0.4707,
+    "inkRatio": 0.0477,
+    "saturatedRatio": 0.0261,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0367,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/simple-pendulum/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 25.8,
+    "stdLum": 16.8,
+    "uniqueColors": 633,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.595,
+    "nonBgRatio": 0.356,
+    "inkRatio": 0.0251,
+    "saturatedRatio": 0.0121,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.02,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "10.00s",
+   "sliderValue": 0,
+   "sliderMax": 10,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "during": {
+    "current": "2.93s",
+    "total": "10.00s",
+    "sliderValue": 2.933,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "paused": {
+    "current": "5.34s",
+    "total": "10.00s",
+    "sliderValue": 5.336,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "5.34s",
+    "total": "10.00s",
+    "sliderValue": 5.336,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0122,
+    "strongRatio": 0.0062
+   },
+   "timeAdvanced": 2.93
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "10.00s",
+   "sliderValue": 0,
+   "sliderMax": 10,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.01s",
+    "total": "10.00s",
+    "sliderValue": 0.01,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0035,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0.01
+  },
+  "timeline": {
+   "target": 6,
+   "read": {
+    "current": "6.00s",
+    "total": "10.00s",
+    "sliderValue": 6,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0066,
+    "strongRatio": 0.0018
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.37s",
+    "total": "10.00s",
+    "sliderValue": 1.368,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0157,
+    "strongRatio": 0.0076
+   }
+  },
+  "params": [
+   {
+    "label": "摆长 L",
+    "unit": "m",
+    "min": "0.2",
+    "max": "5",
+    "step": "0.05",
+    "value": "1",
+    "desc": "摆线长度 (m)",
+    "disabled": false
+   },
+   {
+    "label": "初始摆角 θ₀",
+    "unit": "°",
+    "min": "1",
+    "max": "80",
+    "step": "1",
+    "value": "15",
+    "desc": "初始偏离竖直方向角度 (<15° 近似简谐)",
+    "disabled": false
+   },
+   {
+    "label": "摆球质量 m",
+    "unit": "kg",
+    "min": "0.1",
+    "max": "5",
+    "step": "0.1",
+    "value": "1",
+    "desc": "摆球质量 (单摆周期与质量无关)",
+    "disabled": false
+   },
+   {
+    "label": "重力加速度 g",
+    "unit": "m/s²",
+    "min": "1",
+    "max": "30",
+    "step": "0.1",
+    "value": "9.8",
+    "desc": "重力加速度 (地球 9.8, 月球 1.6)",
+    "disabled": false
+   },
+   {
+    "label": "阻尼系数",
+    "unit": "",
+    "min": "0",
+    "max": "2",
+    "step": "0.05",
+    "value": "0",
+    "desc": "0=无阻尼 (机械能守恒); >0=有阻尼 (振幅衰减)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "1",
+    "max": "60",
+    "step": "1",
+    "value": "10",
+    "desc": "仿真的总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "摆长 L",
+   "from": "1",
+   "to": "1.65",
+   "diff": {
+    "changedRatio": 0.1303,
+    "strongRatio": 0.0683
+   },
+   "totalBefore": "10.00s",
+   "totalAfter": "10.00s"
+  },
+  "paramExtremes": {
+   "min": 0.2,
+   "max": 5,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 217.3,
+    "stdLum": 69.1,
+    "uniqueColors": 505,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.754,
+    "nonBgRatio": 0.2447,
+    "inkRatio": 0.2296,
+    "saturatedRatio": 0.039,
+    "darkRatio": 0,
+    "whiteRatio": 0.754,
+    "edgeRatio": 0.0432,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 228.5,
+    "stdLum": 59.2,
+    "uniqueColors": 362,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.826,
+    "nonBgRatio": 0.1727,
+    "inkRatio": 0.1594,
+    "saturatedRatio": 0.0056,
+    "darkRatio": 0,
+    "whiteRatio": 0.826,
+    "edgeRatio": 0.0371,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/simple-pendulum/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.04,
+    "meanLum": 238.4,
+    "stdLum": 47.7,
+    "uniqueColors": 403,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.883,
+    "nonBgRatio": 0.1151,
+    "inkRatio": 0.0944,
+    "saturatedRatio": 0.0412,
+    "darkRatio": 0,
+    "whiteRatio": 0.873,
+    "edgeRatio": 0.0338,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.041
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "摆长 1.00 m周期 2.02 s（仿真）摆角 15.0°速度 0.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/simple-pendulum/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.127,
+    "meanLum": 236,
+    "stdLum": 48.7,
+    "uniqueColors": 219,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.794,
+    "nonBgRatio": 0.1995,
+    "inkRatio": 0.0895,
+    "saturatedRatio": 0.0036,
+    "darkRatio": 0,
+    "whiteRatio": 0.77,
+    "edgeRatio": 0.0845,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.145
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "摆长 1.00 m周期 2.02 s（仿真）摆角 15.0°速度 0.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/simple-pendulum/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.1,
+    "stdLum": 24.5,
+    "uniqueColors": 574,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.486,
+    "nonBgRatio": 0.5057,
+    "inkRatio": 0.0364,
+    "saturatedRatio": 0.016,
+    "darkRatio": 0,
+    "whiteRatio": 0.416,
+    "edgeRatio": 0.0324,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/simple-pendulum/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 235.5,
+    "stdLum": 41.3,
+    "uniqueColors": 555,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.695,
+    "nonBgRatio": 0.2979,
+    "inkRatio": 0.104,
+    "saturatedRatio": 0.0479,
+    "darkRatio": 0,
+    "whiteRatio": 0.607,
+    "edgeRatio": 0.0956,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "单摆 (简谐运动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "单摆 (简谐运动)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "摆长 1.00 m周期 2.02 s（仿真）摆角 15.0°速度 0.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+  "timeCurrent": "0.00s",
+  "timeTotal": "10.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 6
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 332,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-t曲线时间0.00 sθ = 15.00° · v = 0.00 m/sy036910t (s)00.250.50.751y (m)当前实时状态时间 t0 s位置 x0.259 m位置 y0.966 m速度 vx0 m/s速度 vy0 m/s速率 |v|0 m/s加速度 |a|2.536 m/s²动能 Ek0 J势能 Ep0.334 J机械能 E0.334 J诊断报告求解方法数值积分模型simple-pendulum计算耗时0.80 ms守恒量检查机械能✓ 守恒极值统计periodSmall2.007omegaSmall3.130maxThetaDeg15.000maxOmega0.817✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/simple-pendulum/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 360
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 107.5,
+   "stdLum": 101,
+   "uniqueColors": 966,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.267,
+   "nonBgRatio": 0.7318,
+   "inkRatio": 0.7061,
+   "saturatedRatio": 0.0885,
+   "darkRatio": 0.038,
+   "whiteRatio": 0.266,
+   "edgeRatio": 0.1194,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 400,
+  "text": "按需讲解公式推导关闭公式说明单摆: L=1m, g=9.8m/s², θ₀=15.0°, T(小角度)=2.01s, f=0.498Hz推导过程1小角度周期公式T = 2π√(L/g)T = 2π√(1/9.8) = 2.007 s2角频率ω = √(g/L)ω = √(9.8/1) = 3.130 rad/s3最大回复力 (小角度)F_max = mg·sinθ₀F_max = 1×9.8×sin14.999999999999998° = 2.54 N4能量转换E = ½mv² + mgh = const无阻尼: 机械能守恒核心公式周期公式T = 2π√(L/g)L = 1 mg = 9.8 m/s²T = 2.007089923154493 s回复力F = −mg·sinθ ≈ −mgθ (小角度)m = 1 kgg = 9.8 m/s²能量E = ½mv² + mgh = const",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "simple-pendulum",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 38.4,
+   "stdLum": 42.9,
+   "uniqueColors": 1290,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.276,
+   "nonBgRatio": 0.6299,
+   "inkRatio": 0.1046,
+   "saturatedRatio": 0.0648,
+   "darkRatio": 0.02,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0723,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

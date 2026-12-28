@@ -1,0 +1,1507 @@
+{
+ "sceneId": "strain-gauge",
+ "name": "电阻应变片 (惠斯通电桥)",
+ "model": "strain-gauge",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:14:45.563Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/strain-gauge/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 214.3,
+    "stdLum": 68.1,
+    "uniqueColors": 473,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.678,
+    "nonBgRatio": 0.318,
+    "inkRatio": 0.2759,
+    "saturatedRatio": 0.0516,
+    "darkRatio": 0,
+    "whiteRatio": 0.675,
+    "edgeRatio": 0.0527,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/strain-gauge/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 238.3,
+    "stdLum": 47.2,
+    "uniqueColors": 303,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.833,
+    "nonBgRatio": 0.1642,
+    "inkRatio": 0.1199,
+    "saturatedRatio": 0.0258,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.831,
+    "edgeRatio": 0.0273,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/strain-gauge/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 243.9,
+    "stdLum": 39.3,
+    "uniqueColors": 365,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.905,
+    "nonBgRatio": 0.0946,
+    "inkRatio": 0.078,
+    "saturatedRatio": 0.0208,
+    "darkRatio": 0,
+    "whiteRatio": 0.904,
+    "edgeRatio": 0.011,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/strain-gauge/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 246,
+    "stdLum": 35.3,
+    "uniqueColors": 340,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.918,
+    "nonBgRatio": 0.0809,
+    "inkRatio": 0.0624,
+    "saturatedRatio": 0.0146,
+    "darkRatio": 0,
+    "whiteRatio": 0.917,
+    "edgeRatio": 0.0124,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/strain-gauge/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 245.6,
+    "stdLum": 36.1,
+    "uniqueColors": 386,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.919,
+    "nonBgRatio": 0.0805,
+    "inkRatio": 0.065,
+    "saturatedRatio": 0.0165,
+    "darkRatio": 0,
+    "whiteRatio": 0.918,
+    "edgeRatio": 0.0106,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/strain-gauge/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 247.8,
+    "stdLum": 31.9,
+    "uniqueColors": 398,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.941,
+    "nonBgRatio": 0.0585,
+    "inkRatio": 0.0492,
+    "saturatedRatio": 0.0134,
+    "darkRatio": 0,
+    "whiteRatio": 0.941,
+    "edgeRatio": 0.0071,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/strain-gauge/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 420
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 39.6,
+    "stdLum": 40.6,
+    "uniqueColors": 522,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.655,
+    "nonBgRatio": 0.283,
+    "inkRatio": 0.1959,
+    "saturatedRatio": 0.1508,
+    "darkRatio": 0.005,
+    "whiteRatio": 0.001,
+    "edgeRatio": 0.0922,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.75
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/strain-gauge/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 420
+   },
+   "pixels": {
+    "w": 370,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 36.6,
+    "stdLum": 36.1,
+    "uniqueColors": 555,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.655,
+    "nonBgRatio": 0.2923,
+    "inkRatio": 0.1471,
+    "saturatedRatio": 0.1697,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0877,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/strain-gauge/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 420
+   },
+   "pixels": {
+    "w": 748,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 32.8,
+    "stdLum": 32.9,
+    "uniqueColors": 760,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.751,
+    "nonBgRatio": 0.2062,
+    "inkRatio": 0.1009,
+    "saturatedRatio": 0.1013,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0869,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/strain-gauge/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 420
+   },
+   "pixels": {
+    "w": 754,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 32.7,
+    "stdLum": 32.8,
+    "uniqueColors": 769,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.75,
+    "nonBgRatio": 0.2087,
+    "inkRatio": 0.0999,
+    "saturatedRatio": 0.0936,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0805,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/strain-gauge/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 420
+   },
+   "pixels": {
+    "w": 828,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 31.9,
+    "stdLum": 31.4,
+    "uniqueColors": 756,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.768,
+    "nonBgRatio": 0.1932,
+    "inkRatio": 0.0918,
+    "saturatedRatio": 0.0871,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0742,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/strain-gauge/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 510
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 510,
+    "maskedRatio": 0,
+    "meanLum": 28.3,
+    "stdLum": 24.7,
+    "uniqueColors": 717,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.851,
+    "nonBgRatio": 0.1239,
+    "inkRatio": 0.0518,
+    "saturatedRatio": 0.0682,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0432,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 510,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "3.93s",
+    "total": "6.00s",
+    "sliderValue": 3.933,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0068,
+    "strongRatio": 0.002
+   },
+   "timeAdvanced": 3.93
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.003,
+    "strongRatio": 0.0003
+   },
+   "advanced": 0
+  },
+  "timeline": {
+   "target": 3.6,
+   "read": {
+    "current": "3.60s",
+    "total": "6.00s",
+    "sliderValue": 3.6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0052,
+    "strongRatio": 0.0013
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.42s",
+    "total": "6.00s",
+    "sliderValue": 1.417,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0065,
+    "strongRatio": 0.0017
+   }
+  },
+  "params": [
+   {
+    "label": "应变 ε",
+    "unit": "με",
+    "min": "-5000",
+    "max": "5000",
+    "step": "50",
+    "value": "1000",
+    "desc": "当前应变 (微应变单位)",
+    "disabled": false
+   },
+   {
+    "label": "灵敏系数 K",
+    "unit": "",
+    "min": "1",
+    "max": "200",
+    "step": "0.1",
+    "value": "2.1",
+    "desc": "应变片灵敏系数 K (金属~2, 半导体~100)",
+    "disabled": false
+   },
+   {
+    "label": "桥路供电 U_K",
+    "unit": "V",
+    "min": "0.5",
+    "max": "30",
+    "step": "0.5",
+    "value": "5",
+    "desc": "惠斯通电桥供电电压",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.1",
+    "max": "5",
+    "step": "0.1",
+    "value": "1",
+    "desc": "静态场景显示",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "应变 ε",
+   "from": "1000",
+   "to": "-2000",
+   "diff": {
+    "changedRatio": 0.0275,
+    "strongRatio": 0.0174
+   },
+   "totalBefore": "6.00s",
+   "totalAfter": "6.00s"
+  },
+  "paramExtremes": {
+   "min": -5000,
+   "max": 5000,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 241.3,
+    "stdLum": 44.1,
+    "uniqueColors": 560,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.891,
+    "nonBgRatio": 0.1081,
+    "inkRatio": 0.0914,
+    "saturatedRatio": 0.0157,
+    "darkRatio": 0,
+    "whiteRatio": 0.89,
+    "edgeRatio": 0.0179,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 241.5,
+    "stdLum": 44.1,
+    "uniqueColors": 576,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.895,
+    "nonBgRatio": 0.1038,
+    "inkRatio": 0.0876,
+    "saturatedRatio": 0.0208,
+    "darkRatio": 0,
+    "whiteRatio": 0.895,
+    "edgeRatio": 0.0175,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/strain-gauge/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 246.9,
+    "stdLum": 33,
+    "uniqueColors": 380,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.927,
+    "nonBgRatio": 0.0715,
+    "inkRatio": 0.0551,
+    "saturatedRatio": 0.0165,
+    "darkRatio": 0,
+    "whiteRatio": 0.927,
+    "edgeRatio": 0.0103,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/strain-gauge/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 242.1,
+    "stdLum": 40.6,
+    "uniqueColors": 299,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.866,
+    "nonBgRatio": 0.1303,
+    "inkRatio": 0.0892,
+    "saturatedRatio": 0.0258,
+    "darkRatio": 0,
+    "whiteRatio": 0.863,
+    "edgeRatio": 0.0239,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/strain-gauge/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 241,
+    "stdLum": 30.3,
+    "uniqueColors": 711,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.794,
+    "nonBgRatio": 0.2032,
+    "inkRatio": 0.0871,
+    "saturatedRatio": 0.0451,
+    "darkRatio": 0,
+    "whiteRatio": 0.795,
+    "edgeRatio": 0.0708,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/strain-gauge/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 237.2,
+    "stdLum": 34.1,
+    "uniqueColors": 516,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.705,
+    "nonBgRatio": 0.2919,
+    "inkRatio": 0.134,
+    "saturatedRatio": 0.0878,
+    "darkRatio": 0,
+    "whiteRatio": 0.711,
+    "edgeRatio": 0.082,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "电阻应变片 (惠斯通电桥)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [
+  {
+   "sceneId": "strain-gauge",
+   "category": "单步无效",
+   "severity": "major",
+   "mode": "3d",
+   "viewport": "1440x900",
+   "reproduction": "打开「电阻应变片 (惠斯通电桥)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/strain-gauge/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   }
+  }
+ ],
+ "initial": {
+  "heading": "电阻应变片 (惠斯通电桥)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "6.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 4
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 2,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "ΔR/R (×1e-3) / 应变 ε (με)",
+   "ΔU (mV) / 应变 ε (με)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 350,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线ΔR/R (×1e-3) / 应变 ε (με)-4.2 – 4.2 -2000 με2000 μεΔU (mV) / 应变 ε (με)-5.25 – 5.25 mV-2000 με2000 με实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型strain-gauge计算耗时0.10 ms极值统计strainMuEps1000.000gaugeFactor2.100bridgeVoltageV5.000deltaROverR0.002deltaUMV2.625sensitivityPerEps2.625kMax200.000kMin2.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/strain-gauge/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 95.9,
+   "stdLum": 96.9,
+   "uniqueColors": 1044,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.217,
+   "nonBgRatio": 0.7816,
+   "inkRatio": 0.7546,
+   "saturatedRatio": 0.0757,
+   "darkRatio": 0.041,
+   "whiteRatio": 0.216,
+   "edgeRatio": 0.114,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 653,
+  "text": "按需讲解公式推导关闭公式说明应变片 K=2.1, ε=1000με → ΔR/R=2.100×10⁻³, 全桥输出 ΔU=2.6250mV推导过程1应变片工作原理ΔR/R = K · ε (ε = ΔL/L)ΔR/R = 2.1 × 1.000e-3 = 2.100e-3灵敏系数 K 综合反映几何效应 + 压阻效应2全桥电路输出ΔU = U_K · K · ε / 4 (四个应变片全桥)ΔU = 5V × 2.1 × 1.000e-3 / 4 = 2.6250mV全桥灵敏度 = U_K · K / 4, 半桥 = U_K · K / 2, 单臂 = U_K · K3温度补偿说明对称桥臂消除温度效应: ΔU ∝ (ε1 - ε2 + ε3 - ε4)若 ε1=ε2=ε3=ε4=ε_T (同向温度应变) → ΔU=0, 温度影响抵消4应用场景电子秤: 压力 → 弹性体应变 → ΔU → ADC → 数字显示当前应变 1000με → ΔU=2.625mV → 可由 24 位 ADC 采样分辨核心公式应变定义ε = ΔL / LdeltaL_over_L = 0.001 muEps = 10",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "strain-gauge",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": "窄屏可左右滑动查看完整板书"
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.8,
+   "stdLum": 44.6,
+   "uniqueColors": 1389,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.277,
+   "nonBgRatio": 0.268,
+   "inkRatio": 0.0943,
+   "saturatedRatio": 0.0625,
+   "darkRatio": 0.021,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.077,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 871,
+    "areaRatio": 0.968
+   }
+  },
+  "status": "pass"
+ }
+}

@@ -1,0 +1,1504 @@
+{
+ "sceneId": "overweight",
+ "name": "超重与失重 (电梯台秤)",
+ "model": "overweight",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:54:05.539Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/overweight/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 187.3,
+    "stdLum": 82.9,
+    "uniqueColors": 483,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.49,
+    "nonBgRatio": 0.503,
+    "inkRatio": 0.4303,
+    "saturatedRatio": 0.0601,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.481,
+    "edgeRatio": 0.0848,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/overweight/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 203.3,
+    "stdLum": 81.9,
+    "uniqueColors": 423,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.614,
+    "nonBgRatio": 0.3831,
+    "inkRatio": 0.3101,
+    "saturatedRatio": 0.0314,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.602,
+    "edgeRatio": 0.0573,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/overweight/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 215,
+    "stdLum": 74.9,
+    "uniqueColors": 650,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.708,
+    "nonBgRatio": 0.2902,
+    "inkRatio": 0.2454,
+    "saturatedRatio": 0.0269,
+    "darkRatio": 0,
+    "whiteRatio": 0.698,
+    "edgeRatio": 0.027,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/overweight/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 224.9,
+    "stdLum": 66.4,
+    "uniqueColors": 588,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.773,
+    "nonBgRatio": 0.2247,
+    "inkRatio": 0.1852,
+    "saturatedRatio": 0.0217,
+    "darkRatio": 0,
+    "whiteRatio": 0.766,
+    "edgeRatio": 0.028,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/overweight/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 222.3,
+    "stdLum": 69.1,
+    "uniqueColors": 630,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.759,
+    "nonBgRatio": 0.2396,
+    "inkRatio": 0.2009,
+    "saturatedRatio": 0.0222,
+    "darkRatio": 0,
+    "whiteRatio": 0.75,
+    "edgeRatio": 0.0248,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/overweight/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 229.4,
+    "stdLum": 62.6,
+    "uniqueColors": 677,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.816,
+    "nonBgRatio": 0.1828,
+    "inkRatio": 0.1555,
+    "saturatedRatio": 0.0171,
+    "darkRatio": 0,
+    "whiteRatio": 0.81,
+    "edgeRatio": 0.0159,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/overweight/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 462
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 36.9,
+    "stdLum": 33.7,
+    "uniqueColors": 456,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.519,
+    "nonBgRatio": 0.4178,
+    "inkRatio": 0.195,
+    "saturatedRatio": 0.084,
+    "darkRatio": 0.008,
+    "whiteRatio": 0.001,
+    "edgeRatio": 0.0932,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.68
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/overweight/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 462
+   },
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 33.6,
+    "stdLum": 27.6,
+    "uniqueColors": 523,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.392,
+    "nonBgRatio": 0.5567,
+    "inkRatio": 0.1379,
+    "saturatedRatio": 0.0474,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.082,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/overweight/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 26.9,
+    "stdLum": 17.4,
+    "uniqueColors": 540,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.642,
+    "nonBgRatio": 0.3289,
+    "inkRatio": 0.0481,
+    "saturatedRatio": 0.0158,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0274,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/overweight/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 28.5,
+    "stdLum": 20.1,
+    "uniqueColors": 567,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.51,
+    "nonBgRatio": 0.4496,
+    "inkRatio": 0.0637,
+    "saturatedRatio": 0.0218,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0364,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/overweight/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 27.1,
+    "stdLum": 17.5,
+    "uniqueColors": 549,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.607,
+    "nonBgRatio": 0.3613,
+    "inkRatio": 0.0482,
+    "saturatedRatio": 0.015,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.028,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/overweight/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 25.2,
+    "stdLum": 12.7,
+    "uniqueColors": 555,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.689,
+    "nonBgRatio": 0.2842,
+    "inkRatio": 0.0252,
+    "saturatedRatio": 0.0079,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0151,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "4.00s",
+   "sliderValue": 0,
+   "sliderMax": 4,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "4.00s",
+    "sliderValue": 0,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "during": {
+    "current": "4.00s",
+    "total": "4.00s",
+    "sliderValue": 4,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "paused": {
+    "current": "4.00s",
+    "total": "4.00s",
+    "sliderValue": 4,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "4.00s",
+    "total": "4.00s",
+    "sliderValue": 4,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0613,
+    "strongRatio": 0.0319
+   },
+   "timeAdvanced": 4
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "4.00s",
+   "sliderValue": 0,
+   "sliderMax": 4,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "4.00s",
+    "sliderValue": 0,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.01s",
+    "total": "4.00s",
+    "sliderValue": 0.008,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0048,
+    "strongRatio": 0.0007
+   },
+   "advanced": 0.008
+  },
+  "timeline": {
+   "target": 2.4,
+   "read": {
+    "current": "2.40s",
+    "total": "4.00s",
+    "sliderValue": 2.4,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0544,
+    "strongRatio": 0.0311
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "4.00s",
+    "sliderValue": 0,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.38s",
+    "total": "4.00s",
+    "sliderValue": 1.383,
+    "sliderMax": 4,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0246,
+    "strongRatio": 0.0115
+   }
+  },
+  "params": [
+   {
+    "label": "电梯运动阶段",
+    "unit": "",
+    "min": "0",
+    "max": "3",
+    "step": "1",
+    "value": "0",
+    "desc": "0=向上加速(超重) 1=向上减速(失重) 2=向下加速(失重) 3=向下减速(超重)",
+    "disabled": false
+   },
+   {
+    "label": "物体质量 m",
+    "unit": "kg",
+    "min": "0.1",
+    "max": "10",
+    "step": "0.1",
+    "value": "1",
+    "desc": "放置在台秤上的物体质量",
+    "disabled": false
+   },
+   {
+    "label": "加速度大小 a",
+    "unit": "m/s²",
+    "min": "0.5",
+    "max": "9.8",
+    "step": "0.1",
+    "value": "2",
+    "desc": "电梯的加速度大小 (a=g 时为完全失重 N=0)",
+    "disabled": false
+   },
+   {
+    "label": "重力加速度 g",
+    "unit": "m/s²",
+    "min": "1",
+    "max": "20",
+    "step": "0.1",
+    "value": "9.8",
+    "desc": "当地重力加速度",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "1",
+    "max": "10",
+    "step": "0.5",
+    "value": "4",
+    "desc": "仿真的总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "电梯运动阶段",
+   "from": "0",
+   "to": "1",
+   "diff": {
+    "changedRatio": 0.1346,
+    "strongRatio": 0.1099
+   },
+   "totalBefore": "4.00s",
+   "totalAfter": "4.00s"
+  },
+  "paramExtremes": {
+   "min": 0,
+   "max": 3,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 218.3,
+    "stdLum": 71.7,
+    "uniqueColors": 693,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.734,
+    "nonBgRatio": 0.2646,
+    "inkRatio": 0.2259,
+    "saturatedRatio": 0.0248,
+    "darkRatio": 0,
+    "whiteRatio": 0.726,
+    "edgeRatio": 0.0319,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 215.4,
+    "stdLum": 74.6,
+    "uniqueColors": 691,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.691,
+    "nonBgRatio": 0.3071,
+    "inkRatio": 0.2363,
+    "saturatedRatio": 0.0208,
+    "darkRatio": 0,
+    "whiteRatio": 0.69,
+    "edgeRatio": 0.032,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/overweight/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 223.4,
+    "stdLum": 67.9,
+    "uniqueColors": 637,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.763,
+    "nonBgRatio": 0.235,
+    "inkRatio": 0.193,
+    "saturatedRatio": 0.0222,
+    "darkRatio": 0,
+    "whiteRatio": 0.755,
+    "edgeRatio": 0.0245,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "8",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/overweight/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 206.8,
+    "stdLum": 79.7,
+    "uniqueColors": 428,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.635,
+    "nonBgRatio": 0.359,
+    "inkRatio": 0.2839,
+    "saturatedRatio": 0.0322,
+    "darkRatio": 0,
+    "whiteRatio": 0.624,
+    "edgeRatio": 0.0535,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "8",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/overweight/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 244.3,
+    "stdLum": 17.6,
+    "uniqueColors": 482,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.563,
+    "nonBgRatio": 0.4181,
+    "inkRatio": 0.0258,
+    "saturatedRatio": 0.0081,
+    "darkRatio": 0,
+    "whiteRatio": 0.474,
+    "edgeRatio": 0.0273,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "8",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/overweight/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 241.3,
+    "stdLum": 28.7,
+    "uniqueColors": 421,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.768,
+    "nonBgRatio": 0.2173,
+    "inkRatio": 0.0755,
+    "saturatedRatio": 0.0256,
+    "darkRatio": 0,
+    "whiteRatio": 0.682,
+    "edgeRatio": 0.0845,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "8",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "超重与失重 (电梯台秤)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "4.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "超重与失重 (电梯台秤)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "4.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 307,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty01234t (s)0481216y (m)当前实时状态时间 t0 s位置 x0 m位置 y0 m速度 vx0 m/s速度 vy0 m/s速率 |v|0 m/s加速度 |a|2.000 m/s²动能 Ek0 J势能 Ep0 J机械能 E0 J诊断报告求解方法解析解模型overweight计算耗时2.20 ms极值统计normalForce11.800weight9.800accY2.000velocityYMax8.000velocityYMin0heightMax16.000heightMin0overweightRatio1.204✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/overweight/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 89.1,
+   "stdLum": 92.2,
+   "uniqueColors": 1048,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.179,
+   "nonBgRatio": 0.8197,
+   "inkRatio": 0.7922,
+   "saturatedRatio": 0.0876,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.177,
+   "edgeRatio": 0.1036,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 640,
+  "text": "按需讲解公式推导关闭公式说明电梯加速上升阶段 (向上加速 (a↑))，m=1 kg，a_y=+2.00 m/s²，N=11.80 N，mg=9.80 N —— 超重推导过程1电梯模型建立：取物体为研究对象，受支持力 N（向上）和重力 mg（向下）受力: N↑, mg↓m = 1 kg, g = 9.8 m/s², mg = 9.80 N重力 mg = 9.80 N2当前阶段: 加速上升 — 向上加速 (a↑)a_y = +2.00 m/s²加速上升: a_y = +2.00 m/s²a_y = +2.00 m/s²3牛顿第二定律: N − mg = m·a_y → N = m(g + a_y)N = m(g + a_y)N = 1 × (9.8 + (2.00)) = 11.80 NN = 11.80 N4超重条件: a_y > 0 → N > mgN > mg (超重)11.80 N > 9.80 N超重状态5应用: 体重计、磅秤示数反映支持力 — 电梯加速时可观察到示数变化示数 = N/g 单位 (kg)等效质量读数 = 11.80 / 9.8 = 1.204 kg体重计读得 1 ",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "overweight",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.6,
+   "stdLum": 42.6,
+   "uniqueColors": 1280,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.3,
+   "nonBgRatio": 0.3123,
+   "inkRatio": 0.0934,
+   "saturatedRatio": 0.0531,
+   "darkRatio": 0.019,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0729,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 882,
+    "areaRatio": 0.98
+   }
+  },
+  "status": "pass"
+ }
+}

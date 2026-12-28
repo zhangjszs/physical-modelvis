@@ -1,0 +1,1504 @@
+{
+ "sceneId": "inertia",
+ "name": "惯性实验 (棋子/鸡蛋/小车)",
+ "model": "inertia",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:53:48.350Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/inertia/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 205,
+    "stdLum": 76.8,
+    "uniqueColors": 519,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.655,
+    "nonBgRatio": 0.3403,
+    "inkRatio": 0.3033,
+    "saturatedRatio": 0.0672,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.655,
+    "edgeRatio": 0.0577,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/inertia/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 229.4,
+    "stdLum": 61.9,
+    "uniqueColors": 431,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.809,
+    "nonBgRatio": 0.1896,
+    "inkRatio": 0.144,
+    "saturatedRatio": 0.0354,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.808,
+    "edgeRatio": 0.0341,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/inertia/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 236.3,
+    "stdLum": 55,
+    "uniqueColors": 530,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.886,
+    "nonBgRatio": 0.1131,
+    "inkRatio": 0.1004,
+    "saturatedRatio": 0.0238,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.886,
+    "edgeRatio": 0.0166,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/inertia/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 240.5,
+    "stdLum": 48.5,
+    "uniqueColors": 455,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.904,
+    "nonBgRatio": 0.095,
+    "inkRatio": 0.0789,
+    "saturatedRatio": 0.0181,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.904,
+    "edgeRatio": 0.0163,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/inertia/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 239.5,
+    "stdLum": 50.2,
+    "uniqueColors": 505,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.904,
+    "nonBgRatio": 0.0951,
+    "inkRatio": 0.0833,
+    "saturatedRatio": 0.0197,
+    "darkRatio": 0,
+    "whiteRatio": 0.904,
+    "edgeRatio": 0.0152,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/inertia/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 243,
+    "stdLum": 44.8,
+    "uniqueColors": 563,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.93,
+    "nonBgRatio": 0.0697,
+    "inkRatio": 0.0632,
+    "saturatedRatio": 0.0138,
+    "darkRatio": 0,
+    "whiteRatio": 0.93,
+    "edgeRatio": 0.0106,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/inertia/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 462
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 32.8,
+    "stdLum": 38.6,
+    "uniqueColors": 607,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.699,
+    "nonBgRatio": 0.2056,
+    "inkRatio": 0.1042,
+    "saturatedRatio": 0.0662,
+    "darkRatio": 0.006,
+    "whiteRatio": 0.002,
+    "edgeRatio": 0.0788,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.68
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/inertia/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 462
+   },
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 31.1,
+    "stdLum": 30.9,
+    "uniqueColors": 663,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.475,
+    "nonBgRatio": 0.4501,
+    "inkRatio": 0.0765,
+    "saturatedRatio": 0.0432,
+    "darkRatio": 0.004,
+    "whiteRatio": 0.001,
+    "edgeRatio": 0.0602,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/inertia/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 25.7,
+    "stdLum": 17.6,
+    "uniqueColors": 620,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.698,
+    "nonBgRatio": 0.2722,
+    "inkRatio": 0.0268,
+    "saturatedRatio": 0.0137,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0213,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/inertia/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 26.9,
+    "stdLum": 20.6,
+    "uniqueColors": 622,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.588,
+    "nonBgRatio": 0.3685,
+    "inkRatio": 0.0357,
+    "saturatedRatio": 0.0201,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0283,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/inertia/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 25.9,
+    "stdLum": 17.8,
+    "uniqueColors": 628,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.665,
+    "nonBgRatio": 0.3014,
+    "inkRatio": 0.0274,
+    "saturatedRatio": 0.0143,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0218,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/inertia/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24.6,
+    "stdLum": 13,
+    "uniqueColors": 621,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.72,
+    "nonBgRatio": 0.2526,
+    "inkRatio": 0.0172,
+    "saturatedRatio": 0.0078,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.015,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "3.00s",
+   "sliderValue": 0,
+   "sliderMax": 3,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "3.00s",
+    "sliderValue": 0,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "during": {
+    "current": "2.85s",
+    "total": "3.00s",
+    "sliderValue": 2.85,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "paused": {
+    "current": "3.00s",
+    "total": "3.00s",
+    "sliderValue": 3,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "3.00s",
+    "total": "3.00s",
+    "sliderValue": 3,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0119,
+    "strongRatio": 0.0054
+   },
+   "timeAdvanced": 2.85
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "3.00s",
+   "sliderValue": 0,
+   "sliderMax": 3,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "3.00s",
+    "sliderValue": 0,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.01s",
+    "total": "3.00s",
+    "sliderValue": 0.006,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0034,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0.006
+  },
+  "timeline": {
+   "target": 1.8,
+   "read": {
+    "current": "1.80s",
+    "total": "3.00s",
+    "sliderValue": 1.8,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0101,
+    "strongRatio": 0.0046
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "3.00s",
+    "sliderValue": 0,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.42s",
+    "total": "3.00s",
+    "sliderValue": 1.417,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0118,
+    "strongRatio": 0.0057
+   }
+  },
+  "params": [
+   {
+    "label": "演示实验",
+    "unit": "",
+    "min": "0",
+    "max": "2",
+    "step": "1",
+    "value": "0",
+    "desc": "0=棋子打击(静→动) 1=小车急停(动→静) 2=纸板抽拉鸡蛋落水",
+    "disabled": false
+   },
+   {
+    "label": "初速度 v₀",
+    "unit": "m/s",
+    "min": "0.5",
+    "max": "10",
+    "step": "0.5",
+    "value": "2",
+    "desc": "初始运动速度 (模拟棋子被击打/小车行驶的速度)",
+    "disabled": false
+   },
+   {
+    "label": "质量比 m上/m下",
+    "unit": "",
+    "min": "0.01",
+    "max": "1",
+    "step": "0.01",
+    "value": "0.1",
+    "desc": "上下物体质量比 (越小, 惯性现象越明显)",
+    "disabled": false
+   },
+   {
+    "label": "摩擦系数 μ",
+    "unit": "",
+    "min": "0",
+    "max": "1",
+    "step": "0.01",
+    "value": "0.3",
+    "desc": "接触面摩擦系数",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "10",
+    "step": "0.5",
+    "value": "3",
+    "desc": "仿真的总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "演示实验",
+   "from": "0",
+   "to": "1",
+   "diff": {
+    "changedRatio": 0.0216,
+    "strongRatio": 0.0089
+   },
+   "totalBefore": "3.00s",
+   "totalAfter": "3.00s"
+  },
+  "paramExtremes": {
+   "min": 0,
+   "max": 2,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 235,
+    "stdLum": 55.8,
+    "uniqueColors": 625,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.874,
+    "nonBgRatio": 0.125,
+    "inkRatio": 0.1122,
+    "saturatedRatio": 0.0223,
+    "darkRatio": 0,
+    "whiteRatio": 0.874,
+    "edgeRatio": 0.0226,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 234.6,
+    "stdLum": 55.8,
+    "uniqueColors": 654,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.869,
+    "nonBgRatio": 0.13,
+    "inkRatio": 0.1164,
+    "saturatedRatio": 0.0251,
+    "darkRatio": 0,
+    "whiteRatio": 0.869,
+    "edgeRatio": 0.0245,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/inertia/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 240.7,
+    "stdLum": 48.2,
+    "uniqueColors": 496,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.908,
+    "nonBgRatio": 0.0905,
+    "inkRatio": 0.0754,
+    "saturatedRatio": 0.0198,
+    "darkRatio": 0,
+    "whiteRatio": 0.908,
+    "edgeRatio": 0.0149,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/inertia/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 232.8,
+    "stdLum": 57.4,
+    "uniqueColors": 423,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.821,
+    "nonBgRatio": 0.1764,
+    "inkRatio": 0.1217,
+    "saturatedRatio": 0.0353,
+    "darkRatio": 0,
+    "whiteRatio": 0.819,
+    "edgeRatio": 0.0305,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/inertia/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 244.9,
+    "stdLum": 17.6,
+    "uniqueColors": 517,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.603,
+    "nonBgRatio": 0.3793,
+    "inkRatio": 0.0248,
+    "saturatedRatio": 0.0117,
+    "darkRatio": 0,
+    "whiteRatio": 0.515,
+    "edgeRatio": 0.0201,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/inertia/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 242.6,
+    "stdLum": 30.1,
+    "uniqueColors": 549,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.894,
+    "nonBgRatio": 0.1001,
+    "inkRatio": 0.0712,
+    "saturatedRatio": 0.0384,
+    "darkRatio": 0,
+    "whiteRatio": 0.778,
+    "edgeRatio": 0.0584,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "0.25",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "惯性实验 (棋子/鸡蛋/小车)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "惯性实验 (棋子/鸡蛋/小车)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "3.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 315,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty00.751.52.253t (s)00.250.50.751y (m)当前实时状态时间 t0 s位置 x0 m位置 y1.000 m速度 vx0 m/s速度 vy0 m/s速率 |v|0 m/s加速度 |a|9.800 m/s²动能 Ek0 J势能 Ep0.980 J机械能 E0.980 J诊断报告求解方法解析解模型inertia计算耗时0.30 ms极值统计inertiaPreserveTime0.680finalVelocity0massRatio0.100topMass0.100bottomMass1.000frictionCoeff0.300✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/inertia/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 280.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 92.6,
+   "stdLum": 95.6,
+   "uniqueColors": 1077,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.213,
+   "nonBgRatio": 0.7865,
+   "inkRatio": 0.7636,
+   "saturatedRatio": 0.0883,
+   "darkRatio": 0.045,
+   "whiteRatio": 0.211,
+   "edgeRatio": 0.0979,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 467,
+  "text": "按需讲解公式推导关闭公式说明棋子打击: 下方棋子以 v₀=2m/s 飞出, 上方棋子因惯性水平静止落到原处推导过程1惯性定义物体保持原运动状态的性质质量越大, 惯性越大2打击分析打击时间极短, 力仅作用于下方棋子上方棋子水平不受力3上方棋子水平运动x_top(t) = x₀ (水平惯性)x_top(t) = 0 (恒定)4上方棋子竖直运动y_top(t) = y₀ - ½gt² (自由落体)从 y₀=1m 落到 y=0 用时 t=√(2y₀/g)=0.452s5下方棋子减速a = -μmg/m = -μga = -0.3×9.8 = -2.94 m/s², 经 t=0.680s 停止核心公式惯性定义质量是惯性大小的唯一量度m_top = 0.1 kgm_bottom = 1 kg自由落体y(t) = y₀ - ½gt²y0 = 1 mg = 9.8 m/s²滑动摩擦f = μN = μmg, a = -μgμ = 0.3 m = 1 kgg = 9.8 m/s²水平惯性水平方向无力 → vx 保持不变vx = 0 m/s",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "inertia",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.1,
+   "stdLum": 42.8,
+   "uniqueColors": 1288,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.302,
+   "nonBgRatio": 0.6006,
+   "inkRatio": 0.0947,
+   "saturatedRatio": 0.0523,
+   "darkRatio": 0.019,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0703,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

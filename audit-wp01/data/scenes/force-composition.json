@@ -1,0 +1,1496 @@
+{
+ "sceneId": "force-composition",
+ "name": "力的合成 (平行四边形定则)",
+ "model": "force-composition",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:50:21.837Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/force-composition/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 198.7,
+    "stdLum": 74.8,
+    "uniqueColors": 525,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.431,
+    "nonBgRatio": 0.4277,
+    "inkRatio": 0.3025,
+    "saturatedRatio": 0.134,
+    "darkRatio": 0,
+    "whiteRatio": 0.28,
+    "edgeRatio": 0.0642,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/force-composition/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 222.4,
+    "stdLum": 59.2,
+    "uniqueColors": 442,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.486,
+    "nonBgRatio": 0.3539,
+    "inkRatio": 0.1549,
+    "saturatedRatio": 0.1155,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.393,
+    "edgeRatio": 0.0405,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/force-composition/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 224,
+    "stdLum": 59.9,
+    "uniqueColors": 526,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.43,
+    "nonBgRatio": 0.4887,
+    "inkRatio": 0.1475,
+    "saturatedRatio": 0.1285,
+    "darkRatio": 0,
+    "whiteRatio": 0.505,
+    "edgeRatio": 0.0265,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/force-composition/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 231.4,
+    "stdLum": 53.2,
+    "uniqueColors": 489,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.561,
+    "nonBgRatio": 0.3821,
+    "inkRatio": 0.1138,
+    "saturatedRatio": 0.0939,
+    "darkRatio": 0,
+    "whiteRatio": 0.61,
+    "edgeRatio": 0.0264,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/force-composition/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 229.6,
+    "stdLum": 55,
+    "uniqueColors": 499,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.537,
+    "nonBgRatio": 0.3999,
+    "inkRatio": 0.1219,
+    "saturatedRatio": 0.1035,
+    "darkRatio": 0,
+    "whiteRatio": 0.595,
+    "edgeRatio": 0.0246,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/force-composition/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 235,
+    "stdLum": 49.9,
+    "uniqueColors": 560,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.637,
+    "nonBgRatio": 0.3095,
+    "inkRatio": 0.093,
+    "saturatedRatio": 0.0803,
+    "darkRatio": 0,
+    "whiteRatio": 0.687,
+    "edgeRatio": 0.0159,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/force-composition/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 430
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 24.8,
+    "stdLum": 19.2,
+    "uniqueColors": 61,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.694,
+    "nonBgRatio": 0.2532,
+    "inkRatio": 0.0269,
+    "saturatedRatio": 0.0002,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0368,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.73
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/force-composition/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 430
+   },
+   "pixels": {
+    "w": 370,
+    "h": 430,
+    "maskedRatio": 0,
+    "meanLum": 25.8,
+    "stdLum": 15.8,
+    "uniqueColors": 69,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.509,
+    "nonBgRatio": 0.4422,
+    "inkRatio": 0.0209,
+    "saturatedRatio": 0.0003,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0293,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 430,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/force-composition/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 430
+   },
+   "pixels": {
+    "w": 748,
+    "h": 430,
+    "maskedRatio": 0,
+    "meanLum": 25.9,
+    "stdLum": 16.1,
+    "uniqueColors": 542,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.518,
+    "nonBgRatio": 0.4274,
+    "inkRatio": 0.0261,
+    "saturatedRatio": 0.0145,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0348,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 430,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/force-composition/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 430
+   },
+   "pixels": {
+    "w": 754,
+    "h": 430,
+    "maskedRatio": 0,
+    "meanLum": 25.9,
+    "stdLum": 16.2,
+    "uniqueColors": 569,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.526,
+    "nonBgRatio": 0.4342,
+    "inkRatio": 0.0263,
+    "saturatedRatio": 0.0149,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0341,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 430,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/force-composition/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 430
+   },
+   "pixels": {
+    "w": 828,
+    "h": 430,
+    "maskedRatio": 0,
+    "meanLum": 26.2,
+    "stdLum": 17.6,
+    "uniqueColors": 576,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.523,
+    "nonBgRatio": 0.428,
+    "inkRatio": 0.0293,
+    "saturatedRatio": 0.0171,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.039,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 430,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/force-composition/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 510
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 510,
+    "maskedRatio": 0,
+    "meanLum": 25.3,
+    "stdLum": 14.3,
+    "uniqueColors": 570,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.535,
+    "nonBgRatio": 0.4155,
+    "inkRatio": 0.0194,
+    "saturatedRatio": 0.0091,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0254,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 510,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "1.00s",
+   "sliderValue": 0,
+   "sliderMax": 1,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "1.00s",
+    "sliderValue": 0,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.00s",
+    "total": "1.00s",
+    "sliderValue": 1,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "paused": {
+    "current": "1.00s",
+    "total": "1.00s",
+    "sliderValue": 1,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "1.00s",
+    "total": "1.00s",
+    "sliderValue": 1,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.028,
+    "strongRatio": 0.0189
+   },
+   "timeAdvanced": 1
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "1.00s",
+   "sliderValue": 0,
+   "sliderMax": 1,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "1.00s",
+    "sliderValue": 0,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "1.00s",
+    "sliderValue": 0.003,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0038,
+    "strongRatio": 0.0007
+   },
+   "advanced": 0.003
+  },
+  "timeline": {
+   "target": 0.6,
+   "read": {
+    "current": "0.60s",
+    "total": "1.00s",
+    "sliderValue": 0.6,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0253,
+    "strongRatio": 0.0168
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "1.00s",
+    "sliderValue": 0,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.00s",
+    "total": "1.00s",
+    "sliderValue": 1,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0129,
+    "strongRatio": 0.0047
+   }
+  },
+  "params": [
+   {
+    "label": "分力 F₁",
+    "unit": "N",
+    "min": "0",
+    "max": "20",
+    "step": "0.1",
+    "value": "3",
+    "desc": "第一个分力的大小",
+    "disabled": false
+   },
+   {
+    "label": "分力 F₂",
+    "unit": "N",
+    "min": "0",
+    "max": "20",
+    "step": "0.1",
+    "value": "4",
+    "desc": "第二个分力的大小",
+    "disabled": false
+   },
+   {
+    "label": "夹角 θ",
+    "unit": "°",
+    "min": "0",
+    "max": "180",
+    "step": "1",
+    "value": "90",
+    "desc": "F₁ 与 F₂ 之间的夹角",
+    "disabled": false
+   },
+   {
+    "label": "动画时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "5",
+    "step": "0.5",
+    "value": "1",
+    "desc": "F-θ 曲线扫描时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "分力 F₁",
+   "from": "3",
+   "to": "6",
+   "diff": {
+    "changedRatio": 0.0754,
+    "strongRatio": 0.0217
+   },
+   "totalBefore": "1.00s",
+   "totalAfter": "1.00s"
+  },
+  "paramExtremes": {
+   "min": 0,
+   "max": 20,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 225,
+    "stdLum": 59.3,
+    "uniqueColors": 660,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.518,
+    "nonBgRatio": 0.4219,
+    "inkRatio": 0.155,
+    "saturatedRatio": 0.1089,
+    "darkRatio": 0,
+    "whiteRatio": 0.573,
+    "edgeRatio": 0.0317,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 225.2,
+    "stdLum": 59.5,
+    "uniqueColors": 487,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.519,
+    "nonBgRatio": 0.4188,
+    "inkRatio": 0.1484,
+    "saturatedRatio": 0.1026,
+    "darkRatio": 0,
+    "whiteRatio": 0.576,
+    "edgeRatio": 0.031,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/force-composition/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 230.8,
+    "stdLum": 53.4,
+    "uniqueColors": 494,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.545,
+    "nonBgRatio": 0.3917,
+    "inkRatio": 0.1121,
+    "saturatedRatio": 0.1035,
+    "darkRatio": 0,
+    "whiteRatio": 0.603,
+    "edgeRatio": 0.0243,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "162",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/force-composition/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 226.4,
+    "stdLum": 54.8,
+    "uniqueColors": 420,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.491,
+    "nonBgRatio": 0.3211,
+    "inkRatio": 0.1273,
+    "saturatedRatio": 0.1156,
+    "darkRatio": 0,
+    "whiteRatio": 0.417,
+    "edgeRatio": 0.0405,
+    "bbox": {
+     "x": 0,
+     "y": 14,
+     "width": 370,
+     "height": 340,
+     "areaRatio": 0.919
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "162",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/force-composition/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 430,
+    "maskedRatio": 0,
+    "meanLum": 247.2,
+    "stdLum": 17.6,
+    "uniqueColors": 566,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.855,
+    "nonBgRatio": 0.1174,
+    "inkRatio": 0.0238,
+    "saturatedRatio": 0.0095,
+    "darkRatio": 0,
+    "whiteRatio": 0.753,
+    "edgeRatio": 0.0333,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 430,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "162",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/force-composition/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 430,
+    "maskedRatio": 0,
+    "meanLum": 247.5,
+    "stdLum": 15.7,
+    "uniqueColors": 67,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.873,
+    "nonBgRatio": 0.1066,
+    "inkRatio": 0.0143,
+    "saturatedRatio": 0,
+    "darkRatio": 0,
+    "whiteRatio": 0.762,
+    "edgeRatio": 0.0236,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 430,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "162",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "力的合成 (平行四边形定则)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "力的合成 (平行四边形定则)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "1.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 4
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 236,
+  "text": "F-θ合力 F3917253443515968778695105115125136147158169180θ (°)02468合力 F (N)实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型force-composition计算耗时0.10 ms极值统计maxResultant7.000minResultant1.000currentResultant5.000currentAngle53.130✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/force-composition/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 280.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 90.4,
+   "stdLum": 93.7,
+   "uniqueColors": 1056,
+   "bg": {
+    "r": 0,
+    "g": 0,
+    "b": 17
+   },
+   "bgShare": 0.147,
+   "nonBgRatio": 0.8378,
+   "inkRatio": 0.4585,
+   "saturatedRatio": 0.1042,
+   "darkRatio": 0.044,
+   "whiteRatio": 0.149,
+   "edgeRatio": 0.1015,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 592,
+  "text": "按需讲解公式推导关闭公式说明F1=3N 与 F2=4N 夹角 90° 时，合力 F=5.000N，方向与 F1 夹角 53.13°推导过程1合力大小 (余弦定理)F = √(F1² + F2² + 2·F1·F2·cosθ)F = √(3² + 4² + 2×3×4×cos90°) = √25.0000 = 5.0000 N2合力方向 (与 F1 的夹角)tanφ = F2·sinθ / (F1 + F2·cosθ)tanφ = 4×sin90° / (3 + 4×cos90°) = 4.0000 / 3.0000 → φ = 53.13°3特例检验θ=0°: F=F1+F2; θ=180°: F=|F1-F2|; θ=90°: F=√(F1²+F2²)平行四边形定则成立核心公式合力大小F = √(F1² + F2² + 2·F1·F2·cosθ)F1 = 3 NF2 = 4 Nθ = 90 °合力方向tanφ = F2·sinθ / (F1 + F2·cosθ)F2 = 4 Nsinθ = 1 F1 = 3 Ncosθ = 6.123233995736766e-17 同向合成F = ",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "force-composition",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": "窄屏可左右滑动查看完整板书"
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.2,
+   "stdLum": 42.2,
+   "uniqueColors": 1242,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.26,
+   "nonBgRatio": 0.3423,
+   "inkRatio": 0.0848,
+   "saturatedRatio": 0.0545,
+   "darkRatio": 0.021,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0663,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

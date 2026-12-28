@@ -1,0 +1,1496 @@
+{
+ "sceneId": "thin-film",
+ "name": "薄膜干涉 (等厚)",
+ "model": "thin-film",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:22:52.207Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/thin-film/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0.073,
+    "meanLum": 203.2,
+    "stdLum": 77.9,
+    "uniqueColors": 445,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.645,
+    "nonBgRatio": 0.3536,
+    "inkRatio": 0.3186,
+    "saturatedRatio": 0.1095,
+    "darkRatio": 0.002,
+    "whiteRatio": 0.646,
+    "edgeRatio": 0.0675,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1.078
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 367.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.99
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/thin-film/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 221.8,
+    "stdLum": 68.7,
+    "uniqueColors": 357,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.756,
+    "nonBgRatio": 0.2423,
+    "inkRatio": 0.1972,
+    "saturatedRatio": 0.0914,
+    "darkRatio": 0.004,
+    "whiteRatio": 0.757,
+    "edgeRatio": 0.0582,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/thin-film/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 230.8,
+    "stdLum": 61.3,
+    "uniqueColors": 423,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.845,
+    "nonBgRatio": 0.1544,
+    "inkRatio": 0.1357,
+    "saturatedRatio": 0.0691,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.846,
+    "edgeRatio": 0.0312,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/thin-film/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 236.4,
+    "stdLum": 53.8,
+    "uniqueColors": 375,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.872,
+    "nonBgRatio": 0.1266,
+    "inkRatio": 0.105,
+    "saturatedRatio": 0.0516,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.873,
+    "edgeRatio": 0.0289,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/thin-film/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 235,
+    "stdLum": 56,
+    "uniqueColors": 425,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.87,
+    "nonBgRatio": 0.1289,
+    "inkRatio": 0.1115,
+    "saturatedRatio": 0.0563,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.871,
+    "edgeRatio": 0.0276,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/thin-film/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 239.4,
+    "stdLum": 50.2,
+    "uniqueColors": 414,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.904,
+    "nonBgRatio": 0.0956,
+    "inkRatio": 0.0854,
+    "saturatedRatio": 0.0448,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.904,
+    "edgeRatio": 0.0193,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/thin-film/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 302.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 337,
+    "maskedRatio": 0,
+    "meanLum": 36.9,
+    "stdLum": 30,
+    "uniqueColors": 356,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.668,
+    "nonBgRatio": 0.3061,
+    "inkRatio": 0.2716,
+    "saturatedRatio": 0.2742,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0623,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 337,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.52
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/thin-film/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 36.1,
+    "stdLum": 28.5,
+    "uniqueColors": 403,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.654,
+    "nonBgRatio": 0.3066,
+    "inkRatio": 0.2657,
+    "saturatedRatio": 0.2623,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0595,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/thin-film/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 30,
+    "stdLum": 22.1,
+    "uniqueColors": 398,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.749,
+    "nonBgRatio": 0.2324,
+    "inkRatio": 0.1694,
+    "saturatedRatio": 0.164,
+    "darkRatio": 0.047,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0297,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/thin-film/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 26.2,
+    "stdLum": 17.8,
+    "uniqueColors": 415,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.886,
+    "nonBgRatio": 0.1012,
+    "inkRatio": 0.0683,
+    "saturatedRatio": 0.0633,
+    "darkRatio": 0.017,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0244,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/thin-film/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 30.8,
+    "stdLum": 22.8,
+    "uniqueColors": 380,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.71,
+    "nonBgRatio": 0.2707,
+    "inkRatio": 0.1906,
+    "saturatedRatio": 0.1881,
+    "darkRatio": 0.053,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0308,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/thin-film/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 28.9,
+    "stdLum": 19.3,
+    "uniqueColors": 390,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.772,
+    "nonBgRatio": 0.2129,
+    "inkRatio": 0.1533,
+    "saturatedRatio": 0.1533,
+    "darkRatio": 0.043,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0193,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "10.00s",
+   "sliderValue": 0,
+   "sliderMax": 10,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "during": {
+    "current": "3.58s",
+    "total": "10.00s",
+    "sliderValue": 3.583,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.15s",
+    "total": "10.00s",
+    "sliderValue": 6.15,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.15s",
+    "total": "10.00s",
+    "sliderValue": 6.15,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.0017
+   },
+   "timeAdvanced": 3.58
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "10.00s",
+   "sliderValue": 0,
+   "sliderMax": 10,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.20s",
+    "total": "10.00s",
+    "sliderValue": 0.2,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0033,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0.2
+  },
+  "timeline": {
+   "target": 6,
+   "read": {
+    "current": "6.00s",
+    "total": "10.00s",
+    "sliderValue": 6,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0051,
+    "strongRatio": 0.0013
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "10.00s",
+    "sliderValue": 0,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.42s",
+    "total": "10.00s",
+    "sliderValue": 1.417,
+    "sliderMax": 10,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0063,
+    "strongRatio": 0.0016
+   }
+  },
+  "params": [
+   {
+    "label": "薄膜厚度 d",
+    "unit": "nm",
+    "min": "10",
+    "max": "2000",
+    "step": "10",
+    "value": "300",
+    "desc": "薄膜中心厚度 (可见光波长的 1-3 倍)",
+    "disabled": false
+   },
+   {
+    "label": "薄膜折射率 n",
+    "unit": "",
+    "min": "1",
+    "max": "3",
+    "step": "0.01",
+    "value": "1.38",
+    "desc": "薄膜材料折射率 (MgF₂=1.38, 玻璃=1.5)",
+    "disabled": false
+   },
+   {
+    "label": "入射光波长 λ",
+    "unit": "nm",
+    "min": "380",
+    "max": "780",
+    "step": "5",
+    "value": "550",
+    "desc": "入射单色光波长 (绿光≈550nm)",
+    "disabled": false
+   },
+   {
+    "label": "入射角 θ",
+    "unit": "°",
+    "min": "0",
+    "max": "89",
+    "step": "1",
+    "value": "0",
+    "desc": "入射光线与法线的夹角",
+    "disabled": false
+   },
+   {
+    "label": "基片折射率 n_s",
+    "unit": "",
+    "min": "1",
+    "max": "4",
+    "step": "0.01",
+    "value": "1.5",
+    "desc": "薄膜下方基片折射率 (玻璃=1.5)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "5",
+    "step": "0.1",
+    "value": "1",
+    "desc": "静态场景 (仅显示反射率曲线)",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "薄膜厚度 d",
+   "from": "300",
+   "to": "610",
+   "diff": {
+    "changedRatio": 0.008,
+    "strongRatio": 0.0039
+   },
+   "totalBefore": "10.00s",
+   "totalAfter": "10.00s"
+  },
+  "paramExtremes": {
+   "min": 10,
+   "max": 2000,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 230.8,
+    "stdLum": 60.4,
+    "uniqueColors": 523,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.843,
+    "nonBgRatio": 0.1556,
+    "inkRatio": 0.1381,
+    "saturatedRatio": 0.0566,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.844,
+    "edgeRatio": 0.0331,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 230.6,
+    "stdLum": 60.6,
+    "uniqueColors": 530,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.841,
+    "nonBgRatio": 0.1578,
+    "inkRatio": 0.1396,
+    "saturatedRatio": 0.0578,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.842,
+    "edgeRatio": 0.0347,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/thin-film/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 236.3,
+    "stdLum": 54.3,
+    "uniqueColors": 420,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.878,
+    "nonBgRatio": 0.1199,
+    "inkRatio": 0.1016,
+    "saturatedRatio": 0.0563,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.88,
+    "edgeRatio": 0.0273,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/thin-film/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 225.5,
+    "stdLum": 65.3,
+    "uniqueColors": 354,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.784,
+    "nonBgRatio": 0.2126,
+    "inkRatio": 0.1663,
+    "saturatedRatio": 0.0914,
+    "darkRatio": 0.002,
+    "whiteRatio": 0.784,
+    "edgeRatio": 0.0548,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/thin-film/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 239.1,
+    "stdLum": 28.1,
+    "uniqueColors": 354,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.834,
+    "nonBgRatio": 0.0529,
+    "inkRatio": 0.0245,
+    "saturatedRatio": 0.0259,
+    "darkRatio": 0.011,
+    "whiteRatio": 0.114,
+    "edgeRatio": 0.0187,
+    "bbox": {
+     "x": 27,
+     "y": 15,
+     "width": 215,
+     "height": 359,
+     "areaRatio": 0.135
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/thin-film/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 224.4,
+    "stdLum": 64,
+    "uniqueColors": 325,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.586,
+    "nonBgRatio": 0.4114,
+    "inkRatio": 0.2427,
+    "saturatedRatio": 0.1463,
+    "darkRatio": 0.066,
+    "whiteRatio": 0.591,
+    "edgeRatio": 0.0752,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "薄膜干涉 (等厚)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "10.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "薄膜干涉 (等厚)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "10.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 6
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 2,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "反射率 R / 膜厚 d (nm)",
+   "反射率 R / 波长 lambda (nm)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 384,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线反射率 R / 膜厚 d (nm)0.0141 – 0.04 50 nm1500 nm反射率 R / 波长 lambda (nm)0.0141 – 0.04 380 nm780 nm实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型thin-film计算耗时0.30 ms极值统计d300.000n1.380nSub1.500lambda550.000delta828.000m1.505Rnorm0.014cosT1.000thetaDeg0r1-0.160r2-0.042r1s-0.160r2s-0.042r1p-0.160r2p-0.042Rs0.014Rp0.014relativePhaseShiftRad0✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/thin-film/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 92.7,
+   "stdLum": 95.2,
+   "uniqueColors": 998,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.205,
+   "nonBgRatio": 0.7933,
+   "inkRatio": 0.767,
+   "saturatedRatio": 0.0856,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.205,
+   "edgeRatio": 0.1126,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 908,
+  "text": "按需讲解公式推导关闭公式说明薄膜干涉 (1→1.38→1.5): d=300nm, λ=550nm; 无相对半波损失 (r₁=-0.160, r₂=-0.042, r₁·r₂ > 0，两界面反射相变相同), Δ=828.0nm, m=1.51, R=1.41% (相消干涉 (反射减弱))推导过程1两界面 Fresnel 反射系数与相对半波损失判定分别以 Fresnel r₁s·r₂s 与 r₁p·r₂p 的符号判断各偏振反射相位s: r₁=-0.1597, r₂=-0.0417；p: r₁=-0.1597, r₂=-0.0417。 无相对半波损失 (r₁=-0.160, r₂=-0.042, r₁·r₂ > 0，两界面反射相变相同)2等效光程差Δ = 2·n·d·cosθ_tΔ = 2×1.38×300×1.000 = 828.0 nm3干涉判定各偏振计入自身反射相位后，Δ = mλ (相长明纹)，Δ = (m+½)λ (相消暗纹)相消干涉 (反射减弱)4Airy 复振幅反射率 (s/p 非偏振平均)R_pol = (r₁² + r₂² + 2r₁r₂cosφ) / (1 + r₁²r",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "thin-film",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 38.3,
+   "stdLum": 43.6,
+   "uniqueColors": 1179,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.339,
+   "nonBgRatio": 0.5654,
+   "inkRatio": 0.1395,
+   "saturatedRatio": 0.0967,
+   "darkRatio": 0.041,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0754,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

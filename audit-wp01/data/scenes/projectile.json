@@ -1,0 +1,1532 @@
+{
+ "sceneId": "projectile",
+ "name": "抛体运动 (平抛+斜抛)",
+ "model": "projectile",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:38:06.791Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/projectile/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 370.5,
+    "w": 300,
+    "h": 360
+   },
+   "pixels": {
+    "w": 300,
+    "h": 269,
+    "maskedRatio": 0.091,
+    "meanLum": 216.9,
+    "stdLum": 65,
+    "uniqueColors": 688,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.686,
+    "nonBgRatio": 0.3098,
+    "inkRatio": 0.2582,
+    "saturatedRatio": 0.0619,
+    "darkRatio": 0,
+    "whiteRatio": 0.693,
+    "edgeRatio": 0.0625,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 269,
+     "areaRatio": 1.1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 435.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 435.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.75
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/projectile/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 213.2,
+    "stdLum": 68.6,
+    "uniqueColors": 600,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.678,
+    "nonBgRatio": 0.3187,
+    "inkRatio": 0.2738,
+    "saturatedRatio": 0.0206,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.681,
+    "edgeRatio": 0.0727,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "速度 20.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/projectile/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 235.1,
+    "stdLum": 51.3,
+    "uniqueColors": 866,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.856,
+    "nonBgRatio": 0.1431,
+    "inkRatio": 0.1296,
+    "saturatedRatio": 0.0189,
+    "darkRatio": 0,
+    "whiteRatio": 0.857,
+    "edgeRatio": 0.0268,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "速度 20.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/projectile/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 182,
+    "w": 754,
+    "h": 510
+   },
+   "pixels": {
+    "w": 754,
+    "h": 510,
+    "maskedRatio": 0.05,
+    "meanLum": 225.2,
+    "stdLum": 60.7,
+    "uniqueColors": 877,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.781,
+    "nonBgRatio": 0.2177,
+    "inkRatio": 0.1973,
+    "saturatedRatio": 0.0283,
+    "darkRatio": 0,
+    "whiteRatio": 0.783,
+    "edgeRatio": 0.0391,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 510,
+     "areaRatio": 1.053
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 197,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 197,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 197,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 197,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "速度 20.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/projectile/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 233.9,
+    "stdLum": 52.5,
+    "uniqueColors": 891,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.846,
+    "nonBgRatio": 0.1535,
+    "inkRatio": 0.1393,
+    "saturatedRatio": 0.0227,
+    "darkRatio": 0,
+    "whiteRatio": 0.847,
+    "edgeRatio": 0.0278,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "速度 20.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/projectile/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.067,
+    "meanLum": 250.3,
+    "stdLum": 22.2,
+    "uniqueColors": 1028,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.952,
+    "nonBgRatio": 0.0477,
+    "inkRatio": 0.0394,
+    "saturatedRatio": 0.0272,
+    "darkRatio": 0,
+    "whiteRatio": 0.953,
+    "edgeRatio": 0.0107,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.072
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": ".pendulum-stage-readout-panel",
+      "x": 309,
+      "y": 915,
+      "w": 748.9,
+      "h": 76
+     },
+     {
+      "sel": "abs:pendulum-stage-readout-panel",
+      "x": 309,
+      "y": 915,
+      "w": 748.9,
+      "h": 76
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "速度 20.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/projectile/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 370.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 269,
+    "maskedRatio": 0,
+    "meanLum": 36.8,
+    "stdLum": 36.9,
+    "uniqueColors": 63,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.323,
+    "nonBgRatio": 0.5987,
+    "inkRatio": 0.0865,
+    "saturatedRatio": 0.4356,
+    "darkRatio": 0.019,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1279,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 269,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.41
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/projectile/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 38.9,
+    "stdLum": 26.6,
+    "uniqueColors": 68,
+    "bg": {
+     "r": 17,
+     "g": 34,
+     "b": 68
+    },
+    "bgShare": 0.307,
+    "nonBgRatio": 0.3745,
+    "inkRatio": 0.0442,
+    "saturatedRatio": 0.6629,
+    "darkRatio": 0.011,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0646,
+    "bbox": {
+     "x": 0,
+     "y": 1,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/projectile/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 40.7,
+    "stdLum": 20.3,
+    "uniqueColors": 680,
+    "bg": {
+     "r": 34,
+     "g": 51,
+     "b": 85
+    },
+    "bgShare": 0.257,
+    "nonBgRatio": 0.5143,
+    "inkRatio": 0.2668,
+    "saturatedRatio": 0.6905,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0354,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/projectile/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 182,
+    "w": 754,
+    "h": 510
+   },
+   "pixels": {
+    "w": 754,
+    "h": 510,
+    "maskedRatio": 0,
+    "meanLum": 29.1,
+    "stdLum": 19.3,
+    "uniqueColors": 288,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.71,
+    "nonBgRatio": 0.2648,
+    "inkRatio": 0.1239,
+    "saturatedRatio": 0.2287,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0312,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 510,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/projectile/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 43,
+    "stdLum": 19.8,
+    "uniqueColors": 685,
+    "bg": {
+     "r": 34,
+     "g": 51,
+     "b": 85
+    },
+    "bgShare": 0.285,
+    "nonBgRatio": 0.4507,
+    "inkRatio": 0.1664,
+    "saturatedRatio": 0.787,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0362,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/projectile/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 38.9,
+    "stdLum": 17.8,
+    "uniqueColors": 710,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.296,
+    "nonBgRatio": 0.6756,
+    "inkRatio": 0.3724,
+    "saturatedRatio": 0.649,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0206,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "3.02s",
+   "sliderValue": 0,
+   "sliderMax": 3.0212477109261133,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "3.02s",
+    "sliderValue": 0,
+    "sliderMax": 3.0212477109261133,
+    "disabled": false
+   },
+   "during": {
+    "current": "2.95s",
+    "total": "3.02s",
+    "sliderValue": 2.954,
+    "sliderMax": 3.0212477109261133,
+    "disabled": false
+   },
+   "paused": {
+    "current": "3.02s",
+    "total": "3.02s",
+    "sliderValue": 3.021,
+    "sliderMax": 3.0212477109261133,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "3.02s",
+    "total": "3.02s",
+    "sliderValue": 3.021,
+    "sliderMax": 3.0212477109261133,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0111,
+    "strongRatio": 0.005
+   },
+   "timeAdvanced": 2.95
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "3.02s",
+   "sliderValue": 0,
+   "sliderMax": 3.0212477109261133,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "3.02s",
+    "sliderValue": 0,
+    "sliderMax": 3.0212477109261133,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "3.02s",
+    "sliderValue": 0.003,
+    "sliderMax": 3.0212477109261133,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.004,
+    "strongRatio": 0.0005
+   },
+   "advanced": 0.003
+  },
+  "timeline": {
+   "target": 1.813,
+   "read": {
+    "current": "1.81s",
+    "total": "3.02s",
+    "sliderValue": 1.813,
+    "sliderMax": 3.0212477109261133,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.009,
+    "strongRatio": 0.0039
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "3.02s",
+    "sliderValue": 0,
+    "sliderMax": 3.0212477109261133,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.37s",
+    "total": "3.02s",
+    "sliderValue": 1.369,
+    "sliderMax": 3.0212477109261133,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0117,
+    "strongRatio": 0.0045
+   }
+  },
+  "params": [
+   {
+    "label": "初速度 v₀",
+    "unit": "m/s",
+    "min": "1",
+    "max": "100",
+    "step": "1",
+    "value": "20",
+    "desc": "物体开始运动时的速度大小",
+    "disabled": false
+   },
+   {
+    "label": "发射角 θ",
+    "unit": "°",
+    "min": "0",
+    "max": "90",
+    "step": "1",
+    "value": "45",
+    "desc": "初速度方向与水平面的夹角 (0°=平抛, 90°=竖直上抛)",
+    "disabled": false
+   },
+   {
+    "label": "发射高度 h₀",
+    "unit": "m",
+    "min": "0",
+    "max": "100",
+    "step": "1",
+    "value": "2",
+    "desc": "发射点相对地面的初始高度",
+    "disabled": false
+   },
+   {
+    "label": "重力加速度 g",
+    "unit": "m/s²",
+    "min": "0.1",
+    "max": "30",
+    "step": "0.1",
+    "value": "9.8",
+    "desc": "重力加速度大小",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "30",
+    "step": "0.5",
+    "value": "5",
+    "desc": "仿真的总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "初速度 v₀",
+   "from": "20",
+   "to": "31",
+   "diff": {
+    "changedRatio": 0.0935,
+    "strongRatio": 0.0356
+   },
+   "totalBefore": "3.02s",
+   "totalAfter": "4.56s"
+  },
+  "paramExtremes": {
+   "min": 1,
+   "max": 100,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 223.9,
+    "stdLum": 62.3,
+    "uniqueColors": 1110,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.778,
+    "nonBgRatio": 0.2212,
+    "inkRatio": 0.2058,
+    "saturatedRatio": 0.0609,
+    "darkRatio": 0,
+    "whiteRatio": 0.779,
+    "edgeRatio": 0.0349,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 167.1,
+    "stdLum": 109.4,
+    "uniqueColors": 417,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.592,
+    "nonBgRatio": 0.4069,
+    "inkRatio": 0.3972,
+    "saturatedRatio": 0.0041,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.592,
+    "edgeRatio": 0.0327,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/projectile/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 250.1,
+    "stdLum": 20.3,
+    "uniqueColors": 878,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.945,
+    "nonBgRatio": 0.0533,
+    "inkRatio": 0.0334,
+    "saturatedRatio": 0.0226,
+    "darkRatio": 0,
+    "whiteRatio": 0.938,
+    "edgeRatio": 0.0257,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-5",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "速度 20.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/projectile/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 246.7,
+    "stdLum": 27,
+    "uniqueColors": 616,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.892,
+    "nonBgRatio": 0.1023,
+    "inkRatio": 0.0498,
+    "saturatedRatio": 0.0207,
+    "darkRatio": 0,
+    "whiteRatio": 0.874,
+    "edgeRatio": 0.0656,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-5",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "速度 20.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/projectile/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 238.4,
+    "stdLum": 18,
+    "uniqueColors": 599,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.845,
+    "nonBgRatio": 0.1134,
+    "inkRatio": 0.0648,
+    "saturatedRatio": 0.0838,
+    "darkRatio": 0,
+    "whiteRatio": 0.041,
+    "edgeRatio": 0.0263,
+    "bbox": {
+     "x": 0,
+     "y": 11,
+     "width": 247,
+     "height": 370,
+     "areaRatio": 0.16
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-5",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/projectile/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 223.2,
+    "stdLum": 31.8,
+    "uniqueColors": 607,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.212,
+    "nonBgRatio": 0.5759,
+    "inkRatio": 0.3322,
+    "saturatedRatio": 0.4613,
+    "darkRatio": 0,
+    "whiteRatio": 0.211,
+    "edgeRatio": 0.0956,
+    "bbox": {
+     "x": 0,
+     "y": 11,
+     "width": 370,
+     "height": 370,
+     "areaRatio": 0.83
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-5",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "抛体运动 (平抛+斜抛)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.02s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [
+  {
+   "type": "warning",
+   "text": "[.WebGL-0x3ee40088c000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  }
+ ],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "抛体运动 (平抛+斜抛)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "速度 20.00 m/sPath 引擎全段（预测虚线） · Trail 已走实线 · Strobe 0.25 s 等时点速度 v（m/s，实线） · 32 px/(m/s) · ≤72 px",
+  "timeCurrent": "0.00s",
+  "timeTotal": "3.02s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 330,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-t曲线时间0.00 sx = 0.00 m · y = 2.00 my00.81.62.43.02t (s)-5051015y (m)当前实时状态时间 t0 s位置 x0 m位置 y2.000 m速度 vx14.142 m/s速度 vy14.142 m/s速率 |v|20.000 m/s加速度 |a|9.800 m/s²动能 Ek200.000 J势能 Ep19.600 J机械能 E219.600 J诊断报告求解方法解析解模型projectile计算耗时2.10 ms极值统计range42.727apexHeight12.204flightTime3.021thetaDeg45.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/projectile/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [
+   {
+    "a": "5",
+    "b": "当前",
+    "area": 42,
+    "ratio": 0.46
+   }
+  ],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 97.9
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 51,
+   "stdLum": 59.1,
+   "uniqueColors": 1071,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.256,
+   "nonBgRatio": 0.4189,
+   "inkRatio": 0.2075,
+   "saturatedRatio": 0.0895,
+   "darkRatio": 0.052,
+   "whiteRatio": 0.034,
+   "edgeRatio": 0.1107,
+   "bbox": {
+    "x": 0,
+    "y": 10,
+    "width": 390,
+    "height": 824,
+    "areaRatio": 0.976
+   }
+  }
+ },
+ "formula": {
+  "len": 541,
+  "text": "按需讲解公式推导关闭公式说明抛体运动 (v₀=20.0m/s, θ=45.0°): 最高点 H=12.20m, 射程 R=42.73m, 飞行时间 t=3.02s推导过程1运动分解水平:匀速; 竖直:自由落体v₀x = 14.14 m/s (恒定), v₀y = 14.14 m/s2最高点H = h₀ + v₀y² / (2g)H = 2.00 + 14.14² / (2×9.8)H = 12.204 m3飞行时间t = (v₀y + √(v₀y² + 2gh₀)) / gt = (14.14 + √239.20) / 9.8t = 3.021 s4射程R = v₀x · tR = 14.14 × 3.021R = 42.727 m核心公式水平位移x = v₀·cosθ·tv₀x = 14.142135623730951 m/s竖直位移y = h₀ + v₀·sinθ·t − ½gt²v₀y = 14.14213562373095 m/sg = 9.8 m/s²射程R = v₀²·sin(2θ)/g (h₀=0 时)R = 42.726894880803776 m最大高度H = h₀ ",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "projectile",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 42.5,
+   "stdLum": 41.8,
+   "uniqueColors": 1334,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.21,
+   "nonBgRatio": 0.514,
+   "inkRatio": 0.2105,
+   "saturatedRatio": 0.2654,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.074,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

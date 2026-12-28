@@ -1,0 +1,1597 @@
+{
+ "sceneId": "photoelectric",
+ "name": "光电效应 (爱因斯坦方程)",
+ "model": "photoelectric",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:34:13.536Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/photoelectric/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.172,
+    "meanLum": 206.4,
+    "stdLum": 71.4,
+    "uniqueColors": 603,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.6,
+    "nonBgRatio": 0.3933,
+    "inkRatio": 0.3306,
+    "saturatedRatio": 0.0627,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.598,
+    "edgeRatio": 0.1143,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.207
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 161,
+      "y": 477.8,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 53.5,
+      "y": 478.2,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:photoelectric-discover",
+      "x": 23,
+      "y": 599.5,
+      "w": 132.8,
+      "h": 54
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/photoelectric/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.181,
+    "meanLum": 235.4,
+    "stdLum": 49.7,
+    "uniqueColors": 479,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.791,
+    "nonBgRatio": 0.2036,
+    "inkRatio": 0.1366,
+    "saturatedRatio": 0.0314,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.791,
+    "edgeRatio": 0.079,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.221
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 193.7,
+      "y": 464.6,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 82.9,
+      "y": 465.1,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:photoelectric-discover",
+      "x": 23,
+      "y": 635,
+      "w": 132.8,
+      "h": 54
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/photoelectric/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.051,
+    "meanLum": 238.1,
+    "stdLum": 48.7,
+    "uniqueColors": 779,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.859,
+    "nonBgRatio": 0.139,
+    "inkRatio": 0.1081,
+    "saturatedRatio": 0.0301,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.861,
+    "edgeRatio": 0.0552,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.054
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 370.1,
+      "y": 567.2,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 242.1,
+      "y": 568.2,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:photoelectric-discover",
+      "x": 23,
+      "y": 883,
+      "w": 132.8,
+      "h": 54
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/photoelectric/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.071,
+    "meanLum": 230.6,
+    "stdLum": 57.7,
+    "uniqueColors": 791,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.794,
+    "nonBgRatio": 0.2027,
+    "inkRatio": 0.1592,
+    "saturatedRatio": 0.0438,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.796,
+    "edgeRatio": 0.0765,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.076
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 658.9,
+      "y": 417.9,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 530.7,
+      "y": 419,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:photoelectric-discover",
+      "x": 309,
+      "y": 625,
+      "w": 132.8,
+      "h": 54
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/photoelectric/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.052,
+    "meanLum": 234.2,
+    "stdLum": 54,
+    "uniqueColors": 808,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.827,
+    "nonBgRatio": 0.1702,
+    "inkRatio": 0.1349,
+    "saturatedRatio": 0.037,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.83,
+    "edgeRatio": 0.0647,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.055
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 693.4,
+      "y": 488,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 561.9,
+      "y": 489.1,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:photoelectric-discover",
+      "x": 309,
+      "y": 757,
+      "w": 132.8,
+      "h": 54
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/photoelectric/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.026,
+    "meanLum": 232.7,
+    "stdLum": 56.6,
+    "uniqueColors": 899,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.1661,
+    "inkRatio": 0.1388,
+    "saturatedRatio": 0.0386,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.835,
+    "edgeRatio": 0.0562,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.027
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 920.4,
+      "y": 599.2,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:SPAN",
+      "x": 771,
+      "y": 601,
+      "w": 72,
+      "h": 24
+     },
+     {
+      "sel": "abs:photoelectric-discover",
+      "x": 309,
+      "y": 937,
+      "w": 132.8,
+      "h": 54
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/photoelectric/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 540
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 27.7,
+    "stdLum": 19.2,
+    "uniqueColors": 282,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.676,
+    "nonBgRatio": 0.2707,
+    "inkRatio": 0.0618,
+    "saturatedRatio": 0.0337,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0598,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.58
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/photoelectric/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 540
+   },
+   "pixels": {
+    "w": 370,
+    "h": 540,
+    "maskedRatio": 0,
+    "meanLum": 27.9,
+    "stdLum": 21.1,
+    "uniqueColors": 367,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.708,
+    "nonBgRatio": 0.2345,
+    "inkRatio": 0.0605,
+    "saturatedRatio": 0.0286,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0675,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 540,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/photoelectric/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 540
+   },
+   "pixels": {
+    "w": 748,
+    "h": 540,
+    "maskedRatio": 0,
+    "meanLum": 29.1,
+    "stdLum": 25.8,
+    "uniqueColors": 709,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.745,
+    "nonBgRatio": 0.2092,
+    "inkRatio": 0.0661,
+    "saturatedRatio": 0.0455,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0803,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 540,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/photoelectric/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 540
+   },
+   "pixels": {
+    "w": 754,
+    "h": 540,
+    "maskedRatio": 0,
+    "meanLum": 29,
+    "stdLum": 25.7,
+    "uniqueColors": 703,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.743,
+    "nonBgRatio": 0.2096,
+    "inkRatio": 0.065,
+    "saturatedRatio": 0.0415,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0757,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 540,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/photoelectric/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 540
+   },
+   "pixels": {
+    "w": 828,
+    "h": 540,
+    "maskedRatio": 0,
+    "meanLum": 28.6,
+    "stdLum": 24.7,
+    "uniqueColors": 712,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.756,
+    "nonBgRatio": 0.1985,
+    "inkRatio": 0.0603,
+    "saturatedRatio": 0.041,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0702,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 540,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/photoelectric/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 540
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 540,
+    "maskedRatio": 0,
+    "meanLum": 26.9,
+    "stdLum": 20.4,
+    "uniqueColors": 702,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.8,
+    "nonBgRatio": 0.1592,
+    "inkRatio": 0.0436,
+    "saturatedRatio": 0.0332,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0486,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 540,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "4.00s",
+    "total": "6.00s",
+    "sliderValue": 4,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0169,
+    "strongRatio": 0.0093
+   },
+   "timeAdvanced": 4
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.05s",
+    "total": "6.00s",
+    "sliderValue": 0.05,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0078,
+    "strongRatio": 0.0035
+   },
+   "advanced": 0.05
+  },
+  "timeline": {
+   "target": 3.6,
+   "read": {
+    "current": "3.60s",
+    "total": "6.00s",
+    "sliderValue": 3.6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0159,
+    "strongRatio": 0.0067
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.40s",
+    "total": "6.00s",
+    "sliderValue": 1.4,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0078,
+    "strongRatio": 0.0022
+   }
+  },
+  "params": [
+   {
+    "label": "逸出功 W₀",
+    "unit": "eV",
+    "min": "1",
+    "max": "6",
+    "step": "0.05",
+    "value": "2.3",
+    "desc": "金属逸出功 (钠≈2.28, 钾≈2.3, 锌≈4.3, 铜≈4.7)",
+    "disabled": false
+   },
+   {
+    "label": "起始频率 ν_min",
+    "unit": "THz",
+    "min": "100",
+    "max": "1500",
+    "step": "50",
+    "value": "300",
+    "desc": "入射光频率范围下限",
+    "disabled": false
+   },
+   {
+    "label": "终止频率 ν_max",
+    "unit": "THz",
+    "min": "500",
+    "max": "5000",
+    "step": "50",
+    "value": "1500",
+    "desc": "入射光频率范围上限",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "逸出功 W₀",
+   "from": "2.3",
+   "to": "2.5",
+   "diff": {
+    "changedRatio": 0.0784,
+    "strongRatio": 0.0246
+   },
+   "totalBefore": "6.00s",
+   "totalAfter": "6.00s"
+  },
+  "paramExtremes": {
+   "min": 1,
+   "max": 6,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 227,
+    "stdLum": 61.6,
+    "uniqueColors": 945,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.785,
+    "nonBgRatio": 0.2124,
+    "inkRatio": 0.1776,
+    "saturatedRatio": 0.0383,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.787,
+    "edgeRatio": 0.0733,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 226.3,
+    "stdLum": 62.3,
+    "uniqueColors": 825,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.782,
+    "nonBgRatio": 0.215,
+    "inkRatio": 0.1795,
+    "saturatedRatio": 0.0397,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.784,
+    "edgeRatio": 0.076,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/photoelectric/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.052,
+    "meanLum": 235.3,
+    "stdLum": 52.4,
+    "uniqueColors": 836,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.836,
+    "nonBgRatio": 0.1608,
+    "inkRatio": 0.1247,
+    "saturatedRatio": 0.0368,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.839,
+    "edgeRatio": 0.0645,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.055
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/photoelectric/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.181,
+    "meanLum": 239.7,
+    "stdLum": 42.9,
+    "uniqueColors": 510,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.827,
+    "nonBgRatio": 0.1666,
+    "inkRatio": 0.1034,
+    "saturatedRatio": 0.0319,
+    "darkRatio": 0,
+    "whiteRatio": 0.825,
+    "edgeRatio": 0.0756,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.221
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/photoelectric/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 540,
+    "maskedRatio": 0,
+    "meanLum": 244.1,
+    "stdLum": 24.4,
+    "uniqueColors": 670,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.806,
+    "nonBgRatio": 0.1895,
+    "inkRatio": 0.0628,
+    "saturatedRatio": 0.02,
+    "darkRatio": 0,
+    "whiteRatio": 0.804,
+    "edgeRatio": 0.0685,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 540,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/photoelectric/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 540,
+    "maskedRatio": 0,
+    "meanLum": 244,
+    "stdLum": 21,
+    "uniqueColors": 305,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.775,
+    "nonBgRatio": 0.2166,
+    "inkRatio": 0.0456,
+    "saturatedRatio": 0.0133,
+    "darkRatio": 0,
+    "whiteRatio": 0.773,
+    "edgeRatio": 0.0644,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 540,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "光电效应 (爱因斯坦方程)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [
+  {
+   "type": "warning",
+   "text": "[.WebGL-0x2a8400862a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  }
+ ],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "光电效应 (爱因斯坦方程)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "6.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 3
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 2,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "截止电压 U_c (V) / 入射光频率 ν (THz)",
+   "最大初动能 E_k (eV) / 入射光频率 ν (THz)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 326,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线截止电压 U_c (V) / 入射光频率 ν (THz)0.0077 – 3.9035 V558 THz1500 THz最大初动能 E_k (eV) / 入射光频率 ν (THz)0.0077 – 3.9035 eV558 THz1500 THz实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型photoelectric计算耗时0.20 ms极值统计workFunction_eV2.300thresholdFrequency_THz556.138h0e0h_over_e0slope_dUc_dnu0✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/photoelectric/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 87.7,
+   "stdLum": 90.4,
+   "uniqueColors": 1169,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.164,
+   "nonBgRatio": 0.834,
+   "inkRatio": 0.8024,
+   "saturatedRatio": 0.0831,
+   "darkRatio": 0.041,
+   "whiteRatio": 0.163,
+   "edgeRatio": 0.1384,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 374,
+  "text": "按需讲解公式推导关闭公式说明光电效应: W₀=2.3eV, ν₀=556THz, h/e=4.14e-15V·s推导过程1极限频率 (红限)ν₀ = W₀ / hν₀ = 2.3 × 1.60e-19 / 6.63e-34 = 556.1 THz2爱因斯坦光电方程hν = W₀ + E_k = W₀ + e·U_c频率高于 556 THz 时, 电子才能逸出3普朗克常量测定h/e = ΔU_c / ΔνU_c-ν 直线斜率 = h/e = 4.14e-15 V·s, 实验测定 h ≈ 6.63×10⁻³⁴ J·s核心公式光电方程hν = W₀ + eU_ch = 6.62607015e-34 J·sW0 = 2.3 eVe = 1.602176634e-19 C极限频率ν₀ = W₀/hν₀ = 556.1375256795311 THz",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "photoelectric",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": "窄屏可左右滑动查看完整板书"
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 38,
+   "stdLum": 43.3,
+   "uniqueColors": 1359,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.284,
+   "nonBgRatio": 0.5648,
+   "inkRatio": 0.1087,
+   "saturatedRatio": 0.0714,
+   "darkRatio": 0.02,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0821,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

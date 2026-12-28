@@ -1,0 +1,1496 @@
+{
+ "sceneId": "heat-transfer",
+ "name": "热传递 (三种模式对比)",
+ "model": "heat-transfer",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:30:29.405Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/heat-transfer/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 188.9,
+    "stdLum": 82.8,
+    "uniqueColors": 716,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.536,
+    "nonBgRatio": 0.4589,
+    "inkRatio": 0.4194,
+    "saturatedRatio": 0.1375,
+    "darkRatio": 0,
+    "whiteRatio": 0.537,
+    "edgeRatio": 0.0688,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "stageReadout": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/heat-transfer/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 365
+   },
+   "pixels": {
+    "w": 370,
+    "h": 365,
+    "maskedRatio": 0.142,
+    "meanLum": 207.9,
+    "stdLum": 78.2,
+    "uniqueColors": 614,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.651,
+    "nonBgRatio": 0.3462,
+    "inkRatio": 0.2948,
+    "saturatedRatio": 0.1203,
+    "darkRatio": 0.004,
+    "whiteRatio": 0.651,
+    "edgeRatio": 0.0473,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 365,
+     "areaRatio": 1.166
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "stageReadout": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/heat-transfer/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 734.2
+   },
+   "pixels": {
+    "w": 748,
+    "h": 734,
+    "maskedRatio": 0.035,
+    "meanLum": 216.1,
+    "stdLum": 74.3,
+    "uniqueColors": 695,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.748,
+    "nonBgRatio": 0.2515,
+    "inkRatio": 0.2373,
+    "saturatedRatio": 0.1042,
+    "darkRatio": 0,
+    "whiteRatio": 0.749,
+    "edgeRatio": 0.0191,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 734,
+     "areaRatio": 1.036
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "stageReadout": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/heat-transfer/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 517.2
+   },
+   "pixels": {
+    "w": 754,
+    "h": 517,
+    "maskedRatio": 0.049,
+    "meanLum": 218.3,
+    "stdLum": 72.3,
+    "uniqueColors": 675,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.754,
+    "nonBgRatio": 0.2446,
+    "inkRatio": 0.2252,
+    "saturatedRatio": 0.0969,
+    "darkRatio": 0,
+    "whiteRatio": 0.755,
+    "edgeRatio": 0.0227,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 517,
+     "areaRatio": 1.052
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "stageReadout": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/heat-transfer/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 649.2
+   },
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 214.4,
+    "stdLum": 75.4,
+    "uniqueColors": 703,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.735,
+    "nonBgRatio": 0.2641,
+    "inkRatio": 0.2487,
+    "saturatedRatio": 0.1085,
+    "darkRatio": 0,
+    "whiteRatio": 0.736,
+    "edgeRatio": 0.0196,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "stageReadout": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/heat-transfer/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 829.2
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 829,
+    "maskedRatio": 0.018,
+    "meanLum": 222.9,
+    "stdLum": 69.1,
+    "uniqueColors": 748,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.795,
+    "nonBgRatio": 0.2039,
+    "inkRatio": 0.1953,
+    "saturatedRatio": 0.0856,
+    "darkRatio": 0,
+    "whiteRatio": 0.796,
+    "edgeRatio": 0.0123,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 829,
+     "areaRatio": 1.018
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "stageReadout": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/heat-transfer/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 36.6,
+    "stdLum": 30.5,
+    "uniqueColors": 619,
+    "bg": {
+     "r": 17,
+     "g": 34,
+     "b": 51
+    },
+    "bgShare": 0.335,
+    "nonBgRatio": 0.1798,
+    "inkRatio": 0.0952,
+    "saturatedRatio": 0.0787,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1289,
+    "bbox": {
+     "x": 10,
+     "y": 0,
+     "width": 281,
+     "height": 312,
+     "areaRatio": 0.934
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/heat-transfer/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 35.3,
+    "stdLum": 26.7,
+    "uniqueColors": 841,
+    "bg": {
+     "r": 17,
+     "g": 34,
+     "b": 51
+    },
+    "bgShare": 0.421,
+    "nonBgRatio": 0.1457,
+    "inkRatio": 0.0779,
+    "saturatedRatio": 0.0855,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.1051,
+    "bbox": {
+     "x": 17,
+     "y": 13,
+     "width": 322,
+     "height": 416,
+     "areaRatio": 0.812
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/heat-transfer/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 30.2,
+    "stdLum": 21,
+    "uniqueColors": 944,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.501,
+    "nonBgRatio": 0.4697,
+    "inkRatio": 0.0624,
+    "saturatedRatio": 0.0497,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0623,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/heat-transfer/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 26.6,
+    "stdLum": 16.8,
+    "uniqueColors": 959,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.795,
+    "nonBgRatio": 0.1839,
+    "inkRatio": 0.0445,
+    "saturatedRatio": 0.033,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0432,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/heat-transfer/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 30.9,
+    "stdLum": 21.4,
+    "uniqueColors": 979,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.432,
+    "nonBgRatio": 0.5342,
+    "inkRatio": 0.0663,
+    "saturatedRatio": 0.0509,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0657,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/heat-transfer/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 28.6,
+    "stdLum": 17,
+    "uniqueColors": 993,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.547,
+    "nonBgRatio": 0.4285,
+    "inkRatio": 0.0451,
+    "saturatedRatio": 0.0348,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0438,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "60.00s",
+   "sliderValue": 0,
+   "sliderMax": 60,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "60.00s",
+    "sliderValue": 0,
+    "sliderMax": 60,
+    "disabled": false
+   },
+   "during": {
+    "current": "2.40s",
+    "total": "60.00s",
+    "sliderValue": 2.4,
+    "sliderMax": 60,
+    "disabled": false
+   },
+   "paused": {
+    "current": "4.42s",
+    "total": "60.00s",
+    "sliderValue": 4.416,
+    "sliderMax": 60,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "4.42s",
+    "total": "60.00s",
+    "sliderValue": 4.416,
+    "sliderMax": 60,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.0013
+   },
+   "timeAdvanced": 2.4
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "60.00s",
+   "sliderValue": 0,
+   "sliderMax": 60,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "60.00s",
+    "sliderValue": 0,
+    "sliderMax": 60,
+    "disabled": false
+   },
+   "after": {
+    "current": "60.00s",
+    "total": "60.00s",
+    "sliderValue": 60,
+    "sliderMax": 60,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0042,
+    "strongRatio": 0.0016
+   },
+   "advanced": 60
+  },
+  "timeline": {
+   "target": 36,
+   "read": {
+    "current": "36.00s",
+    "total": "60.00s",
+    "sliderValue": 36,
+    "sliderMax": 60,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0055,
+    "strongRatio": 0.0014
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "60.00s",
+    "sliderValue": 0,
+    "sliderMax": 60,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.42s",
+    "total": "60.00s",
+    "sliderValue": 1.416,
+    "sliderMax": 60,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0109,
+    "strongRatio": 0.0033
+   }
+  },
+  "params": [
+   {
+    "label": "主导传热模式",
+    "unit": "",
+    "min": "0",
+    "max": "2",
+    "step": "1",
+    "value": "0",
+    "desc": "0=热传导; 1=热对流; 2=热辐射",
+    "disabled": false
+   },
+   {
+    "label": "材料",
+    "unit": "",
+    "min": "0",
+    "max": "3",
+    "step": "1",
+    "value": "0",
+    "desc": "0=铜 (k=401); 1=玻璃 (k=1.0); 2=钢; 3=聚苯乙烯",
+    "disabled": false
+   },
+   {
+    "label": "环境温度 T_env",
+    "unit": "K",
+    "min": "250",
+    "max": "1000",
+    "step": "5",
+    "value": "350",
+    "desc": "高温热源/环境 (K)",
+    "disabled": false
+   },
+   {
+    "label": "物体初温 T₀",
+    "unit": "K",
+    "min": "200",
+    "max": "600",
+    "step": "5",
+    "value": "300",
+    "desc": "被加热/冷却物体初温 (K)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时间",
+    "unit": "s",
+    "min": "5",
+    "max": "600",
+    "step": "5",
+    "value": "60",
+    "desc": "传热持续时长 (s)（观察温度上升曲线）",
+    "disabled": false
+   },
+   {
+    "label": "展示时长",
+    "unit": "s",
+    "min": "1",
+    "max": "30",
+    "step": "0.5",
+    "value": "5",
+    "desc": "T-t / Qdot-t 曲线对比展示时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "主导传热模式",
+   "from": "0",
+   "to": "1",
+   "diff": {
+    "changedRatio": 0.0319,
+    "strongRatio": 0.0131
+   },
+   "totalBefore": "60.00s",
+   "totalAfter": "60.00s"
+  },
+  "paramExtremes": {
+   "min": 0,
+   "max": 2,
+   "minStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 210.4,
+    "stdLum": 77.3,
+    "uniqueColors": 822,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.709,
+    "nonBgRatio": 0.2899,
+    "inkRatio": 0.2737,
+    "saturatedRatio": 0.1082,
+    "darkRatio": 0,
+    "whiteRatio": 0.71,
+    "edgeRatio": 0.0273,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 213.8,
+    "stdLum": 74.4,
+    "uniqueColors": 664,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.71,
+    "nonBgRatio": 0.2872,
+    "inkRatio": 0.2532,
+    "saturatedRatio": 0.0882,
+    "darkRatio": 0,
+    "whiteRatio": 0.72,
+    "edgeRatio": 0.0226,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/heat-transfer/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 215.7,
+    "stdLum": 74.4,
+    "uniqueColors": 699,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.744,
+    "nonBgRatio": 0.2545,
+    "inkRatio": 0.239,
+    "saturatedRatio": 0.1085,
+    "darkRatio": 0,
+    "whiteRatio": 0.745,
+    "edgeRatio": 0.0192,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "stageReadout": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/heat-transfer/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 365,
+    "maskedRatio": 0.142,
+    "meanLum": 212.4,
+    "stdLum": 75.5,
+    "uniqueColors": 611,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.692,
+    "nonBgRatio": 0.3036,
+    "inkRatio": 0.2608,
+    "saturatedRatio": 0.1203,
+    "darkRatio": 0,
+    "whiteRatio": 0.691,
+    "edgeRatio": 0.0426,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 365,
+     "areaRatio": 1.166
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "stageReadout": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/heat-transfer/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 241.8,
+    "stdLum": 13.3,
+    "uniqueColors": 746,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.855,
+    "nonBgRatio": 0.0399,
+    "inkRatio": 0.0142,
+    "saturatedRatio": 0.0076,
+    "darkRatio": 0,
+    "whiteRatio": 0.099,
+    "edgeRatio": 0.0174,
+    "bbox": {
+     "x": 7,
+     "y": 13,
+     "width": 240,
+     "height": 346,
+     "areaRatio": 0.145
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/heat-transfer/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 239,
+    "stdLum": 27.8,
+    "uniqueColors": 736,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.479,
+    "nonBgRatio": 0.4868,
+    "inkRatio": 0.0678,
+    "saturatedRatio": 0.0292,
+    "darkRatio": 0,
+    "whiteRatio": 0.462,
+    "edgeRatio": 0.0784,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "热传递 (三种模式对比)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "60.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "热传递 (三种模式对比)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+  "stageReadout": "方式: 热传导 [材料: 紫铜 (k=401)] | T₀=300K → T(60s)=346.93K (渐近 T_env=350K) | 傅里叶定律 (k=401W/m·K)",
+  "timeCurrent": "0.00s",
+  "timeTotal": "60.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 6
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 2,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "物体温度 (K) / 时间 t (s)",
+   "传热流量 |Qdot| (W) / 时间 t (s)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 422,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线物体温度 (K) / 时间 t (s)300 – 346.929 K0 s60 s传热流量 |Qdot| (W) / 时间 t (s)246.326 – 4010 W0 s60 s实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法数值积分模型heat-transfer计算耗时0.30 ms极值统计k_W_per_mK401.000h_W_per_m2K80.000emissivity0.050mc_J_per_K1724.800kMcCond_per_s0.046kMcConv_per_s4.640e-4modeCode0initialTemp300.000ambientTemp350.000finalTime60.000finalTemp346.929finalHeatFlux_W246.326✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/heat-transfer/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 338
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 95.9,
+   "stdLum": 95.4,
+   "uniqueColors": 1164,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.204,
+   "nonBgRatio": 0.7949,
+   "inkRatio": 0.7684,
+   "saturatedRatio": 0.1146,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.204,
+   "edgeRatio": 0.1129,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 515,
+  "text": "按需讲解公式推导关闭公式说明三种传热模式 T-t 与 Qdot-t 对比: k=401W/m·K, h=80W/m²·K, ε=0.05, t=60s推导过程1傅里叶热传导定律Qdot = k·A·ΔT / Lk=401, A=0.01, L=0.05, 初始 Qdot=4010.00 W2牛顿冷却 (对流)Qdot = h·A·ΔTh=80, A=0.01, 初始 Qdot=40.00 W3Stefan-Boltzmann 辐射Qdot = ε·σ·A·(T⁴ − T_env⁴)ε=0.05, σ=5.670374419e-8, A=0.01, 初始 Qdot≈0.20 W4模式比较热传导 作为主要传热模式展示 T-t 渐近曲线核心公式傅里叶传导Qdot = k·A·ΔT / Lk = 401 W/(m·K)A = 0.01 m²L = 0.05 mdeltaT = 50 KStefan-BoltzmannQdot = ε·σ·A·(T⁴ − T_env⁴)epsilon = 0.05 sigma = 5.670374419e-8 W/(m²·K⁴)A = 0.01 m²T = 30",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "heat-transfer",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 38.6,
+   "stdLum": 43.7,
+   "uniqueColors": 1406,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.285,
+   "nonBgRatio": 0.6219,
+   "inkRatio": 0.1077,
+   "saturatedRatio": 0.0522,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.0855,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

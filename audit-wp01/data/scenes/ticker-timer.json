@@ -1,0 +1,1504 @@
+{
+ "sceneId": "ticker-timer",
+ "name": "打点计时器测瞬时速度",
+ "model": "ticker-timer",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:52:07.058Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/ticker-timer/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 213.4,
+    "stdLum": 68.1,
+    "uniqueColors": 605,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.682,
+    "nonBgRatio": 0.3134,
+    "inkRatio": 0.2764,
+    "saturatedRatio": 0.1071,
+    "darkRatio": 0,
+    "whiteRatio": 0.684,
+    "edgeRatio": 0.0568,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/ticker-timer/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 237.4,
+    "stdLum": 47.6,
+    "uniqueColors": 524,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.839,
+    "nonBgRatio": 0.1591,
+    "inkRatio": 0.1196,
+    "saturatedRatio": 0.0811,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.841,
+    "edgeRatio": 0.031,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/ticker-timer/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 243.2,
+    "stdLum": 40,
+    "uniqueColors": 593,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.91,
+    "nonBgRatio": 0.0894,
+    "inkRatio": 0.0763,
+    "saturatedRatio": 0.0627,
+    "darkRatio": 0,
+    "whiteRatio": 0.913,
+    "edgeRatio": 0.0135,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/ticker-timer/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 245.5,
+    "stdLum": 35.8,
+    "uniqueColors": 549,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.921,
+    "nonBgRatio": 0.0777,
+    "inkRatio": 0.0618,
+    "saturatedRatio": 0.0454,
+    "darkRatio": 0,
+    "whiteRatio": 0.923,
+    "edgeRatio": 0.0146,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/ticker-timer/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 245.1,
+    "stdLum": 36.7,
+    "uniqueColors": 571,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.923,
+    "nonBgRatio": 0.0765,
+    "inkRatio": 0.0639,
+    "saturatedRatio": 0.0509,
+    "darkRatio": 0,
+    "whiteRatio": 0.925,
+    "edgeRatio": 0.0127,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/ticker-timer/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 247.3,
+    "stdLum": 32.5,
+    "uniqueColors": 625,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.945,
+    "nonBgRatio": 0.055,
+    "inkRatio": 0.0479,
+    "saturatedRatio": 0.0396,
+    "darkRatio": 0,
+    "whiteRatio": 0.946,
+    "edgeRatio": 0.0084,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/ticker-timer/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 462
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 40.5,
+    "stdLum": 56.4,
+    "uniqueColors": 288,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.682,
+    "nonBgRatio": 0.2369,
+    "inkRatio": 0.1236,
+    "saturatedRatio": 0.0317,
+    "darkRatio": 0.006,
+    "whiteRatio": 0.041,
+    "edgeRatio": 0.0759,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.68
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/ticker-timer/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 462
+   },
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 36.9,
+    "stdLum": 47.8,
+    "uniqueColors": 290,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.477,
+    "nonBgRatio": 0.4635,
+    "inkRatio": 0.0891,
+    "saturatedRatio": 0.0174,
+    "darkRatio": 0.004,
+    "whiteRatio": 0.031,
+    "edgeRatio": 0.0593,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/ticker-timer/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 30.8,
+    "stdLum": 38.1,
+    "uniqueColors": 302,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.699,
+    "nonBgRatio": 0.2647,
+    "inkRatio": 0.0461,
+    "saturatedRatio": 0.0052,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.023,
+    "edgeRatio": 0.0244,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/ticker-timer/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 33.9,
+    "stdLum": 44.5,
+    "uniqueColors": 310,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.586,
+    "nonBgRatio": 0.3714,
+    "inkRatio": 0.0628,
+    "saturatedRatio": 0.008,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.032,
+    "edgeRatio": 0.0312,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/ticker-timer/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 31.8,
+    "stdLum": 40.3,
+    "uniqueColors": 310,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.663,
+    "nonBgRatio": 0.3032,
+    "inkRatio": 0.0504,
+    "saturatedRatio": 0.0054,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.027,
+    "edgeRatio": 0.0243,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/ticker-timer/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 29.8,
+    "stdLum": 36.4,
+    "uniqueColors": 293,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.719,
+    "nonBgRatio": 0.2535,
+    "inkRatio": 0.0364,
+    "saturatedRatio": 0.0027,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.023,
+    "edgeRatio": 0.0146,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "0.78s",
+   "sliderValue": 0,
+   "sliderMax": 0.78,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "0.78s",
+    "sliderValue": 0,
+    "sliderMax": 0.78,
+    "disabled": false
+   },
+   "during": {
+    "current": "0.78s",
+    "total": "0.78s",
+    "sliderValue": 0.78,
+    "sliderMax": 0.78,
+    "disabled": false
+   },
+   "paused": {
+    "current": "0.78s",
+    "total": "0.78s",
+    "sliderValue": 0.78,
+    "sliderMax": 0.78,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "0.78s",
+    "total": "0.78s",
+    "sliderValue": 0.78,
+    "sliderMax": 0.78,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0102,
+    "strongRatio": 0.0037
+   },
+   "timeAdvanced": 0.78
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "0.78s",
+   "sliderValue": 0,
+   "sliderMax": 0.78,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "0.78s",
+    "sliderValue": 0,
+    "sliderMax": 0.78,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.02s",
+    "total": "0.78s",
+    "sliderValue": 0.02,
+    "sliderMax": 0.78,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0037,
+    "strongRatio": 0.0005
+   },
+   "advanced": 0.02
+  },
+  "timeline": {
+   "target": 0.468,
+   "read": {
+    "current": "0.47s",
+    "total": "0.78s",
+    "sliderValue": 0.468,
+    "sliderMax": 0.78,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0071,
+    "strongRatio": 0.0021
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "0.78s",
+    "sliderValue": 0,
+    "sliderMax": 0.78,
+    "disabled": false
+   },
+   "during": {
+    "current": "0.78s",
+    "total": "0.78s",
+    "sliderValue": 0.78,
+    "sliderMax": 0.78,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0103,
+    "strongRatio": 0.0048
+   }
+  },
+  "params": [
+   {
+    "label": "打点频率 f",
+    "unit": "Hz",
+    "min": "10",
+    "max": "100",
+    "step": "5",
+    "value": "50",
+    "desc": "电磁打点计时器电源频率 (50Hz=每隔 0.02s 打一点)",
+    "disabled": false
+   },
+   {
+    "label": "加速度 a",
+    "unit": "m/s²",
+    "min": "0.1",
+    "max": "10",
+    "step": "0.1",
+    "value": "2",
+    "desc": "小车匀变速直线运动的加速度",
+    "disabled": false
+   },
+   {
+    "label": "摩擦系数 μ",
+    "unit": "",
+    "min": "0",
+    "max": "1",
+    "step": "0.01",
+    "value": "0",
+    "desc": "纸带与限位孔间的摩擦系数",
+    "disabled": false
+   },
+   {
+    "label": "初速度 v₀",
+    "unit": "m/s",
+    "min": "-5",
+    "max": "5",
+    "step": "0.1",
+    "value": "0",
+    "desc": "第一个计数点对应的初速度",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "5",
+    "step": "0.1",
+    "value": "2",
+    "desc": "仿真的总时长 (影响打出纸带长度)",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "打点频率 f",
+   "from": "50",
+   "to": "35",
+   "diff": {
+    "changedRatio": 0.0099,
+    "strongRatio": 0.0036
+   },
+   "totalBefore": "0.78s",
+   "totalAfter": "1.11s"
+  },
+  "paramExtremes": {
+   "min": 10,
+   "max": 100,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 241.8,
+    "stdLum": 42.7,
+    "uniqueColors": 730,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.901,
+    "nonBgRatio": 0.0981,
+    "inkRatio": 0.0842,
+    "saturatedRatio": 0.0428,
+    "darkRatio": 0,
+    "whiteRatio": 0.902,
+    "edgeRatio": 0.0196,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 240.3,
+    "stdLum": 45,
+    "uniqueColors": 699,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.892,
+    "nonBgRatio": 0.1074,
+    "inkRatio": 0.0939,
+    "saturatedRatio": 0.0528,
+    "darkRatio": 0,
+    "whiteRatio": 0.894,
+    "edgeRatio": 0.0202,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/ticker-timer/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 246.3,
+    "stdLum": 33.6,
+    "uniqueColors": 569,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.931,
+    "nonBgRatio": 0.0675,
+    "inkRatio": 0.0541,
+    "saturatedRatio": 0.0509,
+    "darkRatio": 0,
+    "whiteRatio": 0.933,
+    "edgeRatio": 0.0124,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/ticker-timer/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 241.2,
+    "stdLum": 41.2,
+    "uniqueColors": 510,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.871,
+    "nonBgRatio": 0.1252,
+    "inkRatio": 0.089,
+    "saturatedRatio": 0.0811,
+    "darkRatio": 0,
+    "whiteRatio": 0.873,
+    "edgeRatio": 0.0275,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/ticker-timer/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 245.6,
+    "stdLum": 15.1,
+    "uniqueColors": 294,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.592,
+    "nonBgRatio": 0.387,
+    "inkRatio": 0.015,
+    "saturatedRatio": 0.0043,
+    "darkRatio": 0,
+    "whiteRatio": 0.526,
+    "edgeRatio": 0.0174,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/ticker-timer/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 462,
+    "maskedRatio": 0,
+    "meanLum": 244.7,
+    "stdLum": 26.3,
+    "uniqueColors": 279,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.9,
+    "nonBgRatio": 0.0904,
+    "inkRatio": 0.0445,
+    "saturatedRatio": 0.015,
+    "darkRatio": 0,
+    "whiteRatio": 0.798,
+    "edgeRatio": 0.0504,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 462,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "打点计时器测瞬时速度",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "0.78s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "打点计时器测瞬时速度",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "0.78s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 439,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty00.20.40.60.78t (s)01234y (m)当前实时状态时间 t0 s位置 x0 m位置 y0 m速度 vx0 m/s速度 vy0 m/s速率 |v|0 m/s加速度 |a|2.000 m/s²动能 Ek0 J势能 Ep0 J机械能 E0 J诊断报告求解方法解析解模型ticker-timer计算耗时0.10 ms守恒量检查速度变化量/加速度✓ 守恒极值统计frequency_Hz50.000tickInterval_s0.020tickCount40.000nominalAcceleration2.000v00finalVelocity1.560totalTime0.780tapeLength_m0.608a_from_discrete_method2.000a_from_least_squares2.000vt_r_squared1.000frictionCoefficient0✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/ticker-timer/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 94.3,
+   "stdLum": 95.8,
+   "uniqueColors": 1126,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.216,
+   "nonBgRatio": 0.7834,
+   "inkRatio": 0.7607,
+   "saturatedRatio": 0.0959,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.215,
+   "edgeRatio": 0.0976,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 904,
+  "text": "按需讲解公式推导关闭公式说明打点计时器 (匀变速研究): f=50 Hz, T=20.0 ms, v₀=0 m/s, a=2 m/s², N=40 点, â(逐差)=2.0000 m/s², R²=1.00000推导过程1实验原理 — 电磁打点计时器T = 1/ff = 50 Hz → T = 1/50 = 20.0 ms纸带上相邻两点的时间间隔 T 恒定, 通过测量位移反映速度变化2数据采集 — 纸带与计数点x_n = x(t_n), t_n = n·T取 N = 40 个点, 编号 0..39, 每 5 个点取一个计数点 (T₀ = 5T = 100 ms)测得各点位置 x₀=0, x₁=0.0004 m, …, x_39=0.6084 m3瞬时速度计算 — 中间时刻速度v_n = (x_{n+1} − x_n) / Tv_n = v₀ + a·(n + 0.5)·T, 例: v₂ = 0.1000 m/sv_t 直线的斜率即为加速度 a4加速度计算 — 逐差法â = [(s₄+s₅+s₆)−(s₁+s₂+s₃)] / (9T²)s₁~s₆ = [0.04, 0.12, 0.2",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "ticker-timer",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 39.6,
+   "stdLum": 48.4,
+   "uniqueColors": 1127,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.303,
+   "nonBgRatio": 0.5972,
+   "inkRatio": 0.1042,
+   "saturatedRatio": 0.0492,
+   "darkRatio": 0.019,
+   "whiteRatio": 0.015,
+   "edgeRatio": 0.0706,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

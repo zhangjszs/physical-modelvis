@@ -1,0 +1,1485 @@
+{
+ "sceneId": "photoresistor",
+ "name": "光敏电阻 (R-L特性)",
+ "model": "photoresistor",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:13:47.077Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/photoresistor/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 222.6,
+    "stdLum": 62,
+    "uniqueColors": 334,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.731,
+    "nonBgRatio": 0.265,
+    "inkRatio": 0.2215,
+    "saturatedRatio": 0.0374,
+    "darkRatio": 0,
+    "whiteRatio": 0.734,
+    "edgeRatio": 0.0439,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/photoresistor/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 246.8,
+    "stdLum": 31.6,
+    "uniqueColors": 150,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.887,
+    "nonBgRatio": 0.1108,
+    "inkRatio": 0.0644,
+    "saturatedRatio": 0.0093,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.891,
+    "edgeRatio": 0.0206,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/photoresistor/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 250.6,
+    "stdLum": 22.5,
+    "uniqueColors": 193,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.947,
+    "nonBgRatio": 0.0523,
+    "inkRatio": 0.0342,
+    "saturatedRatio": 0.0071,
+    "darkRatio": 0,
+    "whiteRatio": 0.951,
+    "edgeRatio": 0.0083,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/photoresistor/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 250.8,
+    "stdLum": 22.1,
+    "uniqueColors": 174,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.949,
+    "nonBgRatio": 0.0504,
+    "inkRatio": 0.0307,
+    "saturatedRatio": 0.0054,
+    "darkRatio": 0,
+    "whiteRatio": 0.951,
+    "edgeRatio": 0.0094,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/photoresistor/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 251.1,
+    "stdLum": 21.4,
+    "uniqueColors": 190,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.953,
+    "nonBgRatio": 0.0463,
+    "inkRatio": 0.0298,
+    "saturatedRatio": 0.006,
+    "darkRatio": 0,
+    "whiteRatio": 0.956,
+    "edgeRatio": 0.008,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/photoresistor/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 252,
+    "stdLum": 18.4,
+    "uniqueColors": 215,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.968,
+    "nonBgRatio": 0.0317,
+    "inkRatio": 0.0215,
+    "saturatedRatio": 0.0046,
+    "darkRatio": 0,
+    "whiteRatio": 0.97,
+    "edgeRatio": 0.0056,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/photoresistor/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 420
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 36.8,
+    "stdLum": 37.3,
+    "uniqueColors": 289,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.464,
+    "nonBgRatio": 0.4817,
+    "inkRatio": 0.1027,
+    "saturatedRatio": 0.0439,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0927,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.75
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/photoresistor/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 420
+   },
+   "pixels": {
+    "w": 370,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 32.8,
+    "stdLum": 32.6,
+    "uniqueColors": 333,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.634,
+    "nonBgRatio": 0.3265,
+    "inkRatio": 0.0782,
+    "saturatedRatio": 0.0283,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0769,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/photoresistor/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 420
+   },
+   "pixels": {
+    "w": 748,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 30.2,
+    "stdLum": 29.5,
+    "uniqueColors": 564,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.733,
+    "nonBgRatio": 0.2316,
+    "inkRatio": 0.0646,
+    "saturatedRatio": 0.0297,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0771,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/photoresistor/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 420
+   },
+   "pixels": {
+    "w": 754,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 30.1,
+    "stdLum": 29.4,
+    "uniqueColors": 557,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.728,
+    "nonBgRatio": 0.2338,
+    "inkRatio": 0.0645,
+    "saturatedRatio": 0.0301,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0726,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/photoresistor/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 420
+   },
+   "pixels": {
+    "w": 828,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 29.5,
+    "stdLum": 28.2,
+    "uniqueColors": 575,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.743,
+    "nonBgRatio": 0.2176,
+    "inkRatio": 0.0586,
+    "saturatedRatio": 0.0278,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0671,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/photoresistor/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 510
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 510,
+    "maskedRatio": 0,
+    "meanLum": 26.5,
+    "stdLum": 21.4,
+    "uniqueColors": 583,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.845,
+    "nonBgRatio": 0.1304,
+    "inkRatio": 0.0344,
+    "saturatedRatio": 0.0179,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0406,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 510,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "110.00s",
+   "sliderValue": 0,
+   "sliderMax": 110.00000000000001,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "110.00s",
+    "sliderValue": 0,
+    "sliderMax": 110.00000000000001,
+    "disabled": false
+   },
+   "during": {
+    "current": "3.35s",
+    "total": "110.00s",
+    "sliderValue": 3.35,
+    "sliderMax": 110.00000000000001,
+    "disabled": false
+   },
+   "paused": {
+    "current": "5.10s",
+    "total": "110.00s",
+    "sliderValue": 5.1,
+    "sliderMax": 110.00000000000001,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "5.10s",
+    "total": "110.00s",
+    "sliderValue": 5.1,
+    "sliderMax": 110.00000000000001,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.006,
+    "strongRatio": 0.0015
+   },
+   "timeAdvanced": 3.35
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "110.00s",
+   "sliderValue": 0,
+   "sliderMax": 110.00000000000001,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "110.00s",
+    "sliderValue": 0,
+    "sliderMax": 110.00000000000001,
+    "disabled": false
+   },
+   "after": {
+    "current": "90.40s",
+    "total": "110.00s",
+    "sliderValue": 90.4,
+    "sliderMax": 110.00000000000001,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0047,
+    "strongRatio": 0.0014
+   },
+   "advanced": 90.4
+  },
+  "timeline": {
+   "target": 66,
+   "read": {
+    "current": "66.00s",
+    "total": "110.00s",
+    "sliderValue": 66,
+    "sliderMax": 110.00000000000001,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0053,
+    "strongRatio": 0.0014
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "110.00s",
+    "sliderValue": 0,
+    "sliderMax": 110.00000000000001,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.38s",
+    "total": "110.00s",
+    "sliderValue": 1.383,
+    "sliderMax": 110.00000000000001,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0061,
+    "strongRatio": 0.0015
+   }
+  },
+  "params": [
+   {
+    "label": "暗电阻 R_dark",
+    "unit": "Ohm",
+    "min": "100000",
+    "max": "1000000000",
+    "step": "100000",
+    "value": "1000000",
+    "desc": "无光照时的暗电阻 (Ω)",
+    "disabled": false
+   },
+   {
+    "label": "灵敏度 k",
+    "unit": "1/lx",
+    "min": "0.0001",
+    "max": "0.1",
+    "step": "0.0001",
+    "value": "0.002",
+    "desc": "指数灵敏度系数 k",
+    "disabled": false
+   },
+   {
+    "label": "工作点光照度 E",
+    "unit": "lx",
+    "min": "0",
+    "max": "100000",
+    "step": "10",
+    "value": "100",
+    "desc": "当前光照度 E (图亮度单位)",
+    "disabled": false
+   },
+   {
+    "label": "环境温度 T",
+    "unit": "°C",
+    "min": "-20",
+    "max": "80",
+    "step": "1",
+    "value": "25",
+    "desc": "环境温度 (℃)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "30",
+    "step": "0.5",
+    "value": "5",
+    "desc": "仿真总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "暗电阻 R_dark",
+   "from": "1000000",
+   "to": "300100000",
+   "diff": {
+    "changedRatio": 0.0036,
+    "strongRatio": 0.0008
+   },
+   "totalBefore": "110.00s",
+   "totalAfter": "110.00s"
+  },
+  "paramExtremes": {
+   "min": 100000,
+   "max": 1000000000,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 246.1,
+    "stdLum": 34.9,
+    "uniqueColors": 415,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.921,
+    "nonBgRatio": 0.0779,
+    "inkRatio": 0.0606,
+    "saturatedRatio": 0.0091,
+    "darkRatio": 0,
+    "whiteRatio": 0.924,
+    "edgeRatio": 0.0156,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 246.1,
+    "stdLum": 34.9,
+    "uniqueColors": 415,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.921,
+    "nonBgRatio": 0.0779,
+    "inkRatio": 0.0606,
+    "saturatedRatio": 0.0091,
+    "darkRatio": 0,
+    "whiteRatio": 0.924,
+    "edgeRatio": 0.0156,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/photoresistor/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 252.3,
+    "stdLum": 15.1,
+    "uniqueColors": 180,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.961,
+    "nonBgRatio": 0.0374,
+    "inkRatio": 0.0199,
+    "saturatedRatio": 0.006,
+    "darkRatio": 0,
+    "whiteRatio": 0.965,
+    "edgeRatio": 0.0077,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/photoresistor/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0.116,
+    "meanLum": 250,
+    "stdLum": 19.3,
+    "uniqueColors": 150,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.898,
+    "nonBgRatio": 0.0987,
+    "inkRatio": 0.0414,
+    "saturatedRatio": 0.0093,
+    "darkRatio": 0,
+    "whiteRatio": 0.902,
+    "edgeRatio": 0.0172,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1.132
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/photoresistor/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 244.2,
+    "stdLum": 25.6,
+    "uniqueColors": 413,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.793,
+    "nonBgRatio": 0.2036,
+    "inkRatio": 0.0537,
+    "saturatedRatio": 0.0186,
+    "darkRatio": 0,
+    "whiteRatio": 0.792,
+    "edgeRatio": 0.0614,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/photoresistor/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 241.4,
+    "stdLum": 28.2,
+    "uniqueColors": 269,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.704,
+    "nonBgRatio": 0.2927,
+    "inkRatio": 0.065,
+    "saturatedRatio": 0.0249,
+    "darkRatio": 0,
+    "whiteRatio": 0.705,
+    "edgeRatio": 0.0657,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "光敏电阻 (R-L特性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "110.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "光敏电阻 (R-L特性)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "110.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 3,
+  "pathCount": 3,
+  "polylineCount": 3,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "电阻 R (Ohm) / 光照度 E (lx)",
+   "ln(R) (ln Ohm) / 光照度 E (lx)",
+   "电流 I (mA) / 外加电压 U (V)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 525,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线电阻 R (Ohm) / 光照度 E (lx)0.002 – 999980 Ohm0.01 lx10000 lxln(R) (ln Ohm) / 光照度 E (lx)-6.1845 – 13.8155 ln Ohm0.01 lx10000 lx电流 I (mA) / 外加电压 U (V)0 – 0.0061 mA0 V5 V实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型photoresistor计算耗时0.10 ms极值统计darkResistance_Ohm1.000e+6darkResistanceAtT_Ohm1.000e+6sensitivityPerLx0.002workLightIntensity_lx100.000workResistance_Ohm818730.753workConductance_S1.221e-6workCurrent_mA0.006workPower_mW0.031temperatureC25.000minResistanceAtMaxE0.002✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/photoresistor/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 97,
+   "stdLum": 97.9,
+   "uniqueColors": 980,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.226,
+   "nonBgRatio": 0.773,
+   "inkRatio": 0.746,
+   "saturatedRatio": 0.0732,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.226,
+   "edgeRatio": 0.1098,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 640,
+  "text": "按需讲解公式推导关闭公式说明光敏电阻: R_dark=1.00e+6 Ohm, k=0.002 1/lx, 工作点 E=100 lx -> R=8.19e+5 Ohm, I(@5V)=0.006 mA推导过程1光电导效应价带电子吸光子跃迁到导带 -> 载流子增加 -> 电导率上升宏观表现: 电阻 R 随光照度 E 增大而减小2电阻-光照模型R(E) = R_dark * exp(-k * E)R_dark(T=25C)=1.00e+6 Ohm, k=0.002 1/lx3工作点计算R = R_dark * exp(-k * E)R @ 100 lx = 1.00e+6 * exp(-0.002 * 100) = 8.19e+5 Ohm4应用: 光控开关比较器阈值: 设定 E_th, E>E_th 时 R<R_th -> 输出低电平 -> 继电器闭合本例: V=5V 时, I=0.006 mA, P=0.031 mW5半对数线性验证ln(R) = ln(R_dark) - k * E -> 斜率 = -kln(R) 与 E 成线性关系, 半对数坐标图为直线核心公式电阻-光照R = R_d",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "photoresistor",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": "窄屏可左右滑动查看完整板书"
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.3,
+   "stdLum": 44.4,
+   "uniqueColors": 1325,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.282,
+   "nonBgRatio": 0.2688,
+   "inkRatio": 0.0861,
+   "saturatedRatio": 0.0445,
+   "darkRatio": 0.021,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.076,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 871,
+    "areaRatio": 0.968
+   }
+  },
+  "status": "pass"
+ }
+}

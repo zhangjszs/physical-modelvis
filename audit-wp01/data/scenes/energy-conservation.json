@@ -1,0 +1,1514 @@
+{
+ "sceneId": "energy-conservation",
+ "name": "机械能守恒定律 (动能↔势能)",
+ "model": "uniform-accelerated",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:47:42.136Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/energy-conservation/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 215.6,
+    "stdLum": 67.7,
+    "uniqueColors": 435,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.695,
+    "nonBgRatio": 0.3007,
+    "inkRatio": 0.2587,
+    "saturatedRatio": 0.0698,
+    "darkRatio": 0,
+    "whiteRatio": 0.695,
+    "edgeRatio": 0.0603,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/energy-conservation/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 238.1,
+    "stdLum": 47.8,
+    "uniqueColors": 431,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.837,
+    "nonBgRatio": 0.1617,
+    "inkRatio": 0.1129,
+    "saturatedRatio": 0.0488,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.838,
+    "edgeRatio": 0.0378,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/energy-conservation/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 243,
+    "stdLum": 41,
+    "uniqueColors": 537,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.902,
+    "nonBgRatio": 0.0973,
+    "inkRatio": 0.078,
+    "saturatedRatio": 0.0454,
+    "darkRatio": 0,
+    "whiteRatio": 0.903,
+    "edgeRatio": 0.018,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/energy-conservation/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 245.3,
+    "stdLum": 36.6,
+    "uniqueColors": 491,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.915,
+    "nonBgRatio": 0.0838,
+    "inkRatio": 0.0628,
+    "saturatedRatio": 0.0314,
+    "darkRatio": 0,
+    "whiteRatio": 0.915,
+    "edgeRatio": 0.0193,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/energy-conservation/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 244.9,
+    "stdLum": 37.6,
+    "uniqueColors": 527,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.916,
+    "nonBgRatio": 0.0831,
+    "inkRatio": 0.0651,
+    "saturatedRatio": 0.0359,
+    "darkRatio": 0,
+    "whiteRatio": 0.916,
+    "edgeRatio": 0.017,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/energy-conservation/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 247.2,
+    "stdLum": 33.2,
+    "uniqueColors": 559,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.939,
+    "nonBgRatio": 0.06,
+    "inkRatio": 0.049,
+    "saturatedRatio": 0.0289,
+    "darkRatio": 0,
+    "whiteRatio": 0.94,
+    "edgeRatio": 0.0111,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/energy-conservation/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 460
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 28.1,
+    "stdLum": 28.7,
+    "uniqueColors": 230,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.661,
+    "nonBgRatio": 0.23,
+    "inkRatio": 0.0586,
+    "saturatedRatio": 0.0137,
+    "darkRatio": 0.006,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0657,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.68
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/energy-conservation/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 460
+   },
+   "pixels": {
+    "w": 370,
+    "h": 460,
+    "maskedRatio": 0,
+    "meanLum": 28.9,
+    "stdLum": 25.2,
+    "uniqueColors": 285,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.465,
+    "nonBgRatio": 0.4693,
+    "inkRatio": 0.0527,
+    "saturatedRatio": 0.0096,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0623,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 460,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/energy-conservation/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 460
+   },
+   "pixels": {
+    "w": 748,
+    "h": 460,
+    "maskedRatio": 0,
+    "meanLum": 32.8,
+    "stdLum": 28.2,
+    "uniqueColors": 508,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.421,
+    "nonBgRatio": 0.5165,
+    "inkRatio": 0.1014,
+    "saturatedRatio": 0.0759,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.048,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 460,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/energy-conservation/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 460
+   },
+   "pixels": {
+    "w": 754,
+    "h": 460,
+    "maskedRatio": 0,
+    "meanLum": 32.7,
+    "stdLum": 28.1,
+    "uniqueColors": 507,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.428,
+    "nonBgRatio": 0.525,
+    "inkRatio": 0.1004,
+    "saturatedRatio": 0.0752,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0459,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 460,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/energy-conservation/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 460
+   },
+   "pixels": {
+    "w": 828,
+    "h": 460,
+    "maskedRatio": 0,
+    "meanLum": 32,
+    "stdLum": 27,
+    "uniqueColors": 507,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.437,
+    "nonBgRatio": 0.5163,
+    "inkRatio": 0.0924,
+    "saturatedRatio": 0.0698,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0424,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 460,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/energy-conservation/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 510
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 510,
+    "maskedRatio": 0,
+    "meanLum": 29,
+    "stdLum": 21.8,
+    "uniqueColors": 507,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.485,
+    "nonBgRatio": 0.4745,
+    "inkRatio": 0.0597,
+    "saturatedRatio": 0.0445,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0282,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 510,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "1.43s",
+   "sliderValue": 0,
+   "sliderMax": 1.4285714285714286,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "1.43s",
+    "sliderValue": 0,
+    "sliderMax": 1.4285714285714286,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.43s",
+    "total": "1.43s",
+    "sliderValue": 1.428,
+    "sliderMax": 1.4285714285714286,
+    "disabled": false
+   },
+   "paused": {
+    "current": "1.43s",
+    "total": "1.43s",
+    "sliderValue": 1.428,
+    "sliderMax": 1.4285714285714286,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "1.43s",
+    "total": "1.43s",
+    "sliderValue": 1.428,
+    "sliderMax": 1.4285714285714286,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0121,
+    "strongRatio": 0.0068
+   },
+   "timeAdvanced": 1.43
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "1.43s",
+   "sliderValue": 0,
+   "sliderMax": 1.4285714285714286,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "1.43s",
+    "sliderValue": 0,
+    "sliderMax": 1.4285714285714286,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "1.43s",
+    "sliderValue": 0.003,
+    "sliderMax": 1.4285714285714286,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0033,
+    "strongRatio": 0.0004
+   },
+   "advanced": 0.003
+  },
+  "timeline": {
+   "target": 0.857,
+   "read": {
+    "current": "0.86s",
+    "total": "1.43s",
+    "sliderValue": 0.857,
+    "sliderMax": 1.4285714285714286,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0114,
+    "strongRatio": 0.0069
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "1.43s",
+    "sliderValue": 0,
+    "sliderMax": 1.4285714285714286,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.43s",
+    "total": "1.43s",
+    "sliderValue": 1.428,
+    "sliderMax": 1.4285714285714286,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0251,
+    "strongRatio": 0.0175
+   }
+  },
+  "params": [
+   {
+    "label": "释放高度 h",
+    "unit": "m",
+    "min": "1",
+    "max": "100",
+    "step": "1",
+    "value": "10",
+    "desc": "小球初始高度 (相对地面)",
+    "disabled": false
+   },
+   {
+    "label": "初速度 v₀ (水平)",
+    "unit": "m/s",
+    "min": "-30",
+    "max": "30",
+    "step": "1",
+    "value": "0",
+    "desc": "小球初始速度 (0=自由落体释放, >0=带初速抛射)",
+    "disabled": false
+   },
+   {
+    "label": "质量 m",
+    "unit": "kg",
+    "min": "0.1",
+    "max": "10",
+    "step": "0.1",
+    "value": "1",
+    "desc": "小球质量",
+    "disabled": false
+   },
+   {
+    "label": "重力加速度 g",
+    "unit": "m/s²",
+    "min": "1",
+    "max": "30",
+    "step": "0.1",
+    "value": "9.8",
+    "desc": "重力加速度",
+    "disabled": false
+   },
+   {
+    "label": "摩擦力 (N)",
+    "unit": "N",
+    "min": "0",
+    "max": "20",
+    "step": "0.5",
+    "value": "0",
+    "desc": "恒定阻力 (0=光滑 → 机械能守恒; >0 → 机械能损失)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "30",
+    "step": "0.5",
+    "value": "3",
+    "desc": "仿真的总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "释放高度 h",
+   "from": "10",
+   "to": "31",
+   "diff": {
+    "changedRatio": 0.1192,
+    "strongRatio": 0.0601
+   },
+   "totalBefore": "1.43s",
+   "totalAfter": "2.52s"
+  },
+  "paramExtremes": {
+   "min": 1,
+   "max": 100,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 240.7,
+    "stdLum": 45.5,
+    "uniqueColors": 600,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.896,
+    "nonBgRatio": 0.1028,
+    "inkRatio": 0.0888,
+    "saturatedRatio": 0.032,
+    "darkRatio": 0,
+    "whiteRatio": 0.896,
+    "edgeRatio": 0.0234,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 246.1,
+    "stdLum": 33.8,
+    "uniqueColors": 433,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.933,
+    "nonBgRatio": 0.0653,
+    "inkRatio": 0.051,
+    "saturatedRatio": 0.0101,
+    "darkRatio": 0,
+    "whiteRatio": 0.935,
+    "edgeRatio": 0.0195,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/energy-conservation/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 246.2,
+    "stdLum": 34.6,
+    "uniqueColors": 528,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.924,
+    "nonBgRatio": 0.0742,
+    "inkRatio": 0.0553,
+    "saturatedRatio": 0.0359,
+    "darkRatio": 0,
+    "whiteRatio": 0.925,
+    "edgeRatio": 0.017,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-4",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/energy-conservation/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 241.9,
+    "stdLum": 40.8,
+    "uniqueColors": 421,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.867,
+    "nonBgRatio": 0.1295,
+    "inkRatio": 0.0832,
+    "saturatedRatio": 0.0502,
+    "darkRatio": 0,
+    "whiteRatio": 0.867,
+    "edgeRatio": 0.0347,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-4",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/energy-conservation/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 460,
+    "maskedRatio": 0,
+    "meanLum": 238.3,
+    "stdLum": 36.9,
+    "uniqueColors": 434,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.792,
+    "nonBgRatio": 0.1792,
+    "inkRatio": 0.0845,
+    "saturatedRatio": 0.063,
+    "darkRatio": 0,
+    "whiteRatio": 0.688,
+    "edgeRatio": 0.0385,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 460,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-4",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/energy-conservation/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 460,
+    "maskedRatio": 0,
+    "meanLum": 244.7,
+    "stdLum": 24.6,
+    "uniqueColors": 260,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.835,
+    "nonBgRatio": 0.1415,
+    "inkRatio": 0.0426,
+    "saturatedRatio": 0.0072,
+    "darkRatio": 0,
+    "whiteRatio": 0.754,
+    "edgeRatio": 0.0551,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 460,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-4",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "机械能守恒定律 (动能↔势能)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.43s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "机械能守恒定律 (动能↔势能)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "1.43s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 6
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 259,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty00.40.81.21.43t (s)-404812y (m)当前实时状态时间 t0 s位置 x0 m位置 y10.000 m速度 vx0 m/s速度 vy0 m/s速率 |v|0 m/s加速度 |a|9.800 m/s²动能 Ek0 J势能 Ep98.000 J机械能 E98.000 J诊断报告求解方法解析解模型uniform-accelerated计算耗时0.20 ms极值统计maxSpeed14.000maxDistance10.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/energy-conservation/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 280.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 94.8,
+   "stdLum": 96.8,
+   "uniqueColors": 951,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.22,
+   "nonBgRatio": 0.7793,
+   "inkRatio": 0.755,
+   "saturatedRatio": 0.0888,
+   "darkRatio": 0.044,
+   "whiteRatio": 0.219,
+   "edgeRatio": 0.1013,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 352,
+  "text": "按需讲解公式推导关闭公式说明物体以恒定加速度 (0.00, -9.80) m/s² 做匀变速直线运动推导过程1速度公式v = v₀ + atv = 0.00 + 9.80 × 1.42857142857142862位移公式x = x₀ + v₀t + ½at²3速度-位移公式v² = v₀² + 2a(x - x₀)核心公式速度公式v = v₀ + atv₀ = 0 m/sa = 9.8 m/s²t = 1.4285714285714286 s位移公式x = x₀ + v₀t + ½at²x₀ = 10 mv₀ = 0 m/sa = 9.8 m/s²t = 1.4285714285714286 s速度-位移公式v² = v₀² + 2a(x - x₀)v₀ = 0 m/sa = 9.8 m/s²",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "energy-conservation",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": "窄屏可左右滑动查看完整板书"
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 38.2,
+   "stdLum": 43.5,
+   "uniqueColors": 1300,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.27,
+   "nonBgRatio": 0.3661,
+   "inkRatio": 0.1046,
+   "saturatedRatio": 0.0701,
+   "darkRatio": 0.021,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0701,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

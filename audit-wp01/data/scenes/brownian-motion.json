@@ -1,0 +1,1506 @@
+{
+ "sceneId": "brownian-motion",
+ "name": "布朗运动 (微粒抖动)",
+ "model": "brownian-motion",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:24:57.724Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/brownian-motion/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 200.4,
+    "stdLum": 81.6,
+    "uniqueColors": 620,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.574,
+    "nonBgRatio": 0.4023,
+    "inkRatio": 0.3195,
+    "saturatedRatio": 0.0516,
+    "darkRatio": 0.021,
+    "whiteRatio": 0.622,
+    "edgeRatio": 0.0764,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "stageReadout": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/brownian-motion/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 383.8
+   },
+   "pixels": {
+    "w": 370,
+    "h": 384,
+    "maskedRatio": 0.135,
+    "meanLum": 222.4,
+    "stdLum": 72.1,
+    "uniqueColors": 484,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.712,
+    "nonBgRatio": 0.2636,
+    "inkRatio": 0.173,
+    "saturatedRatio": 0.0229,
+    "darkRatio": 0.027,
+    "whiteRatio": 0.762,
+    "edgeRatio": 0.0525,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 384,
+     "areaRatio": 1.156
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "stageReadout": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/brownian-motion/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 734.2
+   },
+   "pixels": {
+    "w": 748,
+    "h": 734,
+    "maskedRatio": 0.035,
+    "meanLum": 228.3,
+    "stdLum": 68.2,
+    "uniqueColors": 587,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.82,
+    "nonBgRatio": 0.1703,
+    "inkRatio": 0.1312,
+    "saturatedRatio": 0.0218,
+    "darkRatio": 0.029,
+    "whiteRatio": 0.846,
+    "edgeRatio": 0.0251,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 734,
+     "areaRatio": 1.036
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "stageReadout": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/brownian-motion/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 517.2
+   },
+   "pixels": {
+    "w": 754,
+    "h": 517,
+    "maskedRatio": 0.049,
+    "meanLum": 235,
+    "stdLum": 59.2,
+    "uniqueColors": 532,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.851,
+    "nonBgRatio": 0.1388,
+    "inkRatio": 0.0998,
+    "saturatedRatio": 0.0143,
+    "darkRatio": 0.019,
+    "whiteRatio": 0.874,
+    "edgeRatio": 0.0263,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 517,
+     "areaRatio": 1.052
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "stageReadout": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/brownian-motion/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 649.2
+   },
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 233.2,
+    "stdLum": 62.1,
+    "uniqueColors": 572,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.848,
+    "nonBgRatio": 0.1421,
+    "inkRatio": 0.1073,
+    "saturatedRatio": 0.0168,
+    "darkRatio": 0.023,
+    "whiteRatio": 0.871,
+    "edgeRatio": 0.0232,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "stageReadout": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/brownian-motion/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 829.2
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 829,
+    "maskedRatio": 0.018,
+    "meanLum": 237.8,
+    "stdLum": 56,
+    "uniqueColors": 605,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.889,
+    "nonBgRatio": 0.1045,
+    "inkRatio": 0.0831,
+    "saturatedRatio": 0.0141,
+    "darkRatio": 0.019,
+    "whiteRatio": 0.905,
+    "edgeRatio": 0.015,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 829,
+     "areaRatio": 1.018
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "stageReadout": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/brownian-motion/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 33.2,
+    "stdLum": 26.8,
+    "uniqueColors": 630,
+    "bg": {
+     "r": 17,
+     "g": 34,
+     "b": 51
+    },
+    "bgShare": 0.415,
+    "nonBgRatio": 0.1007,
+    "inkRatio": 0.0567,
+    "saturatedRatio": 0.0775,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.001,
+    "edgeRatio": 0.0665,
+    "bbox": {
+     "x": 17,
+     "y": 0,
+     "width": 235,
+     "height": 313,
+     "areaRatio": 0.783
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/brownian-motion/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 31.3,
+    "stdLum": 24.8,
+    "uniqueColors": 686,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.428,
+    "nonBgRatio": 0.5061,
+    "inkRatio": 0.0653,
+    "saturatedRatio": 0.0689,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0654,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/brownian-motion/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 28.3,
+    "stdLum": 20.1,
+    "uniqueColors": 675,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.616,
+    "nonBgRatio": 0.3527,
+    "inkRatio": 0.0446,
+    "saturatedRatio": 0.0514,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.043,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/brownian-motion/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 26.5,
+    "stdLum": 18.1,
+    "uniqueColors": 643,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.816,
+    "nonBgRatio": 0.1547,
+    "inkRatio": 0.0407,
+    "saturatedRatio": 0.0449,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0342,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/brownian-motion/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 28.6,
+    "stdLum": 20.2,
+    "uniqueColors": 665,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.565,
+    "nonBgRatio": 0.3967,
+    "inkRatio": 0.0461,
+    "saturatedRatio": 0.053,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0444,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/brownian-motion/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 26.5,
+    "stdLum": 14.9,
+    "uniqueColors": 644,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.664,
+    "nonBgRatio": 0.3079,
+    "inkRatio": 0.0255,
+    "saturatedRatio": 0.0312,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0253,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "5.00s",
+   "sliderValue": 0,
+   "sliderMax": 5,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "during": {
+    "current": "5.00s",
+    "total": "5.00s",
+    "sliderValue": 5,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "paused": {
+    "current": "5.00s",
+    "total": "5.00s",
+    "sliderValue": 5,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "5.00s",
+    "total": "5.00s",
+    "sliderValue": 5,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0175,
+    "strongRatio": 0.0092
+   },
+   "timeAdvanced": 5
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "5.00s",
+   "sliderValue": 0,
+   "sliderMax": 5,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.01s",
+    "total": "5.00s",
+    "sliderValue": 0.01,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0112,
+    "strongRatio": 0.0066
+   },
+   "advanced": 0.01
+  },
+  "timeline": {
+   "target": 3,
+   "read": {
+    "current": "3.00s",
+    "total": "5.00s",
+    "sliderValue": 3,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0163,
+    "strongRatio": 0.0086
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "5.00s",
+    "sliderValue": 0,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.43s",
+    "total": "5.00s",
+    "sliderValue": 1.433,
+    "sliderMax": 5,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0123,
+    "strongRatio": 0.0052
+   }
+  },
+  "params": [
+   {
+    "label": "微粒半径 r",
+    "unit": "μm",
+    "min": "0.1",
+    "max": "10",
+    "step": "0.1",
+    "value": "1",
+    "desc": "球形微粒半径 (典型花粉 1-10 μm)",
+    "disabled": false
+   },
+   {
+    "label": "液体温度 T",
+    "unit": "K",
+    "min": "270",
+    "max": "340",
+    "step": "5",
+    "value": "300",
+    "desc": "液体温度 (K, 影响 Stokes-Einstein D)",
+    "disabled": false
+   },
+   {
+    "label": "液体粘度 η",
+    "unit": "cP",
+    "min": "0.1",
+    "max": "100",
+    "step": "0.1",
+    "value": "1",
+    "desc": "粘度 (cP, 水≈1.0, 蓖麻≈100)",
+    "disabled": false
+   },
+   {
+    "label": "粒子数",
+    "unit": "",
+    "min": "1",
+    "max": "50",
+    "step": "1",
+    "value": "10",
+    "desc": "同时随机游走的粒子条数",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "30",
+    "step": "0.5",
+    "value": "5",
+    "desc": "仿真的总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "微粒半径 r",
+   "from": "1",
+   "to": "3.1",
+   "diff": {
+    "changedRatio": 0.0155,
+    "strongRatio": 0.0093
+   },
+   "totalBefore": "5.00s",
+   "totalAfter": "5.00s"
+  },
+  "paramExtremes": {
+   "min": 0.1,
+   "max": 10,
+   "minStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 228.5,
+    "stdLum": 66.1,
+    "uniqueColors": 712,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.817,
+    "nonBgRatio": 0.1739,
+    "inkRatio": 0.1383,
+    "saturatedRatio": 0.0207,
+    "darkRatio": 0.022,
+    "whiteRatio": 0.84,
+    "edgeRatio": 0.0309,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 228.5,
+    "stdLum": 66.1,
+    "uniqueColors": 729,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.817,
+    "nonBgRatio": 0.1737,
+    "inkRatio": 0.1381,
+    "saturatedRatio": 0.0208,
+    "darkRatio": 0.022,
+    "whiteRatio": 0.84,
+    "edgeRatio": 0.0308,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/brownian-motion/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 234.3,
+    "stdLum": 60.6,
+    "uniqueColors": 568,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.851,
+    "nonBgRatio": 0.1393,
+    "inkRatio": 0.1009,
+    "saturatedRatio": 0.0181,
+    "darkRatio": 0.022,
+    "whiteRatio": 0.875,
+    "edgeRatio": 0.023,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-9e-7",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "stageReadout": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/brownian-motion/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 384,
+    "maskedRatio": 0.135,
+    "meanLum": 225.9,
+    "stdLum": 68.4,
+    "uniqueColors": 523,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.733,
+    "nonBgRatio": 0.2471,
+    "inkRatio": 0.1491,
+    "saturatedRatio": 0.0246,
+    "darkRatio": 0.024,
+    "whiteRatio": 0.775,
+    "edgeRatio": 0.0494,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 384,
+     "areaRatio": 1.156
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-9e-7",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "stageReadout": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/brownian-motion/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242,
+    "stdLum": 12.5,
+    "uniqueColors": 425,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.855,
+    "nonBgRatio": 0.039,
+    "inkRatio": 0.0159,
+    "saturatedRatio": 0.0115,
+    "darkRatio": 0,
+    "whiteRatio": 0.109,
+    "edgeRatio": 0.0178,
+    "bbox": {
+     "x": 0,
+     "y": 22,
+     "width": 247,
+     "height": 339,
+     "areaRatio": 0.146
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-9e-7",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/brownian-motion/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 240.8,
+    "stdLum": 25.8,
+    "uniqueColors": 454,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.549,
+    "nonBgRatio": 0.4136,
+    "inkRatio": 0.0735,
+    "saturatedRatio": 0.0465,
+    "darkRatio": 0,
+    "whiteRatio": 0.547,
+    "edgeRatio": 0.081,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-9e-7",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "布朗运动 (微粒抖动)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "5.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "布朗运动 (微粒抖动)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+  "stageReadout": "显微视野: 微粒数 N=10  r=1.0μm | T=300K  η=1.0cP | 扩散率 D ∝ kT/(6πηr) = 1.00x",
+  "timeCurrent": "0.00s",
+  "timeTotal": "5.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 352,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty0245t (s)-9e-7-4.5e-704.5e-79e-7y (m)当前实时状态时间 t0 s位置 x0 m位置 y0 m速度 vx0 m/s速度 vy0 m/s速率 |v|0 m/s加速度 |a|—动能 Ek0 J势能 Ep0 J机械能 E0 J诊断报告求解方法数值积分模型brownian-motion计算耗时9.20 ms极值统计particleRadius1.000e-6liquidTemp300.000fluidViscosity0.001diffusionCoeff0duration5.000dt0.010nParticles10.000nSteps500.000finalR20theoreticalMSD0✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/brownian-motion/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 338
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 102.8,
+   "stdLum": 100.5,
+   "uniqueColors": 1076,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.239,
+   "nonBgRatio": 0.7552,
+   "inkRatio": 0.7178,
+   "saturatedRatio": 0.08,
+   "darkRatio": 0.048,
+   "whiteRatio": 0.25,
+   "edgeRatio": 0.1148,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 429,
+  "text": "按需讲解公式推导关闭公式说明布朗运动: r=1.0e-6m, T=300K, η=0.001Pa·s, D=2.20e-13m²/s, 5s 后 r²=0.85μm²推导过程1Stokes-Einstein 扩散系数D = kT / (6·π·η·r)D = 1.38e-23×300 / (6π×0.001×1.00e-6) = 2.197e-13 m²/s2随机游走步长σ = sqrt(2·D·Δt)σ = sqrt(2×2.20e-13×0.01) = 6.629e-8 m3均方位移 (2D)MSD = 4·D·tt=5s → MSD = 4.395 μm²核心公式Stokes-EinsteinD = kT/(6πηr)k = 1.380649e-23 J/KT = 300 Keta = 0.001 Pa·sr = 0.000001 m均方位移 2DMSD = 4DtD = 2.1973711302488223e-13 m²/st = 5 s",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "brownian-motion",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.6,
+   "stdLum": 43.2,
+   "uniqueColors": 1306,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.314,
+   "nonBgRatio": 0.5912,
+   "inkRatio": 0.0965,
+   "saturatedRatio": 0.0541,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.0759,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

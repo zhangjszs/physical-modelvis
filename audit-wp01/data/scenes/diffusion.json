@@ -1,0 +1,1509 @@
+{
+ "sceneId": "diffusion",
+ "name": "扩散现象 (浓度梯度)",
+ "model": "diffusion",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:24:05.148Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/diffusion/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 212.2,
+    "stdLum": 69.4,
+    "uniqueColors": 333,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.624,
+    "nonBgRatio": 0.3651,
+    "inkRatio": 0.2821,
+    "saturatedRatio": 0.0354,
+    "darkRatio": 0,
+    "whiteRatio": 0.643,
+    "edgeRatio": 0.0656,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "stageReadout": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/diffusion/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 383.8
+   },
+   "pixels": {
+    "w": 370,
+    "h": 384,
+    "maskedRatio": 0.135,
+    "meanLum": 235.7,
+    "stdLum": 51.3,
+    "uniqueColors": 163,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.778,
+    "nonBgRatio": 0.2142,
+    "inkRatio": 0.1232,
+    "saturatedRatio": 0.0074,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.793,
+    "edgeRatio": 0.0414,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 384,
+     "areaRatio": 1.156
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "stageReadout": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/diffusion/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 734.2
+   },
+   "pixels": {
+    "w": 748,
+    "h": 734,
+    "maskedRatio": 0.035,
+    "meanLum": 241.1,
+    "stdLum": 44.6,
+    "uniqueColors": 197,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.854,
+    "nonBgRatio": 0.1412,
+    "inkRatio": 0.0859,
+    "saturatedRatio": 0.0075,
+    "darkRatio": 0,
+    "whiteRatio": 0.867,
+    "edgeRatio": 0.0173,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 734,
+     "areaRatio": 1.036
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "stageReadout": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/diffusion/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 517.2
+   },
+   "pixels": {
+    "w": 754,
+    "h": 517,
+    "maskedRatio": 0.049,
+    "meanLum": 244,
+    "stdLum": 39.4,
+    "uniqueColors": 173,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.88,
+    "nonBgRatio": 0.1156,
+    "inkRatio": 0.0679,
+    "saturatedRatio": 0.0055,
+    "darkRatio": 0,
+    "whiteRatio": 0.89,
+    "edgeRatio": 0.0189,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 517,
+     "areaRatio": 1.052
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "stageReadout": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/diffusion/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 649.2
+   },
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 243.4,
+    "stdLum": 40.8,
+    "uniqueColors": 179,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.877,
+    "nonBgRatio": 0.1184,
+    "inkRatio": 0.0712,
+    "saturatedRatio": 0.0083,
+    "darkRatio": 0,
+    "whiteRatio": 0.888,
+    "edgeRatio": 0.0162,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "stageReadout": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/diffusion/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 829.2
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 829,
+    "maskedRatio": 0.018,
+    "meanLum": 245.9,
+    "stdLum": 36.3,
+    "uniqueColors": 194,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.908,
+    "nonBgRatio": 0.0879,
+    "inkRatio": 0.0543,
+    "saturatedRatio": 0.0055,
+    "darkRatio": 0,
+    "whiteRatio": 0.918,
+    "edgeRatio": 0.0107,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 829,
+     "areaRatio": 1.018
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "stageReadout": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/diffusion/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 34.2,
+    "stdLum": 26.8,
+    "uniqueColors": 467,
+    "bg": {
+     "r": 17,
+     "g": 34,
+     "b": 51
+    },
+    "bgShare": 0.367,
+    "nonBgRatio": 0.1451,
+    "inkRatio": 0.0829,
+    "saturatedRatio": 0.1197,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0792,
+    "bbox": {
+     "x": 17,
+     "y": 0,
+     "width": 252,
+     "height": 313,
+     "areaRatio": 0.84
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/diffusion/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 32.2,
+    "stdLum": 24,
+    "uniqueColors": 494,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.412,
+    "nonBgRatio": 0.5164,
+    "inkRatio": 0.1201,
+    "saturatedRatio": 0.137,
+    "darkRatio": 0.005,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0659,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 445,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/diffusion/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 30.8,
+    "stdLum": 18.4,
+    "uniqueColors": 498,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.503,
+    "nonBgRatio": 0.4686,
+    "inkRatio": 0.2116,
+    "saturatedRatio": 0.2291,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0348,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/diffusion/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 26.1,
+    "stdLum": 14.3,
+    "uniqueColors": 510,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.803,
+    "nonBgRatio": 0.1705,
+    "inkRatio": 0.0708,
+    "saturatedRatio": 0.0711,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0264,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/diffusion/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 31.7,
+    "stdLum": 18.6,
+    "uniqueColors": 519,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.437,
+    "nonBgRatio": 0.5338,
+    "inkRatio": 0.2366,
+    "saturatedRatio": 0.2557,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0361,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/diffusion/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 29.4,
+    "stdLum": 14.9,
+    "uniqueColors": 518,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.549,
+    "nonBgRatio": 0.4276,
+    "inkRatio": 0.1868,
+    "saturatedRatio": 0.2001,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0214,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0085,
+    "strongRatio": 0.0033
+   },
+   "timeAdvanced": 6
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0018,
+    "strongRatio": 0.0002
+   },
+   "advanced": 0
+  },
+  "timeline": {
+   "target": 3.6,
+   "read": {
+    "current": "3.60s",
+    "total": "6.00s",
+    "sliderValue": 3.6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0075,
+    "strongRatio": 0.0029
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.42s",
+    "total": "6.00s",
+    "sliderValue": 1.417,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0065,
+    "strongRatio": 0.0017
+   }
+  },
+  "params": [
+   {
+    "label": "温度 T",
+    "unit": "K",
+    "min": "200",
+    "max": "1000",
+    "step": "5",
+    "value": "300",
+    "desc": "环境温度 (影响扩散系数 D ∝ T^(3/2))",
+    "disabled": false
+   },
+   {
+    "label": "扩散介质 (0=气体 1=液体)",
+    "unit": "",
+    "min": "0",
+    "max": "1",
+    "step": "1",
+    "value": "0",
+    "desc": "0=气体 (D~10⁻⁵ m²/s); 1=液体 (D~10⁻⁹ m²/s)",
+    "disabled": false
+   },
+   {
+    "label": "粒子数 N",
+    "unit": "",
+    "min": "50",
+    "max": "5000",
+    "step": "50",
+    "value": "500",
+    "desc": "用于统计的粒子总数",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "30",
+    "step": "0.5",
+    "value": "3",
+    "desc": "图形展示时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "温度 T",
+   "from": "300",
+   "to": "440",
+   "diff": {
+    "changedRatio": 0.0428,
+    "strongRatio": 0.0266
+   },
+   "totalBefore": "6.00s",
+   "totalAfter": "6.00s"
+  },
+  "paramExtremes": {
+   "min": 200,
+   "max": 1000,
+   "minStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 238.4,
+    "stdLum": 48.5,
+    "uniqueColors": 374,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.846,
+    "nonBgRatio": 0.1494,
+    "inkRatio": 0.1025,
+    "saturatedRatio": 0.0116,
+    "darkRatio": 0,
+    "whiteRatio": 0.857,
+    "edgeRatio": 0.0241,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 238.4,
+    "stdLum": 48.5,
+    "uniqueColors": 374,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.846,
+    "nonBgRatio": 0.1494,
+    "inkRatio": 0.1025,
+    "saturatedRatio": 0.0116,
+    "darkRatio": 0,
+    "whiteRatio": 0.857,
+    "edgeRatio": 0.0241,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/diffusion/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 244.6,
+    "stdLum": 38,
+    "uniqueColors": 171,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.881,
+    "nonBgRatio": 0.1135,
+    "inkRatio": 0.0636,
+    "saturatedRatio": 0.0083,
+    "darkRatio": 0,
+    "whiteRatio": 0.893,
+    "edgeRatio": 0.0159,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "stageReadout": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/diffusion/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 384,
+    "maskedRatio": 0.135,
+    "meanLum": 239.4,
+    "stdLum": 44.8,
+    "uniqueColors": 161,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.792,
+    "nonBgRatio": 0.1996,
+    "inkRatio": 0.098,
+    "saturatedRatio": 0.0074,
+    "darkRatio": 0,
+    "whiteRatio": 0.807,
+    "edgeRatio": 0.0371,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 384,
+     "areaRatio": 1.156
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "stageReadout": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/diffusion/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 241.8,
+    "stdLum": 11.9,
+    "uniqueColors": 357,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.855,
+    "nonBgRatio": 0.0448,
+    "inkRatio": 0.0143,
+    "saturatedRatio": 0.0183,
+    "darkRatio": 0,
+    "whiteRatio": 0.102,
+    "edgeRatio": 0.0171,
+    "bbox": {
+     "x": 0,
+     "y": 20,
+     "width": 247,
+     "height": 339,
+     "areaRatio": 0.146
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/diffusion/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 239.1,
+    "stdLum": 25.9,
+    "uniqueColors": 369,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.502,
+    "nonBgRatio": 0.484,
+    "inkRatio": 0.0841,
+    "saturatedRatio": 0.1029,
+    "darkRatio": 0,
+    "whiteRatio": 0.499,
+    "edgeRatio": 0.0771,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "扩散现象 (浓度梯度)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [
+  {
+   "sceneId": "diffusion",
+   "category": "单步无效",
+   "severity": "major",
+   "mode": "3d",
+   "viewport": "1440x900",
+   "reproduction": "打开「扩散现象 (浓度梯度)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/diffusion/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0018,
+     "strongRatio": 0.0002
+    },
+    "advanced": 0
+   }
+  }
+ ],
+ "initial": {
+  "heading": "扩散现象 (浓度梯度)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+  "stageReadout": "介质: 气体 (NO₂ + 空气) | T=300K  N=500 | 菲克定律 J = -D·(∂c/∂x)  D ~ 10⁻⁵ m²/s",
+  "timeCurrent": "0.00s",
+  "timeTotal": "6.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 4
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 2,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "浓度 C (a.u.) / 位置 x (μm)",
+   "均方位移 MSD (μm²) / 时间 t (s)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 352,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线浓度 C (a.u.) / 位置 x (μm)77090200 – 345494000 a.u.-1 μm1 μm均方位移 MSD (μm²) / 时间 t (s)0 – 0.333333 μm²0 s0 s实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型diffusion计算耗时0.10 ms极值统计temperature300.000diffusionCoeff1.000e-5particleCount500.000gridSize1.000e-6tSample1.667e-8peakConcentration3.455e+8finalMSD0✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/diffusion/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 338
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 106.9,
+   "stdLum": 101.7,
+   "uniqueColors": 984,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.258,
+   "nonBgRatio": 0.7387,
+   "inkRatio": 0.7032,
+   "saturatedRatio": 0.0738,
+   "darkRatio": 0.041,
+   "whiteRatio": 0.262,
+   "edgeRatio": 0.1099,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 450,
+  "text": "按需讲解公式推导关闭公式说明分子扩散: T=300K, mode=gas, D=1.00e-5 m²/s, N=500, MSD(t=1.7e-8s)=0.33 μm²推导过程1扩散系数D = D₀·(T/T₀)^(3/2)D = 1.000e-5 m²/s (气体, T=300K)2均方位移 (1D 扩散)MSD = 2·D·tt=1.67e-8s → MSD=0.333 μm²3高斯浓度分布C(x,t) = (N / sqrt(4πDt)) · exp(-x²/(4Dt))峰值 C(0,t) = 345494149.5 a.u.核心公式均方位移MSD = 2DtD = 0.00001 m²/st = 1.6666666666666664e-8 sMSD = 3.333333333333333e-13 m²高斯分布C(x,t) = (N/√(4πDt))·exp(-x²/(4Dt))N = 500 个D = 0.00001 m²/st = 1.6666666666666664e-8 s",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "diffusion",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 38.2,
+   "stdLum": 42.8,
+   "uniqueColors": 1143,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.294,
+   "nonBgRatio": 0.6144,
+   "inkRatio": 0.1313,
+   "saturatedRatio": 0.0964,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.074,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

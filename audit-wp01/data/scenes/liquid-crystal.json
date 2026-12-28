@@ -1,0 +1,1518 @@
+{
+ "sceneId": "liquid-crystal",
+ "name": "液晶 (光学各向异性)",
+ "model": "liquid-crystal",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:29:00.509Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/liquid-crystal/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 157.6,
+    "stdLum": 94.3,
+    "uniqueColors": 416,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.39,
+    "nonBgRatio": 0.6057,
+    "inkRatio": 0.5686,
+    "saturatedRatio": 0.1461,
+    "darkRatio": 0,
+    "whiteRatio": 0.388,
+    "edgeRatio": 0.0634,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "stageReadout": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/liquid-crystal/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 365
+   },
+   "pixels": {
+    "w": 370,
+    "h": 365,
+    "maskedRatio": 0.142,
+    "meanLum": 190.3,
+    "stdLum": 92.4,
+    "uniqueColors": 258,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.581,
+    "nonBgRatio": 0.4155,
+    "inkRatio": 0.3669,
+    "saturatedRatio": 0.1,
+    "darkRatio": 0.004,
+    "whiteRatio": 0.579,
+    "edgeRatio": 0.0381,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 365,
+     "areaRatio": 1.166
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "stageReadout": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/liquid-crystal/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 715.3
+   },
+   "pixels": {
+    "w": 748,
+    "h": 715,
+    "maskedRatio": 0.036,
+    "meanLum": 202,
+    "stdLum": 88.3,
+    "uniqueColors": 295,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.692,
+    "nonBgRatio": 0.3075,
+    "inkRatio": 0.2937,
+    "saturatedRatio": 0.0824,
+    "darkRatio": 0,
+    "whiteRatio": 0.691,
+    "edgeRatio": 0.0151,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 715,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "stageReadout": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/liquid-crystal/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 498.3
+   },
+   "pixels": {
+    "w": 754,
+    "h": 498,
+    "maskedRatio": 0.051,
+    "meanLum": 216.7,
+    "stdLum": 78.1,
+    "uniqueColors": 272,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.769,
+    "nonBgRatio": 0.2303,
+    "inkRatio": 0.2127,
+    "saturatedRatio": 0.0592,
+    "darkRatio": 0,
+    "whiteRatio": 0.768,
+    "edgeRatio": 0.0167,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 498,
+     "areaRatio": 1.054
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "stageReadout": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/liquid-crystal/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 630.3
+   },
+   "pixels": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0.037,
+    "meanLum": 212.3,
+    "stdLum": 81.7,
+    "uniqueColors": 290,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.749,
+    "nonBgRatio": 0.25,
+    "inkRatio": 0.2365,
+    "saturatedRatio": 0.0655,
+    "darkRatio": 0,
+    "whiteRatio": 0.749,
+    "edgeRatio": 0.0144,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1.038
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "stageReadout": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/liquid-crystal/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 810.3
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 810,
+    "maskedRatio": 0.018,
+    "meanLum": 221,
+    "stdLum": 74.9,
+    "uniqueColors": 289,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.806,
+    "nonBgRatio": 0.194,
+    "inkRatio": 0.1868,
+    "saturatedRatio": 0.0514,
+    "darkRatio": 0,
+    "whiteRatio": 0.805,
+    "edgeRatio": 0.0093,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 810,
+     "areaRatio": 1.018
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "stageReadout": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/liquid-crystal/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 420
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 33.8,
+    "stdLum": 26.7,
+    "uniqueColors": 210,
+    "bg": {
+     "r": 17,
+     "g": 34,
+     "b": 51
+    },
+    "bgShare": 0.357,
+    "nonBgRatio": 0.1261,
+    "inkRatio": 0.0564,
+    "saturatedRatio": 0.067,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0865,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.75
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/liquid-crystal/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 420
+   },
+   "pixels": {
+    "w": 370,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 32.7,
+    "stdLum": 27.6,
+    "uniqueColors": 212,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.466,
+    "nonBgRatio": 0.473,
+    "inkRatio": 0.0942,
+    "saturatedRatio": 0.0576,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0889,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/liquid-crystal/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 420
+   },
+   "pixels": {
+    "w": 748,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 32.2,
+    "stdLum": 25.9,
+    "uniqueColors": 561,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.456,
+    "nonBgRatio": 0.5014,
+    "inkRatio": 0.0803,
+    "saturatedRatio": 0.0453,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0899,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/liquid-crystal/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 420
+   },
+   "pixels": {
+    "w": 754,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 32.3,
+    "stdLum": 25.9,
+    "uniqueColors": 566,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.438,
+    "nonBgRatio": 0.503,
+    "inkRatio": 0.0811,
+    "saturatedRatio": 0.0467,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0861,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/liquid-crystal/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 420
+   },
+   "pixels": {
+    "w": 828,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 31.8,
+    "stdLum": 25.1,
+    "uniqueColors": 595,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.455,
+    "nonBgRatio": 0.4875,
+    "inkRatio": 0.0766,
+    "saturatedRatio": 0.044,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0822,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/liquid-crystal/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 510
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 510,
+    "maskedRatio": 0,
+    "meanLum": 29.8,
+    "stdLum": 19.4,
+    "uniqueColors": 587,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.473,
+    "nonBgRatio": 0.4888,
+    "inkRatio": 0.0531,
+    "saturatedRatio": 0.0314,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.052,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 510,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0065,
+    "strongRatio": 0.0016
+   },
+   "timeAdvanced": 6
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0018,
+    "strongRatio": 0.0002
+   },
+   "advanced": 0
+  },
+  "timeline": {
+   "target": 3.6,
+   "read": {
+    "current": "3.60s",
+    "total": "6.00s",
+    "sliderValue": 3.6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0054,
+    "strongRatio": 0.0013
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.42s",
+    "total": "6.00s",
+    "sliderValue": 1.417,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0076,
+    "strongRatio": 0.002
+   }
+  },
+  "params": [
+   {
+    "label": "液晶模式 (0=向列型 1=胆甾型)",
+    "unit": "",
+    "min": "0",
+    "max": "1",
+    "step": "1",
+    "value": "0",
+    "desc": "向列型 (普通 LCD)；胆甾型 (彩色反射式)",
+    "disabled": false
+   },
+   {
+    "label": "起始温度",
+    "unit": "°C",
+    "min": "-5",
+    "max": "30",
+    "step": "1",
+    "value": "20",
+    "desc": "扫描起始温度",
+    "disabled": false
+   },
+   {
+    "label": "终止温度",
+    "unit": "°C",
+    "min": "10",
+    "max": "80",
+    "step": "1",
+    "value": "40",
+    "desc": "扫描终止温度 (超过清亮点 Tc≈35°C 变为各向同性)",
+    "disabled": false
+   },
+   {
+    "label": "驱动电压",
+    "unit": "V",
+    "min": "0",
+    "max": "10",
+    "step": "0.5",
+    "value": "3",
+    "desc": "施加在液晶盒上的驱动电压",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "10",
+    "step": "0.5",
+    "value": "3",
+    "desc": "T-V 透射率曲线展示时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "液晶模式 (0=向列型 1=胆甾型)",
+   "from": "0",
+   "to": "0",
+   "diff": {
+    "changedRatio": 0.004,
+    "strongRatio": 0.0008
+   },
+   "totalBefore": "6.00s",
+   "totalAfter": "6.00s"
+  },
+  "paramExtremes": {
+   "min": 0,
+   "max": 1,
+   "minStats": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0,
+    "meanLum": 208.3,
+    "stdLum": 83.3,
+    "uniqueColors": 460,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.722,
+    "nonBgRatio": 0.2771,
+    "inkRatio": 0.2627,
+    "saturatedRatio": 0.0668,
+    "darkRatio": 0,
+    "whiteRatio": 0.722,
+    "edgeRatio": 0.0225,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0,
+    "meanLum": 208.3,
+    "stdLum": 83.3,
+    "uniqueColors": 464,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.722,
+    "nonBgRatio": 0.2771,
+    "inkRatio": 0.2627,
+    "saturatedRatio": 0.0668,
+    "darkRatio": 0,
+    "whiteRatio": 0.722,
+    "edgeRatio": 0.0225,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/liquid-crystal/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0.037,
+    "meanLum": 213.5,
+    "stdLum": 80.8,
+    "uniqueColors": 284,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.754,
+    "nonBgRatio": 0.2449,
+    "inkRatio": 0.228,
+    "saturatedRatio": 0.0655,
+    "darkRatio": 0,
+    "whiteRatio": 0.754,
+    "edgeRatio": 0.014,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1.038
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "stageReadout": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/liquid-crystal/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 365,
+    "maskedRatio": 0.142,
+    "meanLum": 194.4,
+    "stdLum": 90.9,
+    "uniqueColors": 254,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.603,
+    "nonBgRatio": 0.3898,
+    "inkRatio": 0.3367,
+    "saturatedRatio": 0.1,
+    "darkRatio": 0,
+    "whiteRatio": 0.599,
+    "edgeRatio": 0.0337,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 365,
+     "areaRatio": 1.166
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "stageReadout": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/liquid-crystal/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 240.4,
+    "stdLum": 25.2,
+    "uniqueColors": 443,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.501,
+    "nonBgRatio": 0.4851,
+    "inkRatio": 0.0605,
+    "saturatedRatio": 0.015,
+    "darkRatio": 0,
+    "whiteRatio": 0.492,
+    "edgeRatio": 0.0709,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/liquid-crystal/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 420,
+    "maskedRatio": 0,
+    "meanLum": 239.6,
+    "stdLum": 28.3,
+    "uniqueColors": 177,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.536,
+    "nonBgRatio": 0.4473,
+    "inkRatio": 0.0738,
+    "saturatedRatio": 0.0154,
+    "darkRatio": 0,
+    "whiteRatio": 0.526,
+    "edgeRatio": 0.0785,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 420,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "液晶 (光学各向异性)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [
+  {
+   "sceneId": "liquid-crystal",
+   "category": "单步无效",
+   "severity": "major",
+   "mode": "3d",
+   "viewport": "1440x900",
+   "reproduction": "打开「液晶 (光学各向异性)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/liquid-crystal/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0018,
+     "strongRatio": 0.0002
+    },
+    "advanced": 0
+   }
+  }
+ ],
+ "initial": {
+  "heading": "液晶 (光学各向异性)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+  "stageReadout": "T=20°C~40°C  U=3.0V | 向列型液晶相 (T < Tc) | 电场取向垂直排列 (透光关断 暗态)\n偏置电压 U = 3.0 V",
+  "timeCurrent": "0.00s",
+  "timeTotal": "6.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 3,
+  "pathCount": 3,
+  "polylineCount": 3,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "透射率 / 温度 (℃)",
+   "透射率 / 驱动电压 (V)",
+   "主波长 (nm) / 温度 (℃)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 374,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线透射率 / 温度 (℃)0 – 0.6352 -10 ℃90 ℃透射率 / 驱动电压 (V)0.028 – 0.7294 0 V25 V主波长 (nm) / 温度 (℃)580 – 583.52 nm-10 ℃90 ℃实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型liquid-crystal计算耗时0.20 ms极值统计temperatureDegC30.000voltageV3.000clearingPointDegC35.000thresholdVoltageV2.000transmittancePct29.010dominantWavelengthNm582.200modeCode0✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/liquid-crystal/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 338
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 92.3,
+   "stdLum": 94.8,
+   "uniqueColors": 937,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.195,
+   "nonBgRatio": 0.8041,
+   "inkRatio": 0.7789,
+   "saturatedRatio": 0.1038,
+   "darkRatio": 0.04,
+   "whiteRatio": 0.194,
+   "edgeRatio": 0.1076,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 446,
+  "text": "按需讲解公式推导关闭公式说明向列型液晶在 T=30℃, V=3V 下透射率 29.0%, 主波长 582nm推导过程1折射率温度依赖性Δn(T)/Δn(0) = (1 − T/Tc)^0.22(1 − 30/35)^0.22 = 0.6522电压引起的 Freedericksz 双折射衰减Δn(V) = Δn(0) · (1 − (Vth/V)²) (V > Vth)3V > 2V → 取向比 = 0.5563透射率与颜色偏移T = sin²(π·Δn·d/λ) ; λ ≈ 580nm + k·Δn·P0/PT = 29.0%, λ = 582 nm核心公式Norsten-TarasovΔn(T) = Δn(0) · (1 − T/Tc)^0.22deltaN0 = 0.2 T = 30 ℃Tc = 35 ℃ratio = 0.6517 FreederickszΔn(V) = Δn(0) · [1 − (Vth/V)²]V = 3 VVth = 2 Vratio = 0.5556",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "liquid-crystal",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": "窄屏可左右滑动查看完整板书"
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.1,
+   "stdLum": 44.1,
+   "uniqueColors": 1276,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.28,
+   "nonBgRatio": 0.2704,
+   "inkRatio": 0.0929,
+   "saturatedRatio": 0.0506,
+   "darkRatio": 0.02,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.0836,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

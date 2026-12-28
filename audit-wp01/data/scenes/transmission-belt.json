@@ -1,0 +1,1506 @@
+{
+ "sceneId": "transmission-belt",
+ "name": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+ "model": "transmission-belt",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:54:10.969Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/transmission-belt/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 350.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 289,
+    "maskedRatio": 0.085,
+    "meanLum": 193,
+    "stdLum": 82.2,
+    "uniqueColors": 577,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.574,
+    "nonBgRatio": 0.4233,
+    "inkRatio": 0.3771,
+    "saturatedRatio": 0.1011,
+    "darkRatio": 0.001,
+    "whiteRatio": 0.574,
+    "edgeRatio": 0.0714,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 289,
+     "areaRatio": 1.093
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 415.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 415.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.85
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/transmission-belt/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 222.8,
+    "stdLum": 69.1,
+    "uniqueColors": 486,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.769,
+    "nonBgRatio": 0.2295,
+    "inkRatio": 0.184,
+    "saturatedRatio": 0.0622,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.767,
+    "edgeRatio": 0.0426,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/transmission-belt/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0.033,
+    "meanLum": 230.7,
+    "stdLum": 62.4,
+    "uniqueColors": 564,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.85,
+    "nonBgRatio": 0.1488,
+    "inkRatio": 0.1353,
+    "saturatedRatio": 0.0493,
+    "darkRatio": 0,
+    "whiteRatio": 0.85,
+    "edgeRatio": 0.0197,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1.034
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/transmission-belt/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0.045,
+    "meanLum": 236.3,
+    "stdLum": 54.9,
+    "uniqueColors": 513,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.877,
+    "nonBgRatio": 0.1214,
+    "inkRatio": 0.1049,
+    "saturatedRatio": 0.0364,
+    "darkRatio": 0,
+    "whiteRatio": 0.877,
+    "edgeRatio": 0.0208,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1.048
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/transmission-belt/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 235,
+    "stdLum": 57,
+    "uniqueColors": 525,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.874,
+    "nonBgRatio": 0.1246,
+    "inkRatio": 0.1114,
+    "saturatedRatio": 0.0401,
+    "darkRatio": 0,
+    "whiteRatio": 0.874,
+    "edgeRatio": 0.0184,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/transmission-belt/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0.017,
+    "meanLum": 239.4,
+    "stdLum": 51,
+    "uniqueColors": 590,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.907,
+    "nonBgRatio": 0.0923,
+    "inkRatio": 0.0851,
+    "saturatedRatio": 0.0311,
+    "darkRatio": 0,
+    "whiteRatio": 0.907,
+    "edgeRatio": 0.0121,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1.017
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/transmission-belt/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 350.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 289,
+    "maskedRatio": 0,
+    "meanLum": 25.3,
+    "stdLum": 25.4,
+    "uniqueColors": 155,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.889,
+    "nonBgRatio": 0.0806,
+    "inkRatio": 0.046,
+    "saturatedRatio": 0.0129,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.056,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 289,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.44
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/transmission-belt/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0,
+    "meanLum": 31.8,
+    "stdLum": 32.8,
+    "uniqueColors": 444,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.691,
+    "nonBgRatio": 0.2428,
+    "inkRatio": 0.1144,
+    "saturatedRatio": 0.0965,
+    "darkRatio": 0.006,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0536,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 421,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/transmission-belt/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 27.1,
+    "stdLum": 19.5,
+    "uniqueColors": 457,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.557,
+    "nonBgRatio": 0.4006,
+    "inkRatio": 0.0393,
+    "saturatedRatio": 0.0299,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0213,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/transmission-belt/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 26.5,
+    "stdLum": 19.8,
+    "uniqueColors": 475,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.821,
+    "nonBgRatio": 0.1587,
+    "inkRatio": 0.0426,
+    "saturatedRatio": 0.0341,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0202,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/transmission-belt/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 27.3,
+    "stdLum": 19.8,
+    "uniqueColors": 467,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.5,
+    "nonBgRatio": 0.4484,
+    "inkRatio": 0.0407,
+    "saturatedRatio": 0.0304,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0221,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/transmission-belt/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 25.6,
+    "stdLum": 15,
+    "uniqueColors": 464,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.611,
+    "nonBgRatio": 0.3463,
+    "inkRatio": 0.0241,
+    "saturatedRatio": 0.0178,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.013,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "2.00s",
+   "sliderValue": 0,
+   "sliderMax": 2,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "2.00s",
+    "sliderValue": 0,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "during": {
+    "current": "2.00s",
+    "total": "2.00s",
+    "sliderValue": 2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "paused": {
+    "current": "2.00s",
+    "total": "2.00s",
+    "sliderValue": 2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "2.00s",
+    "total": "2.00s",
+    "sliderValue": 2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0108,
+    "strongRatio": 0.0042
+   },
+   "timeAdvanced": 2
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "2.00s",
+   "sliderValue": 0,
+   "sliderMax": 2,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "2.00s",
+    "sliderValue": 0,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.02s",
+    "total": "2.00s",
+    "sliderValue": 0.02,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0072,
+    "strongRatio": 0.0023
+   },
+   "advanced": 0.02
+  },
+  "timeline": {
+   "target": 1.2,
+   "read": {
+    "current": "1.20s",
+    "total": "2.00s",
+    "sliderValue": 1.2,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.01,
+    "strongRatio": 0.0037
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "2.00s",
+    "sliderValue": 0,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.40s",
+    "total": "2.00s",
+    "sliderValue": 1.4,
+    "sliderMax": 2,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0083,
+    "strongRatio": 0.0027
+   }
+  },
+  "params": [
+   {
+    "label": "传动方式",
+    "unit": "",
+    "min": "0",
+    "max": "3",
+    "step": "1",
+    "value": "0",
+    "desc": "0=皮带 1=齿轮 2=摩擦轮 3=同轴",
+    "disabled": false
+   },
+   {
+    "label": "主动轮半径 r₁",
+    "unit": "m",
+    "min": "0.01",
+    "max": "0.5",
+    "step": "0.01",
+    "value": "0.1",
+    "desc": "主动轮半径",
+    "disabled": false
+   },
+   {
+    "label": "从动轮半径 r₂",
+    "unit": "m",
+    "min": "0.01",
+    "max": "0.5",
+    "step": "0.01",
+    "value": "0.2",
+    "desc": "从动轮半径",
+    "disabled": false
+   },
+   {
+    "label": "主动轮角速度 ω₁",
+    "unit": "rad/s",
+    "min": "1",
+    "max": "100",
+    "step": "1",
+    "value": "10",
+    "desc": "主动轮角速度",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "5",
+    "step": "0.5",
+    "value": "2",
+    "desc": "仿真的总时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "传动方式",
+   "from": "0",
+   "to": "1",
+   "diff": {
+    "changedRatio": 0.0503,
+    "strongRatio": 0.0428
+   },
+   "totalBefore": "2.00s",
+   "totalAfter": "2.00s"
+  },
+  "paramExtremes": {
+   "min": 0,
+   "max": 3,
+   "minStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 230.6,
+    "stdLum": 61.4,
+    "uniqueColors": 635,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.846,
+    "nonBgRatio": 0.1534,
+    "inkRatio": 0.1395,
+    "saturatedRatio": 0.0421,
+    "darkRatio": 0,
+    "whiteRatio": 0.845,
+    "edgeRatio": 0.0256,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 234.4,
+    "stdLum": 57.7,
+    "uniqueColors": 540,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.873,
+    "nonBgRatio": 0.1259,
+    "inkRatio": 0.1132,
+    "saturatedRatio": 0.0244,
+    "darkRatio": 0,
+    "whiteRatio": 0.873,
+    "edgeRatio": 0.0221,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/transmission-belt/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0.033,
+    "meanLum": 236.1,
+    "stdLum": 55.3,
+    "uniqueColors": 521,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.879,
+    "nonBgRatio": 0.12,
+    "inkRatio": 0.1035,
+    "saturatedRatio": 0.0401,
+    "darkRatio": 0,
+    "whiteRatio": 0.879,
+    "edgeRatio": 0.0181,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1.035
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-0.1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/transmission-belt/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0.123,
+    "meanLum": 226.2,
+    "stdLum": 65.5,
+    "uniqueColors": 484,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.781,
+    "nonBgRatio": 0.2162,
+    "inkRatio": 0.1619,
+    "saturatedRatio": 0.0622,
+    "darkRatio": 0,
+    "whiteRatio": 0.779,
+    "edgeRatio": 0.0389,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1.14
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-0.1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/transmission-belt/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 240.2,
+    "stdLum": 21.1,
+    "uniqueColors": 439,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.837,
+    "nonBgRatio": 0.057,
+    "inkRatio": 0.0268,
+    "saturatedRatio": 0.0208,
+    "darkRatio": 0,
+    "whiteRatio": 0.112,
+    "edgeRatio": 0.0136,
+    "bbox": {
+     "x": 0,
+     "y": 13,
+     "width": 247,
+     "height": 350,
+     "areaRatio": 0.151
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-0.1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/transmission-belt/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0,
+    "meanLum": 235.2,
+    "stdLum": 41.9,
+    "uniqueColors": 458,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.748,
+    "nonBgRatio": 0.2442,
+    "inkRatio": 0.112,
+    "saturatedRatio": 0.0793,
+    "darkRatio": 0,
+    "whiteRatio": 0.658,
+    "edgeRatio": 0.059,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [
+     {
+      "text": "-0.1",
+      "cls": "",
+      "x": 0,
+      "y": -20000
+     }
+    ],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "2.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "",
+  "stageReadout": "",
+  "timeCurrent": "0.00s",
+  "timeTotal": "2.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 0,
+  "polylineEmpty": 0,
+  "rechartsLines": 1,
+  "chartHeadings": [],
+  "figcaptions": [],
+  "empties": [],
+  "sideEmpties": [],
+  "textLength": 434,
+  "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-ty00.511.52t (s)-0.1-0.0500.050.1y (m)当前实时状态时间 t0 s位置 x0.100 m位置 y0 m速度 vx0 m/s速度 vy1.000 m/s速率 |v|1.000 m/s加速度 |a|10.000 m/s²动能 Ek0.500 J势能 Ep0 J机械能 E0.500 J诊断报告求解方法解析解模型transmission-belt计算耗时0.30 ms守恒量检查边缘线速度等大 (皮带/摩擦轮/齿轮)✓ 守恒极值统计omega110.000omega25.000omega1Signed10.000omega2Signed5.000direction1.000vSurface1.000gearRatio0.500radiusRatio0.500period10.628period21.257rotations13.183rotations21.592✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/transmission-belt/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 280.5,
+   "w": 370,
+   "h": 280
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 91.7,
+   "stdLum": 94.8,
+   "uniqueColors": 1094,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.205,
+   "nonBgRatio": 0.794,
+   "inkRatio": 0.7709,
+   "saturatedRatio": 0.0938,
+   "darkRatio": 0.045,
+   "whiteRatio": 0.204,
+   "edgeRatio": 0.1046,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 441,
+  "text": "按需讲解公式推导关闭公式说明皮带传动: ω₁=10.00rad/s, ω₂=5.00rad/s (同向), r₁/r₂=0.50, v=1.00m/s推导过程1皮带传动: 开口皮带传动，两轮边缘线速度等大，转向相同ω₁·r₁ = ω₂·r₂ (同向)2角速度比|ω₂/ω₁| = r₁/r₂|ω₂/ω₁| = 0.500, r₁/r₂ = 0.500 (同向)3边缘线速度等大v = ω·r|v₁| = |10.00|·0.1 = 1.00 m/s, |v₂| = |5.00|·0.2 = 1.00 m/s4周期T = 2π/|ω|T₁ = 0.628s, T₂ = 1.257s核心公式边缘线速度v = ω·rv = 1 m/sω₁ = 10 rad/sr₁ = 0.1 m传动比|ω₂/ω₁| = r₁/r₂ω₂/ω₁ = 0.5 r₁/r₂ = 0.5 周期T = 2π/ωT₁ = 0.6283185307179586 sT₂ = 1.2566370614359172 s",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "transmission-belt",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 37.6,
+   "stdLum": 43.3,
+   "uniqueColors": 1238,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.311,
+   "nonBgRatio": 0.2937,
+   "inkRatio": 0.0921,
+   "saturatedRatio": 0.0587,
+   "darkRatio": 0.019,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0679,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

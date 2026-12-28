@@ -1,0 +1,1520 @@
+{
+ "sceneId": "joule-electrical",
+ "name": "探究做功与内能关系 (电功)",
+ "model": "joule-electrical",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:27:30.440Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/joule-electrical/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 190.4,
+    "stdLum": 87.8,
+    "uniqueColors": 428,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.571,
+    "nonBgRatio": 0.4253,
+    "inkRatio": 0.3708,
+    "saturatedRatio": 0.0579,
+    "darkRatio": 0.015,
+    "whiteRatio": 0.567,
+    "edgeRatio": 0.0601,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "stageReadout": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/joule-electrical/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 359.8
+   },
+   "pixels": {
+    "w": 370,
+    "h": 360,
+    "maskedRatio": 0.144,
+    "meanLum": 218.9,
+    "stdLum": 76,
+    "uniqueColors": 284,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.74,
+    "nonBgRatio": 0.2585,
+    "inkRatio": 0.1907,
+    "saturatedRatio": 0.0238,
+    "darkRatio": 0.015,
+    "whiteRatio": 0.737,
+    "edgeRatio": 0.0357,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 360,
+     "areaRatio": 1.168
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 295.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 345.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "stageReadout": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/joule-electrical/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 734.2
+   },
+   "pixels": {
+    "w": 748,
+    "h": 734,
+    "maskedRatio": 0.035,
+    "meanLum": 226,
+    "stdLum": 71.1,
+    "uniqueColors": 377,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.825,
+    "nonBgRatio": 0.1743,
+    "inkRatio": 0.1454,
+    "saturatedRatio": 0.0241,
+    "darkRatio": 0.011,
+    "whiteRatio": 0.824,
+    "edgeRatio": 0.0143,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 734,
+     "areaRatio": 1.036
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "stageReadout": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/joule-electrical/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 517.2
+   },
+   "pixels": {
+    "w": 754,
+    "h": 517,
+    "maskedRatio": 0.049,
+    "meanLum": 233.4,
+    "stdLum": 61.9,
+    "uniqueColors": 329,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.861,
+    "nonBgRatio": 0.1376,
+    "inkRatio": 0.1104,
+    "saturatedRatio": 0.0166,
+    "darkRatio": 0.008,
+    "whiteRatio": 0.86,
+    "edgeRatio": 0.016,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 517,
+     "areaRatio": 1.052
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "stageReadout": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/joule-electrical/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 649.2
+   },
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 231.4,
+    "stdLum": 64.8,
+    "uniqueColors": 358,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.855,
+    "nonBgRatio": 0.144,
+    "inkRatio": 0.119,
+    "saturatedRatio": 0.0193,
+    "darkRatio": 0.009,
+    "whiteRatio": 0.854,
+    "edgeRatio": 0.0137,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "stageReadout": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/joule-electrical/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 829.2
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 829,
+    "maskedRatio": 0.018,
+    "meanLum": 236.4,
+    "stdLum": 58.4,
+    "uniqueColors": 380,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.891,
+    "nonBgRatio": 0.1091,
+    "inkRatio": 0.0921,
+    "saturatedRatio": 0.0153,
+    "darkRatio": 0.007,
+    "whiteRatio": 0.89,
+    "edgeRatio": 0.009,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 829,
+     "areaRatio": 1.018
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "stageReadout": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/joule-electrical/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 25.7,
+    "stdLum": 19.3,
+    "uniqueColors": 59,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.907,
+    "nonBgRatio": 0.0577,
+    "inkRatio": 0.0365,
+    "saturatedRatio": 0.0004,
+    "darkRatio": 0.002,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0366,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/joule-electrical/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 280.5,
+    "w": 370,
+    "h": 421.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0,
+    "meanLum": 29.1,
+    "stdLum": 21.9,
+    "uniqueColors": 178,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.824,
+    "nonBgRatio": 0.1488,
+    "inkRatio": 0.1187,
+    "saturatedRatio": 0.1015,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0339,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 421,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/joule-electrical/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 25,
+    "stdLum": 14.8,
+    "uniqueColors": 216,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.939,
+    "nonBgRatio": 0.0487,
+    "inkRatio": 0.0389,
+    "saturatedRatio": 0.0281,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0179,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/joule-electrical/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 25.2,
+    "stdLum": 13.8,
+    "uniqueColors": 201,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.931,
+    "nonBgRatio": 0.0594,
+    "inkRatio": 0.0481,
+    "saturatedRatio": 0.0372,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.016,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/joule-electrical/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 25.1,
+    "stdLum": 15,
+    "uniqueColors": 208,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.938,
+    "nonBgRatio": 0.0541,
+    "inkRatio": 0.0392,
+    "saturatedRatio": 0.0282,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0171,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/joule-electrical/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24,
+    "stdLum": 10.9,
+    "uniqueColors": 224,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.963,
+    "nonBgRatio": 0.0302,
+    "inkRatio": 0.0214,
+    "saturatedRatio": 0.0151,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0109,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "paused": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "6.00s",
+    "total": "6.00s",
+    "sliderValue": 6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0074,
+    "strongRatio": 0.0022
+   },
+   "timeAdvanced": 6
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "6.00s",
+   "sliderValue": 0,
+   "sliderMax": 6,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0018,
+    "strongRatio": 0.0002
+   },
+   "advanced": 0
+  },
+  "timeline": {
+   "target": 3.6,
+   "read": {
+    "current": "3.60s",
+    "total": "6.00s",
+    "sliderValue": 3.6,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0052,
+    "strongRatio": 0.0013
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "6.00s",
+    "sliderValue": 0,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.38s",
+    "total": "6.00s",
+    "sliderValue": 1.383,
+    "sliderMax": 6,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0064,
+    "strongRatio": 0.0016
+   }
+  },
+  "params": [
+   {
+    "label": "电源电压 U",
+    "unit": "V",
+    "min": "0.1",
+    "max": "30",
+    "step": "0.1",
+    "value": "12",
+    "desc": "电加热器两端电压 (V)",
+    "disabled": false
+   },
+   {
+    "label": "电阻 R",
+    "unit": "Ω",
+    "min": "1",
+    "max": "100",
+    "step": "0.5",
+    "value": "10",
+    "desc": "加热器电阻 (Ω)",
+    "disabled": false
+   },
+   {
+    "label": "通电时间 t",
+    "unit": "s",
+    "min": "1",
+    "max": "1200",
+    "step": "1",
+    "value": "300",
+    "desc": "通电时长 (s)",
+    "disabled": false
+   },
+   {
+    "label": "水当量 M",
+    "unit": "kg",
+    "min": "0.05",
+    "max": "3",
+    "step": "0.05",
+    "value": "0.5",
+    "desc": "量热器内水质量 (kg)",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "1",
+    "max": "30",
+    "step": "0.5",
+    "value": "5",
+    "desc": "电功-热量曲线展示时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "电源电压 U",
+   "from": "12",
+   "to": "9.1",
+   "diff": {
+    "changedRatio": 0.0072,
+    "strongRatio": 0.0028
+   },
+   "totalBefore": "6.00s",
+   "totalAfter": "6.00s"
+  },
+  "paramExtremes": {
+   "min": 0.1,
+   "max": 30,
+   "minStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 226.8,
+    "stdLum": 68.5,
+    "uniqueColors": 541,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.825,
+    "nonBgRatio": 0.1742,
+    "inkRatio": 0.1486,
+    "saturatedRatio": 0.0222,
+    "darkRatio": 0.009,
+    "whiteRatio": 0.824,
+    "edgeRatio": 0.0217,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 226.8,
+    "stdLum": 68.5,
+    "uniqueColors": 547,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.825,
+    "nonBgRatio": 0.1742,
+    "inkRatio": 0.1486,
+    "saturatedRatio": 0.0222,
+    "darkRatio": 0.009,
+    "whiteRatio": 0.824,
+    "edgeRatio": 0.0217,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/joule-electrical/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 232.6,
+    "stdLum": 63.3,
+    "uniqueColors": 355,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.86,
+    "nonBgRatio": 0.1392,
+    "inkRatio": 0.1113,
+    "saturatedRatio": 0.0193,
+    "darkRatio": 0.009,
+    "whiteRatio": 0.859,
+    "edgeRatio": 0.0134,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "stageReadout": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/joule-electrical/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 360,
+    "maskedRatio": 0.144,
+    "meanLum": 223.5,
+    "stdLum": 72.5,
+    "uniqueColors": 283,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.782,
+    "nonBgRatio": 0.2142,
+    "inkRatio": 0.1573,
+    "saturatedRatio": 0.0238,
+    "darkRatio": 0.012,
+    "whiteRatio": 0.778,
+    "edgeRatio": 0.0313,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 360,
+     "areaRatio": 1.168
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "stageReadout": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/joule-electrical/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 241.9,
+    "stdLum": 11.8,
+    "uniqueColors": 182,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.832,
+    "nonBgRatio": 0.0401,
+    "inkRatio": 0.031,
+    "saturatedRatio": 0.0238,
+    "darkRatio": 0,
+    "whiteRatio": 0.128,
+    "edgeRatio": 0.0123,
+    "bbox": {
+     "x": 0,
+     "y": 18,
+     "width": 247,
+     "height": 343,
+     "areaRatio": 0.148
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/joule-electrical/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 422,
+    "maskedRatio": 0,
+    "meanLum": 242.1,
+    "stdLum": 24.3,
+    "uniqueColors": 168,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.763,
+    "nonBgRatio": 0.2356,
+    "inkRatio": 0.1232,
+    "saturatedRatio": 0.0874,
+    "darkRatio": 0,
+    "whiteRatio": 0.767,
+    "edgeRatio": 0.0501,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "探究做功与内能关系 (电功)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "6.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [
+  {
+   "sceneId": "joule-electrical",
+   "category": "单步无效",
+   "severity": "major",
+   "mode": "3d",
+   "viewport": "1440x900",
+   "reproduction": "打开「探究做功与内能关系 (电功)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/joule-electrical/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0018,
+     "strongRatio": 0.0002
+    },
+    "advanced": 0
+   }
+  }
+ ],
+ "initial": {
+  "heading": "探究做功与内能关系 (电功)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+  "stageReadout": "U=12.0V  R=10.0Ω (I=1.20A, P=14.4W) | 通电 t=300s | 电热 Q=4320J  ΔT=2.07°C",
+  "timeCurrent": "0.00s",
+  "timeTotal": "6.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 3,
+  "pathCount": 3,
+  "polylineCount": 3,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "累积电功 (J) / 时间 (s)",
+   "水吸热 Q (J) / 时间 (s)",
+   "吸热 Q (J) / 电功 W (J)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 325,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线累积电功 (J) / 时间 (s)0 – 4320 J0 s300 s水吸热 Q (J) / 时间 (s)0 – 4320 J0 s300 s吸热 Q (J) / 电功 W (J)0 – 4320 J0 J4320 J实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型joule-electrical计算耗时0.10 ms极值统计powerW14.400workTotalJ4320.000deltaT_K2.065J_SI1.000J_caldeg4.184specificHeatJ4184.000✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/joule-electrical/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 280.5,
+   "w": 370,
+   "h": 338
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 100.4,
+   "stdLum": 100.4,
+   "uniqueColors": 988,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.243,
+   "nonBgRatio": 0.7554,
+   "inkRatio": 0.7256,
+   "saturatedRatio": 0.0796,
+   "darkRatio": 0.046,
+   "whiteRatio": 0.242,
+   "edgeRatio": 0.1045,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 356,
+  "text": "按需讲解公式推导关闭公式说明电学法测热功当量: V=12V, R=10Ω, t=300s → J=4.184 J/cal推导过程1电热功率P = V² / RP = 12² / 10 = 14.400 W2通电 t 时间累积功W = P · t = V²·t / RW = 14.400 × 300 = 4320.0 J3水吸热Q = M·c·dTdT = W/(M·c) = 2.0650 K4热功当量J = W / QJ = 1.00 (SI, 4.184 J/cal)核心公式电功率P = V² / RV = 12 VR = 10 ΩP = 14.4 W电功 / 吸热W = V²·t/R ; Q = M·c·dTt = 300 sW = 4320 JdT = 2.065 KJ = 4.184 J/cal",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "joule-electrical",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.8,
+   "stdLum": 42.9,
+   "uniqueColors": 1080,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.41,
+   "nonBgRatio": 0.503,
+   "inkRatio": 0.0993,
+   "saturatedRatio": 0.0507,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.068,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

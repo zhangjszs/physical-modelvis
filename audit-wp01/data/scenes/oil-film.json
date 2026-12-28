@@ -1,0 +1,1476 @@
+{
+ "sceneId": "oil-film",
+ "name": "油膜法测分子直径",
+ "model": "oil-film",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T13:24:41.975Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/oil-film/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 199.5,
+    "stdLum": 78.6,
+    "uniqueColors": 383,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.625,
+    "nonBgRatio": 0.371,
+    "inkRatio": 0.3363,
+    "saturatedRatio": 0.1664,
+    "darkRatio": 0,
+    "whiteRatio": 0.622,
+    "edgeRatio": 0.0531,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "stageReadout": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/oil-film/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 360.8
+   },
+   "pixels": {
+    "w": 370,
+    "h": 361,
+    "maskedRatio": 0.144,
+    "meanLum": 219.3,
+    "stdLum": 70.1,
+    "uniqueColors": 268,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.744,
+    "nonBgRatio": 0.253,
+    "inkRatio": 0.2059,
+    "saturatedRatio": 0.1573,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.742,
+    "edgeRatio": 0.0328,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 361,
+     "areaRatio": 1.168
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "stageReadout": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/oil-film/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 688.2
+   },
+   "pixels": {
+    "w": 748,
+    "h": 688,
+    "maskedRatio": 0.037,
+    "meanLum": 225.1,
+    "stdLum": 66.5,
+    "uniqueColors": 351,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.821,
+    "nonBgRatio": 0.1784,
+    "inkRatio": 0.1658,
+    "saturatedRatio": 0.1479,
+    "darkRatio": 0,
+    "whiteRatio": 0.82,
+    "edgeRatio": 0.0125,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 688,
+     "areaRatio": 1.039
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "stageReadout": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/oil-film/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 471.2
+   },
+   "pixels": {
+    "w": 754,
+    "h": 471,
+    "maskedRatio": 0.054,
+    "meanLum": 232.4,
+    "stdLum": 58.5,
+    "uniqueColors": 314,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.856,
+    "nonBgRatio": 0.1434,
+    "inkRatio": 0.1258,
+    "saturatedRatio": 0.1057,
+    "darkRatio": 0,
+    "whiteRatio": 0.854,
+    "edgeRatio": 0.0146,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 471,
+     "areaRatio": 1.057
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "stageReadout": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/oil-film/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 649.2
+   },
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 228.4,
+    "stdLum": 63.2,
+    "uniqueColors": 360,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.84,
+    "nonBgRatio": 0.1591,
+    "inkRatio": 0.147,
+    "saturatedRatio": 0.1301,
+    "darkRatio": 0,
+    "whiteRatio": 0.839,
+    "edgeRatio": 0.0121,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "stageReadout": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/oil-film/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 829.2
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 829,
+    "maskedRatio": 0.018,
+    "meanLum": 234,
+    "stdLum": 57.1,
+    "uniqueColors": 385,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.879,
+    "nonBgRatio": 0.1209,
+    "inkRatio": 0.1147,
+    "saturatedRatio": 0.1034,
+    "darkRatio": 0,
+    "whiteRatio": 0.878,
+    "edgeRatio": 0.0077,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 829,
+     "areaRatio": 1.018
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "stageReadout": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/oil-film/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 27.7,
+    "stdLum": 26.8,
+    "uniqueColors": 197,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.89,
+    "nonBgRatio": 0.08,
+    "inkRatio": 0.0479,
+    "saturatedRatio": 0.0154,
+    "darkRatio": 0.003,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0544,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/oil-film/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 422.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 423,
+    "maskedRatio": 0,
+    "meanLum": 28.7,
+    "stdLum": 24.1,
+    "uniqueColors": 396,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.805,
+    "nonBgRatio": 0.1631,
+    "inkRatio": 0.1067,
+    "saturatedRatio": 0.1089,
+    "darkRatio": 0.004,
+    "whiteRatio": 0,
+    "edgeRatio": 0.053,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 422,
+     "areaRatio": 0.998
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/oil-film/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 731
+   },
+   "pixels": {
+    "w": 748,
+    "h": 731,
+    "maskedRatio": 0,
+    "meanLum": 25.4,
+    "stdLum": 14.3,
+    "uniqueColors": 391,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.9,
+    "nonBgRatio": 0.0886,
+    "inkRatio": 0.0661,
+    "saturatedRatio": 0.0672,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0203,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 731,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/oil-film/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 514
+   },
+   "pixels": {
+    "w": 754,
+    "h": 514,
+    "maskedRatio": 0,
+    "meanLum": 24.7,
+    "stdLum": 15.1,
+    "uniqueColors": 414,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.944,
+    "nonBgRatio": 0.0463,
+    "inkRatio": 0.0277,
+    "saturatedRatio": 0.0208,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0213,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 514,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/oil-film/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 25.2,
+    "stdLum": 14,
+    "uniqueColors": 375,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.904,
+    "nonBgRatio": 0.088,
+    "inkRatio": 0.0638,
+    "saturatedRatio": 0.064,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0195,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/oil-film/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 24,
+    "stdLum": 10.1,
+    "uniqueColors": 384,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.949,
+    "nonBgRatio": 0.0449,
+    "inkRatio": 0.0327,
+    "saturatedRatio": 0.0318,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.011,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "3.00s",
+   "sliderValue": 0,
+   "sliderMax": 3,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "3.00s",
+    "sliderValue": 0,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "during": {
+    "current": "3.00s",
+    "total": "3.00s",
+    "sliderValue": 3,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "paused": {
+    "current": "3.00s",
+    "total": "3.00s",
+    "sliderValue": 3,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "3.00s",
+    "total": "3.00s",
+    "sliderValue": 3,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0055,
+    "strongRatio": 0.0011
+   },
+   "timeAdvanced": 3
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "3.00s",
+   "sliderValue": 0,
+   "sliderMax": 3,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "3.00s",
+    "sliderValue": 0,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.03s",
+    "total": "3.00s",
+    "sliderValue": 0.03,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0022,
+    "strongRatio": 0.0003
+   },
+   "advanced": 0.03
+  },
+  "timeline": {
+   "target": 1.8,
+   "read": {
+    "current": "1.80s",
+    "total": "3.00s",
+    "sliderValue": 1.8,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0048,
+    "strongRatio": 0.001
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "3.00s",
+    "sliderValue": 0,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.38s",
+    "total": "3.00s",
+    "sliderValue": 1.383,
+    "sliderMax": 3,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0063,
+    "strongRatio": 0.0016
+   }
+  },
+  "params": [
+   {
+    "label": "油酸浓度比 (1:x)",
+    "unit": "",
+    "min": "100",
+    "max": "2000",
+    "step": "50",
+    "value": "500",
+    "desc": "1 mL 油酸配成 x mL 溶液 (典型 1:500)",
+    "disabled": false
+   },
+   {
+    "label": "每毫升滴数",
+    "unit": "滴/mL",
+    "min": "10",
+    "max": "200",
+    "step": "5",
+    "value": "50",
+    "desc": "滴管每毫升滴数 (标定)",
+    "disabled": false
+   },
+   {
+    "label": "油膜面积 S",
+    "unit": "cm²",
+    "min": "10",
+    "max": "1000",
+    "step": "10",
+    "value": "200",
+    "desc": "油膜轮廓面积",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "10",
+    "step": "0.5",
+    "value": "3",
+    "desc": "图形展示时长",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "油酸浓度比 (1:x)",
+   "from": "500",
+   "to": "650",
+   "diff": {
+    "changedRatio": 0.0051,
+    "strongRatio": 0.0012
+   },
+   "totalBefore": "3.00s",
+   "totalAfter": "3.00s"
+  },
+  "paramExtremes": {
+   "min": 100,
+   "max": 2000,
+   "minStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 224,
+    "stdLum": 66.8,
+    "uniqueColors": 500,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.811,
+    "nonBgRatio": 0.1886,
+    "inkRatio": 0.1756,
+    "saturatedRatio": 0.129,
+    "darkRatio": 0,
+    "whiteRatio": 0.81,
+    "edgeRatio": 0.0198,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0,
+    "meanLum": 224,
+    "stdLum": 66.8,
+    "uniqueColors": 500,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.811,
+    "nonBgRatio": 0.1886,
+    "inkRatio": 0.1756,
+    "saturatedRatio": 0.129,
+    "darkRatio": 0,
+    "whiteRatio": 0.81,
+    "edgeRatio": 0.0198,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/oil-film/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 649,
+    "maskedRatio": 0.036,
+    "meanLum": 229.6,
+    "stdLum": 61.8,
+    "uniqueColors": 337,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.845,
+    "nonBgRatio": 0.1542,
+    "inkRatio": 0.1394,
+    "saturatedRatio": 0.1301,
+    "darkRatio": 0,
+    "whiteRatio": 0.844,
+    "edgeRatio": 0.0114,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 649,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "stageReadout": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/oil-film/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 361,
+    "maskedRatio": 0.144,
+    "meanLum": 223.2,
+    "stdLum": 66.2,
+    "uniqueColors": 243,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.758,
+    "nonBgRatio": 0.2376,
+    "inkRatio": 0.178,
+    "saturatedRatio": 0.1573,
+    "darkRatio": 0,
+    "whiteRatio": 0.756,
+    "edgeRatio": 0.0275,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 361,
+     "areaRatio": 1.168
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "stageReadout": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/oil-film/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 242.5,
+    "stdLum": 11.5,
+    "uniqueColors": 330,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.833,
+    "nonBgRatio": 0.0257,
+    "inkRatio": 0.0099,
+    "saturatedRatio": 0.0102,
+    "darkRatio": 0,
+    "whiteRatio": 0.142,
+    "edgeRatio": 0.0117,
+    "bbox": {
+     "x": 10,
+     "y": 13,
+     "width": 210,
+     "height": 346,
+     "areaRatio": 0.127
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/oil-film/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 423,
+    "maskedRatio": 0,
+    "meanLum": 243.5,
+    "stdLum": 23,
+    "uniqueColors": 331,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.761,
+    "nonBgRatio": 0.2374,
+    "inkRatio": 0.1109,
+    "saturatedRatio": 0.0829,
+    "darkRatio": 0,
+    "whiteRatio": 0.762,
+    "edgeRatio": 0.0508,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 423,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "油膜法测分子直径",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "3.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "油膜法测分子直径",
+  "kicker": "课堂演示模式",
+  "readoutDock": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+  "stageReadout": "浓缩比 1:500  滴数=50/mL  S=200cm² | V纯=4.00×10⁻⁵mL | 分子直径 d=2.00nm (~10⁻¹⁰m)",
+  "timeCurrent": "0.00s",
+  "timeTotal": "3.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 4
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 2,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "频率 (次) / 直径 d (10⁻¹⁰ m)",
+   "直径 d (10⁻¹⁰ m) / 浓度 (1:x)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 376,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线频率 (次) / 直径 d (10⁻¹⁰ m)0.0111 – 1 次14 10⁻¹⁰ m26 10⁻¹⁰ m直径 d (10⁻¹⁰ m) / 浓度 (1:x)1 – 23.2558 10⁻¹⁰ m430 10000 实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型oil-film计算耗时0.10 ms极值统计oilConcentration500.000dropsPerMl50.000filmArea200.000drops1.000dropVolume0.020voL4.000e-5vo0S0.020d2.000e-9dNm2.000范围检查⚠测量值偏大, 可能油膜非单层警告⚠测量值偏大, 可能油膜非单层",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/oil-film/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 338
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 99.6,
+   "stdLum": 98.1,
+   "uniqueColors": 979,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.237,
+   "nonBgRatio": 0.761,
+   "inkRatio": 0.738,
+   "saturatedRatio": 0.1265,
+   "darkRatio": 0.043,
+   "whiteRatio": 0.236,
+   "edgeRatio": 0.1051,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 449,
+  "text": "按需讲解公式推导关闭公式说明油膜法: 浓度 1:500, 50滴/mL, S=200cm², d=20.00×10⁻¹⁰m推导过程1纯油酸体积V_oil = (1 drops / drops_per_ml) / concentrationV_oil = (1/50) / 500 = 4.000e-5 mL = 4.000e-11 m³2油膜面积S = 油膜轮廓面积S = 200 cm² = 2.000e-2 m²3分子直径d = V_oil / Sd = 4.000e-11 / 2.000e-2 = 2.000e-9 m = 20.00×10⁻¹⁰ m数量级 10⁻¹⁰ m (~1 Å), 对应分子尺度核心公式纯油酸体积V_oil = V_drop × drops / cV_drop = 0.02 mLdrops = 1 滴c = 500 1:x分子直径d = V_oil / SV_oil = 4.0000000000000004e-11 m³S = 0.02 m²d = 2e-9 m",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "oil-film",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 36.6,
+   "stdLum": 42.3,
+   "uniqueColors": 1148,
+   "bg": {
+    "r": 0,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.395,
+   "nonBgRatio": 0.5183,
+   "inkRatio": 0.1083,
+   "saturatedRatio": 0.0664,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.004,
+   "edgeRatio": 0.0673,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}

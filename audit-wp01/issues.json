@@ -1,0 +1,2878 @@
+{
+ "generatedAt": "2026-12-28T13:46:29.851Z",
+ "baselineCommit": "fa8d4877bb74bef47929b270c1d86cb1497c93f2",
+ "count": 80,
+ "issues": [
+  {
+   "id": "cavendish|参数与配置不一致",
+   "sceneId": "cavendish",
+   "sceneName": "卡文迪什扭秤测 G",
+   "modelId": "cavendish",
+   "domain": "必修二 (曲线运动/能量)",
+   "category": "参数与配置不一致",
+   "severity": "major",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「卡文迪什扭秤测 G」→ 右侧「⚙️ 参数调试」",
+   "expected": "参数名称/单位/默认值/范围与场景声明一致",
+   "actual": "{\"mismatched\":[{\"label\":\"悬丝扭转常数 k\",\"issue\":\"默认值不一致 DOM=1e-10 声明=0.0001\"}],\"extra\":[]}",
+   "screenshot": "shots/cavendish/param_panel.jpg",
+   "evidence": {
+    "mismatched": [
+     {
+      "label": "悬丝扭转常数 k",
+      "issue": "默认值不一致 DOM=1e-10 声明=0.0001"
+     }
+    ],
+    "extra": []
+   },
+   "source": "automated"
+  },
+  {
+   "id": "cavendish|参数滑块与数值不一致/无法调节",
+   "sceneId": "cavendish",
+   "sceneName": "卡文迪什扭秤测 G",
+   "modelId": "cavendish",
+   "domain": "必修二 (曲线运动/能量)",
+   "category": "参数滑块与数值不一致/无法调节",
+   "severity": "major",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「卡文迪什扭秤测 G」→ 右侧「参数调试」，观察「悬丝扭转常数 k」滑块位置与数值框，并尝试拖动",
+   "expected": "滑块位置与数值框一致（默认 0.0001），可平滑调节",
+   "actual": "滑块把手停在最左端（min=1e-10），数值框显示 0.0001；拖动滑块位置不变（读回仍为 1e-10）。原因：该参数 step=0，range 输入退化为整数步进并把 1e-4 夹到 min",
+   "screenshot": "shots/cavendish/param_panel.jpg",
+   "evidence": {
+    "crop": "evidence/cavendish-panel.png",
+    "dom": {
+     "min": "1e-10",
+     "max": "0.01",
+     "step": "0",
+     "sliderValue": "1e-10",
+     "numberValue": "0.0001"
+    },
+    "code": "visualization/src/scenes/scenes/mechanics/cavendish.ts:42-52"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "circular-motion|模型过小/画面空白过大",
+   "sceneId": "circular-motion",
+   "sceneName": "匀速圆周运动 (向心力)",
+   "modelId": "uniform-circular-motion",
+   "domain": "必修二 (曲线运动/能量)",
+   "category": "模型过小/画面空白过大",
+   "severity": "major",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「匀速圆周运动 (向心力)」，默认 3D 器材模式，默认参数 r=1.00 m",
+   "expected": "器材与关键标注（圆心、F_n、ω）在默认视口下清晰可读，主体占据合理画面比例",
+   "actual": "器材（支架+圆环+小球）仅占舞台宽度约 30%、高度约 35%，四周大面积空白；「F=1.80N」「圆心 O」等标注约 8px 不可读；顶部三行公式文字却有 24-30px，层级失衡",
+   "screenshot": "shots/circular-motion/3d_1440x900.jpg",
+   "evidence": {},
+   "source": "visual-review"
+  },
+  {
+   "id": "collision|浅色主题下器材标注不可读",
+   "sceneId": "collision",
+   "sceneName": "碰撞",
+   "modelId": "collision-elastic",
+   "domain": "必修二 (曲线运动/能量)",
+   "category": "浅色主题下器材标注不可读",
+   "severity": "major",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「碰撞」，切浅色主题（3D 器材模式），观察器材上的「挡门」「光电门」标注与动量公式行",
+   "expected": "浅色主题下文字保持足够对比度",
+   "actual": "「挡门」「光电门」为浅灰字压在白底上，几乎不可见；绿色动量公式「总动量 p = m₁v₁ + m₂v₂ = 5.00 kg·m/s | 碰撞动量守恒」压在白底且被小球遮挡，无法阅读",
+   "screenshot": "shots/collision/theme_light_3d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/collision-light-labels.png"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "orbital|标注过小/主体过细",
+   "sceneId": "orbital",
+   "sceneName": "万有引力与航天 (卫星轨道)",
+   "modelId": "orbital",
+   "domain": "必修二 (曲线运动/能量)",
+   "category": "标注过小/主体过细",
+   "severity": "major",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「万有引力与航天 (卫星轨道)」，默认参数 h=400 km",
+   "expected": "轨道、卫星与状态标注在 1440×900 下可辨识",
+   "actual": "顶部状态条「h = 400 km | v = 7.67 km/s | e = 0.00 | 圆轨道」约 10px 浅灰字；轨道线为 1px 细线、卫星为 6px 圆点，在 826×690 舞台中辨识度低",
+   "screenshot": "shots/orbital/3d_1440x900.jpg",
+   "evidence": {},
+   "source": "visual-review"
+  },
+  {
+   "id": "bulb-vi|图表纵轴量程错误/曲线被压扁",
+   "sceneId": "bulb-vi",
+   "sceneName": "小灯泡伏安特性",
+   "modelId": "circuit",
+   "domain": "必修三 (电磁学)",
+   "category": "图表纵轴量程错误/曲线被压扁",
+   "severity": "major",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "1366x768",
+    "1440x900"
+   ],
+   "reproduction": "打开「小灯泡伏安特性」，切 2D 板书，默认 E=12 V、r=1 Ω、R₀=10 Ω，观察 I-U 图（t=0 与播放中）",
+   "expected": "纵轴按实际电流上限（≈1.1 A）取量程，能看清非线性弯曲、负载线交点（工作点）与刻度数值",
+   "actual": "纵轴量程取 E/r=12 A，而曲线实际最大电流约 1.09 A，整条伏安曲线被压在图底部约 9% 高度、近乎水平；负载线与曲线交点标记不可见；两轴只有轴名「电压 U (V)」「电流 I (A)」而无任何数值刻度",
+   "screenshot": "shots/bulb-vi/interact_2d_playing.jpg",
+   "evidence": {
+    "crop": "evidence/bulb-vi-axis.png",
+    "code": "visualization/src/rendering/electricCircuitScenes.ts:377-381（iMax=E/r）"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "air-track|文字重叠",
+   "sceneId": "air-track",
+   "sceneName": "气垫导轨测速度",
+   "modelId": "uniform-linear",
+   "domain": "必修一 (力学基础)",
+   "category": "文字重叠",
+   "severity": "major",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「气垫导轨测速度」，切 2D 板书，默认 t=0，观察滑块上方速度/动量标注",
+   "expected": "速度与动量标注分离、可读",
+   "actual": "「v=0.50 m/s」与下方动量标注（P≈0.10 kg·m/s）重叠，并与绿色速度箭头交叠，放大后仍无法辨认",
+   "screenshot": "shots/air-track/2d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/air-track-label.png"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "force-composition|参数与画面不一致/公式数值错误",
+   "sceneId": "force-composition",
+   "sceneName": "力的合成 (平行四边形定则)",
+   "modelId": "force-composition",
+   "domain": "必修一 (力学基础)",
+   "category": "参数与画面不一致/公式数值错误",
+   "severity": "major",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "1366x768",
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「力的合成 (平行四边形定则)」，切 2D 板书，保持默认 f₁=3 N、f₂=4 N、θ=90°、t=0，读取左上 HUD、右侧公式框与底部信息条",
+   "expected": "θ=90° 时按余弦定理 F=√(F₁²+F₂²)=5.000 N、φ=53.13°；文字标注角度与所画分力夹角一致",
+   "actual": "t=0 时画布按引擎扫掠角 0° 画出共线分力，但 HUD/信息条仍标「θ=90°」，并显示「F=7.000 N」「φ=0.00°」；公式框把「√(3²+4²+2×3×4×cos90°)」与「= 7.000 N」并列，数学上应为 5.000 N。同帧 3D 器材正确显示「θ=0°, F≈7.00N」，2D 与 3D 读数互相矛盾",
+   "screenshot": "shots/force-composition/2d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/force-composition-formula.png",
+    "hudCrop": "evidence/force-composition-hud.png",
+    "code": "visualization/src/rendering/chapter3Scenes.ts:512-661（HUD 用 params.angleDeg，绘制与公式用引擎 sweepAngle 与 Fmag）"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "spring|文字被器材遮挡",
+   "sceneId": "spring",
+   "sceneName": "弹簧振子",
+   "modelId": "spring-oscillator",
+   "domain": "必修一 (力学基础)",
+   "category": "文字被器材遮挡",
+   "severity": "major",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「弹簧振子」，默认 3D 器材模式，观察舞台顶部参数注释；再切浅色主题重复",
+   "expected": "注释完整可读",
+   "actual": "「A=0.500m, T=1.99s (k=10N/m, m=1kg) | 简谐振动」左半段被左侧黑色墙面挡住，「A=0.500m」与「T=」不可读；浅色主题下该行蓝字压在白底上，对比度进一步下降",
+   "screenshot": "shots/spring/3d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/spring-label.png"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "uniform-accelerated|文字重叠/被器材遮挡",
+   "sceneId": "uniform-accelerated",
+   "sceneName": "竖直运动（自由落体/上抛）",
+   "modelId": "uniform-accelerated",
+   "domain": "必修一 (力学基础)",
+   "category": "文字重叠/被器材遮挡",
+   "severity": "major",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「竖直运动（自由落体/上抛）」，保持默认 3D 器材模式与默认参数，观察 h₀ 标注与水平指示线",
+   "expected": "释放高度标注与指示线互不遮挡，标尺数值可读",
+   "actual": "左侧「h₀=20.0 m」被水平黑线穿过；右侧「释放高度 h₀ = 20.0 m」与「H = 40.4 m」字号约 8-10px、浅灰低对比，1440×900 下不可读；器材仅占舞台中间约 8% 宽度，其余为空白",
+   "screenshot": "shots/uniform-accelerated/3d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/uniform-accelerated-label.png",
+    "fontPxApprox": 9
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "*|移动端 2D 板书整体缩放导致文字不可读",
+   "sceneId": "*",
+   "sceneName": "全站（系统性）",
+   "modelId": "",
+   "domain": "未分类",
+   "category": "移动端 2D 板书整体缩放导致文字不可读",
+   "severity": "major",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "320x640",
+    "390x844"
+   ],
+   "reproduction": "在 390×844 打开任意非 wideBoard 场景（如「打点计时器测瞬时速度」「超重与失重」），切 2D 板书，观察板书正文与小标注",
+   "expected": "移动端保持可读字号，必要时横向滚动（如 wideBoard 场景）或重排",
+   "actual": "2D 画布按 2:1 缩放到 370×185，仅占 690px 高舞台的 27%，整幅板书等比缩至 0.45，正文与小标注仅 4-6px；仅 14 个 wideBoard 场景提供「窄屏可左右滑动」的横向滚动，其余场景直接缩放",
+   "screenshot": "shots/ticker-timer/2d_390x844.jpg",
+   "evidence": {
+    "also": [
+     "shots/air-track/2d_390x844.jpg",
+     "shots/overweight/2d_390x844.jpg"
+    ],
+    "crop": "evidence/air-track-390-2d.png",
+    "code": "visualization/src/utils/wideBoardLayout.ts:10（仅部分场景登记固定宽度）"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "*|3D 器材取景过小（系统性）",
+   "sceneId": "*",
+   "sceneName": "全站（系统性）",
+   "modelId": "",
+   "domain": "未分类",
+   "category": "3D 器材取景过小（系统性）",
+   "severity": "major",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1366x768",
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "在 1440×900 下依次打开电学/传感器/热学场景的 3D 器材模式，观察器材在舞台中的占比",
+   "expected": "3D 相机取景应按器材包围盒自适应取景，主体占比与留白平衡",
+   "actual": "多数场景器材仅占舞台宽度 10%~35%、高度不足 40%，四周留白 60%~80%；饱和主体面积 <5% 的场景达 15 个（liquid-mixing 0.3%、vernier-caliper 0.6%、black-body 2.0%、photoresistor 2.4%、reed-switch 2.9%、geiger-counter 3.0%、micrometer-tool 3.1%、melting-curve 3.2%、thermistor 3.3%…），与 circular-motion/orbital 已记录的人工发现同源",
+   "screenshot": "sheets/small3d/00.jpg",
+   "evidence": {
+    "metrics": "audit-wp01/data/triage-small-subject.json",
+    "code": "visualization/src/components/workbench/useSceneRig.ts（相机取景）"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "light-control-switch|图表阈值线与曲线不一致",
+   "sceneId": "light-control-switch",
+   "sceneName": "光控开关 (光敏+继电器)",
+   "modelId": "light-control-switch",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "图表阈值线与曲线不一致",
+   "severity": "major",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「光控开关 (光敏+继电器)」，切 2D 板书，默认 L=0.5 lx、R_fix=10 kΩ，观察右侧 24h 照度曲线与「等效临界照度 L_crit=10.0 lx」虚线",
+   "expected": "临界照度虚线与曲线在 10 lx 处相交，纵轴为对数刻度",
+   "actual": "曲线按线性坐标绘制（顶部刻度 5.6e+4），而临界照度虚线位置按 log10(0.5..50000) 单独计算，两者坐标系不一致，虚线并未落在曲线 10 lx 位置；纵轴仅一个科学计数刻度，无法读数",
+   "screenshot": "shots/light-control-switch/2d_1440x900.jpg",
+   "evidence": {
+    "code": "visualization/src/rendering/sensorApplicationScenes.ts:574-595（图 logY 失效 + 阈值线手工 log 定位）"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "photoresistor|图表坐标轴错误（对数轴失效）",
+   "sceneId": "photoresistor",
+   "sceneName": "光敏电阻 (R-L特性)",
+   "modelId": "photoresistor",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "图表坐标轴错误（对数轴失效）",
+   "severity": "major",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "1366x768",
+    "1440x900"
+   ],
+   "reproduction": "打开「光敏电阻 (R-L特性)」，切 2D 板书，默认参数，观察右侧「R-E 阻值-照度(双对数)」图",
+   "expected": "标题声明为双对数，横纵轴应按 log 标注，曲线为直线，无负电阻刻度",
+   "actual": "纵轴刻度「-1.2e+5」为负电阻，曲线为陡降双曲线（线性坐标），与「双对数」标题不符；红色「阈值 E<5lx」文字与两条虚线重叠",
+   "screenshot": "shots/photoresistor/2d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/photoresistor-chart.png",
+    "code": "visualization/src/rendering/sensorElementScenes.ts:422"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "thermistor|图表坐标轴错误（对数轴失效）",
+   "sceneId": "thermistor",
+   "sceneName": "热敏电阻 (R-T特性)",
+   "modelId": "thermistor",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "图表坐标轴错误（对数轴失效）",
+   "severity": "major",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "1366x768",
+    "1440x900"
+   ],
+   "reproduction": "打开「热敏电阻 (R-T特性)」，切 2D 板书，默认 T=300 K、R₀=10000 Ω、B=3950，观察右侧 R-T 曲线纵轴刻度与曲线形状",
+   "expected": "纵轴按对数刻度标注（如 10³/10⁴/10⁵ Ω），曲线呈对数直线，不出现负电阻",
+   "actual": "纵轴刻度为「7.5e+6」与「-8.0e+5」（负电阻），曲线按线性坐标绘制并在大部分温区压成贴底直线；原因是 drawMiniChart 先给 y 加 12% 余量使 yMin<0，随后 logY 判定失败静默退化为线性",
+   "screenshot": "shots/thermistor/2d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/thermistor-chart.png",
+    "code": "visualization/src/rendering/renderingUtils.ts:498-521（先 padY 再判 useLogY）"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "sound-waveform|板书核心内容缺失/波形退化为直线",
+   "sceneId": "sound-waveform",
+   "sceneName": "声音波形 (纯音+复合)",
+   "modelId": "sound-waveform",
+   "domain": "选必一 (振动/波/光)",
+   "category": "板书核心内容缺失/波形退化为直线",
+   "severity": "major",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "1366x768",
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「声音波形 (纯音+复合)」，切 2D 板书，默认 f=440 Hz、A=0.8、纯音，t=0 与播放中观察波形",
+   "expected": "画布上呈现正弦/复合波曲线，幅度与振幅参数对应，可读出波长标注",
+   "actual": "画布只有声源三角、一条水平基线与「λ」虚线标记，波形曲线始终是一条 1px 直线：逐列扫描 826×413 画布，蓝色曲线像素 y 恒为 206（振幅 0）；引擎波形数据本身正常（501 点，y∈[-0.8,0.8]）",
+   "screenshot": "shots/sound-waveform/2d_1440x900.jpg",
+   "evidence": {
+    "crop": "evidence/sound-waveform-2d.png",
+    "pixelScan": {
+     "bluePixels": 19,
+     "yRange": [
+      206,
+      206
+     ]
+    },
+    "code": "visualization/src/rendering/waveOptScenes.ts:56-146（k=2π/max(λ,1)、vPx=ω/k 使 440Hz 时每像素恰为 1 个波长）"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "ampere-force|单步无效",
+   "sceneId": "ampere-force",
+   "sceneName": "安培力因素 (F=BIL·sinθ)",
+   "modelId": "ampere-force",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「安培力因素 (F=BIL·sinθ)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/ampere-force/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "bulb-vi|单步无效",
+   "sceneId": "bulb-vi",
+   "sceneName": "小灯泡伏安特性",
+   "modelId": "circuit",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「小灯泡伏安特性」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/bulb-vi/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0028,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "capacitor-charge|单步无效",
+   "sceneId": "capacitor-charge",
+   "sceneName": "电容充放电 (RC 暂态电路)",
+   "modelId": "capacitor-charge",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「电容充放电 (RC 暂态电路)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/capacitor-charge/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "circuit|单步无效",
+   "sceneId": "circuit",
+   "sceneName": "直流电路分析 (串并联)",
+   "modelId": "circuit",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「直流电路分析 (串并联)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/circuit/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "current-magnetic|单步无效",
+   "sceneId": "current-magnetic",
+   "sceneName": "电流的磁场",
+   "modelId": "current-magnetic-field",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「电流的磁场」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/current-magnetic/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "efield-lines|单步无效",
+   "sceneId": "efield-lines",
+   "sceneName": "电场线分布",
+   "modelId": "electric-field-lines",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「电场线分布」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/efield-lines/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0024,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "electrostatic-shielding|单步无效",
+   "sceneId": "electrostatic-shielding",
+   "sceneName": "静电屏蔽 (接地 vs 不接地)",
+   "modelId": "electrostatic-shielding",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「静电屏蔽 (接地 vs 不接地)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/electrostatic-shielding/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "em-combined|单步无效",
+   "sceneId": "em-combined",
+   "sceneName": "电磁复合场",
+   "modelId": "em-combined-field",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「电磁复合场」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/em-combined/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "0.10s",
+     "sliderValue": 0,
+     "sliderMax": 0.1,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "0.10s",
+     "sliderValue": 0,
+     "sliderMax": 0.1,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0032,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "em-wave-hertz|单步无效",
+   "sceneId": "em-wave-hertz",
+   "sceneName": "赫兹电磁波实验 (LC振荡+驻波)",
+   "modelId": "em-wave-hertz",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「赫兹电磁波实验 (LC振荡+驻波)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/em-wave-hertz/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "faraday-cup|单步无效",
+   "sceneId": "faraday-cup",
+   "sceneName": "法拉第圆筒 (内表面电荷=0)",
+   "modelId": "faraday-cup",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「法拉第圆筒 (内表面电荷=0)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/faraday-cup/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0019,
+     "strongRatio": 0.0002
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "magnetic-field|单步无效",
+   "sceneId": "magnetic-field",
+   "sceneName": "匀强磁场",
+   "modelId": "uniform-magnetic-field",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「匀强磁场」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/magnetic-field/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "0.30s",
+     "sliderValue": 0,
+     "sliderMax": 0.3,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "0.30s",
+     "sliderValue": 0,
+     "sliderMax": 0.3,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0038,
+     "strongRatio": 0.001
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "parallel-plate-capacitor|单步无效",
+   "sceneId": "parallel-plate-capacitor",
+   "sceneName": "平行板电容器因素 (C=εr·S/4πkd)",
+   "modelId": "parallel-plate-capacitor",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「平行板电容器因素 (C=εr·S/4πkd)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/parallel-plate-capacitor/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "resistance-law|单步无效",
+   "sceneId": "resistance-law",
+   "sceneName": "电阻定律 (R=ρ·L/S)",
+   "modelId": "resistance-law",
+   "domain": "必修三 (电磁学)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「电阻定律 (R=ρ·L/S)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/resistance-law/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "center-of-gravity|单步无效",
+   "sceneId": "center-of-gravity",
+   "sceneName": "悬挂法确定重心",
+   "modelId": "center-of-gravity",
+   "domain": "必修一 (力学基础)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「悬挂法确定重心」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/center-of-gravity/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "force-composition|板书横向溢出/内容被裁",
+   "sceneId": "force-composition",
+   "sceneName": "力的合成 (平行四边形定则)",
+   "modelId": "force-composition",
+   "domain": "必修一 (力学基础)",
+   "category": "板书横向溢出/内容被裁",
+   "severity": "minor",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "1366x768",
+    "1440x900"
+   ],
+   "reproduction": "1440×900 打开「力的合成 (平行四边形定则)」2D 板书，观察右侧公式框",
+   "expected": "桌面视口下板书完整可见",
+   "actual": "板书按固定 1000×400 渲染，舞台仅 826px 宽，公式框右半（「θ=90°: F=√(F₁²+F₂…」等）默认被裁在滚动区之外，需横向滚动才能看到；提示语固定为「窄屏可左右滑动查看完整板书」，在 1440 桌面语义不符",
+   "screenshot": "shots/force-composition/2d_1440x900.jpg",
+   "evidence": {
+    "layout": "visualization/src/utils/wideBoardLayout.ts:10",
+    "scrollContainer": ".wide-board-scroll scrollWidth=1000 clientWidth=826"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "micro-deformation|单步无效",
+   "sceneId": "micro-deformation",
+   "sceneName": "光杠杆放大微小形变",
+   "modelId": "micro-deformation",
+   "domain": "必修一 (力学基础)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「光杠杆放大微小形变」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/micro-deformation/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "micrometer-tool|单步无效",
+   "sceneId": "micrometer-tool",
+   "sceneName": "螺旋测微器读数",
+   "modelId": "micrometer",
+   "domain": "必修一 (力学基础)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「螺旋测微器读数」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/micrometer-tool/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "micrometer-tool|模型过小/画面空白过大",
+   "sceneId": "micrometer-tool",
+   "sceneName": "螺旋测微器读数",
+   "modelId": "micrometer",
+   "domain": "必修一 (力学基础)",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「螺旋测微器读数」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 3.1%（宽度 22%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/micrometer-tool/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.031,
+     "satBBoxW": 0.216,
+     "bgShare": 0.962
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "multimeter-tool|单步无效",
+   "sceneId": "multimeter-tool",
+   "sceneName": "多用电表 (选档读数)",
+   "modelId": "multimeter",
+   "domain": "必修一 (力学基础)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「多用电表 (选档读数)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/multimeter-tool/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "vernier-caliper-tool|单步无效",
+   "sceneId": "vernier-caliper-tool",
+   "sceneName": "游标卡尺读数",
+   "modelId": "vernier-caliper",
+   "domain": "必修一 (力学基础)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「游标卡尺读数」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/vernier-caliper-tool/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0024,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "ac-current|单步无效",
+   "sceneId": "ac-current",
+   "sceneName": "交变电流与变压器 (选必二§3)",
+   "modelId": "ac-current",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「交变电流与变压器 (选必二§3)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/ac-current/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0024,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "em-damping|模型过小/画面空白过大",
+   "sceneId": "em-damping",
+   "sceneName": "电磁阻尼/驱动",
+   "modelId": "em-damping",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「电磁阻尼/驱动」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 4.8%（宽度 16%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/em-damping/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.048,
+     "satBBoxW": 0.163,
+     "bgShare": 0.958
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "em-induction|单步无效",
+   "sceneId": "em-induction",
+   "sceneName": "电磁感应 (法拉第定律)",
+   "modelId": "em-induction",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「电磁感应 (法拉第定律)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/em-induction/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0032,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "em-induction|模型过小/画面空白过大",
+   "sceneId": "em-induction",
+   "sceneName": "电磁感应 (法拉第定律)",
+   "modelId": "em-induction",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「电磁感应 (法拉第定律)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 4.0%（宽度 18%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/em-induction/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.04,
+     "satBBoxW": 0.181,
+     "bgShare": 0.963
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "em-wave-communication|单步无效",
+   "sceneId": "em-wave-communication",
+   "sceneName": "电磁波发射接收",
+   "modelId": "em-wave-communication",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「电磁波发射接收」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/em-wave-communication/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "hall-effect|单步无效",
+   "sceneId": "hall-effect",
+   "sceneName": "霍尔元件 (VH-IS)",
+   "modelId": "hall-effect",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「霍尔元件 (VH-IS)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/hall-effect/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "lc-oscillator|单步无效",
+   "sceneId": "lc-oscillator",
+   "sceneName": "LC 电磁振荡",
+   "modelId": "lc-oscillator",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「LC 电磁振荡」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/lc-oscillator/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "light-control-switch|单步无效",
+   "sceneId": "light-control-switch",
+   "sceneName": "光控开关 (光敏+继电器)",
+   "modelId": "light-control-switch",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「光控开关 (光敏+继电器)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/light-control-switch/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "magnetic-force|单步无效",
+   "sceneId": "magnetic-force",
+   "sceneName": "安培力与洛伦兹力",
+   "modelId": "magnetic-force",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「安培力与洛伦兹力」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/magnetic-force/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "mutual-inductance|单步无效",
+   "sceneId": "mutual-inductance",
+   "sceneName": "互感现象 (双线圈)",
+   "modelId": "mutual-inductance",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「互感现象 (双线圈)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/mutual-inductance/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "0.20s",
+     "sliderValue": 0,
+     "sliderMax": 0.2,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "0.20s",
+     "sliderValue": 0,
+     "sliderMax": 0.2,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "mutual-inductance|模型过小/画面空白过大",
+   "sceneId": "mutual-inductance",
+   "sceneName": "互感现象 (双线圈)",
+   "modelId": "mutual-inductance",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「互感现象 (双线圈)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 8.6%（宽度 36%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/mutual-inductance/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.086,
+     "satBBoxW": 0.364,
+     "bgShare": 0.95
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "photoresistor|模型过小/画面空白过大",
+   "sceneId": "photoresistor",
+   "sceneName": "光敏电阻 (R-L特性)",
+   "modelId": "photoresistor",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「光敏电阻 (R-L特性)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 2.4%（宽度 28%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/photoresistor/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.024,
+     "satBBoxW": 0.275,
+     "bgShare": 0.953
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "reed-switch|模型过小/画面空白过大",
+   "sceneId": "reed-switch",
+   "sceneName": "干簧管 (磁控开关)",
+   "modelId": "reed-switch",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「干簧管 (磁控开关)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 2.9%（宽度 33%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/reed-switch/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.029,
+     "satBBoxW": 0.332,
+     "bgShare": 0.955
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "security-alarm|单步无效",
+   "sceneId": "security-alarm",
+   "sceneName": "门窗防盗报警 (磁控)",
+   "modelId": "security-alarm",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「门窗防盗报警 (磁控)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/security-alarm/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0024,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "self-inductance|模型过小/画面空白过大",
+   "sceneId": "self-inductance",
+   "sceneName": "自感现象 (断电自感)",
+   "modelId": "self-inductance",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「自感现象 (断电自感)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 6.2%（宽度 54%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/self-inductance/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.062,
+     "satBBoxW": 0.543,
+     "bgShare": 0.95
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "strain-gauge|单步无效",
+   "sceneId": "strain-gauge",
+   "sceneName": "电阻应变片 (惠斯通电桥)",
+   "modelId": "strain-gauge",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「电阻应变片 (惠斯通电桥)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/strain-gauge/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "thermistor|单步无效",
+   "sceneId": "thermistor",
+   "sceneName": "热敏电阻 (R-T特性)",
+   "modelId": "thermistor",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「热敏电阻 (R-T特性)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/thermistor/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "thermistor|模型过小/画面空白过大",
+   "sceneId": "thermistor",
+   "sceneName": "热敏电阻 (R-T特性)",
+   "modelId": "thermistor",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「热敏电阻 (R-T特性)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 3.3%（宽度 21%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/thermistor/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.033,
+     "satBBoxW": 0.207,
+     "bgShare": 0.957
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "adiabatic-compression|单步无效",
+   "sceneId": "adiabatic-compression",
+   "sceneName": "绝热压缩 (气体点火)",
+   "modelId": "adiabatic-compression",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「绝热压缩 (气体点火)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/adiabatic-compression/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "bohr|单步无效",
+   "sceneId": "bohr",
+   "sceneName": "玻尔氢原子模型 (能级与光谱)",
+   "modelId": "bohr-model",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「玻尔氢原子模型 (能级与光谱)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/bohr/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0032,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "capillary|单步无效",
+   "sceneId": "capillary",
+   "sceneName": "毛细现象 (液面升降)",
+   "modelId": "capillary",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「毛细现象 (液面升降)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/capillary/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "diffusion|单步无效",
+   "sceneId": "diffusion",
+   "sceneName": "扩散现象 (浓度梯度)",
+   "modelId": "diffusion",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「扩散现象 (浓度梯度)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/diffusion/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0018,
+     "strongRatio": 0.0002
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "energy-transformation|单步无效",
+   "sceneId": "energy-transformation",
+   "sceneName": "能量转化 (能量守恒)",
+   "modelId": "energy-transformation",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「能量转化 (能量守恒)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/energy-transformation/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "gas-law|单步无效",
+   "sceneId": "gas-law",
+   "sceneName": "理想气体状态方程",
+   "modelId": "gas-law",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「理想气体状态方程」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/gas-law/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "geiger-counter|单步无效",
+   "sceneId": "geiger-counter",
+   "sceneName": "盖革计数器",
+   "modelId": "radioactive-decay",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「盖革计数器」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/geiger-counter/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "39.00s",
+     "sliderValue": 0,
+     "sliderMax": 39,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "39.00s",
+     "sliderValue": 0,
+     "sliderMax": 39,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "geiger-counter|模型过小/画面空白过大",
+   "sceneId": "geiger-counter",
+   "sceneName": "盖革计数器",
+   "modelId": "radioactive-decay",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「盖革计数器」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 3.0%（宽度 20%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/geiger-counter/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.03,
+     "satBBoxW": 0.197,
+     "bgShare": 0.961
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "joule-electrical|单步无效",
+   "sceneId": "joule-electrical",
+   "sceneName": "探究做功与内能关系 (电功)",
+   "modelId": "joule-electrical",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「探究做功与内能关系 (电功)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/joule-electrical/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0018,
+     "strongRatio": 0.0002
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "joule-mechanical|单步无效",
+   "sceneId": "joule-mechanical",
+   "sceneName": "探究做功与内能关系 (机械功)",
+   "modelId": "joule-mechanical",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「探究做功与内能关系 (机械功)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/joule-mechanical/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "liquid-crystal|单步无效",
+   "sceneId": "liquid-crystal",
+   "sceneName": "液晶 (光学各向异性)",
+   "modelId": "liquid-crystal",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「液晶 (光学各向异性)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/liquid-crystal/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0018,
+     "strongRatio": 0.0002
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "liquid-mixing|单步无效",
+   "sceneId": "liquid-mixing",
+   "sceneName": "液体混合 (扩散)",
+   "modelId": "liquid-mixing",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「液体混合 (扩散)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/liquid-mixing/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "liquid-mixing|模型过小/画面空白过大",
+   "sceneId": "liquid-mixing",
+   "sceneName": "液体混合 (扩散)",
+   "modelId": "liquid-mixing",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "模型过小/画面空白过大",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「液体混合 (扩散)」，默认 3D 器材模式与默认参数，观察器材在 828×690 舞台中的占比",
+   "expected": "器材主体应占据舞台主要区域（建议水平占比 ≥45%），空白不主导画面",
+   "actual": "彩色主体包围盒仅占舞台面积 0.3%（宽度 10%），背景占比 89%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小",
+   "screenshot": "shots/liquid-mixing/3d_1440x900.jpg",
+   "evidence": {
+    "metrics": {
+     "satBBoxArea": 0.003,
+     "satBBoxW": 0.103,
+     "bgShare": 0.89
+    },
+    "sheet": "sheets/small3d/00.jpg"
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "molecular-force|单步无效",
+   "sceneId": "molecular-force",
+   "sceneName": "分子力曲线 (F-r)",
+   "modelId": "molecular-force",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「分子力曲线 (F-r)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/molecular-force/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0031,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "perpetuum-mobile|单步无效",
+   "sceneId": "perpetuum-mobile",
+   "sceneName": "永动机不可能 (热二律)",
+   "modelId": "perpetuum-mobile",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「永动机不可能 (热二律)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/perpetuum-mobile/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "radiation-deflection|板书内容过少/缺少必要标注",
+   "sceneId": "radiation-deflection",
+   "sceneName": "放射线磁场偏转",
+   "modelId": "radiation-deflection",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "板书内容过少/缺少必要标注",
+   "severity": "minor",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "打开「放射线磁场偏转」，切 2D 板书，默认 B=0.5 T、Ek=5 MeV、α 粒子，观察 t=0 与播放中",
+   "expected": "应画出放射源、入射方向、粒子实体、磁场区域与轨迹标注（r、圆心），可读出偏转方向",
+   "actual": "画布仅有一条约 60px 的橙色圆弧与虚线场区边界，无粒子标记、无放射源与入射方向箭头、无轨迹标注；HUD 三行参数在左上角，画面 90% 以上空白",
+   "screenshot": "shots/radiation-deflection/2d_1440x900.jpg",
+   "evidence": {},
+   "source": "visual-review"
+  },
+  {
+   "id": "radioactive|单步无效",
+   "sceneId": "radioactive",
+   "sceneName": "放射性衰变 (云室径迹)",
+   "modelId": "radioactive-decay",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「放射性衰变 (云室径迹)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/radioactive/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "39.00s",
+     "sliderValue": 0,
+     "sliderMax": 39,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "39.00s",
+     "sliderValue": 0,
+     "sliderMax": 39,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0024,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "surface-tension|单步无效",
+   "sceneId": "surface-tension",
+   "sceneName": "表面张力 (膜收缩)",
+   "modelId": "surface-tension",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「表面张力 (膜收缩)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/surface-tension/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0021,
+     "strongRatio": 0.0002
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "wetting|单步无效",
+   "sceneId": "wetting",
+   "sceneName": "润湿/不润湿 (接触角)",
+   "modelId": "wetting",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「润湿/不润湿 (接触角)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/wetting/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "interference|单步无效",
+   "sceneId": "interference",
+   "sceneName": "双缝干涉 (杨氏实验)",
+   "modelId": "interference",
+   "domain": "选必一 (振动/波/光)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「双缝干涉 (杨氏实验)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/interference/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "refraction|单步无效",
+   "sceneId": "refraction",
+   "sceneName": "光的折射定律 (Snell)",
+   "modelId": "refraction",
+   "domain": "选必一 (振动/波/光)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「光的折射定律 (Snell)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/refraction/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "resonance-curve|单步无效",
+   "sceneId": "resonance-curve",
+   "sceneName": "共振曲线 (幅-频)",
+   "modelId": "resonance",
+   "domain": "选必一 (振动/波/光)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「共振曲线 (幅-频)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/resonance-curve/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.0029,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "single-slit|单步无效",
+   "sceneId": "single-slit",
+   "sceneName": "单缝衍射 (光强分布)",
+   "modelId": "single-slit",
+   "domain": "选必一 (振动/波/光)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「单缝衍射 (光强分布)」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/single-slit/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0004
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "total-internal-reflection|单步无效",
+   "sceneId": "total-internal-reflection",
+   "sceneName": "全反射与光导",
+   "modelId": "refraction",
+   "domain": "选必一 (振动/波/光)",
+   "category": "单步无效",
+   "severity": "minor",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「全反射与光导」→ 点击前进一步",
+   "expected": "时间前进一个步长",
+   "actual": "时间轴值 0 → 0",
+   "screenshot": "shots/total-internal-reflection/interact_3d_step_after.jpg",
+   "evidence": {
+    "before": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "after": {
+     "current": "0.00s",
+     "total": "6.00s",
+     "sliderValue": 0,
+     "sliderMax": 6,
+     "disabled": false
+    },
+    "diff": {
+     "changedRatio": 0.003,
+     "strongRatio": 0.0003
+    },
+    "advanced": 0
+   },
+   "source": "automated"
+  },
+  {
+   "id": "*|「前进一步」在图表型模型场景无效",
+   "sceneId": "*",
+   "sceneName": "全站（系统性）",
+   "modelId": "",
+   "domain": "未分类",
+   "category": "「前进一步」在图表型模型场景无效",
+   "severity": "info",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开仅有图表/标量数据、无质点轨迹的场景（电容充放电、电路、磁场、变压器、传感器、气体状态方程等 20 个），点击播放条「前进一步」",
+   "expected": "时间推进一帧；或对不支持单步的场景禁用该按钮",
+   "actual": "按钮可点但时间轴与画面均不变（0.00 s → 0.00 s），同场景播放与时间轴拖动正常；根因是 stepForward 在无 demo 时长且 trajectories[0] 为空时取 points[-1].t=0",
+   "screenshot": "shots/capacitor-charge/interact_3d_step_after.jpg",
+   "evidence": {
+    "code": "visualization/src/store/simulationStore.ts:349-364",
+    "affected": [
+     "capacitor-charge",
+     "circuit",
+     "em-combined",
+     "magnetic-field",
+     "parallel-plate-capacitor",
+     "center-of-gravity",
+     "ac-current",
+     "em-induction",
+     "em-wave-communication",
+     "hall-effect",
+     "lc-oscillator",
+     "light-control-switch",
+     "magnetic-force",
+     "mutual-inductance",
+     "security-alarm",
+     "strain-gauge",
+     "thermistor",
+     "gas-law",
+     "resonance-curve"
+    ]
+   },
+   "source": "visual-review"
+  },
+  {
+   "id": "*|2D 板书画布未填满舞台（已知取舍）",
+   "sceneId": "*",
+   "sceneName": "全站（系统性）",
+   "modelId": "",
+   "domain": "未分类",
+   "category": "2D 板书画布未填满舞台（已知取舍）",
+   "severity": "info",
+   "modes": [
+    "2d"
+   ],
+   "viewports": [
+    "320x640",
+    "390x844",
+    "768x1024",
+    "1366x768",
+    "1440x900",
+    "1920x1080"
+   ],
+   "reproduction": "任意场景切 2D 板书，观察画布底边与舞台底边之间区域",
+   "expected": "2D 板书与 3D 器材视口等高，充分利用舞台高度",
+   "actual": "2D 画布固定为 2:1（1440×900 下 826×413），舞台高 690px，底部约 277px（40%）为空白；styles.css 注释明确记录为有意保留（16 节板书按 393px 高度写死），属已知取舍而非本轮回归",
+   "screenshot": "shots/collision/2d_1440x900.jpg",
+   "evidence": {
+    "css": "visualization/src/styles.css:2158-2168"
+   },
+   "source": "visual-review"
+  }
+ ]
+}

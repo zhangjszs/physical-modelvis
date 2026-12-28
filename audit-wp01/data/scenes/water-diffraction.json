@@ -1,0 +1,1486 @@
+{
+ "sceneId": "water-diffraction",
+ "name": "水波衍射 (遇障碍物)",
+ "model": "water-diffraction",
+ "hasRig": true,
+ "capturedAt": "2026-12-28T12:59:41.447Z",
+ "captures": [
+  {
+   "mode": "3d",
+   "viewport": "320x640",
+   "screenshot": "shots/water-diffraction/3d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 340
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0.078,
+    "meanLum": 188.6,
+    "stdLum": 80.3,
+    "uniqueColors": 591,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.547,
+    "nonBgRatio": 0.4488,
+    "inkRatio": 0.4148,
+    "saturatedRatio": 0.2199,
+    "darkRatio": 0,
+    "whiteRatio": 0.543,
+    "edgeRatio": 0.068,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1.085
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 391.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "stageReadout": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 0.92
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "screenshot": "shots/water-diffraction/3d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 383.8
+   },
+   "pixels": {
+    "w": 370,
+    "h": 384,
+    "maskedRatio": 0.135,
+    "meanLum": 209.5,
+    "stdLum": 74.3,
+    "uniqueColors": 470,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.673,
+    "nonBgRatio": 0.3252,
+    "inkRatio": 0.279,
+    "saturatedRatio": 0.2043,
+    "darkRatio": 0.003,
+    "whiteRatio": 0.671,
+    "edgeRatio": 0.0447,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 384,
+     "areaRatio": 1.156
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 36.3,
+      "y": 271.5,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 321.5,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "stageReadout": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "768x1024",
+   "screenshot": "shots/water-diffraction/3d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 715.3
+   },
+   "pixels": {
+    "w": 748,
+    "h": 715,
+    "maskedRatio": 0.036,
+    "meanLum": 213.9,
+    "stdLum": 72.7,
+    "uniqueColors": 522,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.738,
+    "nonBgRatio": 0.2617,
+    "inkRatio": 0.2467,
+    "saturatedRatio": 0.1996,
+    "darkRatio": 0,
+    "whiteRatio": 0.738,
+    "edgeRatio": 0.02,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 715,
+     "areaRatio": 1.037
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 414.3,
+      "y": 188,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 27,
+      "y": 188,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "stageReadout": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1366x768",
+   "screenshot": "shots/water-diffraction/3d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 498.3
+   },
+   "pixels": {
+    "w": 754,
+    "h": 498,
+    "maskedRatio": 0.051,
+    "meanLum": 212.7,
+    "stdLum": 73.4,
+    "uniqueColors": 479,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.726,
+    "nonBgRatio": 0.2727,
+    "inkRatio": 0.254,
+    "saturatedRatio": 0.2024,
+    "darkRatio": 0,
+    "whiteRatio": 0.726,
+    "edgeRatio": 0.0238,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 498,
+     "areaRatio": 1.054
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 706.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "stageReadout": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "screenshot": "shots/water-diffraction/3d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 630.3
+   },
+   "pixels": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0.037,
+    "meanLum": 207.7,
+    "stdLum": 76.3,
+    "uniqueColors": 481,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.701,
+    "nonBgRatio": 0.2981,
+    "inkRatio": 0.2831,
+    "saturatedRatio": 0.2293,
+    "darkRatio": 0,
+    "whiteRatio": 0.701,
+    "edgeRatio": 0.0208,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1.038
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 780.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "stageReadout": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "3d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/water-diffraction/3d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 810.3
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 810,
+    "maskedRatio": 0.018,
+    "meanLum": 217.4,
+    "stdLum": 70.7,
+    "uniqueColors": 495,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.767,
+    "nonBgRatio": 0.2321,
+    "inkRatio": 0.2238,
+    "saturatedRatio": 0.1825,
+    "darkRatio": 0,
+    "whiteRatio": 0.768,
+    "edgeRatio": 0.0133,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 810,
+     "areaRatio": 1.018
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": [
+     {
+      "sel": ".measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     },
+     {
+      "sel": ".view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:view-preset-bar",
+      "x": 1260.3,
+      "y": 147,
+      "w": 328.7,
+      "h": 36
+     },
+     {
+      "sel": "abs:measurement-toolbar",
+      "x": 313,
+      "y": 147,
+      "w": 236.7,
+      "h": 31
+     }
+    ]
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "stageReadout": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "320x640",
+   "screenshot": "shots/water-diffraction/2d_320x640.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 326.5,
+    "w": 300,
+    "h": 655
+   },
+   "pixels": {
+    "w": 300,
+    "h": 313,
+    "maskedRatio": 0,
+    "meanLum": 62.8,
+    "stdLum": 23.3,
+    "uniqueColors": 163,
+    "bg": {
+     "r": 0,
+     "g": 68,
+     "b": 102
+    },
+    "bgShare": 0.748,
+    "nonBgRatio": 0.0924,
+    "inkRatio": 0.0485,
+    "saturatedRatio": 0.9974,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0439,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 300,
+     "height": 313,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 320,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "flag",
+   "flags": [
+    "stage-below-fold"
+   ],
+   "stageVisibleRatio": 0.48
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "screenshot": "shots/water-diffraction/2d_390x844.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 256.5,
+    "w": 370,
+    "h": 445.5
+   },
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 59.2,
+    "stdLum": 20.1,
+    "uniqueColors": 191,
+    "bg": {
+     "r": 0,
+     "g": 68,
+     "b": 102
+    },
+    "bgShare": 0.525,
+    "nonBgRatio": 0.0979,
+    "inkRatio": 0.0408,
+    "saturatedRatio": 0.9956,
+    "darkRatio": 0.001,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0395,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 390,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "768x1024",
+   "screenshot": "shots/water-diffraction/2d_768x1024.jpg",
+   "stageRect": {
+    "x": 10,
+    "y": 173,
+    "w": 748,
+    "h": 777
+   },
+   "pixels": {
+    "w": 748,
+    "h": 777,
+    "maskedRatio": 0,
+    "meanLum": 49.5,
+    "stdLum": 19.5,
+    "uniqueColors": 196,
+    "bg": {
+     "r": 0,
+     "g": 51,
+     "b": 85
+    },
+    "bgShare": 0.326,
+    "nonBgRatio": 0.4057,
+    "inkRatio": 0.1726,
+    "saturatedRatio": 0.8437,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0223,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 748,
+     "height": 777,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 768,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1366x768",
+   "screenshot": "shots/water-diffraction/2d_1366x768.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 754,
+    "h": 560
+   },
+   "pixels": {
+    "w": 754,
+    "h": 560,
+    "maskedRatio": 0,
+    "meanLum": 34.7,
+    "stdLum": 22,
+    "uniqueColors": 188,
+    "bg": {
+     "r": 0,
+     "g": 17,
+     "b": 34
+    },
+    "bgShare": 0.663,
+    "nonBgRatio": 0.3326,
+    "inkRatio": 0.3298,
+    "saturatedRatio": 0.3297,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0186,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 754,
+     "height": 560,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1366,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "screenshot": "shots/water-diffraction/2d_1440x900.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 828,
+    "h": 692
+   },
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 52.7,
+    "stdLum": 18,
+    "uniqueColors": 201,
+    "bg": {
+     "r": 0,
+     "g": 51,
+     "b": 85
+    },
+    "bgShare": 0.377,
+    "nonBgRatio": 0.3222,
+    "inkRatio": 0.0676,
+    "saturatedRatio": 0.9494,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.0215,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 692,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1440,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  },
+  {
+   "mode": "2d",
+   "viewport": "1920x1080",
+   "screenshot": "shots/water-diffraction/2d_1920x1080.jpg",
+   "stageRect": {
+    "x": 296,
+    "y": 132,
+    "w": 1308,
+    "h": 872
+   },
+   "pixels": {
+    "w": 1308,
+    "h": 872,
+    "maskedRatio": 0,
+    "meanLum": 46.1,
+    "stdLum": 18.9,
+    "uniqueColors": 199,
+    "bg": {
+     "r": 0,
+     "g": 51,
+     "b": 85
+    },
+    "bgShare": 0.303,
+    "nonBgRatio": 0.4555,
+    "inkRatio": 0.2582,
+    "saturatedRatio": 0.7537,
+    "darkRatio": 0,
+    "whiteRatio": 0,
+    "edgeRatio": 0.017,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 1308,
+     "height": 872,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "docOverflowX": false,
+    "scrollWidth": 1920,
+    "clipCount": 0,
+    "clipped": [],
+    "offscreenCount": 0,
+    "offscreen": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "hud": []
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   },
+   "status": "pass",
+   "flags": [],
+   "stageVisibleRatio": 1
+  }
+ ],
+ "interactions": {
+  "t0": {
+   "current": "0.00s",
+   "total": "1.00s",
+   "sliderValue": 0,
+   "sliderMax": 1,
+   "disabled": false
+  },
+  "play": {
+   "start": {
+    "current": "0.00s",
+    "total": "1.00s",
+    "sliderValue": 0,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.00s",
+    "total": "1.00s",
+    "sliderValue": 1,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "paused": {
+    "current": "1.00s",
+    "total": "1.00s",
+    "sliderValue": 1,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "pausedAfter700ms": {
+    "current": "1.00s",
+    "total": "1.00s",
+    "sliderValue": 1,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0166,
+    "strongRatio": 0.0088
+   },
+   "timeAdvanced": 1
+  },
+  "reset": {
+   "current": "0.00s",
+   "total": "1.00s",
+   "sliderValue": 0,
+   "sliderMax": 1,
+   "disabled": false
+  },
+  "step": {
+   "before": {
+    "current": "0.00s",
+    "total": "1.00s",
+    "sliderValue": 0,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "after": {
+    "current": "0.01s",
+    "total": "1.00s",
+    "sliderValue": 0.01,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0072,
+    "strongRatio": 0.0016
+   },
+   "advanced": 0.01
+  },
+  "timeline": {
+   "target": 0.6,
+   "read": {
+    "current": "0.60s",
+    "total": "1.00s",
+    "sliderValue": 0.6,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0165,
+    "strongRatio": 0.0092
+   }
+  },
+  "play2d": {
+   "before": {
+    "current": "0.00s",
+    "total": "1.00s",
+    "sliderValue": 0,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "during": {
+    "current": "1.00s",
+    "total": "1.00s",
+    "sliderValue": 1,
+    "sliderMax": 1,
+    "disabled": false
+   },
+   "diff": {
+    "changedRatio": 0.0162,
+    "strongRatio": 0.01
+   }
+  },
+  "params": [
+   {
+    "label": "波长 λ",
+    "unit": "cm",
+    "min": "0.5",
+    "max": "20",
+    "step": "0.5",
+    "value": "4",
+    "desc": "水波波长 (cm)",
+    "disabled": false
+   },
+   {
+    "label": "狭缝宽度 a",
+    "unit": "cm",
+    "min": "0.5",
+    "max": "50",
+    "step": "0.5",
+    "value": "5",
+    "desc": "障碍物狭缝宽度 (a/λ<1 衍射明显)",
+    "disabled": false
+   },
+   {
+    "label": "缝-挡板距离 L",
+    "unit": "cm",
+    "min": "5",
+    "max": "200",
+    "step": "5",
+    "value": "50",
+    "desc": "狭缝到后方挡板距离",
+    "disabled": false
+   },
+   {
+    "label": "入射波振幅 A",
+    "unit": "cm",
+    "min": "0.1",
+    "max": "5",
+    "step": "0.1",
+    "value": "1",
+    "desc": "入射水波振幅",
+    "disabled": false
+   },
+   {
+    "label": "模拟时长",
+    "unit": "s",
+    "min": "0.5",
+    "max": "5",
+    "step": "0.1",
+    "value": "1",
+    "desc": "2D 波前传播演示时长，波速仅作示意",
+    "disabled": false
+   }
+  ],
+  "paramChange": {
+   "label": "波长 λ",
+   "from": "4",
+   "to": "6.5",
+   "diff": {
+    "changedRatio": 0.0164,
+    "strongRatio": 0.0089
+   },
+   "totalBefore": "1.00s",
+   "totalAfter": "1.00s"
+  },
+  "paramExtremes": {
+   "min": 0.5,
+   "max": 20,
+   "minStats": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0,
+    "meanLum": 203.9,
+    "stdLum": 78,
+    "uniqueColors": 669,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.676,
+    "nonBgRatio": 0.3235,
+    "inkRatio": 0.3075,
+    "saturatedRatio": 0.2245,
+    "darkRatio": 0,
+    "whiteRatio": 0.676,
+    "edgeRatio": 0.0284,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1
+    }
+   },
+   "maxStats": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0,
+    "meanLum": 203.9,
+    "stdLum": 77.9,
+    "uniqueColors": 687,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.675,
+    "nonBgRatio": 0.3238,
+    "inkRatio": 0.3077,
+    "saturatedRatio": 0.2251,
+    "darkRatio": 0,
+    "whiteRatio": 0.676,
+    "edgeRatio": 0.0291,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1
+    }
+   }
+  }
+ },
+ "themes": [
+  {
+   "mode": "3d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/water-diffraction/theme_light_3d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 630,
+    "maskedRatio": 0.037,
+    "meanLum": 208.9,
+    "stdLum": 75.4,
+    "uniqueColors": 473,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.706,
+    "nonBgRatio": 0.2927,
+    "inkRatio": 0.2743,
+    "saturatedRatio": 0.2293,
+    "darkRatio": 0,
+    "whiteRatio": 0.706,
+    "edgeRatio": 0.0205,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 828,
+     "height": 630,
+     "areaRatio": 1.038
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "stageReadout": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "3D 器材",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "3d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/water-diffraction/theme_light_3d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 384,
+    "maskedRatio": 0.135,
+    "meanLum": 213.8,
+    "stdLum": 71.5,
+    "uniqueColors": 462,
+    "bg": {
+     "r": 255,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.71,
+    "nonBgRatio": 0.2862,
+    "inkRatio": 0.2456,
+    "saturatedRatio": 0.2043,
+    "darkRatio": 0,
+    "whiteRatio": 0.707,
+    "edgeRatio": 0.0406,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 384,
+     "areaRatio": 1.156
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "stageReadout": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "1440x900",
+   "theme": "light",
+   "screenshot": "shots/water-diffraction/theme_light_2d_1440x900.jpg",
+   "pixels": {
+    "w": 828,
+    "h": 692,
+    "maskedRatio": 0,
+    "meanLum": 236,
+    "stdLum": 18.4,
+    "uniqueColors": 155,
+    "bg": {
+     "r": 238,
+     "g": 255,
+     "b": 255
+    },
+    "bgShare": 0.83,
+    "nonBgRatio": 0.1702,
+    "inkRatio": 0.1633,
+    "saturatedRatio": 0.1655,
+    "darkRatio": 0,
+    "whiteRatio": 0.001,
+    "edgeRatio": 0.0125,
+    "bbox": {
+     "x": 0,
+     "y": 1,
+     "width": 247,
+     "height": 380,
+     "areaRatio": 0.164
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "2D 板书",
+    "errorBanner": "",
+    "loading": ""
+   }
+  },
+  {
+   "mode": "2d",
+   "viewport": "390x844",
+   "theme": "light",
+   "screenshot": "shots/water-diffraction/theme_light_2d_390x844.jpg",
+   "pixels": {
+    "w": 370,
+    "h": 446,
+    "maskedRatio": 0,
+    "meanLum": 210,
+    "stdLum": 25.3,
+    "uniqueColors": 163,
+    "bg": {
+     "r": 153,
+     "g": 221,
+     "b": 255
+    },
+    "bgShare": 0.224,
+    "nonBgRatio": 0.5566,
+    "inkRatio": 0.1952,
+    "saturatedRatio": 0.8538,
+    "darkRatio": 0,
+    "whiteRatio": 0.002,
+    "edgeRatio": 0.0545,
+    "bbox": {
+     "x": 0,
+     "y": 0,
+     "width": 370,
+     "height": 446,
+     "areaRatio": 1
+    }
+   },
+   "dom": {
+    "overlapCount": 0,
+    "overlaps": [],
+    "clipped": [],
+    "offscreen": [],
+    "docOverflowX": false
+   },
+   "text": {
+    "heading": "水波衍射 (遇障碍物)",
+    "kicker": "课堂演示模式",
+    "readoutDock": "",
+    "stageReadout": "",
+    "timeCurrent": "0.00s",
+    "timeTotal": "1.00s",
+    "modeBadge": "",
+    "errorBanner": "",
+    "loading": ""
+   }
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "issues": [],
+ "initial": {
+  "heading": "水波衍射 (遇障碍物)",
+  "kicker": "课堂演示模式",
+  "readoutDock": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+  "stageReadout": "水波槽衍射 | λ=4.0cm | 缝宽 a=5.0cm | 屏距 L=50cm\na/λ = 1.25 (明显衍射) | 主极大半角 53.1° | 振幅 A=1.0cm",
+  "timeCurrent": "0.00s",
+  "timeTotal": "1.00s",
+  "modeBadge": "3D 器材",
+  "errorBanner": "",
+  "loading": ""
+ },
+ "paramCheck": {
+  "mismatched": [],
+  "extra": [],
+  "count": 5
+ },
+ "dataDrawer": {
+  "svgCount": 2,
+  "pathCount": 2,
+  "polylineCount": 2,
+  "polylineEmpty": 0,
+  "rechartsLines": 0,
+  "chartHeadings": [
+   "模型原始图表",
+   "模型曲线"
+  ],
+  "figcaptions": [
+   "相对振幅 / 衍射角 theta (度) (°)",
+   "中央主极大相对高度 / 缝宽 a (cm)"
+  ],
+  "empties": [],
+  "sideEmpties": [
+   "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+  ],
+  "textLength": 278,
+  "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线相对振幅 / 衍射角 theta (度) (°)0 – 1 -60 °60 °中央主极大相对高度 / 缝宽 a (cm)1 – 1 1 cm50 cm实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型water-diffraction计算耗时0.20 ms极值统计ratio1.250maxI1.000halfWidthAngle53.130maxThetaDeg0firstMinimaDeg-52.800✓所有检查通过",
+  "hasNaN": false
+ },
+ "dataDrawerMobile": {
+  "screenshot": "shots/water-diffraction/data_drawer_390x844.jpg",
+  "docOverflowX": false,
+  "clipped": [],
+  "overlaps": [],
+  "stage": {
+   "x": 10,
+   "y": 256.5,
+   "w": 370,
+   "h": 338
+  },
+  "pixels": {
+   "w": 390,
+   "h": 844,
+   "maskedRatio": 0,
+   "meanLum": 96,
+   "stdLum": 94.1,
+   "uniqueColors": 1075,
+   "bg": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "bgShare": 0.205,
+   "nonBgRatio": 0.7934,
+   "inkRatio": 0.7682,
+   "saturatedRatio": 0.1495,
+   "darkRatio": 0.042,
+   "whiteRatio": 0.203,
+   "edgeRatio": 0.1169,
+   "bbox": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "areaRatio": 1
+   }
+  }
+ },
+ "formula": {
+  "len": 411,
+  "text": "按需讲解公式推导关闭公式说明水波衍射: lambda=4cm, a=5cm, ratio=a/lambda=1.25, 衍射强度=moderate, 半宽=53.1 deg推导过程1缝宽波长比ratio = a / lambdaa/lambda = 5/4 = 1.252衍射明显度判定ratio < 1 强; 1-3 中; 3-8 弱; >8 可忽略moderate3中央主极大半宽度sin(theta) = lambda / a (极小值位置)half-width angle = 53.13 deg核心公式衍射强度I(theta) = (sin(alpha)/alpha)^2, alpha = pi*a*sin(theta)/lambdaa = 5 cmlambda = 4 cm半宽度theta_min = arcsin(lambda/a)halfWidthAngle = 53.13010235415598 °",
+  "nan": false,
+  "mathNodes": 0
+ },
+ "fallback": {
+  "sceneId": "water-diffraction",
+  "checked": true,
+  "state": {
+   "banner": "⚠ 该实验 3D 渲染出错，已回退到 2D 画面",
+   "canvas2d": 1,
+   "loading": 0,
+   "modeBadge": "2D 板书",
+   "stageText": ""
+  },
+  "pixels": {
+   "w": 1440,
+   "h": 900,
+   "maskedRatio": 0,
+   "meanLum": 44.3,
+   "stdLum": 42.6,
+   "uniqueColors": 1071,
+   "bg": {
+    "r": 17,
+    "g": 17,
+    "b": 34
+   },
+   "bgShare": 0.25,
+   "nonBgRatio": 0.4987,
+   "inkRatio": 0.3305,
+   "saturatedRatio": 0.3104,
+   "darkRatio": 0.018,
+   "whiteRatio": 0.003,
+   "edgeRatio": 0.0672,
+   "bbox": {
+    "x": 0,
+    "y": 12,
+    "width": 1440,
+    "height": 888,
+    "areaRatio": 0.987
+   }
+  },
+  "status": "pass"
+ }
+}
