@@ -184,7 +184,7 @@ interface PlaybackCapabilities {
 | 静态参数 + 教学演示轴（引擎只有占位点） | 45 | 单步走演示轴 | `duration/120`（如 0.05 s） |
 | 静态示意（无时间过程） | 1（bohr） | 控件禁用 + 说明 | 不提供（按钮禁用） |
 
-全量 123 个实验的能力矩阵：`capability-matrix.json`（trajectory 72、event 1、demo 47、static 3；physical 73、demonstration 47、none 3）。
+全量 123 个实验的能力矩阵：`capability-matrix.json`（trajectory 72、event 1、demo 47、static 3；physical 72、demonstration 48、none 3）。
 
 ### 7.4 浏览器复验
 
@@ -218,10 +218,14 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 | `21fbcde` | 声波测试改用 SoundWaveformConstraint 类型 | 1 测试 |
 | `23cd7ce` | 同步测试统计（core 1311 / viz 2300 / 合计 3611） | README、docs/plan.md |
 | `20670df` | 报告、问题状态、能力矩阵、截图与探针证据 | `.wp02wp03-ext/` |
+| `75bb517` | 补全提交清单与代码补丁 | `.wp02wp03-ext/` |
+| `046cdb5` | prettier 格式统一（导入换行/断言排版） | store 与 3 个测试 |
+| `270e380` / `ee2a1ac` | 刷新代码补丁（证据目录，不进补丁） | `.wp02wp03-ext/` |
+| `a3d7a86` | 独立物理正确性测试报告 + issues.json 交付名 | `.wp02wp03-ext/` |
 
 说明：`3e10d7f` 与 `da4073b` 是一次「先改对数、再回退」的决策记录，原因见 5.2；两者合并后的净效果是卡文迪什 `step 0→1e-7`、量程 `1e-6..1e-3`，其余参数保持物理值渲染。
 
-代码补丁：`.wp02wp03-ext/wp02wp03-ext-code.patch`（`5ce9f71..HEAD`，排除证据目录）。
+代码补丁：`.wp02wp03-ext/wp02wp03-ext-code.patch`（`5ce9f71..a3d7a86`，排除证据目录）。
 
 ## 9. H. WP01 全量审计重跑
 
