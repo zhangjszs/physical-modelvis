@@ -2505,7 +2505,7 @@ body {
     overflow: hidden;
 }
 .classroom-data-side {
-    overflow-y: auto;
+    overflow: visible;
     border-left: 1px solid var(--glass-border);
     padding: 12px;
 }
@@ -2748,11 +2748,11 @@ body {
     border-radius: 8px;
     padding: 3px;
     margin-bottom: 12px;
-    overflow-x: auto;
+    flex-wrap: wrap;
 }
 .stepper-btn {
-    flex: 1;
-    min-width: fit-content;
+    flex: 1 1 84px;
+    min-width: 0;
     padding: 5px 8px;
     font-size: 11px;
     font-weight: 600;
@@ -4117,4 +4117,55 @@ body {
         height: max(var(--canvas-min-h), 460px);
         min-height: 460px;
     }
+}
+
+
+.classroom-stage .stage-toolbar {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+.classroom-stage .stage-heading {
+    min-width: min(100%, 210px);
+    max-width: 100%;
+}
+.classroom-stage .stage-actions {
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 4px;
+}
+.classroom-stage .stage-actions .btn {
+    white-space: nowrap;
+    padding-inline: 8px;
+}
+.classroom-stage .playback-controls {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+}
+.playback-timeline {
+    flex: 1 1 185px;
+}
+.playback-timeline .timeline-slider {
+    min-width: 0;
+    width: 0;
+}
+.playback-timeline .time-label {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+.static-board-note {
+    color: var(--text2);
+    font-size: 12px;
+}
+.classroom-stage:has(> .stage-viewport > .canvas-wrapper:not(.canvas-wrapper--pendulum)) {
+    overflow-y: auto;
+}
+.stage-viewport:has(> .canvas-wrapper:not(.canvas-wrapper--pendulum)) {
+    min-height: calc(var(--canvas-min-h) + 2px);
+}
+.classroom-stage:has(> .stage-viewport > .canvas-wrapper:not(.canvas-wrapper--pendulum)) > .classroom-data-drawer-wrapper {
+    max-height: none;
+}
+.classroom-data-drawer .graph-panel {
+    min-width: 0;
+    align-self: start;
 }

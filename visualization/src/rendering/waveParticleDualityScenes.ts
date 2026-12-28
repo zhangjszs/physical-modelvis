@@ -11,7 +11,7 @@
  * 设计原则：纯函数 + 屏幕坐标, 零依赖 React/Zustand/CoordinateTransformer
  */
 import type { SimulationResult } from 'physics-core';
-import { clamp, clearScene, drawTitle, drawHud, drawArrow } from './renderingUtils';
+import { clamp, clearScene, drawTitle, drawBoardValues, drawHud, drawArrow } from './renderingUtils';
 import {
     wienPeakWavelength,
     stefanBoltzmannExitance,
@@ -150,7 +150,7 @@ export function drawElectronDiffractionScene(o: ModernSceneOptions): void {
     const lambdaPm = lambda * 1e12;
 
     // 左: 加速 + 晶体
-    const cy0 = h * 0.5;
+    const cy0 = (h + 76) / 2;
     ctx.fillStyle = COL.cyan;
     ctx.beginPath();
     ctx.arc(w * 0.08, cy0, 10, 0, Math.PI * 2);
@@ -164,7 +164,7 @@ export function drawElectronDiffractionScene(o: ModernSceneOptions): void {
     drawArrow(ctx, w * 0.08 + 12, cy0, w * 0.28, cy0, COL.cyan);
     // 晶体点阵
     const gx = w * 0.32,
-        gy = h * 0.5;
+        gy = (h + 76) / 2;
     ctx.fillStyle = isDark ? '#64748b' : '#475569';
     for (let i = -2; i <= 2; i++)
         for (let j = -2; j <= 2; j++) {
@@ -180,15 +180,16 @@ export function drawElectronDiffractionScene(o: ModernSceneOptions): void {
 
     // 右: 衍射屏 (同心环)
     const sx = w * 0.68,
-        sy = h * 0.5;
+        sy = (h + 76) / 2;
     ctx.strokeStyle = isDark ? '#475569' : '#64748b';
     ctx.lineWidth = 2;
-    ctx.strokeRect(sx - w * 0.26, sy - h * 0.34, w * 0.52, h * 0.68);
-    const baseR = h * 0.05;
-    const scale = (h * 0.3) / (5 * REF_LAMBDA_PM);
+    ctx.strokeRect(sx - w * 0.26, sy - (h - 84) * 0.46, w * 0.52, (h - 84) * 0.92);
+    const limit = Math.min(w * 0.24, (h - 84) * 0.43);
+    const baseR = limit * 0.12;
+    const scale = (limit * 0.86) / (5 * REF_LAMBDA_PM);
     for (let k = 1; k <= 5; k++) {
         const r = baseR + k * lambdaPm * scale;
-        if (r > h * 0.32) break;
+        if (r > limit) break;
         ctx.strokeStyle = `hsla(${200 - k * 18}, 80%, 60%, 0.9)`;
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -209,16 +210,11 @@ export function drawElectronDiffractionScene(o: ModernSceneOptions): void {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: '加速电压 V', value: `${(V / 1000).toFixed(1)} kV` },
-            { label: 'λ(德布罗意)', value: `${lambdaPm.toFixed(1)} pm` },
-            { label: '公式', value: 'λ=h/√(2meV)' }
-        ],
-        { boxW: 230, lineH: 16 }
-    );
+    drawBoardValues(ctx, w, isDark, [
+        `V = ${(V / 1000).toFixed(1)} kV`,
+        `λ = ${lambdaPm.toFixed(1)} pm`,
+        'λ=h/√(2meV)'
+    ]);
 }
 
 function formatOpticalLength(meters: number): string {

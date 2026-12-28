@@ -122,7 +122,9 @@ export const STATIC_SCENE_DEMO_DURATION_S = 6;
 export const MIN_PLAYABLE_DURATION_S = 1e-4;
 
 /** 播放控件使用的时长：有真实运动轨迹用引擎时长，静态/近零时长回退到演示时长 */
-export function getPlaybackDuration(trajectories: TrajectoryPoint[][]): number {
+export function getPlaybackDuration(trajectories: TrajectoryPoint[][], state?: DemoState): number {
+    const demo = state && configuredDemoDuration(state);
+    if (demo !== undefined) return demo;
     const total = getTotalDuration(trajectories);
     return total >= MIN_PLAYABLE_DURATION_S ? total : STATIC_SCENE_DEMO_DURATION_S;
 }
@@ -131,4 +133,15 @@ export function getPlaybackDuration(trajectories: TrajectoryPoint[][]): number {
 export function getTimeStep(trajectories: TrajectoryPoint[][]): number {
     if (!trajectories[0] || trajectories[0].length < 2) return 0.01;
     return trajectories[0][1]!.t - trajectories[0][0]!.t;
+}
+
+type DemoState = { currentScene: string; parameters: Record<string, number> };
+const demoScenes = new Set(['water-diffraction', 'hologram', 'oil-film', 'electron-diffraction', 'bohr-orbit']);
+
+/** 扫描横坐标与单帧占位点不代表经过时间。仅这些场景使用配置的展示时长。 */
+export function configuredDemoDuration({ currentScene, parameters }: DemoState) {
+    const seconds = parameters['duration'];
+    return demoScenes.has(currentScene) && seconds !== undefined && Number.isFinite(seconds) && seconds > 0
+        ? seconds
+        : undefined;
 }

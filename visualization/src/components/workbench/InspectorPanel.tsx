@@ -9,6 +9,7 @@ import { getClassroomScript } from '../../scenes/classroomScripts';
 import { useSceneRig } from './useSceneRig';
 
 interface InspectorPanelProps {
+    renderMode?: '2d' | '3d';
     onRunSimulation: () => void;
     onScheduleSimulation: () => void;
     reopenHost?: HTMLSpanElement | null;
@@ -27,7 +28,12 @@ function isNarrowViewport(): boolean {
 }
 
 /** 检查器侧栏：课堂教案 + 参数面板 + 参数对比 + 图层开关 */
-export function InspectorPanel({ onRunSimulation, onScheduleSimulation, reopenHost }: InspectorPanelProps) {
+export function InspectorPanel({
+    renderMode = '3d',
+    onRunSimulation,
+    onScheduleSimulation,
+    reopenHost
+}: InspectorPanelProps) {
     const currentScene = useSimulationStore(s => s.currentScene);
     const { is3DScene } = useSceneRig(currentScene);
     const hasScript = Boolean(getClassroomScript(currentScene));
@@ -81,7 +87,9 @@ export function InspectorPanel({ onRunSimulation, onScheduleSimulation, reopenHo
                                 ⚙️ 参数调试
                             </button>
                         </div>
-                        <strong className="stage-mode-badge">{is3DScene ? '3D 器材' : 'Canvas'}</strong>
+                        <strong className="stage-mode-badge">
+                            {is3DScene && renderMode === '3d' ? '3D 器材' : '2D 板书'}
+                        </strong>
                         <button
                             type="button"
                             className="inspector-collapse-btn"

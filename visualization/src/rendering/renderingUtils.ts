@@ -129,7 +129,7 @@ export function drawTitle(
     ctx.font = `bold ${size}px sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText(title, w / 2, y);
+    ctx.fillText(title, w / 2, y, Math.max(1, w - 16));
 }
 
 /** 副标题（字号 13，灰色） */
@@ -1046,4 +1046,19 @@ export function placeholder(ctx: CanvasRenderingContext2D, w: number, h: number,
     ctx.fillText('点击「运行仿真」开始', w / 2, h / 2);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
+}
+
+/** 标题下独立读数行。窄屏按两行排版，避免悬浮框覆盖示意图。 */
+export function drawBoardValues(ctx: CanvasRenderingContext2D, w: number, isDark: boolean, values: string[]) {
+    ctx.save();
+    ctx.fillStyle = textColor(isDark);
+    ctx.font = '12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const columns = w < 480 ? 2 : values.length;
+    const cell = (w - 12) / columns;
+    values.forEach((value, i) =>
+        ctx.fillText(value, 6 + ((i % columns) + 0.5) * cell, 49 + Math.floor(i / columns) * 17, cell - 6)
+    );
+    ctx.restore();
 }

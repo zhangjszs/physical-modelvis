@@ -28,12 +28,13 @@ function EquipmentLoading() {
 }
 
 interface SceneStageProps {
+    onFallback?: () => void;
     renderMode?: '3d' | '2d';
     dataOpen?: boolean;
 }
 
 /** 舞台视口：3D 器材装载（支持 3D/2D 模式切换与失败回退 2D Canvas） */
-export function SceneStage({ renderMode = '3d', dataOpen = false }: SceneStageProps) {
+export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }: SceneStageProps) {
     const [compact, setCompact] = useState(false);
     const [portrait, setPortrait] = useState(false);
     const [shortPortrait, setShortPortrait] = useState(false);
@@ -68,6 +69,9 @@ export function SceneStage({ renderMode = '3d', dataOpen = false }: SceneStagePr
     // 用户会对着永久 spinner 什么也做不了
     const show3D = is3DScene && renderMode === '3d' && !rigError;
 
+    useEffect(() => {
+        if (rigError && renderMode === '3d') onFallback?.();
+    }, [rigError, renderMode, onFallback]);
     const dockRigReadout = show3D && rigReadoutKeys(currentScene).length > 0;
     const dockReadout =
         show3D &&
@@ -77,6 +81,8 @@ export function SceneStage({ renderMode = '3d', dataOpen = false }: SceneStagePr
         <>
             <div className="stage-viewport">
                 <ErrorBoundary
+                    key={show3D ? '3d' : '2d'}
+                    onError={show3D ? onFallback : undefined}
                     label="3D 实验舞台"
                     fallback={
                         <Suspense
@@ -134,7 +140,7 @@ export function SceneStage({ renderMode = '3d', dataOpen = false }: SceneStagePr
             {(dockReadout || dockRigReadout) && (
                 <div className={dockRigReadout ? 'rig-readout-dock' : 'pendulum-readout-dock'} ref={setReadoutDock} />
             )}
-            {rigError && (
+            {rigError && renderMode === '3d' && !onFallback && (
                 <div className="equipment-error" role="alert">
                     ⚠ {rigError}
                 </div>

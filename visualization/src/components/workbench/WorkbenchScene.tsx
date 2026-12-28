@@ -141,7 +141,13 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
         }
     }, [narrow]);
 
-    const [renderMode, setRenderMode] = useState<'3d' | '2d'>('3d');
+    const [requestedMode, setRenderMode] = useState<'3d' | '2d'>('3d');
+    const [failedScene, setFailedScene] = useState<string | null>(null);
+    const failed = failedScene === currentScene;
+    const renderMode = failed ? '2d' : requestedMode;
+    useEffect(() => {
+        setFailedScene(null);
+    }, [currentScene]);
     const is3DScene = hasSceneRig(currentScene);
 
     const scene = scenes.find(s => s.id === currentScene);
@@ -198,7 +204,10 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                                 <button
                                     type="button"
                                     className={`btn btn-sm ${renderMode === '3d' ? 'btn-primary' : 'btn-secondary'}`}
-                                    onClick={() => setRenderMode('3d')}
+                                    onClick={() => {
+                                        setFailedScene(null);
+                                        setRenderMode('3d');
+                                    }}
                                     title="切换到 3D 实验器材仿真模式"
                                 >
                                     🧊 3D 器材
@@ -206,7 +215,10 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                                 <button
                                     type="button"
                                     className={`btn btn-sm ${renderMode === '2d' ? 'btn-primary' : 'btn-secondary'}`}
-                                    onClick={() => setRenderMode('2d')}
+                                    onClick={() => {
+                                        setFailedScene(null);
+                                        setRenderMode('2d');
+                                    }}
                                     title="切换到 2D 板书示意模式"
                                 >
                                     📐 2D 板书
@@ -241,7 +253,16 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                     </p>
                 )}
                 {recordingError && currentScene === 'simple-pendulum' && <p role="alert">无法加载独立 CSV 演示</p>}
-                <SceneStage renderMode={renderMode} dataOpen={dataOpen} />
+                {failed && (
+                    <div className="equipment-error" role="alert">
+                        ⚠ 该实验 3D 渲染出错，已回退到 2D 画面
+                    </div>
+                )}
+                <SceneStage
+                    renderMode={renderMode}
+                    dataOpen={dataOpen}
+                    onFallback={() => setFailedScene(currentScene)}
+                />
                 <PlaybackControls />
 
                 {dataOpen && <DataDrawer onClose={() => setDataOpen(false)} />}
@@ -249,6 +270,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
 
             {!recorded && (
                 <InspectorPanel
+                    renderMode={renderMode}
                     onRunSimulation={runSimulation}
                     onScheduleSimulation={scheduleSimulation}
                     reopenHost={narrow ? inspectorReopenHost : null}

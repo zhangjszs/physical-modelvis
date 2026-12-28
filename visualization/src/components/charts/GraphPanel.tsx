@@ -68,7 +68,7 @@ function formatXAxisCoordinate(value: number): string {
 
 /** 数值刻度使用较短标签，提示及采样坐标仍保留原精度。 */
 function formatTimeAxisTick(value: number): string {
-    return String(Number(value.toPrecision(6)));
+    return String(Number(Math.abs(value) >= 1 ? value.toFixed(2) : value.toPrecision(6)));
 }
 
 /** 在本次运行覆盖的横坐标范围内取值。 */

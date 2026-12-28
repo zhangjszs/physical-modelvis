@@ -131,7 +131,7 @@ export function MeasurementToolbox() {
         const currentDtMs = speed > 0.01 ? (flagWidth / speed) * 1000 : null;
 
         // 根据时间戳比对穿过门 A 与门 B 的时刻
-        const totalDuration = getPlaybackDuration(simulationResult.trajectories);
+        const totalDuration = getPlaybackDuration(simulationResult.trajectories, useSimulationStore.getState());
         const normTime = currentTime / Math.max(0.01, totalDuration);
 
         // 门 A 在 20%~40% 路径区间响应，门 B 在 50%~80% 区间响应

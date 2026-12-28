@@ -513,7 +513,7 @@ export function drawProjectileScene(
     const left = width * 0.1;
     const right = width * 0.9;
     const bottom = height - 78;
-    const top = narrow ? 170 : 64;
+    const top = Math.min(174, bottom - 30);
     const scale = Math.min((right - left) / Math.max(0.5, maxX), (bottom - top) / Math.max(0.5, maxY));
     const ox = left;
     const oy = bottom;
@@ -631,7 +631,7 @@ export function drawProjectileScene(
             ...(showTrace ? traceLegendRows(false) : []),
             ...(sample?.acceleration ? [{ label: quantityLegend('acceleration'), value: '4 px/(m/s²)' }] : [])
         ],
-        narrow ? { boxW: width - 18, boxY: 30, font: '11px monospace', lineH: 12 } : undefined
+        { boxW: Math.min(width - 18, 310), boxY: 30, font: '11px monospace', lineH: 12 }
     );
     if (narrow) {
         drawInfoBar(

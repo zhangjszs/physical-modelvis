@@ -718,7 +718,7 @@ export function EquipmentStage({
             }
 
             if (simulationResult && isPlaying && !managed) {
-                const total = getPlaybackDuration(simulationResult.trajectories);
+                const total = getPlaybackDuration(simulationResult.trajectories, useSimulationStore.getState());
                 const next = now + delta * playbackSpeed;
                 if (next >= total) {
                     setCurrentTime(total);

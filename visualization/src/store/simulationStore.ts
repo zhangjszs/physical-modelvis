@@ -5,6 +5,7 @@ import { createManagedPlaybackController } from '../scientific/managedPlaybackCo
 import type { SimulationState, VisibleLayers, GraphType } from '../types/visualization';
 import { loadAllScenes, getDefaultParams } from '../scenes/sceneRegistry';
 import {
+    configuredDemoDuration,
     getPlaybackDuration,
     findFrameIndex,
     collisionEventTime,
@@ -318,7 +319,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
             return;
         }
         const trajectories = simulationResult.trajectories;
-        const totalDuration = getPlaybackDuration(trajectories);
+        const totalDuration = getPlaybackDuration(trajectories, get());
         const clamped = Math.max(0, Math.min(t, totalDuration));
         // 二分查找 O(log n) — 与 findFrameIndex 保持一致, 避免每帧 O(n) 线性扫描
         const idx = findFrameIndex(trajectories, clamped);
@@ -352,6 +353,11 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
             playbackTimeline.step(1);
             return;
         }
+        const demo = configuredDemoDuration(get());
+        if (demo !== undefined) {
+            get().setCurrentTime(get().currentTime + demo / 100);
+            return;
+        }
         const points = simulationResult.trajectories[0] ?? [];
         const next = Math.min(currentFrameIndex + 1, points.length - 1);
         set({ currentFrameIndex: next, currentTime: points[next]?.t ?? 0 });
@@ -362,6 +368,11 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
         if (!simulationResult) return;
         if (ownsManagedPlayback(simulationResult)) {
             playbackTimeline.step(-1);
+            return;
+        }
+        const demo = configuredDemoDuration(get());
+        if (demo !== undefined) {
+            get().setCurrentTime(get().currentTime - demo / 100);
             return;
         }
         const points = simulationResult.trajectories[0] ?? [];

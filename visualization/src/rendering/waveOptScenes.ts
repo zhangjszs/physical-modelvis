@@ -21,6 +21,7 @@ import {
     clearScene,
     drawTitle,
     drawSubtitle,
+    drawBoardValues,
     clamp,
     roundRectPath,
     drawArrow,
@@ -149,16 +150,16 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
 export function drawWaterDiffractionScene(o: WaveOptSceneOptions) {
     const { ctx, width: w, height: h, isDark, params, currentTime: t, simulationResult } = o;
     clearScene(ctx, w, h, isDark);
-    drawTitle(ctx, '水波单缝衍射', w, isDark, { size: 20, y: 32 });
-
-    const lambda = params.wavelength ?? 30;
-    const slitWidth = params.slitWidth ?? 60;
-    const sourceX = 60;
-    const sourceY = h / 2;
-    const slitX = w * 0.5;
-    const borderTop = 20;
-    const borderBottom = h - 60;
-
+    const lambda = params.wavelength ?? 4;
+    const slitWidth = params.slitWidth ?? 5;
+    const borderTop = 48,
+        borderBottom = h - 47;
+    const sourceY = (borderTop + borderBottom) / 2;
+    const slitX = w * 0.46;
+    const radius = Math.max(1, Math.min(w * 0.49, (borderBottom - borderTop) / 2));
+    const scale = Math.min(radius / Math.max(12, lambda * 3), (radius * 1.65) / slitWidth);
+    const pitch = lambda * scale;
+    const gap = slitWidth * scale;
     // 水池背景
     const grad = ctx.createLinearGradient(0, 0, 0, h);
     grad.addColorStop(0, isDark ? '#0c4a6e' : '#bae6fd');
@@ -166,64 +167,49 @@ export function drawWaterDiffractionScene(o: WaveOptSceneOptions) {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // 入射波 (平行直线)
+    drawTitle(ctx, '水波单缝衍射', w, isDark, { size: 18, y: 29 });
+    const engMax = simulationResult?.diagnostics?.maxValues;
+    const ratio = engMax?.['ratio'] ?? slitWidth / lambda;
+    const halfWidthDeg = engMax?.['halfWidthAngle'];
+    const mode = ratio < 2 ? '明显衍射' : '近似直线传播';
+    // 同一厘米比例和相位；波前向右传播，速度仅供演示。
+    const phase = (t * 1.25) % 1;
     ctx.strokeStyle = isDark ? '#7dd3fc' : '#0369a1';
     ctx.lineWidth = 1.5;
-    const numWaves = 6;
-    for (let i = 0; i < numWaves; i++) {
-        const yOff = ((i - (numWaves - 1) / 2) * (h - 80)) / numWaves + 40;
+    for (let x = slitX - (1 - phase) * pitch; x > 6; x -= pitch) {
         ctx.beginPath();
-        for (let x = sourceX; x < slitX; x++) {
-            const phase = ((x - sourceX) / lambda - t * 2) * 2 * Math.PI;
-            const yy = yOff + 6 * Math.sin(phase);
-            if (x === sourceX) ctx.moveTo(x, yy);
-            else ctx.lineTo(x, yy);
-        }
+        ctx.moveTo(x, borderTop);
+        ctx.lineTo(x, borderBottom);
         ctx.stroke();
     }
-
-    // 带缝的挡板
-    ctx.fillStyle = isDark ? '#475569' : '#94a3b8';
-    ctx.fillRect(slitX - 3, borderTop, 6, sourceY - slitWidth / 2 - borderTop);
-    ctx.fillRect(slitX - 3, sourceY + slitWidth / 2, 6, borderBottom - sourceY - slitWidth / 2);
-
-    // 缝后波: 若 slit >> λ 为近似直线, 否则圆扩散 (引擎无逐时波形数据, 动画为合理示意图)
-    const engMax = simulationResult?.diagnostics?.maxValues as { ratio?: number; halfWidthAngle?: number } | undefined;
-    const ratio = engMax?.ratio ?? slitWidth / lambda;
+    ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+    ctx.fillRect(slitX - 3, borderTop, 6, sourceY - gap / 2 - borderTop);
+    ctx.fillRect(slitX - 3, sourceY + gap / 2, 6, borderBottom - sourceY - gap / 2);
     ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
-    ctx.lineWidth = 2;
-    const waveCount = 5;
-    for (let n = 1; n <= waveCount; n++) {
-        const r = n * lambda + ((t * 30) % lambda);
-        if (r <= 0) continue;
+    for (let r = phase * pitch; r < radius; r += pitch) {
         ctx.beginPath();
-        ctx.globalAlpha = 1 - n * 0.15;
-        if (ratio < 2) {
-            // 衍射明显 — 半圆
-            ctx.arc(slitX, sourceY, r, -Math.PI / 2, Math.PI / 2, false);
-        } else {
-            // 近似直线 — 矩形波前
-            ctx.moveTo(slitX + r, sourceY - ((h - 80) / 2 / numWaves) * n);
-            ctx.lineTo(slitX + r, sourceY + ((h - 80) / 2 / numWaves) * n);
+        ctx.globalAlpha = 1 - (0.55 * r) / radius;
+        if (ratio < 2) ctx.arc(slitX, sourceY, r, -Math.PI / 2, Math.PI / 2);
+        else {
+            ctx.moveTo(slitX + r, sourceY - gap / 2);
+            ctx.lineTo(slitX + r, sourceY + gap / 2);
         }
         ctx.stroke();
     }
     ctx.globalAlpha = 1;
-
-    // HUD
-    const mode = ratio < 2 ? '明显衍射' : '近似直线传播';
-    const halfWidthDeg = engMax?.halfWidthAngle;
-    drawSubtitle(
-        ctx,
-        `波长 λ = ${lambda}px | 缝宽 a = ${slitWidth}px | a/λ = ${ratio.toFixed(1)} | ${mode}${
-            halfWidthDeg !== undefined ? ` | 主极大半宽 ${halfWidthDeg.toFixed(1)}°` : ''
-        }`,
-        20,
-        h - 20,
-        isDark
+    ctx.fillStyle = isDark ? '#e0f2fe' : '#0c4a6e';
+    ctx.font = '13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`λ = ${lambda} cm   ·   a = ${slitWidth} cm`, w / 2, h - 26, w - 12);
+    ctx.fillText(
+        `a/λ = ${ratio.toFixed(1)} | ${mode}${halfWidthDeg !== undefined ? ` | 主极大半宽 ${halfWidthDeg.toFixed(1)}°` : ''}`,
+        w / 2,
+        h - 9,
+        w - 12
     );
 }
 
+// 波动与光学
 // ========== 2.5 声波干涉 (双喇叭) ==========
 
 export function drawSoundInterferenceScene(o: WaveOptSceneOptions): void {
@@ -1069,16 +1055,40 @@ export function drawHologramScene(o: WaveOptSceneOptions) {
     const lambdaNm = params.wavelength ?? 632.8;
     const ar = params.refAmp ?? 1;
     const ao = params.objAmp ?? 0.5;
-    const k = (2 * Math.PI) / (lambdaNm * 1e-9);
-    const lambda = lambdaNm * 1e-9;
-    const fringeSpacing = lambda / Math.max(Math.abs(Math.sin(thr) - Math.sin(tho)), 1e-3); // m
-
-    const plateX = w * 0.62;
-    const plateTop = h * 0.18;
-    const plateH = h * 0.5;
-    // 参考光 (上) 与 物光 (下) 入射
-    drawArrow(ctx, w * 0.1, plateTop + 20, plateX, plateTop + 20, RED, '参考光');
-    drawArrow(ctx, w * 0.1, plateTop + plateH - 20, plateX, plateTop + plateH - 20, GREEN, '物光');
+    const difference = Math.sin(thr) - Math.sin(tho);
+    const fringeSpacing = (lambdaNm * 1e-9) / Math.abs(difference);
+    const plateX = w * 0.65;
+    const plateTop = 82;
+    const plateH = Math.max(30, h - plateTop - 45);
+    const hitX = plateX - 14,
+        hitY = plateTop + plateH / 2;
+    drawBoardValues(ctx, w, isDark, [
+        `λ = ${lambdaNm.toFixed(1)} nm`,
+        `参考光 ${params.refAngle ?? 30}°`,
+        `物光 ${params.objAngle ?? -10}°`
+    ]);
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = isDark ? '#94a3b8' : '#475569';
+    ctx.beginPath();
+    ctx.moveTo(10, hitY);
+    ctx.lineTo(hitX, hitY);
+    ctx.stroke();
+    ctx.restore();
+    // 以干板法线为零度，正角从上方入射，保持像素坐标等比例。
+    for (const [angle, color] of [
+        [thr, RED],
+        [tho, GREEN]
+    ] as const) {
+        const dx = Math.min(hitX - 14, (plateH * 0.46) / Math.max(1e-6, Math.abs(Math.tan(angle))));
+        drawArrow(ctx, hitX - dx, hitY - dx * Math.tan(angle), hitX, hitY, color);
+    }
+    ctx.font = 'bold 13px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = RED;
+    ctx.fillText('参考光', 12, plateTop + 4);
+    ctx.fillStyle = GREEN;
+    ctx.fillText('物光', 12, plateTop + plateH);
     // 干板
     ctx.fillStyle = isDark ? '#1e293b' : '#e2e8f0';
     ctx.strokeStyle = isDark ? '#64748b' : '#475569';
@@ -1089,38 +1099,29 @@ export function drawHologramScene(o: WaveOptSceneOptions) {
     const phaseShift = t * 0.6;
     for (let y = 0; y < plateH; y += 2) {
         const yy = plateTop + y;
-        const Int = ar * ar + ao * ao + 2 * ar * ao * Math.cos(k * yy * (Math.sin(thr) - Math.sin(tho)) + phaseShift);
+        const Int =
+            ar * ar +
+            ao * ao +
+            2 * ar * ao * Math.cos((2 * Math.PI * (yy - hitY) * 1e-7 * difference) / (lambdaNm * 1e-9) + phaseShift);
         const norm = clamp(Int / (ar * ar + ao * ao + 2 * ar * ao + 1e-6), 0, 1);
         const c = Math.floor(255 * norm);
         ctx.fillStyle = `rgb(${c},${c},${Math.floor(c * 0.7)})`;
         ctx.fillRect(plateX - 14, yy, 14, 2);
     }
     // 再现光束 (重建)
-    drawArrow(ctx, plateX + 30, plateTop + plateH / 2, plateX + 160, plateTop + plateH / 2 - 60, BLUE, '再现');
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: 'λ', value: `${lambdaNm.toFixed(1)} nm` },
-            { label: 'θr-θo', value: `${(((thr - tho) * 180) / Math.PI).toFixed(0)}°` },
-            { label: 'Λ', value: `${(fringeSpacing * 1e6).toFixed(2)} μm` }
-        ],
-        {
-            boxX: 8,
-            boxY: 32,
-            boxW: 156,
-            lineH: 20,
-            borderRadius: 8,
-            bgAlpha: { dark: 0.7, light: 0.82 },
-            font: '13px sans-serif',
-            textBaseline: 'alphabetic',
-            textStartY: 54,
-            twoColumn: true,
-            valueX: 62,
-            boxH: 70
-        }
+    drawArrow(ctx, plateX + 16, hitY, w - 14, hitY - plateH * 0.22, BLUE);
+    ctx.fillStyle = BLUE;
+    ctx.textAlign = 'center';
+    ctx.fillText('再现', (plateX + w) / 2, hitY + 20);
+    ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
+    ctx.fillText(
+        Number.isFinite(fringeSpacing)
+            ? `条纹间距 Λ = λ/|sinθr−sinθo| = ${(fringeSpacing * 1e6).toFixed(2)} μm`
+            : '两束光同向，无空间条纹',
+        w / 2,
+        h - 16,
+        w - 16
     );
-    drawSubtitle(ctx, `条纹间距 Λ = λ/|sinθr−sinθo| = ${(fringeSpacing * 1e6).toFixed(2)} μm`, 20, h - 20, isDark);
 }
 
 export function drawTotalInternalReflectionScene(o: WaveOptSceneOptions): void {

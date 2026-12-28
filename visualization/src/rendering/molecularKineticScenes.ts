@@ -15,6 +15,7 @@ import {
     roundRectPath,
     clearScene,
     drawTitle,
+    drawBoardValues,
     drawHud,
     drawInfoBar,
     drawEmptyState,
@@ -464,8 +465,10 @@ export function drawOilFilmScene(o: ThermalSceneOptions): void {
     const concentration = params['oilConcentration'] ?? 500;
     const dropsPerMl = params['dropsPerMl'] ?? 50;
     const filmArea = params['filmArea'] ?? 200;
-    const volumeMm3 = 1000 / Math.max(concentration * dropsPerMl, 1e-6);
-    const diameterNm = (volumeMm3 / Math.max(filmArea, 1e-6)) * 1e6;
+    const values = simulationResult?.diagnostics?.maxValues;
+    const volumeMm3 = values?.['vo'] !== undefined ? values['vo'] * 1e9 : 1000 / (concentration * dropsPerMl);
+    // 1 cm² = 100 mm²，1 mm = 10⁶ nm。
+    const diameterNm = values?.['dNm'] ?? (volumeMm3 / (filmArea * 100)) * 1e6;
     const cx = w * 0.52;
     const cy = h * 0.52;
     const rx = Math.min(w * 0.28, 130 + filmArea * 0.12);
@@ -485,17 +488,12 @@ export function drawOilFilmScene(o: ThermalSceneOptions): void {
         ctx.arc(cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r, 2.4, 0, Math.PI * 2);
         ctx.fill();
     }
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: 'V_drop', value: `${volumeMm3.toFixed(3)} mm3` },
-            { label: 'S', value: `${filmArea.toFixed(1)} cm2` },
-            { label: 'd', value: `${diameterNm.toFixed(2)} nm` }
-        ],
-        { boxW: 200, lineH: 16 }
-    );
-    drawInfoBar(ctx, w, h, '单分子油膜近似: d = V / S, 面积越大估算直径越小', isDark, { height: 22, yOffset: 34 });
+    drawBoardValues(ctx, w, isDark, [
+        `纯油酸 V = ${volumeMm3.toFixed(3)} mm³`,
+        `S = ${filmArea.toFixed(1)} cm²`,
+        `d = ${diameterNm.toFixed(2)} nm`
+    ]);
+    drawInfoBar(ctx, w, h, '单分子油膜近似   d = V / S', isDark, { height: 22, yOffset: 34 });
     if (!simulationResult) drawEmptyState(ctx, w, h, isDark);
 }
 

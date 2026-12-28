@@ -83,6 +83,20 @@ describe('frameUtils', () => {
             { t: 7.147e-11, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }
         ];
         expect(getPlaybackDuration([nearZero])).toBe(STATIC_SCENE_DEMO_DURATION_S);
+        for (const currentScene of [
+            'water-diffraction',
+            'hologram',
+            'oil-film',
+            'bohr-orbit',
+            'electron-diffraction'
+        ]) {
+            const state = { currentScene, parameters: { duration: 2.5 } };
+            expect(getPlaybackDuration([makePoints(101, 1)], state)).toBe(2.5);
+            expect(getPlaybackDuration([[single]], state)).toBe(2.5);
+        }
+        expect(
+            getPlaybackDuration([makePoints(6, 1)], { currentScene: 'alpha-scattering', parameters: { duration: 2 } })
+        ).toBe(5);
     });
 
     it('getTimeStep returns dt', () => {

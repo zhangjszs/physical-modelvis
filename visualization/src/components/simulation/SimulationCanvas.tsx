@@ -1481,7 +1481,7 @@ export function SimulationCanvas() {
                 !ownsManagedPlayback(simulationResultRef.current)
             ) {
                 const trajectories = simulationResultRef.current.trajectories;
-                const totalDuration = getPlaybackDuration(trajectories);
+                const totalDuration = getPlaybackDuration(trajectories, useSimulationStore.getState());
                 const newTime = currentTimeRef.current + delta * playbackSpeedRef.current;
                 if (newTime >= totalDuration) {
                     setCurrentTime(totalDuration);

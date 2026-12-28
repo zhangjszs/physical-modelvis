@@ -9,7 +9,7 @@
  */
 import type { SimulationResult } from 'physics-core';
 import { chartsOf } from 'physics-core';
-import { clamp, clearScene, drawTitle, drawHud, drawGlowCircle } from './renderingUtils';
+import { clearScene, drawTitle, drawBoardValues, drawGlowCircle } from './renderingUtils';
 
 export interface ModernSceneOptions {
     ctx: CanvasRenderingContext2D;
@@ -105,9 +105,12 @@ export function readEngineBohrLevels(result: SimulationResult | null): Map<numbe
 function wavelengthToColor(nm: number): string {
     if (nm < 380) return '#7c3aed';
     if (nm > 750) return '#7f1d1d';
-    const t = clamp((nm - 380) / (750 - 380), 0, 1);
-    const hue = 270 - t * 250; // 紫(270)→红(20)
-    return `hsl(${hue.toFixed(0)}, 90%, 60%)`;
+    if (nm >= 620) return '#ff3647';
+    if (nm >= 590) return '#ff922b';
+    if (nm >= 560) return '#facc15';
+    if (nm >= 500) return '#34d399';
+    if (nm >= 480) return '#22d3ee';
+    return nm >= 425 ? '#6574ff' : '#a855f7';
 }
 
 export function drawBohrScene(o: ModernSceneOptions): void {
@@ -139,13 +142,14 @@ export function drawBohrScene(o: ModernSceneOptions): void {
         return (1 / (Rydberg * (1 / (n1 * n1) - 1 / (n2 * n2)))) * 1e9;
     };
 
-    // 左半: 能级图 (能量轴水平, 越负越靠左)
-    const leftX = 60,
-        topY = 70,
-        botY = h - 60;
-    const xE0 = leftX + (w * 0.42 - leftX);
+    // 能量向上增加。示意图等距排列，数值标签保留实际能量。
+    const leftX = 68,
+        topY = 91,
+        botY = h - 26;
+    const xE0 = w * 0.41;
+    const levelY = (n: number) => botY - ((n - 1) / (maxN - 1)) * (botY - topY);
     for (let n = 1; n <= maxN; n++) {
-        const y = topY + ((n - 1) / (maxN - 1)) * (botY - topY);
+        const y = levelY(n);
         ctx.strokeStyle = isDark ? '#475569' : '#94a3b8';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -162,18 +166,19 @@ export function drawBohrScene(o: ModernSceneOptions): void {
     ctx.textAlign = 'left';
     // 跃迁箭头
     for (let n2 = n1 + 1; n2 <= maxN; n2++) {
-        const y1 = topY + ((n1 - 1) / (maxN - 1)) * (botY - topY);
-        const y2 = topY + ((n2 - 1) / (maxN - 1)) * (botY - topY);
+        const y1 = levelY(n1),
+            y2 = levelY(n2);
+        const arrowX = leftX + ((n2 - n1) * (xE0 - leftX)) / (maxN - n1 + 1);
         ctx.strokeStyle = seriesColor;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(xE0 - 8, y2);
-        ctx.lineTo(xE0 - 8, y1);
+        ctx.moveTo(arrowX, y2);
+        ctx.lineTo(arrowX, y1);
         ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(xE0 - 8, y1);
-        ctx.lineTo(xE0 - 13, y1 + 6);
-        ctx.lineTo(xE0 - 3, y1 + 6);
+        ctx.moveTo(arrowX, y1);
+        ctx.lineTo(arrowX - 4, y1 - 6);
+        ctx.lineTo(arrowX + 4, y1 - 6);
         ctx.closePath();
         ctx.fillStyle = seriesColor;
         ctx.fill();
@@ -182,14 +187,14 @@ export function drawBohrScene(o: ModernSceneOptions): void {
     // 右半: 发射光谱条带
     const specX = w * 0.56,
         specW = w - specX - 30,
-        specY = h * 0.3,
+        specY = Math.max(115, h * 0.3),
         specH = 40;
     ctx.fillStyle = isDark ? '#0b1220' : '#0f172a';
     ctx.fillRect(specX, specY, specW, specH);
     for (let n2 = n1 + 1; n2 <= maxN; n2++) {
         const lamNm = lambdaNmFor(n2);
         const color = wavelengthToColor(lamNm);
-        const xPos = specX + ((n2 - n1 - 1) / Math.max(1, maxN - n1)) * specW;
+        const xPos = specX + ((n2 - n1 - 0.5) / Math.max(1, maxN - n1)) * specW;
         ctx.strokeStyle = color;
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -199,24 +204,19 @@ export function drawBohrScene(o: ModernSceneOptions): void {
         ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
         ctx.font = '9px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`${lamNm.toFixed(0)}nm`, xPos, specY + specH + 24);
+        ctx.fillText(
+            `${lamNm.toFixed(0)}nm`,
+            xPos,
+            specY + specH + 24 + ((n2 - n1 - 1) % 3) * 14,
+            Math.min(48, (2.9 * specW) / (maxN - n1))
+        );
     }
     ctx.textAlign = 'left';
     ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
     ctx.font = '11px sans-serif';
     ctx.fillText('发射光谱 (波长)', specX, specY - 16);
 
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: '线系', value: seriesName },
-            { label: 'n₁', value: `${n1}` },
-            { label: 'n_max', value: `${maxN}` },
-            { label: '谱线条数', value: `${Math.max(0, maxN - n1)}` }
-        ],
-        { boxW: 230, lineH: 16 }
-    );
+    drawBoardValues(ctx, w, isDark, [seriesName, `n₁ = ${n1}`, `n_max = ${maxN}`, `谱线 ${maxN - n1} 条`]);
 }
 
 export function drawBohrOrbitScene(o: ModernSceneOptions): void {
@@ -227,8 +227,8 @@ export function drawBohrOrbitScene(o: ModernSceneOptions): void {
     const seriesNum = params['seriesB'] ?? 1;
     const maxN = Math.max(3, Math.round(params['maxN'] ?? 6));
     const n1 = seriesNum === 0 ? 1 : seriesNum === 2 ? 3 : 2;
-    const cx = w * 0.42,
-        cy = h * 0.5;
+    const cx = w * 0.29,
+        cy = (h + 78) / 2;
     const baseR = 14;
 
     /**
@@ -239,11 +239,12 @@ export function drawBohrOrbitScene(o: ModernSceneOptions): void {
      * 无引擎结果时回退到等价的 n² 布局(见下), 保证场景仍可渲染。
      */
     const engineRadii = readEngineOrbitRadii(simulationResult);
-    const rN = engineRadii ?? ((n: number) => baseR + n * n * 4);
+    const rN = engineRadii ?? ((n: number) => baseR * n * n);
 
     for (let n = 1; n <= maxN; n++) {
-        const r = rN(n);
-        if (r > h * 0.45) break;
+        // 对半径开平方压缩显示，使内层仍能区分；读数保留实际 n² 比例。
+        const outer = Math.max(16, Math.min(w * 0.26, (h - 96) / 2));
+        const r = 8 + (outer - 8) * Math.sqrt(rN(n) / rN(maxN));
         ctx.strokeStyle = isDark ? `rgba(148,163,184,${0.25 + n * 0.05})` : `rgba(100,116,139,${0.25 + n * 0.05})`;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
@@ -252,7 +253,8 @@ export function drawBohrOrbitScene(o: ModernSceneOptions): void {
         ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
         ctx.font = '9px monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(`n=${n}`, cx + r + 3, cy - 2);
+        const angle = -Math.PI / 2 + (((n - 1) % 3) * Math.PI) / 3;
+        ctx.fillText(`n=${n}`, cx + r * Math.cos(angle) + 2, cy + r * Math.sin(angle) + 3);
         /**
          * 电子角位置: 纯装饰动画, 豁免单一真源 (见 #20/#30)。
          *
@@ -279,13 +281,14 @@ export function drawBohrOrbitScene(o: ModernSceneOptions): void {
     ctx.textBaseline = 'alphabetic';
 
     // 右侧: 跃迁说明
-    const rx = w * 0.7,
-        ry = h * 0.3;
+    const rx = w * 0.61,
+        ry = Math.max(94, h * 0.3);
     ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
     ctx.font = '12px sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(`线系: ${seriesNum === 0 ? '赖曼' : seriesNum === 2 ? '帕邢' : '巴尔末'} (n₁=${n1})`, rx, ry);
     ctx.fillText('跃迁 n → n₁ 能量:', rx, ry + 22);
+    ctx.fillText('半径经开方缩放', rx, ry + 125);
     /**
      * 跃迁能量 ΔE: 优先取引擎能级差 |E(n₂)−E(n₁)|, 无引擎结果回退玻尔公式。
      */
@@ -294,18 +297,13 @@ export function drawBohrOrbitScene(o: ModernSceneOptions): void {
         const e1 = orbitLevels?.get(n1);
         const e2 = orbitLevels?.get(n2);
         const dE = e1 !== undefined && e2 !== undefined ? Math.abs(e2 - e1) : 13.6 * (1 / (n1 * n1) - 1 / (n2 * n2));
-        ctx.fillText(`  n=${n2} → ${n1}: ΔE=${dE.toFixed(2)} eV`, rx, ry + 22 + (n2 - n1) * 16);
+        ctx.fillText(`  n=${n2} → ${n1}: ΔE=${dE.toFixed(2)} eV`, rx, ry + 22 + (n2 - n1) * 16, w - rx - 5);
     }
 
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: 'a₀', value: `${BOHR_RADIUS_NM} nm` },
-            { label: 'n_max', value: `${maxN}` },
-            { label: 'r₁', value: `${BOHR_RADIUS_NM.toFixed(3)} nm` },
-            { label: 'r_max', value: `${(BOHR_RADIUS_NM * maxN * maxN).toFixed(1)} nm` }
-        ],
-        { boxW: 230, lineH: 16 }
-    );
+    drawBoardValues(ctx, w, isDark, [
+        `a₀ = ${BOHR_RADIUS_NM} nm`,
+        `n_max = ${maxN}`,
+        `r₁ = ${BOHR_RADIUS_NM.toFixed(3)} nm`,
+        `r_max = ${(BOHR_RADIUS_NM * maxN * maxN).toFixed(2)} nm`
+    ]);
 }

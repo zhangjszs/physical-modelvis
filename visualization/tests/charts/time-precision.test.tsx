@@ -199,6 +199,6 @@ it('时间刻度压缩显示，不降低提示精度', () => {
     const result = solve(em_combinedScene, { duration: 0.1 });
     useSimulationStore.setState({ currentScene: em_combinedScene.id, simulationResult: result, selectedGraph: 'x_t' });
     render(<GraphPanel />);
-    expect(chart.axis.mock.lastCall?.[0].tickFormatter?.(3.02124771093)).toBe('3.02125');
+    expect(chart.axis.mock.lastCall?.[0].tickFormatter?.(3.02124771093)).toBe('3.02');
     expect(chart.tooltip.mock.lastCall?.[0].labelFormatter(3.02124771093)).toBe('t = 3.02124771093 s');
 });

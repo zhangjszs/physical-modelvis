@@ -55,10 +55,16 @@ export function PlaybackControls() {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [simulationResult, isPlaying, play, pause, reset, stepForward, stepBackward]);
 
-    const totalDuration = simulationResult ? getPlaybackDuration(simulationResult.trajectories) : 0;
+    const currentScene = useSimulationStore(s => s.currentScene);
+    const parameters = useSimulationStore(s => s.parameters);
+    const totalDuration = simulationResult
+        ? getPlaybackDuration(simulationResult.trajectories, { currentScene, parameters })
+        : 0;
+    const staticBoard = ['oil-film', 'electron-diffraction', 'bohr'].includes(currentScene);
 
     return (
         <div className="playback-controls">
+            {staticBoard && <span className="static-board-note">2D 静态示意 · 调参更新</span>}
             <div className="playback-buttons">
                 <button onClick={reset} className="btn btn-icon" title="重置">
                     ⏮
