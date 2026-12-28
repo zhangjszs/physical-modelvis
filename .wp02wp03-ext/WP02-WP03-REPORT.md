@@ -3,6 +3,7 @@
 - 基线：`fb5c7be`（WP03 播放层）+ `053a6a9`（WP02 七项物理修复）之后的第二增量
 - 分支：`trae/agent-c80f161cb9839f7c`
 - 提交：`95c64be` / `9fdb49b` / `ac88157` / `3e10d7f` / `089f9de`（详见第 8 节）
+- 复查必修提交：`11ca46a`（灯泡工作点）/ `7276987`（光控游标 + α 轴口径）/ `d4d12b6`（亚毫秒读数）/ `2ddc36c`（帧步进硬上限）（详见第 13 节）
 - 环境：Node v22.23.4，npm workspaces，Chrome for Testing（`/opt/google/chrome/chrome`，SwiftShader）
 - 验收视口：320×640、390×844、768×1024、1366×768、1440×900、1920×1080；2D/3D；深/浅主题；默认/边界参数；播放中/暂停
 
@@ -23,7 +24,7 @@
 | H | WP01 全量审计重跑与 80 项状态对比 | PASS | 123/123 采集完成，自动检查 0 问题；80 项中 59 已修复并验证、21 项视觉类未解决 |
 | G | 报告、issues、截图、矩阵、commit 清单、建议 | PASS | 本文件与同目录产物 |
 
-回归：`npm run test:core` 133 文件 / 1308 用例，`npm run test:viz` 129 文件 / 2300 用例，合计 **3608** 全绿；`npm run count:sync` 已同步 README 与 `docs/plan.md`。
+回归：`npm run test:core` 135 文件 / 1315 用例，`npm run test:viz` 129 文件 / 2307 用例，合计 **3622** 全绿；`npm run count:sync` 已同步 README 与 `docs/plan.md`；`npm run precheck` 11 层自检全 PASS。
 
 ---
 
@@ -222,10 +223,14 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 | `046cdb5` | prettier 格式统一（导入换行/断言排版） | store 与 3 个测试 |
 | `270e380` / `ee2a1ac` | 刷新代码补丁（证据目录，不进补丁） | `.wp02wp03-ext/` |
 | `a3d7a86` | 独立物理正确性测试报告 + issues.json 交付名 | `.wp02wp03-ext/` |
+| `11ca46a` | 灯泡特性曲线去内阻 + 引擎二分工作点 + 解析回归 | core 1、rendering 1、测试 2 |
+| `7276987` | 光控游标同域/秒→小时映射 + α 散射标教学演示轴 + 能力矩阵重算 | rendering 1、playbackPlan、测试 2 |
+| `d4d12b6` | 亚毫秒时间轴读数自适应精度 + 步长 aria | frameUtils、PlaybackControls、测试 1 |
+| `2ddc36c` | 单帧推进 100 ms 硬上限 + 低帧率明确慢放 | playbackTimeline、测试 2 |
 
 说明：`3e10d7f` 与 `da4073b` 是一次「先改对数、再回退」的决策记录，原因见 5.2；两者合并后的净效果是卡文迪什 `step 0→1e-7`、量程 `1e-6..1e-3`，其余参数保持物理值渲染。
 
-代码补丁：`.wp02wp03-ext/wp02wp03-ext-code.patch`（`5ce9f71..a3d7a86`，排除证据目录）。
+代码补丁：`.wp02wp03-ext/wp02wp03-ext-code.patch`（`5ce9f71..HEAD`，排除证据目录）。
 
 ## 9. H. WP01 全量审计重跑
 
@@ -246,7 +251,7 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 | 指标 | 基线 | 修复后 |
 | --- | --- | --- |
 | 自动化问题数 | 51 | **0** |
-| 问题总数（含人工） | 80（严重 16 / 一般 62 / 提示 2） | 80 项状态：59 已修复并验证 / 21 未解决 |
+| 问题总数（含人工） | 80（严重 16 / 一般 62 / 提示 2） | 85 项状态：64 已修复并验证 / 21 未解决 |
 | 矩阵行（123×6×2） | pass 2213 / warn 100 / fail 147 | pass 2357 / warn 103 / fail 0 |
 | 3D 失败回退 | 123/123 pass | **123/123 pass** |
 | 交互覆盖 | play/pause/reset/step/timeline 全场景 | 123（静态 3 个按能力跳过） |
@@ -269,7 +274,7 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 
 完整 80 项见同目录 `issues.json`（与 `issues-after.json` 同一内容）（字段：`issueId / sceneId / category / severity / rootCause / fixCommit / verificationStatus / beforeEvidence / afterEvidence`）。
 
-- 已修复并验证 59 项：50 个「单步无效」+ 1 个图表型单步提示 + 8 个参数/图表/波形/公式项（卡文迪什 2、对数轴 2、量程 1、阈值线 1、波形 1、公式 1）；
+- 已修复并验证：基线 59 项（50 个「单步无效」+ 1 个图表型单步提示 + 8 个参数/图表/波形/公式项）＋独立复查新增 5 项（第 13 节）= **64 项**；
 - 未解决 21 项：全部为视觉/布局类（取景过小 13、文字重叠/遮挡 5、移动端缩放 1、板书溢出 1、内容过少 1），归入 WP04；
 - 审计误判 0 项（3D 回退无可复现证据，未计入问题清单）；
 - 暂不可验证 0 项。
@@ -278,7 +283,7 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 
 | ID | 问题 | 状态 | 说明 / 建议 |
 | --- | --- | --- | --- |
-| R1 | 42 个静态/演示场景的时间轴仍用统一 6 s，而场景 `duration` 参数另有含义（光控 24 h、热敏 1 s） | 未解决（记录） | 建议 WP04 把「演示轴时长」纳入 Scene Schema 单一来源，避免 6 s 与参数双口径 |
+| R1 | 42 个静态/演示场景的时间轴仍用统一 6 s，而场景 `duration` 参数另有含义（光控 24 h、热敏 1 s） | 部分缓解（记录） | 光控 24 h 曲线现已按播放进度映射并标注「1 s ≈ k h」（第 13 节必修 2），游标不再只走 1/4 条曲线；但 6 s 演示常量与参数仍是两个口径，建议 WP04 把「演示轴时长」纳入 Scene Schema 单一来源 |
 | R2 | 力的合成板书公式框右半在 1366 宽下被裁（横向溢出） | 未解决 | 属 WP04 板书布局；已有横向滚动提示 |
 | R2b | 4 个超宽线性量程（电感 0.001–1e5、载流子密度 1e20–1e28、万用表量程/测试电压）步数达 1e8–1e9 | 未解决（已白名单登记） | 滑块可动、数值框精确，但拖动粒度粗；WP04 建议改离散量程/分段 |
 | R3 | 3D 器材取景过小、标注过小、移动端 2D 等比缩放（21 项视觉问题） | 未解决 | WP04 视觉重构范围 |
@@ -309,12 +314,54 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 
 ## 12. 证据索引
 
-- 截图：`.wp02wp03-ext/screens/`（16 张 after + 14 张 before）
+- 截图：`.wp02wp03-ext/screens/`（16 张 after + 14 张 before + 9 张 req-fix）
+- 独立复查证据：`.wp02wp03-ext/screens/req-fix/`（1 灯泡工作点、5 光控进度、1 α 轴口径、3 单步）与 `.wp02wp03-ext/screens/req-fix-evidence.json`
+- 复查探针脚本：`.wp02wp03-ext/probe-req-fixes.mjs`
 - 能力矩阵：`.wp02wp03-ext/capability-matrix.json` / `.csv`（123 行，含 6 项能力）
 - 探针结果：`.wp02wp03-ext/screens/probe-results.json`
 - 探针脚本：`.wp02wp03-ext/probe.mjs`（另有 `probe-cav.mjs`、`probe-photo.mjs` 两条定点复验）
-- 问题状态：`.wp02wp03-ext/issues.json`（80 项逐项状态，`issues-after.json` 为同一内容）
+- 问题状态：`.wp02wp03-ext/issues.json`（85 项逐项状态 = 基线 80 + 独立复查 5，`issues-after.json` 为同一内容）
 - 审计重跑摘要：`.wp02wp03-ext/audit-after-summary/`（issues/coverage/matrix 汇总）
 - 物理正确性测试报告：`.wp02wp03-ext/physics-correctness-report.md`
 - 审计重跑全量：`/home/trae/shared/stage1-ext/audit-after/audit-wp01/`（3684 张截图与逐场景 JSON）
 - 补丁：`.wp02wp03-ext/wp02wp03-ext.patch`（`5ce9f71..HEAD`，排除证据目录）
+
+---
+
+## 13. 第一阶段独立复查 5 项必修
+
+独立复查在第二增量之上提出 5 项必修。逐条**先复现、再修复、后回归**；其中第 2 项的同域半修复已由 `95c64be`（chartAxes 重构）覆盖，本轮不重复开发，只补「秒 ↔ 小时」单位映射与像素级断言。
+
+| # | 必修项 | 复现证据（修复前） | 修复 | 回归证据（修复后） |
+| --- | --- | --- | --- | --- |
+| 1 | 小灯泡工作点重复计入内阻 | 曲线 `i=u/(R_hot+r)` ∩ 负载线 `i=(E−u)/r` 解析解 = (11.085 V, 0.915 A)；HUD 实测 11.08 V / 0.915 A | `11ca46a`：曲线只画灯本体 `i=u/(R0(1+αu))`；引擎 100 次二分求工作点写入 `diagnostics.bulbWorkingU/I`；渲染层优先读引擎值 | HUD = **11.01 V / 0.992 A**（`1-bulb-vi-working-point.png`）；测试内独立二分得 (11.0085 V, 0.9915 A)，断言与画布文本一致（不读引擎自证） |
+| 2 | 光控开关当前时刻点偏移 18.5 px | 基线 `fb5c7be:612-620` 游标与阈值线用硬编码对数域 `[0.5, 50000]`，图表内部已退化为另一套域；另把秒当小时（`currentTime % 24`），6 s 演示轴只走完 24 h 曲线的 1/4 | 同域半修复由 `95c64be` 覆盖（游标/阈值/曲线共用 `drawMiniChart` 的 `ChartFrame`）；`7276987` 补「播放秒 → 曲线小时」映射与图注 | 0/25/50/75/100% 进度下 `dx<0.5 px`、游标落在实际折线上 `dy<0.5 px`（`2-light-control-switch-*.png`、`physics-data-truth.test.ts`） |
+| 3 | α 散射轴口径误标 | 控件注记「物理时间轴 · 引擎求解时长」，而轨迹 t 是示意径迹播放时刻 | `7276987`：`DEMONSTRATION_NOTES` 按场景定制，α 散射 → `axisKind=demonstration` + 「示意径迹播放时长…不对应 α 粒子实际飞行时间」 | 控件「教学演示轴 · 单步 0.250 s」；画布副标题「引擎示意径迹（非实际飞行时间）」；读数分母 = `plan.durationS` = 5.00 s（`3-alpha-scattering-axis.png`） |
+| 4 | 三场景亚毫秒采样单步仍为 0 | 单步本身走 `plan.sampleTimesS`，但读数固定两位小数 → `0.00 → 0.00 s` | `d4d12b6`：`playbackTimeDecimals` 按总时长加深（0.3 s→4 位、0.1 s→4 位、1e-4 s→6 位），读数/aria/步长同精度 | 实测 0.0000 → **0.0006 / 0.0002 / 0.0004 s**（步长 0.0003 / 0.0001 / 0.0002 s），`4-step-*.png` + `req-fix-evidence.json`；store 单步断言 = 下一个采样时刻 |
+| 5 | 600 ms 长任务后单帧 +0.62 s 跳进 | `max(50, 4×上一帧)` 自适应在 5 FPS 下把上限抬到 800 ms | `2ddc36c`：上限 = `min(100 ms, max(50 ms, 4×上一帧))`；<10 FPS 明确慢放，不跳内容 | 600 ms 长任务单帧 50→100 ms、累计 150 ms；5 FPS 每帧 +100 ms；单摆隐藏 5 s 后恢复单帧 0.15 s（旧 0.55 s） |
+
+### 13.1 口径说明
+
+- **必修 1** 不拿被测求解器自证：`circuit-bulb-working-point.test.ts` 与 `physics-data-truth.test.ts` 都在测试内独立二分 `u/(R0(1+αu)) = (E−u)/r`，再与引擎 `diagnostics` 和画布 HUD 文本比对（差 < 0.005 V）。
+- **必修 2** 「同域」判据是像素反投影，不是读同一函数返回值：测试用 `miniChartDomain` 独立重建域，把读数小时反投影成 x，再与实际绘制的折线逐像素插值比较 y。
+- **必修 4** 不假推进：时间仍严格取自 `plan.sampleTimesS` 的下一个采样；若某场景无时间过程则 `supportsStep=false`，控件禁用并标注，不做「看上去动了」的假推进。
+- **必修 5** 是策略选择：宁可慢放也不跳内容。低于 10 FPS 的设备播放轴按每帧 ≤100 ms 结算，播放变慢但采样点不丢。
+
+### 13.2 能力矩阵变化
+
+α 散射由 `physical` 改判 `demonstration` 后重算 123 行：`physical 72 → 71`、`demonstration 48 → 49`、`none 3` 不变；`planKind`、`durationS`、`stepS`、能力声明均无其它变化（脚本比对 123 行逐字段，仅 `alpha-scattering.axisKind` 一行不同）。
+
+### 13.3 验证状态
+
+| 项 | 结果 |
+| --- | --- |
+| `npm run test:core` | 135 文件 / 1315 用例 PASS |
+| `npm run test:viz` | 129 文件 / 2307 用例 PASS |
+| `npm run precheck` | 11 层自检 11 PASS / 0 FAIL（含 typecheck、lint、format、docs、bridge、count、bundle、publish dry-run） |
+| `npm run build:viz` + `vite preview` 浏览器复验 | 5 项全部复验（截图 + DOM 读数见 13 节表格） |
+| 推送 | 见第 14 节 |
+
+## 14. 推送与交付状态
+
+- 本轮 4 个代码提交 + 1 个文档提交均在本地分支 `trae/agent-c80f161cb9839f7c`；远端推送状态见交付说明（无凭证时以 patch 交付）。
+- 新增证据已同步到 `/home/trae/shared/stage1-ext/wp02wp03-ext/`（`screens/req-fix/`、`req-fix-evidence.json`、`probe-req-fixes.mjs`、`capability-matrix.*`、`issues.json`、本报告、`physics-correctness-report.md`）。`/home/trae/shared/stage1` 未改动。

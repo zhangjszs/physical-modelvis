@@ -1,0 +1,860 @@
+{
+  "at": "2026-12-28T17:32:12.675Z",
+  "base": "http://localhost:4173/",
+  "scenes": {
+    "bulb-vi": {
+      "controls": {
+        "notes": [
+          "教学演示时间 · 非物理时刻",
+          "教学演示轴 · 单步 0.050 s"
+        ],
+        "labels": [
+          "0.00s",
+          "6.00s"
+        ],
+        "slider": {
+          "value": "0",
+          "max": "6",
+          "step": "0.001",
+          "aria": "t = 0.00 / 6.00 s"
+        },
+        "buttons": [
+          {
+            "title": "重置",
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": "后退一步",
+            "aria": "后退一步 (步长 0.05 s)",
+            "disabled": false
+          },
+          {
+            "title": "播放",
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": "前进一步",
+            "aria": "前进一步 (步长 0.05 s)",
+            "disabled": false
+          },
+          {
+            "title": null,
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": null,
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": null,
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": null,
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": null,
+            "aria": null,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    "light-control-switch": {
+      "progress": [
+        {
+          "fraction": 0,
+          "controls": {
+            "notes": [
+              "教学演示时间 · 非物理时刻",
+              "教学演示轴 · 单步 0.050 s"
+            ],
+            "labels": [
+              "0.00s",
+              "6.00s"
+            ],
+            "slider": {
+              "value": "0",
+              "max": "6",
+              "step": "0.001",
+              "aria": "t = 0.00 / 6.00 s"
+            },
+            "buttons": [
+              {
+                "title": "重置",
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": "后退一步",
+                "aria": "后退一步 (步长 0.05 s)",
+                "disabled": false
+              },
+              {
+                "title": "播放",
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": "前进一步",
+                "aria": "前进一步 (步长 0.05 s)",
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              }
+            ]
+          },
+          "screenshot": "2-light-control-switch-000pct.png"
+        },
+        {
+          "fraction": 0.25,
+          "controls": {
+            "notes": [
+              "教学演示时间 · 非物理时刻",
+              "教学演示轴 · 单步 0.050 s"
+            ],
+            "labels": [
+              "1.50s",
+              "6.00s"
+            ],
+            "slider": {
+              "value": "1.5",
+              "max": "6",
+              "step": "0.001",
+              "aria": "t = 1.50 / 6.00 s"
+            },
+            "buttons": [
+              {
+                "title": "重置",
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": "后退一步",
+                "aria": "后退一步 (步长 0.05 s)",
+                "disabled": false
+              },
+              {
+                "title": "播放",
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": "前进一步",
+                "aria": "前进一步 (步长 0.05 s)",
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              }
+            ]
+          },
+          "screenshot": "2-light-control-switch-025pct.png"
+        },
+        {
+          "fraction": 0.5,
+          "controls": {
+            "notes": [
+              "教学演示时间 · 非物理时刻",
+              "教学演示轴 · 单步 0.050 s"
+            ],
+            "labels": [
+              "3.00s",
+              "6.00s"
+            ],
+            "slider": {
+              "value": "3",
+              "max": "6",
+              "step": "0.001",
+              "aria": "t = 3.00 / 6.00 s"
+            },
+            "buttons": [
+              {
+                "title": "重置",
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": "后退一步",
+                "aria": "后退一步 (步长 0.05 s)",
+                "disabled": false
+              },
+              {
+                "title": "播放",
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": "前进一步",
+                "aria": "前进一步 (步长 0.05 s)",
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              }
+            ]
+          },
+          "screenshot": "2-light-control-switch-050pct.png"
+        },
+        {
+          "fraction": 0.75,
+          "controls": {
+            "notes": [
+              "教学演示时间 · 非物理时刻",
+              "教学演示轴 · 单步 0.050 s"
+            ],
+            "labels": [
+              "4.50s",
+              "6.00s"
+            ],
+            "slider": {
+              "value": "4.5",
+              "max": "6",
+              "step": "0.001",
+              "aria": "t = 4.50 / 6.00 s"
+            },
+            "buttons": [
+              {
+                "title": "重置",
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": "后退一步",
+                "aria": "后退一步 (步长 0.05 s)",
+                "disabled": false
+              },
+              {
+                "title": "播放",
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": "前进一步",
+                "aria": "前进一步 (步长 0.05 s)",
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              }
+            ]
+          },
+          "screenshot": "2-light-control-switch-075pct.png"
+        },
+        {
+          "fraction": 1,
+          "controls": {
+            "notes": [
+              "教学演示时间 · 非物理时刻",
+              "教学演示轴 · 单步 0.050 s"
+            ],
+            "labels": [
+              "6.00s",
+              "6.00s"
+            ],
+            "slider": {
+              "value": "6",
+              "max": "6",
+              "step": "0.001",
+              "aria": "t = 6.00 / 6.00 s"
+            },
+            "buttons": [
+              {
+                "title": "重置",
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": "后退一步",
+                "aria": "后退一步 (步长 0.05 s)",
+                "disabled": false
+              },
+              {
+                "title": "播放",
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": "前进一步",
+                "aria": "前进一步 (步长 0.05 s)",
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              },
+              {
+                "title": null,
+                "aria": null,
+                "disabled": false
+              }
+            ]
+          },
+          "screenshot": "2-light-control-switch-100pct.png"
+        }
+      ]
+    },
+    "alpha-scattering": {
+      "controls": {
+        "notes": [
+          "教学演示轴 · 单步 0.250 s"
+        ],
+        "labels": [
+          "0.00s",
+          "5.00s"
+        ],
+        "slider": {
+          "value": "0",
+          "max": "5",
+          "step": "0.001",
+          "aria": "t = 0.00 / 5.00 s"
+        },
+        "buttons": [
+          {
+            "title": "重置",
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": "后退一步",
+            "aria": "后退一步 (步长 0.25 s)",
+            "disabled": false
+          },
+          {
+            "title": "播放",
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": "前进一步",
+            "aria": "前进一步 (步长 0.25 s)",
+            "disabled": false
+          },
+          {
+            "title": null,
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": null,
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": null,
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": null,
+            "aria": null,
+            "disabled": false
+          },
+          {
+            "title": null,
+            "aria": null,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    "step": {
+      "匀强磁场": {
+        "before": {
+          "notes": [
+            "物理时间轴 · 引擎求解时长"
+          ],
+          "labels": [
+            "0.0000s",
+            "0.3000s"
+          ],
+          "slider": {
+            "value": "0",
+            "max": "0.3",
+            "step": "0.0002999999999999947",
+            "aria": "t = 0.0000 / 0.3000 s"
+          },
+          "buttons": [
+            {
+              "title": "重置",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "后退一步",
+              "aria": "后退一步 (步长 0.0003 s)",
+              "disabled": false
+            },
+            {
+              "title": "播放",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "前进一步",
+              "aria": "前进一步 (步长 0.0003 s)",
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            }
+          ]
+        },
+        "after": {
+          "notes": [
+            "物理时间轴 · 引擎求解时长"
+          ],
+          "labels": [
+            "0.0006s",
+            "0.3000s"
+          ],
+          "slider": {
+            "value": "0.000599999999999988",
+            "max": "0.3",
+            "step": "0.0002999999999999947",
+            "aria": "t = 0.0006 / 0.3000 s"
+          },
+          "buttons": [
+            {
+              "title": "重置",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "后退一步",
+              "aria": "后退一步 (步长 0.0003 s)",
+              "disabled": false
+            },
+            {
+              "title": "播放",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "前进一步",
+              "aria": "前进一步 (步长 0.0003 s)",
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            }
+          ]
+        },
+        "enabled": true,
+        "screenshot": "4-step-匀强磁场.png"
+      },
+      "电磁复合场": {
+        "before": {
+          "notes": [
+            "物理时间轴 · 引擎求解时长"
+          ],
+          "labels": [
+            "0.0000s",
+            "0.1000s"
+          ],
+          "slider": {
+            "value": "0",
+            "max": "0.1",
+            "step": "0.00010000000000000286",
+            "aria": "t = 0.0000 / 0.1000 s"
+          },
+          "buttons": [
+            {
+              "title": "重置",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "后退一步",
+              "aria": "后退一步 (步长 0.0001 s)",
+              "disabled": false
+            },
+            {
+              "title": "播放",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "前进一步",
+              "aria": "前进一步 (步长 0.0001 s)",
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            }
+          ]
+        },
+        "after": {
+          "notes": [
+            "物理时间轴 · 引擎求解时长"
+          ],
+          "labels": [
+            "0.0002s",
+            "0.1000s"
+          ],
+          "slider": {
+            "value": "0.000200000000000004",
+            "max": "0.1",
+            "step": "0.00010000000000000286",
+            "aria": "t = 0.0002 / 0.1000 s"
+          },
+          "buttons": [
+            {
+              "title": "重置",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "后退一步",
+              "aria": "后退一步 (步长 0.0001 s)",
+              "disabled": false
+            },
+            {
+              "title": "播放",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "前进一步",
+              "aria": "前进一步 (步长 0.0001 s)",
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            }
+          ]
+        },
+        "enabled": true,
+        "screenshot": "4-step-电磁复合场.png"
+      },
+      "互感现象 (双线圈)": {
+        "before": {
+          "notes": [
+            "物理时间轴 · 引擎求解时长"
+          ],
+          "labels": [
+            "0.0000s",
+            "0.2000s"
+          ],
+          "slider": {
+            "value": "0",
+            "max": "0.2",
+            "step": "0.00020000000000000573",
+            "aria": "t = 0.0000 / 0.2000 s"
+          },
+          "buttons": [
+            {
+              "title": "重置",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "后退一步",
+              "aria": "后退一步 (步长 0.0002 s)",
+              "disabled": false
+            },
+            {
+              "title": "播放",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "前进一步",
+              "aria": "前进一步 (步长 0.0002 s)",
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            }
+          ]
+        },
+        "after": {
+          "notes": [
+            "物理时间轴 · 引擎求解时长"
+          ],
+          "labels": [
+            "0.0004s",
+            "0.2000s"
+          ],
+          "slider": {
+            "value": "0.00040000000000001",
+            "max": "0.2",
+            "step": "0.00020000000000000573",
+            "aria": "t = 0.0004 / 0.2000 s"
+          },
+          "buttons": [
+            {
+              "title": "重置",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "后退一步",
+              "aria": "后退一步 (步长 0.0002 s)",
+              "disabled": false
+            },
+            {
+              "title": "播放",
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": "前进一步",
+              "aria": "前进一步 (步长 0.0002 s)",
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            },
+            {
+              "title": null,
+              "aria": null,
+              "disabled": false
+            }
+          ]
+        },
+        "enabled": true,
+        "screenshot": "4-step-互感现象_双线圈_.png"
+      }
+    }
+  }
+}

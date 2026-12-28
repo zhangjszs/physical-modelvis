@@ -1,23 +1,3 @@
-# WP02–WP03 第二增量代码补丁 (5ce9f71..HEAD, 不含 .wp02wp03-ext 证据)
-
-8031c1a docs(wp02-wp03): 修正能力矩阵轴口径与提交清单
-ee2a1ac chore(wp02-wp03): 刷新代码补丁
-a3d7a86 docs(wp02-wp03): 独立物理正确性测试报告与 issues.json 交付名
-270e380 chore(wp02-wp03): 刷新代码补丁 (含格式提交)
-046cdb5 style: 统一 prettier 格式 (导入换行/断言排版)
-75bb517 docs(wp02-wp03): 补全 11 个提交清单与 5ce9f71..HEAD 代码补丁
-20670df docs(wp02-wp03): 第二增量报告、问题状态、能力矩阵与浏览器证据
-23cd7ce chore: 同步测试统计 (core 1311 / viz 2300 / 合计 3611)
-21fbcde test(sound): 用 SoundWaveformConstraint 约束测试输入, 去掉双重断言
-b4241de fix(playback): 按钮 title 固定、读数与滑块 step 跟随步长
-da4073b refactor(params): 回退对数滑块, 滑块 DOM 与 Scene Schema 保持同一物理值
-dddf93a fix(photoresistor): 轨迹时间轴不再把照度当秒
-089f9de test(physics): 力的合成 0/90/180° 与全程扫掠一致性独立验证
-3e10d7f fix(params): 跨数量级浮点参数改用对数滑块并收紧卡文迪什量程
-ac88157 feat(playback): 能力声明与单步修复, 收口 50 个单步异常场景
-9fdb49b fix(sound): 声波采样满足 Nyquist 并按真实单位绘制行波
-95c64be refactor(charts): 统一公共图表坐标系统
-
 diff --git a/README.md b/README.md
 index faf09b8..8e7e424 100644
 --- a/README.md
@@ -78,6 +58,78 @@ index 0ac3e3d..b11bbb0 100644
 +- **声音波形采样**：固定 500 点在 f=5000 Hz、duration=0.5 s 时采样率仅 1 kHz，输出混叠假波形。引擎改按最高有效频率（复合音取 3f）× 每周期 16 点取采样数（上限 20000），达上限仍不足 Nyquist 时写入告警，并输出 `sampleIntervalMs/sampleRateHz/samplesPerPeriod`；渲染端空间比例自适应保证 λ≥24 px，标注实际比例与采样信息，零振幅标注「无声波」。回归：`physics-core/tests/unit/sound-waveform-physics.test.ts`、`visualization/tests/rendering/sound-waveform-physics.test.ts`。
 +- **播放能力声明**：`PlaybackPlan` 增 `capabilities`（playback/pause/step/timeline/parameterSweep/reset），控件据此启用；单步改读 `sampleTimesS`（动态=一个引擎采样、演示轴=`duration/120`），播放中单步先暂停；时间读数与滑块步长随步长自适应（电磁复合场 1e-4 s 不再显示 0.00）。静态场景禁用时间轴并说明。回归：`visualization/tests/unit/playback-plan.test.ts`。
 +- **浮点参数量程**：全 123 场景排查 range 控件。放弃「把 33 个宽量程参数改成对数滑块」的方案——对数滑块会让 DOM 的 `min/max/value` 变成 0–1000 的坐标，破坏 Slider / NumberInput / Scene Schema 三者一致（WP01 审计也会判为参数不一致）。改为保持物理值渲染并修正 `step`：卡文迪什 k 由 `step=0`（拖不动）改为 `step=1e-7`、量程 `1e-6..1e-3`；另记录 4 个超宽线性量程（电感、载流子密度、万用表量程/测试电压）为 WP04 遗留项。回归：`visualization/tests/unit/scene-parameter-contract.test.ts`、`physics-core/tests/unit/cavendish-physics.test.ts`。
+diff --git a/physics-core/src/models/circuit.ts b/physics-core/src/models/circuit.ts
+index adde8e2..ee657e9 100644
+--- a/physics-core/src/models/circuit.ts
++++ b/physics-core/src/models/circuit.ts
+@@ -127,6 +127,11 @@ export class CircuitModel extends PhysicsModelBase {
+ 
+         // 图表 3：小灯泡伏安特性曲线 (非线性, R = R0·(1 + α·|V|))
+         // 使用当前外电阻作为 R0, α=0.01 (典型小灯泡温度系数)
++        //
++        // 这里只画**灯泡本体**的 I–U 特性 (i = u/R_hot(u))，不含电源内阻。
++        // 旧实现除以 (R_hot + r)，把内阻吃进了灯的特性曲线；渲染层再做
++        // 「曲线 ∩ 负载线 I=(E−U)/r」求工作点时，内阻被计入两次，工作点偏到
++        // (11.08 V, 0.92 A)。正确的灯泡特性 + 负载线才得到 (11.01 V, 0.99 A)。
+         const alpha = 0.01;
+         const R0 = req;
+         const VI_curve: ChartSeries = {
+@@ -136,9 +141,11 @@ export class CircuitModel extends PhysicsModelBase {
+             yUnit: 'A',
+             points: []
+         };
+-        for (let v = 0; v <= E; v += E / 50) {
++        // 采样用整数步 (旧写法 v += E/50 累计浮点误差, 末点只到 11.76 V, 曲线画不满量程)
++        for (let k = 0; k <= 50; k++) {
++            const v = (E * k) / 50;
+             const rHot = R0 * (1 + alpha * v);
+-            const i = v / (rHot + r);
++            const i = v / rHot;
+             VI_curve.points.push({ x: parseFloat(v.toFixed(3)), y: parseFloat(i.toFixed(4)) });
+         }
+ 
+@@ -208,6 +215,31 @@ export class CircuitModel extends PhysicsModelBase {
+             });
+         }
+ 
++        // 工作点: 灯泡特性 I_bulb(U)=U/(R0(1+αU)) 与负载线 I=(E−U)/r 的交点。
++        // 引擎给出唯一真源, 渲染层只读不再自己求根 (旧实现两边各算一次, 内阻被重复计入)。
++        const curveAt = (u: number) => u / (R0 * (1 + alpha * u));
++        let workingU = E;
++        let workingI = curveAt(E);
++        if (r > 0) {
++            // f(u) = I_bulb(u) − (E−u)/r, 单调递增: f(0)<0<f(E), 二分到 1e-12 V。
++            const f = (u: number) => curveAt(u) - (E - u) / r;
++            if (f(E) >= 0) {
++                let lo = 0;
++                let hi = E;
++                for (let k = 0; k < 100; k++) {
++                    const mid = (lo + hi) / 2;
++                    if (f(mid) < 0) lo = mid;
++                    else hi = mid;
++                }
++                workingU = (lo + hi) / 2;
++                workingI = curveAt(workingU);
++            } else {
++                // 灯泡曲线全低于负载线: 取末端点, 不伪造交点。
++                workingU = E;
++                workingI = curveAt(E);
++            }
++        }
++
+         return {
+             meta: this.makeMeta('analytical'),
+             trajectories: [trajectory],
+@@ -226,6 +258,9 @@ export class CircuitModel extends PhysicsModelBase {
+                     efficiency,
+                     maxPower: pMax,
+                     optimalResistance: rOpt,
++                    bulbColdResistance: R0,
++                    bulbWorkingU: parseFloat(workingU.toFixed(4)),
++                    bulbWorkingI: parseFloat(workingI.toFixed(4)),
+                     isPureSeries: isPureSeries ? 1 : 0,
+                     isPureParallel: isPureParallel ? 1 : 0
+                 },
 diff --git a/physics-core/src/models/photoresistor.ts b/physics-core/src/models/photoresistor.ts
 index d16a309..e8111d7 100644
 --- a/physics-core/src/models/photoresistor.ts
@@ -270,6 +322,99 @@ index 0000000..747579a
 +        expect(b['deltaSpot_m']! / a['deltaSpot_m']!).toBeCloseTo(2, 6);
 +        const expectedAmp = (2 * 5 * 1) / 1e-4;
 +        expect(a['amplification']!).toBeCloseTo(expectedAmp, 6);
++    });
++});
+diff --git a/physics-core/tests/unit/circuit-bulb-working-point.test.ts b/physics-core/tests/unit/circuit-bulb-working-point.test.ts
+new file mode 100644
+index 0000000..f69b8f1
+--- /dev/null
++++ b/physics-core/tests/unit/circuit-bulb-working-point.test.ts
+@@ -0,0 +1,87 @@
++/**
++ * 小灯泡工作点的独立物理验证 (第一阶段复查必修 1)。
++ *
++ * 期望值来自解析式, 不用被测求解器的输出当预期:
++ *   灯泡特性  I_bulb(U) = U / (R₀·(1 + α·U))     (R₀ 冷态电阻, α 温度系数)
++ *   负载线    I_load(U) = (E − U) / r             (电源内阻 r)
++ *   工作点    解 I_bulb(U) = I_load(U)
++ *
++ * 默认 E=12 V, r=1 Ω, R₀=10 Ω, α=0.01 → U ≈ 11.0085 V, I ≈ 0.9915 A。
++ * 旧实现把 r 也写进灯泡特性分母, 渲染层再做曲线∩负载线, 内阻被计入两次,
++ * 工作点偏到 (11.08 V, 0.915 A)。
++ */
++import { describe, expect, it } from 'vitest';
++import type { PhysicsProblem } from '../../src/types/problem.js';
++import { CircuitModel } from '../../src/models/circuit.js';
++
++const model = new CircuitModel();
++
++function solve(emf = 12, internalResistance = 1, resistance = 10) {
++    const problem: PhysicsProblem = {
++        id: 'bulb-test',
++        model: 'circuit' as PhysicsProblem['model'],
++        bodies: [{ id: 'wire', mass: { value: 1, unit: 'kg' }, position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } }],
++        constraints: {
++            circuit: { emf, internalResistance, resistors: [{ resistance, connection: 'series' }] }
++        } as PhysicsProblem['constraints'],
++        timeConfig: { duration: 1, sampleCount: 10 },
++        environment: {}
++    };
++    return model.solve(problem);
++}
++
++/** 测试内独立二分: 只用解析式, 不读引擎曲线。 */
++function analyticWorkingPoint(E: number, r: number, R0: number, alpha = 0.01): { u: number; i: number } {
++    const bulb = (u: number) => u / (R0 * (1 + alpha * u));
++    let lo = 0;
++    let hi = E;
++    for (let k = 0; k < 200; k++) {
++        const mid = (lo + hi) / 2;
++        if (bulb(mid) - (E - mid) / r < 0) lo = mid;
++        else hi = mid;
++    }
++    const u = (lo + hi) / 2;
++    return { u, i: bulb(u) };
++}
++
++describe('小灯泡工作点: 内阻只计一次', () => {
++    it('默认参数下工作点 ≈ (11.01 V, 0.992 A)', () => {
++        const expected = analyticWorkingPoint(12, 1, 10);
++        expect(expected.u).toBeCloseTo(11.0085, 3);
++        expect(expected.i).toBeCloseTo(0.9915, 3);
++
++        const result = solve();
++        const u = result.diagnostics!.maxValues['bulbWorkingU']!;
++        const i = result.diagnostics!.maxValues['bulbWorkingI']!;
++        expect(Math.abs(u - expected.u)).toBeLessThan(0.005);
++        expect(Math.abs(i - expected.i)).toBeLessThan(0.005);
++    });
++
++    it('灯泡特性曲线不含内阻: I(E) = E/(R₀(1+αE))', () => {
++        const result = solve(12, 1, 10);
++        const curve = result.charts!.vx_t!.points;
++        const atEmf = curve.reduce((a, b) => (b.x > a.x ? b : a));
++        expect(atEmf.x).toBeCloseTo(12, 2);
++        expect(atEmf.y).toBeCloseTo(12 / (10 * 1.12), 3);
++        // 旧实现 12/(11.2+1)=0.9836, 与正确值 1.0714 相差 8% 量级
++        expect(Math.abs(atEmf.y - 0.9836)).toBeGreaterThan(0.05);
++    });
++
++    it('工作点落在灯泡特性曲线上 (不是另外造一个点)', () => {
++        const result = solve();
++        const u = result.diagnostics!.maxValues['bulbWorkingU']!;
++        const i = result.diagnostics!.maxValues['bulbWorkingI']!;
++        const onCurve = u / (10 * (1 + 0.01 * u));
++        expect(Math.abs(onCurve - i)).toBeLessThan(0.002);
++        // 且满足负载线
++        expect(Math.abs((12 - u) / 1 - i)).toBeLessThan(0.005);
++    });
++
++    it('内阻为 0 时退化为 U=E, I=E/R_hot(E)', () => {
++        const result = solve(12, 0, 10);
++        const u = result.diagnostics!.maxValues['bulbWorkingU']!;
++        const i = result.diagnostics!.maxValues['bulbWorkingI']!;
++        expect(u).toBeCloseTo(12, 6);
++        expect(i).toBeCloseTo(12 / 11.2, 3);
 +    });
 +});
 diff --git a/physics-core/tests/unit/photoresistor-physics.test.ts b/physics-core/tests/unit/photoresistor-physics.test.ts
@@ -482,17 +627,19 @@ index 0000000..e54793c
 +    });
 +});
 diff --git a/visualization/src/components/controls/PlaybackControls.tsx b/visualization/src/components/controls/PlaybackControls.tsx
-index 6428200..a3a9a1b 100644
+index 6428200..d862a18 100644
 --- a/visualization/src/components/controls/PlaybackControls.tsx
 +++ b/visualization/src/components/controls/PlaybackControls.tsx
-@@ -1,5 +1,6 @@
+@@ -1,6 +1,7 @@
  import { useEffect } from 'react';
  import { useSimulationStore } from '../../store/simulationStore';
+-import { formatPlaybackClock } from '../../utils/frameUtils';
 +import { planStepSeconds } from '../../scientific/playbackPlan';
- import { formatPlaybackClock } from '../../utils/frameUtils';
++import { formatPlaybackClock, playbackTimeDecimals } from '../../utils/frameUtils';
  
  const SPEED_OPTIONS = [0.25, 0.5, 1, 2, 5];
-@@ -57,7 +58,25 @@ export function PlaybackControls() {
+ 
+@@ -57,7 +58,28 @@ export function PlaybackControls() {
  
      const playbackPlan = useSimulationStore(s => s.playbackPlan);
      const totalDuration = playbackPlan?.durationS ?? 0;
@@ -503,10 +650,6 @@ index 6428200..a3a9a1b 100644
 +    const canTimeline = simulationResult !== null && !!caps?.supportsTimeline;
 +    const canReset = simulationResult !== null && !!caps?.supportsReset;
 +    const stepS = planStepSeconds(playbackPlan);
-+    // title 保持固定文案, 步长放进 aria-label/说明行: 外部审计与自动化脚本按
-+    // title="前进一步" 定位按钮, 改文案会让检查被静默跳过 (口径不可比)。
-+    const stepAria = canStep ? `前进一步 (步长 ${stepS.toFixed(3)} s)` : '前进一步 (该场景无时间过程)';
-+    const backAria = canStep ? `后退一步 (步长 ${stepS.toFixed(3)} s)` : '后退一步 (该场景无时间过程)';
 +    /**
 +     * 时间读数精度随步长自适应。
 +     *
@@ -514,12 +657,19 @@ index 6428200..a3a9a1b 100644
 +     * 单步后仍显示「0.00 s」, 看起来"前进一步无效"; 时间轴滑块 step=0.001
 +     * 还会把 1e-4 吸附回 0。两者都导致审计误判为「时间轴 0 → 0」。
 +     */
-+    const timeDecimals = stepS > 0 ? Math.min(5, Math.max(2, Math.ceil(-Math.log10(stepS)))) : 2;
++    const timeDecimals = Math.max(
++        playbackTimeDecimals(totalDuration),
++        stepS > 0 ? Math.min(6, Math.max(0, Math.ceil(-Math.log10(stepS)))) : 0
++    );
++    // title 保持固定文案, 步长放进 aria-label/说明行: 外部审计与自动化脚本按
++    // title="前进一步" 定位按钮, 改文案会让检查被静默跳过 (口径不可比)。
++    const stepAria = canStep ? `前进一步 (步长 ${stepS.toFixed(timeDecimals)} s)` : '前进一步 (该场景无时间过程)';
++    const backAria = canStep ? `后退一步 (步长 ${stepS.toFixed(timeDecimals)} s)` : '后退一步 (该场景无时间过程)';
 +    const timelineStep = stepS > 0 ? Math.min(0.001, stepS) : 0.001;
      const clockText = formatPlaybackClock(currentTime, totalDuration);
  
      return (
-@@ -70,10 +89,16 @@ export function PlaybackControls() {
+@@ -70,10 +92,16 @@ export function PlaybackControls() {
                  </span>
              )}
              <div className="playback-buttons">
@@ -538,7 +688,7 @@ index 6428200..a3a9a1b 100644
                      ⏪
                  </button>
                  <button
-@@ -84,40 +109,56 @@ export function PlaybackControls() {
+@@ -84,40 +112,56 @@ export function PlaybackControls() {
                  >
                      {isPlaying ? '⏸' : '▶'}
                  </button>
@@ -1012,6 +1162,52 @@ index 0000000..9cabaf8
 +
 +/** 对数轴退化时的提示文字 (画面必须显式标注, 不允许静默) */
 +export const LOG_DEGRADED_NOTE = '对数轴不可用 (数据含非正值) · 已按线性绘制';
+diff --git a/visualization/src/rendering/electricCircuitScenes.ts b/visualization/src/rendering/electricCircuitScenes.ts
+index 99e87dc..a3a2fbc 100644
+--- a/visualization/src/rendering/electricCircuitScenes.ts
++++ b/visualization/src/rendering/electricCircuitScenes.ts
+@@ -478,18 +478,30 @@ export function drawBulbVIScene(o: ElectromagnetismSceneOptions): void {
+     // 放在左上 HUD 读数框下方, 避开曲线与工作点标注
+     ctx.fillText(`负载线 I=(E−U)/r  (E=${E}V, r=${r}Ω)`, gx + 8, padT + 62);
+ 
+-    // 工作点: 伏安曲线与负载线的交点 (分段线性求根, 不再用容差猜点)
++    // 工作点: 引擎 diagnostics 为唯一真源; 旧结果无该字段时按同一解析式
++    // (灯泡特性 ∩ 负载线) 分段线性求根, 不再把内阻重复计入灯的特性曲线。
++    const engOpU = simulationResult.diagnostics?.maxValues['bulbWorkingU'];
++    const engOpI = simulationResult.diagnostics?.maxValues['bulbWorkingI'];
+     let op: { u: number; i: number } | null = null;
+-    for (let idx = 1; idx < vi.points.length; idx++) {
+-        const a = vi.points[idx - 1]!;
+-        const b = vi.points[idx]!;
+-        const fa = a.y - loadAt(a.x);
+-        const fb = b.y - loadAt(b.x);
+-        if (fa === 0 || fb === 0 || fa * fb < 0) {
+-            const ratio = Math.abs(fa) + Math.abs(fb) > 0 ? fa / (fa - fb) : 0;
+-            const u = a.x + (b.x - a.x) * ratio;
+-            op = { u, i: a.y + (b.y - a.y) * ratio };
+-            break;
++    if (
++        typeof engOpU === 'number' &&
++        typeof engOpI === 'number' &&
++        Number.isFinite(engOpU) &&
++        Number.isFinite(engOpI)
++    ) {
++        op = { u: engOpU, i: engOpI };
++    } else {
++        for (let idx = 1; idx < vi.points.length; idx++) {
++            const a = vi.points[idx - 1]!;
++            const b = vi.points[idx]!;
++            const fa = a.y - loadAt(a.x);
++            const fb = b.y - loadAt(b.x);
++            if (fa === 0 || fb === 0 || fa * fb < 0) {
++                const ratio = Math.abs(fa) + Math.abs(fb) > 0 ? fa / (fa - fb) : 0;
++                const u = a.x + (b.x - a.x) * ratio;
++                op = { u, i: a.y + (b.y - a.y) * ratio };
++                break;
++            }
+         }
+     }
+     if (op) {
 diff --git a/visualization/src/rendering/emEquipmentScenes.ts b/visualization/src/rendering/emEquipmentScenes.ts
 index b2d898b..60a85ed 100644
 --- a/visualization/src/rendering/emEquipmentScenes.ts
@@ -1595,10 +1791,18 @@ index 3b19c13..c73a32f 100644
  
  /** 带标签的能量/热流箭头 */
 diff --git a/visualization/src/rendering/sensorApplicationScenes.ts b/visualization/src/rendering/sensorApplicationScenes.ts
-index f42a024..c7e8b3c 100644
+index f42a024..1ee5a20 100644
 --- a/visualization/src/rendering/sensorApplicationScenes.ts
 +++ b/visualization/src/rendering/sensorApplicationScenes.ts
-@@ -18,8 +18,6 @@ import {
+@@ -9,6 +9,7 @@
+  */
+ import type { SimulationResult } from 'physics-core';
+ import { chartsOf } from 'physics-core';
++import { getPlaybackPlan } from '../scientific/playbackPlan';
+ import {
+     roundRectPath,
+     clearScene,
+@@ -18,8 +19,6 @@ import {
      drawEmptyState,
      drawArrow,
      drawMiniChart,
@@ -1607,7 +1811,29 @@ index f42a024..c7e8b3c 100644
      interpSeries
  } from './renderingUtils';
  
-@@ -573,7 +571,9 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
+@@ -365,10 +364,17 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
+               VbeOn?: number;
+           }
+         | undefined;
+-    // currentTime 模拟小时 (场景 duration 单位 = h)
+-    const tHours = ((currentTime % 24) + 24) % 24;
+-    // 24h 曲线当前时刻照度 (lx)
+-    const lightNow = engCharts?.x_t ? interpSeries(engCharts.x_t, tHours) : L;
++    // 播放进度 → 曲线小时。播放轴单位是秒, 曲线横轴单位是小时 (数据域 0..spanH)。
++    // 旧实现把秒直接当小时 (`currentTime % 24`), 6 s 的演示轴只走完 24 h 曲线的 1/4,
++    // 游标永远停在左侧、读数 t=6.0 h 与控件 6.00 s 也不是同一口径。
++    const plan = getPlaybackPlan(simulationResult);
++    const spanH = Math.max(1e-6, engCharts?.x_t?.points.at(-1)?.x ?? 24);
++    // 没有播放计划(离线渲染/单测直接调用)时退化为 1 s = 1 h 直读, 与曲线时间轴同单位。
++    const playbackS = plan && plan.durationS > 0 ? plan.durationS : spanH;
++    const progress = Math.min(1, Math.max(0, playbackS > 0 ? currentTime / playbackS : 0));
++    const hourNow = progress * spanH;
++    // 24h 曲线当前时刻照度 (lx) — 与曲线同一插值
++    const lightNow = engCharts?.x_t ? interpSeries(engCharts.x_t, hourNow) : L;
+     // 无引擎结果时使用同源有界饱和幂律兜底
+     const RdarkFallback = 1e6;
+     const vbeOn = engMax?.VbeOn ?? 0.7;
+@@ -573,7 +579,9 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
          }
      }
  
@@ -1618,19 +1844,28 @@ index f42a024..c7e8b3c 100644
          ctx,
          x: chartX2,
          y: chartY2,
-@@ -587,14 +587,17 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
+@@ -587,14 +595,26 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
          xLabel: '时间 t (h)',
          yLabel: '照度 E (lx)',
          logY: true,
 -        fillUnder: 'rgba(251,191,36,0.1)'
 +        fillUnder: 'rgba(251,191,36,0.1)',
 +        includeY: criticalLux > 0 ? [criticalLux] : undefined,
-+        points:
-+            tHours >= 0 && tHours <= 24
-+                ? [{ x: tHours, y: Math.max(0.5, lightNow), color: '#fbbf24', radius: 4 }]
-+                : undefined
++        points: [{ x: hourNow, y: Math.max(0.5, lightNow), color: '#fbbf24', radius: 4 }]
      });
  
++    // 口径标注: 播放秒数与曲线小时数的映射关系必须写在画面上, 不能让两种单位混读
++    ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
++    ctx.font = '9px sans-serif';
++    ctx.textAlign = 'left';
++    ctx.textBaseline = 'top';
++    ctx.fillText(
++        `播放 ${currentTime.toFixed(1)} / ${playbackS.toFixed(1)} s ≈ ${hourNow.toFixed(1)} h（1 s ≈ ${(spanH / playbackS).toFixed(1)} h）`,
++        chartX2,
++        chartY2 + chartH2 + 4
++    );
++    ctx.textBaseline = 'alphabetic';
++
      // 等效临界照度线 L_crit (只读电路反解值)
 -    // 叠加线必须复用绘图所用的同一份坐标域, 否则对数/线性不一致时阈值线与曲线错位。
 -    const lcsDomain = miniChartDomain({ xs: xs3, ys: ys3, logY: true });
@@ -1641,7 +1876,7 @@ index f42a024..c7e8b3c 100644
          ctx.strokeStyle = '#ef4444';
          ctx.lineWidth = 1;
          ctx.setLineDash([4, 3]);
-@@ -609,21 +612,6 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
+@@ -609,21 +629,6 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
          ctx.fillText(`L_crit=${criticalLux.toFixed(1)}lx`, chartX2 + chartW2 - 4, thrY2 - 2);
      }
  
@@ -1663,6 +1898,15 @@ index f42a024..c7e8b3c 100644
      // --- 逻辑指示 + LED (右下) ---
      const indY2 = h * 0.58;
  
+@@ -664,7 +669,7 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
+         `V_B = ${V_B.toFixed(3)} V`,
+         `L_crit = ${criticalLux.toFixed(1)} lx`,
+         `输出 = ${lampOn ? '灯亮' : '灯灭'}`,
+-        `t = ${tHours.toFixed(1)} h`
++        `t = ${hourNow.toFixed(1)} h`
+     ];
+     vRows.forEach((r, i) => {
+         ctx.fillStyle = isDark ? '#e2e8f0' : '#1e293b';
 diff --git a/visualization/src/rendering/sensorElementScenes.ts b/visualization/src/rendering/sensorElementScenes.ts
 index 8649dc1..6078d8d 100644
 --- a/visualization/src/rendering/sensorElementScenes.ts
@@ -1891,7 +2135,7 @@ index 9fe4b4f..0fc9df7 100644
          {
              name: 'mirrorDist',
 diff --git a/visualization/src/scientific/playbackPlan.ts b/visualization/src/scientific/playbackPlan.ts
-index 2b0a268..cf858f3 100644
+index 2b0a268..b91c584 100644
 --- a/visualization/src/scientific/playbackPlan.ts
 +++ b/visualization/src/scientific/playbackPlan.ts
 @@ -31,6 +31,55 @@ export type PlaybackKind = 'trajectory' | 'event' | 'demo' | 'recorded' | 'stati
@@ -1950,14 +2194,14 @@ index 2b0a268..cf858f3 100644
  export interface PlaybackPlan {
      readonly kind: PlaybackKind;
      /** 时间轴末点(秒); `static` 为 0。 */
-@@ -43,8 +92,31 @@ export interface PlaybackPlan {
+@@ -43,8 +92,40 @@ export interface PlaybackPlan {
      readonly axisKind: PlaybackAxisKind;
      /** 口径说明 (含时长与人读换算), 供控件 tooltip 与画布标注共用。 */
      readonly axisNote: string;
 +    /** 能力声明: 控件按此启用/禁用交互。 */
 +    readonly capabilities: PlaybackCapabilities;
-+}
-+
+ }
+ 
 +/** 单步步长 (秒): 相邻采样时刻的中位间隔, 供读数与测试说明"一步是什么"。 */
 +export function planStepSeconds(plan: PlaybackPlan | null | undefined): number {
 +    if (!plan || plan.sampleTimesS.length < 2) return 0;
@@ -1969,20 +2213,29 @@ index 2b0a268..cf858f3 100644
 +    if (diffs.length === 0) return 0;
 +    diffs.sort((a, b) => a - b);
 +    return diffs[Math.floor(diffs.length / 2)]!;
- }
- 
++}
++
 +/**
-+ * 教学演示轴场景: 引擎轨迹的 t 是"扫描变量"而不是物理时刻。
++ * 教学演示轴场景 → 口径说明。
 + *
-+ * 力的合成的伪轨迹用 t 扫过 θ=0°→180° (F-θ 曲线), 时长参数本身也写着
-+ * 「教学演示轴, 非物理时间」; 若沿用 `physical` 会让学生把扫描时长当成真实过程。
++ * - `force-composition`: 伪轨迹的 t 是扫描变量 (θ=0°→180°), 时长参数也写着演示轴;
++ * - `alpha-scattering`: 引擎按 `duration` 生成**示意径迹**的播放时刻, 既不是
++ *   α 粒子的实际飞行时间, 也不是能量/角度扫描; 读数与分母都用演示秒, 但不能
++ *   在控件上标成「物理时间轴: 引擎求解时长」。
++ *
++ * 其它场景的轨迹 t 就是物理时间, 不进这张表。
 + */
-+const DEMONSTRATION_SCENES = new Set(['force-composition']);
++const DEMONSTRATION_NOTES: Record<string, (durationS: number) => string> = {
++    'force-composition': durationS => `教学演示轴: 扫描时长 ${durationS.toFixed(2)} s, 不对应物理时刻`,
++    'alpha-scattering': durationS => `教学演示轴: 示意径迹播放时长 ${durationS.toFixed(2)} s, 不对应 α 粒子实际飞行时间`
++};
++
++const DEMONSTRATION_SCENES = new Set(Object.keys(DEMONSTRATION_NOTES));
 +
  /** 静态示意场景: 画面随参数更新, 但没有可播放的时间过程。 */
  const STATIC_SCENES = new Set(['oil-film', 'electron-diffraction', 'bohr']);
  
-@@ -62,7 +134,8 @@ const EMPTY_PLAN: PlaybackPlan = Object.freeze({
+@@ -62,7 +143,8 @@ const EMPTY_PLAN: PlaybackPlan = Object.freeze({
      sampleTimesS: Object.freeze([]) as readonly number[],
      playable: false,
      axisKind: 'none' as const,
@@ -1992,7 +2245,7 @@ index 2b0a268..cf858f3 100644
  });
  
  /** 物理时长的口径说明 (含人读换算), 例如「T = 7200.00 s ≈ 2.00 h」。 */
-@@ -95,7 +168,8 @@ export function recordedPlaybackPlan(durationS: number): PlaybackPlan {
+@@ -95,7 +177,8 @@ export function recordedPlaybackPlan(durationS: number): PlaybackPlan {
          sampleTimesS: Object.freeze([]) as readonly number[],
          playable: total > 0,
          axisKind: 'physical' as const,
@@ -2002,7 +2255,7 @@ index 2b0a268..cf858f3 100644
      });
  }
  
-@@ -171,12 +245,20 @@ export function resolvePlaybackPlan(result: SimulationResult, state: PlaybackSta
+@@ -171,12 +254,19 @@ export function resolvePlaybackPlan(result: SimulationResult, state: PlaybackSta
      // 单点轨迹没有可细分的物理时间轴: 保留演示时间轴, 而不是把控件判成不可播放。
      const resolvedSamples = sampleTimesS.length >= 2 ? sampleTimesS : demoSamples(durationS);
      const isPhysical = kind === 'trajectory' || kind === 'event';
@@ -2019,12 +2272,51 @@ index 2b0a268..cf858f3 100644
 +        axisNote:
 +            axisKind === 'physical'
 +                ? physicalAxisNote(durationS)
-+                : demonstrationScene
-+                  ? `教学演示轴: 扫描时长 ${durationS.toFixed(2)} s, 不对应物理时刻`
-+                  : demonstrationAxisNote(durationS, demo !== undefined),
++                : (DEMONSTRATION_NOTES[state.currentScene]?.(durationS) ??
++                  demonstrationAxisNote(durationS, demo !== undefined)),
 +        capabilities: FULL_CAPABILITIES
      });
  }
+diff --git a/visualization/src/scientific/playbackTimeline.ts b/visualization/src/scientific/playbackTimeline.ts
+index 5a2bbda..be2bce0 100644
+--- a/visualization/src/scientific/playbackTimeline.ts
++++ b/visualization/src/scientific/playbackTimeline.ts
+@@ -15,11 +15,23 @@ export interface TimelineClock {
+  */
+ export const MAX_PLAYBACK_FRAME_STEP_MS = 50;
+ 
++/**
++ * 单帧推进的**绝对硬上限**（毫秒）。
++ *
++ * 4× 帧间隔自适应（`max(50, 4×上一帧)`) 在低帧率设备上会自己抬高上限：
++ * 5 FPS（200 ms/帧）时上限变成 800 ms，于是 600 ms 长任务被整段接受，
++ * 播放一次跳进 0.6 s 且跨过多个采样点。硬上限保证任何情况下单帧最多
++ * 结算 100 ms；设备帧率低于 10 FPS 时表现为**明确的慢放**（时间膨胀），
++ * 而不是跳帧 —— 宁可慢放也不跳内容，这是播放器的一致口径。
++ */
++export const MAX_PLAYBACK_HARD_STEP_MS = 100;
++
+ /** 把真实时钟包装成"单帧推进有上限"的接线时钟；跳过的时间不再补回。
+  *
+- * 上限取 `max(stepMs, 4 × 上一帧被接受的间隔)`:
+- *   - 60 Hz 正常帧(16 ms)后遇到 600 ms 长任务 → 上限 64 ms, 只推进一帧多的内容, 不跳戏;
+- *   - 设备本身只有 5 FPS(200 ms/帧)时 → 上限 800 ms, 不把低帧率变成慢放。
++ * 上限取 `min(硬上限, max(stepMs, 4 × 上一帧被接受的间隔))`:
++ *   - 60 Hz 正常帧(16 ms)后遇到 600 ms 长任务 → 上限 100 ms, 只推进 100 ms, 不跳戏;
++ *   - 30 FPS(33 ms/帧) → 上限 132→100 ms, 约 3 倍慢放, 内容不丢;
++ *   - 设备本身只有 5 FPS(200 ms/帧) → 上限 100 ms, 明确慢放, 不把低帧率变成跳帧。
+  */
+ export function createDeltaClampedClock(clock: TimelineClock, stepMs = MAX_PLAYBACK_FRAME_STEP_MS): TimelineClock {
+     const SPIKE_FACTOR = 4;
+@@ -34,7 +46,7 @@ export function createDeltaClampedClock(clock: TimelineClock, stepMs = MAX_PLAYB
+                 return raw;
+             }
+             const elapsed = raw - last;
+-            const limit = Math.max(stepMs, SPIKE_FACTOR * previousAcceptedMs);
++            const limit = Math.min(MAX_PLAYBACK_HARD_STEP_MS, Math.max(stepMs, SPIKE_FACTOR * previousAcceptedMs));
+             const accepted = Math.min(Math.max(0, elapsed), limit);
+             if (elapsed > accepted) skippedMs += elapsed - accepted;
+             previousAcceptedMs = accepted;
 diff --git a/visualization/src/store/simulationStore.ts b/visualization/src/store/simulationStore.ts
 index 67065e9..837abfe 100644
 --- a/visualization/src/store/simulationStore.ts
@@ -2122,6 +2414,38 @@ index 67065e9..837abfe 100644
      },
  
      setPlaybackSpeed: speed => {
+diff --git a/visualization/src/utils/frameUtils.ts b/visualization/src/utils/frameUtils.ts
+index 9e34b5f..ef17bbc 100644
+--- a/visualization/src/utils/frameUtils.ts
++++ b/visualization/src/utils/frameUtils.ts
+@@ -146,6 +146,19 @@ export function configuredDemoDuration({ currentScene, parameters }: DemoState)
+         : undefined;
+ }
+ 
++/**
++ * 时间读数的小数位数 — 随总时长自适应。
++ *
++ * 磁场 (0.3 s) / 电磁复合场 (0.1 s) / 互感 (0.2 s) 的单步是 1e-4~3e-4 s,
++ * 固定两位小数会把一步显示成 `0.00`, 被误判为「单步无效」。亚秒场景至少
++ * 保留到能看见引擎采样步的位数 (总时长量级 + 3 位)。
++ */
++export function playbackTimeDecimals(totalS: number | null | undefined): number {
++    if (totalS == null || !Number.isFinite(totalS) || totalS <= 0) return 2;
++    if (totalS >= 1) return 2;
++    return Math.min(6, Math.ceil(-Math.log10(totalS)) + 3);
++}
++
+ /**
+  * 统一的播放时间读数：`t = 2.50 / 5.00 s`。
+  *
+@@ -155,5 +168,6 @@ export function configuredDemoDuration({ currentScene, parameters }: DemoState)
+ export function formatPlaybackClock(currentS: number, totalS: number | null | undefined): string {
+     if (totalS == null || !Number.isFinite(totalS) || totalS <= 0) return 't = —';
+     const current = Number.isFinite(currentS) ? Math.min(Math.max(0, currentS), totalS) : 0;
+-    return `t = ${current.toFixed(2)} / ${totalS.toFixed(2)} s`;
++    const digits = playbackTimeDecimals(totalS);
++    return `t = ${current.toFixed(digits)} / ${totalS.toFixed(digits)} s`;
+ }
 diff --git a/visualization/tests/rendering/chart-axes.test.ts b/visualization/tests/rendering/chart-axes.test.ts
 new file mode 100644
 index 0000000..7c4a8a3
@@ -2615,6 +2939,190 @@ index a96250e..11d0b0f 100644
 +        expect(onChange).toHaveBeenLastCalledWith(1e-10);
 +    });
 +});
+diff --git a/visualization/tests/rendering/physics-data-truth.test.ts b/visualization/tests/rendering/physics-data-truth.test.ts
+index cb1937f..1e597b5 100644
+--- a/visualization/tests/rendering/physics-data-truth.test.ts
++++ b/visualization/tests/rendering/physics-data-truth.test.ts
+@@ -13,7 +13,10 @@ import { drawSoundWaveformScene } from '../../src/rendering/waveOptScenes';
+ import { drawBulbVIScene } from '../../src/rendering/electricCircuitScenes';
+ import { drawLightControlSwitchScene } from '../../src/rendering/sensorApplicationScenes';
+ import { drawThermistorScene, drawPhotoresistorScene } from '../../src/rendering/sensorElementScenes';
+-import { miniChartDomain, miniChartY } from '../../src/rendering/renderingUtils';
++import { drawAlphaScatteringScene } from '../../src/rendering/nuclearScenes';
++import { miniChartDomain, miniChartX, miniChartY } from '../../src/rendering/renderingUtils';
++import { attachPlaybackPlan, resolvePlaybackPlan } from '../../src/scientific/playbackPlan';
++import { formatPlaybackClock } from '../../src/utils/frameUtils';
+ import { createRecordingCanvas } from '../utils/canvasMock';
+ import type { CanvasCall } from '../utils/canvasMock';
+ 
+@@ -125,6 +128,41 @@ describe('小灯泡伏安特性: 量程取数据上限并给出两轴刻度', ()
+         expect(rec.texts).toContain('电压 U (V)');
+         expect(rec.texts).toContain('电流 I (A)');
+     });
++
++    it('工作点与解析解一致, 内阻只计入负载线一次', () => {
++        const { params, result } = simulate('bulb-vi');
++        // 独立解析核对 (不读引擎诊断): 灯泡 U = I·R₀(1+αU), 负载线 I=(E−U)/r。
++        const E = params['emf']!;
++        const r = params['r']!;
++        const R0 = params['R_bulb']!;
++        const alpha = 0.01;
++        const curveAt = (u: number) => u / (R0 * (1 + alpha * u));
++        let lo = 0;
++        let hi = E;
++        for (let k = 0; k < 200; k++) {
++            const mid = (lo + hi) / 2;
++            if (curveAt(mid) - (E - mid) / r < 0) lo = mid;
++            else hi = mid;
++        }
++        const analyticU = (lo + hi) / 2;
++        const analyticI = curveAt(analyticU);
++        expect(analyticU).toBeCloseTo(11.0085, 3);
++        expect(analyticI).toBeCloseTo(0.9915, 3);
++
++        const rec = createRecordingCanvas({ width: W, height: H });
++        drawBulbVIScene({
++            ctx: rec.ctx,
++            width: W,
++            height: H,
++            isDark: true,
++            params,
++            simulationResult: result,
++            currentTime: 0
++        });
++        // 画布读数必须等于解析工作点; 旧版把 r 重复计入曲线得 (11.08 V, 0.915 A)。
++        const expected = `工作点 (${analyticU.toFixed(2)} V, ${analyticI.toFixed(3)} A)`;
++        expect(rec.texts).toContain(expected);
++    });
+ });
+ 
+ describe('光控开关: 阈值线与曲线共用同一坐标域', () => {
+@@ -180,3 +218,125 @@ describe('热敏/光敏电阻: 对数轴不出现负电阻刻度', () => {
+         });
+     }
+ });
++
++describe('光控开关: 当前时刻点与曲线共用同一坐标域', () => {
++    const CHART_X = 0.42 * W;
++    const CHART_Y = 50;
++    const CHART_W = 0.55 * W;
++    const CHART_H = 0.42 * H;
++
++    /** 图表框内的折线主体 (排除灯罩/电路等框外折线) */
++    function curveInFrame(calls: CanvasCall[]): Array<[number, number]> {
++        const runs: Array<Array<[number, number]>> = [];
++        let run: Array<[number, number]> = [];
++        let pen: [number, number] | null = null;
++        for (const call of calls) {
++            if (call.name === 'moveTo') {
++                if (run.length) runs.push(run);
++                pen = [Number(call.args[0]), Number(call.args[1])];
++                run = pen ? [pen] : [];
++            } else if (call.name === 'lineTo' && pen) {
++                pen = [Number(call.args[0]), Number(call.args[1])];
++                run.push(pen);
++            } else if (call.name === 'stroke') {
++                // 只取被 stroke 的折线: fillUnder 的填充多边形也落在框内且更长,
++                // 取错会把游标与「曲线下沿」比较。
++                if (run.length) runs.push(run);
++                run = [];
++                pen = null;
++            } else if (call.name === 'fill') {
++                run = [];
++                pen = null;
++            }
++        }
++        if (run.length) runs.push(run);
++        const inside = runs.filter(points =>
++            points.every(
++                ([x, y]) =>
++                    x >= CHART_X - 1 && x <= CHART_X + CHART_W + 1 && y >= CHART_Y - 1 && y <= CHART_Y + CHART_H + 1
++            )
++        );
++        return inside.sort((a, b) => b.length - a.length)[0] ?? [];
++    }
++
++    it('0/25/50/75/100% 进度下, 游标同时在曲线上且落在读数对应的小时位置', () => {
++        const { params, result } = simulate('light-control-switch');
++        // 生产路径上结果带着播放计划: 播放轴单位是秒, 曲线横轴是小时。
++        const plan = resolvePlaybackPlan(result, { currentScene: 'light-control-switch', parameters: params });
++        attachPlaybackPlan(result, plan);
++        const playbackS = plan.durationS > 0 ? plan.durationS : 24;
++        const chart = result.charts.x_t!;
++        const xs = chart.points.map(p => p.x);
++        const ys = chart.points.map(p => p.y);
++        const domain = miniChartDomain({ xs, ys, logY: true })!;
++        const spanH = xs.at(-1)!;
++
++        for (const fraction of [0, 0.25, 0.5, 0.75, 1]) {
++            const rec = createRecordingCanvas({ width: W, height: H });
++            drawLightControlSwitchScene({
++                ctx: rec.ctx,
++                width: W,
++                height: H,
++                isDark: true,
++                params,
++                simulationResult: result,
++                currentTime: fraction * playbackS
++            });
++            const note = rec.texts.find(t => t.startsWith('播放 ') && t.includes(' s ≈ '));
++            expect(note).toBeDefined();
++            const hour = Number(/≈ ([\d.]+) h/.exec(note!)![1]);
++            // 播放进度百分比 = 曲线小时百分比; 旧实现把秒直接当小时, 6 s 演示轴只走完 1/4。
++            expect(hour).toBeCloseTo(fraction * spanH, 1);
++
++            const dots = rec.calls.filter(
++                c => c.name === 'arc' && Number(c.args[2]) === 4 && Number(c.args[0]) >= CHART_X - 0.5
++            );
++            expect(dots).toHaveLength(1);
++            const cx = Number(dots[0]!.args[0]);
++            const cy = Number(dots[0]!.args[1]);
++
++            // 横轴同域: 游标像素位置必须由同一 domain 反投影得到 (旧版偏移 18.5 px)
++            expect(Math.abs(cx - miniChartX(domain, hour, CHART_X, CHART_W))).toBeLessThan(0.5);
++            expect(cx).toBeGreaterThanOrEqual(CHART_X - 0.5);
++            expect(cx).toBeLessThanOrEqual(CHART_X + CHART_W + 0.5);
++
++            // 纵轴同域: 游标必须落在实际绘制的曲线上 (逐像素插值)
++            const curve = curveInFrame(rec.calls);
++            expect(curve.length).toBeGreaterThan(50);
++            let above: [number, number] | null = null;
++            let below: [number, number] | null = null;
++            for (const p of curve) {
++                if (p[0] <= cx) above = p;
++                if (p[0] >= cx && !below) below = p;
++            }
++            expect(above).not.toBeNull();
++            expect(below).not.toBeNull();
++            const t = above![0] === below![0] ? 0 : (cx - above![0]) / (below![0] - above![0]);
++            const curveY = above![1] + t * (below![1] - above![1]);
++            expect(Math.abs(cy - curveY)).toBeLessThan(0.5);
++        }
++    });
++});
++
++describe('α 散射: 读数分母与播放计划同源', () => {
++    it('画布时间分母 = plan.durationS, 且标注不为物理时间', () => {
++        const { params, result } = simulate('alpha-scattering');
++        const plan = resolvePlaybackPlan(result, { currentScene: 'alpha-scattering', parameters: params });
++        attachPlaybackPlan(result, plan);
++        expect(plan.axisKind).toBe('demonstration');
++
++        const rec = createRecordingCanvas({ width: W, height: H });
++        drawAlphaScatteringScene({
++            ctx: rec.ctx,
++            width: W,
++            height: H,
++            isDark: true,
++            params,
++            simulationResult: result,
++            currentTime: plan.durationS / 2
++        });
++        const clock = formatPlaybackClock(plan.durationS / 2, plan.durationS);
++        expect(rec.texts).toContain(clock);
++        expect(rec.texts).toContain('引擎示意径迹（非实际飞行时间）');
++    });
++});
 diff --git a/visualization/tests/rendering/sound-waveform-physics.test.ts b/visualization/tests/rendering/sound-waveform-physics.test.ts
 new file mode 100644
 index 0000000..a3984bf
@@ -2751,21 +3259,159 @@ index 0000000..a3984bf
 +    });
 +});
 diff --git a/visualization/tests/unit/playback-plan.test.ts b/visualization/tests/unit/playback-plan.test.ts
-index 3e36026..c9f4eb0 100644
+index 3e36026..2f931b8 100644
 --- a/visualization/tests/unit/playback-plan.test.ts
 +++ b/visualization/tests/unit/playback-plan.test.ts
-@@ -6,8 +6,10 @@ import { mechanical_waveScene } from '../../src/scenes/scenes/mechanics/mechanic
+@@ -6,14 +6,20 @@ import { mechanical_waveScene } from '../../src/scenes/scenes/mechanics/mechanic
  import { collisionScene } from '../../src/scenes/scenes/mechanics/collision';
  import { oil_filmScene } from '../../src/scenes/scenes/thermodynamics/oil-film';
  import { orbitalScene } from '../../src/scenes/scenes/mechanics/orbital';
 +import { thermistorScene } from '../../src/scenes/scenes/electromagnetism/thermistor';
++import { magnetic_fieldScene } from '../../src/scenes/scenes/electromagnetism/magnetic-field';
++import { em_combinedScene } from '../../src/scenes/scenes/electromagnetism/em-combined';
++import { mutual_inductanceScene } from '../../src/scenes/scenes/electromagnetism/mutual-inductance';
  import { attachPlaybackPlan, getPlaybackPlan, resolvePlaybackPlan } from '../../src/scientific/playbackPlan';
  import { resolveScenePlaybackMode } from '../../src/scientific/playbackRegistry';
 +import { planStepSeconds } from '../../src/scientific/playbackPlan';
  import {
      createDeltaClampedClock,
      createPlaybackTimeline,
-@@ -267,4 +269,64 @@ describe('store 接入播放计划', () => {
+-    MAX_PLAYBACK_FRAME_STEP_MS
++    MAX_PLAYBACK_FRAME_STEP_MS,
++    MAX_PLAYBACK_HARD_STEP_MS
+ } from '../../src/scientific/playbackTimeline';
+-import { formatPlaybackClock } from '../../src/utils/frameUtils';
++import { formatPlaybackClock, playbackTimeDecimals } from '../../src/utils/frameUtils';
+ import { ownsManagedPlayback, useSimulationStore } from '../../src/store/simulationStore';
+ 
+ const state = useSimulationStore.getState;
+@@ -114,13 +120,21 @@ describe('播放计划：时长与采样的单一真源', () => {
+ });
+ 
+ describe('时间轴口径: 物理轴与教学演示轴显式区分', () => {
+-    it('真实轨迹 → physical, 说明里带引擎时长', () => {
++    it('α 散射的 t 是示意径迹播放时刻 → demonstration, 不冒充物理时间', () => {
+         const params = defaults(alpha_scatteringScene);
+         const result = solveProblem(alpha_scatteringScene.buildProblem(params));
+         const plan = resolvePlaybackPlan(result, { currentScene: 'alpha-scattering', parameters: params });
+-        expect(plan.axisKind).toBe('physical');
+-        expect(plan.axisNote).toContain('物理时间轴');
++        // 引擎按 duration 生成示意径迹的播放时刻, 不是 α 粒子实际飞行时间。
++        expect(plan.axisKind).toBe('demonstration');
++        expect(plan.axisNote).toContain('教学演示轴');
++        expect(plan.axisNote).toContain('示意径迹');
++        expect(plan.axisNote).toContain('α 粒子实际飞行时间');
++        // 读数与分母仍用演示秒: 分母即 plan.durationS, 与滑块上限一致。
+         expect(plan.axisNote).toContain(plan.durationS.toFixed(2));
++        expect(plan.sampleTimesS.at(-1)).toBeCloseTo(plan.durationS, 10);
++        expect(formatPlaybackClock(plan.durationS, plan.durationS)).toBe(
++            `t = ${plan.durationS.toFixed(2)} / ${plan.durationS.toFixed(2)} s`
++        );
+     });
+ 
+     it('长物理时长给出人读换算 (卫星轨道 120 min → 7200 s ≈ 2 h)', () => {
+@@ -176,7 +190,7 @@ describe('播放策略注册表 A–E 分类', () => {
+ });
+ 
+ describe('时钟与读数格式', () => {
+-    it('长任务后的单帧推进被钳制，跳过的内容不追补', () => {
++    it('长任务后的单帧推进被硬上限钳制，跳过的内容不追补', () => {
+         let now = 0;
+         const clock = createDeltaClampedClock({
+             nowMs: () => now,
+@@ -184,27 +198,36 @@ describe('时钟与读数格式', () => {
+             cancel: () => {}
+         });
+         expect(clock.nowMs()).toBe(0);
++        // 首帧 600 ms 长任务: 上限 max(50, 4×0) = 50，只结算 50 ms。
+         now = 600;
+         expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS);
+-        // 连续长间隔时上限按上一帧放大 4 倍: 50 → 200, 仍远小于一次 600 ms 跳变。
++        // 连续长间隔时 4× 自适应会想放大到 200 ms，被 100 ms 硬上限挡住。
++        expect(MAX_PLAYBACK_HARD_STEP_MS).toBeLessThanOrEqual(100);
+         now = 1200;
+-        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + 200);
++        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + MAX_PLAYBACK_HARD_STEP_MS);
+         // 正常帧间隔原样通过。
+         now = 1216;
+-        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + 200 + 16);
++        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + MAX_PLAYBACK_HARD_STEP_MS + 16);
+     });
+ 
+-    it('持续低帧率不被钳成慢放', () => {
++    it('持续低帧率不跳内容，按硬上限明确慢放', () => {
+         let now = 0;
+         const clock = createDeltaClampedClock({ nowMs: () => now, request: () => 1, cancel: () => {} });
+         expect(clock.nowMs()).toBe(0);
+-        // 5 FPS 设备：首帧按 50 ms 起步，之后 200 ms 的节奏原样推进，不变成慢放。
++        // 5 FPS 设备 (200 ms/帧): 每帧最多结算 100 ms，播放轴走真实时间的一半，
++        // 即「明确慢放」而不是跳帧 —— 内容不丢，速率可预期。
+         now = 200;
+         expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS);
++        let previous = MAX_PLAYBACK_FRAME_STEP_MS;
+         for (let frame = 2; frame <= 5; frame++) {
+             now = frame * 200;
+-            expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + (frame - 1) * 200);
++            const advanced = clock.nowMs();
++            expect(advanced - previous).toBe(MAX_PLAYBACK_HARD_STEP_MS);
++            previous = advanced;
+         }
++        // 200 ms × 5 帧真实时间 1000 ms，播放轴只推进 450 ms。
++        expect(previous).toBe(450);
++        expect(previous).toBeLessThan(1000);
+     });
+ 
+     it('时间轴在钳制时钟下按上限推进', () => {
+@@ -238,6 +261,48 @@ describe('时钟与读数格式', () => {
+         // 越界读数夹在时间轴内，不显示超出总长的时刻。
+         expect(formatPlaybackClock(9, 5)).toBe('t = 5.00 / 5.00 s');
+     });
++
++    it('亚毫秒时间轴按总时长加深精度，单步不会显示成 0', () => {
++        // 旧格式固定两位小数: 0.3 s / 1001 点的单步 3e-4 s 读作「0.00」,
++        // 电磁复合场 (0.1 s) 与互感 (0.2 s) 同样被判成「单步 0」。
++        expect(formatPlaybackClock(3e-4, 0.3)).toBe('t = 0.0003 / 0.3000 s');
++        expect(formatPlaybackClock(1e-4, 0.1)).toBe('t = 0.0001 / 0.1000 s');
++        expect(formatPlaybackClock(2e-4, 0.2)).toBe('t = 0.0002 / 0.2000 s');
++        // 正常尺度仍保持两位，不引入无意义的长尾。
++        expect(formatPlaybackClock(2.5, 5)).toBe('t = 2.50 / 5.00 s');
++    });
++});
++
++describe('亚毫秒采样场景的单步真实推进', () => {
++    const cases = [
++        { name: 'magnetic-field', scene: magnetic_fieldScene },
++        { name: 'em-combined', scene: em_combinedScene },
++        { name: 'mutual-inductance', scene: mutual_inductanceScene }
++    ];
++
++    for (const { name, scene } of cases) {
++        it(`${name}: 单步落在播放计划的下一个采样时刻，读数不为 0`, () => {
++            const params = defaults(scene);
++            state().setScene(name);
++            state().applyPreset(params);
++            const result = solveProblem(scene.buildProblem(params));
++            state().setSimulationResult(result);
++            const plan = state().playbackPlan!;
++            expect(plan.capabilities.supportsStep).toBe(true);
++            const stepS = planStepSeconds(plan);
++            expect(stepS).toBeGreaterThan(0);
++            expect(stepS).toBeLessThan(1e-3);
++
++            state().setCurrentTime(0);
++            state().stepForward();
++            const after = state().currentTime;
++            expect(after).toBeGreaterThan(0);
++            expect(after).toBeCloseTo(plan.sampleTimesS[1]!, 12);
++            const clock = formatPlaybackClock(after, plan.durationS);
++            expect(clock).toContain(after.toFixed(playbackTimeDecimals(plan.durationS)));
++            expect(clock).not.toContain('t = 0.000 / ');
++        });
++    }
+ });
+ 
+ describe('store 接入播放计划', () => {
+@@ -267,4 +332,64 @@ describe('store 接入播放计划', () => {
          state().setCurrentTime(3);
          expect(state().currentTime).toBe(0);
      });
@@ -2896,3 +3542,19 @@ index ac85ef9..0d3ba16 100644
      });
  
      it('场景默认参数能映射进 buildProblem (时长有效, 物体/约束非空)', () => {
+diff --git a/visualization/tests/workbench/pendulum-playback-store.test.ts b/visualization/tests/workbench/pendulum-playback-store.test.ts
+index 9b2ca44..1f386e3 100644
+--- a/visualization/tests/workbench/pendulum-playback-store.test.ts
++++ b/visualization/tests/workbench/pendulum-playback-store.test.ts
+@@ -99,8 +99,9 @@ describe('单摆工作台时间所有权', () => {
+         state().play();
+         now += 500;
+         tick();
+-        // 恢复后按正常帧间隔推进（首帧被钳到 50 ms），隐藏期间 5 s 的间隔不补算。
+-        expect(state().currentTime).toBeCloseTo(0.55, 10);
++        // 恢复后单帧最多结算 100 ms（硬上限），隐藏期间 5 s 的间隔不补算：
++        // 0.05 s (隐藏前) + 0.10 s (恢复后一帧) = 0.15 s，表现为明确慢放而不是跳进。
++        expect(state().currentTime).toBeCloseTo(0.15, 10);
+         expect(state().isPlaying).toBe(true);
+     });
+ 

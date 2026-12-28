@@ -112,7 +112,7 @@ photoelectric,选必三 (热学/量子/原子),photoelectric,trajectory,physical
 bohr,选必三 (热学/量子/原子),bohr-model,static,none,0.000,0.000000,no,no,no,no,yes,no
 radioactive,选必三 (热学/量子/原子),radioactive-decay,trajectory,physical,39.000,1.000000,yes,yes,yes,yes,yes,yes
 micro-deformation,必修一 (力学基础),micro-deformation,demo,demonstration,6.000,0.050000,yes,yes,yes,yes,yes,yes
-alpha-scattering,选必三 (热学/量子/原子),alpha-scattering,trajectory,physical,5.000,0.250000,yes,yes,yes,yes,yes,yes
+alpha-scattering,选必三 (热学/量子/原子),alpha-scattering,trajectory,demonstration,5.000,0.250000,yes,yes,yes,yes,yes,yes
 black-body,选必三 (热学/量子/原子),black-body,trajectory,physical,2.000,0.010000,yes,yes,yes,yes,yes,yes
 electron-diffraction,选必三 (热学/量子/原子),electron-diffraction,static,none,0.000,0.000000,no,no,no,no,yes,no
 radiation-deflection,选必三 (热学/量子/原子),radiation-deflection,trajectory,physical,0.500,0.010000,yes,yes,yes,yes,yes,yes
