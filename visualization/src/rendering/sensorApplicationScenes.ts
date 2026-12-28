@@ -18,6 +18,8 @@ import {
     drawEmptyState,
     drawArrow,
     drawMiniChart,
+    miniChartDomain,
+    miniChartY,
     interpSeries
 } from './renderingUtils';
 
@@ -589,11 +591,10 @@ export function drawLightControlSwitchScene(o: SensorSceneOptions): void {
     });
 
     // 等效临界照度线 L_crit (只读电路反解值)
-    const thrY2 =
-        chartY2 +
-        chartH2 -
-        ((Math.log10(Math.max(0.5, criticalLux)) - Math.log10(0.5)) / (Math.log10(50000) - Math.log10(0.5))) * chartH2;
-    if (criticalLux > 0 && thrY2 >= chartY2 && thrY2 <= chartY2 + chartH2) {
+    // 叠加线必须复用绘图所用的同一份坐标域, 否则对数/线性不一致时阈值线与曲线错位。
+    const lcsDomain = miniChartDomain({ xs: xs3, ys: ys3, logY: true });
+    const thrY2 = lcsDomain ? miniChartY(lcsDomain, Math.max(criticalLux, 1e-3), chartY2, chartH2) : NaN;
+    if (criticalLux > 0 && Number.isFinite(thrY2) && thrY2 >= chartY2 && thrY2 <= chartY2 + chartH2) {
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 3]);

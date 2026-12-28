@@ -5,6 +5,7 @@ import { water_diffractionScene } from '../../src/scenes/scenes/mechanics/water-
 import { mechanical_waveScene } from '../../src/scenes/scenes/mechanics/mechanical-wave';
 import { collisionScene } from '../../src/scenes/scenes/mechanics/collision';
 import { oil_filmScene } from '../../src/scenes/scenes/thermodynamics/oil-film';
+import { orbitalScene } from '../../src/scenes/scenes/mechanics/orbital';
 import { attachPlaybackPlan, getPlaybackPlan, resolvePlaybackPlan } from '../../src/scientific/playbackPlan';
 import { resolveScenePlaybackMode } from '../../src/scientific/playbackRegistry';
 import {
@@ -109,6 +110,43 @@ describe('播放计划：时长与采样的单一真源', () => {
         );
         expect(getPlaybackPlan(first)).toBe(plan);
         expect(getPlaybackPlan(second)).toBeUndefined();
+    });
+});
+
+describe('时间轴口径: 物理轴与教学演示轴显式区分', () => {
+    it('真实轨迹 → physical, 说明里带引擎时长', () => {
+        const params = defaults(alpha_scatteringScene);
+        const result = solveProblem(alpha_scatteringScene.buildProblem(params));
+        const plan = resolvePlaybackPlan(result, { currentScene: 'alpha-scattering', parameters: params });
+        expect(plan.axisKind).toBe('physical');
+        expect(plan.axisNote).toContain('物理时间轴');
+        expect(plan.axisNote).toContain(plan.durationS.toFixed(2));
+    });
+
+    it('长物理时长给出人读换算 (卫星轨道 120 min → 7200 s ≈ 2 h)', () => {
+        const params = defaults(orbitalScene);
+        const result = solveProblem(orbitalScene.buildProblem(params));
+        const plan = resolvePlaybackPlan(result, { currentScene: 'orbital', parameters: params });
+        expect(plan.durationS).toBeCloseTo(7200, 6);
+        expect(plan.axisKind).toBe('physical');
+        expect(plan.axisNote).toContain('h');
+    });
+
+    it('水波这类引擎占位轴 → demonstration, 明确不对应物理时刻', () => {
+        const params = defaults(water_diffractionScene);
+        const result = solveProblem(water_diffractionScene.buildProblem(params));
+        const plan = resolvePlaybackPlan(result, { currentScene: 'water-diffraction', parameters: params });
+        expect(plan.axisKind).toBe('demonstration');
+        expect(plan.axisNote).toContain('教学演示轴');
+        expect(plan.axisNote).toContain('参数');
+    });
+
+    it('静态示意 → none, 并说明画面随参数更新', () => {
+        const params = defaults(oil_filmScene);
+        const result = solveProblem(oil_filmScene.buildProblem(params));
+        const plan = resolvePlaybackPlan(result, { currentScene: 'oil-film', parameters: params });
+        expect(plan.axisKind).toBe('none');
+        expect(plan.axisNote).toContain('静态示意');
     });
 });
 

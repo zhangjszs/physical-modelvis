@@ -15,6 +15,12 @@ export interface SceneParameter {
     step: number;
     default: number;
     description: string;
+    /**
+     * 滑块刻度: 默认线性。跨多个数量级的物理常量 (如悬丝扭转常数 1e-10~1e-2)
+     * 必须声明 `log`, 否则线性滑块把有效区间压成几个像素, `step` 也只能取
+     * 到退化值 (step=0 会让原生 range 退化为整数步进并夹到 min)。
+     */
+    scale?: 'linear' | 'log';
 }
 
 export interface ScenePreset {

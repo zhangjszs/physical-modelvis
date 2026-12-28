@@ -64,6 +64,11 @@ export function PlaybackControls() {
         <div className="playback-controls">
             {playbackPlan?.kind === 'demo' && <span className="static-board-note">教学演示时间 · 非物理时刻</span>}
             {playbackPlan?.kind === 'static' && <span className="static-board-note">静态示意 · 调参更新</span>}
+            {playbackPlan?.axisKind === 'physical' && (
+                <span className="static-board-note" title={playbackPlan.axisNote} aria-label={playbackPlan.axisNote}>
+                    物理时间轴 · 引擎求解时长
+                </span>
+            )}
             <div className="playback-buttons">
                 <button onClick={reset} className="btn btn-icon" title="重置" disabled={!playable}>
                     ⏮

@@ -22,6 +22,15 @@ import {
  */
 export type PlaybackKind = 'trajectory' | 'event' | 'demo' | 'recorded' | 'static';
 
+/**
+ * 时间轴口径 — 决定读数是「物理时间」还是「教学演示时间」。
+ *
+ * WP02 审计发现同屏两套时长口径: 水波/全息的引擎时间轴远长于控件演示时长,
+ * 玻尔/油膜的引擎时长为 0 而控件套用 6 s 常量, 卫星轨道则是 7200 s 真实物理时长。
+ * 这里把口径写进数据面, 控件与画布读同一字段并显式标注, 不篡改任何物理量。
+ */
+export type PlaybackAxisKind = 'physical' | 'demonstration' | 'none';
+
 export interface PlaybackPlan {
     readonly kind: PlaybackKind;
     /** 时间轴末点(秒); `static` 为 0。 */
@@ -30,6 +39,10 @@ export interface PlaybackPlan {
     readonly sampleTimesS: readonly number[];
     /** 是否提供播放语义。 */
     readonly playable: boolean;
+    /** 时间轴口径: 物理时间 / 教学演示 / 无时间过程。 */
+    readonly axisKind: PlaybackAxisKind;
+    /** 口径说明 (含时长与人读换算), 供控件 tooltip 与画布标注共用。 */
+    readonly axisNote: string;
 }
 
 /** 静态示意场景: 画面随参数更新, 但没有可播放的时间过程。 */
@@ -47,8 +60,28 @@ const EMPTY_PLAN: PlaybackPlan = Object.freeze({
     kind: 'static' as const,
     durationS: 0,
     sampleTimesS: Object.freeze([]) as readonly number[],
-    playable: false
+    playable: false,
+    axisKind: 'none' as const,
+    axisNote: '静态示意: 画面随参数更新, 没有可播放的时间过程'
 });
+
+/** 物理时长的口径说明 (含人读换算), 例如「T = 7200.00 s ≈ 2.00 h」。 */
+function physicalAxisNote(durationS: number): string {
+    const human =
+        durationS >= 3600
+            ? ` ≈ ${(durationS / 3600).toFixed(2)} h`
+            : durationS >= 120
+              ? ` ≈ ${(durationS / 60).toFixed(1)} min`
+              : '';
+    return `物理时间轴: 引擎求解时长 T = ${durationS.toFixed(2)} s${human}`;
+}
+
+/** 教学演示轴的口径说明: 明确它不对应物理时间。 */
+function demonstrationAxisNote(durationS: number, fromParameter: boolean): string {
+    return fromParameter
+        ? `教学演示轴: 时长 ${durationS.toFixed(2)} s 由场景参数控制, 不对应物理时刻`
+        : `教学演示轴: 引擎只输出静态占位点, 使用 ${durationS.toFixed(2)} s 演示时长, 不对应物理时刻`;
+}
 
 /**
  * 录制回放: 采样时刻由录制源提供(含缺测窗口), 计划只记录可播放性与窗口末点,
@@ -60,7 +93,9 @@ export function recordedPlaybackPlan(durationS: number): PlaybackPlan {
         kind: 'recorded' as const,
         durationS: total,
         sampleTimesS: Object.freeze([]) as readonly number[],
-        playable: total > 0
+        playable: total > 0,
+        axisKind: 'physical' as const,
+        axisNote: '录制数据时间轴: 采样来自实测 CSV, 空段表示无观测'
     });
 }
 
@@ -135,10 +170,13 @@ export function resolvePlaybackPlan(result: SimulationResult, state: PlaybackSta
         kind === 'trajectory' || kind === 'event' ? trajectorySamples(result, eventTimeS) : demoSamples(durationS);
     // 单点轨迹没有可细分的物理时间轴: 保留演示时间轴, 而不是把控件判成不可播放。
     const resolvedSamples = sampleTimesS.length >= 2 ? sampleTimesS : demoSamples(durationS);
+    const isPhysical = kind === 'trajectory' || kind === 'event';
     return Object.freeze({
         kind,
         durationS,
         sampleTimesS: Object.freeze(resolvedSamples),
-        playable: true
+        playable: true,
+        axisKind: isPhysical ? ('physical' as const) : ('demonstration' as const),
+        axisNote: isPhysical ? physicalAxisNote(durationS) : demonstrationAxisNote(durationS, demo !== undefined)
     });
 }

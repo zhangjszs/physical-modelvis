@@ -65,6 +65,16 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
     const centerY = h / 2;
     const k = (2 * Math.PI) / Math.max(lambda, 1);
     const omega = 2 * Math.PI * freq;
+    /**
+     * 空间-屏幕比例: 1 m = 40 px (与下方 λ 标注 `lambda * 40` 同一口径)。
+     *
+     * 行波快照 y(x) = A·sin(k·x_m − ω·t) 中的 x 是**米**, 画布 x 是**像素**,
+     * 必须经 PX_PER_METER 换算。旧实现直接用 vPx = ω/k = v (m/s) 当 px/s,
+     * 于是每前进 1 px 对应 1/v 秒 —— 默认 f=440 Hz 时 1/340 s≈2.94 ms 与周期
+     * 2.27 ms 同量级错拍, 波形被采样成恒定相位, 画面退化为一条直线。
+     */
+    const PX_PER_METER = 40;
+    const tAt = (xPx: number): number => t - xPx / (waveSpeed * PX_PER_METER);
 
     // 引擎波形 (时域, ms 轴): y(x) = engine_wave[(t - x/v) mod duration] — 行波快照等效时移
     // 波形数组已含 duration 跨度, 用二分+线性插值采样
@@ -106,15 +116,12 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
     ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    // 屏幕行波速度 (px/s): 原公式 sin(k·x - ω·t) 中 ω/k 决定快照平移速度
-    const vPx = omega / k;
     for (let x = 0; x < w; x++) {
         let y: number;
         if (enginePts) {
-            const tEng = t - x / vPx;
-            y = centerY + amp * sampleWave(tEng);
+            y = centerY + amp * sampleWave(tAt(x));
         } else {
-            y = centerY + amp * Math.sin(k * x - omega * t);
+            y = centerY + amp * Math.sin(k * (x / PX_PER_METER) - omega * t);
         }
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
@@ -122,7 +129,7 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
     ctx.stroke();
 
     // 波长标注 (一个完整周期)
-    const pixelLambda = lambda * 40;
+    const pixelLambda = lambda * PX_PER_METER;
     if (pixelLambda > 20 && pixelLambda < w) {
         ctx.strokeStyle = isDark ? '#fbbf24' : '#d97706';
         ctx.setLineDash([4, 4]);
@@ -143,6 +150,8 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
     drawSubtitle(ctx, `频率 f = ${freq.toFixed(0)} Hz`, 20, h - 80, isDark);
     drawSubtitle(ctx, `波速 v = ${waveSpeed} m/s`, 20, h - 60, isDark);
     drawSubtitle(ctx, `波长 λ = v/f = ${lambda.toFixed(3)} m`, 20, h - 40, isDark);
+    // 横轴为空间距离, 且为演示比例 (非等比实景), 需明示
+    drawSubtitle(ctx, `横轴: 距离 x (演示比例 1 m = ${PX_PER_METER} px)`, 20, h - 100, isDark);
 }
 
 // ========== 2. 水波+单缝衍射 ==========

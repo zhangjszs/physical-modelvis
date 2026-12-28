@@ -22,7 +22,9 @@ import {
     drawEmptyState,
     drawArrow,
     seededRand,
-    drawMiniChart
+    drawMiniChart,
+    miniChartDomain,
+    miniChartX
 } from './renderingUtils';
 
 export interface SensorSceneOptions {
@@ -422,11 +424,9 @@ export function drawPhotoresistorScene(o: SensorSceneOptions): void {
         logY: true
     });
 
-    // 阈值线 (位置按实际绘制域 [xs[0], xs[n-1]] 的 log 标定, 兼容引擎/回退两种数据源)
-    const dEmin = xs[0] ?? eMin;
-    const dEmax = xs[xs.length - 1] ?? eMax;
-    const thresholdX =
-        chartX + ((Math.log10(thresholdE) - Math.log10(dEmin)) / (Math.log10(dEmax) - Math.log10(dEmin))) * chartW;
+    // 阈值线 (复用绘图的同一份坐标域, 保证与对数 x 轴严格对齐)
+    const prDomain = miniChartDomain({ xs, ys, logX: true, logY: true });
+    const thresholdX = prDomain ? miniChartX(prDomain, thresholdE, chartX, chartW) : NaN;
     if (thresholdX >= chartX && thresholdX <= chartX + chartW) {
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 1;

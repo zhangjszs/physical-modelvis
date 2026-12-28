@@ -707,3 +707,16 @@ grep -oE "scene\('[a-z0-9-]+'\)" visualization/tests/accuracy/single-source-cont
 水波衍射、全息、自感、扩散、布朗、油膜、表面张力、液晶、电功热、热传递、热力学方向性、电子衍射已通过实际窄屏截图确认长标牌投影过小或越界。
 独立读数区只读取对应 rig 现有 Sprite 的 userData.text，隐藏重复的 3D 标牌，不改变数据单位、数值或引擎逻辑。
 旧有单摆/抛体专用浮层与非目标场景不受影响。
+
+## WP02 物理正确性与数据真源 (2026-12-28)
+
+以 WP01 全量浏览器审计 (`audit-wp01`) 为输入复核并修复 6 处「画面数值与引擎不一致」的严重项，同时把刻度域与时间轴口径收敛为可复用契约。
+
+- **力的合成 `force-composition`**：引擎伪轨迹固定从 0° 起扫，默认帧画共线分力 (7 N)，HUD/公式却按参数 θ₀=90° 标注，同帧并列 `cos90°` 与 `F=7.000 N`。改为伪轨迹时间轴锚定 θ₀ 并折返扫过 0°~180°；F-θ 曲线按 0°→180° 独立采样；2D 公式/HUD/信息条一律读引擎当前扫描角。回归：`physics-core/tests/unit/force-composition.test.ts`（首帧=θ₀、逐点余弦定理、折返闭合）。
+- **热敏电阻 `thermistor` / 光敏电阻 `photoresistor`**：`drawMiniChart` 先按线性量程加 12% 余量使 yMin<0，`logY` 判定失败后**静默退化**为线性轴，出现负电阻刻度。新增 `miniChartDomain`：对数轴在对数空间留余量并保证 yMin>0；纵轴按整十进位补刻度。回归：`visualization/tests/rendering/mini-chart-log-axis.test.ts`。
+- **光控开关 `light-control-switch`**：曲线用（退化后的）线性域绘制，临界照度虚线另按 log 域单独换算，两坐标系错开约 28.8 px。叠加线复用 `miniChartDomain`/`miniChartY`，与曲线共用同一份域。回归：`visualization/tests/rendering/physics-data-truth.test.ts`。
+- **小灯泡伏安特性 `bulb-vi`**：纵轴量程取短路电流 E/r=12 A，而曲线峰值 <1 A，曲线被压在图底约 8% 高；两轴无数值刻度。量程改取数据上限；补网格与两轴数值刻度；负载线按图框裁剪；工作点改分段线性求根并画投影线。
+- **声音波形 `sound-waveform`**：行波快照用 `vPx = ω/k = v` (m/s) 当 px/s，每像素恰好跨一个周期，波形被采样成恒定相位恒为直线。引入 `PX_PER_METER = 40` 与 λ 标注同口径；横轴明示「距离 x（演示比例 1 m = 40 px）」。实测振幅由 0.5 px 恢复到 40.5 px。
+- **卡文迪什扭秤测 G `cavendish`**：参数 `step: 0` 使原生 range 退化为整数步进并把默认 1e-4 夹到 min=1e-10，滑块拖不动。`SceneParameter` 增 `scale: 'log'`，`NumberField` 支持对数滑块；k 改为对数刻度。回归：`visualization/tests/unit/scene-parameter-contract.test.ts`（全 123 场景 step 合法、量程与默认值合规）。
+
+时间轴口径同时写入数据面：`PlaybackPlan` 增 `axisKind`（physical / demonstration / none）与 `axisNote`，播放条显式标注「物理时间轴 · 引擎求解时长」或「教学演示时间 · 非物理时刻」，明确水波/全息等演示轴与卫星轨道 7200 s 物理轴的区别，不改动任何物理量。

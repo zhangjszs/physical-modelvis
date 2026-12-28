@@ -46,9 +46,14 @@ export const cavendishScene: SceneConfig = {
             value: 1e-4,
             min: 1e-10,
             max: 1e-2,
+            // 有效区间跨 8 个数量级: 用对数滑块 (scale: 'log')。线性 step 在本量程
+            // 无意义, 因此保持连续可调 (step: 0, 已在 parameter-ranges 门禁登记),
+            // 由 NumberField 的对数映射负责拖动; 旧版 step=0 直接让原生 range
+            // 退化为整数步进并把 1e-4 夹到 min (1e-10), 拖动完全无效。
             step: 0,
+            scale: 'log',
             default: 1e-4,
-            description: '悬丝的扭转常数 (torsion wire stiffness)'
+            description: '悬丝的扭转常数 (torsion wire stiffness), 对数刻度'
         },
         {
             name: 'mirrorDist',

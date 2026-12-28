@@ -444,6 +444,90 @@ export function seededRand(seed: number): number {
     return v - Math.floor(v);
 }
 
+/**
+ * mini 折线图的坐标域 — 绘制与叠加标注共用的单一刻度定义。
+ *
+ * 对数轴的余量必须在**对数空间**施加: 旧实现先给线性量程加 12% 余量,
+ * 于是 yMin 变成负数, `logY` 判定失败静默退化为线性轴, 电阻图上出现
+ * 「-1.2e+5 Ω」这类物理上不可能的负电阻刻度, 双对数曲线也退化成双曲线。
+ */
+export interface MiniChartDomain {
+    xMin: number;
+    xMax: number;
+    yMin: number;
+    yMax: number;
+    logX: boolean;
+    logY: boolean;
+}
+
+/** 计算 mini 折线图的坐标域 (不绘制)。叠加线必须复用同一份域, 否则与曲线错位。 */
+export function miniChartDomain(opts: {
+    xs: number[];
+    ys: number[];
+    logX?: boolean;
+    logY?: boolean;
+    clampYZero?: boolean;
+}): MiniChartDomain | null {
+    const { xs, ys } = opts;
+    if (xs.length === 0 || ys.length === 0) return null;
+
+    const xMin = xs[0]!;
+    let xMax = xs[xs.length - 1]!;
+    if (!(xMax > xMin)) xMax = xMin + 1;
+
+    const rawYMin = Math.min(...ys);
+    const rawYMax = Math.max(...ys);
+    const logY = !!opts.logY && rawYMin > 0 && rawYMax > 0;
+
+    let yMin: number;
+    let yMax: number;
+    if (logY) {
+        const lo = Math.log10(rawYMin);
+        const hiRaw = Math.log10(rawYMax);
+        const hi = hiRaw > lo ? hiRaw : lo + 1;
+        const padDecades = (hi - lo) * 0.08;
+        yMin = Math.pow(10, lo - padDecades);
+        yMax = Math.pow(10, hi + padDecades);
+    } else {
+        yMin = rawYMin;
+        yMax = rawYMax;
+        if (yMax - yMin < 1e-9) yMax = yMin + 1;
+        const padY = (yMax - yMin) * 0.12;
+        yMin -= padY;
+        yMax += padY;
+        if (opts.clampYZero && yMin < 0) yMin = 0;
+    }
+
+    return {
+        xMin,
+        xMax,
+        yMin,
+        yMax,
+        logX: !!opts.logX && xMin > 0 && xMax > 0,
+        logY
+    };
+}
+
+/** 数值 → 图表横坐标 (与 drawMiniChart 内部映射一致) */
+export function miniChartX(domain: MiniChartDomain, x: number, left: number, w: number): number {
+    if (domain.logX) {
+        const lo = Math.log10(domain.xMin);
+        const hi = Math.log10(domain.xMax);
+        return left + ((Math.log10(Math.max(domain.xMin, x)) - lo) / (hi - lo)) * w;
+    }
+    return left + ((x - domain.xMin) / (domain.xMax - domain.xMin)) * w;
+}
+
+/** 数值 → 图表纵坐标 (与 drawMiniChart 内部映射一致) */
+export function miniChartY(domain: MiniChartDomain, y: number, top: number, h: number): number {
+    if (domain.logY) {
+        const lo = Math.log10(domain.yMin);
+        const hi = Math.log10(domain.yMax);
+        return top + h - ((Math.log10(Math.max(domain.yMin, y)) - lo) / (hi - lo)) * h;
+    }
+    return top + h - ((y - domain.yMin) / (domain.yMax - domain.yMin)) * h;
+}
+
 /** 绘制一个 mini 折线图 (带坐标轴) */
 export function drawMiniChart(opts: {
     ctx: CanvasRenderingContext2D;
@@ -493,17 +577,8 @@ export function drawMiniChart(opts: {
     } = opts;
     if (xs.length === 0 || ys.length === 0) return;
 
-    const xMin = xs[0]!;
-    const xMax = xs[xs.length - 1]!;
-    let yMin = Math.min(...ys);
-    let yMax = Math.max(...ys);
-    if (yMax - yMin < 1e-9) {
-        yMax = yMin + 1;
-    }
-    const padY = (yMax - yMin) * 0.12;
-    yMin -= padY;
-    yMax += padY;
-    if (clampYZero && yMin < 0) yMin = 0;
+    const domain = miniChartDomain({ xs, ys, logX, logY, clampYZero });
+    if (!domain) return;
 
     ctx.fillStyle = isDark ? 'rgba(15,23,42,0.55)' : 'rgba(255,255,255,0.65)';
     roundRectPath(ctx, x, y, w, h, 6);
@@ -513,21 +588,8 @@ export function drawMiniChart(opts: {
     roundRectPath(ctx, x, y, w, h, 6);
     ctx.stroke();
 
-    const useLogX = logX && xMin > 0 && xMax > 0;
-    const useLogY = logY && yMin > 0 && yMax > 0;
-    const logXMin = useLogX ? Math.log10(xMin) : 0;
-    const logXMax = useLogX ? Math.log10(xMax) : 1;
-    const logYMin = useLogY ? Math.log10(yMin) : 0;
-    const logYMax = useLogY ? Math.log10(yMax) : 1;
-
-    const sx = (xv: number) => {
-        if (useLogX) return x + ((Math.log10(Math.max(xMin, xv)) - logXMin) / (logXMax - logXMin)) * w;
-        return x + ((xv - xMin) / (xMax - xMin)) * w;
-    };
-    const sy = (yv: number) => {
-        if (useLogY) return y + h - ((Math.log10(Math.max(yMin, yv)) - logYMin) / (logYMax - logYMin)) * h;
-        return y + h - ((yv - yMin) / (yMax - yMin)) * h;
-    };
+    const sx = (xv: number) => miniChartX(domain, xv, x, w);
+    const sy = (yv: number) => miniChartY(domain, yv, y, h);
 
     ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.15)' : 'rgba(100,116,139,0.10)';
     ctx.lineWidth = 1;
@@ -580,15 +642,46 @@ export function drawMiniChart(opts: {
         }
     }
 
-    const formatVal = (v: number) =>
-        Math.abs(v) > 1e4 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(1) : v.toFixed(2);
+    // 纵轴数值刻度: 对数轴取整十进位 (10³/10⁴/10⁵), 线性轴取四等分
+    const fmtTick = (v: number) => {
+        if (v === 0) return '0';
+        const a = Math.abs(v);
+        if (a >= 1e4 || a < 1e-2) return v.toExponential(0);
+        if (a >= 100) return v.toFixed(0);
+        if (a >= 1) return v.toFixed(1);
+        return v.toFixed(2);
+    };
+    const ticks: number[] = [];
+    if (domain.logY) {
+        for (let e = Math.ceil(Math.log10(domain.yMin)); e <= Math.floor(Math.log10(domain.yMax)); e++) {
+            ticks.push(Math.pow(10, e));
+        }
+        if (ticks.length < 2) {
+            const lo = Math.log10(domain.yMin);
+            const hi = Math.log10(domain.yMax);
+            ticks.length = 0;
+            for (let i = 0; i <= 2; i++) ticks.push(Math.pow(10, lo + ((hi - lo) * i) / 2));
+        }
+    } else {
+        for (let i = 0; i <= 4; i++) ticks.push(domain.yMin + ((domain.yMax - domain.yMin) * i) / 4);
+    }
 
-    ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
-    ctx.font = '10px monospace';
+    ctx.font = '9px monospace';
     ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    for (const v of ticks) {
+        const ty = sy(v);
+        if (ty < y + 6 || ty > y + h - 4) continue;
+        ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(100,116,139,0.08)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, ty);
+        ctx.lineTo(x + w, ty);
+        ctx.stroke();
+        ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+        ctx.fillText(fmtTick(v), x + 4, ty);
+    }
     ctx.textBaseline = 'top';
-    ctx.fillText(formatVal(yMax), x + 4, y + 4);
-    ctx.fillText(formatVal(yMin), x + 4, y + h - 14);
 
     if (label) {
         ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
