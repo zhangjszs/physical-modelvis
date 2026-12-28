@@ -116,5 +116,26 @@ export const freeFallRig: SceneRig = {
     getOrigin(params) {
         const h0 = num(params['h0'] ?? params['height'], 10);
         return new THREE.Vector3(0, BALL_RADIUS + h0 * WORLD_SCALE, 0);
+    },
+
+    /**
+     * 直接操作（WP05）：上下拖电磁释放头 = 改释放高度 `height`。
+     * 写参数 → 引擎重解落体时间与速度 → 高度尺/释放点标牌/轨迹一起变。
+     */
+    dragHandles(handles) {
+        const h = handles as FreeFallHandles;
+        return [
+            {
+                id: 'release-height',
+                object: h.magnetHead,
+                param: 'height',
+                plane: 'xy' as const,
+                cursor: 'ns-resize',
+                origin: () => h.magnetHead.position.clone(),
+                // 释放口高度 = 球半径 + height × 世界尺度（与 getOrigin 同式）
+                toValue: point => (point.y - BALL_RADIUS) / WORLD_SCALE,
+                label: value => `释放高度 h = ${value.toFixed(1)} m`
+            }
+        ];
     }
 };

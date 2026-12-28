@@ -154,6 +154,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
     errorMessage: null,
     theme: 'dark',
     experimentData: null,
+    stageEditEpoch: 0,
 
     // 参数对比实验
     compareMode: false,
@@ -228,6 +229,21 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
 
     setParameter: (name, value) => {
         set(s => ({ parameters: { ...s.parameters, [name]: value } }));
+    },
+
+    /**
+     * 3D 器材直接操作写入口。
+     *
+     * 拖拽只写参数（并递增代号），不碰仿真结果；重解由 `useSceneSimulation`
+     * 观察 `stageEditEpoch` 统一防抖触发 —— 保证「拖器材 = 改参数 = 重解物理」，
+     * 与参数面板、预设走**同一条**求解链路。
+     */
+    applyStageEdit: patch => {
+        if (Object.keys(patch).length === 0) return;
+        set(s => ({
+            parameters: { ...s.parameters, ...patch },
+            stageEditEpoch: s.stageEditEpoch + 1
+        }));
     },
 
     applyPreset: parameters => {
@@ -453,3 +469,9 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
 
 const unbindVisibility = managedPlayback.bindVisibility(typeof document === 'undefined' ? undefined : document);
 import.meta.hot?.dispose(unbindVisibility);
+
+// dev-only 验收探针（与 `__physvisRenderer` 同型模式）：3D 直接操作/可靠性巡检脚本
+// 需要判断「拖器材到底有没有改参数、有没有重解物理」，只能读这份真源。生产构建被裁剪。
+if (import.meta.env.DEV && typeof window !== 'undefined') {
+    (window as unknown as Record<string, unknown>)['__physvisStore'] = useSimulationStore;
+}

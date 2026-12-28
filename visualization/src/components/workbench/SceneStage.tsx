@@ -1,9 +1,10 @@
 import { rigReadoutKeys } from '../../utils/rigReadoutDock';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ErrorBoundary } from '../common/ErrorBoundary';
 import { useSceneRig } from './useSceneRig';
 import { useSimulationStore } from '../../store/simulationStore';
 import { MeasurementToolbox } from '../tools/MeasurementToolbox';
+import type { StageMeasureApi, StageMeasureSink } from '../simulation3d/stageMeasure';
 
 // EquipmentStage 自带完整的 Three.js (≈450 kB gzip)，用 lazy 隔离出首屏 bundle
 const LazyEquipmentStage = lazy(() =>
@@ -28,7 +29,12 @@ function EquipmentLoading() {
 }
 
 interface SceneStageProps {
-    onFallback?: () => void;
+    /**
+     * 3D 失败回退通知。
+     * `deviceLevel=true` 表示 WebGL 本身不可用（初始化失败 / 上下文丢失未恢复），
+     * 上层应**记忆性**回退 2D，不再逐场景重试；false 表示该场景自身出错。
+     */
+    onFallback?: (reason: string, options: { deviceLevel: boolean }) => void;
     renderMode?: '3d' | '2d';
     dataOpen?: boolean;
 }
@@ -39,6 +45,8 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }: 
     const [portrait, setPortrait] = useState(false);
     const [shortPortrait, setShortPortrait] = useState(false);
     const [readoutDock, setReadoutDock] = useState<HTMLDivElement | null>(null);
+    /** 测量工具箱的数据源（EquipmentStage 写入，工具箱读取；2D 下清空） */
+    const measureSink: StageMeasureSink = useRef<StageMeasureApi | null>(null);
     useEffect(() => {
         const query = window.matchMedia?.('(max-width: 820px) and (max-height: 520px)');
         if (!query) return;
@@ -70,7 +78,7 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }: 
     const show3D = is3DScene && renderMode === '3d' && !rigError;
 
     useEffect(() => {
-        if (rigError && renderMode === '3d') onFallback?.();
+        if (rigError && renderMode === '3d') onFallback?.(rigError, { deviceLevel: false });
     }, [rigError, renderMode, onFallback]);
     const dockRigReadout = show3D && rigReadoutKeys(currentScene).length > 0;
     const dockReadout =
@@ -82,7 +90,11 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }: 
             <div className="stage-viewport">
                 <ErrorBoundary
                     key={show3D ? '3d' : '2d'}
-                    onError={show3D ? onFallback : undefined}
+                    onError={
+                        show3D
+                            ? error => onFallback?.(error.message || '3D 舞台渲染异常', { deviceLevel: false })
+                            : undefined
+                    }
                     label="3D 实验舞台"
                     fallback={
                         <Suspense
@@ -103,7 +115,14 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }: 
                     {show3D ? (
                         <Suspense fallback={<EquipmentLoading />}>
                             {/* 等新 rig 时只卸载器材，不卸载持有 WebGL context 的舞台。 */}
-                            <LazyStageRenderer>
+                            <LazyStageRenderer
+                                onUnavailable={reason => onFallback?.(reason, { deviceLevel: true })}
+                                onGeneration={() => {
+                                    // 上下文恢复后旧场景的 GPU 资源已作废：清空测量数据源，
+                                    // 由重建后的 EquipmentStage 重新写入，避免工具箱读到失效投影。
+                                    measureSink.current = null;
+                                }}
+                            >
                                 {renderer => (
                                     <Suspense fallback={<EquipmentLoading />}>
                                         {rigReady && rig ? (
@@ -112,6 +131,7 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }: 
                                                 rig={rig}
                                                 renderer={renderer}
                                                 readoutDock={dockReadout || dockRigReadout ? readoutDock : null}
+                                                measureSink={measureSink}
                                             />
                                         ) : (
                                             <EquipmentLoading />
@@ -134,8 +154,8 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }: 
                     )}
                 </ErrorBoundary>
 
-                {/* 交互测量工具箱 (尺子 + 光电门，在 3D 实验舞台中可自由拖拽取用) */}
-                {show3D && <MeasurementToolbox />}
+                {/* 交互测量工具箱 (尺子 + 光电门)：读舞台投影与引擎轨迹，不自己编数据 */}
+                {show3D && <MeasurementToolbox measureSink={measureSink} />}
             </div>
             {(dockReadout || dockRigReadout) && (
                 <div className={dockRigReadout ? 'rig-readout-dock' : 'pendulum-readout-dock'} ref={setReadoutDock} />
