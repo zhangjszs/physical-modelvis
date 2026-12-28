@@ -25,6 +25,7 @@ export const thermistorScene: SceneConfig = {
             min: 100,
             max: 1e6,
             step: 100,
+            scale: 'log',
             default: 1e4,
             description: 'T₀=298 K 时的基准电阻'
         },

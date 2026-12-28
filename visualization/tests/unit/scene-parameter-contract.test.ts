@@ -51,6 +51,36 @@ describe('场景参数契约', () => {
         expect(k.default).toBeLessThan(k.max);
     });
 
+    it('跨 4 个数量级以上的线性滑块必须改成对数刻度 (同类浮点参数排查)', () => {
+        const problems: string[] = [];
+        for (const scene of getScenesSync()) {
+            for (const p of scene.parameters) {
+                if (p.scale === 'log' || !(p.min > 0) || !(p.max > p.min)) continue;
+                const decades = Math.log10(p.max) - Math.log10(p.min);
+                if (decades >= 4) problems.push(`${scene.id}/${p.name}: 线性滑块跨 ${decades.toFixed(1)} 个数量级`);
+            }
+        }
+        expect(problems).toEqual([]);
+    });
+
+    it('默认值落在步骤网格上 (线性滑块不会把默认值夹到端点)', () => {
+        const problems: string[] = [];
+        for (const scene of getScenesSync()) {
+            for (const p of scene.parameters) {
+                if (p.scale === 'log' || !(p.step > 0)) continue;
+                for (const key of ['value', 'default'] as const) {
+                    const v = p[key];
+                    const steps = (v - p.min) / p.step;
+                    const rounded = Math.round(steps);
+                    if (Math.abs(steps - rounded) > 1e-6) {
+                        problems.push(`${scene.id}/${p.name}: ${key}=${v} 不在 step=${p.step} 网格上`);
+                    }
+                }
+            }
+        }
+        expect(problems).toEqual([]);
+    });
+
     it('场景默认参数能映射进 buildProblem (时长有效, 物体/约束非空)', () => {
         const problems: string[] = [];
         for (const scene of getScenesSync()) {

@@ -14,6 +14,7 @@ export const cavendishScene: SceneConfig = {
             min: 0.1,
             max: 1000,
             step: 0.1,
+            scale: 'log',
             default: 10,
             description: '大铅球质量'
         },
@@ -44,7 +45,9 @@ export const cavendishScene: SceneConfig = {
             label: '悬丝扭转常数 k',
             unit: 'N·m/rad',
             value: 1e-4,
-            min: 1e-10,
+            // 下限定在 1e-6: k 更小时 θ = G·m₁m₂L/(k·r²) 会达到数百 rad,
+            // 远超扭秤的小角近似 (也远超光杠杆的 π/4 几何上限), 属于无物理意义的输入。
+            min: 1e-6,
             max: 1e-2,
             // 有效区间跨 8 个数量级: 用对数滑块 (scale: 'log')。线性 step 在本量程
             // 无意义, 因此保持连续可调 (step: 0, 已在 parameter-ranges 门禁登记),

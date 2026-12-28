@@ -36,6 +36,7 @@ export const hall_effectScene: SceneConfig = {
             min: 1e20,
             max: 1e28,
             step: 1e20,
+            scale: 'log',
             default: 1e22,
             description: '半导体载流子浓度 n'
         },

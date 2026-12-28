@@ -14,6 +14,7 @@ export const resistance_lawScene: SceneConfig = {
             min: 0.01,
             max: 100,
             step: 0.01,
+            scale: 'log',
             default: 1,
             description: '导线长度'
         },

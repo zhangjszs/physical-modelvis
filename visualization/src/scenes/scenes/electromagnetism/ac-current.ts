@@ -14,6 +14,7 @@ export const ac_currentScene: SceneConfig = {
             min: 1,
             max: 100000,
             step: 1,
+            scale: 'log',
             default: 311,
             description: '交流电峰值 (220V有效值对应 311V 峰值)'
         },
@@ -25,6 +26,7 @@ export const ac_currentScene: SceneConfig = {
             min: 1,
             max: 10000,
             step: 1,
+            scale: 'log',
             default: 50,
             description: '市电 50Hz'
         },

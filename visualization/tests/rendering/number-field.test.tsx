@@ -108,3 +108,44 @@ describe('NumberField · 纯 input 模式', () => {
         expect(numOf(container).disabled).toBe(true);
     });
 });
+
+// ─────────────── 对数刻度（跨数量级浮点参数：卡文迪什 k 等）───────────────
+
+describe('NumberField · 对数刻度', () => {
+    const LOG_STEPS = 1000;
+
+    it('卡文迪什 k (1e-10..1e-2, 默认 1e-4) 的滑块停在中间, 不再停在最左端', () => {
+        const { container } = render(
+            <NumberField label="悬丝扭转常数 k" unit="N·m/rad" min={1e-10} max={1e-2} step={0} scale="log" value={1e-4} onChange={() => {}} />
+        );
+        const range = rangeOf(container);
+        expect(range.min).toBe('0');
+        expect(range.max).toBe(String(LOG_STEPS));
+        expect(Number(range.value)).toBe(750);
+        // 数值输入保留真实物理值, 且允许任意精度
+        const num = numOf(container);
+        expect(Number(num.value)).toBeCloseTo(1e-4, 12);
+        expect(num.step).toBe('any');
+    });
+
+    it('拖动到中点 → 回传几何中点 1e-6, 而不是算术中点', () => {
+        const onChange = vi.fn();
+        const { container } = render(
+            <NumberField label="k" min={1e-10} max={1e-2} step={0} scale="log" value={1e-4} onChange={onChange} />
+        );
+        fireEvent.change(rangeOf(container), { target: { value: '500' } });
+        const arg = onChange.mock.calls.at(-1)![0] as number;
+        expect(Math.log10(arg)).toBeCloseTo(-6, 2);
+    });
+
+    it('对数刻度下数值越界仍被 [min,max] 截断', () => {
+        const onChange = vi.fn();
+        const { container } = render(
+            <NumberField label="k" min={1e-10} max={1e-2} step={0} scale="log" value={1e-4} onChange={onChange} />
+        );
+        fireEvent.change(numOf(container), { target: { value: '1' } });
+        expect(onChange).toHaveBeenLastCalledWith(1e-2);
+        fireEvent.change(numOf(container), { target: { value: '1e-20' } });
+        expect(onChange).toHaveBeenLastCalledWith(1e-10);
+    });
+});

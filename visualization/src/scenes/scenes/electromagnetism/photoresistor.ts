@@ -14,6 +14,7 @@ export const photoresistorScene: SceneConfig = {
             min: 1e5,
             max: 1e9,
             step: 1e5,
+            scale: 'log',
             default: 1e6,
             description: '无光照时的暗电阻 (Ω)'
         },

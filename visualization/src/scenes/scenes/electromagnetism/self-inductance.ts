@@ -14,6 +14,7 @@ export const self_inductanceScene: SceneConfig = {
             min: 0.01,
             max: 1000,
             step: 0.01,
+            scale: 'log',
             default: 0.5,
             description: '线圈自感 L'
         },
@@ -25,6 +26,7 @@ export const self_inductanceScene: SceneConfig = {
             min: 1,
             max: 1e6,
             step: 1,
+            scale: 'log',
             default: 10,
             description: '电路电阻 R'
         },

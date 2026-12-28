@@ -25,6 +25,7 @@ export const eddy_currentScene: SceneConfig = {
             min: 1,
             max: 1e6,
             step: 1,
+            scale: 'log',
             default: 50,
             description: '交变磁场频率'
         },
