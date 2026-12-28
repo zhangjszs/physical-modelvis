@@ -1,5 +1,7 @@
 # WP02–WP03 第二增量代码补丁 (5ce9f71..HEAD, 不含 .wp02wp03-ext 证据)
 
+046cdb5 style: 统一 prettier 格式 (导入换行/断言排版)
+75bb517 docs(wp02-wp03): 补全 11 个提交清单与 5ce9f71..HEAD 代码补丁
 20670df docs(wp02-wp03): 第二增量报告、问题状态、能力矩阵与浏览器证据
 23cd7ce chore: 同步测试统计 (core 1311 / viz 2300 / 合计 3611)
 21fbcde test(sound): 用 SoundWaveformConstraint 约束测试输入, 去掉双重断言
@@ -2020,20 +2022,17 @@ index 2b0a268..cf858f3 100644
      });
  }
 diff --git a/visualization/src/store/simulationStore.ts b/visualization/src/store/simulationStore.ts
-index 67065e9..e302eca 100644
+index 67065e9..837abfe 100644
 --- a/visualization/src/store/simulationStore.ts
 +++ b/visualization/src/store/simulationStore.ts
-@@ -2,17 +2,36 @@ import { create } from 'zustand';
- import type { SimulationResult, TrajectoryPoint } from 'physics-core';
- import { createPhysicsPendulumSource } from '../scientific/physicsPendulumSource';
- import { createManagedPlaybackController } from '../scientific/managedPlaybackController';
--import {
--    attachPlaybackPlan,
--    getPlaybackPlan,
--    recordedPlaybackPlan,
--    resolvePlaybackPlan
--} from '../scientific/playbackPlan';
-+import { attachPlaybackPlan, getPlaybackPlan, planStepSeconds, recordedPlaybackPlan, resolvePlaybackPlan } from '../scientific/playbackPlan';
+@@ -5,14 +5,39 @@ import { createManagedPlaybackController } from '../scientific/managedPlaybackCo
+ import {
+     attachPlaybackPlan,
+     getPlaybackPlan,
++    planStepSeconds,
+     recordedPlaybackPlan,
+     resolvePlaybackPlan
+ } from '../scientific/playbackPlan';
 +import type { PlaybackPlan } from '../scientific/playbackPlan';
  import { frameSceneId, isManagedMode, resolveScenePlaybackMode } from '../scientific/playbackRegistry';
  import { createDeltaClampedClock } from '../scientific/playbackTimeline';
@@ -2067,7 +2066,7 @@ index 67065e9..e302eca 100644
  
  // 出现回归时可用 VITE_PENDULUM_TIMELINE=off 构建退回旧播放路径。
  export const enablePendulumTimeline = import.meta.env.VITE_PENDULUM_TIMELINE !== 'off';
-@@ -372,38 +391,24 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
+@@ -372,38 +397,24 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
      },
  
      stepForward: () => {
@@ -2121,10 +2120,10 @@ index 67065e9..e302eca 100644
      setPlaybackSpeed: speed => {
 diff --git a/visualization/tests/rendering/chart-axes.test.ts b/visualization/tests/rendering/chart-axes.test.ts
 new file mode 100644
-index 0000000..3b13873
+index 0000000..7c4a8a3
 --- /dev/null
 +++ b/visualization/tests/rendering/chart-axes.test.ts
-@@ -0,0 +1,249 @@
+@@ -0,0 +1,248 @@
 +/**
 + * 公共图表坐标系统回归 (WP02–WP03 第二增量 B)。
 + *
@@ -2369,17 +2368,16 @@ index 0000000..3b13873
 +        const bottomY = Math.max(...curveYs);
 +        const expectedY =
 +            topY +
-+            ((Math.log10(eMax) - Math.log10(criticalLux)) / (Math.log10(eMax) - Math.log10(eMin))) *
-+                (bottomY - topY);
++            ((Math.log10(eMax) - Math.log10(criticalLux)) / (Math.log10(eMax) - Math.log10(eMin))) * (bottomY - topY);
 +        expect(Math.abs(thrY! - expectedY)).toBeLessThan(2);
 +    });
 +});
 diff --git a/visualization/tests/rendering/force-composition-consistency.test.ts b/visualization/tests/rendering/force-composition-consistency.test.ts
 new file mode 100644
-index 0000000..d5b14b8
+index 0000000..ad3e106
 --- /dev/null
 +++ b/visualization/tests/rendering/force-composition-consistency.test.ts
-@@ -0,0 +1,172 @@
+@@ -0,0 +1,175 @@
 +/**
 + * 力的合成全程一致性回归 (WP02–WP03 第二增量 A)。
 + *
@@ -2435,7 +2433,8 @@ index 0000000..d5b14b8
 +        expect(Number(at(180))).toBeCloseTo(1, 6);
 +
 +        const curve = chartsOf(result, 'force-composition')!.F_theta!.points;
-+        const valueAt = (deg: number) => curve.reduce((best, p) => (Math.abs(p.x - deg) < Math.abs(best.x - deg) ? p : best)).y;
++        const valueAt = (deg: number) =>
++            curve.reduce((best, p) => (Math.abs(p.x - deg) < Math.abs(best.x - deg) ? p : best)).y;
 +        expect(valueAt(0)).toBeCloseTo(7, 6);
 +        expect(valueAt(90)).toBeCloseTo(5, 6);
 +        expect(valueAt(180)).toBeCloseTo(1, 6);
@@ -2458,7 +2457,9 @@ index 0000000..d5b14b8
 +            const sweep = expectedSweep(p.t);
 +            expect(p.velocity.x).toBeCloseTo(sweep, 6);
 +            expect(p.velocity.y).toBeCloseTo(analytic(sweep), 6);
-+            const expectedDir = (Math.atan2(4 * Math.sin((sweep * Math.PI) / 180), 3 + 4 * Math.cos((sweep * Math.PI) / 180)) * 180) / Math.PI;
++            const expectedDir =
++                (Math.atan2(4 * Math.sin((sweep * Math.PI) / 180), 3 + 4 * Math.cos((sweep * Math.PI) / 180)) * 180) /
++                Math.PI;
 +            expect((Math.atan2(p.position.y, p.position.x) * 180) / Math.PI).toBeCloseTo(expectedDir, 6);
 +        }
 +    });
@@ -2553,10 +2554,10 @@ index 0000000..d5b14b8
 +    });
 +});
 diff --git a/visualization/tests/rendering/number-field.test.tsx b/visualization/tests/rendering/number-field.test.tsx
-index a96250e..dce0c07 100644
+index a96250e..11d0b0f 100644
 --- a/visualization/tests/rendering/number-field.test.tsx
 +++ b/visualization/tests/rendering/number-field.test.tsx
-@@ -108,3 +108,44 @@ describe('NumberField · 纯 input 模式', () => {
+@@ -108,3 +108,53 @@ describe('NumberField · 纯 input 模式', () => {
          expect(numOf(container).disabled).toBe(true);
      });
  });
@@ -2568,7 +2569,16 @@ index a96250e..dce0c07 100644
 +
 +    it('卡文迪什 k (1e-10..1e-2, 默认 1e-4) 的滑块停在中间, 不再停在最左端', () => {
 +        const { container } = render(
-+            <NumberField label="悬丝扭转常数 k" unit="N·m/rad" min={1e-10} max={1e-2} step={0} scale="log" value={1e-4} onChange={() => {}} />
++            <NumberField
++                label="悬丝扭转常数 k"
++                unit="N·m/rad"
++                min={1e-10}
++                max={1e-2}
++                step={0}
++                scale="log"
++                value={1e-4}
++                onChange={() => {}}
++            />
 +        );
 +        const range = rangeOf(container);
 +        expect(range.min).toBe('0');
