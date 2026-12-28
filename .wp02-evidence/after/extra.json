@@ -1,0 +1,13 @@
+{
+  "forceComposition3d": {
+    "playbackBadges": [
+      "物理时间轴 · 引擎求解时长"
+    ]
+  },
+  "narrow": {
+    "playbackControls": {
+      "scrollW": 368,
+      "clientW": 368
+    }
+  }
+}
