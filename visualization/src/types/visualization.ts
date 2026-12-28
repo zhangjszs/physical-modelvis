@@ -134,6 +134,12 @@ export interface SimulationState {
     theme: Theme;
     /** 实验特化数据（气垫导轨场景为光电门测量结果） */
     experimentData: PhotogateMeasurement[] | null;
+    /**
+     * 3D 器材直接操作（拖拽器材 / 点选部件）产生的参数编辑代号，每次 +1。
+     * 与参数面板分开是为了让「谁来触发重解」显式化：面板自己调 schedule，
+     * 舞台只发编辑事件，由工作台的仿真副作用统一防抖重解（同一份参数真源）。
+     */
+    stageEditEpoch: number;
 
     // 参数对比实验
     compareMode: boolean;
@@ -147,6 +153,8 @@ export interface SimulationState {
     ensureSceneParameters: (sceneId: string, defaults: Record<string, number>) => void;
     ensureScenesLoaded: () => void;
     setParameter: (name: string, value: number) => void;
+    /** 3D 器材直接操作：批量写入参数并发起一次真实重解 */
+    applyStageEdit: (patch: Record<string, number>) => void;
     applyPreset: (parameters: Record<string, number>) => void;
     setSimulationResult: (result: SimulationResult) => void;
     enterRecordedPendulum: (demo: RecordedPendulumDisplay) => boolean;

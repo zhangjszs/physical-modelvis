@@ -76,6 +76,14 @@ export function useSceneSimulation(): { runSimulation: () => void; scheduleSimul
         }, LIVE_UPDATE_DELAY_MS);
     }, [cancelScheduledSimulation, runSimulation]);
 
+    // 3D 器材直接操作（拖拽/点选）→ 参数已由舞台写入，这里统一防抖重解。
+    // 与参数面板共用同一条 runSimulation 链路，不存在"只改 mesh"的第二套状态。
+    const stageEditEpoch = useSimulationStore(s => s.stageEditEpoch);
+    useEffect(() => {
+        if (stageEditEpoch <= 0) return;
+        scheduleSimulation();
+    }, [stageEditEpoch, scheduleSimulation]);
+
     // 首次加载自动运行
     //
     // #111 根因：首屏生产构建空白 — scenes 经领域 chunk 异步加载，首跑时 store.scenes
