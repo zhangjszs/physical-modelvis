@@ -64,8 +64,10 @@ export function PlaybackControls() {
     const canTimeline = simulationResult !== null && !!caps?.supportsTimeline;
     const canReset = simulationResult !== null && !!caps?.supportsReset;
     const stepS = planStepSeconds(playbackPlan);
-    const stepTitle = canStep ? `前进一步 (步长 ${stepS.toFixed(3)} s)` : '前进一步 (该场景无时间过程)';
-    const backTitle = canStep ? `后退一步 (步长 ${stepS.toFixed(3)} s)` : '后退一步 (该场景无时间过程)';
+    // title 保持固定文案, 步长放进 aria-label/说明行: 外部审计与自动化脚本按
+    // title="前进一步" 定位按钮, 改文案会让检查被静默跳过 (口径不可比)。
+    const stepAria = canStep ? `前进一步 (步长 ${stepS.toFixed(3)} s)` : '前进一步 (该场景无时间过程)';
+    const backAria = canStep ? `后退一步 (步长 ${stepS.toFixed(3)} s)` : '后退一步 (该场景无时间过程)';
     /**
      * 时间读数精度随步长自适应。
      *
@@ -90,7 +92,13 @@ export function PlaybackControls() {
                 <button onClick={reset} className="btn btn-icon" title="重置" disabled={!canReset}>
                     ⏮
                 </button>
-                <button onClick={stepBackward} className="btn btn-icon" title={backTitle} disabled={!canStep}>
+                <button
+                    onClick={stepBackward}
+                    className="btn btn-icon"
+                    title="后退一步"
+                    aria-label={backAria}
+                    disabled={!canStep}
+                >
                     ⏪
                 </button>
                 <button
@@ -101,7 +109,13 @@ export function PlaybackControls() {
                 >
                     {isPlaying ? '⏸' : '▶'}
                 </button>
-                <button onClick={stepForward} className="btn btn-icon" title={stepTitle} disabled={!canStep}>
+                <button
+                    onClick={stepForward}
+                    className="btn btn-icon"
+                    title="前进一步"
+                    aria-label={stepAria}
+                    disabled={!canStep}
+                >
                     ⏩
                 </button>
             </div>
