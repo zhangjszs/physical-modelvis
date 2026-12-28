@@ -478,18 +478,30 @@ export function drawBulbVIScene(o: ElectromagnetismSceneOptions): void {
     // 放在左上 HUD 读数框下方, 避开曲线与工作点标注
     ctx.fillText(`负载线 I=(E−U)/r  (E=${E}V, r=${r}Ω)`, gx + 8, padT + 62);
 
-    // 工作点: 伏安曲线与负载线的交点 (分段线性求根, 不再用容差猜点)
+    // 工作点: 引擎 diagnostics 为唯一真源; 旧结果无该字段时按同一解析式
+    // (灯泡特性 ∩ 负载线) 分段线性求根, 不再把内阻重复计入灯的特性曲线。
+    const engOpU = simulationResult.diagnostics?.maxValues['bulbWorkingU'];
+    const engOpI = simulationResult.diagnostics?.maxValues['bulbWorkingI'];
     let op: { u: number; i: number } | null = null;
-    for (let idx = 1; idx < vi.points.length; idx++) {
-        const a = vi.points[idx - 1]!;
-        const b = vi.points[idx]!;
-        const fa = a.y - loadAt(a.x);
-        const fb = b.y - loadAt(b.x);
-        if (fa === 0 || fb === 0 || fa * fb < 0) {
-            const ratio = Math.abs(fa) + Math.abs(fb) > 0 ? fa / (fa - fb) : 0;
-            const u = a.x + (b.x - a.x) * ratio;
-            op = { u, i: a.y + (b.y - a.y) * ratio };
-            break;
+    if (
+        typeof engOpU === 'number' &&
+        typeof engOpI === 'number' &&
+        Number.isFinite(engOpU) &&
+        Number.isFinite(engOpI)
+    ) {
+        op = { u: engOpU, i: engOpI };
+    } else {
+        for (let idx = 1; idx < vi.points.length; idx++) {
+            const a = vi.points[idx - 1]!;
+            const b = vi.points[idx]!;
+            const fa = a.y - loadAt(a.x);
+            const fb = b.y - loadAt(b.x);
+            if (fa === 0 || fb === 0 || fa * fb < 0) {
+                const ratio = Math.abs(fa) + Math.abs(fb) > 0 ? fa / (fa - fb) : 0;
+                const u = a.x + (b.x - a.x) * ratio;
+                op = { u, i: a.y + (b.y - a.y) * ratio };
+                break;
+            }
         }
     }
     if (op) {

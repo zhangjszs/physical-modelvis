@@ -125,6 +125,41 @@ describe('小灯泡伏安特性: 量程取数据上限并给出两轴刻度', ()
         expect(rec.texts).toContain('电压 U (V)');
         expect(rec.texts).toContain('电流 I (A)');
     });
+
+    it('工作点与解析解一致, 内阻只计入负载线一次', () => {
+        const { params, result } = simulate('bulb-vi');
+        // 独立解析核对 (不读引擎诊断): 灯泡 U = I·R₀(1+αU), 负载线 I=(E−U)/r。
+        const E = params['emf']!;
+        const r = params['r']!;
+        const R0 = params['R_bulb']!;
+        const alpha = 0.01;
+        const curveAt = (u: number) => u / (R0 * (1 + alpha * u));
+        let lo = 0;
+        let hi = E;
+        for (let k = 0; k < 200; k++) {
+            const mid = (lo + hi) / 2;
+            if (curveAt(mid) - (E - mid) / r < 0) lo = mid;
+            else hi = mid;
+        }
+        const analyticU = (lo + hi) / 2;
+        const analyticI = curveAt(analyticU);
+        expect(analyticU).toBeCloseTo(11.0085, 3);
+        expect(analyticI).toBeCloseTo(0.9915, 3);
+
+        const rec = createRecordingCanvas({ width: W, height: H });
+        drawBulbVIScene({
+            ctx: rec.ctx,
+            width: W,
+            height: H,
+            isDark: true,
+            params,
+            simulationResult: result,
+            currentTime: 0
+        });
+        // 画布读数必须等于解析工作点; 旧版把 r 重复计入曲线得 (11.08 V, 0.915 A)。
+        const expected = `工作点 (${analyticU.toFixed(2)} V, ${analyticI.toFixed(3)} A)`;
+        expect(rec.texts).toContain(expected);
+    });
 });
 
 describe('光控开关: 阈值线与曲线共用同一坐标域', () => {
