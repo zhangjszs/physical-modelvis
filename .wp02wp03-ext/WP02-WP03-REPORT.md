@@ -207,16 +207,21 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 
 | Commit | 内容 | 影响范围 |
 | --- | --- | --- |
-| `95c64be` | 公共图表坐标系统（chartAxes + drawMiniChart + 5 个叠加调用方 + 测试） | rendering 层，8 文件 |
-| `9fdb49b` | 声波 Nyquist 采样 + 空间比例/采样标注 + 测试 | physics-core 1 文件、rendering 1 文件、测试 2 文件 |
+| `95c64be` | 公共图表坐标系统（chartAxes + drawMiniChart + 5 个叠加调用方 + 测试） | rendering 8 文件 |
+| `9fdb49b` | 声波 Nyquist 采样 + 空间比例/采样标注 + 测试 | core 1、rendering 1、测试 2 |
 | `ac88157` | 能力声明 + 单步/读数/滑块修复 + 静态控件治理 + 测试 | playbackPlan/store/controls、1 测试 |
-| `3e10d7f` | 33 个浮点参数对数滑块 + 卡文迪什量程 + 契约测试 | 21 场景文件、2 测试（含 core） |
+| `3e10d7f` | 33 个宽量程参数改对数滑块 + 卡文迪什量程 + 契约测试 | 21 场景文件、2 测试 |
 | `089f9de` | 力的合成全程一致性独立验证 | 1 测试文件 |
-| `dddf93a` | 光敏电阻轨迹时间轴单位修复 + 独立测试 + 渲染审计文档 | core 1 文件、1 测试、docs |
+| `dddf93a` | 光敏电阻时间轴单位修复 + 独立测试 + 渲染审计文档 | core 1、1 测试、docs |
+| `da4073b` | 回退对数滑块（DOM 与 Schema 同物理值），卡文迪什 step 0→1e-7 | 场景文件、契约测试、docs |
+| `b4241de` | 按钮 title 固定、时间读数/滑块 step 跟随步长 | PlaybackControls |
+| `21fbcde` | 声波测试改用 SoundWaveformConstraint 类型 | 1 测试 |
+| `23cd7ce` | 同步测试统计（core 1311 / viz 2300 / 合计 3611） | README、docs/plan.md |
+| `20670df` | 报告、问题状态、能力矩阵、截图与探针证据 | `.wp02wp03-ext/` |
 
-（此增量之前的 `053a6a9`、`fb5c7be` 已交付 7 项场景修复与统一时间轴主体。）
+说明：`3e10d7f` 与 `da4073b` 是一次「先改对数、再回退」的决策记录，原因见 5.2；两者合并后的净效果是卡文迪什 `step 0→1e-7`、量程 `1e-6..1e-3`，其余参数保持物理值渲染。
 
----
+代码补丁：`.wp02wp03-ext/wp02wp03-ext-code.patch`（`5ce9f71..HEAD`，排除证据目录）。
 
 ## 9. H. WP01 全量审计重跑
 
@@ -307,4 +312,4 @@ WP01 审计矩阵中 **123/123** 个场景的 `fallback=pass`（`matrix.json`）
 - 问题状态：`.wp02wp03-ext/issues-after.json`（80 项逐项状态）
 - 审计重跑摘要：`.wp02wp03-ext/audit-after-summary/`（issues/coverage/matrix 汇总）
 - 审计重跑全量：`/home/trae/shared/stage1-ext/audit-after/audit-wp01/`（3684 张截图与逐场景 JSON）
-- 补丁：`.wp02wp03-ext/wp02wp03-ext.patch`（`fb5c7be..HEAD`，不含本文件所在提交）
+- 补丁：`.wp02wp03-ext/wp02wp03-ext.patch`（`5ce9f71..HEAD`，排除证据目录）
