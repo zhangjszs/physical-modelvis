@@ -99,8 +99,9 @@ describe('单摆工作台时间所有权', () => {
         state().play();
         now += 500;
         tick();
-        // 恢复后按正常帧间隔推进（首帧被钳到 50 ms），隐藏期间 5 s 的间隔不补算。
-        expect(state().currentTime).toBeCloseTo(0.55, 10);
+        // 恢复后单帧最多结算 100 ms（硬上限），隐藏期间 5 s 的间隔不补算：
+        // 0.05 s (隐藏前) + 0.10 s (恢复后一帧) = 0.15 s，表现为明确慢放而不是跳进。
+        expect(state().currentTime).toBeCloseTo(0.15, 10);
         expect(state().isPlaying).toBe(true);
     });
 

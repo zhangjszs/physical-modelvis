@@ -15,11 +15,23 @@ export interface TimelineClock {
  */
 export const MAX_PLAYBACK_FRAME_STEP_MS = 50;
 
+/**
+ * 单帧推进的**绝对硬上限**（毫秒）。
+ *
+ * 4× 帧间隔自适应（`max(50, 4×上一帧)`) 在低帧率设备上会自己抬高上限：
+ * 5 FPS（200 ms/帧）时上限变成 800 ms，于是 600 ms 长任务被整段接受，
+ * 播放一次跳进 0.6 s 且跨过多个采样点。硬上限保证任何情况下单帧最多
+ * 结算 100 ms；设备帧率低于 10 FPS 时表现为**明确的慢放**（时间膨胀），
+ * 而不是跳帧 —— 宁可慢放也不跳内容，这是播放器的一致口径。
+ */
+export const MAX_PLAYBACK_HARD_STEP_MS = 100;
+
 /** 把真实时钟包装成"单帧推进有上限"的接线时钟；跳过的时间不再补回。
  *
- * 上限取 `max(stepMs, 4 × 上一帧被接受的间隔)`:
- *   - 60 Hz 正常帧(16 ms)后遇到 600 ms 长任务 → 上限 64 ms, 只推进一帧多的内容, 不跳戏;
- *   - 设备本身只有 5 FPS(200 ms/帧)时 → 上限 800 ms, 不把低帧率变成慢放。
+ * 上限取 `min(硬上限, max(stepMs, 4 × 上一帧被接受的间隔))`:
+ *   - 60 Hz 正常帧(16 ms)后遇到 600 ms 长任务 → 上限 100 ms, 只推进 100 ms, 不跳戏;
+ *   - 30 FPS(33 ms/帧) → 上限 132→100 ms, 约 3 倍慢放, 内容不丢;
+ *   - 设备本身只有 5 FPS(200 ms/帧) → 上限 100 ms, 明确慢放, 不把低帧率变成跳帧。
  */
 export function createDeltaClampedClock(clock: TimelineClock, stepMs = MAX_PLAYBACK_FRAME_STEP_MS): TimelineClock {
     const SPIKE_FACTOR = 4;
@@ -34,7 +46,7 @@ export function createDeltaClampedClock(clock: TimelineClock, stepMs = MAX_PLAYB
                 return raw;
             }
             const elapsed = raw - last;
-            const limit = Math.max(stepMs, SPIKE_FACTOR * previousAcceptedMs);
+            const limit = Math.min(MAX_PLAYBACK_HARD_STEP_MS, Math.max(stepMs, SPIKE_FACTOR * previousAcceptedMs));
             const accepted = Math.min(Math.max(0, elapsed), limit);
             if (elapsed > accepted) skippedMs += elapsed - accepted;
             previousAcceptedMs = accepted;

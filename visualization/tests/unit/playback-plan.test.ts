@@ -190,7 +190,7 @@ describe('播放策略注册表 A–E 分类', () => {
 });
 
 describe('时钟与读数格式', () => {
-    it('长任务后的单帧推进被钳制，跳过的内容不追补', () => {
+    it('长任务后的单帧推进被硬上限钳制，跳过的内容不追补', () => {
         let now = 0;
         const clock = createDeltaClampedClock({
             nowMs: () => now,
@@ -198,27 +198,36 @@ describe('时钟与读数格式', () => {
             cancel: () => {}
         });
         expect(clock.nowMs()).toBe(0);
+        // 首帧 600 ms 长任务: 上限 max(50, 4×0) = 50，只结算 50 ms。
         now = 600;
         expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS);
-        // 连续长间隔时上限按上一帧放大 4 倍: 50 → 200, 仍远小于一次 600 ms 跳变。
+        // 连续长间隔时 4× 自适应会想放大到 200 ms，被 100 ms 硬上限挡住。
+        expect(MAX_PLAYBACK_HARD_STEP_MS).toBeLessThanOrEqual(100);
         now = 1200;
-        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + 200);
+        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + MAX_PLAYBACK_HARD_STEP_MS);
         // 正常帧间隔原样通过。
         now = 1216;
-        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + 200 + 16);
+        expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + MAX_PLAYBACK_HARD_STEP_MS + 16);
     });
 
-    it('持续低帧率不被钳成慢放', () => {
+    it('持续低帧率不跳内容，按硬上限明确慢放', () => {
         let now = 0;
         const clock = createDeltaClampedClock({ nowMs: () => now, request: () => 1, cancel: () => {} });
         expect(clock.nowMs()).toBe(0);
-        // 5 FPS 设备：首帧按 50 ms 起步，之后 200 ms 的节奏原样推进，不变成慢放。
+        // 5 FPS 设备 (200 ms/帧): 每帧最多结算 100 ms，播放轴走真实时间的一半，
+        // 即「明确慢放」而不是跳帧 —— 内容不丢，速率可预期。
         now = 200;
         expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS);
+        let previous = MAX_PLAYBACK_FRAME_STEP_MS;
         for (let frame = 2; frame <= 5; frame++) {
             now = frame * 200;
-            expect(clock.nowMs()).toBe(MAX_PLAYBACK_FRAME_STEP_MS + (frame - 1) * 200);
+            const advanced = clock.nowMs();
+            expect(advanced - previous).toBe(MAX_PLAYBACK_HARD_STEP_MS);
+            previous = advanced;
         }
+        // 200 ms × 5 帧真实时间 1000 ms，播放轴只推进 450 ms。
+        expect(previous).toBe(450);
+        expect(previous).toBeLessThan(1000);
     });
 
     it('时间轴在钳制时钟下按上限推进', () => {
