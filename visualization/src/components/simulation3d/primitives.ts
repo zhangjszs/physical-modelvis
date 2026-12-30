@@ -664,6 +664,21 @@ function disposeMaterial(material: THREE.Material): void {
 function disposeLight(light: THREE.Light): void {
     const disposable = light as unknown as { dispose?: () => void };
     disposable.dispose?.();
+    // three r187 的 LightShadow.dispose() 只释放 GPU 资源，**不清空** shadow.map 引用。
+    // 卸载后只要还有一帧用旧 scene 渲染（收尾帧 / 迟到的 rAF），三就会把这个「已释放」的
+    // 渲染目标重新上传成新的 GL 纹理 + 帧缓冲，而它已无人负责释放 —— 每切一次 2D↔3D
+    // 就漏一张 1024² 阴影图（WP08 R3 实测：每轮 +1 texture +2 FBO）。这里把引用置空，
+    // 让任何迟到的渲染都走「新建 RT」路径而不是复用已释放对象。
+    const shadow = (light as unknown as { shadow?: ShadowLike }).shadow;
+    if (shadow) {
+        shadow.map = null;
+        shadow.mapPass = null;
+    }
+}
+
+interface ShadowLike {
+    map?: THREE.WebGLRenderTarget | null;
+    mapPass?: THREE.WebGLRenderTarget | null;
 }
 export function disposeObject(obj: THREE.Object3D): void {
     obj.traverse(child => {

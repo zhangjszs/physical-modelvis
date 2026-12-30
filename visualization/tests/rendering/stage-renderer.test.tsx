@@ -29,6 +29,10 @@ vi.mock('three', async importOriginal => {
         WebGLRenderer: class {
             domElement = document.createElement('canvas');
             shadowMap = { enabled: false, type: 0 };
+            // 播放期像素比降载会读回当前像素比, 桩必须与真实 API 一致
+            getPixelRatio() {
+                return 1;
+            }
             setPixelRatio() {}
             setSize() {}
             dispose() {}

@@ -57,7 +57,10 @@
  * 退出码: 0 = 无 ERROR 级问题; 1 = 存在 ERROR (console/pageerror/场景未找到/性能内存超限/
  *         性能采样异常(堆/耗时 NaN)/抽屉 ErrorBoundary 粘滞或抽屉内 console 错误/
  *         OCR 面板打不开/关不上/OCR 段 console 错误/
- *         交互读数不随动, nightly 下含切换耗时超限)
+ *         交互读数不随动, nightly 下含切换耗时超限与 BLOCKED 场景)
+ *   BLOCKED: 单场景里的点击/交互在预算内未完成 (例如软渲染下 3D 播放期 2 s 点击超时) 时,
+ *         该场景记为 BLOCKED 并重建页面后继续跑完剩余场景 —— 不再抛未捕获异常中断整轮;
+ *         BLOCKED 场景单列计数, nightly 档计入失败, pr 档保留 WARN 上报。
  */
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -414,7 +417,19 @@ async function checkPlayback(page, findings) {
     }
     await reset.click();
     const start = await readPlayback(page);
-    await play.click({ timeout: 2000 });
+    try {
+        await play.click({ timeout: 2000 });
+    } catch (error) {
+        // 软渲染下 3D 播放期主线程饱和, 点击 actionability 可能 2 s 内不满足。
+        // 单场景「播放」不可点只阻断这一项, 不能中断整轮 123 场景。
+        const reason = `播放按钮 2 s 内不可点击：${String(error.message).split('\n')[0].slice(0, 200)}`;
+        findings.push({
+            level: PERF_TIER === 'nightly' ? 'ERROR' : 'WARN',
+            kind: 'playback-blocked',
+            text: reason
+        });
+        return { verdict: 'blocked', reason };
+    }
     const scanAfter = Date.now() + 1600;
     // 等到第一次实际推进，而非只把「按钮存在」或固定睡眠视作播放证据。
     const progressed = await page
@@ -573,178 +588,208 @@ async function clickScene(page, name) {
         const findings = [];
         const before = logs.length;
 
-        if (RELOAD_EVERY > 0 && i > 0 && i % RELOAD_EVERY === 0) {
-            reloads++;
-            await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 90000 });
-            await page.waitForSelector('.directory-scene', { timeout: 60000 });
-            await expandDetails(page);
-        }
-
-        const clicked = await clickScene(page, name);
-        if (!clicked) {
-            findings.push({ level: 'ERROR', kind: 'scene-not-clickable', text: '目录里找不到该场景名' });
-        }
-        await page.waitForTimeout(1400);
-
-        // 1) 默认态文本异常 / 画布空白 / 裁切
-        const textHits = await scanText(page);
-        textHits.forEach(h =>
-            findings.push({ level: 'WARN', kind: 'text-anomaly', text: `${h.token} :: ${h.around}` })
-        );
-        const canvas = await scanCanvas(page);
-        // 一个 canvas 都没有 = 舞台从未挂载 (3D rig 卡 loading / 2D 链路未渲染),
-        // 单靠 console 错误根本看不出来 —— 必须当 ERROR 报
-        if (canvas.canvasCount === 0) {
-            findings.push({
-                level: 'ERROR',
-                kind: 'no-canvas',
-                text: '视口内 0 个 canvas, 舞台未渲染 (疑似永久 loading 态)'
-            });
-        }
-        canvas.reports.forEach(r => findings.push({ level: 'WARN', kind: 'canvas', text: JSON.stringify(r) }));
-        const banners = await scanBanners(page);
-        banners.forEach(t =>
-            findings.push({
-                level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
-                kind: 'error-banner',
-                text: t
-            })
-        );
-        const clipped = await scanClipped(page);
-        clipped.forEach(c =>
-            findings.push({ level: 'INFO', kind: 'clipped', text: `${c.cls} "${c.text}" +${c.over}px` })
-        );
-
-        // 5) 数据抽屉覆盖 (#89): 打开「数据/图像」懒加载抽屉 → 断言 0 console error /
-        //    无 ErrorBoundary 粘滞 (兜底文案) → 关闭。修 #78 盲区: 不打开抽屉,
-        //    里面的崩溃与粘滞在全场景判定下全绿通过
-        const drawerInfo = { opened: false, skipped: SKIP_DRAWER };
-        let drawerLogsN = 0;
-        if (!SKIP_DRAWER) {
-            const drawerBefore = logs.length;
-            const drawerState = await openDrawer(page);
-            drawerInfo.opened = drawerState === 'opened';
-            if (drawerState === 'no-button') {
-                findings.push({
-                    level: 'WARN',
-                    kind: 'drawer-not-openable',
-                    text: '找不到「数据/图像」抽屉开关'
-                });
-            } else if (drawerState === 'not-visible') {
-                findings.push({
-                    level: 'WARN',
-                    kind: 'drawer-not-openable',
-                    text: '点击开关后抽屉未展开 (覆盖判定降级)'
-                });
-            } else {
-                await page.waitForTimeout(600); // 等懒加载 chunk 首帧图表渲染
-                const fallbacks = await scanDrawerFallbacks(page);
-                fallbacks.forEach(t =>
-                    findings.push({
-                        level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
-                        kind: 'drawer-errorboundary',
-                        text: `ErrorBoundary 粘滞: ${t}`
-                    })
-                );
-                // 抽屉段产生的 console/pageerror 以独立 kind 归入本段 (最终汇总时跳过, 避免重复上报)
-                drawerLogsN = logs.length - drawerBefore;
-                logs.slice(drawerBefore).forEach(l =>
-                    findings.push({
-                        level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
-                        kind: l.kind === 'pageerror' ? 'drawer-pageerror' : 'drawer-console',
-                        text: l.text
-                    })
-                );
-
-                // 交互后一致性 (#89, 抽样): 只对代表性子集做深度断言, 控制 nightly 时长
-                const sampled =
-                    INTERACT_EVERY > 0 &&
-                    (i + 1) % INTERACT_EVERY === 0 &&
-                    (!INTERACT_ONLY || name.includes(INTERACT_ONLY));
-                drawerInfo.interaction = { sampled };
-                if (sampled) {
-                    const paramRes = await checkParamFollowsDiag(page);
-                    drawerInfo.interaction.paramFollowsDiag = paramRes;
-                    if (paramRes.verdict === 'fail') {
-                        findings.push({
-                            level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
-                            kind: 'param-diag-not-following',
-                            text: `${paramRes.reason}`
-                        });
-                    }
-                    const timeRes = await checkTimelineFollowsTime(page);
-                    drawerInfo.interaction.timelineFollowsTime = timeRes;
-                    if (timeRes.verdict === 'fail') {
-                        findings.push({
-                            level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
-                            kind: 'timeline-time-not-following',
-                            text: `${timeRes.reason}`
-                        });
-                    }
-                }
-                await closeDrawer(page);
-                await page.waitForTimeout(300);
+        try {
+            if (RELOAD_EVERY > 0 && i > 0 && i % RELOAD_EVERY === 0) {
+                reloads++;
+                await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 90000 });
+                await page.waitForSelector('.directory-scene', { timeout: 60000 });
+                await expandDetails(page);
             }
-        }
 
-        // 2–3) 播放与末尾拖动：记录实测、跳过或失败，而不把静态场景计为通过。
-        const playback = await checkPlayback(page, findings);
+            const clicked = await clickScene(page, name);
+            if (!clicked) {
+                findings.push({ level: 'ERROR', kind: 'scene-not-clickable', text: '目录里找不到该场景名' });
+            }
+            await page.waitForTimeout(1400);
 
-        // 4) 参数边界 min / max
-        if (!SKIP_PARAMS) {
-            const params = await sliderMeta(page, '.param-slider');
-            for (let p = 0; p < params.length; p++) {
-                const meta = params[p];
-                for (const edge of ['min', 'max']) {
-                    const v = meta[edge];
-                    if (!v && v !== '0' && v !== 0) continue;
-                    await setSlider(page, '.param-slider', p, v);
-                    await page.waitForTimeout(600);
-                    const hits = await scanText(page);
-                    hits.forEach(h =>
+            // 1) 默认态文本异常 / 画布空白 / 裁切
+            const textHits = await scanText(page);
+            textHits.forEach(h =>
+                findings.push({ level: 'WARN', kind: 'text-anomaly', text: `${h.token} :: ${h.around}` })
+            );
+            const canvas = await scanCanvas(page);
+            // 一个 canvas 都没有 = 舞台从未挂载 (3D rig 卡 loading / 2D 链路未渲染),
+            // 单靠 console 错误根本看不出来 —— 必须当 ERROR 报
+            if (canvas.canvasCount === 0) {
+                findings.push({
+                    level: 'ERROR',
+                    kind: 'no-canvas',
+                    text: '视口内 0 个 canvas, 舞台未渲染 (疑似永久 loading 态)'
+                });
+            }
+            canvas.reports.forEach(r => findings.push({ level: 'WARN', kind: 'canvas', text: JSON.stringify(r) }));
+            const banners = await scanBanners(page);
+            banners.forEach(t =>
+                findings.push({
+                    level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
+                    kind: 'error-banner',
+                    text: t
+                })
+            );
+            const clipped = await scanClipped(page);
+            clipped.forEach(c =>
+                findings.push({ level: 'INFO', kind: 'clipped', text: `${c.cls} "${c.text}" +${c.over}px` })
+            );
+
+            // 5) 数据抽屉覆盖 (#89): 打开「数据/图像」懒加载抽屉 → 断言 0 console error /
+            //    无 ErrorBoundary 粘滞 (兜底文案) → 关闭。修 #78 盲区: 不打开抽屉,
+            //    里面的崩溃与粘滞在全场景判定下全绿通过
+            const drawerInfo = { opened: false, skipped: SKIP_DRAWER };
+            let drawerLogsN = 0;
+            if (!SKIP_DRAWER) {
+                const drawerBefore = logs.length;
+                const drawerState = await openDrawer(page);
+                drawerInfo.opened = drawerState === 'opened';
+                if (drawerState === 'no-button') {
+                    findings.push({
+                        level: 'WARN',
+                        kind: 'drawer-not-openable',
+                        text: '找不到「数据/图像」抽屉开关'
+                    });
+                } else if (drawerState === 'not-visible') {
+                    findings.push({
+                        level: 'WARN',
+                        kind: 'drawer-not-openable',
+                        text: '点击开关后抽屉未展开 (覆盖判定降级)'
+                    });
+                } else {
+                    await page.waitForTimeout(600); // 等懒加载 chunk 首帧图表渲染
+                    const fallbacks = await scanDrawerFallbacks(page);
+                    fallbacks.forEach(t =>
                         findings.push({
-                            level: 'WARN',
-                            kind: 'boundary-anomaly',
-                            text: `${meta.label || 'param#' + p}=${edge}(${v}) → ${h.token} :: ${h.around}`
+                            level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
+                            kind: 'drawer-errorboundary',
+                            text: `ErrorBoundary 粘滞: ${t}`
                         })
                     );
+                    // 抽屉段产生的 console/pageerror 以独立 kind 归入本段 (最终汇总时跳过, 避免重复上报)
+                    drawerLogsN = logs.length - drawerBefore;
+                    logs.slice(drawerBefore).forEach(l =>
+                        findings.push({
+                            level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
+                            kind: l.kind === 'pageerror' ? 'drawer-pageerror' : 'drawer-console',
+                            text: l.text
+                        })
+                    );
+
+                    // 交互后一致性 (#89, 抽样): 只对代表性子集做深度断言, 控制 nightly 时长
+                    const sampled =
+                        INTERACT_EVERY > 0 &&
+                        (i + 1) % INTERACT_EVERY === 0 &&
+                        (!INTERACT_ONLY || name.includes(INTERACT_ONLY));
+                    drawerInfo.interaction = { sampled };
+                    if (sampled) {
+                        const paramRes = await checkParamFollowsDiag(page);
+                        drawerInfo.interaction.paramFollowsDiag = paramRes;
+                        if (paramRes.verdict === 'fail') {
+                            findings.push({
+                                level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
+                                kind: 'param-diag-not-following',
+                                text: `${paramRes.reason}`
+                            });
+                        }
+                        const timeRes = await checkTimelineFollowsTime(page);
+                        drawerInfo.interaction.timelineFollowsTime = timeRes;
+                        if (timeRes.verdict === 'fail') {
+                            findings.push({
+                                level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
+                                kind: 'timeline-time-not-following',
+                                text: `${timeRes.reason}`
+                            });
+                        }
+                    }
+                    await closeDrawer(page);
+                    await page.waitForTimeout(300);
                 }
-                await setSlider(page, '.param-slider', p, meta.value);
-                await page.waitForTimeout(200);
             }
-        }
 
-        // 抽屉段日志已按 drawer-* kind 单列, 这里跳过避免重复上报
-        const newLogs = logs.slice(before + drawerLogsN);
-        newLogs.forEach(l =>
+            // 2–3) 播放与末尾拖动：记录实测、跳过或失败，而不把静态场景计为通过。
+            const playback = await checkPlayback(page, findings);
+
+            // 4) 参数边界 min / max
+            if (!SKIP_PARAMS) {
+                const params = await sliderMeta(page, '.param-slider');
+                for (let p = 0; p < params.length; p++) {
+                    const meta = params[p];
+                    for (const edge of ['min', 'max']) {
+                        const v = meta[edge];
+                        if (!v && v !== '0' && v !== 0) continue;
+                        await setSlider(page, '.param-slider', p, v);
+                        await page.waitForTimeout(600);
+                        const hits = await scanText(page);
+                        hits.forEach(h =>
+                            findings.push({
+                                level: 'WARN',
+                                kind: 'boundary-anomaly',
+                                text: `${meta.label || 'param#' + p}=${edge}(${v}) → ${h.token} :: ${h.around}`
+                            })
+                        );
+                    }
+                    await setSlider(page, '.param-slider', p, meta.value);
+                    await page.waitForTimeout(200);
+                }
+            }
+
+            // 抽屉段日志已按 drawer-* kind 单列, 这里跳过避免重复上报
+            const newLogs = logs.slice(before + drawerLogsN);
+            newLogs.forEach(l =>
+                findings.push({
+                    level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
+                    kind: l.kind,
+                    text: l.text
+                })
+            );
+
+            const worst = findings.some(f => f.level === 'ERROR')
+                ? 'ERROR'
+                : findings.some(f => f.level === 'WARN')
+                  ? 'WARN'
+                  : 'OK';
+            results.push({
+                index: i + 1,
+                name,
+                worst,
+                params: (await sliderMeta(page, '.param-slider')).length,
+                drawer: drawerInfo,
+                playback,
+                findings
+            });
+            const tag = worst === 'OK' ? '·' : worst === 'WARN' ? '⚠' : '✗';
+            console.log(
+                `${tag} [${i + 1}/${list.length}] ${worst.padEnd(5)} ${name}` +
+                    (findings.length
+                        ? ` — ${findings.length} 项 (${[...new Set(findings.map(f => f.kind))].join(',')})`
+                        : '')
+            );
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            const settledMs = Number(/timeout of (\d+)ms exceeded/i.exec(reason)?.[1] ?? 0);
             findings.push({
-                level: STRICT === 'canvas' ? 'WARN' : 'ERROR',
-                kind: l.kind,
-                text: l.text
-            })
-        );
-
-        const worst = findings.some(f => f.level === 'ERROR')
-            ? 'ERROR'
-            : findings.some(f => f.level === 'WARN')
-              ? 'WARN'
-              : 'OK';
-        results.push({
-            index: i + 1,
-            name,
-            worst,
-            params: (await sliderMeta(page, '.param-slider')).length,
-            drawer: drawerInfo,
-            playback,
-            findings
-        });
-        const tag = worst === 'OK' ? '·' : worst === 'WARN' ? '⚠' : '✗';
-        console.log(
-            `${tag} [${i + 1}/${list.length}] ${worst.padEnd(5)} ${name}` +
-                (findings.length
-                    ? ` — ${findings.length} 项 (${[...new Set(findings.map(f => f.kind))].join(',')})`
-                    : '')
-        );
+                level: PERF_TIER === 'nightly' ? 'ERROR' : 'WARN',
+                kind: settledMs ? 'scene-blocked-timeout' : 'scene-blocked',
+                text: reason.split('\n')[0].slice(0, 300)
+            });
+            results.push({
+                index: i + 1,
+                name,
+                worst: 'BLOCKED',
+                params: 0,
+                drawer: { opened: false, skipped: true },
+                playback: { verdict: 'blocked', reason },
+                findings
+            });
+            console.log(`⛔ [${i + 1}/${list.length}] BLOCKED ${name} — ${reason.split('\n')[0].slice(0, 160)}`);
+            // 单个场景卡住不能拖垮整轮: 重建页面后继续跑完剩下的场景
+            try {
+                await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 90000 });
+                await page.waitForSelector('.directory-scene', { timeout: 60000 });
+                await expandDetails(page);
+                reloads++;
+            } catch (reloadError) {
+                console.log(`   (BLOCKED 后重建页面失败: ${reloadError.message} — 继续下一场景)`);
+            }
+            continue;
+        }
     }
 
     current = '';
@@ -1030,6 +1075,9 @@ async function clickScene(page, name) {
 
     const errN = results.filter(r => r.worst === 'ERROR').length;
     const warnN = results.filter(r => r.worst === 'WARN').length;
+    // BLOCKED = 该场景在预算内没能判定完 (点击/交互超时)。必须单列计数, 不得当作 OK。
+    const blockedN = results.filter(r => r.worst === 'BLOCKED').length;
+    const blockedNames = results.filter(r => r.worst === 'BLOCKED').map(r => r.name);
     // OCR 面板判定 (#75): 结构性失败/段内 console 错误恒为 ERROR; STRICT=canvas 时降级 WARN
     const ocrErrN = STRICT === 'canvas' ? 0 : ocrFindings.filter(f => f.level === 'ERROR').length;
     const ocrWarnN = ocrFindings.filter(f => f.level === 'WARN').length;
@@ -1046,17 +1094,21 @@ async function clickScene(page, name) {
     }
     console.log(
         `\n=== 汇总 === ${results.length} 场景: ERROR ${errN + perfErrN + ocrErrN} / WARN ${warnN + perfWarnN + ocrWarnN} / OK ${
-            results.length - errN - warnN
-        }` +
+            results.length - errN - warnN - blockedN
+        } / BLOCKED ${blockedN}` +
             (perf
                 ? ` | 性能(${perf.tier}): 堆增量 ${perf.heap.deltaMB} MB, 耗时超限 ${perf.switchTime.breached.length}`
                 : '')
     );
+    if (blockedN > 0) {
+        console.log(`BLOCKED 场景 (${blockedN}): ${blockedNames.join(' / ')}`);
+    }
     // #89: 抽屉覆盖与交互后一致性汇总
-    const playbackCounts = { pass: 0, skip: 0, fail: 0 };
+    const playbackCounts = { pass: 0, skip: 0, fail: 0, blocked: 0 };
     for (const result of results) if (result.playback) playbackCounts[result.playback.verdict]++;
     console.log(
-        `播放覆盖: 实测通过 ${playbackCounts.pass} / 不适用 ${playbackCounts.skip} / 失败 ${playbackCounts.fail}`
+        `播放覆盖: 实测通过 ${playbackCounts.pass} / 不适用 ${playbackCounts.skip} / 失败 ${playbackCounts.fail}` +
+            ` / 阻断 ${playbackCounts.blocked}`
     );
     const drawerOpened = results.filter(r => r.drawer && r.drawer.opened).length;
     const drawerSticky = results.filter(r => r.findings.some(f => f.kind === 'drawer-errorboundary')).length;
@@ -1087,5 +1139,9 @@ async function clickScene(page, name) {
     );
     console.log(`报告: ${OUT}`);
     await browser.close();
-    process.exit(errN + perfErrN + ocrErrN + stageContextFindings.length > 0 || unexpectedNavigation ? 1 : 0);
+    // BLOCKED 场景在 nightly 档按失败计 (覆盖不完整就是门禁不完整); pr 档按 WARN 上报仍不拦截
+    const blockedFailure = blockedN > 0 && PERF_TIER === 'nightly' ? blockedN : 0;
+    process.exit(
+        errN + perfErrN + ocrErrN + stageContextFindings.length + blockedFailure > 0 || unexpectedNavigation ? 1 : 0
+    );
 })();

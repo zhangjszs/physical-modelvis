@@ -24,6 +24,7 @@
 import { Fragment, createElement, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { currentRenderPerfTier, describeWebGLSupport, pixelRatioCap, probeWebGLSupport } from './webglCapability';
+import { useSimulationStore } from '../../store/simulationStore';
 
 /** 丢失后等待浏览器自动恢复的宽限时间；超时即认为不可救，回退 2D */
 const CONTEXT_RESTORE_TIMEOUT_MS = 6000;
@@ -45,6 +46,7 @@ export function StageRenderer({ children, onUnavailable, onGeneration }: StageRe
     const [status, setStatus] = useState<StageStatus>('pending');
     const [generation, setGeneration] = useState(0);
     const [failureReason, setFailureReason] = useState<string | null>(null);
+    const playing = useSimulationStore(state => state.isPlaying);
     const restoreTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const unavailableRef = useRef(onUnavailable);
     const generationRef = useRef(onGeneration);
@@ -151,6 +153,24 @@ export function StageRenderer({ children, onUnavailable, onGeneration }: StageRe
             instance.domElement.remove();
         };
     }, [reportUnavailable]);
+
+    /**
+     * 播放期把像素比压到 1（WP08 R2）。
+     *
+     * 高 DPI 屏上 2x 像素比意味着 4 倍片元工作量；运动画面优先保帧率，暂停立刻恢复到
+     * 设备像素比（上限仍受 perfTier 约束），静态画质与截图口径完全不变。
+     * DPR=1 的桌面上这是零变化 —— 该项只对高分屏/弱 GPU 组合有效。
+     */
+    useEffect(() => {
+        const stage = stageRef.current;
+        if (!renderer || !stage) return;
+        const cap = pixelRatioCap(currentRenderPerfTier());
+        const ratio = Math.min(window.devicePixelRatio, playing ? Math.min(1, cap) : cap);
+        if (renderer.getPixelRatio() === ratio) return;
+        renderer.setPixelRatio(ratio);
+        const rect = stage.getBoundingClientRect();
+        renderer.setSize(Math.max(1, Math.floor(rect.width)), Math.max(1, Math.floor(rect.height)), false);
+    }, [playing, renderer]);
 
     const overlay =
         status === 'lost' ? (
