@@ -662,14 +662,14 @@ function disposeMaterial(material: THREE.Material): void {
  * 阴影贴图（WP05 实测：20 轮切换后纹理计数从 58 涨到 108，线性增长）。
  */
 function disposeLight(light: THREE.Light): void {
-    const disposable = light as unknown as { dispose?: () => void };
+    const disposable = light as unknown as { dispose?: () => void; shadow?: ShadowLike };
+    // `Light.prototype.dispose()` 是空实现，但 DirectionalLight / SpotLight / PointLight 都覆写了
+    // 它并转到 `this.shadow.dispose()`（内部对 map / mapPass 各调一次 `.dispose()`），所以这里
+    // 依赖虚调用即可，不再自己重复 dispose 一次阴影贴图。
     disposable.dispose?.();
-    // three r187 的 LightShadow.dispose() 只释放 GPU 资源，**不清空** shadow.map 引用。
-    // 卸载后只要还有一帧用旧 scene 渲染（收尾帧 / 迟到的 rAF），三就会把这个「已释放」的
-    // 渲染目标重新上传成新的 GL 纹理 + 帧缓冲，而它已无人负责释放 —— 每切一次 2D↔3D
-    // 就漏一张 1024² 阴影图（WP08 R3 实测：每轮 +1 texture +2 FBO）。这里把引用置空，
-    // 让任何迟到的渲染都走「新建 RT」路径而不是复用已释放对象。
-    const shadow = (light as unknown as { shadow?: ShadowLike }).shadow;
+    // 释放后再置空引用：迟到的 rAF / 收尾帧若还用旧 scene 渲染，会走「新建 RT」而不是复用
+    // 已释放对象（对已释放对象调用 setRenderTarget 会让 three 重新上传一份新的 GL 资源）。
+    const shadow = disposable.shadow;
     if (shadow) {
         shadow.map = null;
         shadow.mapPass = null;
@@ -702,4 +702,59 @@ export function clearGroup(group: THREE.Group): void {
         group.remove(child);
         disposeObject(child);
     });
+}
+
+// ---------------------------------------------------------------------------
+// 舞台池：Scene / Camera 按 renderer 复用
+// ---------------------------------------------------------------------------
+
+/**
+ * three 把「透射渲染目标」（`MeshPhysicalMaterial.transmission > 0` 的玻璃/液体用到的
+ * 全屏 RGBA8 渲染目标）存在 **每个场景的 RenderState** 上，按 `camera.id` 再分一份：
+ *
+ *   `currentRenderState.state.transmissionRenderTarget[camera.id]`
+ *
+ * 而 `WebGLRenderStates` 是以 Scene 为键的 WeakMap —— 每挂载一个场景就新建一个 Scene 与
+ * 一个 Camera，等于每次都给这张「视口大小」的渲染目标新建一份 GPU 纹理 + 帧缓冲；场景卸载时
+ * 没有人对它调用 `.dispose()`（`renderer.dispose()` 也只是把 WeakMap 换新，不删 GL 对象），
+ * 于是每切一次带玻璃/液体的场景就漏 ≈2 MB 显存（WP08 R3 实测：300 次切场 texture +67）。
+ *
+ * 复用同一个 Scene + Camera（几何、材质、灯光仍在卸载时逐个 dispose）就能让 three 复用同一份
+ * RenderState 与同一个 `transmissionRenderTarget`，把这条泄漏从根上去掉，而不是靠阈值兜住。
+ */
+interface StagePoolEntry {
+    scene: THREE.Scene;
+    camera: THREE.PerspectiveCamera;
+}
+
+const stagePool = new WeakMap<THREE.WebGLRenderer, StagePoolEntry>();
+
+/** 取该 renderer 的舞台 Scene / Camera（首次创建，之后复用并复位到已知状态）。 */
+export function acquireStage(renderer: THREE.WebGLRenderer): StagePoolEntry {
+    let entry = stagePool.get(renderer);
+    if (!entry) {
+        entry = { scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(45, 1, 0.1, 150) };
+        stagePool.set(renderer, entry);
+    }
+    const { camera } = entry;
+    // 复位到与新建时一致的初始状态：上个场景可能改过 fov/far/aspect
+    camera.fov = 45;
+    camera.aspect = 1;
+    camera.near = 0.1;
+    camera.far = 150;
+    camera.position.set(0, 0, 0);
+    camera.updateProjectionMatrix();
+    return entry;
+}
+
+/** 卸载一个场景：清空并释放全部子对象与环境引用，但保留 Scene 本体供下次复用。 */
+export function releaseStage(scene: THREE.Scene): void {
+    for (const child of [...scene.children]) {
+        scene.remove(child);
+        disposeObject(child);
+    }
+    scene.background = null;
+    scene.environment = null;
+    scene.fog = null;
+    scene.overrideMaterial = null;
 }

@@ -52,6 +52,7 @@ import { MAX_PLAYBACK_FRAME_STEP_MS } from '../../scientific/playbackTimeline';
 import { getPlaybackPlan } from '../../scientific/playbackPlan';
 import { resolveStage3DBackground } from '../../utils/themeTokens';
 import {
+    acquireStage,
     createEnvironment,
     createStudioEnvironment,
     makeTrajectoryLine,
@@ -59,6 +60,7 @@ import {
     makeShadowPlate,
     makeProjectionLine,
     disposeObject,
+    releaseStage,
     makeSphere
 } from './primitives';
 import { currentRenderPerfTier, type RenderPerfTier } from './webglCapability';
@@ -476,11 +478,12 @@ export function EquipmentStage({
         autoBoundsRef.current = null;
 
         const bgColor = resolveStage3DBackground(theme);
-        const scene = new THREE.Scene();
+        // Scene/Camera 按 renderer 复用（见 primitives.acquireStage）：three 的透射渲染目标
+        // 是按「场景 × 相机」缓存的，每挂载一次新建一对就会漏一张视口大小的 RGBA8 RT。
+        const { scene, camera } = acquireStage(renderer);
         scene.background = new THREE.Color(bgColor);
         scene.fog = new THREE.Fog(bgColor, 24, 72);
 
-        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 150);
         const initialFraming = rig.framing?.(parameters, simulationResult);
         const defaultCamPos = cameraPosition ?? initialFraming?.position ?? [6.5, 4.5, 8.0];
         camera.position.set(...defaultCamPos);
@@ -709,7 +712,7 @@ export function EquipmentStage({
             controls.removeEventListener('change', markDirty);
             if (rig.getOverlayAnchors) window.removeEventListener('scroll', markDirty, true);
             controls.dispose();
-            disposeObject(scene);
+            releaseStage(scene);
             handlesRef.current = null;
         };
     }, []);

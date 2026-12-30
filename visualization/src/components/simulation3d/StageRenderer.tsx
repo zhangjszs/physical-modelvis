@@ -24,6 +24,7 @@
 import { Fragment, createElement, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { currentRenderPerfTier, describeWebGLSupport, pixelRatioCap, probeWebGLSupport } from './webglCapability';
+import { invalidateStudioEnvironment } from './primitives';
 import { useSimulationStore } from '../../store/simulationStore';
 
 /** 丢失后等待浏览器自动恢复的宽限时间；超时即认为不可救，回退 2D */
@@ -144,6 +145,9 @@ export function StageRenderer({ children, onUnavailable, onGeneration }: StageRe
                 delete (window as unknown as Record<string, unknown>)['__physvisRenderer'];
                 delete (window as unknown as Record<string, unknown>)['__physvisWebGL'];
             }
+            // 摄影棚环境贴图（PMREM 生成，按 renderer 缓存在 WeakMap 里）随 renderer 一起作废：
+            // 不显式释放的话，每次「卸载 3D 舞台 → 再进入」都会留下一份 cubeUV 渲染目标。
+            invalidateStudioEnvironment(instance);
             instance.dispose();
             try {
                 instance.forceContextLoss();

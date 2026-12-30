@@ -268,6 +268,58 @@ async function main() {
             `✓ 切场资源回归通过：${SWITCHES} 次（停留 ${DWELL_MS} ms）tex 增长 ${report.growth.textures}，` +
                 `FBO 增长 ${report.growth.framebuffers}，堆增长 ${report.growth.heapMB} MB，contexts=1/lost=0`
         );
+
+        // 长时浸泡（GL_MINUTES>0）：连续切场 N 分钟，整段窗口内资源必须持平（真正的平台期，
+        // 而不是「跑 300 次刚好没超阈值」）。默认关闭，nightly 用 GL_MINUTES=30。
+        const SOAK_MINUTES = Number(process.env.GL_MINUTES || 0);
+        if (SOAK_MINUTES > 0) {
+            const soakStart = await counters(page);
+            const deadline = Date.now() + SOAK_MINUTES * 60000;
+            const curve = [];
+            let n = 0;
+            while (Date.now() < deadline) {
+                n += 1;
+                const result = await switchTo(page, filtered[(SWITCHES + n) % filtered.length]);
+                if (!result.clicked) report.errors.push(`soak#${n} 目录里找不到场景`);
+                await page.waitForTimeout(DWELL_MS);
+                if (n % 25 === 0) {
+                    const counts = await counters(page);
+                    curve.push({
+                        minute: +((Date.now() - (deadline - SOAK_MINUTES * 60000)) / 60000).toFixed(1),
+                        switches: n,
+                        textures: counts.textures,
+                        framebuffers: counts.framebuffers
+                    });
+                    console.log(
+                        `[soak] ${curve.at(-1).minute} min / ${n} 次 tex=${counts.textures} fbo=${counts.framebuffers}`
+                    );
+                }
+            }
+            await collectGarbage();
+            const soakEnd = await counters(page);
+            report.soak = {
+                minutes: SOAK_MINUTES,
+                switches: n,
+                curve,
+                start: { textures: soakStart.textures, framebuffers: soakStart.framebuffers },
+                end: { textures: soakEnd.textures, framebuffers: soakEnd.framebuffers },
+                growth: {
+                    textures: soakEnd.textures - soakStart.textures,
+                    framebuffers: soakEnd.framebuffers - soakStart.framebuffers
+                }
+            };
+            assert.ok(
+                report.soak.growth.textures <= MAX_TEX,
+                `${SOAK_MINUTES} 分钟连续切场（${n} 次）texture 增长 ${report.soak.growth.textures} > ${MAX_TEX}（未进入平台期）`
+            );
+            assert.ok(
+                report.soak.growth.framebuffers <= MAX_FBO,
+                `${SOAK_MINUTES} 分钟连续切场（${n} 次）FBO 增长 ${report.soak.growth.framebuffers} > ${MAX_FBO}（未进入平台期）`
+            );
+            console.log(
+                `✓ 浸泡 ${SOAK_MINUTES} 分钟（${n} 次切场）资源持平：tex ${report.soak.growth.textures}，FBO ${report.soak.growth.framebuffers}`
+            );
+        }
     } catch (error) {
         report.ok = false;
         report.failure = error.message;
