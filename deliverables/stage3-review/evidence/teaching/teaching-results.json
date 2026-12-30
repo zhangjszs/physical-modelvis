@@ -1,0 +1,689 @@
+{
+  "baseUrl": "http://127.0.0.1:3000/",
+  "lessons": [
+    {
+      "name": "抛体运动 (平抛+斜抛)",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 2,
+        "now": 2,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          1,
+          2
+        ],
+        "sliderMax": 3.0212,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 53
+    },
+    {
+      "name": "自由落体",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 3,
+        "now": 3,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          1.5,
+          3
+        ],
+        "sliderMax": 3,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 47
+    },
+    {
+      "name": "竖直运动（自由落体/上抛）",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 2,
+        "now": 2,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          1,
+          2
+        ],
+        "sliderMax": 5,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 71
+    },
+    {
+      "name": "斜面运动",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 3,
+        "now": 3,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          1.5,
+          3
+        ],
+        "sliderMax": 3,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 45
+    },
+    {
+      "name": "碰撞",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 2,
+        "now": 2,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0.8,
+          2
+        ],
+        "sliderMax": 3,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 48
+    },
+    {
+      "name": "弹簧振子",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 2.5,
+        "now": 2.5,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          1.25,
+          2.5
+        ],
+        "sliderMax": 5,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 47
+    },
+    {
+      "name": "匀强电场",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 1.5,
+        "now": 1.5,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0.75,
+          1.5
+        ],
+        "sliderMax": 1.5,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 43
+    },
+    {
+      "name": "匀强磁场",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 0.3,
+        "now": 0.3,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0.15,
+          0.3
+        ],
+        "sliderMax": 0.3,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 45
+    },
+    {
+      "name": "电磁复合场",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 0.1,
+        "now": 0.1,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0.05,
+          0.1
+        ],
+        "sliderMax": 0.1,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 41
+    },
+    {
+      "name": "单摆 (简谐运动)",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 5,
+        "now": 5,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          2.5,
+          5
+        ],
+        "sliderMax": 10,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 52
+    },
+    {
+      "name": "机械波 (横波/纵波/干涉)",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 3,
+        "now": 3,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          1,
+          3
+        ],
+        "sliderMax": 3,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 49
+    },
+    {
+      "name": "LC 电磁振荡",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": null,
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0,
+          0
+        ],
+        "sliderMax": 6,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 50
+    },
+    {
+      "name": "匀速圆周运动 (向心力)",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 3.14,
+        "now": 3.14,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          1.57,
+          3.14
+        ],
+        "sliderMax": 6.2832,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 46
+    },
+    {
+      "name": "万有引力与航天 (卫星轨道)",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 7200,
+        "now": 7200,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          3600,
+          7200
+        ],
+        "sliderMax": 7200,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 49
+    },
+    {
+      "name": "光电效应 (爱因斯坦方程)",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 0,
+        "now": 0,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0,
+          0
+        ],
+        "sliderMax": 6,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 49
+    },
+    {
+      "name": "气垫导轨测速度",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 2,
+        "now": 2,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          1,
+          2
+        ],
+        "sliderMax": 2,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 49
+    },
+    {
+      "name": "胡克定律 F=kx",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 4,
+        "now": 4,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          2,
+          4
+        ],
+        "sliderMax": 4,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 49
+    },
+    {
+      "name": "牛顿第二定律 F=ma",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 5,
+        "now": 5,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          2.5,
+          5
+        ],
+        "sliderMax": 5,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 50
+    },
+    {
+      "name": "力的合成 (平行四边形定则)",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 0,
+        "now": 0,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0,
+          0
+        ],
+        "sliderMax": 1,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 39
+    },
+    {
+      "name": "机械能守恒定律 (动能↔势能)",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 2,
+        "now": 1.4285714285714286,
+        "ok": false
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          1,
+          2
+        ],
+        "sliderMax": 1.4286,
+        "outOfRange": [
+          2
+        ]
+      },
+      "tooLong": [],
+      "maxChars": 41
+    },
+    {
+      "name": "伽利略斜面理想实验",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": {
+        "t": 1.9,
+        "now": 1.9,
+        "ok": true
+      },
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0.9,
+          1.9
+        ],
+        "sliderMax": 1.9035,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 52
+    },
+    {
+      "name": "电阻定律 (R=ρ·L/S)",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": null,
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0,
+          0
+        ],
+        "sliderMax": 6,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 47
+    },
+    {
+      "name": "光的折射定律 (Snell)",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": null,
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0,
+          0
+        ],
+        "sliderMax": 6,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 49
+    },
+    {
+      "name": "理想气体状态方程",
+      "optionCount": 12,
+      "observeFrames": 3,
+      "keyframeJump": null,
+      "observeInfo": {
+        "frameTs": [
+          0,
+          0,
+          0
+        ],
+        "sliderMax": 6,
+        "outOfRange": []
+      },
+      "tooLong": [],
+      "maxChars": 48
+    }
+  ],
+  "results": [
+    {
+      "id": "T0",
+      "name": "精讲目录 24 节",
+      "ok": true,
+      "detail": "24 节"
+    },
+    {
+      "id": "T1",
+      "name": "抛体运动 (平抛+斜抛) · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 53 字/最长条目 43 字 · 定位 2s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "自由落体 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 47 字/最长条目 31 字 · 定位 3s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "竖直运动（自由落体/上抛） · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 71 字/最长条目 88 字 · 定位 2s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "斜面运动 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 45 字/最长条目 46 字 · 定位 3s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "碰撞 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 48 字/最长条目 75 字 · 定位 2s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "弹簧振子 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 47 字/最长条目 68 字 · 定位 2.5s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "匀强电场 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 43 字/最长条目 64 字 · 定位 1.5s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "匀强磁场 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 45 字/最长条目 40 字 · 定位 0.3s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "电磁复合场 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 41 字/最长条目 55 字 · 定位 0.1s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "单摆 (简谐运动) · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 52 字/最长条目 61 字 · 定位 5s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "机械波 (横波/纵波/干涉) · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 49 字/最长条目 76 字 · 定位 3s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "LC 电磁振荡 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 50 字/最长条目 60 字 · 定位 无时间轴"
+    },
+    {
+      "id": "T1",
+      "name": "匀速圆周运动 (向心力) · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 46 字/最长条目 73 字 · 定位 3.14s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "万有引力与航天 (卫星轨道) · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 49 字/最长条目 59 字 · 定位 7200s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "光电效应 (爱因斯坦方程) · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 49 字/最长条目 35 字 · 定位 0s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "气垫导轨测速度 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 49 字/最长条目 79 字 · 定位 2s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "胡克定律 F=kx · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 49 字/最长条目 38 字 · 定位 4s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "牛顿第二定律 F=ma · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 50 字/最长条目 42 字 · 定位 5s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "力的合成 (平行四边形定则) · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 39 字/最长条目 55 字 · 定位 0s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "机械能守恒定律 (动能↔势能) · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 否:2>1.4286s) · 最长要点 41 字/最长条目 70 字 · 定位 2s→未命中(1.4285714285714286)"
+    },
+    {
+      "id": "T1",
+      "name": "伽利略斜面理想实验 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 52 字/最长条目 57 字 · 定位 1.9s→命中"
+    },
+    {
+      "id": "T1",
+      "name": "电阻定律 (R=ρ·L/S) · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 47 字/最长条目 52 字 · 定位 无时间轴"
+    },
+    {
+      "id": "T1",
+      "name": "光的折射定律 (Snell) · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 49 字/最长条目 57 字 · 定位 无时间轴"
+    },
+    {
+      "id": "T1",
+      "name": "理想气体状态方程 · 12 段完整性/关键帧/文字量",
+      "ok": true,
+      "detail": "段 12 · 关键帧 3(t≤时长 是) · 最长要点 48 字/最长条目 42 字 · 定位 无时间轴"
+    },
+    {
+      "id": "T2",
+      "name": "关键帧连播（课堂演示模式按 2.2s/帧推进）",
+      "ok": true,
+      "detail": "关键帧 t=[0,1,2] · 采样 [1,1,1,1,1,1,1,2,2,2,2,2] · 命中 2 帧"
+    },
+    {
+      "id": "T3",
+      "name": "课堂演示：黄金参数载入并播放",
+      "ok": true,
+      "detail": "参数变化 true · 播放中 true · {\"v0\":20,\"angle\":0,\"h0\":20,\"g\":9.8}"
+    },
+    {
+      "id": "T4",
+      "name": "学生探究：答对才解锁下一段",
+      "ok": true,
+      "detail": "预测段 index=4 未答题时点击下一段 → 停在 4（提示「请先答对上一段的判定问题」）· 答对 2 题后 → 5"
+    },
+    {
+      "id": "T5",
+      "name": "实验记录：表头带单位 + localStorage 持久化（刷新后仍在）",
+      "ok": true,
+      "detail": "记录行 0→1 · 刷新后 1 · 表头「抛出高度（m） 初速度（m/s） 记录时刻（s） 水平射程（m） 操作 」 · localStorage [[\"physvis:teach-records:inclined-plane\",2],[\"physvis:teach-records:electric-field\",2],[\"physvis:teach-records:refraction\",2],[\"physvis:teach-records:air-track\",2],[\"physvis:teach-records:magnetic-field\",2],[\"physvis:teach-records:simple-pendulum\",2],[\"physvis:teach-records:spring\",2],[\"physvis:teach-records:collision\",2],[\"physvis:teach-records:em-combined\",2],[\"physvis:teach-records:gas-law\",2],[\"physvis:teach-records:force-composition\",2],[\"physvis:teach-records:orbital\",2],[\"physvis:teach-records:galileo-incline\",2],[\"physvis:teach-records:projectile\",52],[\"physvis:teach-records:energy-conservation\",2],[\"physvis:teach-records:photoelectric\",2],[\"physvis:teach-records:mechanical-wave\",2],[\"physvis:teach-records:free-fall\",2],[\"physvis:teach-records:newton-second-law\",2],[\"physvis:teach-records:hooke-law\",2],[\"physvis:teach-records:uniform-accelerated\",2],[\"physvis:teach-records:lc-oscillator\",2],[\"physvis:teach-records:resistance-law\",2],[\"physvis:teach-records:circular-motion\",2]]"
+    },
+    {
+      "id": "T6",
+      "name": "实验记录导出 CSV（表头带单位 + 数据行，落盘可打开）",
+      "ok": true,
+      "detail": "projectile_records.csv · 85B · 首行「﻿抛出高度 (m),初速度 (m/s),记录时刻 (s),水平射程 (m)」"
+    },
+    {
+      "id": "T7",
+      "name": "静态场景（电阻定律）关键帧不假装可定位（演示轴≠物理时间）",
+      "ok": true,
+      "detail": "关键帧 3 · 定位按钮 disabled=true · 物理时长 0s · 演示时间轴 6s"
+    },
+    {
+      "id": "控制台",
+      "name": "教学侧全程无 console error",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

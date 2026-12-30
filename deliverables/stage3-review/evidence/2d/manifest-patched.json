@@ -1,0 +1,1808 @@
+{
+  "tag": "patched",
+  "baseUrl": "http://127.0.0.1:3000/",
+  "timeFraction": 0.4,
+  "rows": [
+    {
+      "tag": "projectile_320x640_dark",
+      "id": "projectile",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x358",
+      "bytes": 38165,
+      "sha256": "3dc6a1703e546dd6893757a445f4404ec69732e6c236c951f49f0a04128939fb",
+      "ms": 6679
+    },
+    {
+      "tag": "free-fall_320x640_dark",
+      "id": "free-fall",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 34678,
+      "sha256": "9798d60385760ff061197a8efd949e590d1ec35a602ffa02af4052e850c3c799",
+      "ms": 2192
+    },
+    {
+      "tag": "simple-pendulum_320x640_dark",
+      "id": "simple-pendulum",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x358",
+      "bytes": 30864,
+      "sha256": "8b4be579a1cef7291710a071b93749d57774d161539b067ad875e543c8aaa555",
+      "ms": 2154
+    },
+    {
+      "tag": "spring_320x640_dark",
+      "id": "spring",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 28383,
+      "sha256": "5e717289eb7ad573266ecdcef742ea5b12456c479d1b6ec11706fd49f2515a52",
+      "ms": 3127
+    },
+    {
+      "tag": "collision_320x640_dark",
+      "id": "collision",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 30693,
+      "sha256": "69045ff551ef38101b2a093dc734c292ed99451e302487ef2cc0af83459d520d",
+      "ms": 2318
+    },
+    {
+      "tag": "circular-motion_320x640_dark",
+      "id": "circular-motion",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 28577,
+      "sha256": "c443b668639db9f40cb85b9b3f4c5b7416b183084a93520cd2f0b1c11bb02490",
+      "ms": 2502
+    },
+    {
+      "tag": "magnetic-field_320x640_dark",
+      "id": "magnetic-field",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 39921,
+      "sha256": "6b51c0a8f0b449ab9b74476d453c5de5ce7752a911198591bbdf85ec367badfd",
+      "ms": 2865
+    },
+    {
+      "tag": "interference_320x640_dark",
+      "id": "interference",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 27062,
+      "sha256": "a936644f95fd9c587d9e3fbe610b8068a366d0bdb39a9bbd573187ea286e822a",
+      "ms": 2015
+    },
+    {
+      "tag": "single-slit_320x640_dark",
+      "id": "single-slit",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 28728,
+      "sha256": "9ff8a50038e9474b173287cb1489db8983722b3c23547677a97f8a2df8bba7f5",
+      "ms": 1983
+    },
+    {
+      "tag": "water-diffraction_320x640_dark",
+      "id": "water-diffraction",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 33323,
+      "sha256": "2cf34b2ee5d458116937e3394670550c5372e5dc568167b9fb4ad52f5e4f7988",
+      "ms": 2018
+    },
+    {
+      "tag": "hologram_320x640_dark",
+      "id": "hologram",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 32797,
+      "sha256": "7810609a46122fa5b2f4c4cfe6d23d7b5f79bc506776e2ba3766c5014f3c7100",
+      "ms": 1933
+    },
+    {
+      "tag": "em-induction_320x640_dark",
+      "id": "em-induction",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 21969,
+      "sha256": "ae27c921abd35cba65fceb860489092613dfb23df0bb51545f72b0dae8a4f020",
+      "ms": 1914
+    },
+    {
+      "tag": "bohr_320x640_dark",
+      "id": "bohr",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 21830,
+      "sha256": "8fd7972975b88d09f89e46c06fb98d901d63f7a7ba64b621c0dddbb675ece9a2",
+      "ms": 2183
+    },
+    {
+      "tag": "electron-diffraction_320x640_dark",
+      "id": "electron-diffraction",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 32312,
+      "sha256": "50d6eba055016bfbb413e5985417355d13e2f98a29b175d86a3a8484a3118a4b",
+      "ms": 2203
+    },
+    {
+      "tag": "alpha-scattering_320x640_dark",
+      "id": "alpha-scattering",
+      "viewport": "320x640",
+      "theme": "dark",
+      "box": "298x338",
+      "bytes": 31097,
+      "sha256": "6cf509c553916c73b946edded01f8280fe7bf51ebcb341246eb92ebb954f8380",
+      "ms": 2666
+    },
+    {
+      "tag": "projectile_320x640_light",
+      "id": "projectile",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x358",
+      "bytes": 34488,
+      "sha256": "a8b8094f4d7133822cb82c232d03a64a003ae4a0ad25d8cb0a48ad26fc14925c",
+      "ms": 1953
+    },
+    {
+      "tag": "free-fall_320x640_light",
+      "id": "free-fall",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 32053,
+      "sha256": "88cf3e1ddffb6997ef2f523747d7ea3b1e99657869af6e0b87edff1b5310af7d",
+      "ms": 2768
+    },
+    {
+      "tag": "simple-pendulum_320x640_light",
+      "id": "simple-pendulum",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x358",
+      "bytes": 29331,
+      "sha256": "f85ad3cfe110285ed16448a5fda963b8d691e281af8f649996ab386ffbfab664",
+      "ms": 2063
+    },
+    {
+      "tag": "spring_320x640_light",
+      "id": "spring",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 26748,
+      "sha256": "1fcb0a48d8457217d28539dd968f688d6e00cdc2e796c45e00f4538d1f18ac51",
+      "ms": 2500
+    },
+    {
+      "tag": "collision_320x640_light",
+      "id": "collision",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 29094,
+      "sha256": "47a9c071a631848c6c5b59b2b9cdbbeb799921c72efd6520fd2e2e4808c456af",
+      "ms": 2168
+    },
+    {
+      "tag": "circular-motion_320x640_light",
+      "id": "circular-motion",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 26992,
+      "sha256": "7c371b43a7b1901e5cc2105c65529b25e44ca638843df851125f4e80397a478b",
+      "ms": 2331
+    },
+    {
+      "tag": "magnetic-field_320x640_light",
+      "id": "magnetic-field",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 37768,
+      "sha256": "77e05fd8f1b21674c61b04cd292ec185290f4dca9e67f5c674c43cf4ce993bc3",
+      "ms": 3220
+    },
+    {
+      "tag": "interference_320x640_light",
+      "id": "interference",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 25459,
+      "sha256": "98fcd6424f78ea2884289be2ad1f0c4155d5977933c1a1a827ff2b04cceb4eae",
+      "ms": 1953
+    },
+    {
+      "tag": "single-slit_320x640_light",
+      "id": "single-slit",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 27166,
+      "sha256": "88a365f941a93624740b8a66d6e2435874df6cea357131b8b20c9382c37eaa39",
+      "ms": 1932
+    },
+    {
+      "tag": "water-diffraction_320x640_light",
+      "id": "water-diffraction",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 31734,
+      "sha256": "b708a5143ee597f4b9f6abee7c43fc90ce7acdde7459c7334abc06e9a7227fc5",
+      "ms": 1929
+    },
+    {
+      "tag": "hologram_320x640_light",
+      "id": "hologram",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 30669,
+      "sha256": "8ce3dacf753ea844391683555cb0de00bbb6dec293cd6b1ba7d14bcc8004cf58",
+      "ms": 1967
+    },
+    {
+      "tag": "em-induction_320x640_light",
+      "id": "em-induction",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 20572,
+      "sha256": "7b2616f96e586c7c95173886d095d76e3ba1765688e517e14cee36ed71d32122",
+      "ms": 1915
+    },
+    {
+      "tag": "bohr_320x640_light",
+      "id": "bohr",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 20355,
+      "sha256": "e51714dc980dcabf8b2f1b25f15f7e8592a02952061a20afded1a541592588c3",
+      "ms": 2000
+    },
+    {
+      "tag": "electron-diffraction_320x640_light",
+      "id": "electron-diffraction",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 28598,
+      "sha256": "a403e730be41e49a0c6e625a28775185e2688c4aa5e11b5c49bd449daa7bb2bd",
+      "ms": 2018
+    },
+    {
+      "tag": "alpha-scattering_320x640_light",
+      "id": "alpha-scattering",
+      "viewport": "320x640",
+      "theme": "light",
+      "box": "298x338",
+      "bytes": 29645,
+      "sha256": "65bf69ac9c91b3239668a9373f590b8d6e8aab193ad65ffbb28a22800210d255",
+      "ms": 2316
+    },
+    {
+      "tag": "projectile_390x844_dark",
+      "id": "projectile",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x421",
+      "bytes": 59427,
+      "sha256": "615ee716c0b1c660a909e50c779ca089e43ea0f3e064b74c4613e8f53df35119",
+      "ms": 2858
+    },
+    {
+      "tag": "free-fall_390x844_dark",
+      "id": "free-fall",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x421",
+      "bytes": 39645,
+      "sha256": "e829f332d4c19d7306326e13119dfa41d2e46b0d9ee06a83ca0f3a434c621af5",
+      "ms": 2709
+    },
+    {
+      "tag": "simple-pendulum_390x844_dark",
+      "id": "simple-pendulum",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x421",
+      "bytes": 52409,
+      "sha256": "dba263067ad2ecadd81668ed33c8aba436d6b0f40d413b951551f67c3bfe9b43",
+      "ms": 1984
+    },
+    {
+      "tag": "spring_390x844_dark",
+      "id": "spring",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x421",
+      "bytes": 31467,
+      "sha256": "93b463438018bd1ef106a07c27dba66ff0cea76f815b37ec44b055b035fe736b",
+      "ms": 2081
+    },
+    {
+      "tag": "collision_390x844_dark",
+      "id": "collision",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x421",
+      "bytes": 33710,
+      "sha256": "2b1513ab73e4398859c5962071ba81f5d0759ff5d6956233d7dfacf2c4a74178",
+      "ms": 2635
+    },
+    {
+      "tag": "circular-motion_390x844_dark",
+      "id": "circular-motion",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x421",
+      "bytes": 32258,
+      "sha256": "fdf720b2106c69a216c28f3f4fdd02ef974514ac1ad3ba5dafe200972f54464d",
+      "ms": 2797
+    },
+    {
+      "tag": "magnetic-field_390x844_dark",
+      "id": "magnetic-field",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x421",
+      "bytes": 44684,
+      "sha256": "326b4d943e9dd248f3ba3080900977cde2e4200c06100f663b4df45988d3398f",
+      "ms": 3921
+    },
+    {
+      "tag": "interference_390x844_dark",
+      "id": "interference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x398",
+      "bytes": 29180,
+      "sha256": "87e3314ec9d172650d6bd43e3d6a4cb92f05d3230b398d3e42bb46a8b04ab820",
+      "ms": 2029
+    },
+    {
+      "tag": "single-slit_390x844_dark",
+      "id": "single-slit",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x398",
+      "bytes": 31578,
+      "sha256": "8028e2aa4d9affc7c34c8d6e730815e61aa9c59dcba8de7f08ced890465a740f",
+      "ms": 2100
+    },
+    {
+      "tag": "water-diffraction_390x844_dark",
+      "id": "water-diffraction",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x336",
+      "bytes": 39093,
+      "sha256": "542fff89fa4149d1178c2f81203f76206d82b9865ce3565ee13816a3048460a4",
+      "ms": 1951
+    },
+    {
+      "tag": "hologram_390x844_dark",
+      "id": "hologram",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x355",
+      "bytes": 35462,
+      "sha256": "23a23bdba1aa883a97293e1f74a976af25c64e8c0b1304bee37978366124d383",
+      "ms": 1982
+    },
+    {
+      "tag": "em-induction_390x844_dark",
+      "id": "em-induction",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x398",
+      "bytes": 23934,
+      "sha256": "a264c50e354e0de32f4b32f7ffe54c2d01a0247c84bd0ddb9207f052e5e2249f",
+      "ms": 1948
+    },
+    {
+      "tag": "bohr_390x844_dark",
+      "id": "bohr",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x442",
+      "bytes": 23084,
+      "sha256": "8d7a77679597b6a2355cbd60312fd2759c09964dcb56a39aeb62ca5d562db6c4",
+      "ms": 2000
+    },
+    {
+      "tag": "electron-diffraction_390x844_dark",
+      "id": "electron-diffraction",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x423",
+      "bytes": 35208,
+      "sha256": "412f264523702784e02ca08e29706dbcea4461908c9f5c171fc1304309505fd4",
+      "ms": 2119
+    },
+    {
+      "tag": "alpha-scattering_390x844_dark",
+      "id": "alpha-scattering",
+      "viewport": "390x844",
+      "theme": "dark",
+      "box": "368x421",
+      "bytes": 34339,
+      "sha256": "d95f7d58413f0b7fa524d748631b802cdb8ed2d222f7f3c42ff2740ae2501ed4",
+      "ms": 2733
+    },
+    {
+      "tag": "projectile_390x844_light",
+      "id": "projectile",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x421",
+      "bytes": 53035,
+      "sha256": "609464eea324ee841bf810c1dc9bf96e5213a0eb64314d22775739d2ff4a54a5",
+      "ms": 2511
+    },
+    {
+      "tag": "free-fall_390x844_light",
+      "id": "free-fall",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x421",
+      "bytes": 38333,
+      "sha256": "e2a6b805ba2e2152221364e7f36e3e2fc8908c65e3caeda186b90f9973b47ac9",
+      "ms": 2561
+    },
+    {
+      "tag": "simple-pendulum_390x844_light",
+      "id": "simple-pendulum",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x421",
+      "bytes": 50212,
+      "sha256": "d493220553613f7174e4e1f70553a867bf88e0f712c6a97f2c2a7357c3c6dc39",
+      "ms": 1952
+    },
+    {
+      "tag": "spring_390x844_light",
+      "id": "spring",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x421",
+      "bytes": 30752,
+      "sha256": "96b9cf3dc8635e9f7725fed60187d6136c24cdb48d4e2192e1dbe958f00511e0",
+      "ms": 2364
+    },
+    {
+      "tag": "collision_390x844_light",
+      "id": "collision",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x421",
+      "bytes": 32983,
+      "sha256": "d51ca63ea2216c6f51e99dbcf995730decff3a8b308018c757873b911ece6148",
+      "ms": 2573
+    },
+    {
+      "tag": "circular-motion_390x844_light",
+      "id": "circular-motion",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x421",
+      "bytes": 31363,
+      "sha256": "c4a8f0beb9f8ff2dfcb354051aafd3d14bc02a56e8c7c140006982b543f55972",
+      "ms": 2459
+    },
+    {
+      "tag": "magnetic-field_390x844_light",
+      "id": "magnetic-field",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x421",
+      "bytes": 43978,
+      "sha256": "d2dadc5ce9eab38ffd7e70905c17ea6e807d06937f264248a23b644206fb02e4",
+      "ms": 3435
+    },
+    {
+      "tag": "interference_390x844_light",
+      "id": "interference",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x398",
+      "bytes": 28352,
+      "sha256": "eedfaa6b05053f0f88ffc1be7b079045d95fb4980aa1404a9f31f51fddb26908",
+      "ms": 1961
+    },
+    {
+      "tag": "single-slit_390x844_light",
+      "id": "single-slit",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x398",
+      "bytes": 30780,
+      "sha256": "85bec55faeab7fe570f95c16fc4db1920778694210ee9ef07557652f5d4d855e",
+      "ms": 1921
+    },
+    {
+      "tag": "water-diffraction_390x844_light",
+      "id": "water-diffraction",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x336",
+      "bytes": 38158,
+      "sha256": "610e3955643b4bf4082c4f1337e4a555231b555365b8e500af4b0affb3edd870",
+      "ms": 1919
+    },
+    {
+      "tag": "hologram_390x844_light",
+      "id": "hologram",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x355",
+      "bytes": 33473,
+      "sha256": "2e3c42e0784fcb0312c9aa7cd607e993c410a203b9bc50f8db5b13ca6ea868fb",
+      "ms": 1948
+    },
+    {
+      "tag": "em-induction_390x844_light",
+      "id": "em-induction",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x398",
+      "bytes": 23307,
+      "sha256": "bd19181a04bedcf563eb74e15b8201b3d4fa1342d9352aaf418e20441aac92ed",
+      "ms": 1915
+    },
+    {
+      "tag": "bohr_390x844_light",
+      "id": "bohr",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x442",
+      "bytes": 22345,
+      "sha256": "567f462412786a7ddabb9507d36d10882c8f036e47337e1ab61a4b63e26f14e9",
+      "ms": 1916
+    },
+    {
+      "tag": "electron-diffraction_390x844_light",
+      "id": "electron-diffraction",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x423",
+      "bytes": 32285,
+      "sha256": "8f4d744994ed1463da2552a87147690acedbaa953d35ed1a532ac45732f9c4b7",
+      "ms": 1901
+    },
+    {
+      "tag": "alpha-scattering_390x844_light",
+      "id": "alpha-scattering",
+      "viewport": "390x844",
+      "theme": "light",
+      "box": "368x421",
+      "bytes": 33541,
+      "sha256": "31956a8a744f0ec13f58b1f12d3d1ab95b2a5fc49fa60f7df8812ba4edf5faa2",
+      "ms": 1915
+    },
+    {
+      "tag": "projectile_768x1024_dark",
+      "id": "projectile",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 90879,
+      "sha256": "abb119a0b58aaf24fff9ded11862ff0db10dccb57ea57117797ab56758a99456",
+      "ms": 2409
+    },
+    {
+      "tag": "free-fall_768x1024_dark",
+      "id": "free-fall",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 64768,
+      "sha256": "11def2b93fe09f3e6d64029a8328a4431a4cde640bad89b22f5977a62493afa9",
+      "ms": 2379
+    },
+    {
+      "tag": "simple-pendulum_768x1024_dark",
+      "id": "simple-pendulum",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 75170,
+      "sha256": "1c59b3ccef23c7d3e9eb1bb1ab8ed4b5805db2c5ba383d53955376e351114a02",
+      "ms": 2149
+    },
+    {
+      "tag": "spring_768x1024_dark",
+      "id": "spring",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 61959,
+      "sha256": "6d4935d175bf209525e5766a41b6cf0f307a8c98b265c7e8303fd0136383e00f",
+      "ms": 2231
+    },
+    {
+      "tag": "collision_768x1024_dark",
+      "id": "collision",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 54650,
+      "sha256": "bc24183c418e6b6ecf449aea6047542e56dd53dc1fba7f9690deff95b1947e83",
+      "ms": 2233
+    },
+    {
+      "tag": "circular-motion_768x1024_dark",
+      "id": "circular-motion",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 59021,
+      "sha256": "2130fb16f8b2bbd61b24072e6e0b85d896cb70d37e8b129030f0a7df0221f72b",
+      "ms": 2299
+    },
+    {
+      "tag": "magnetic-field_768x1024_dark",
+      "id": "magnetic-field",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 78459,
+      "sha256": "2bcfad9d12ec29184a19a290fc14b1248e297fe3c41a52d7f5535b31122dcafc",
+      "ms": 3972
+    },
+    {
+      "tag": "interference_768x1024_dark",
+      "id": "interference",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 49566,
+      "sha256": "318053ba14401d10e4e0dda025e69855b0d8939812bd89229bd91ad679608d6e",
+      "ms": 2144
+    },
+    {
+      "tag": "single-slit_768x1024_dark",
+      "id": "single-slit",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 55054,
+      "sha256": "84949b1bf49e8a42ab66d1ccdb715eaaeba980d1c31c9a41eca9dafd09e1baa5",
+      "ms": 2134
+    },
+    {
+      "tag": "water-diffraction_768x1024_dark",
+      "id": "water-diffraction",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x667",
+      "bytes": 79763,
+      "sha256": "925cc4d2b145d89e85d4b43445dba539e7c263e5f232a733eafcc670c192a982",
+      "ms": 2192
+    },
+    {
+      "tag": "hologram_768x1024_dark",
+      "id": "hologram",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x686",
+      "bytes": 62333,
+      "sha256": "cd078828ae8a75e06b1c15d1ddc93bec9539f54a2184c0f2f4031a75abf057b9",
+      "ms": 2143
+    },
+    {
+      "tag": "em-induction_768x1024_dark",
+      "id": "em-induction",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 36167,
+      "sha256": "ab9b25e488b720bcc6e5645a30f19e5d7e2c35f1a5cdd0647d7ccdb2f6dc3175",
+      "ms": 2064
+    },
+    {
+      "tag": "bohr_768x1024_dark",
+      "id": "bohr",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x775",
+      "bytes": 33923,
+      "sha256": "f2106dc65350cbc6d45aa0f9616efb4ba0c2a88f24d07c4d2ba0f2253d7f039c",
+      "ms": 2157
+    },
+    {
+      "tag": "electron-diffraction_768x1024_dark",
+      "id": "electron-diffraction",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x732",
+      "bytes": 55305,
+      "sha256": "b5a300c28bcedaa08849123035f68a8af555511f579b524a8023d97d880ac4a8",
+      "ms": 2098
+    },
+    {
+      "tag": "alpha-scattering_768x1024_dark",
+      "id": "alpha-scattering",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x752",
+      "bytes": 62062,
+      "sha256": "aa9e5c2a1ecea312c48607035861b9a65971cb42680bac3f4b2d50da43a21ae1",
+      "ms": 2281
+    },
+    {
+      "tag": "projectile_768x1024_light",
+      "id": "projectile",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 83438,
+      "sha256": "0eb799c33e4bf4b3467f814dc71dd0e43edd4fb76d7bc4d7313e7504edb16d83",
+      "ms": 2131
+    },
+    {
+      "tag": "free-fall_768x1024_light",
+      "id": "free-fall",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 63934,
+      "sha256": "19ea5e00f21baa0cc28349ffae569f5bc7b4ffaa83802ec23abfac65dd89018a",
+      "ms": 2364
+    },
+    {
+      "tag": "simple-pendulum_768x1024_light",
+      "id": "simple-pendulum",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 74194,
+      "sha256": "58cdb0d255e3d3ef1c6fc21a5defa4f85a77d56b1184dc04b1c4e12c8a8244be",
+      "ms": 2187
+    },
+    {
+      "tag": "spring_768x1024_light",
+      "id": "spring",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 61098,
+      "sha256": "b9ba8f0d0d47b3746f42303b6698099ed78d00c0329dc8651f7bb195501fd3fa",
+      "ms": 2227
+    },
+    {
+      "tag": "collision_768x1024_light",
+      "id": "collision",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 53715,
+      "sha256": "2adfb71d38d3c61c2ea91828b368d27b31914caba82bdf4fe84fc20abf4cd670",
+      "ms": 2249
+    },
+    {
+      "tag": "circular-motion_768x1024_light",
+      "id": "circular-motion",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 58123,
+      "sha256": "8030042c1f79ea22796f9d7e57e7704650407098b64cd08820eebda1b343d196",
+      "ms": 2336
+    },
+    {
+      "tag": "magnetic-field_768x1024_light",
+      "id": "magnetic-field",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 77599,
+      "sha256": "d5a91dd42278bf54b2f6fbfda9a0e34f00bdbc06f874c6ea21788897141555b1",
+      "ms": 3975
+    },
+    {
+      "tag": "interference_768x1024_light",
+      "id": "interference",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 48789,
+      "sha256": "75b4a9dc25cd8a978f6dbbbaeaad07fb5f21c37f2b9d8be645e263c51ac5d46e",
+      "ms": 2128
+    },
+    {
+      "tag": "single-slit_768x1024_light",
+      "id": "single-slit",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 54192,
+      "sha256": "8b42a26f9fbfa0c7931198e2b3de1a30e088d31a2e9297cd89b6606100fba006",
+      "ms": 2110
+    },
+    {
+      "tag": "water-diffraction_768x1024_light",
+      "id": "water-diffraction",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x667",
+      "bytes": 78736,
+      "sha256": "e545530ea4309e74b6a5d0eb169c9cb8e584ccf0966f632ff8b24717af548b2b",
+      "ms": 2227
+    },
+    {
+      "tag": "hologram_768x1024_light",
+      "id": "hologram",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x686",
+      "bytes": 58445,
+      "sha256": "05aaf2512fb7d2a2a2008e98466c7730faa208db007a04e611150abfc9897bd3",
+      "ms": 2158
+    },
+    {
+      "tag": "em-induction_768x1024_light",
+      "id": "em-induction",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 35311,
+      "sha256": "45c869e71c1eadca158ffa9ae52e55313b51db03e2d5e22b12320a3e2cb2d496",
+      "ms": 2045
+    },
+    {
+      "tag": "bohr_768x1024_light",
+      "id": "bohr",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x775",
+      "bytes": 33091,
+      "sha256": "7b5b4d6c99546d86ef801384ae6fef1d09adbf7737695cea3488227d3bcb8e9c",
+      "ms": 2150
+    },
+    {
+      "tag": "electron-diffraction_768x1024_light",
+      "id": "electron-diffraction",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x732",
+      "bytes": 50852,
+      "sha256": "7c0806415b9cba7fd4e5976e57abb56ee9b68cc5d6004afa431fd1f1718f84c6",
+      "ms": 2089
+    },
+    {
+      "tag": "alpha-scattering_768x1024_light",
+      "id": "alpha-scattering",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x752",
+      "bytes": 61177,
+      "sha256": "18070398fe9f7a7439212317fd57473d2b7deb97417f994da4377e908083be4c",
+      "ms": 2251
+    },
+    {
+      "tag": "projectile_1366x768_dark",
+      "id": "projectile",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x462",
+      "bytes": 78786,
+      "sha256": "1c5ee3cbe4523229a8ba3a25e0dc069e61acfa7e17a9beeaae8481a948f52752",
+      "ms": 1936
+    },
+    {
+      "tag": "free-fall_1366x768_dark",
+      "id": "free-fall",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x512",
+      "bytes": 49349,
+      "sha256": "4956630df796c064bc8a1f03c163104d63659461be8388478d6936e9c85f5a73",
+      "ms": 1781
+    },
+    {
+      "tag": "simple-pendulum_1366x768_dark",
+      "id": "simple-pendulum",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x462",
+      "bytes": 61078,
+      "sha256": "ce53ae24b6277a330f89a3c203629d0374b57e273efd969002092d880a1d71bd",
+      "ms": 1729
+    },
+    {
+      "tag": "spring_1366x768_dark",
+      "id": "spring",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x512",
+      "bytes": 54117,
+      "sha256": "282fc1f9ef3c13d90379c761ec343499635af7c6f49ba227a3264dffe7e88e75",
+      "ms": 1767
+    },
+    {
+      "tag": "collision_1366x768_dark",
+      "id": "collision",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x512",
+      "bytes": 47391,
+      "sha256": "2dfbf4a00595b525d6d42cd3d0b50e1813cb0c6e8ba7c28dff6225abe2304c9b",
+      "ms": 1749
+    },
+    {
+      "tag": "circular-motion_1366x768_dark",
+      "id": "circular-motion",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x512",
+      "bytes": 54541,
+      "sha256": "d685e10efc683babf84a3c3f0a3088a6efd3cdfa9d9751fa3f4db67efb31e25f",
+      "ms": 1766
+    },
+    {
+      "tag": "magnetic-field_1366x768_dark",
+      "id": "magnetic-field",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x512",
+      "bytes": 58883,
+      "sha256": "e3317f38e58e9d6cabcc2ca965fd05e73d25b84e6903a5f7416d4ccf23f60056",
+      "ms": 2868
+    },
+    {
+      "tag": "interference_1366x768_dark",
+      "id": "interference",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x512",
+      "bytes": 38393,
+      "sha256": "22550da2f6d027941aa7dcecb756248533842646ea7506db364359421ed2fc6f",
+      "ms": 1735
+    },
+    {
+      "tag": "single-slit_1366x768_dark",
+      "id": "single-slit",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x512",
+      "bytes": 41983,
+      "sha256": "a44ef09d88209a00dc5f1cc36a011f20bb6540f363cf6b9156426121338e744e",
+      "ms": 1729
+    },
+    {
+      "tag": "water-diffraction_1366x768_dark",
+      "id": "water-diffraction",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x450",
+      "bytes": 59309,
+      "sha256": "1be69492fa5bfb2541ac3461f7bb461e148da5bce13f313fdc58f110d6664633",
+      "ms": 1720
+    },
+    {
+      "tag": "hologram_1366x768_dark",
+      "id": "hologram",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x469",
+      "bytes": 53393,
+      "sha256": "69f02a23b12a227c42b66f3d536fee1c8255c46fc22f590f70d43903bfcbd66b",
+      "ms": 1732
+    },
+    {
+      "tag": "em-induction_1366x768_dark",
+      "id": "em-induction",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x512",
+      "bytes": 29901,
+      "sha256": "164ca245c9c664c4856ac09568c3ce0908fd6e093636ccfb874dd1c1235bb3f1",
+      "ms": 1698
+    },
+    {
+      "tag": "bohr_1366x768_dark",
+      "id": "bohr",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x558",
+      "bytes": 29080,
+      "sha256": "a1d390019be3a7baae9f3d07850236f1a275554088297fa50cf05000b7d7a329",
+      "ms": 1750
+    },
+    {
+      "tag": "electron-diffraction_1366x768_dark",
+      "id": "electron-diffraction",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x515",
+      "bytes": 49881,
+      "sha256": "d1b67818e436b1c4b7eb859e282ee453f5704e2a72b79e0d07710e01a18f9644",
+      "ms": 1705
+    },
+    {
+      "tag": "alpha-scattering_1366x768_dark",
+      "id": "alpha-scattering",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "box": "752x535",
+      "bytes": 44117,
+      "sha256": "ab1e30cf43efc59c21daadd9364a0b5c233efa56c633c1e202bc874b17eb1434",
+      "ms": 1769
+    },
+    {
+      "tag": "projectile_1366x768_light",
+      "id": "projectile",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x462",
+      "bytes": 72166,
+      "sha256": "8c4ca31cbee169774b7a6472543174c6a9c8eca2143614a59f2c4fb1cb010950",
+      "ms": 1735
+    },
+    {
+      "tag": "free-fall_1366x768_light",
+      "id": "free-fall",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x512",
+      "bytes": 48437,
+      "sha256": "30defd90fff03314b20210fd08cd908f906f0f3678e7790867ecb013d3a69f48",
+      "ms": 1785
+    },
+    {
+      "tag": "simple-pendulum_1366x768_light",
+      "id": "simple-pendulum",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x462",
+      "bytes": 59491,
+      "sha256": "52817f53fe81388295594bc0d24a29a1d067685df1ff4b39dcdb4b9ab310bacc",
+      "ms": 1712
+    },
+    {
+      "tag": "spring_1366x768_light",
+      "id": "spring",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x512",
+      "bytes": 53262,
+      "sha256": "cd4afce65dfbe65bfc4f7e86485ddd54aa88b26242a9f6a9dda8b40c9b1f647e",
+      "ms": 1750
+    },
+    {
+      "tag": "collision_1366x768_light",
+      "id": "collision",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x512",
+      "bytes": 46552,
+      "sha256": "50811b88eae8d2304808751574a60660580e62bb9c42fb9913fb58899e20f82c",
+      "ms": 1768
+    },
+    {
+      "tag": "circular-motion_1366x768_light",
+      "id": "circular-motion",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x512",
+      "bytes": 53725,
+      "sha256": "0551af704f2cb1cacf055ba86e7cd848c89ab460e84a9141a21ed6395593487a",
+      "ms": 1789
+    },
+    {
+      "tag": "magnetic-field_1366x768_light",
+      "id": "magnetic-field",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x512",
+      "bytes": 58021,
+      "sha256": "e7299613a8bcff90fbd04cc3160de90af83c7b32a2038c01f5942f19877cc2a5",
+      "ms": 2912
+    },
+    {
+      "tag": "interference_1366x768_light",
+      "id": "interference",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x512",
+      "bytes": 37568,
+      "sha256": "b23c7a6dd2a2057f0285165ed836483534ba37dd31baa13fc5164270a06af5a2",
+      "ms": 1730
+    },
+    {
+      "tag": "single-slit_1366x768_light",
+      "id": "single-slit",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x512",
+      "bytes": 41179,
+      "sha256": "543fd35c69fc749e6db9e7f93af2c2bd6a01add8ee40532547604cb8cf0ea953",
+      "ms": 1716
+    },
+    {
+      "tag": "water-diffraction_1366x768_light",
+      "id": "water-diffraction",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x450",
+      "bytes": 58264,
+      "sha256": "b22cc7eee018e409119611509ccea1b5dbc1f65afe5308a522e6ee01755f2396",
+      "ms": 1737
+    },
+    {
+      "tag": "hologram_1366x768_light",
+      "id": "hologram",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x469",
+      "bytes": 48198,
+      "sha256": "9feb2acd8334038423a3af26aa1a12a1def56c1dd66e4ce6997513c321a786a7",
+      "ms": 1747
+    },
+    {
+      "tag": "em-induction_1366x768_light",
+      "id": "em-induction",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x512",
+      "bytes": 29098,
+      "sha256": "bb03c58d60ce97d04e5c3a26b9d9a9bf3c08c7d698fb96e49506220ade49dd2d",
+      "ms": 1696
+    },
+    {
+      "tag": "bohr_1366x768_light",
+      "id": "bohr",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x558",
+      "bytes": 28255,
+      "sha256": "2aedef892c644bb152cb7349b665b8db2e7d1e7bc0fc05e497a028b232f2f1a7",
+      "ms": 1720
+    },
+    {
+      "tag": "electron-diffraction_1366x768_light",
+      "id": "electron-diffraction",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x515",
+      "bytes": 43093,
+      "sha256": "73f7a99b4ea33807ce472f02fc847d1a34f28fa4d79230bb2ade655abcdecfeb",
+      "ms": 1716
+    },
+    {
+      "tag": "alpha-scattering_1366x768_light",
+      "id": "alpha-scattering",
+      "viewport": "1366x768",
+      "theme": "light",
+      "box": "752x535",
+      "bytes": 43195,
+      "sha256": "90fcf8ccb503e4862c8beeb14de0e1f6a492c197b170d4090b55b45ba0dd315b",
+      "ms": 1767
+    },
+    {
+      "tag": "projectile_1440x900_dark",
+      "id": "projectile",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 94294,
+      "sha256": "09ad40d0d63709bc1cc08b8cd53f6f3221e541ede15605aaa2bf895659fdfec4",
+      "ms": 2159
+    },
+    {
+      "tag": "free-fall_1440x900_dark",
+      "id": "free-fall",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 63149,
+      "sha256": "2b7dc095265d44a692f80a27547627933b77c18032c299c57e79a880f0d38b2d",
+      "ms": 2080
+    },
+    {
+      "tag": "simple-pendulum_1440x900_dark",
+      "id": "simple-pendulum",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 74186,
+      "sha256": "b15e8fdca210b99048da8699ed5723702240e2f0bf0a410d1ad3502c6cc61798",
+      "ms": 1868
+    },
+    {
+      "tag": "spring_1440x900_dark",
+      "id": "spring",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 69503,
+      "sha256": "6f6fd97ff58622ac01ad22aa10425a94f7b10486fc7b5bebb08033b4b4d468a2",
+      "ms": 1997
+    },
+    {
+      "tag": "collision_1440x900_dark",
+      "id": "collision",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 56813,
+      "sha256": "28e2b1d9ab647490a087c7dc109be6583eda1451b5bb1726d40ccce4d97de2da",
+      "ms": 1971
+    },
+    {
+      "tag": "circular-motion_1440x900_dark",
+      "id": "circular-motion",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 64523,
+      "sha256": "8558df54fe68bc2e58da301d904c254d6665c9b05416c1f91d3234d9544f08aa",
+      "ms": 2028
+    },
+    {
+      "tag": "magnetic-field_1440x900_dark",
+      "id": "magnetic-field",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 76336,
+      "sha256": "090969420fe56ecbbe1a4a091caf87fcaee2bddd25bae95c12863c42035ea12d",
+      "ms": 3757
+    },
+    {
+      "tag": "interference_1440x900_dark",
+      "id": "interference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x667",
+      "bytes": 47114,
+      "sha256": "3084aede111d3276fe9f48063856e3df35bed938bb874f4a6c3116dfd0716efd",
+      "ms": 1876
+    },
+    {
+      "tag": "single-slit_1440x900_dark",
+      "id": "single-slit",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x667",
+      "bytes": 51765,
+      "sha256": "d1fab3561e06956d6f83a9cf5200388f24bc1865309a51d49960838b9e26902b",
+      "ms": 1816
+    },
+    {
+      "tag": "water-diffraction_1440x900_dark",
+      "id": "water-diffraction",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x605",
+      "bytes": 80586,
+      "sha256": "3d6e9c13bb4603ca8277df386b9273516d08f4a0dbe6570bbbe92b3271734757",
+      "ms": 1960
+    },
+    {
+      "tag": "hologram_1440x900_dark",
+      "id": "hologram",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x624",
+      "bytes": 64507,
+      "sha256": "9d3ae88b929ae8d1c8d7566ef57a349585842f3d84573c3c737cfb30350eda9e",
+      "ms": 1909
+    },
+    {
+      "tag": "em-induction_1440x900_dark",
+      "id": "em-induction",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x667",
+      "bytes": 34594,
+      "sha256": "002ddd68a19756896cbd49c24db3ea21bb39b83e86164177e568c13171fce0b3",
+      "ms": 1779
+    },
+    {
+      "tag": "bohr_1440x900_dark",
+      "id": "bohr",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 32401,
+      "sha256": "8d395af6204a57e3e1b68c3bb267b2f30144cbe1592fae745f4102580982195b",
+      "ms": 1852
+    },
+    {
+      "tag": "electron-diffraction_1440x900_dark",
+      "id": "electron-diffraction",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x647",
+      "bytes": 55118,
+      "sha256": "82ea49ae8d7a569072f7c9013c410ef7a2c2720777aee0a1c68c5d331cce9dd6",
+      "ms": 1802
+    },
+    {
+      "tag": "alpha-scattering_1440x900_dark",
+      "id": "alpha-scattering",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 51344,
+      "sha256": "5c7e059a4ab1a0dafd06860e980071043b0b7d101332320da1623bb02c856ef3",
+      "ms": 2017
+    },
+    {
+      "tag": "projectile_1440x900_light",
+      "id": "projectile",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 87717,
+      "sha256": "f61ae98882b5050d343f4d6c40525f445c7eb625a8615a8b93775cf628b0802f",
+      "ms": 1865
+    },
+    {
+      "tag": "free-fall_1440x900_light",
+      "id": "free-fall",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 62230,
+      "sha256": "66a466e7c5c98fb3fe6d4b7ee7e1e9d5ec17ab8c355b46a4634b566ed946e121",
+      "ms": 2097
+    },
+    {
+      "tag": "simple-pendulum_1440x900_light",
+      "id": "simple-pendulum",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 73074,
+      "sha256": "192c15f040df46becf89d877dfc9a9f001be8afaa4b5887a7390cb9367b197b3",
+      "ms": 1880
+    },
+    {
+      "tag": "spring_1440x900_light",
+      "id": "spring",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 68702,
+      "sha256": "37d81081ebec4d8129b503963859c2f78891b1882b7ed48af5ee6fc8ca8af8b9",
+      "ms": 1998
+    },
+    {
+      "tag": "collision_1440x900_light",
+      "id": "collision",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 55923,
+      "sha256": "3c36a1b1e60566c1754d39d30fc6f72c1c274116486f4ed50cc1ff1cff6d26df",
+      "ms": 2009
+    },
+    {
+      "tag": "circular-motion_1440x900_light",
+      "id": "circular-motion",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 63719,
+      "sha256": "40df9a57a4ccaad9c9dec18340da35e6fbc50e7ca15aecb86f74a485e8c5a8f2",
+      "ms": 2039
+    },
+    {
+      "tag": "magnetic-field_1440x900_light",
+      "id": "magnetic-field",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 75476,
+      "sha256": "000cc0125d50f89c713a216a897f85f9550c538db418850206c2233c36f9e985",
+      "ms": 3685
+    },
+    {
+      "tag": "interference_1440x900_light",
+      "id": "interference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x667",
+      "bytes": 46321,
+      "sha256": "8470a7e0aa82bf784f7d7001192cbf5efdbe54b705500840519688b2e73dadcc",
+      "ms": 1863
+    },
+    {
+      "tag": "single-slit_1440x900_light",
+      "id": "single-slit",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x667",
+      "bytes": 50903,
+      "sha256": "30d8de85bccde007ca370e580f9bd5417bb8e54e16242a92c6baa4424d4c85c3",
+      "ms": 1850
+    },
+    {
+      "tag": "water-diffraction_1440x900_light",
+      "id": "water-diffraction",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x605",
+      "bytes": 79526,
+      "sha256": "c12417c4036d8779d5003dc61b648c05ea04b11480bbe3af7ace525b250e2748",
+      "ms": 1939
+    },
+    {
+      "tag": "hologram_1440x900_light",
+      "id": "hologram",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x624",
+      "bytes": 59723,
+      "sha256": "92598d7903878d2c422ecd890216eb0c1330c509fbd6e8af2095572ea2063e59",
+      "ms": 1894
+    },
+    {
+      "tag": "em-induction_1440x900_light",
+      "id": "em-induction",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x667",
+      "bytes": 33781,
+      "sha256": "17ccc899ceff7813c233fe107e69bd389ee3add1b8da5bd73ff7125e8ff3ed78",
+      "ms": 1789
+    },
+    {
+      "tag": "bohr_1440x900_light",
+      "id": "bohr",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 31588,
+      "sha256": "c4ca3ee4a38f982d08c45b8ad6399c8ad3a9c0aa62f55c1f92c07ba17ad0fab1",
+      "ms": 1844
+    },
+    {
+      "tag": "electron-diffraction_1440x900_light",
+      "id": "electron-diffraction",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x647",
+      "bytes": 48482,
+      "sha256": "d8822b3fe70ce1c15145071bd408c3a1680f559ac6510eabe29770d2d9e143cc",
+      "ms": 1785
+    },
+    {
+      "tag": "alpha-scattering_1440x900_light",
+      "id": "alpha-scattering",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 50494,
+      "sha256": "9b5faab7f921a16d66c284ddb31ad3bf901d4418976bce99df8b41a3f8e2f76d",
+      "ms": 1981
+    },
+    {
+      "tag": "projectile_1920x1080_dark",
+      "id": "projectile",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 129610,
+      "sha256": "82ed8f302254e3d0b7b6ab9b7f5cf78faf13ba1bcf647390529e5c228eeede73",
+      "ms": 2701
+    },
+    {
+      "tag": "free-fall_1920x1080_dark",
+      "id": "free-fall",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 85230,
+      "sha256": "987f3a53130bfe0c2f366df5410968fd6d80ddd32d35cffe2fe87db64121365b",
+      "ms": 2906
+    },
+    {
+      "tag": "simple-pendulum_1920x1080_dark",
+      "id": "simple-pendulum",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 92377,
+      "sha256": "7d29bb4f4172987b9a80101881cbd2e022b07222b3199c0dbfcb60ba51984337",
+      "ms": 2641
+    },
+    {
+      "tag": "spring_1920x1080_dark",
+      "id": "spring",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 102950,
+      "sha256": "9d80fe727ed845f12e46238bb64a154f6027616d6081af7603ff111461e00bf3",
+      "ms": 2775
+    },
+    {
+      "tag": "collision_1920x1080_dark",
+      "id": "collision",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 85432,
+      "sha256": "bfba69aba24ee2d5b59017954a316f2a87bbb9308fc21192feb687a67095048a",
+      "ms": 2816
+    },
+    {
+      "tag": "circular-motion_1920x1080_dark",
+      "id": "circular-motion",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 94851,
+      "sha256": "cd9ffada45a478408df37b0b196385a69b20354b60dcc98c0acea2893da33f59",
+      "ms": 2814
+    },
+    {
+      "tag": "magnetic-field_1920x1080_dark",
+      "id": "magnetic-field",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 99767,
+      "sha256": "6f76a46668de10115324d5d03ec5f846410a7bd08b63724c7b5e2eb267acd1a7",
+      "ms": 5822
+    },
+    {
+      "tag": "interference_1920x1080_dark",
+      "id": "interference",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 63363,
+      "sha256": "eb7f83588533b270a835aebff94081369dc456727d628fdc0fbf875d548a4afa",
+      "ms": 2631
+    },
+    {
+      "tag": "single-slit_1920x1080_dark",
+      "id": "single-slit",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 71434,
+      "sha256": "b4100e15fd36e2f8881e589d60e36f61227f47a10c22128c7cb4dc7587386f87",
+      "ms": 2597
+    },
+    {
+      "tag": "water-diffraction_1920x1080_dark",
+      "id": "water-diffraction",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x808",
+      "bytes": 115510,
+      "sha256": "3e41a64b13bec555f165756284e65c39a74ec82cb3cd988055c007731ab6b64f",
+      "ms": 2791
+    },
+    {
+      "tag": "hologram_1920x1080_dark",
+      "id": "hologram",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x827",
+      "bytes": 94974,
+      "sha256": "3318f69cd64db4b922f99d4311300a37acb7d23f0cac2ac68d7a574afea99950",
+      "ms": 2798
+    },
+    {
+      "tag": "em-induction_1920x1080_dark",
+      "id": "em-induction",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 44451,
+      "sha256": "4a8bf122a86e45e378df1b520d5eacdd6a905a9e57423f194acd2e3690ff545b",
+      "ms": 2489
+    },
+    {
+      "tag": "bohr_1920x1080_dark",
+      "id": "bohr",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 40691,
+      "sha256": "2b3eb656efdefe1cab4888dd72f34de3fedf76ddc6ee3b8b0668596b027509f4",
+      "ms": 2518
+    },
+    {
+      "tag": "electron-diffraction_1920x1080_dark",
+      "id": "electron-diffraction",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x827",
+      "bytes": 80533,
+      "sha256": "4e8358d7150bd94ccedf10467a13fd6cb59da8e8ed8a24ca50106fa501bb0aca",
+      "ms": 2491
+    },
+    {
+      "tag": "alpha-scattering_1920x1080_dark",
+      "id": "alpha-scattering",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "box": "1306x870",
+      "bytes": 70491,
+      "sha256": "cc54623e5ad488e8a6dbd4fcab54c4c5d641f6a3e954cf26bed6425924ff03a1",
+      "ms": 2710
+    },
+    {
+      "tag": "projectile_1920x1080_light",
+      "id": "projectile",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 121628,
+      "sha256": "67be82d1dd2c28ffd4f60e38148fbce848a88d92ecac5f14132989b91dabef8e",
+      "ms": 2156
+    },
+    {
+      "tag": "free-fall_1920x1080_light",
+      "id": "free-fall",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 84213,
+      "sha256": "96d0f38eabd17749cf1f6107bfce5d54b34cd3d27210c28a06dba73bf3271519",
+      "ms": 2892
+    },
+    {
+      "tag": "simple-pendulum_1920x1080_light",
+      "id": "simple-pendulum",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 91238,
+      "sha256": "1430368ab45d7647ee478e1f6199a97817b476024bc19a005e6891a1fcb5ccf4",
+      "ms": 2603
+    },
+    {
+      "tag": "spring_1920x1080_light",
+      "id": "spring",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 102166,
+      "sha256": "36d5a707744716c993410945806be9a09ebdd721b47f5372a329530ee585f339",
+      "ms": 2812
+    },
+    {
+      "tag": "collision_1920x1080_light",
+      "id": "collision",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 84481,
+      "sha256": "a55095ac133b3442d2e28056c31858aeb9778a2bcd2a706d3f3e853085a7dc29",
+      "ms": 2825
+    },
+    {
+      "tag": "circular-motion_1920x1080_light",
+      "id": "circular-motion",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 94033,
+      "sha256": "8d37da84dc00d34bf21162fe268fe4ae299a8706c41eaa73b25243d82d9c57a6",
+      "ms": 2841
+    },
+    {
+      "tag": "magnetic-field_1920x1080_light",
+      "id": "magnetic-field",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 98767,
+      "sha256": "8b874c52320ed63b47cde888c727a1cbea76bdd86f28f54982fedac1939508b1",
+      "ms": 5804
+    },
+    {
+      "tag": "interference_1920x1080_light",
+      "id": "interference",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 62523,
+      "sha256": "0b093e2691cecb791eb4c712ddf0ba1294a1222896d5838f5d3c12c2d7416904",
+      "ms": 2627
+    },
+    {
+      "tag": "single-slit_1920x1080_light",
+      "id": "single-slit",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 70636,
+      "sha256": "dd85fb7df0a0d4f92a69c5a21708877481e987d591e794cb6f1c1c1b11bb02b0",
+      "ms": 2581
+    },
+    {
+      "tag": "water-diffraction_1920x1080_light",
+      "id": "water-diffraction",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x808",
+      "bytes": 114474,
+      "sha256": "be354d785b09c413cd48f7b732ccf346b24d511c47726e4b68b898d6599320f8",
+      "ms": 2861
+    },
+    {
+      "tag": "hologram_1920x1080_light",
+      "id": "hologram",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x827",
+      "bytes": 85420,
+      "sha256": "cf840ddba02a34f71070cb0c40f5be24569d5213565e137b834cd5afbecb23ea",
+      "ms": 2759
+    },
+    {
+      "tag": "em-induction_1920x1080_light",
+      "id": "em-induction",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 43506,
+      "sha256": "9250aae49efb57f87bc7e1b9f686deea6a8d4bac38a18140497a2e85bf6c8e2f",
+      "ms": 2544
+    },
+    {
+      "tag": "bohr_1920x1080_light",
+      "id": "bohr",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 39560,
+      "sha256": "d7acc2f1c735b4cef63b44b48565dd82351ab4310f33234f920183ca398cf90d",
+      "ms": 2567
+    },
+    {
+      "tag": "electron-diffraction_1920x1080_light",
+      "id": "electron-diffraction",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x827",
+      "bytes": 64718,
+      "sha256": "6f1808b1eae655b722ded02421cbcb1a20fb2e2f09ade0dd8ee344df6722de70",
+      "ms": 2503
+    },
+    {
+      "tag": "alpha-scattering_1920x1080_light",
+      "id": "alpha-scattering",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "box": "1306x870",
+      "bytes": 69388,
+      "sha256": "227068b12936d75b4e52bbdcc63fcb4b8feaf79e9d5123b3b3ce214ad3c42d3a",
+      "ms": 2756
+    }
+  ],
+  "errors": []
+}

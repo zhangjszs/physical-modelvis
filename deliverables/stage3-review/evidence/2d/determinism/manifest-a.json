@@ -1,0 +1,128 @@
+{
+  "tag": "a",
+  "baseUrl": "http://127.0.0.1:3000/",
+  "timeFraction": 0.4,
+  "rows": [
+    {
+      "tag": "projectile_1440x900_dark",
+      "id": "projectile",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 94113,
+      "sha256": "e7c93394590d5ec05aea0ec613dc65157d75f8133a20602db937731648f8782e",
+      "ms": 5425
+    },
+    {
+      "tag": "interference_1440x900_dark",
+      "id": "interference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x667",
+      "bytes": 47114,
+      "sha256": "3084aede111d3276fe9f48063856e3df35bed938bb874f4a6c3116dfd0716efd",
+      "ms": 1937
+    },
+    {
+      "tag": "alpha-scattering_1440x900_dark",
+      "id": "alpha-scattering",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "box": "826x690",
+      "bytes": 51366,
+      "sha256": "abc0f232a3971be2064d7497a41652fd0f77fa7699bf877d6f647561d1b9c953",
+      "ms": 2133
+    },
+    {
+      "tag": "projectile_1440x900_light",
+      "id": "projectile",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 87797,
+      "sha256": "9ad0979e68f090ceff16da34b098234fcd47ab436c744440b224e92080a99b35",
+      "ms": 1849
+    },
+    {
+      "tag": "interference_1440x900_light",
+      "id": "interference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x667",
+      "bytes": 46321,
+      "sha256": "8470a7e0aa82bf784f7d7001192cbf5efdbe54b705500840519688b2e73dadcc",
+      "ms": 1877
+    },
+    {
+      "tag": "alpha-scattering_1440x900_light",
+      "id": "alpha-scattering",
+      "viewport": "1440x900",
+      "theme": "light",
+      "box": "826x690",
+      "bytes": 50464,
+      "sha256": "2a0febf64df0384142b4af044ecbb23a1add9919a008212c9b2e01e8cd581beb",
+      "ms": 2101
+    },
+    {
+      "tag": "projectile_768x1024_dark",
+      "id": "projectile",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 90915,
+      "sha256": "80cebf83e254238d7222c7b9f93cb823af9fa61549e52885ce634287662c68e0",
+      "ms": 2409
+    },
+    {
+      "tag": "interference_768x1024_dark",
+      "id": "interference",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x729",
+      "bytes": 49566,
+      "sha256": "318053ba14401d10e4e0dda025e69855b0d8939812bd89229bd91ad679608d6e",
+      "ms": 2125
+    },
+    {
+      "tag": "alpha-scattering_768x1024_dark",
+      "id": "alpha-scattering",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "box": "746x752",
+      "bytes": 62076,
+      "sha256": "16f1e89137fa1ffbbe05fdf96ec73d0653ed7dff4af3c0f1059751e93b93be70",
+      "ms": 2356
+    },
+    {
+      "tag": "projectile_768x1024_light",
+      "id": "projectile",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 83480,
+      "sha256": "2ffa3f0ce53eecb3d6178858447dafbfbe0855aeb309087dd23e62ea8a164bb2",
+      "ms": 2150
+    },
+    {
+      "tag": "interference_768x1024_light",
+      "id": "interference",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x729",
+      "bytes": 48789,
+      "sha256": "75b4a9dc25cd8a978f6dbbbaeaad07fb5f21c37f2b9d8be645e263c51ac5d46e",
+      "ms": 2157
+    },
+    {
+      "tag": "alpha-scattering_768x1024_light",
+      "id": "alpha-scattering",
+      "viewport": "768x1024",
+      "theme": "light",
+      "box": "746x752",
+      "bytes": 61140,
+      "sha256": "5562cd8a35c0f539244808394b3570d27ac30ddb3f2f14873d6da04d3265dcc9",
+      "ms": 2359
+    }
+  ],
+  "errors": []
+}

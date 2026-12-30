@@ -1,0 +1,23 @@
+{
+  "baseUrl": "http://127.0.0.1:3000/",
+  "results": [
+    {
+      "id": "P2",
+      "name": "α 散射 E5_Z79：引擎 k 与板书公式系数 5 的独立复算一致",
+      "ok": true,
+      "detail": "引擎 maxValues.k=9.1008 fm · 独立复算 2Ze²/(4πε₀·5Eₖ)=9.1008 fm · 参数 {\"alphaEnergy\":5,\"targetZ\":79,\"duration\":5} · 截图 alpha-board_E5_Z79.png"
+    },
+    {
+      "id": "P2",
+      "name": "α 散射 E10_Z13：引擎 k 与板书公式系数 5 的独立复算一致",
+      "ok": true,
+      "detail": "引擎 maxValues.k=0.7487999999999999 fm · 独立复算 2Ze²/(4πε₀·5Eₖ)=0.7487999999999999 fm · 参数 {\"alphaEnergy\":10,\"targetZ\":13,\"duration\":5} · 截图 alpha-board_E10_Z13.png"
+    },
+    {
+      "id": "P2b",
+      "name": "页面 DOM 未暴露板书公式（由画布绘制，源码+单测覆盖）",
+      "ok": true,
+      "detail": "DOM 含公式文本=false"
+    }
+  ]
+}

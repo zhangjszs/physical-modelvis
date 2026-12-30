@@ -1,0 +1,6 @@
+projectile_1440x900_dark.png {"ratio":0.045,"maxDelta":50,"w":826,"h":690}
+alpha-scattering_1440x900_dark.png {"ratio":0.08,"maxDelta":53,"w":826,"h":690}
+interference_1440x900_dark.png {"ratio":0,"maxDelta":0,"w":826,"h":667}
+projectile_1440x900_light.png {"ratio":0.044,"maxDelta":54,"w":826,"h":690}
+alpha-scattering_768x1024_dark.png {"ratio":0.002,"maxDelta":1,"w":746,"h":752}
+interference_768x1024_dark.png {"ratio":0,"maxDelta":0,"w":746,"h":729}
