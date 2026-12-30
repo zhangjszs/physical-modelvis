@@ -1,0 +1,31 @@
+== eslint / prettier 对证据脚本 ==
+eslint_exit=0
+Checking formatting...
+All matched files use Prettier code style!
+prettier_exit=0
+
+== ignore 配置（无 scripts 豁免）==
+physim/dist/
+physim/node_modules/
+node_modules/
+*.md
+export default tseslint.config(
+    {
+        ignores: [
+            'node_modules/**',
+            '**/node_modules/**',
+            '**/dist/**',
+            '**/coverage/**',
+            '.scratch/**',
+            '**/*.config.*'
+        ]
+
+== 脚本仍在且变短（129→140 行，重构为 describeStrictOutcome）==
+139 scripts/wp07-inc2-fix-evidence.mjs
+
+== fix1→fix2 全树差异（应仅 3 个文件）==
+Files docs/wp07/WP07-INCREMENT2-REPORT.md and /tmp/fix4/docs/wp07/WP07-INCREMENT2-REPORT.md differ
+Only in /tmp/fix4/.husky: _
+Files physics-core/tests/accuracy/free-lab-solver-compare.test.ts and /tmp/fix4/physics-core/tests/accuracy/free-lab-solver-compare.test.ts differ
+Files scripts/wp07-inc2-fix-evidence.mjs and /tmp/fix4/scripts/wp07-inc2-fix-evidence.mjs differ
+Only in /tmp/fix4/visualization: tsconfig.tsbuildinfo

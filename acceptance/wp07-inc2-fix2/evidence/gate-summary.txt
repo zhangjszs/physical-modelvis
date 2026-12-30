@@ -1,0 +1,26 @@
+== 我自跑 precheck（干净 fa8d487 + fix2 补丁）==
+2:> physical_modelvis@1.0.0 precheck
+6:> physical_modelvis@1.0.0 build:core
+14:> physical_modelvis@1.0.0 typecheck
+18:> physical_modelvis@1.0.0 lint
+51:✖ 19 problems (0 errors, 19 warnings)
+54:> physical_modelvis@1.0.0 format:check
+58:All matched files use Prettier code style!
+60:> physical_modelvis@1.0.0 check:docs
+65:> physical_modelvis@1.0.0 sweep:test
+70:> physical_modelvis@1.0.0 test
+223: Test Files  142 passed (142)
+224:      Tests  1411 passed (1411)
+1076: Test Files  144 passed (144)
+1077:      Tests  2591 passed (2591)
+1087:> physical_modelvis@1.0.0 test:bridge
+1131:> physical_modelvis@1.0.0 count:check
+1138:✅ 文档测试数与实跑一致 (13 个数字, 3 处标记)
+1140:> physical_modelvis@1.0.0 build:viz
+1223:> physical_modelvis@1.0.0 check:bundle
+1292:> physical_modelvis@1.0.0 check:publish
+1295:=== physics-core 发布 dry-run 门禁 (#107) ===
+1301:✅ 发布 dry-run 检查通过（未发布、未触网、未使用 token）
+1303:> physical_modelvis@1.0.0 selfcheck
+1321:✅ 全部物理自检通过 — 教科书场景真实还原
+1322:PRECHECK_EXIT=0

@@ -1,0 +1,12 @@
+== 自由实验台 4 文件 55 例 ==
+ ✓ tests/accuracy/free-lab-analytic.test.ts (9 tests) 75ms
+ ✓ tests/unit/experiment-contract.test.ts (29 tests) 170ms
+ ✓ tests/accuracy/free-lab-solver-compare.test.ts (11 tests) 263ms
+ ✓ tests/unit/free-lab-boundaries.test.ts (6 tests) 67ms
+ Test Files  4 passed (4)
+      Tests  55 passed (55)
+
+== golden 9 例 ==
+ ✓ tests/accuracy/solver-golden-parity.test.ts (9 tests) 943ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
