@@ -40,29 +40,29 @@
 | 测试 | [`free-lab-analytic.test.ts`](../../physics-core/tests/accuracy/free-lab-analytic.test.ts)（9）、[`free-lab-solver-compare.test.ts`](../../physics-core/tests/accuracy/free-lab-solver-compare.test.ts)（11）、[`experiment-contract.test.ts`](../../physics-core/tests/unit/experiment-contract.test.ts)（29）、[`free-lab-boundaries.test.ts`](../../physics-core/tests/unit/free-lab-boundaries.test.ts)（6） | 55 例 |
 | 证据生成器 | [`scripts/wp07-free-lab-evidence.mjs`](../../scripts/wp07-free-lab-evidence.mjs) | 产出 `free-lab-convergence.{json,md}` 与 `free-lab-boundaries.{json,md}` |
 
-### 2.1 交付物范围：156 个文件里哪些是本次新写的
+### 2.1 交付物范围：158 个文件里哪些是本次新写的
 
-`wp07-inc2-cumulative.patch` 相对 `fa8d487` 共 **156** 个文件（+27 983 / −2 209）。这个数字**不等于**增量 2 的工作量，必须先拆开：
+`wp07-inc2-cumulative.patch` 相对 `fa8d487` 共 **158** 个文件（+28 797 / −2 194）。这个数字**不等于**增量 2 的工作量，必须先拆开：
 
 | 来源 | 文件数 | 说明 |
 | --- | --- | --- |
 | 前序 `merged-cumulative.patch`（WP02–WP06 与 P2） | 108 | 含 4 个 **WP02 修复** 的模型数值文件 |
 | 增量 1 新增（不在前序补丁内） | 19 | 能力表、路由、积分器、golden 判据等 |
 | **已验收前序小计** | **127** | 即 `fa8d487..f96db72`（增量 1 已验收树）的全部改动 |
-| 增量 2 新增文件 | 29 | 契约、自由实验台、测试、文档、证据生成器 |
+| 增量 2 新增文件 | 31 | 契约、自由实验台、测试、文档、证据生成器 |
 | 增量 2 修改的已验收文件 | 4 | `README.md`、`docs/plan.md`（测试计数标记）、`physics-core/src/index.ts`、`physics-core/src/errors/index.ts` |
-| **增量 2 小计** | **33** | `f96db72..cd941ee` |
-| **合计** | **156** | 127 + 29 |
+| **增量 2 小计** | **35** | `f96db72..HEAD` |
+| **合计** | **158** | 127 + 31 |
 
 那 4 个模型数值文件是 `circuit.ts`、`force-composition.ts`、`photoresistor.ts`、`sound-waveform.ts`，全部落在**已验收的 WP02 修复**里：在前序 `merged-cumulative.patch` 中逐个可查（`grep -c 'src/models/circuit.ts' …` 非零），且**都不在**增量 2 的改动清单内。
 
 **用差异证明"增量 2 自身没碰模型与场景"**（命令可直接复跑）：
 
 ```bash
-git diff --name-only f96db72 cd941ee -- . ':(exclude)wp07-deliverables*' | wc -l                 # 33
-git diff --name-only f96db72 cd941ee -- physics-core/src/models | wc -l                          # 0
-git diff --name-only f96db72 cd941ee -- visualization/src/scenes | wc -l                         # 0
-git diff --name-only f96db72 cd941ee -- physics-core/src/physics | wc -l                         # 0
+git diff --name-only f96db72 HEAD -- . ':(exclude)wp07-deliverables*' | wc -l                 # 35
+git diff --name-only f96db72 HEAD -- physics-core/src/models | wc -l                          # 0
+git diff --name-only f96db72 HEAD -- visualization/src/scenes | wc -l                         # 0
+git diff --name-only f96db72 HEAD -- physics-core/src/physics | wc -l                         # 0
 ```
 
 也就是说：**123 个实验、113 个场景模型（引擎注册 114）、能力表 114 条、`SimulationResult` 契约，在增量 2 里一行都没动**；补丁里出现的模型文件全部属于已验收的前序阶段。
@@ -332,7 +332,7 @@ npm run precheck
 | D1 | 报告称"RK4 与 Euler 逐位相同" | 改为实测口径：从索引 2 起不同、最大 1 ulp、误差到 12 位小数一致；契约文档补"事件主导 ⇒ 一阶退化"；测试断言阶数 1.000±0.01 且逐点差 ≤2 ulp | `free-lab-solver-compare.test.ts`（+2 例）、`core-tests.log` |
 | D2 | 缺可证伪的渲染边界 | 新增 3 例：三算法同构图元、图元取自传入帧、**不读 `meta.solver`**（访问即失败金丝雀）；变异实验记录"只接受 analytical 时 3 例转红" | `free-lab-boundaries.test.ts`、`render-boundary-mutation.log` |
 | D4 | 未知字段策略未定义 | 默认**严格拒绝**并一次列出全部路径；显式 `ignore` 时返回被丢弃路径 + 告警；指纹表述改为"已建模字段的变更检测，不是签名、不能防篡改" | `config.ts`、契约文档 §2.5、契约测试（+2 例） |
-| D5 | 交付物范围未说明 | 新增 §2.1：156 = 127（已验收前序）+ 29（增量 2 新增），并用 `f96db72..cd941ee` 差分证明未触碰模型与场景 | §2.1、`diffstat.log` |
+| D5 | 交付物范围未说明 | 新增 §2.1：158 = 127（已验收前序）+ 31（增量 2 新增），并用 `f96db72..HEAD` 差分证明未触碰模型与场景 | §2.1、`diffstat.log` |
 | D6 | 弹跳能量与能量图口径未写明 | 契约文档 §3.3 + 报告 §5.5/§5.6：O(h) 量级、**不单调**、`conserved=false` + 告警、UI 必须用默认 `substeps=1`；告警文案同步收紧 | `free-lab-boundaries.test.ts`、`free-lab-boundaries.{json,md}` |
 
 ---
