@@ -4595,3 +4595,322 @@ body {
     min-width: 0;
     align-self: start;
 }
+
+/* ========== Free Lab Styles (自由实验台 · WP07 增量 3) ========== */
+.free-lab-layout {
+    grid-template-columns: 268px minmax(0, 1fr) 334px;
+}
+.free-lab-panel,
+.free-lab-inspector {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--world-panel);
+}
+.free-lab-panel {
+    border-right: 1px solid var(--glass-border);
+}
+.free-lab-stage-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px;
+}
+.free-lab-stage-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text3);
+}
+.free-lab-stage-hint {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+.free-lab-canvas-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 260px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg2);
+}
+.free-lab-canvas {
+    display: block;
+    touch-action: none;
+    cursor: grab;
+}
+.free-lab-canvas:active {
+    cursor: grabbing;
+}
+.free-lab-canvas-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--err);
+    background: var(--overlay-bg);
+}
+.free-lab-playback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text2);
+}
+.free-lab-time,
+.free-lab-frame,
+.free-lab-solver {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+}
+.free-lab-speed {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.free-lab-speed select {
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: 2px 4px;
+    font-size: 11px;
+}
+.free-lab-seek {
+    flex: 1 1 160px;
+    min-width: 90px;
+}
+.free-lab-palette,
+.free-lab-history,
+.free-lab-json-actions,
+.free-lab-tool-actions,
+.free-lab-json-mode,
+.free-lab-constraint-row,
+.free-lab-tool-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+.free-lab-tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.free-lab-constraint-row {
+    align-items: center;
+}
+.free-lab-constraint-label {
+    font-size: 12px;
+    color: var(--text3);
+}
+.free-lab-select-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 6px 0;
+    font-size: 12px;
+    color: var(--text2);
+}
+.free-lab-select-row select {
+    flex: 1;
+    min-width: 0;
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: 3px 6px;
+    font-size: 12px;
+}
+.free-lab-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0;
+    font-size: 12px;
+    color: var(--text2);
+}
+.free-lab-spring-card {
+    margin-top: 8px;
+    padding: 6px 8px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+}
+.free-lab-spring-card.is-active {
+    border-color: var(--accent);
+}
+.free-lab-spring-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.free-lab-json {
+    width: 100%;
+    min-height: 92px;
+    margin-top: 6px;
+    padding: 6px;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+}
+.free-lab-link {
+    width: 100%;
+    margin-top: 6px;
+    padding: 4px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    color: var(--text2);
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+}
+.free-lab-hint {
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text3);
+}
+.free-lab-hint code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+}
+.free-lab-hint-warn {
+    color: var(--warn);
+}
+.free-lab-notice {
+    margin: 8px 12px 12px;
+    padding: 8px 10px;
+    font-size: 11px;
+    line-height: 1.55;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text2);
+}
+.free-lab-notice.is-error {
+    border-color: var(--err);
+    color: var(--text);
+}
+.free-lab-notice-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+.free-lab-notice ul {
+    margin-top: 4px;
+    padding-left: 16px;
+    list-style: disc;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    color: var(--text3);
+}
+.free-lab-readout-list,
+.free-lab-warning-list {
+    margin-top: 6px;
+    list-style: none;
+    font-size: 11px;
+}
+.free-lab-readout-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 0;
+    border-bottom: 1px dashed var(--border);
+    color: var(--text2);
+}
+.free-lab-readout-list strong {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+}
+.free-lab-readout-list strong.is-ok {
+    color: var(--ok);
+}
+.free-lab-readout-list strong.is-warn {
+    color: var(--warn);
+}
+.free-lab-warning-list li {
+    margin-top: 4px;
+    padding-left: 12px;
+    color: var(--warn);
+    text-indent: -12px;
+}
+.free-lab-comparison table {
+    width: 100%;
+    margin-top: 6px;
+    border-collapse: collapse;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    color: var(--text2);
+}
+.free-lab-comparison th,
+.free-lab-comparison td {
+    padding: 2px 4px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+}
+.free-lab-comparison th:first-child,
+.free-lab-comparison td:first-child {
+    text-align: left;
+}
+
+/* 窄屏：左栏/检查器与舞台纵向堆叠，整页纵向滚动（320×640 起无横向溢出） */
+@media (max-width: 1180px) {
+    .free-lab-layout {
+        grid-template-columns: 236px minmax(0, 1fr) 300px;
+    }
+}
+@media (max-width: 980px) {
+    .free-lab-layout {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    .free-lab-panel,
+    .free-lab-inspector {
+        border: none;
+        border-bottom: 1px solid var(--glass-border);
+        overflow: visible;
+    }
+    .free-lab-stage-column {
+        min-height: 420px;
+    }
+    .free-lab-canvas-wrap {
+        min-height: 300px;
+    }
+}
+@media (max-width: 520px) {
+    .free-lab-stage-column {
+        padding: 8px;
+        min-height: 380px;
+    }
+    .free-lab-canvas-wrap {
+        min-height: 260px;
+    }
+    .free-lab-playback {
+        font-size: 10px;
+    }
+    .free-lab-tool-grid {
+        grid-template-columns: 1fr;
+    }
+}

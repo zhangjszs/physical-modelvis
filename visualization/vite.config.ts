@@ -50,6 +50,10 @@ export default defineConfig({
                     }
                     // physics-core 物理引擎 — 只被懒加载的场景/渲染链引用, 独立 chunk 不拖累首屏
                     if (id.includes('physics-core')) {
+                        // WP07 增量 3: 自由实验台的引擎层 (experiment/) 首个前端消费者是懒加载的
+                        // FreeLab；单独成 chunk 有两个好处 —— 123 个既有场景的 vendor-physics
+                        // 体积不因新功能被推高，且实验层独立缓存（改实验台不让主引擎包失效）。
+                        if (id.includes('/experiment/')) return 'vendor-experiment';
                         return 'vendor-physics';
                     }
                     // WP04 统一板书布局/视觉语言 — 所有 2D 场景共享，独立 chunk 控制 SimulationCanvas 体积

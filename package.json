@@ -25,6 +25,7 @@
     "test:smoke:render": "node scripts/verify-e1-render-smoke.cjs",
     "test:smoke:guidance": "node scripts/verify-guidance-smoke.cjs",
     "test:smoke:ocr": "node scripts/verify-ocr-mount.cjs",
+    "test:smoke:freelab": "node scripts/verify-free-lab.cjs",
     "build": "cd physics-core && npm run build && cd ../visualization && npm run build",
     "build:core": "cd physics-core && npm run build",
     "build:viz": "cd visualization && npm run build",

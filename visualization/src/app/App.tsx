@@ -20,6 +20,9 @@ const LazyProjectileSandbox = lazy(() =>
     import('../components/composition/projectile/ProjectileSandbox').then(m => ({ default: m.ProjectileSandbox }))
 );
 
+// 自由实验台 (WP07 增量 3) 同样 lazy —— 自带画布/编辑器/误差对比面板，不进首屏包
+const LazyFreeLab = lazy(() => import('../components/free-lab/FreeLab').then(m => ({ default: m.FreeLab })));
+
 // 场景配置及 Suspense 内容就绪后连接；可见性仅为提示，不控制仿真时间轴。
 function LabOSBridge() {
     const initialized = useSimulationStore(s => s.scenes.length > 0);
@@ -71,6 +74,19 @@ export function App() {
     const toggleTheme = useSimulationStore(s => s.toggleTheme);
     const ensureScenesLoaded = useSimulationStore(s => s.ensureScenesLoaded);
     const setAppMode = useSimulationStore(s => s.setAppMode);
+    /**
+     * 分享链接深链：地址栏出现 `#free-lab=<token>` 时直接进入自由实验台。
+     *
+     * 这里**只做字符串判断**，不 import 配置解码器 —— App 在首屏包里，
+     * 引入 physics-core 会把 194 kB 的 vendor-physics 拖进首屏（预算 70 kB）。
+     * 真正的解码发生在懒加载的 FreeLab 里（`hydrate`），失败会以提示形式回落到默认配置。
+     */
+    const [freeLabDeepLink] = useState(
+        () => typeof window !== 'undefined' && window.location.hash.startsWith('#free-lab=')
+    );
+    useEffect(() => {
+        if (freeLabDeepLink) setAppMode('free-lab');
+    }, [freeLabDeepLink, setAppMode]);
     const [projectileSandbox, setProjectileSandbox] = useState(false);
     const assembleProjectile = () => {
         setProjectileSandbox(true);
@@ -113,6 +129,17 @@ export function App() {
                     >
                         {appMode === 'composition-lab' ? '📚 教材实验' : '🧪 组合实验台'}
                     </button>
+                    {appMode !== 'free-lab' && (
+                        <button
+                            className="btn btn-sm"
+                            onClick={() => {
+                                setProjectileSandbox(false);
+                                setAppMode('free-lab');
+                            }}
+                        >
+                            🧰 自由实验台
+                        </button>
+                    )}
                     {!embedded && <OCRPanel />}
                     <GuidancePanel />
                     <button className="btn btn-sm" onClick={toggleTheme}>
@@ -142,7 +169,9 @@ export function App() {
                         </div>
                     }
                 >
-                    {appMode === 'composition-lab' ? (
+                    {appMode === 'free-lab' ? (
+                        <LazyFreeLab />
+                    ) : appMode === 'composition-lab' ? (
                         projectileSandbox ? (
                             <LazyProjectileSandbox onReturn={() => setProjectileSandbox(false)} />
                         ) : (
