@@ -64,7 +64,16 @@ function buildMigrationList() {
     lines.push(
         `- 模型总数：**${rows.length}**（\`ModelType\` 全覆盖，含审计口径分歧 ${audit.disagreement} 处，见表末）`
     );
-    lines.push(`- 场景覆盖：**${Object.keys(golden.records).length}** 个场景全部落到已登记模型`);
+    lines.push(
+        `- 场景覆盖：**${Object.keys(golden.records).length}** 个场景全部落到已登记模型；` +
+            `其中被场景使用的模型 **${rows.filter(r => r.scenes.length > 0).length}** 个，` +
+            `已注册但当前无场景的模型 **${
+                rows
+                    .filter(r => r.scenes.length === 0)
+                    .map(r => '`' + r.model + '`')
+                    .join('、') || '无'
+            }**`
+    );
     lines.push('- 建议 SolverKind = 能力表 `native[0]`，即现有默认路径实际执行的算法（本增量不改变它）');
     lines.push('');
     lines.push('| # | 模型 modelType | 场景数 | 当前算法证据 | 建议 SolverKind | 可选切换 | 后续增量 planned |');

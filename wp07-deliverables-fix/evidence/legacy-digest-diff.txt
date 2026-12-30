@@ -1,0 +1,24 @@
+WP07 旧判据（12 位有效数字 + SHA-256）跨 Node 版本漂移对比
+================================================================
+
+Node 22.23.4 vs Node 26.15.1：摘要不同的场景 = 18 / 123
+black-body, brownian-motion, circular-motion, efield-lines, electric-field, electrostatic-induction, em-combined, em-spectrum, em-wave-communication, energy-conservation, galileo-incline, magnetic-force, mechanical-wave, mutual-inductance, parallel-plate-capacitor, photoelectric, projectile, work-energy
+
+同一份数值（经各自 round12 舍入后）的完整摘要见 legacy-digest-node22.json / legacy-digest-node26.json。
+
+对照：不经任何舍入的原始数值指纹（raw-numeric-node*.json）
+  Node 22 vs Node 24 差异场景：5 (adiabatic-compression, black-body, em-spectrum, light-control-switch, liquid-crystal)
+  Node 22 vs Node 26 差异场景：5 (adiabatic-compression, black-body, em-spectrum, light-control-switch, liquid-crystal)
+  → 物理真值只有 5 个场景存在 ≤1 ulp 差异；摘要却漂移 18 个，
+    多出来的漂移全部来自 round12 的 Math.pow(10, d)（V8 在 Node 22→26 改了末位实现）。
+
+根因示例：
+  Math.pow(10,-4): Node22 = 0.00009999999999999999, Node26 = 0.0001
+  Math.pow(10,-5): Node22 = 0.000009999999999999999, Node26 = 0.00001
+  Math.pow(10,26): Node22 = 9.999999999999999e+25, Node26 = 1e+26
+
+复现命令：
+  npx tsx scripts/wp07-solver-golden.mts --digest /tmp/legacy-22.json
+  npx node@26 node_modules/tsx/dist/cli.mjs scripts/wp07-solver-golden.mts --digest /tmp/legacy-26.json
+  npx tsx scripts/wp07-solver-golden.mts --fingerprint /tmp/fp-22.json
+  npx node@26 node_modules/tsx/dist/cli.mjs scripts/wp07-solver-golden.mts --fingerprint /tmp/fp-26.json

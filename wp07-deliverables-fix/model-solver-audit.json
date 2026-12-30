@@ -1,0 +1,1146 @@
+{
+ "total": 114,
+ "disagreement": 1,
+ "models": [
+  {
+   "model": "ac-current",
+   "file": "physics-core/src/models/ac-current.ts",
+   "className": "ACCurrentModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L55-73 正弦闭式",
+   "note": ""
+  },
+  {
+   "model": "adiabatic-compression",
+   "file": "physics-core/src/models/adiabatic-compression.ts",
+   "className": "AdiabaticCompressionModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L69-75 绝热曲线闭式",
+   "note": ""
+  },
+  {
+   "model": "ampere-force",
+   "file": "physics-core/src/models/ampere-force.ts",
+   "className": "AmpereForceModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L60 F=BIL·sinθ",
+   "note": "角度/电流扫描"
+  },
+  {
+   "model": "black-body",
+   "file": "physics-core/src/models/black-body.ts",
+   "className": "BlackBodyModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L48-52 普朗克公式闭式",
+   "note": ""
+  },
+  {
+   "model": "bohr-model",
+   "file": "physics-core/src/models/bohr.ts",
+   "className": "BohrModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L54-79 能级跃迁闭式",
+   "note": ""
+  },
+  {
+   "model": "capacitor-charge",
+   "file": "physics-core/src/models/capacitor-charge.ts",
+   "className": "CapacitorChargeModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L111-127 指数闭式",
+   "note": "轨迹仅单帧, 曲线在 charts"
+  },
+  {
+   "model": "capillary",
+   "file": "physics-core/src/models/capillary.ts",
+   "className": "CapillaryModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L88-91 h=2σcosθ/ρgr",
+   "note": ""
+  },
+  {
+   "model": "cavendish",
+   "file": "physics-core/src/models/cavendish.ts",
+   "className": "CavendishModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L108-117 力矩扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "centrifugal",
+   "file": "physics-core/src/models/centrifugal.ts",
+   "className": "CentrifugalModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L88-111 圆周闭式",
+   "note": ""
+  },
+  {
+   "model": "circuit",
+   "file": "physics-core/src/models/circuit.ts",
+   "className": "CircuitModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L103-149 参数扫描闭式",
+   "note": "非线性工作点用二分"
+  },
+  {
+   "model": "collision-elastic",
+   "file": "physics-core/src/models/collision.ts",
+   "className": "CollisionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L75-95 碰后匀速闭式",
+   "note": ""
+  },
+  {
+   "model": "collision-inelastic",
+   "file": "physics-core/src/models/collision.ts",
+   "className": "InelasticCollisionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L42 继承 solve 闭式",
+   "note": "仅覆盖元数据, 复用 CollisionModel.solve"
+  },
+  {
+   "model": "cosmic-ray",
+   "file": "physics-core/src/models/cosmic-ray.ts",
+   "className": "CosmicRayModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L77-83 指数衰减闭式",
+   "note": ""
+  },
+  {
+   "model": "coulomb-force-explore",
+   "file": "physics-core/src/models/coulomb-force-explore.ts",
+   "className": "CoulombForceExploreModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L130-137 库仑扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "current-balance",
+   "file": "physics-core/src/models/current-balance.ts",
+   "className": "CurrentBalanceModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L105-110 指数趋稳闭式",
+   "note": ""
+  },
+  {
+   "model": "curve-condition",
+   "file": "physics-core/src/models/curve-condition.ts",
+   "className": "CurveConditionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L79-82 闭式匀加速",
+   "note": ""
+  },
+  {
+   "model": "curve-velocity-direction",
+   "file": "physics-core/src/models/curve-velocity-direction.ts",
+   "className": "CurveVelocityDirectionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L142-163 圆弧+切线",
+   "note": "切入切线后闭式直线"
+  },
+  {
+   "model": "diffraction-grating",
+   "file": "physics-core/src/models/diffraction-grating.ts",
+   "className": "DiffractionGratingModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L90-113 光栅强度闭式",
+   "note": ""
+  },
+  {
+   "model": "diffusion",
+   "file": "physics-core/src/models/diffusion.ts",
+   "className": "DiffusionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L98-100 高斯浓度闭式",
+   "note": "无随机游走, 轨迹单帧"
+  },
+  {
+   "model": "doppler",
+   "file": "physics-core/src/models/doppler.ts",
+   "className": "DopplerModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L165-170 多普勒闭式",
+   "note": ""
+  },
+  {
+   "model": "double-pendulum",
+   "file": "physics-core/src/models/double-pendulum.ts",
+   "className": "DoublePendulumSyncModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L79-83 小角简谐闭式",
+   "note": "双摆仅同相/相位差演示, 非耦合数值解"
+  },
+  {
+   "model": "eddy-current",
+   "file": "physics-core/src/models/eddy-current.ts",
+   "className": "EddyCurrentModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L105-108 温升闭式",
+   "note": "频率/深度扫描条目为静态曲线"
+  },
+  {
+   "model": "electron-diffraction",
+   "file": "physics-core/src/models/electron-diffraction.ts",
+   "className": "ElectronDiffractionModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L45-47 德布罗意波长闭式",
+   "note": ""
+  },
+  {
+   "model": "electroscope",
+   "file": "physics-core/src/models/electroscope.ts",
+   "className": "ElectroscopeModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L92-99 电荷扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "electrostatic-induction",
+   "file": "physics-core/src/models/electrostatic-induction.ts",
+   "className": "ElectrostaticInductionModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L119-129 距离扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "em-damping",
+   "file": "physics-core/src/models/em-damping.ts",
+   "className": "EMDampingModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L95-99 指数闭式",
+   "note": ""
+  },
+  {
+   "model": "em-induction",
+   "file": "physics-core/src/models/em-induction.ts",
+   "className": "EMInductionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L67-87 正弦闭式",
+   "note": ""
+  },
+  {
+   "model": "em-spectrum",
+   "file": "physics-core/src/models/em-spectrum.ts",
+   "className": "EMSpectrumModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L164-181 频谱扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "em-wave-communication",
+   "file": "physics-core/src/models/em-wave-communication.ts",
+   "className": "EMWaveCommunicationModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L93-96 正弦调制闭式",
+   "note": ""
+  },
+  {
+   "model": "em-wave-hertz",
+   "file": "physics-core/src/models/em-wave-hertz.ts",
+   "className": "HertzExperimentModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L75-119 正弦闭式",
+   "note": ""
+  },
+  {
+   "model": "energy-transformation",
+   "file": "physics-core/src/models/energy-transformation.ts",
+   "className": "EnergyTransformationModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L103-116 效率曲线闭式",
+   "note": "含经验拟合式"
+  },
+  {
+   "model": "fission-chain",
+   "file": "physics-core/src/models/fission-chain.ts",
+   "className": "FissionChainModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L38-43 N=N₀·k^g 闭式",
+   "note": "按代际递推倍率, 无时间步"
+  },
+  {
+   "model": "force-composition",
+   "file": "physics-core/src/models/force-composition.ts",
+   "className": "ForceCompositionModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L71-85 角度扫描闭式",
+   "note": "扫描角度参数, 非时间演化"
+  },
+  {
+   "model": "galileo-incline",
+   "file": "physics-core/src/models/galileo-incline.ts",
+   "className": "GalileoInclineModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L433-435 匀加速闭式",
+   "note": ""
+  },
+  {
+   "model": "gas-law",
+   "file": "physics-core/src/models/gas-law.ts",
+   "className": "GasLawModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L94-97 等值线闭式",
+   "note": "轨迹为起止两点"
+  },
+  {
+   "model": "hall-effect",
+   "file": "physics-core/src/models/hall-effect.ts",
+   "className": "HallEffectModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L104-107 线性扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "heat-direction",
+   "file": "physics-core/src/models/heat-direction.ts",
+   "className": "HeatDirectionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L37-43 指数闭式",
+   "note": ""
+  },
+  {
+   "model": "hologram",
+   "file": "physics-core/src/models/hologram.ts",
+   "className": "HologramModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L96-122 余弦条纹闭式",
+   "note": ""
+  },
+  {
+   "model": "inclined-plane",
+   "file": "physics-core/src/models/inclined-plane.ts",
+   "className": "InclinedPlaneModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L141-183 分段闭式",
+   "note": "斜面端点截断"
+  },
+  {
+   "model": "inertia",
+   "file": "physics-core/src/models/inertia.ts",
+   "className": "InertiaModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L111-137 分段闭式",
+   "note": ""
+  },
+  {
+   "model": "interference",
+   "file": "physics-core/src/models/interference.ts",
+   "className": "InterferenceModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L85-89 强度闭式扫描",
+   "note": ""
+  },
+  {
+   "model": "joule-electrical",
+   "file": "physics-core/src/models/joule-electrical.ts",
+   "className": "JouleElectricalModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L60-62 W=P·t 闭式",
+   "note": "轨迹为起止两点"
+  },
+  {
+   "model": "joule-mechanical",
+   "file": "physics-core/src/models/joule-mechanical.ts",
+   "className": "JouleMechanicalModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L78-85 累积功闭式",
+   "note": ""
+  },
+  {
+   "model": "lc-oscillator",
+   "file": "physics-core/src/models/lc-oscillator.ts",
+   "className": "LCOscillatorModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L77-86 简谐闭式",
+   "note": ""
+  },
+  {
+   "model": "light-control-switch",
+   "file": "physics-core/src/models/light-control-switch.ts",
+   "className": "LightControlSwitchModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L158-168 光照扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "liquid-crystal",
+   "file": "physics-core/src/models/liquid-crystal.ts",
+   "className": "LiquidCrystalModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L103-107 透射率闭式",
+   "note": ""
+  },
+  {
+   "model": "liquid-mixing",
+   "file": "physics-core/src/models/liquid-mixing.ts",
+   "className": "LiquidMixingModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L84-90 配比扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "load-voltage",
+   "file": "physics-core/src/models/load-voltage.ts",
+   "className": "LoadVoltageModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L102-108 负载扫描闭式",
+   "note": "含最小二乘拟合"
+  },
+  {
+   "model": "magnetic-force",
+   "file": "physics-core/src/models/magnetic-force.ts",
+   "className": "MagneticForceModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L108-120 回旋闭式",
+   "note": ""
+  },
+  {
+   "model": "melting-curve",
+   "file": "physics-core/src/models/melting-curve.ts",
+   "className": "MeltingCurveModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L84-87 分段温度闭式",
+   "note": "相变平台分段解析"
+  },
+  {
+   "model": "micro-deformation",
+   "file": "physics-core/src/models/micro-deformation.ts",
+   "className": "MicroDeformationModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L95-101 载荷扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "molecular-force",
+   "file": "physics-core/src/models/molecular-force.ts",
+   "className": "MolecularForceModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L72-78 Lennard-Jones 闭式",
+   "note": ""
+  },
+  {
+   "model": "momentum",
+   "file": "physics-core/src/models/momentum.ts",
+   "className": "MomentumModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L61-68 冲量闭式",
+   "note": "反冲支路同为闭式"
+  },
+  {
+   "model": "moon-earth-test",
+   "file": "physics-core/src/models/moon-earth-test.ts",
+   "className": "MoonEarthTestModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L119-125 平方反比扫描",
+   "note": ""
+  },
+  {
+   "model": "motion-composition",
+   "file": "physics-core/src/models/motion-composition.ts",
+   "className": "MotionCompositionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L58-61 闭式速度合成",
+   "note": ""
+  },
+  {
+   "model": "mutual-inductance",
+   "file": "physics-core/src/models/mutual-inductance.ts",
+   "className": "MutualInductanceModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L87-92 正弦互感闭式",
+   "note": ""
+  },
+  {
+   "model": "neutron-discovery",
+   "file": "physics-core/src/models/neutron-discovery.ts",
+   "className": "NeutronDiscoveryModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L54-56 反冲质量扫描",
+   "note": ""
+  },
+  {
+   "model": "newton-second-law",
+   "file": "physics-core/src/models/newton-second-law.ts",
+   "className": "NewtonSecondLawModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L128-135 分段闭式",
+   "note": "按阶段解析求解"
+  },
+  {
+   "model": "newton-third-law",
+   "file": "physics-core/src/models/newton-third-law.ts",
+   "className": "NewtonThirdLawModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L95-125 分段闭式",
+   "note": ""
+  },
+  {
+   "model": "newton-tube",
+   "file": "physics-core/src/models/newton-tube.ts",
+   "className": "NewtonTubeModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L78-89 含阻落体闭式",
+   "note": "高度求解含二分"
+  },
+  {
+   "model": "oil-film",
+   "file": "physics-core/src/models/oil-film.ts",
+   "className": "OilFilmModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L69-73 直方图/浓度闭式",
+   "note": ""
+  },
+  {
+   "model": "overweight",
+   "file": "physics-core/src/models/overweight.ts",
+   "className": "OverweightModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L142-145 匀加速闭式",
+   "note": ""
+  },
+  {
+   "model": "parallel-plate-capacitor",
+   "file": "physics-core/src/models/parallel-plate-capacitor.ts",
+   "className": "ParallelPlateCapacitorModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L83-118 电容扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "perpetuum-mobile",
+   "file": "physics-core/src/models/perpetuum-mobile.ts",
+   "className": "PerpetuumMobileModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L109-113 卡诺效率闭式",
+   "note": ""
+  },
+  {
+   "model": "photoelectric",
+   "file": "physics-core/src/models/photoelectric.ts",
+   "className": "PhotoelectricModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L61-82 光电方程闭式",
+   "note": "频率扫描"
+  },
+  {
+   "model": "photoresistor",
+   "file": "physics-core/src/models/photoresistor.ts",
+   "className": "PhotoresistorModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L98-102 光照扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "polarization",
+   "file": "physics-core/src/models/polarization.ts",
+   "className": "PolarizationModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L80-83 马吕斯链式闭式",
+   "note": "逐片连乘, 非时间递推"
+  },
+  {
+   "model": "projectile-collision",
+   "file": "physics-core/src/models/projectile-collision.ts",
+   "className": "ProjectileCollisionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L112-128 抛体闭式",
+   "note": ""
+  },
+  {
+   "model": "radiation-deflection",
+   "file": "physics-core/src/models/radiation-deflection.ts",
+   "className": "RadiationDeflectionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L51-59 圆弧闭式",
+   "note": ""
+  },
+  {
+   "model": "radioactive-decay",
+   "file": "physics-core/src/models/radioactive-decay.ts",
+   "className": "RadioactiveDecayModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L72-76 指数衰减闭式",
+   "note": "射线径迹为伪随机游走 (L107-117)"
+  },
+  {
+   "model": "reaction-time",
+   "file": "physics-core/src/models/reaction-time.ts",
+   "className": "ReactionTimeModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L90-96 自由落体闭式",
+   "note": ""
+  },
+  {
+   "model": "reed-switch",
+   "file": "physics-core/src/models/reed-switch.ts",
+   "className": "ReedSwitchModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L111-124 滞回状态判定",
+   "note": "静态特性曲线, 无时间演化"
+  },
+  {
+   "model": "refraction",
+   "file": "physics-core/src/models/refraction.ts",
+   "className": "RefractionModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L72-96 Snell 扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "resistance-law",
+   "file": "physics-core/src/models/resistance-law.ts",
+   "className": "ResistanceLawModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L84-122 电阻定律扫描",
+   "note": ""
+  },
+  {
+   "model": "security-alarm",
+   "file": "physics-core/src/models/security-alarm.ts",
+   "className": "SecurityAlarmModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L89-92 距离阈值判定",
+   "note": ""
+  },
+  {
+   "model": "self-inductance",
+   "file": "physics-core/src/models/self-inductance.ts",
+   "className": "SelfInductanceModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L89-93 指数闭式",
+   "note": ""
+  },
+  {
+   "model": "sliding-friction",
+   "file": "physics-core/src/models/sliding-friction.ts",
+   "className": "SlidingFrictionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L75-78 闭式减速",
+   "note": ""
+  },
+  {
+   "model": "sound-interference",
+   "file": "physics-core/src/models/sound-interference.ts",
+   "className": "SoundInterferenceModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L82-89 相位差闭式",
+   "note": ""
+  },
+  {
+   "model": "sound-waveform",
+   "file": "physics-core/src/models/sound-waveform.ts",
+   "className": "SoundWaveformModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L88-107 正弦叠加闭式",
+   "note": "噪声档为伪随机幅度, 无状态递推"
+  },
+  {
+   "model": "strain-gauge",
+   "file": "physics-core/src/models/strain-gauge.ts",
+   "className": "StrainGaugeModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L95-97 应变扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "surface-tension",
+   "file": "physics-core/src/models/surface-tension.ts",
+   "className": "SurfaceTensionModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L71-74 线性扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "thermistor",
+   "file": "physics-core/src/models/thermistor.ts",
+   "className": "ThermistorModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L94-97 阻温扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "thin-film",
+   "file": "physics-core/src/models/thin-film.ts",
+   "className": "ThinFilmModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L197-201 薄膜反射率闭式",
+   "note": ""
+  },
+  {
+   "model": "ticker-timer",
+   "file": "physics-core/src/models/ticker-timer.ts",
+   "className": "TickerTimerModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L108-111 匀加速闭式",
+   "note": "纸带离散差分读数"
+  },
+  {
+   "model": "transmission-belt",
+   "file": "physics-core/src/models/transmission-belt.ts",
+   "className": "TransmissionBeltModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L105-147 圆周闭式",
+   "note": ""
+  },
+  {
+   "model": "uniform-circular-motion",
+   "file": "physics-core/src/models/uniform-circular-motion.ts",
+   "className": "UniformCircularMotionModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L73-76 圆周闭式",
+   "note": ""
+  },
+  {
+   "model": "uniform-electric-field",
+   "file": "physics-core/src/models/uniform-electric-field.ts",
+   "className": "UniformElectricModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L44-47 闭式匀强场",
+   "note": ""
+  },
+  {
+   "model": "uniform-magnetic-field",
+   "file": "physics-core/src/models/uniform-magnetic-field.ts",
+   "className": "UniformMagneticModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L75-78 圆弧闭式解",
+   "note": ""
+  },
+  {
+   "model": "water-diffraction",
+   "file": "physics-core/src/models/water-diffraction.ts",
+   "className": "WaterDiffractionModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L74-85 单缝强度闭式",
+   "note": ""
+  },
+  {
+   "model": "wetting",
+   "file": "physics-core/src/models/wetting.ts",
+   "className": "WettingModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L96-100 接触角闭式",
+   "note": ""
+  },
+  {
+   "model": "center-of-gravity",
+   "file": "physics-core/src/models/center-of-gravity.ts",
+   "className": "CenterOfGravityModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L71-103 几何闭式",
+   "note": ""
+  },
+  {
+   "model": "electrostatic-shielding",
+   "file": "physics-core/src/models/electrostatic-shielding.ts",
+   "className": "ElectrostaticShieldingModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L78-79 场强扫描闭式",
+   "note": ""
+  },
+  {
+   "model": "faraday-cup",
+   "file": "physics-core/src/models/faraday-cup.ts",
+   "className": "FaradayCupModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L81-82 读数闭式",
+   "note": ""
+  },
+  {
+   "model": "single-slit",
+   "file": "physics-core/src/models/single-slit.ts",
+   "className": "SingleSlitModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L69-79 sinc² 强度闭式",
+   "note": ""
+  },
+  {
+   "model": "resonance",
+   "file": "physics-core/src/models/resonance.ts",
+   "className": "ResonanceModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L92-97 稳态幅频闭式",
+   "note": ""
+  },
+  {
+   "model": "vernier-caliper",
+   "file": "physics-core/src/models/vernier-caliper.ts",
+   "className": "VernierCaliperModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L61-64 读数闭式",
+   "note": ""
+  },
+  {
+   "model": "micrometer",
+   "file": "physics-core/src/models/micrometer.ts",
+   "className": "MicrometerModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L72-77 读数闭式",
+   "note": ""
+  },
+  {
+   "model": "multimeter",
+   "file": "physics-core/src/models/multimeter.ts",
+   "className": "MultimeterModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L73-78 偏转闭式",
+   "note": ""
+  },
+  {
+   "model": "em-combined-field",
+   "file": "physics-core/src/models/em-combined-field.ts",
+   "className": "EMCombinedFieldModel",
+   "auditKind": "boris",
+   "solverKind": "boris",
+   "agreed": true,
+   "evidence": "L236-249 半步旋转Boris",
+   "note": "2D 特化 Boris; 速度选择器为解析支路"
+  },
+  {
+   "model": "vertical-circle",
+   "file": "physics-core/src/models/vertical-circle.ts",
+   "className": "VerticalCircleModel",
+   "auditKind": "rk4",
+   "solverKind": "rk4",
+   "agreed": true,
+   "evidence": "L112 细步RK4积分",
+   "note": "积分器见 vertical-circle-integrator.ts:61"
+  },
+  {
+   "model": "simple-pendulum",
+   "file": "physics-core/src/models/simple-pendulum.ts",
+   "className": "SimplePendulumModel",
+   "auditKind": "symplectic",
+   "solverKind": "symplectic",
+   "agreed": true,
+   "evidence": "L167-170 速度Verlet",
+   "note": "子步长按 ω·dt 上限细分"
+  },
+  {
+   "model": "orbital",
+   "file": "physics-core/src/models/orbital.ts",
+   "className": "OrbitalModel",
+   "auditKind": "symplectic",
+   "solverKind": "symplectic",
+   "agreed": true,
+   "evidence": "L112-150 速度Verlet",
+   "note": "触地用二分事件定位"
+  },
+  {
+   "model": "forced-vibration",
+   "file": "physics-core/src/models/forced-vibration.ts",
+   "className": "ForcedVibrationModel",
+   "auditKind": "symplectic",
+   "solverKind": "symplectic",
+   "agreed": true,
+   "evidence": "L143-148 速度Verlet",
+   "note": "子步长控制相位推进"
+  },
+  {
+   "model": "mechanical-wave",
+   "file": "physics-core/src/models/mechanical-wave.ts",
+   "className": "MechanicalWaveModel",
+   "auditKind": "adaptive",
+   "solverKind": "adaptive",
+   "agreed": true,
+   "evidence": "L134-149 λ/8 自适应选点",
+   "note": "时间维为解析正弦, 采样点按波长加密"
+  },
+  {
+   "model": "electric-field-lines",
+   "file": "physics-core/src/models/electric-field-lines.ts",
+   "className": "ElectricFieldLinesModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L248-253 ds 欧拉场线",
+   "note": "沿弧长积分画场线, 非时间演化"
+  },
+  {
+   "model": "current-magnetic-field",
+   "file": "physics-core/src/models/current-magnetic-field.ts",
+   "className": "CurrentMagneticFieldModel",
+   "auditKind": "sampled-static",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L253-255 ds 欧拉场线",
+   "note": "静磁场线图, 未产出轨迹"
+  },
+  {
+   "model": "brownian-motion",
+   "file": "physics-core/src/models/brownian-motion.ts",
+   "className": "BrownianMotionModel",
+   "auditKind": "discrete-event",
+   "solverKind": "euler",
+   "agreed": false,
+   "evidence": "L73-87 高斯随机游走",
+   "note": "初次审计判为 discrete-event，复核后定为 euler：布朗运动用 Euler–Maruyama 固定步推进（高斯增量 σ=√(2DΔt)），是随机微分方程的显式欧拉格式"
+  },
+  {
+   "model": "heat-transfer",
+   "file": "physics-core/src/models/heat-transfer.ts",
+   "className": "HeatTransferModel",
+   "auditKind": "euler",
+   "solverKind": "euler",
+   "agreed": true,
+   "evidence": "L140-146 辐射显式欧拉",
+   "note": "传导/对流为闭式, 仅辐射按子步欧拉推进"
+  },
+  {
+   "model": "alpha-scattering",
+   "file": "physics-core/src/models/alpha-scattering.ts",
+   "className": "AlphaScatteringModel",
+   "auditKind": "discrete-event",
+   "solverKind": "discrete-event",
+   "agreed": true,
+   "evidence": "L76-78 随机碰撞参数抽样",
+   "note": "mulberry32 确定性随机, 角度用卢瑟福闭式"
+  },
+  {
+   "model": "decay-statistics",
+   "file": "physics-core/src/models/decay-statistics.ts",
+   "className": "DecayStatisticsModel",
+   "auditKind": "discrete-event",
+   "solverKind": "discrete-event",
+   "agreed": true,
+   "evidence": "L41-51 随机衰变计数抽样",
+   "note": "指数等待时间抽样, 非时间步递推"
+  },
+  {
+   "model": "projectile",
+   "file": "physics-core/src/models/projectile.ts",
+   "className": "ProjectileModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L88-96 抛体闭式",
+   "note": ""
+  },
+  {
+   "model": "uniform-linear",
+   "file": "physics-core/src/models/uniform-linear.ts",
+   "className": "UniformLinearModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L33-36 闭式 x₀+v·t",
+   "note": ""
+  },
+  {
+   "model": "spring-oscillator",
+   "file": "physics-core/src/models/spring-oscillator.ts",
+   "className": "SpringOscillatorModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L86-89 SHM 闭式解",
+   "note": ""
+  },
+  {
+   "model": "uniform-accelerated",
+   "file": "physics-core/src/models/uniform-accelerated.ts",
+   "className": "UniformAcceleratedModel",
+   "auditKind": "analytical",
+   "solverKind": "analytical",
+   "agreed": true,
+   "evidence": "L48-51 闭式匀加速",
+   "note": ""
+  }
+ ]
+}

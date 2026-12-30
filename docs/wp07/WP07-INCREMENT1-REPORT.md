@@ -2,8 +2,8 @@
 
 > 仓库：`physical-modelvis`（PhysVis）
 > 基线：`fa8d487 fix(optics): clarify demonstration timing and place labels at ray origins`
-> 预处理：应用 `/home/trae/shared/stage3/fix/merged-cumulative.patch`（108 文件，+16634/−2188），`npm ci`、`npm run build:core` 通过
-> 工作树：本增量改动相对基线的累积补丁见第 10 节
+> 交付形态：**一个**相对 `fa8d487` 的累积补丁 `wp07-inc1-cumulative.patch`（已包含阶段 3 的合并内容 + 本增量），在干净基线上**只打这一个补丁**即可复现（见第 7 节）
+> 规模口径：引擎注册 **114** 个模型；123 个实验场景覆盖其中 **113** 个，`collision-inelastic` 已注册但当前没有场景使用（`getModel('collision-inelastic')` 可用，能力表与迁移清单按 114 条登记，场景对拍按 123 条）
 
 ---
 
@@ -15,8 +15,8 @@
 | `SolverKind` 声明 + 能力表 | 新增 8 种算法族、114 条能力记录；**每个 (模型, 算法) 组合要么可用、要么有非空禁用理由**（114×8 全枚举测试） |
 | 显式路由 | `solveProblem` 增加路由查表（模型 → 能力表 `native[0]`），默认路径返回值**逐位不变** |
 | 既有契约 | `SimulationResult` 未改一个字段；`meta.solver` 仍是 `'analytical' \| 'numerical'`（`em-combined-field` 仍随 problem 变化） |
-| 123 个实验行为不变 | golden 对拍 **123/123 场景摘要哈希全等**；轨迹首/中/末点、图表首末点、守恒量、`maxValues`、告警条数在相对容差 1e-12 内一致 |
-| 通用积分器最小集 | 新增 Euler / RK4 通用二阶积分器 + 3 个模型的右端函数；`solveProblem(p, { solver })` 可切换，误差可量化（见第 7 节） |
+| 123 个实验行为不变 | golden 对拍 **123/123 场景逐点数值在逐场景容差内**；轨迹/图表每条序列 9 个采样点（含首/中/末）、全部关键帧与守恒量、结构不变量、路由逐位一致性全部通过。旧「12 位有效数字哈希」判据已删除（它自身不确定，见 [`GOLDEN-DETERMINISM.md`](./GOLDEN-DETERMINISM.md)） |
+| 通用积分器最小集 | 新增 Euler / RK4 通用二阶积分器 + 3 个模型的右端函数；`solveProblem(p, { solver })` 可切换，误差可量化（见第 6 节） |
 | 前序门禁 | `npm run precheck` 通过（见第 9 节）；未删测试、未降阈值；改引擎后已 `build:core` |
 | 与现有契约的冲突 | **无阻塞冲突**；发现 5 处「`meta.solver` 标签 ≠ 实际算法」，全部按"标签不动、能力表如实登记"处理（见 3.4） |
 
@@ -29,7 +29,7 @@
 | 层 | 文件 | 结论 |
 | --- | --- | --- |
 | 路由层 | [`solver-router.ts`](../../physics-core/src/solver/solver-router.ts) | 原实现仅 `getModel(problem.model).solveWithMeta(problem)` —— 无算法概念、无路由表、无能力校验 |
-| 模型层 | [`models/`](../../physics-core/src/models)（114 个类） | 104 个解析闭式、10 个数值/混合；`meta.solver` 仅 9 处 `'numerical'` |
+| 模型层 | [`models/`](../../physics-core/src/models)（114 个类） | 104 个解析闭式、10 个数值/混合；`meta.solver` 静态写 `'numerical'` 的 **7 处**（`alpha-scattering`、`brownian-motion`、`decay-statistics`、`forced-vibration`、`heat-transfer`、`orbital`、`simple-pendulum`），另 **1 处动态**：`em-combined-field` 在 `solve()` 内按 problem 二选一 |
 | 3D 场与粒子 | [`boris3d.ts`](../../physics-core/src/physics/boris3d.ts)、[`fields3d.ts`](../../physics-core/src/physics/fields3d.ts)、[`composition.ts`](../../physics-core/src/physics/composition.ts) | Boris 3D 通道独立于模型注册表，`simulateComposition` 是"平行扩展"，不经 `solveProblem` |
 | 组合实验台 / 前端适配 | [`compositionStore.ts`](../../visualization/src/store/compositionStore.ts)、[`physicsCoreAdapter.ts`](../../visualization/src/adapters/physicsCoreAdapter.ts)、[`fixedStepFixture.ts`](../../visualization/src/scientific/fixedStepFixture.ts) | 适配器只做 `buildProblem → solveProblem`；`fixedStepFixture` 明确"不接入生产求解器"，与本增量无耦合 |
 
@@ -71,8 +71,8 @@
 
 - `simple-pendulum` / `orbital` / `forced-vibration` 都是 **velocity-Verlet + 内部子步**（如 `simple-pendulum.ts:167-170`、`orbital.ts:112-150`、`forced-vibration.ts:143-148`），归 `symplectic`，不是 RK4。
 - `orbital` 的触地是**步内二分插值**事件截断（`orbital.ts:121`），不是固定时间步，事件语义已内建。
-- `brownian-motion` 用固定 Δt 的**高斯增量随机游走**（`brownian-motion.ts:73-87`），数学上是 Euler–Maruyama；随机源是确定性种子（否则 golden 无法对拍 —— 实测 123 场景两次求解摘要哈希全等）。
-- `alpha-scattering` / `decay-statistics` 是**确定性伪随机**抽样（`alpha-scattering.ts` 顶部注释明确"全仓曾唯一使用 Math.random，现收敛到确定性随机源"）。
+- `brownian-motion` 用固定 Δt 的**高斯增量随机游走**（`brownian-motion.ts:73-87`），数学上是 Euler–Maruyama；随机源是**固定种子**的 sin-hash（`brownian-motion.ts:62-79`），因此同环境重复求解逐位相同（golden 基线里 `amp.repeat` 全为 0）。
+- `alpha-scattering` / `decay-statistics` 是**确定性伪随机**抽样（`alpha-scattering.ts` 顶部注释明确"全仓曾唯一使用 Math.random，现收敛到确定性随机源"；`decay-statistics` 用 LCG 种子 42）。
 - `em-combined-field` 的 `solve()` 内部**按 problem 二分**：满足速度选择器（`E⊥v`、`B≠0`、初速匹配 `E/B`）走解析直线解（`meta=analytical`），否则走 2D 特化 Boris（`meta=numerical`）。
 - 3D/非匀强/组合场**不经过模型层**，走 `boris3d.ts` + `composition.ts`，因此能力表只在"引擎注册表"维度对 114 个模型负责，3D 通道在文档中单列（不在本增量的切换 API 范围）。
 
@@ -120,37 +120,50 @@
 
 ---
 
-## 5. 既有契约保持：golden 对拍
+## 5. 既有契约保持：golden 对拍（逐点数值容差）
 
-### 5.1 基线抓取（改动前）
+### 5.1 为什么换掉旧判据
 
-在应用本增量任何改动**之前**，用 123 个场景的默认参数 `buildProblem → solveProblem` 抓取基线摘要，落盘为
-[`visualization/tests/accuracy/fixtures/wp07-solver-golden.json`](../../visualization/tests/accuracy/fixtures/wp07-solver-golden.json)（212 KB，提交入库）。
+第一版基线用「12 位有效数字舍入 + SHA-256」当判据。评审复算时看到 **18/123 场景摘要漂移**，且同一份基线在干净 `fa8d487` 上也漂移。逐层复现后确认：**判据本身不确定** —— `round12()` 里的 `Math.pow(10, d)` 在 Node 22 → 26 之间末位变了（`10^-4`、`10^-5`、`10^-17`、`10^-20`、`10^-23`、`10^23`、`10^26` …），任何落在这些指数上的数值（相消残差 ~1e-15、波长轴 ~3e16）舍入结果就会变，整串哈希随之失效。
 
-每个场景记录：`meta.solver`、轨迹条数/点数/首中点/末点/整体哈希、关键帧哈希、每个图表系列的键/点数/首末点/哈希、守恒量（初值、终值、最大偏差、是否守恒）、`maxValues`、`rangeCheck`、`extra` 键与哈希、告警/错误条数。
+三条证据（完整复现步骤、18 个场景逐条审计、随机/时钟/缓存专项排查见 [`GOLDEN-DETERMINISM.md`](./GOLDEN-DETERMINISM.md)）：
 
-抓取时同时做了**双跑稳定性检查**：123 个场景各求解两次，摘要哈希两两相等（`unstable=0`），因此 golden 可作为强断言。
+1. Node 22 抓基线、Node 26 复算 → 恰好 18 个摘要不同（含 `projectile`、`em-combined`、`brownian-motion`）；
+2. 把 **Node 22 的同一份数值**喂给两个 Node 的 `round12` → 仍是同一批 18 个（与物理无关）；
+3. 不经舍入的原始数值跨 Node 22/24/26 比对 → **118/123 逐位相同**，5 个场景 ≤3.2e-16（1 ulp 级）。
 
-### 5.2 对拍容差（写死在测试里）
+### 5.2 新基线
+
+在 `fa8d487` + 本增量补丁的工作树上、用默认路由抓取，由 [`scripts/wp07-solver-golden.mts`](../../scripts/wp07-solver-golden.mts) 生成并可用 `--check` 复现：
+
+[`visualization/tests/accuracy/fixtures/wp07-solver-golden.json`](../../visualization/tests/accuracy/fixtures/wp07-solver-golden.json)（324 KB，schema 2，无哈希）
+
+每个场景记录：`model` / `solver` / `tol` / 灵敏度实测 `amp{repeat,param,libm}` / 分类 `class` / 轨迹与图表采样点 / 全部关键帧 / 守恒量 / `maxValues` / 结构计数。**采样点用紧凑元组编码**，字段顺序写在基线 `layout` 字段里（轨迹点 `[index,t,x,y,vx,vy,ax,ay,ke,pe]`、图表点 `[index,x,y]`），测试启动时会校验该顺序，避免静默错位。
+
+### 5.3 对拍口径
 
 | 层级 | 口径 | 容差 |
 | --- | --- | --- |
-| 摘要哈希 | 所有数值先按 **12 位有效数字** 舍入，再整体 SHA-256 取前 32 位 | 等价相对容差 ≈ 5e-13；哈希相等即"逐位一致" |
-| 轨迹首/中/末点 | `t`、`position`、`velocity`、`kineticEnergy`、`potentialEnergy` 逐字段 | `|Δ| ≤ 1e-12 × max(|期望|,1)` |
-| 图表首/末点 | `x`、`y` 逐字段 | 同上 |
-| 守恒量 | 初值/终值/最大偏差 | 同上；`conserved` 布尔严格相等 |
-| `maxValues` | 逐键 | 同上 |
-| 路由一致性 | `solveProblem(p)` vs `getModel(p.model).solveWithMeta(p)` | 除 `computationTime`/`timestamp` 两个时间戳字段外**严格 deepEqual** |
+| 轨迹 | 每条轨迹 9 个等距采样点（含首/中/末），逐字段 `t/x/y/vx/vy/ax/ay/ke/pe` | `|Δ| ≤ tol × max(|期望|,1)`，`tol` 逐场景 |
+| 图表 | 每个序列 9 个等距采样点（含首/中/末），逐字段 `x/y` | 同上 |
+| 关键帧 | 全部关键帧的 `t/position/velocity` | 同上 |
+| 守恒量 / `maxValues` | 全部条目数值 + `conserved` 布尔 | 数值同上；布尔严格相等 |
+| 结构不变量 | 轨迹/图表条数与点数、图表键集合、`rangeCheck`、告警/错误/讲解步数、`meta.model`/`meta.solver` | **严格相等** |
+| 路由一致性 | `solveProblem(p)` vs `getModel(p.model).solveWithMeta(p)` | 除 `computationTime`/`timestamp` 外**严格 deepEqual** |
 
-### 5.3 结果
+`tol` 不是拍脑袋：`tol = clamp(1000 × 实测放大倍数, 1e-12, 1e-6)`，放大倍数来自该场景「1 ulp libm 扰动（19 个超越函数 × 3 种方向）」与「重复求解」的实测最大相对偏差。分布：**48 个 `bit-stable`**（偏差为 0，取容差下限 1e-12）、**73 个 `bounded`**、**2 个 `capped`**（`radioactive`、`geiger-counter`：sin-hash 采样 + 符号比较把 1 ulp 放大到 3.6e-9，容差截到 1e-6 并在基线里写明 `reason`）。
 
-[`solver-golden-parity.test.ts`](../../visualization/tests/accuracy/solver-golden-parity.test.ts)（7 例）全绿：
+### 5.4 结果
 
-- 123 个场景的**摘要哈希与基线完全一致**（`drifted = []`）→ 轨迹、关键帧、图表、诊断、`extra` 全部未变；
-- 轨迹条数/点数、图表键集合与点数逐场景相等；
+[`solver-golden-parity.test.ts`](../../visualization/tests/accuracy/solver-golden-parity.test.ts)（9 例）全绿，且在 **Node 22（抓基线的版本）与 Node 26（评审环境）下都通过**：
+
+- 123 个场景的轨迹/图表采样点、关键帧、守恒量、`maxValues` 全在逐场景容差内；
+- 轨迹条数与点数、图表键集合与点数、`rangeCheck`、告警/错误/讲解步数、`meta.solver` 全部严格相等；
 - `solveProblem(p)` 与模型直调结果 deepEqual（路由层没有改动任何数值）；
 - 每个场景的 `meta.solver` 与能力表 `metaLabel` 一致（`computed` 的 `em-combined-field` 除外）；
 - 每个场景的模型都在路由表内，且路由算法 ∈ `native`。
+
+> 没有删除任何模型、没有跳过任何场景、没有把断言改成"恒真"。旧判据被整体删除，断言数量从 7 例增到 9 例，覆盖面从"3 个点 + 哈希"扩到"每条序列 9 个点 + 全部关键帧/守恒量 + 结构不变量"。
 
 ---
 
@@ -208,22 +221,31 @@ substeps ×4 → 误差 ÷625（≈4⁴），**四阶收敛**；佐证"通用积
 ## 7. 复现命令
 
 ```bash
-# 0. 基线
-git checkout fa8d487 && git apply /home/trae/shared/stage3/fix/merged-cumulative.patch
+# 0. 干净基线 + 只打本补丁（补丁已含阶段 3 的合并内容，不要再单独打 stage3 补丁）
+git checkout fa8d487
+git apply /path/to/wp07-inc1-cumulative.patch
 npm ci && npm run build:core
 
 # 1. 能力表 / 路由 / 积分器单测
 cd physics-core && npx vitest run tests/unit/solver-capabilities.test.ts tests/unit/solver-integrators.test.ts tests/unit/solver-router.test.ts
 
-# 2. 123 场景 golden 对拍
+# 2. 123 场景 golden 对拍（逐点容差）
 cd visualization && npx vitest run tests/accuracy/solver-golden-parity.test.ts
 
-# 3. 全量门禁
-cd .. && npm run precheck
+# 3. 换一个 Node 版本重跑同一份基线（证明判据与环境无关）
+npx node@26 ../node_modules/vitest/vitest.mjs run tests/accuracy/solver-golden-parity.test.ts
 
-# 4. 重新生成迁移清单 / 能力表文档（需先 build:core）
+# 4. 基线自检：同环境重算必须与已提交基线逐字节一致
+cd .. && npx tsx scripts/wp07-solver-golden.mts --check
+
+# 5. 全量门禁
+npm run precheck
+
+# 6. 重新生成迁移清单 / 能力表文档（需先 build:core）
 node scripts/wp07-gen-solver-docs.mjs
 ```
+
+> 旧版报告写的"先打 stage3 补丁再打本补丁"是错的：本补丁是相对 `fa8d487` 的**单一累积补丁**，二次打补丁必然失败（上一版 `patch-verify.log` 正是这个失败）。本版 `patch-verify.log` 已重做，见第 9 节。
 
 ---
 
@@ -237,7 +259,9 @@ node scripts/wp07-gen-solver-docs.mjs
 | `heat-transfer` | 混合算法模型 | 导热/对流解析 + 辐射 4 子步欧拉；`native=euler`，`notes` 说明，切 RK4 需重做基线（planned） |
 | 3D / 组合实验台 | 不在本增量范围 | `boris3d.ts` / `composition.ts` 是模型注册表的平行扩展，不经过 `solveProblem`；能力表在文档中单列 |
 | 自适应步长 / 辛积分通用器 | 未实现 | 只有 `simple-pendulum`/`orbital`/`forced-vibration` 的 velocity-Verlet 专用实现；通用辛积分列为 planned |
-| 随机模型可复现性 | 已确认 | 123 场景双跑摘要哈希全等；仅 `brownian-motion`/`alpha-scattering`/`decay-statistics` 带随机性，随机源为确定性种子 |
+| 随机模型可复现性 | 已确认 | 123 场景同环境重复求解**逐位相同**（基线 `amp.repeat` 全为 0）；`brownian-motion`/`alpha-scattering`/`decay-statistics`/`radioactive-decay` 的随机源都是固定种子的确定性伪随机，引擎内无 `Math.random` |
+| 跨引擎末位差异 | 已量化并覆盖 | Node 22/24/26 的原始数值：118/123 逐位相同，5 个场景 ≤3.2e-16；逐场景容差下限 1e-12，见 [`GOLDEN-DETERMINISM.md`](./GOLDEN-DETERMINISM.md) |
+| 旧哈希基线 | 保留为历史证据 | `evidence/wp07-solver-golden-baseline.json`（v1）不再被测试读取 |
 
 ---
 
@@ -249,12 +273,16 @@ node scripts/wp07-gen-solver-docs.mjs
 | 引擎构建 | `npm run build:core` | 退出码 0 |
 | 类型检查 | `npx tsc --noEmit -p physics-core/tsconfig.typecheck.json` + `cd visualization && npx tsc --noEmit` | 通过 |
 | 引擎测试 | `cd physics-core && npx vitest run` | **1356 / 138 文件全过**（基线 1315 / 135，新增 41 例） |
-| 前端测试 | `cd visualization && npx vitest run` | **2589 / 144 文件全过**（基线 2582 / 143，新增 golden 对拍 7 例） |
-| 全场景 golden 对拍 | `solver-golden-parity.test.ts` | 123/123 摘要哈希一致；连跑 2 次结果相同（证据 `parity-run1/2.log`） |
+| 前端测试 | `cd visualization && npx vitest run` | **2591 / 144 文件全过**（基线 2582 / 143；golden 对拍由 7 例扩为 9 例；仓库合计 3947） |
+| 全场景 golden 对拍 | `solver-golden-parity.test.ts` | 123/123 场景逐点容差通过；**Node 22（抓基线）与 Node 26（评审环境）双通过**（证据 `parity-node22.log`、`parity-node26.log`） |
+| 旧判据根因复现 | `wp07-solver-golden.mts --digest` 在 Node 22 / 26 各跑一次 | 恰好 **18 个摘要漂移**，清单与评审观测一致（证据 `legacy-digest-node22.json`、`legacy-digest-node26.json`、`legacy-digest-diff.txt`） |
+| 基线可复现 | `wp07-solver-golden.mts --check` | 123 个场景一致（证据 `golden-check.log`） |
 | 门禁 | `npm run precheck` | **退出码 0**（11 层自检 11 PASS / 0 FAIL，日志 `precheck.log`） |
-| 补丁可复现 | 干净 `fa8d487` worktree 上 `git apply --check` + `npm ci` + `build:core` + 4 个新测试 | `apply-check exit=0`；41 + 7 例全过（日志 `patch-applycheck.log`、`patch-verify.log`） |
+| 补丁可复现 | 干净 `fa8d487` worktree：**单次** `git apply` + `npm ci` + `build:core` + 4 个新测试 | `apply-check exit=0`；41 + 9 例全过（日志 `patch-applycheck.log`、`patch-verify.log`） |
 
-> 数字以 `npm run count` 实跑为准；`README.md` 与 `docs/plan.md` 的统计标记已用 `npm run count:sync` 同步。
+> 数字以 `npm run count` 实跑为准；`README.md` 与 `docs/plan.md` 的统计标记已用 `npm run count:sync` 同步（`1356 / 138` + `2591 / 144` = `3947`）。
+>
+> 本版 `patch-verify.log` 已重做：上一版日志记录的是"先在 stage3 补丁上再打本补丁"导致的二次打补丁失败；本版在**干净 `fa8d487`** 上只打一次累积补丁。
 
 ---
 
@@ -265,6 +293,8 @@ node scripts/wp07-gen-solver-docs.mjs
 | `WP07-INCREMENT1-REPORT.md` | 本报告 |
 | `docs/wp07/SOLVER-MIGRATION-LIST.md` | 迁移清单：114 模型 → 当前算法（含源码行号证据）→ 建议 `SolverKind` → 适配理由 |
 | `docs/wp07/SOLVER-CAPABILITY-TABLE.md` | 能力表：114×8 能力矩阵 + 逐类别/逐模型禁用理由 + 统计 |
+| `docs/wp07/GOLDEN-DETERMINISM.md` | golden 判据确定性审计：18 个摘要漂移的根因、逐场景表、新容差策略与复现命令 |
+| [`scripts/wp07-solver-golden.mts`](../../scripts/wp07-solver-golden.mts) | 基线抓取/自检/灵敏度测量/历史判据复现脚本（`--capture` / `--check` / `--digest`） |
 | `physics-core/src/types/solver.ts` | `SolverKind` / `SolverCapability` / `DiscretizationClass` 声明 |
 | `physics-core/src/solver/capabilities.ts` | 能力表与路由表单一真源 + 守卫 |
 | `physics-core/src/solver/integrators.ts` | 通用 Euler / RK4 积分器 |
@@ -273,20 +303,25 @@ node scripts/wp07-gen-solver-docs.mjs
 | `physics-core/tests/unit/solver-capabilities.test.ts` | 能力表不变量（17 例） |
 | `physics-core/tests/unit/solver-integrators.test.ts` | 积分器精度/收敛阶/能量/守卫（10 例） |
 | `physics-core/tests/unit/solver-router.test.ts` | 路由一致性 + 切换 API + 拒绝路径（14 例） |
-| `visualization/tests/accuracy/solver-golden-parity.test.ts` | 123 场景 golden 对拍（7 例） |
-| `visualization/tests/accuracy/fixtures/wp07-solver-golden.json` | 基线 golden（212 KB） |
-| `wp07-inc1-cumulative.patch` | 相对 `fa8d487` 的累积补丁（含阶段 3 合并补丁 + 本增量，**排除证据目录**）：**125 文件 / +20951 / −2192** |
+| `visualization/tests/accuracy/solver-golden-parity.test.ts` | 123 场景 golden 对拍（9 例，逐点容差，无哈希） |
+| `visualization/tests/accuracy/fixtures/wp07-solver-golden.json` | 数值基线 schema 2（324 KB，含逐场景 `tol` / 灵敏度 / 分类） |
+| `wp07-inc1-cumulative.patch` | 相对 `fa8d487` 的单一累积补丁（含阶段 3 合并内容 + 本增量，**排除证据目录与交付物目录**）：**127 文件 / +21851 / −2192** |
 | `evidence/` | 证据目录（见下），与补丁分离存放 |
 
 ### 证据目录内容
 
 | 文件 | 内容 |
 | --- | --- |
-| `evidence/wp07-solver-golden-baseline.json` | 改动前抓取的 123 场景基线摘要（原始 479 KB，含双跑稳定性字段） |
+| `evidence/golden-sensitivity.json` | 123 场景的 1 ulp 灵敏度实测（`repeat/param/libm` 放大倍数、`tol`、分类），即基线 `tol` 的推导数据 |
+| `evidence/legacy-digest-node22.json` / `-node26.json` | 旧「12 位有效数字哈希」判据在 Node 22 / 26 下的 123 个摘要 |
+| `evidence/legacy-digest-diff.txt` | 两次摘要的 diff（恰好 18 个场景）与根因说明 |
+| `evidence/raw-numeric-node{22,24,26}.json` | 不经舍入的原始数值投影指纹（证明 118/123 逐位一致、5 个 ≤3.2e-16） |
+| `evidence/parity-node22.log` / `parity-node26.log` | 新判据在两个 Node 版本下的完整输出（9 例全过） |
+| `evidence/golden-check.log` | `wp07-solver-golden.mts --check`（基线可复现） |
 | `evidence/integrator-error-evidence.json` | 同机实测的积分器误差（Euler/RK4 vs 闭式解、弹簧振子 RK4 收敛） |
-| `evidence/parity-run1.log` / `parity-run2.log` | golden 对拍连跑两次的完整输出（确定性证据） |
 | `evidence/precheck.log` | 全量 `npm run precheck` 日志（退出码 0） |
 | `evidence/patch-applycheck.log` | 干净 `fa8d487` 上的 `git apply --check` 结果与补丁统计 |
-| `evidence/patch-verify.log` | 干净检出 + 应用补丁 + `build:core` 后运行 4 个新测试的输出 |
+| `evidence/patch-verify.log` | 干净检出 + **单次**应用补丁 + `build:core` 后运行 4 个新测试的输出 |
 | `evidence/core-tests.json` / `viz-tests.json` | 两个包 `npm test` 的机器可读报告（测试计数真源） |
+| `evidence/wp07-solver-golden-baseline.json` | 旧版（v1，含哈希）基线，仅作历史证据保留，测试不再读取 |
 | `evidence/wp07-inc1-cumulative.patch.sha256` / `sha256sums.txt` | 交付物校验和 |

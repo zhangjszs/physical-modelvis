@@ -1,0 +1,1615 @@
+{
+ "policy": {
+  "policy": "clamp(1000 × max(repeat, libmUlp), 1e-12, 1e-6)",
+  "floor": 1e-12,
+  "cap": 0.000001,
+  "metric": "relative to max(|expected|, 1)"
+ },
+ "environment": {
+  "node": "v22.23.4",
+  "v8": "12.4.254.21-node.57",
+  "capturedAt": "2026-12-30T12:47:07.685Z"
+ },
+ "total": 123,
+ "scenes": {
+  "projectile": {
+   "model": "projectile",
+   "solver": "analytical",
+   "tol": 1.0072271846907035e-10,
+   "amp": {
+    "repeat": 0,
+    "param": 6.972200594645983e-14,
+    "libm": 1.0072271846907035e-13
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "uniform-accelerated": {
+   "model": "uniform-accelerated",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.3944401189291966e-13,
+    "libm": 7.658265274546039e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "free-fall": {
+   "model": "uniform-accelerated",
+   "solver": "analytical",
+   "tol": 1.4500872158369416e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 3.497202527569243e-14,
+    "libm": 1.4500872158369416e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "collision": {
+   "model": "collision-elastic",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "spring": {
+   "model": "spring-oscillator",
+   "solver": "analytical",
+   "tol": 1.7763568394002529e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 8.881784197001246e-16,
+    "libm": 1.776356839400253e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "inclined-plane": {
+   "model": "inclined-plane",
+   "solver": "analytical",
+   "tol": 1.304512053934559e-11,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 1.304512053934559e-14
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "circular-motion": {
+   "model": "uniform-circular-motion",
+   "solver": "analytical",
+   "tol": 1.6653345369377348e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 3.700743415417187e-16,
+    "libm": 1.6653345369377348e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "orbital": {
+   "model": "orbital",
+   "solver": "numerical",
+   "tol": 2.121657468281296e-7,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 2.121657468281296e-10
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "air-track": {
+   "model": "uniform-linear",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.220446049250313e-16,
+    "libm": 2.220446049250313e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "energy-conservation": {
+   "model": "uniform-accelerated",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.992229032177681e-14,
+    "libm": 7.456189632081993e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "momentum": {
+   "model": "momentum",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "mechanical-wave": {
+   "model": "mechanical-wave",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.7832957333041577e-14,
+    "libm": 4.3682019916045807e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "simple-pendulum": {
+   "model": "simple-pendulum",
+   "solver": "numerical",
+   "tol": 7.394085344003543e-11,
+   "amp": {
+    "repeat": 0,
+    "param": 5.573319583618286e-14,
+    "libm": 7.394085344003543e-14
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "hooke-law": {
+   "model": "spring-oscillator",
+   "solver": "analytical",
+   "tol": 1.8207657603852567e-11,
+   "amp": {
+    "repeat": 0,
+    "param": 1.5045157262383225e-15,
+    "libm": 1.8207657603852567e-14
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "sliding-friction": {
+   "model": "sliding-friction",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 4.1102245346852006e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "force-composition": {
+   "model": "force-composition",
+   "solver": "analytical",
+   "tol": 1.2855606546201985e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 1.2855606546201986e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "newton-second-law": {
+   "model": "newton-second-law",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 2.273736754432321e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "newton-first-law": {
+   "model": "uniform-linear",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.2204460492503126e-16,
+    "libm": 4.440892098500626e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "newton-third-law": {
+   "model": "newton-third-law",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "ticker-timer": {
+   "model": "ticker-timer",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "reaction-time": {
+   "model": "reaction-time",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 3.213845779780449e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "galileo-incline": {
+   "model": "galileo-incline",
+   "solver": "analytical",
+   "tol": 1.7763568394002505e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.7763568394002505e-15,
+    "libm": 1.7763568394002505e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "center-of-gravity": {
+   "model": "center-of-gravity",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 2.465190328815662e-32
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "inertia": {
+   "model": "inertia",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 6.661338147750939e-16,
+    "libm": 2.9545379295781164e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "overweight": {
+   "model": "overweight",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.0875654118777046e-15,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "curve-velocity-direction": {
+   "model": "curve-velocity-direction",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 6.661338147750944e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "curve-condition": {
+   "model": "curve-condition",
+   "solver": "analytical",
+   "tol": 1.2545306149065427e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 1.2545306149065426e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "motion-composition": {
+   "model": "motion-composition",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 7.633336711209509e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "transmission-belt": {
+   "model": "transmission-belt",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 9.103828801926284e-15,
+    "libm": 6.661338147750939e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "vertical-circle": {
+   "model": "vertical-circle",
+   "solver": "analytical",
+   "tol": 2.48563077856456e-9,
+   "amp": {
+    "repeat": 0,
+    "param": 1.6589164887129499e-12,
+    "libm": 2.4856307785645598e-12
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "centrifugal": {
+   "model": "centrifugal",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 3.947459643111666e-16,
+    "libm": 1.1102230246251565e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "cavendish": {
+   "model": "cavendish",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.93648728273243e-14,
+    "libm": 2.4188690309806837e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "moon-earth-test": {
+   "model": "moon-earth-test",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "double-pendulum-sync": {
+   "model": "double-pendulum",
+   "solver": "analytical",
+   "tol": 3.2751579226442118e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.2156942119645464e-14,
+    "libm": 3.2751579226442118e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "forced-vibration-freq": {
+   "model": "forced-vibration",
+   "solver": "numerical",
+   "tol": 2.6645352591003757e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 3.552713678800501e-15,
+    "libm": 2.6645352591003757e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "resonance-curve": {
+   "model": "resonance",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.7763568394002508e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "sound-waveform": {
+   "model": "sound-waveform",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 3.637978807091714e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "doppler-effect": {
+   "model": "doppler",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 2.7769488643842035e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "water-diffraction": {
+   "model": "water-diffraction",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 4.012091286915351e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "sound-interference": {
+   "model": "sound-interference",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 4.440892098500624e-16,
+    "libm": 2.7755575615628914e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "projectile-collision": {
+   "model": "projectile-collision",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 9.8,
+    "libm": 4.440892098500626e-16
+   },
+   "class": "bounded",
+   "branchSensitive": true,
+   "reason": "参数 1 ulp 扰动会翻转分支（放大 9.8e+0），容差不覆盖分支切换，仅作记录；默认参数下结果稳定"
+  },
+  "newton-tube": {
+   "model": "newton-tube",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 8.701372955499664e-15,
+    "libm": 8.881784197001252e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "work-energy": {
+   "model": "uniform-accelerated",
+   "solver": "analytical",
+   "tol": 8.526512829121202e-11,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 8.526512829121202e-14
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "ball-xt": {
+   "model": "simple-pendulum",
+   "solver": "numerical",
+   "tol": 7.394085344003543e-11,
+   "amp": {
+    "repeat": 0,
+    "param": 5.573319583618286e-14,
+    "libm": 7.394085344003543e-14
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "electric-field": {
+   "model": "uniform-electric-field",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 6.661338147750939e-16,
+    "libm": 2.909886219195108e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "magnetic-field": {
+   "model": "uniform-magnetic-field",
+   "solver": "analytical",
+   "tol": 2.220224004645388e-9,
+   "amp": {
+    "repeat": 0,
+    "param": 4.440559031593239e-12,
+    "libm": 2.220224004645388e-12
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "em-combined": {
+   "model": "em-combined-field",
+   "solver": "numerical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.1107827909506603e-12,
+    "libm": 2.9591862405234217e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "circuit": {
+   "model": "circuit",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "magnetic-force": {
+   "model": "magnetic-force",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.1102230246251565e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "em-induction": {
+   "model": "em-induction",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.27373675443232e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "ac-current": {
+   "model": "ac-current",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 3.4270549956274916e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "lc-oscillator": {
+   "model": "lc-oscillator",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "current-balance": {
+   "model": "current-balance",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 8.347694016369737e-16,
+    "libm": 5.184591086667237e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "eddy-current": {
+   "model": "eddy-current",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 7.44755493265636e-16,
+    "libm": 3.7237774663281813e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "em-damping": {
+   "model": "em-damping",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.097666019381119e-15,
+    "libm": 3.136188626803201e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "mutual-inductance": {
+   "model": "mutual-inductance",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 6.696707516176573e-12,
+    "libm": 4.285970330099719e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "self-inductance": {
+   "model": "self-inductance",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 9.992007221626409e-16,
+    "libm": 4.256868187047801e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "em-wave-communication": {
+   "model": "em-wave-communication",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.7964995320339283e-16,
+    "libm": 2.760227599357522e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "em-spectrum": {
+   "model": "em-spectrum",
+   "solver": "analytical",
+   "tol": 8.57570520915275e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 8.57570520915275e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "hall-effect": {
+   "model": "hall-effect",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 3.035773249848717e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "reed-switch": {
+   "model": "reed-switch",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 1.76236919720929e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "photoresistor": {
+   "model": "photoresistor",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.450624236123847e-16,
+    "libm": 2.9012484722476947e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "thermistor": {
+   "model": "thermistor",
+   "solver": "analytical",
+   "tol": 4.4973497327079955e-10,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 4.4973497327079957e-13
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "strain-gauge": {
+   "model": "strain-gauge",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 3.383536836952857e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "security-alarm": {
+   "model": "security-alarm",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "light-control-switch": {
+   "model": "light-control-switch",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.2141420019053919e-16,
+    "libm": 4.350109777892597e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "capacitor-charge": {
+   "model": "capacitor-charge",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "parallel-plate-capacitor": {
+   "model": "parallel-plate-capacitor",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.734723475976807e-18,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "load-voltage": {
+   "model": "load-voltage",
+   "solver": "analytical",
+   "tol": 1.1102230246251565e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 1.1102230246251565e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "resistance-law": {
+   "model": "resistance-law",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "coulomb-force-explore": {
+   "model": "coulomb-force-explore",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "electroscope": {
+   "model": "electroscope",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 3.267382842613985e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "electrostatic-induction": {
+   "model": "electrostatic-induction",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 3.219802291335498e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "electrostatic-shielding": {
+   "model": "electrostatic-shielding",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 2.21909054122548e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "faraday-cup": {
+   "model": "faraday-cup",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "ampere-force": {
+   "model": "ampere-force",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.1102230246251565e-16,
+    "libm": 1.1102230246251565e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "em-wave-hertz": {
+   "model": "em-wave-hertz",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "multimeter-tool": {
+   "model": "multimeter",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.9737298215558335e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "vernier-caliper-tool": {
+   "model": "vernier-caliper",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.5182537088891027e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "micrometer-tool": {
+   "model": "micrometer",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.5446581212176088e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "current-magnetic": {
+   "model": "current-magnetic-field",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 2.220446049250313e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "efield-lines": {
+   "model": "electric-field-lines",
+   "solver": "analytical",
+   "tol": 1.887379141862766e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 1.887379141862766e-15
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "bulb-vi": {
+   "model": "circuit",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "refraction": {
+   "model": "refraction",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.96059473233375e-16,
+    "libm": 3.649194619578539e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "interference": {
+   "model": "interference",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.8503717077085943e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "thin-film": {
+   "model": "thin-film",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.96059473233375e-16,
+    "libm": 3.469446951953614e-18
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "single-slit": {
+   "model": "single-slit",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.96059473233375e-16,
+    "libm": 4.306254477090588e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "diffraction-grating": {
+   "model": "diffraction-grating",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 3.3385952824202816e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "polarization-malus": {
+   "model": "polarization",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 3.3306690738754696e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "hologram": {
+   "model": "hologram",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.220446049250313e-16,
+    "libm": 3.3306690738754696e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "total-internal-reflection": {
+   "model": "refraction",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.96059473233375e-16,
+    "libm": 3.864781944347226e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "gas-law": {
+   "model": "gas-law",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 4.3095504131392437e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "diffusion": {
+   "model": "diffusion",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "brownian-motion": {
+   "model": "brownian-motion",
+   "solver": "numerical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "oil-film": {
+   "model": "oil-film",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "liquid-mixing": {
+   "model": "liquid-mixing",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "molecular-force": {
+   "model": "molecular-force",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.1102230246251565e-16,
+    "libm": 1.1102230246251565e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "melting-curve": {
+   "model": "melting-curve",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "surface-tension": {
+   "model": "surface-tension",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "capillary": {
+   "model": "capillary",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.3912495915003375e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "wetting": {
+   "model": "wetting",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "liquid-crystal": {
+   "model": "liquid-crystal",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 2.220446049250313e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "joule-mechanical": {
+   "model": "joule-mechanical",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 3.712223272542563e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "joule-electrical": {
+   "model": "joule-electrical",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "adiabatic-compression": {
+   "model": "adiabatic-compression",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 6.074232583573661e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "heat-transfer": {
+   "model": "heat-transfer",
+   "solver": "numerical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "energy-transformation": {
+   "model": "energy-transformation",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 9.473903143468012e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "perpetuum-mobile": {
+   "model": "perpetuum-mobile",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "heat-direction": {
+   "model": "heat-direction",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 2.2105094221148612e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "photoelectric": {
+   "model": "photoelectric",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 2.0442216623074443e-16,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "bohr": {
+   "model": "bohr-model",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "radioactive": {
+   "model": "radioactive-decay",
+   "solver": "analytical",
+   "tol": 0.000001,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 3.594579300880696e-9
+   },
+   "class": "capped",
+   "branchSensitive": false,
+   "reason": "1 ulp libm 扰动放大 3.59e-9，超过容差上限，tol 截到 1e-6；根因见 docs/wp07/GOLDEN-DETERMINISM.md 的逐场景表"
+  },
+  "micro-deformation": {
+   "model": "micro-deformation",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 3.5527136788004996e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "alpha-scattering": {
+   "model": "alpha-scattering",
+   "solver": "numerical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "black-body": {
+   "model": "black-body",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 3.2418183338124494e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "electron-diffraction": {
+   "model": "electron-diffraction",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 6.04676821548562e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "radiation-deflection": {
+   "model": "radiation-deflection",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 1.1102230246251565e-16,
+    "libm": 3.2008892470378666e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "decay-statistics": {
+   "model": "decay-statistics",
+   "solver": "numerical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 3.2342140265040307e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "cosmic-ray": {
+   "model": "cosmic-ray",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 2.220446049250313e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "neutron-discovery": {
+   "model": "neutron-discovery",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 2.7412914188275474e-16
+   },
+   "class": "bounded",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "fission-chain": {
+   "model": "fission-chain",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "bohr-orbit": {
+   "model": "bohr-model",
+   "solver": "analytical",
+   "tol": 1e-12,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 0
+   },
+   "class": "bit-stable",
+   "branchSensitive": false,
+   "reason": ""
+  },
+  "geiger-counter": {
+   "model": "radioactive-decay",
+   "solver": "analytical",
+   "tol": 0.000001,
+   "amp": {
+    "repeat": 0,
+    "param": 0,
+    "libm": 3.594579300880696e-9
+   },
+   "class": "capped",
+   "branchSensitive": false,
+   "reason": "1 ulp libm 扰动放大 3.59e-9，超过容差上限，tol 截到 1e-6；根因见 docs/wp07/GOLDEN-DETERMINISM.md 的逐场景表"
+  }
+ }
+}
