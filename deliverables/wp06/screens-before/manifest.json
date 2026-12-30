@@ -1,0 +1,264 @@
+{
+  "baseUrl": "http://127.0.0.1:4318/",
+  "before": true,
+  "viewports": [
+    {
+      "width": 320,
+      "height": 640
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "results": [
+    {
+      "group": "环境",
+      "name": "前端加载",
+      "ok": true,
+      "detail": "http://127.0.0.1:4318/"
+    },
+    {
+      "group": "主题",
+      "name": "320x640 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "320x640 · dark · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "320x640 · dark · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "320x640 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "320x640 · light · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "320x640 · light · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "390x844 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "390x844 · dark · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "390x844 · dark · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "390x844 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "390x844 · light · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "390x844 · light · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "768x1024 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "768x1024 · dark · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "768x1024 · dark · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "768x1024 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "768x1024 · light · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "768x1024 · light · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "1366x768 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1366x768 · dark · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "1366x768 · dark · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "1366x768 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1366x768 · light · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "1366x768 · light · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "1440x900 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1440x900 · dark · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "1440x900 · dark · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "1440x900 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1440x900 · light · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "1440x900 · light · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "1920x1080 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1920x1080 · dark · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "1920x1080 · dark · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "主题",
+      "name": "1920x1080 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1920x1080 · light · 旧版数据抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "教学",
+      "name": "1920x1080 · light · 旧版 5 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "控制台",
+      "name": "无 error 日志",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

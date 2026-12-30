@@ -1,0 +1,276 @@
+{
+  "baseUrl": "http://127.0.0.1:4317/",
+  "before": false,
+  "viewports": [
+    {
+      "width": 320,
+      "height": 640
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "results": [
+    {
+      "group": "环境",
+      "name": "前端加载",
+      "ok": true,
+      "detail": "http://127.0.0.1:4317/"
+    },
+    {
+      "group": "主题",
+      "name": "320x640 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "320x640 · dark · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "320x640 · dark · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "主题",
+      "name": "320x640 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "320x640 · light · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "320x640 · light · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "主题",
+      "name": "390x844 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "390x844 · dark · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "390x844 · dark · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "主题",
+      "name": "390x844 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "390x844 · light · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "390x844 · light · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "主题",
+      "name": "768x1024 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "768x1024 · dark · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "768x1024 · dark · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "主题",
+      "name": "768x1024 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "768x1024 · light · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "768x1024 · light · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "主题",
+      "name": "1366x768 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1366x768 · dark · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "1366x768 · dark · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "主题",
+      "name": "1366x768 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1366x768 · light · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "1366x768 · light · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "主题",
+      "name": "1440x900 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1440x900 · dark · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "1440x900 · dark · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "教学",
+      "name": "1440x900 · dark · 数据记录",
+      "ok": true,
+      "detail": "记录行 1"
+    },
+    {
+      "group": "主题",
+      "name": "1440x900 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1440x900 · light · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "1440x900 · light · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "教学",
+      "name": "1440x900 · light · 数据记录",
+      "ok": true,
+      "detail": "记录行 2"
+    },
+    {
+      "group": "主题",
+      "name": "1920x1080 · dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1920x1080 · dark · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "1920x1080 · dark · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "主题",
+      "name": "1920x1080 · light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分析",
+      "name": "1920x1080 · light · 分析工具",
+      "ok": true,
+      "detail": "卡片 7 · SVG true · 单位 true"
+    },
+    {
+      "group": "教学",
+      "name": "1920x1080 · light · 12 段/观察现象",
+      "ok": true,
+      "detail": "段数 12 · 关键帧 true"
+    },
+    {
+      "group": "控制台",
+      "name": "无 error 日志",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
