@@ -1,0 +1,127 @@
+{
+    "eulerVsRk4": {
+        "case": "friction-slide",
+        "configHash": "7b8b9322a4496f66",
+        "points": 301,
+        "firstDiffIndex": 2,
+        "differingPoints": 14,
+        "maxAbsDiff": 2.220446049250313e-16,
+        "maxUlp": 2,
+        "note": "同一配置、同一 substeps=1；最大位置误差见 free-lab-convergence.json"
+    },
+    "bounce": {
+        "initialEnergy": 49,
+        "rows": [
+            {
+                "solver": "euler",
+                "substeps": 1,
+                "stepSize": 0.01,
+                "maxDrift": 3.390603999999982,
+                "finalEnergy": 52.39060399999998,
+                "conserved": false,
+                "tolerance": 0.000049,
+                "contactEvents": 2,
+                "warned": true
+            },
+            {
+                "solver": "euler",
+                "substeps": 2,
+                "stepSize": 0.005,
+                "maxDrift": 1.2225010000001006,
+                "finalEnergy": 50.2225010000001,
+                "conserved": false,
+                "tolerance": 0.000049,
+                "contactEvents": 2,
+                "warned": true
+            },
+            {
+                "solver": "euler",
+                "substeps": 4,
+                "stepSize": 0.0025,
+                "maxDrift": 0.6234514999999661,
+                "finalEnergy": 49.623451499999966,
+                "conserved": false,
+                "tolerance": 0.000049,
+                "contactEvents": 2,
+                "warned": true
+            },
+            {
+                "solver": "euler",
+                "substeps": 8,
+                "stepSize": 0.00125,
+                "maxDrift": 0.44307637499974817,
+                "finalEnergy": 49.44307637499975,
+                "conserved": false,
+                "tolerance": 0.000049,
+                "contactEvents": 2,
+                "warned": true
+            },
+            {
+                "solver": "euler",
+                "substeps": 16,
+                "stepSize": 0.000625,
+                "maxDrift": 0.23366415624983006,
+                "finalEnergy": 49.23366415624983,
+                "conserved": false,
+                "tolerance": 0.000049,
+                "contactEvents": 2,
+                "warned": true
+            },
+            {
+                "solver": "rk4",
+                "substeps": 1,
+                "stepSize": 0.01,
+                "maxDrift": 0.9800000000000608,
+                "finalEnergy": 49.979999999999976,
+                "conserved": false,
+                "tolerance": 0.000049,
+                "contactEvents": 2,
+                "warned": true
+            },
+            {
+                "solver": "rk4",
+                "substeps": 2,
+                "stepSize": 0.005,
+                "maxDrift": 0.02440200000025783,
+                "finalEnergy": 49.0244020000001,
+                "conserved": false,
+                "tolerance": 0.000049,
+                "contactEvents": 2,
+                "warned": true
+            },
+            {
+                "solver": "rk4",
+                "substeps": 4,
+                "stepSize": 0.0025,
+                "maxDrift": 0.02440199999997361,
+                "finalEnergy": 49.024401999999895,
+                "conserved": false,
+                "tolerance": 0.000049,
+                "contactEvents": 2,
+                "warned": true
+            },
+            {
+                "solver": "rk4",
+                "substeps": 8,
+                "stepSize": 0.00125,
+                "maxDrift": 0.14332653124977668,
+                "finalEnergy": 49.14332653124978,
+                "conserved": false,
+                "tolerance": 0.000049,
+                "contactEvents": 2,
+                "warned": true
+            },
+            {
+                "solver": "rk4",
+                "substeps": 16,
+                "stepSize": 0.000625,
+                "maxDrift": 0.08384550781391908,
+                "finalEnergy": 49.08384550781233,
+                "conserved": false,
+                "tolerance": 0.000049,
+                "contactEvents": 2,
+                "warned": true
+            }
+        ]
+    }
+}
