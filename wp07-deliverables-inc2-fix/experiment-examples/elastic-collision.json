@@ -1,0 +1,36 @@
+{
+    "schemaVersion": 1,
+    "title": "一维弹性碰撞：m₁ = 1 kg、v₁ = 3 m/s，m₂ = 2 kg 静止",
+    "bodies": [
+        {
+            "id": "a",
+            "label": "物体 A",
+            "mass": 1,
+            "radius": 0.1,
+            "position": { "x": 0, "y": 1 },
+            "velocity": { "x": 3, "y": 0 },
+            "color": "#2563eb"
+        },
+        {
+            "id": "b",
+            "label": "物体 B",
+            "mass": 2,
+            "radius": 0.1,
+            "position": { "x": 1, "y": 1 },
+            "velocity": { "x": 0, "y": 0 },
+            "color": "#059669"
+        }
+    ],
+    "springs": [],
+    "constraints": [
+        { "id": "guide-a", "label": "导轨 A", "body": "a", "kind": "horizontal-guide" },
+        { "id": "guide-b", "label": "导轨 B", "body": "b", "kind": "horizontal-guide" }
+    ],
+    "environment": {
+        "gravity": { "enabled": false, "value": 0 },
+        "damping": { "enabled": false, "coefficient": 0 },
+        "ground": { "enabled": false, "y": 0, "friction": 0, "restitution": 0 }
+    },
+    "collisions": { "enabled": true, "restitution": 1 },
+    "time": { "duration": 1, "sampleCount": 100 }
+}
