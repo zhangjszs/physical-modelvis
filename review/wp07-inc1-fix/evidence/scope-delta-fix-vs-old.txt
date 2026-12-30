@@ -1,0 +1,15 @@
+# fix 补丁相对上一版补丁的树差异（均为文档/测试/脚本，无 physics-core 源码）
+M docs/plan.md
+A docs/wp07: GOLDEN-DETERMINISM.md
+M docs/wp07/SOLVER-MIGRATION-LIST.md
+M docs/wp07/WP07-INCREMENT1-REPORT.md
+M README.md
+M scripts/wp07-gen-solver-docs.mjs
+A scripts: wp07-solver-golden.mts
+M visualization/tests/accuracy/fixtures/wp07-solver-golden.json
+M visualization/tests/accuracy/solver-golden-parity.test.ts
+A visualization: tsconfig.tsbuildinfo
+
+# physics-core/src 与 core 测试目录逐字节比对
+src: 完全相同
+tests: 完全相同

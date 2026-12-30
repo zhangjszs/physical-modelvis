@@ -1,0 +1,13 @@
+# precheck（本次在 Node 26.7.0 上实跑）
+> npm run build:core && npm run typecheck && npm run lint && npm run format:check && npm run check:docs && npm run sweep:test && npm test && npm run test:bridge && npm run count:check && npm run build:viz && npm run check:bundle && npm run check:publish && npm run selfcheck
+> physical_modelvis@1.0.0 check:docs
+> node scripts/check-docs-links.mjs
+[check:docs] OK (55 files scanned, 0 broken relative links)
+[2m Test Files [22m [1m[32m138 passed[39m[22m[90m (138)[39m
+[2m Test Files [22m [1m[32m144 passed[39m[22m[90m (144)[39m
+✅ 文档测试数与实跑一致 (13 个数字, 3 处标记)
+PRECHECK_EXIT=0
+
+core total 1356 passed 1356 failed 0 files 138
+viz  total 2591 passed 2591 failed 0 files 144
+total 3947

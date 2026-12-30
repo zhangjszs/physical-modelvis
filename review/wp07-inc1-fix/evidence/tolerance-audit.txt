@@ -1,0 +1,34 @@
+场景数 123 | 实际偏差超容差场景 0
+maxDev=0 的场景 119 / 123
+maxDev>0 的场景 4 → 最大实际相对偏差 1.684e-16
+maxDev/tol 最大值 1.684e-4 @ black-body
+maxDev/tol > 0.01 的场景数 0
+
+== 偏差最高的 8 个场景
+  black-body               bounded    tol=1.0e-12 maxDev=1.68e-16 ratio=1.68e-4 值域max=5.00e+15
+  light-control-switch     bounded    tol=1.0e-12 maxDev=1.26e-16 ratio=1.26e-4 值域max=1.00e+6
+  adiabatic-compression    bounded    tol=1.0e-12 maxDev=1.22e-16 ratio=1.22e-4 值域max=2.20e+6
+  liquid-crystal           bounded    tol=1.0e-12 maxDev=1.11e-16 ratio=1.11e-4 值域max=5.84e+2
+  projectile               bounded    tol=1.0e-10 maxDev=0.00e+0 ratio=0.00e+0 值域max=2.20e+2
+  uniform-accelerated      bounded    tol=1.0e-12 maxDev=0.00e+0 ratio=0.00e+0 值域max=4.21e+2
+  free-fall                bounded    tol=1.5e-12 maxDev=0.00e+0 ratio=0.00e+0 值域max=4.32e+2
+  collision                bit-stable tol=1.0e-12 maxDev=0.00e+0 ratio=0.00e+0 值域max=1.30e+1
+
+== 抽查 10 个场景（含 2 个 capped）
+  radioactive            capped     tol=1.0e-6 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=1.00e+3 绝对容差≈1.00e-3
+  geiger-counter         capped     tol=1.0e-6 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=1.00e+3 绝对容差≈1.00e-3
+  projectile             bounded    tol=1.0e-10 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=2.20e+2 绝对容差≈2.21e-8
+  spring                 bounded    tol=1.8e-12 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=5.00e+0 绝对容差≈8.88e-12
+  circular-motion        bounded    tol=1.7e-12 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=1.88e+1 绝对容差≈3.14e-11
+  mechanical-wave        bounded    tol=1.0e-12 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=1.26e+1 绝对容差≈1.26e-11
+  em-combined            bounded    tol=1.0e-12 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=1.20e+3 绝对容差≈1.20e-9
+  circuit                bit-stable tol=1.0e-12 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=1.18e+2 绝对容差≈1.18e-10
+  brownian-motion        bit-stable tol=1.0e-12 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=5.00e+2 绝对容差≈5.00e-10
+  heat-transfer          bit-stable tol=1.0e-12 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=4.01e+3 绝对容差≈4.01e-9
+  alpha-scattering       bit-stable tol=1.0e-12 实际最大相对偏差=0.00e+0 占容差=0.0000%  值域max=1.80e+2 绝对容差≈1.80e-10
+
+== capped 场景的 reason 与 class 一致性
+  capped 数 2 | 有 reason 的 capped 2
+
+== 容差档位分布
+{"1e-12":104,"1e-10":1,"2e-12":4,"1e-11":1,"2e-7":1,"7e-11":2,"2e-11":1,"2e-9":2,"3e-12":2,"9e-11":1,"9e-12":1,"4e-10":1,"1e-6":2}
