@@ -276,7 +276,7 @@ node scripts/wp07-gen-solver-docs.mjs
 | 前端测试 | `cd visualization && npx vitest run` | **2591 / 144 文件全过**（基线 2582 / 143；golden 对拍由 7 例扩为 9 例；仓库合计 3947） |
 | 全场景 golden 对拍 | `solver-golden-parity.test.ts` | 123/123 场景逐点容差通过；**Node 22（抓基线）与 Node 26（评审环境）双通过**（证据 `parity-node22.log`、`parity-node26.log`） |
 | 旧判据根因复现 | `wp07-solver-golden.mts --digest` 在 Node 22 / 26 各跑一次 | 恰好 **18 个摘要漂移**，清单与评审观测一致（证据 `legacy-digest-node22.json`、`legacy-digest-node26.json`、`legacy-digest-diff.txt`） |
-| 基线可复现 | `wp07-solver-golden.mts --check` | 123 个场景一致（证据 `golden-check.log`） |
+| 基线可复现 | `wp07-solver-golden.mts --check` | **同一 Node 版本（v22.23.4）下** 123 个场景一致（跨版本差异见 `GOLDEN-DETERMINISM.md`；证据 `golden-check.log`） |
 | 门禁 | `npm run precheck` | **退出码 0**（11 层自检 11 PASS / 0 FAIL，日志 `precheck.log`） |
 | 补丁可复现 | 干净 `fa8d487` worktree：**单次** `git apply` + `npm ci` + `build:core` + 4 个新测试 | `apply-check exit=0`；41 + 9 例全过（日志 `patch-applycheck.log`、`patch-verify.log`） |
 

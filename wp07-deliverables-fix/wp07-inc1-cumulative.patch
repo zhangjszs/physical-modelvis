@@ -16,14 +16,16 @@ index cc703fe..65ee211 100644
          run: |
            echo "运行环境: BASE_URL=$BASE_URL, SMOKE_BROWSER_CHANNEL='$SMOKE_BROWSER_CHANNEL'"
 diff --git a/README.md b/README.md
-index 719de43..b2c1f36 100644
+index 719de43..025925c 100644
 --- a/README.md
 +++ b/README.md
-@@ -15,7 +15,7 @@
+@@ -14,8 +14,8 @@
+ | :--- | :--- | :--- |
  | **教材实验覆盖** | **176 个实验** | 覆盖人教版高中物理全套 6 册教材 / 27 章教学体系 |
  | **可视化场景** | **123 个场景** | 覆盖力学、电磁学、热学、光学、近代物理五大板块 |
- | **物理仿真模型** | **113 个模型** | 自研核心库，解析解为主，电磁复合场采用 Boris 数值积分 |
+-| **物理仿真模型** | **113 个模型** | 自研核心库，解析解为主，电磁复合场采用 Boris 数值积分 |
 -| **自动化测试** | **全量通过** | core 1271 / viz 2231 / 总计 3502 <!-- test-count --> |
++| **物理仿真模型** | **113 场景模型（引擎注册 114）** | 自研核心库，解析解为主，电磁复合场采用 Boris 数值积分；`collision-inelastic` 已注册但当前无场景使用 |
 +| **自动化测试** | **全量通过** | core 1356 / viz 2591 / 总计 3947 <!-- test-count --> |
  | **首屏加载体积** | **≤ 70 kB gzip** | 生产入口 chunks 深度精简，路由与 3D 实验器材按需懒加载 |
  
@@ -41,6 +43,15 @@ index 719de43..b2c1f36 100644
  ```
  
  ### CI 与部署
+@@ -218,7 +218,7 @@ Total:          3502 tests passed
+ 
+ ## 物理模型代表清单
+ 
+-`physics-core` 内置 113 个物理模型，自动向全局求解器注册。代表性模型分布如下：
++`physics-core` 注册 114 个物理模型（其中 113 个被现有场景使用），自动向全局求解器注册。代表性模型分布如下：
+ 
+ | 领域 | 代表模型 | 求解方式 | 典型教学应用场景 |
+ | :--- | :--- | :--- | :--- |
 diff --git a/docs/plan.md b/docs/plan.md
 index 9abc8f4..30f38b6 100644
 --- a/docs/plan.md
@@ -855,7 +866,7 @@ index 0000000..93bf97a
 +| `brownian-motion` | discrete-event | Euler | 布朗运动用 Euler–Maruyama 固定步推进（高斯增量 σ=√(2DΔt)），是随机微分方程的显式欧拉格式 |
 diff --git a/docs/wp07/WP07-INCREMENT1-REPORT.md b/docs/wp07/WP07-INCREMENT1-REPORT.md
 new file mode 100644
-index 0000000..5fdb794
+index 0000000..57379a5
 --- /dev/null
 +++ b/docs/wp07/WP07-INCREMENT1-REPORT.md
 @@ -0,0 +1,327 @@
@@ -1137,7 +1148,7 @@ index 0000000..5fdb794
 +| 前端测试 | `cd visualization && npx vitest run` | **2591 / 144 文件全过**（基线 2582 / 143；golden 对拍由 7 例扩为 9 例；仓库合计 3947） |
 +| 全场景 golden 对拍 | `solver-golden-parity.test.ts` | 123/123 场景逐点容差通过；**Node 22（抓基线）与 Node 26（评审环境）双通过**（证据 `parity-node22.log`、`parity-node26.log`） |
 +| 旧判据根因复现 | `wp07-solver-golden.mts --digest` 在 Node 22 / 26 各跑一次 | 恰好 **18 个摘要漂移**，清单与评审观测一致（证据 `legacy-digest-node22.json`、`legacy-digest-node26.json`、`legacy-digest-diff.txt`） |
-+| 基线可复现 | `wp07-solver-golden.mts --check` | 123 个场景一致（证据 `golden-check.log`） |
++| 基线可复现 | `wp07-solver-golden.mts --check` | **同一 Node 版本（v22.23.4）下** 123 个场景一致（跨版本差异见 `GOLDEN-DETERMINISM.md`；证据 `golden-check.log`） |
 +| 门禁 | `npm run precheck` | **退出码 0**（11 层自检 11 PASS / 0 FAIL，日志 `precheck.log`） |
 +| 补丁可复现 | 干净 `fa8d487` worktree：**单次** `git apply` + `npm ci` + `build:core` + 4 个新测试 | `apply-check exit=0`；41 + 9 例全过（日志 `patch-applycheck.log`、`patch-verify.log`） |
 +
@@ -6791,7 +6802,7 @@ index 0000000..f52c070
 +}
 diff --git a/scripts/wp07-solver-golden.mts b/scripts/wp07-solver-golden.mts
 new file mode 100644
-index 0000000..e905a2a
+index 0000000..051d1a9
 --- /dev/null
 +++ b/scripts/wp07-solver-golden.mts
 @@ -0,0 +1,486 @@
@@ -6813,7 +6824,7 @@ index 0000000..e905a2a
 + *   tol = clamp(1000 × amp, 1e-12, 1e-6)
 + *     - 下限 1e-12：比双精度 1 ulp（2.2e-16）高 4 个数量级，覆盖跨引擎末位差异；
 + *     - 上限 1e-6：物理上可判差异的下限（1 km 上 1 mm）；超过即视为模型对
-+ *       1 ulp 输入不稳定，单列 `degenerate` 并在报告里写明原因。
++ *       1 ulp 输入不稳定，单列 `capped` 并在报告里写明原因。
 + *
 + * 用法：
 + *   npx tsx scripts/wp07-solver-golden.mts --capture [输出路径]   重新抓基线

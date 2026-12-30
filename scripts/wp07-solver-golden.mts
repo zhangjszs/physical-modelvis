@@ -16,7 +16,7 @@
  *   tol = clamp(1000 × amp, 1e-12, 1e-6)
  *     - 下限 1e-12：比双精度 1 ulp（2.2e-16）高 4 个数量级，覆盖跨引擎末位差异；
  *     - 上限 1e-6：物理上可判差异的下限（1 km 上 1 mm）；超过即视为模型对
- *       1 ulp 输入不稳定，单列 `degenerate` 并在报告里写明原因。
+ *       1 ulp 输入不稳定，单列 `capped` 并在报告里写明原因。
  *
  * 用法：
  *   npx tsx scripts/wp07-solver-golden.mts --capture [输出路径]   重新抓基线
