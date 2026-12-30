@@ -29,9 +29,17 @@ export default defineConfig({
                     ) {
                         return 'vendor-react';
                     }
-                    // 图表生态走默认分包: Rolldown (vite 8) 下宽 bucket 会把整块 recharts
-                    // 拖进首屏 (159.5kB), 而默认分包下首屏无图表代码 (62.3kB);
-                    // recharts 现归入其唯一消费者 GraphPanel 懒 chunk, three/physics 保持独立 (见 #44)
+                    // 图表生态: WP06 起 GraphPanel 与分析工作台两个懒 chunk 共用 recharts，
+                    // 默认分包会落到以入口模块命名的 LineChart-<hash> 抖动 chunk；
+                    // 显式独立成 vendor-recharts，仍只被懒组件引用，不进入首屏。
+                    if (
+                        id.includes('node_modules/recharts') ||
+                        id.includes('node_modules/d3-') ||
+                        id.includes('node_modules/victory-vendor') ||
+                        id.includes('node_modules/react-smooth')
+                    ) {
+                        return 'vendor-recharts';
+                    }
                     // Three.js 3D 实验引擎 — 仅被 lazy 的 EquipmentStage 引用，独立 chunk 避免拖累首屏
                     if (id.includes('node_modules/three')) {
                         return 'vendor-three';

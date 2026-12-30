@@ -110,6 +110,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
         setGalleryOpen(false);
     };
     const [dataOpen, setDataOpen] = useState(false);
+    const [dataTab, setDataTab] = useState<'chart' | 'analysis'>('chart');
     const [narrow, setNarrow] = useState(
         () => typeof window !== 'undefined' && window.matchMedia?.(NARROW_DIRECTORY_QUERY).matches === true
     );
@@ -119,6 +120,16 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
     const desktopDirectory = useRef<HTMLElement>(null);
     const transferDirectoryFocus = useRef(false);
     const closeDirectory = () => setDirectoryOpen(false);
+
+    // 教学面板「打开分析工具」动作：展开数据抽屉并切到分析页，不改动 2D 板书版面
+    useEffect(() => {
+        const openAnalysis = () => {
+            setDataOpen(true);
+            setDataTab('analysis');
+        };
+        window.addEventListener('physvis:open-analysis', openAnalysis);
+        return () => window.removeEventListener('physvis:open-analysis', openAnalysis);
+    }, []);
 
     useEffect(() => {
         const media = window.matchMedia?.(NARROW_DIRECTORY_QUERY);
@@ -237,7 +248,15 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                                 </button>
                             </div>
                         )}
-                        <button className="btn btn-secondary" onClick={() => setDataOpen(prev => !prev)}>
+                        <button
+                            className="btn btn-secondary"
+                            onClick={() =>
+                                setDataOpen(prev => {
+                                    if (!prev) setDataTab('chart');
+                                    return !prev;
+                                })
+                            }
+                        >
                             {dataOpen ? '收起数据' : '数据/图像'}
                         </button>
                         {currentScene === 'simple-pendulum' && enablePendulumTimeline && (
@@ -279,7 +298,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                 />
                 <PlaybackControls />
 
-                {dataOpen && <DataDrawer onClose={() => setDataOpen(false)} />}
+                {dataOpen && <DataDrawer initialTab={dataTab} onClose={() => setDataOpen(false)} />}
             </main>
 
             {!recorded && (
