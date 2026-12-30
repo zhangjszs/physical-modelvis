@@ -1,0 +1,400 @@
+{
+  "a": "/workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/screens-merged",
+  "b": "/workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/screens-wp04",
+  "total": 60,
+  "same": 55,
+  "diff": [
+    {
+      "file": "collision__320x640__dark.png",
+      "same": false,
+      "ha": "150bc14195cc105e",
+      "hb": "1f1e0ee2c27f827b"
+    },
+    {
+      "file": "collision__320x640__light.png",
+      "same": false,
+      "ha": "e54a7cb96129e223",
+      "hb": "cbbe17d6f3eaeecd"
+    },
+    {
+      "file": "interference__320x640__dark.png",
+      "same": false,
+      "ha": "bfb173d858ce4efd",
+      "hb": "42c44510e5c43d5b"
+    },
+    {
+      "file": "interference__320x640__light.png",
+      "same": false,
+      "ha": "d2464c467cc6dcd4",
+      "hb": "72ae4c86c833d469"
+    },
+    {
+      "file": "projectile__320x640__light.png",
+      "same": false,
+      "ha": "e8fc38dd89adce83",
+      "hb": "3147746eca31eb61"
+    }
+  ],
+  "rows": [
+    {
+      "file": "alpha-scattering__1440x900__dark.png",
+      "same": true,
+      "ha": "8fc744ce1dbaccdc",
+      "hb": "8fc744ce1dbaccdc"
+    },
+    {
+      "file": "alpha-scattering__1440x900__light.png",
+      "same": true,
+      "ha": "eafd79c5ad9a18cf",
+      "hb": "eafd79c5ad9a18cf"
+    },
+    {
+      "file": "bohr__1440x900__dark.png",
+      "same": true,
+      "ha": "b5d8c9415e2ea7cc",
+      "hb": "b5d8c9415e2ea7cc"
+    },
+    {
+      "file": "bohr__1440x900__light.png",
+      "same": true,
+      "ha": "87c587399bb0e9d0",
+      "hb": "87c587399bb0e9d0"
+    },
+    {
+      "file": "circular-motion__1440x900__dark.png",
+      "same": true,
+      "ha": "053095360a3d8d50",
+      "hb": "053095360a3d8d50"
+    },
+    {
+      "file": "circular-motion__1440x900__light.png",
+      "same": true,
+      "ha": "4306c6bb291479b8",
+      "hb": "4306c6bb291479b8"
+    },
+    {
+      "file": "collision__1366x768__dark.png",
+      "same": true,
+      "ha": "9c3d4d738fae5e06",
+      "hb": "9c3d4d738fae5e06"
+    },
+    {
+      "file": "collision__1366x768__light.png",
+      "same": true,
+      "ha": "3960ed37ffa35dc2",
+      "hb": "3960ed37ffa35dc2"
+    },
+    {
+      "file": "collision__1440x900__dark.png",
+      "same": true,
+      "ha": "2cd078fd85134221",
+      "hb": "2cd078fd85134221"
+    },
+    {
+      "file": "collision__1440x900__light.png",
+      "same": true,
+      "ha": "eb2464c57bb5f7df",
+      "hb": "eb2464c57bb5f7df"
+    },
+    {
+      "file": "collision__1920x1080__dark.png",
+      "same": true,
+      "ha": "879dbcccd6db6e55",
+      "hb": "879dbcccd6db6e55"
+    },
+    {
+      "file": "collision__1920x1080__light.png",
+      "same": true,
+      "ha": "a4276a79eb7a4039",
+      "hb": "a4276a79eb7a4039"
+    },
+    {
+      "file": "collision__320x640__dark.png",
+      "same": false,
+      "ha": "150bc14195cc105e",
+      "hb": "1f1e0ee2c27f827b"
+    },
+    {
+      "file": "collision__320x640__light.png",
+      "same": false,
+      "ha": "e54a7cb96129e223",
+      "hb": "cbbe17d6f3eaeecd"
+    },
+    {
+      "file": "collision__390x844__dark.png",
+      "same": true,
+      "ha": "be3bd6dc8bbae47a",
+      "hb": "be3bd6dc8bbae47a"
+    },
+    {
+      "file": "collision__390x844__light.png",
+      "same": true,
+      "ha": "99a9a4c4d586493e",
+      "hb": "99a9a4c4d586493e"
+    },
+    {
+      "file": "collision__768x1024__dark.png",
+      "same": true,
+      "ha": "21cd477058f19353",
+      "hb": "21cd477058f19353"
+    },
+    {
+      "file": "collision__768x1024__light.png",
+      "same": true,
+      "ha": "ccf7af2c1c3bd170",
+      "hb": "ccf7af2c1c3bd170"
+    },
+    {
+      "file": "electron-diffraction__1440x900__dark.png",
+      "same": true,
+      "ha": "44fb1c110a1294d7",
+      "hb": "44fb1c110a1294d7"
+    },
+    {
+      "file": "electron-diffraction__1440x900__light.png",
+      "same": true,
+      "ha": "41389193ff9618e3",
+      "hb": "41389193ff9618e3"
+    },
+    {
+      "file": "em-induction__1440x900__dark.png",
+      "same": true,
+      "ha": "667cb9d1bebcb3e7",
+      "hb": "667cb9d1bebcb3e7"
+    },
+    {
+      "file": "em-induction__1440x900__light.png",
+      "same": true,
+      "ha": "83e12bd1526dbb61",
+      "hb": "83e12bd1526dbb61"
+    },
+    {
+      "file": "free-fall__1440x900__dark.png",
+      "same": true,
+      "ha": "581ed53f4c502bf2",
+      "hb": "581ed53f4c502bf2"
+    },
+    {
+      "file": "free-fall__1440x900__light.png",
+      "same": true,
+      "ha": "c468210467e6c8ac",
+      "hb": "c468210467e6c8ac"
+    },
+    {
+      "file": "hologram__1440x900__dark.png",
+      "same": true,
+      "ha": "b2b772e1611b6a7c",
+      "hb": "b2b772e1611b6a7c"
+    },
+    {
+      "file": "hologram__1440x900__light.png",
+      "same": true,
+      "ha": "9572a43c06655041",
+      "hb": "9572a43c06655041"
+    },
+    {
+      "file": "interference__1366x768__dark.png",
+      "same": true,
+      "ha": "8f900b4321e70617",
+      "hb": "8f900b4321e70617"
+    },
+    {
+      "file": "interference__1366x768__light.png",
+      "same": true,
+      "ha": "3191a955a3c6be45",
+      "hb": "3191a955a3c6be45"
+    },
+    {
+      "file": "interference__1440x900__dark.png",
+      "same": true,
+      "ha": "14803fe089e523a9",
+      "hb": "14803fe089e523a9"
+    },
+    {
+      "file": "interference__1440x900__light.png",
+      "same": true,
+      "ha": "2137c5a16fc3dbf9",
+      "hb": "2137c5a16fc3dbf9"
+    },
+    {
+      "file": "interference__1920x1080__dark.png",
+      "same": true,
+      "ha": "51be5b997978a7c6",
+      "hb": "51be5b997978a7c6"
+    },
+    {
+      "file": "interference__1920x1080__light.png",
+      "same": true,
+      "ha": "ca84c97d40159dc5",
+      "hb": "ca84c97d40159dc5"
+    },
+    {
+      "file": "interference__320x640__dark.png",
+      "same": false,
+      "ha": "bfb173d858ce4efd",
+      "hb": "42c44510e5c43d5b"
+    },
+    {
+      "file": "interference__320x640__light.png",
+      "same": false,
+      "ha": "d2464c467cc6dcd4",
+      "hb": "72ae4c86c833d469"
+    },
+    {
+      "file": "interference__390x844__dark.png",
+      "same": true,
+      "ha": "12f0ab6a6f629615",
+      "hb": "12f0ab6a6f629615"
+    },
+    {
+      "file": "interference__390x844__light.png",
+      "same": true,
+      "ha": "836677542ac87c04",
+      "hb": "836677542ac87c04"
+    },
+    {
+      "file": "interference__768x1024__dark.png",
+      "same": true,
+      "ha": "407521649bfbaa7a",
+      "hb": "407521649bfbaa7a"
+    },
+    {
+      "file": "interference__768x1024__light.png",
+      "same": true,
+      "ha": "156ab7bff230c167",
+      "hb": "156ab7bff230c167"
+    },
+    {
+      "file": "magnetic-field__1440x900__dark.png",
+      "same": true,
+      "ha": "d305381bc872196a",
+      "hb": "d305381bc872196a"
+    },
+    {
+      "file": "magnetic-field__1440x900__light.png",
+      "same": true,
+      "ha": "be6cbcfc43c94a1f",
+      "hb": "be6cbcfc43c94a1f"
+    },
+    {
+      "file": "projectile__1366x768__dark.png",
+      "same": true,
+      "ha": "7a302efb53c29017",
+      "hb": "7a302efb53c29017"
+    },
+    {
+      "file": "projectile__1366x768__light.png",
+      "same": true,
+      "ha": "49065c9af37565c3",
+      "hb": "49065c9af37565c3"
+    },
+    {
+      "file": "projectile__1440x900__dark.png",
+      "same": true,
+      "ha": "8f8cab885ec148d4",
+      "hb": "8f8cab885ec148d4"
+    },
+    {
+      "file": "projectile__1440x900__light.png",
+      "same": true,
+      "ha": "7b209d92556d8dbe",
+      "hb": "7b209d92556d8dbe"
+    },
+    {
+      "file": "projectile__1920x1080__dark.png",
+      "same": true,
+      "ha": "0edc28a75320ff7a",
+      "hb": "0edc28a75320ff7a"
+    },
+    {
+      "file": "projectile__1920x1080__light.png",
+      "same": true,
+      "ha": "34f7a1ae811044c0",
+      "hb": "34f7a1ae811044c0"
+    },
+    {
+      "file": "projectile__320x640__dark.png",
+      "same": true,
+      "ha": "0e002aa40cda8b27",
+      "hb": "0e002aa40cda8b27"
+    },
+    {
+      "file": "projectile__320x640__light.png",
+      "same": false,
+      "ha": "e8fc38dd89adce83",
+      "hb": "3147746eca31eb61"
+    },
+    {
+      "file": "projectile__390x844__dark.png",
+      "same": true,
+      "ha": "16abad239dc78c81",
+      "hb": "16abad239dc78c81"
+    },
+    {
+      "file": "projectile__390x844__light.png",
+      "same": true,
+      "ha": "8b0051ba4b41db0c",
+      "hb": "8b0051ba4b41db0c"
+    },
+    {
+      "file": "projectile__768x1024__dark.png",
+      "same": true,
+      "ha": "bbf494bb4adbe016",
+      "hb": "bbf494bb4adbe016"
+    },
+    {
+      "file": "projectile__768x1024__light.png",
+      "same": true,
+      "ha": "36d6a016c737e11c",
+      "hb": "36d6a016c737e11c"
+    },
+    {
+      "file": "simple-pendulum__1440x900__dark.png",
+      "same": true,
+      "ha": "e618da331ba47d84",
+      "hb": "e618da331ba47d84"
+    },
+    {
+      "file": "simple-pendulum__1440x900__light.png",
+      "same": true,
+      "ha": "080b8f595e2b3ca9",
+      "hb": "080b8f595e2b3ca9"
+    },
+    {
+      "file": "single-slit__1440x900__dark.png",
+      "same": true,
+      "ha": "a59ece53de31a365",
+      "hb": "a59ece53de31a365"
+    },
+    {
+      "file": "single-slit__1440x900__light.png",
+      "same": true,
+      "ha": "f22af8cd1d753b46",
+      "hb": "f22af8cd1d753b46"
+    },
+    {
+      "file": "spring__1440x900__dark.png",
+      "same": true,
+      "ha": "b068a65ad0a1e9c1",
+      "hb": "b068a65ad0a1e9c1"
+    },
+    {
+      "file": "spring__1440x900__light.png",
+      "same": true,
+      "ha": "b16c6e7d7eb3168f",
+      "hb": "b16c6e7d7eb3168f"
+    },
+    {
+      "file": "water-diffraction__1440x900__dark.png",
+      "same": true,
+      "ha": "3e1f3ed6515e3d71",
+      "hb": "3e1f3ed6515e3d71"
+    },
+    {
+      "file": "water-diffraction__1440x900__light.png",
+      "same": true,
+      "ha": "5979ffde8c8745fd",
+      "hb": "5979ffde8c8745fd"
+    }
+  ]
+}

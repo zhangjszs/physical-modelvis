@@ -1,0 +1,16 @@
+阶段2 · 3D 实测（独立复跑 scripts/verify-wp05-3d.cjs）
+=====================================================
+命令：BASE_URL=http://localhost:3000/ node scripts/verify-wp05-3d.cjs（合并树 dev server）
+结果：用例 37 · 通过 37 · 失败 0 · 退出码 0（原始日志 verify-3d-merged.log）
+- 环境自检：WebGL 2 · 826×690 · 10698 三角面；非真实 WebGL 则脚本 throw 终止（不会用 2D 画面计通过）
+- 24 核心场景：24/24 PASS，每节 sceneId 匹配且 renderer.info.render.triangles > 0（10698…1354）
+- 直接操作：悬停 θ=45° → 拖拽 45°→90.0° → 引擎重解（落点 x 42.7269 → 5.12e-15）
+- 20 轮上下文回收：同一 canvas 复用；几何 23/37 交替（峰值 37）、纹理 9/21、程序 9/10，零线性增长
+- 40 次切场（8 场景×5 轮）：0 黑屏 / 0 超时
+- 上下文丢失：出现 .stage-context-lost 遮罩；restoreContext 后 renderer 三角面 > 0 恢复
+- 读数坞：U=10000V | λ=0.0123nm | r₁=2.88cm
+- 无 WebGL 负向：getContext('webgl*') 置空后无 .projectile-3d-stage，且 .equipment-error 给出
+  「当前浏览器或显卡驱动未启用 WebGL，3D 器材不可用（已回退 2D 板书）」
+观察项：'restoreContext 后恢复渲染' 在"明确回退 2D"分支也会记 PASS（脚本判定为 fellBack 时
+仍 ok=true）；主路径要求 renderer.info.render.triangles>0，故回退不会被计入 3D 渲染通过，
+但该条 PASS 的语义偏宽，建议后续收紧为"必须恢复 3D"。

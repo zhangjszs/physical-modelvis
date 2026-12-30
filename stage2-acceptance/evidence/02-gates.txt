@@ -1,0 +1,28 @@
+阶段2 合并树门禁实测（Node v22.23.4；项目 mise.toml 要求 node=26 → 见 NOT_TESTED）
+=====================================================================
+环境：/tmp/s2v（fa8d487 + merged-cumulative.patch），npm ci 324 包通过
+命令：npm run build:core   → EXIT 0（tsc 无输出）
+      npm run precheck     → EXIT 0
+precheck 链 13 段全部通过：build:core / typecheck / lint / format:check / check:docs /
+sweep:test / test / test:bridge / count:check / build:viz / check:bundle / check:publish / selfcheck
+
+关键输出
+- 测试：physics-core 1315 passed (135 files) + visualization 2510 passed (136 files)
+        Total: 3825 tests passed（vitest 全绿，0 failed / 0 skipped / 0 todo）
+- lint：0 error / 19 warning（既有 no-explicit-any，未新增规则放宽）
+- format：All matched files use Prettier code style
+- check:docs：51 files scanned, 0 broken relative links
+- sweep:test：274 个测试文件，0 处空 catch 吞断言
+- count:check：✅ 文档测试数与实跑一致（13 个数字，3 处标记）
+- check:bundle：首屏 14.6 kB / 预算 70 kB；SimulationCanvas 107.3 kB / 115 kB；
+  vendor-physics 164.3/185、vendor-three 147.7/175、GraphPanel 119.3/120，阈值未被改动
+- check:publish：packed 582.2 kB / 976.6 kB，unpacked 2795.0 / 4882.8，545 文件
+- selfcheck：11 层 11 PASS / 0 FAIL（L9 跨场景 696 例）
+
+diff 审查（相对 fa8d487）
+- 断言：+574 / −17；17 处删除全部是"改写"而非删除校验（见报告 §3.3）
+- skip/only/todo：补丁新增 0 处（仅有 process.exit 文本误匹配 todo 关键词）
+- 阈值：scripts/ 下 check-bundle、count-tests、selfcheck 等审计脚本零改动；
+  package.json 未在补丁内；vite chunkSizeWarningLimit 保持 600，未下调
+- 审计脚本特判：CI 仅新增 verify-playback-consistency 探针步骤，无 continue-on-error/放宽
+  3D 验证脚本 steady() 容差 head+8，属既有自定阈值（记录为观察项，非本次放宽）

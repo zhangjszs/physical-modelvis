@@ -1,0 +1,22 @@
+第二阶段 · 补丁与树一致性核验（独立复核）
+=================================================
+[补丁] /home/trae/shared/stage2/merged/merged-cumulative.patch
+[基线] fa8d487（git rev-parse fa8d4877bb74bef47929b270c1d86cb1497c93f2）
+
+1) 干净工作树：git worktree add --detach /tmp/s2v fa8d487
+2) git apply --check  → 退出码 0
+3) git apply          → 退出码 0
+4) 落地统计：58 修改 + 30 新增 = 88 文件（0 删除、0 二进制、0 重命名）
+   diff --stat：88 files changed, 11038 insertions(+), 1995 deletions(-)
+5) blob 哈希核验（逐文件）：
+   - 用 git hash-object 计算应用后工作树 blob，与补丁 index 行新侧哈希前缀比对：88/88 一致
+   - 旧侧哈希与 fa8d487 的 blob 前缀比对：58/58 一致，30 个新增文件旧侧为 0000000
+6) 交付树指纹（排除 deliverables/evidence 后）：tree 32e508bd3644d9c12d49f9502ea316c3c2da8a6f
+   说明：合并提交 3f373a3 不在本沙箱仓库（未推送），无法按 commit 直接比对；
+   本复核以补丁 post-image blob 为"交付树"判据，可与上游按 tree/blob 交叉核对。
+7) 交付物/证据未入库：
+   - 补丁内不含 deliverables/、evidence/、screens-*、*.png 任何路径（grep 0 命中）
+   - 应用后工作树无 deliverables/ 或 evidence/ 目录
+   - 仓库内 275 个受控 PNG 均为 docs/screenshots 既有资产（基线已存在，补丁未新增）
+8) 应用后文件分布：visualization/src 51、visualization/tests 19、physics-core/tests 6、
+   physics-core/src 4、vite.config 1、scripts 3、ci.yml 1、README/plan/audit 3

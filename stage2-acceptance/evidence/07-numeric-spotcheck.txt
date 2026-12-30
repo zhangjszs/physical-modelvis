@@ -1,0 +1,28 @@
+PASS projectile · x = v₀cosθ·t: 期望 17.9464 m / 画面 17.95
+PASS projectile · y = h₀+v₀sinθ·t−½gt²: 期望 12.0556 m / 画面 12.06
+PASS projectile · vₓ: 期望 14.1421 m/s / 画面 14.14
+PASS projectile · vᵧ = v₀sinθ−gt: 期望 1.7059 m/s / 画面 1.71
+PASS free-fall · s = ½gt²: 期望 7.7792 m / 画面 7.78
+PASS free-fall · v = gt: 期望 12.348 m/s / 画面 12.35
+PASS spring · T = 2π√(m/k): 期望 1.9869 s / 画面 1.987
+PASS spring · x = A·cos(ωt): 期望 0.4684 m / 画面 0.468
+PASS spring · v = −Aω·sin(ωt): 期望 -0.5534 m/s / 画面 -0.553
+PASS circular · v = ωr: 期望 3 m/s / 画面 3
+PASS circular · a = ω²r: 期望 9 m/s² / 画面 9
+PASS circular · T = 2π/ω: 期望 2.0944 s / 画面 2.094
+PASS circular · F = mω²r: 期望 1.8 N / 画面 1.8
+PASS magnetic-field · R = mv/(qB): 期望 0.5 m / 画面 0.5
+PASS magnetic-field · T = 2πm/(qB): 期望 0.1257 s / 画面 0.1257
+PASS magnetic-field · f = qvB: 期望 0.000025 N / 画面 0.000025
+PASS interference · Δy = λL/d: 期望 2.4 mm / 画面 2.4
+PASS single-slit · θ₁ = arcsin(λ/a): 期望 0.3151 ° / 画面 0.32
+PASS single-slit · 中央明纹宽 = 2L·tanθ₁ (L=1.5m): 期望 16.5002 mm / 画面 16.5
+PASS water-diffraction · θ = arcsin(λ/a): 期望 53.1301 ° / 画面 53.1
+PASS simple-pendulum · v = √(2gL(cosθ−cosθ₀)): 期望 0.4068 m/s / 画面 0.41
+PASS simple-pendulum · T₀ = 2π√(L/g)（小角）: 期望 2.0071 s / 画面 2.007
+PASS hologram · Λ = λ/|sinθr−sinθo|: 期望 0.9394 μm / 画面 0.94
+PASS hologram · 密度 = 1/Λ: 期望 1064.5515 线/mm / 画面 1065
+PASS em-induction · Φ = NBS: 期望 0.5 Wb / 画面 0.5
+FAIL alpha-scattering · k：板书公式 2Ze²/(4πε₀Eₖ) 代入 Z=79,E=5MeV: 期望 45.504 fm / 画面 9.1
+
+合计 26 项 · 通过 25 · 失败 1

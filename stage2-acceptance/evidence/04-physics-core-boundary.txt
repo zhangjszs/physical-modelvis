@@ -1,0 +1,14 @@
+physics-core 变更边界（相对 WP02/WP03 基线补丁逐文件比对）
+=========================================================
+方法：把 merged-cumulative.patch 与 wp02wp03-cumulative-fa8d487.patch 按文件切出
+      完整 diff 段并做 SHA-256 比对。
+- physics-core/src 4 个文件（circuit.ts / force-composition.ts / photoresistor.ts /
+  sound-waveform.ts）：diff 段与 WP02/WP03 补丁逐字节相同 → 没有 WP04/WP05 的新物理结果改动
+- physics-core/tests 6 个文件：同样与 WP02/WP03 补丁逐字节相同
+- 合并补丁中不存在"仅出现在合并侧"的 physics-core 文件（新增 0）
+- 相对 WP02/WP03 有差异的 11 个文件全部在 visualization/ 或文档：
+  README.md、docs/plan.md、SimulationCanvas.tsx、EquipmentStage.tsx、MeasurementToolbox.tsx、
+  chargedParticleScenes.ts、nuclearScenes.ts、waveOptScenes.ts、simulationStore.ts、
+  types/visualization.ts、physics-data-truth.test.ts
+结论：physics-core 只有 WP02 已有改动，无新增物理结果改动。
+补充：selfcheck 11 层全 PASS；2D 读数与引擎数值独立抽查一致（见报告 §3.4）。

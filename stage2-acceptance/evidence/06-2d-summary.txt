@@ -1,0 +1,27 @@
+阶段2 · 2D 板书矩阵与前后对比（独立探针）
+==========================================
+环境：合并树 dev server :3000（fa8d487+merged patch，7354c1e 工作树 /tmp/s2v）
+      WP04 基线 dev server :3001（fa8d487 + wp02wp03 + wp04 补丁 /tmp/wp04b）
+      stage1 基线 dev server :3002（fa8d487 /tmp/base，仅用于归因）
+
+A. 矩阵：15 场景 × 6 视口 × 深/浅 = 180 次采集（每场景 1 次真实目录点击 + 2D 板书切换）
+   每个采集 16 项判据全部 180/180 通过：
+   headerTitle / headerSubtitle / readoutBand / readoutValues / plotGeometry / plotInk /
+   legendBand / formulaLabel / formulaToken / conclusionBand / bottomFilled /
+   textInsideCanvas / insideHorizontally / engineResult / noFallback / noMissingReadout
+   - 文字越界：180 次采集 0 条越界文字（探针按 ctx.getTransform 换算设备像素包围盒）
+   - 下半空白：结论文本底边 maxY/H 最小 0.946（要求 ≥0.86），底部分区有墨迹
+   - 引擎数据：180/180 hasResult=true，全部无 .equipment-error、无 3D 舞台、无 '—'/'暂无结果'
+   - 画布尺寸：320→298、390→368、768→746、1440→826、1920→1306（宽，单位 px）；
+     1366×768 出现 22/30 次 246 px 窄画布（见下）
+
+B. 前后对比（WP04 基线 vs 合并树）：60 张（15 场景 @1440×900 × 深浅 + 3 场景 × 六档 × 深浅）
+   - 字节一致 55/60；其余 5 张 PNG 编码不同
+   - 像素级比对（浏览器解码后逐像素，阈值 12/765）：**60/60 完全一致，0 个差异像素**
+     → WP05 未改变任何 2D 板书版面、矢量、刻度或读数（与 WP04 交付一致）
+
+C. 既有问题归因（非 WP04/WP05 引入）
+   1366×768 有 22/30 次画布停在 246×413..480（外层容器 752 px），板书被挤到左侧
+   246 px、右侧留白；同一现象在 stage1 基线 fa8d487 上 100% 复现（768→1366 序列），
+   属既有的画布尺寸同步缺陷（ResizeObserver/尺寸同步未跟随容器），WP04 基线行为一致。
+   证据：1366-narrow-projectile.png；归因记录：stage1=246、WP04=246、合并=246。

@@ -1,0 +1,482 @@
+[
+ {
+  "file": "alpha-scattering__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "alpha-scattering__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "bohr__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "bohr__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "circular-motion__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "circular-motion__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__1366x768__dark.png",
+  "w": 752,
+  "h": 460,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__1366x768__light.png",
+  "w": 752,
+  "h": 460,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__1440x900__dark.png",
+  "w": 826,
+  "h": 460,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__1440x900__light.png",
+  "w": 826,
+  "h": 460,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__1920x1080__dark.png",
+  "w": 1306,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__1920x1080__light.png",
+  "w": 1306,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__320x640__dark.png",
+  "w": 298,
+  "h": 461,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__320x640__light.png",
+  "w": 298,
+  "h": 461,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__390x844__dark.png",
+  "w": 368,
+  "h": 461,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__390x844__light.png",
+  "w": 368,
+  "h": 461,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__768x1024__dark.png",
+  "w": 746,
+  "h": 460,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "collision__768x1024__light.png",
+  "w": 746,
+  "h": 460,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "electron-diffraction__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "electron-diffraction__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "em-induction__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "em-induction__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "free-fall__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "free-fall__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "hologram__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "hologram__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__1366x768__dark.png",
+  "w": 246,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__1366x768__light.png",
+  "w": 246,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__1920x1080__dark.png",
+  "w": 1306,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__1920x1080__light.png",
+  "w": 1306,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__320x640__dark.png",
+  "w": 298,
+  "h": 481,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__320x640__light.png",
+  "w": 298,
+  "h": 481,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__390x844__dark.png",
+  "w": 368,
+  "h": 481,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__390x844__light.png",
+  "w": 368,
+  "h": 481,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__768x1024__dark.png",
+  "w": 746,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "interference__768x1024__light.png",
+  "w": 746,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "magnetic-field__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "magnetic-field__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__1366x768__dark.png",
+  "w": 246,
+  "h": 413,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__1366x768__light.png",
+  "w": 246,
+  "h": 413,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__1440x900__dark.png",
+  "w": 826,
+  "h": 413,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__1440x900__light.png",
+  "w": 826,
+  "h": 413,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__1920x1080__dark.png",
+  "w": 1306,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__1920x1080__light.png",
+  "w": 1306,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__320x640__dark.png",
+  "w": 298,
+  "h": 414,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__320x640__light.png",
+  "w": 298,
+  "h": 414,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__390x844__dark.png",
+  "w": 368,
+  "h": 414,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__390x844__light.png",
+  "w": 368,
+  "h": 414,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__768x1024__dark.png",
+  "w": 746,
+  "h": 413,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "projectile__768x1024__light.png",
+  "w": 746,
+  "h": 413,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "simple-pendulum__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "simple-pendulum__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "single-slit__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "single-slit__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "spring__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "spring__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "water-diffraction__1440x900__dark.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ },
+ {
+  "file": "water-diffraction__1440x900__light.png",
+  "w": 826,
+  "h": 480,
+  "diff": 0,
+  "maxDelta": 0,
+  "bbox": null
+ }
+]
