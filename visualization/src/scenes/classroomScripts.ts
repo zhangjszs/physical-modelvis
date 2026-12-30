@@ -3,7 +3,13 @@
  *
  * 面向教师课堂教学的结构化脚本设计：
  * 目标 (Goal) → 启发演示 (Demo) → 变量对比 (Compare) → 预测提问与错因诊断 (Quiz & Misconceptions) → 结论总结 (Conclusion)
+ *
+ * WP06 起每节核心精讲实验另有 12 段完整教学流程（见 `teachingFlow.ts` / `classroomFlows.ts`），
+ * 通过 `getTeachingFlow(sceneId)` 与本节脚本同源关联。
  */
+
+import { TEACHING_SEEDS, buildTeachingFlow } from './classroomFlows';
+import type { TeachingFlow } from './teachingFlow';
 
 export interface ClassroomQuiz {
     /** 针对核心概念或误区的提问 */
@@ -946,6 +952,32 @@ export const CLASSROOM_SCRIPTS: Record<string, ClassroomScript> = {
 /** 查询指定场景的课堂教学脚本 */
 export function getClassroomScript(sceneId: string): ClassroomScript | undefined {
     return CLASSROOM_SCRIPTS[sceneId];
+}
+
+const TEACHING_FLOW_CACHE: Record<string, TeachingFlow> = {};
+
+/**
+ * 查询指定场景的 12 段教学流程（WP06）。
+ * 与 `ClassroomScript` 同源、同 sceneId，不另建平行体系：
+ * 5 段脚本继续提供演示/对比/提问/结论，12 段流程补齐目的→拓展的完整课堂闭环。
+ * 首次访问时由 `buildTeachingFlow` 装配并缓存（纯函数，无副作用）。
+ */
+export function getTeachingFlow(sceneId: string): TeachingFlow | undefined {
+    if (TEACHING_FLOW_CACHE[sceneId]) return TEACHING_FLOW_CACHE[sceneId];
+    const script = CLASSROOM_SCRIPTS[sceneId];
+    const seed = TEACHING_SEEDS[sceneId];
+    if (!script || !seed) return undefined;
+    const flow = buildTeachingFlow(script, seed);
+    TEACHING_FLOW_CACHE[sceneId] = flow;
+    return flow;
+}
+
+/** 获取全部 12 段教学流程 */
+export function getAllTeachingFlows(): TeachingFlow[] {
+    return Object.keys(CLASSROOM_SCRIPTS).flatMap(sceneId => {
+        const flow = getTeachingFlow(sceneId);
+        return flow ? [flow] : [];
+    });
 }
 
 /** 获取全部精编课堂教学脚本 */

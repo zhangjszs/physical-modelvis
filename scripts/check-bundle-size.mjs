@@ -39,7 +39,11 @@ const BUDGET_KB = 70;
 const LAZY_BUDGETS = [
     { prefix: 'vendor-physics-', kb: 185 },
     { prefix: 'vendor-three-', kb: 175 },
-    { prefix: 'GraphPanel-', kb: 120 },
+    // 2026-12-30 WP06: 图表库被 GraphPanel 与分析工作台两个懒 chunk 共用，
+    // 由 GraphPanel 内联改为独立 vendor-recharts（实测 gzip 116.5kB，沿用原 GraphPanel 120kB 额度）
+    { prefix: 'vendor-recharts-', kb: 120 },
+    // 图表库拆出后 GraphPanel 自身仅剩面板逻辑，收紧到 20kB 防止回退堆积
+    { prefix: 'GraphPanel-', kb: 20 },
     { prefix: 'SimulationCanvas-', kb: 115 },
     // #140: vendor-react 懒拆预算 (实测 gzip 43.7kB × 1.2 向上取整至 55kB)
     { prefix: 'vendor-react-', kb: 55 },
