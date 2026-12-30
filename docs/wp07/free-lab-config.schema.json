@@ -3,10 +3,8 @@
     "$id": "https://physvis.dev/schema/free-lab-config.v1.json",
     "title": "自由实验台配置",
     "type": "object",
-    "required": [
-        "bodies",
-        "time"
-    ],
+    "additionalProperties": false,
+    "required": ["bodies", "time"],
     "properties": {
         "schemaVersion": {
             "const": 1
@@ -19,11 +17,8 @@
             "minItems": 1,
             "items": {
                 "type": "object",
-                "required": [
-                    "id",
-                    "mass",
-                    "position"
-                ],
+                "additionalProperties": false,
+                "required": ["id", "mass", "position"],
                 "properties": {
                     "id": {
                         "type": "string",
@@ -57,12 +52,8 @@
             "type": "array",
             "items": {
                 "type": "object",
-                "required": [
-                    "body",
-                    "anchor",
-                    "stiffness",
-                    "naturalLength"
-                ],
+                "additionalProperties": false,
+                "required": ["body", "anchor", "stiffness", "naturalLength"],
                 "properties": {
                     "id": {
                         "type": "string"
@@ -92,10 +83,8 @@
             "type": "array",
             "items": {
                 "type": "object",
-                "required": [
-                    "body",
-                    "kind"
-                ],
+                "additionalProperties": false,
+                "required": ["body", "kind"],
                 "properties": {
                     "id": {
                         "type": "string"
@@ -104,19 +93,18 @@
                         "type": "string"
                     },
                     "kind": {
-                        "enum": [
-                            "pin",
-                            "horizontal-guide"
-                        ]
+                        "enum": ["pin", "horizontal-guide"]
                     }
                 }
             }
         },
         "environment": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
                 "gravity": {
                     "type": "object",
+                    "additionalProperties": false,
                     "properties": {
                         "enabled": {
                             "type": "boolean"
@@ -129,6 +117,7 @@
                 },
                 "damping": {
                     "type": "object",
+                    "additionalProperties": false,
                     "properties": {
                         "enabled": {
                             "type": "boolean"
@@ -141,6 +130,7 @@
                 },
                 "ground": {
                     "type": "object",
+                    "additionalProperties": false,
                     "properties": {
                         "enabled": {
                             "type": "boolean"
@@ -163,6 +153,7 @@
         },
         "collisions": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
                 "enabled": {
                     "type": "boolean"
@@ -176,10 +167,8 @@
         },
         "time": {
             "type": "object",
-            "required": [
-                "duration",
-                "sampleCount"
-            ],
+            "additionalProperties": false,
+            "required": ["duration", "sampleCount"],
             "properties": {
                 "duration": {
                     "type": "number",
@@ -195,10 +184,8 @@
     "$defs": {
         "vector": {
             "type": "object",
-            "required": [
-                "x",
-                "y"
-            ],
+            "additionalProperties": false,
+            "required": ["x", "y"],
             "properties": {
                 "x": {
                     "type": "number"

@@ -1,5 +1,5 @@
 import type { ValidationResult, Vector2D } from '../../types/common.js';
-import type { ConfigCodec } from '../types.js';
+import type { ConfigCodec, ConfigReadOptions, UnknownFieldPolicy } from '../types.js';
 import { ExperimentConfigError } from '../../errors/index.js';
 import type { ConfigIssue } from '../../errors/index.js';
 import { PHYSICS_CONSTANTS } from '../../units/constants.js';
@@ -256,14 +256,114 @@ function readArray(ctx: Reader, value: unknown, path: string, fallback: unknown[
     return value;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 未知字段策略（严格拒绝 / 显式忽略并告警）
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * 已建模字段白名单 —— 与 `FreeLabConfig` 接口逐字段对应。
+ *
+ * 为什么用白名单而不是"漫反射式地看有没有默认值"：白名单是**可枚举**的，新增字段
+ * 时必须同时改这里，否则新字段会被当成未知字段拒掉 —— 这个"忘了登记"的错误在开发期
+ * 就会由 `unknownFreeLabFields(defaultFreeLabConfig()) === []` 这条测试暴露，
+ * 比"线上悄悄丢字段"要好。
+ */
+const CONFIG_FIELDS = {
+    root: ['schemaVersion', 'title', 'bodies', 'springs', 'constraints', 'environment', 'collisions', 'time'],
+    body: ['id', 'label', 'mass', 'radius', 'position', 'velocity', 'color'],
+    spring: ['id', 'label', 'body', 'anchor', 'stiffness', 'naturalLength', 'damping'],
+    constraint: ['id', 'label', 'body', 'kind'],
+    environment: ['gravity', 'damping', 'ground'],
+    gravity: ['enabled', 'value'],
+    damping: ['enabled', 'coefficient'],
+    ground: ['enabled', 'y', 'friction', 'restitution'],
+    collisions: ['enabled', 'restitution'],
+    time: ['duration', 'sampleCount'],
+    vector: ['x', 'y']
+} as const satisfies Record<string, readonly string[]>;
+
+/** 未知字段策略的默认值：严格拒绝 */
+export const DEFAULT_UNKNOWN_FIELD_POLICY: UnknownFieldPolicy = 'reject';
+
+/** 收集未知字段路径（含嵌套与数组下标），顺序为对象键的插入顺序 */
+function collectUnknownFields(input: unknown): string[] {
+    const unknown: string[] = [];
+    const scan = (value: unknown, allowed: readonly string[], path: string): void => {
+        if (!isRecord(value)) return;
+        for (const key of Object.keys(value)) {
+            if (!allowed.includes(key)) unknown.push(path === '$' ? key : `${path}.${key}`);
+        }
+    };
+    const scanVector = (value: unknown, path: string): void => scan(value, CONFIG_FIELDS.vector, path);
+
+    if (!isRecord(input)) return unknown;
+    scan(input, CONFIG_FIELDS.root, '$');
+
+    if (Array.isArray(input.bodies)) {
+        input.bodies.forEach((raw, i) => {
+            const path = `bodies[${i}]`;
+            scan(raw, CONFIG_FIELDS.body, path);
+            if (isRecord(raw)) {
+                scanVector(raw.position, `${path}.position`);
+                scanVector(raw.velocity, `${path}.velocity`);
+            }
+        });
+    }
+    if (Array.isArray(input.springs)) {
+        input.springs.forEach((raw, i) => {
+            const path = `springs[${i}]`;
+            scan(raw, CONFIG_FIELDS.spring, path);
+            if (isRecord(raw)) scanVector(raw.anchor, `${path}.anchor`);
+        });
+    }
+    if (Array.isArray(input.constraints)) {
+        input.constraints.forEach((raw, i) => scan(raw, CONFIG_FIELDS.constraint, `constraints[${i}]`));
+    }
+    if (isRecord(input.environment)) {
+        const env = input.environment;
+        scan(env, CONFIG_FIELDS.environment, 'environment');
+        if (isRecord(env.gravity)) scan(env.gravity, CONFIG_FIELDS.gravity, 'environment.gravity');
+        if (isRecord(env.damping)) scan(env.damping, CONFIG_FIELDS.damping, 'environment.damping');
+        if (isRecord(env.ground)) scan(env.ground, CONFIG_FIELDS.ground, 'environment.ground');
+    }
+    if (isRecord(input.collisions)) scan(input.collisions, CONFIG_FIELDS.collisions, 'collisions');
+    if (isRecord(input.time)) scan(input.time, CONFIG_FIELDS.time, 'time');
+    return unknown;
+}
+
+/** 列出配置里"未建模"的字段路径（只读检查，不抛错；供 UI 预检与测试使用） */
+export function unknownFreeLabFields(input: unknown): readonly string[] {
+    return collectUnknownFields(input);
+}
+
+/** 把被忽略的字段路径转成一句可读告警（`ignore` 模式专用）；无忽略项返回 `undefined` */
+export function describeIgnoredFreeLabFields(paths: readonly string[]): string | undefined {
+    if (paths.length === 0) return undefined;
+    return `已忽略 ${paths.length} 个未建模字段：${paths.join('、')}（不参与计算，也不进入配置指纹）`;
+}
+
 /**
  * 规范化 + 校验（唯一入口）。
  *
  * 设计取舍：**不做"多缺字段就多猜"式宽松解析**，只对"有安全默认值"的字段补默认
  * （重力 g、地面高度、恢复系数等）。质量/刚度/位置这类没有安全默认值的字段必须显式给出
  * —— 猜错会让实验"看起来能跑但物理错了"，比直接报错更糟。
+ *
+ * 未知字段按 `options.unknownFields` 处理：默认严格拒绝（一次列出全部路径），
+ * 显式 `'ignore'` 时忽略但可通过 {@link unknownFreeLabFields} 取回路径用于告警。
  */
-export function normalizeFreeLabConfig(input: unknown): FreeLabConfig {
+export function normalizeFreeLabConfig(input: unknown, options: ConfigReadOptions = {}): FreeLabConfig {
+    const unknownFields = collectUnknownFields(input);
+    const policy = options.unknownFields ?? DEFAULT_UNKNOWN_FIELD_POLICY;
+    if (policy === 'reject' && unknownFields.length > 0) {
+        throw new ExperimentConfigError(
+            unknownFields.map(field => ({
+                field,
+                reason: '未建模字段（默认严格模式拒绝；确需携带请显式传 { unknownFields: "ignore" }）'
+            }))
+        );
+    }
+
     const ctx: Reader = { issues: [], field: () => undefined };
     if (!isRecord(input)) {
         throw new ExperimentConfigError([{ field: '$', reason: '配置必须是 JSON 对象' }]);
@@ -505,12 +605,45 @@ function fnv1a(text: string, seed: number, prime: number): number {
     return hash >>> 0;
 }
 
-/** 配置指纹：`<16 位十六进制>`，同一配置（含键序不同）恒等 */
+/**
+ * 配置指纹：`<16 位十六进制>`，同一配置（含键序不同）恒等。
+ *
+ * **作用边界**：只覆盖**已建模字段**，用途是"变更检测 / 存档去重"。它不是签名：
+ * 无密钥、可任意构造碰撞，**不能**用于鉴权、防篡改或校验来源（见契约文档 §2.5）。
+ */
 export function freeLabConfigHash(config: FreeLabConfig): string {
     const text = stableStringify(normalizeFreeLabConfig(config));
     const a = fnv1a(text, 0x811c9dc5, 0x01000193).toString(16).padStart(8, '0');
     const b = fnv1a(text, 0x9e3779b9, 0x85ebca6b).toString(16).padStart(8, '0');
     return `${a}${b}`;
+}
+
+/** 从 JSON 文本读入的完整结果（含"被忽略了什么"的通道） */
+export interface FreeLabConfigReadResult {
+    readonly config: FreeLabConfig;
+    /** 未建模、已按 `ignore` 策略丢弃的字段路径（`reject` 模式下必然为空——有就直接抛错） */
+    readonly ignoredPaths: readonly string[];
+    /** 可直接并入 `ExperimentSimulation.warnings` 的可读告警 */
+    readonly warnings: readonly string[];
+}
+
+/**
+ * 从 JSON 文本读配置（`ignore` 模式的告警通道）。
+ *
+ * `deserialize` 只返回配置本身，无法把"我丢了哪些字段"传出来；需要告警时用本函数。
+ * 默认策略与 `deserialize` 一致（严格拒绝），此时 `ignoredPaths` 恒为空。
+ */
+export function readFreeLabConfigText(text: string, options: ConfigReadOptions = {}): FreeLabConfigReadResult {
+    let parsed: unknown;
+    try {
+        parsed = JSON.parse(text);
+    } catch {
+        throw new ExperimentConfigError([{ field: '$', reason: '不是合法 JSON 文本' }]);
+    }
+    const ignoredPaths = collectUnknownFields(parsed);
+    const config = normalizeFreeLabConfig(parsed, options);
+    const warning = describeIgnoredFreeLabFields(ignoredPaths);
+    return { config, ignoredPaths, warnings: warning ? [warning] : [] };
 }
 
 /** 配置层实现（`ExperimentDefinition.config`） */
@@ -521,6 +654,7 @@ export const FREE_LAB_CONFIG_CODEC: ConfigCodec<FreeLabConfig> = {
         $id: 'https://physvis.dev/schema/free-lab-config.v1.json',
         title: '自由实验台配置',
         type: 'object',
+        additionalProperties: false,
         required: ['bodies', 'time'],
         properties: {
             schemaVersion: { const: FREE_LAB_SCHEMA_VERSION },
@@ -530,6 +664,7 @@ export const FREE_LAB_CONFIG_CODEC: ConfigCodec<FreeLabConfig> = {
                 minItems: 1,
                 items: {
                     type: 'object',
+                    additionalProperties: false,
                     required: ['id', 'mass', 'position'],
                     properties: {
                         id: { type: 'string', minLength: 1 },
@@ -546,6 +681,7 @@ export const FREE_LAB_CONFIG_CODEC: ConfigCodec<FreeLabConfig> = {
                 type: 'array',
                 items: {
                     type: 'object',
+                    additionalProperties: false,
                     required: ['body', 'anchor', 'stiffness', 'naturalLength'],
                     properties: {
                         id: { type: 'string' },
@@ -561,6 +697,7 @@ export const FREE_LAB_CONFIG_CODEC: ConfigCodec<FreeLabConfig> = {
                 type: 'array',
                 items: {
                     type: 'object',
+                    additionalProperties: false,
                     required: ['body', 'kind'],
                     properties: {
                         id: { type: 'string' },
@@ -571,17 +708,21 @@ export const FREE_LAB_CONFIG_CODEC: ConfigCodec<FreeLabConfig> = {
             },
             environment: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
                     gravity: {
                         type: 'object',
+                        additionalProperties: false,
                         properties: { enabled: { type: 'boolean' }, value: { type: 'number', minimum: 0 } }
                     },
                     damping: {
                         type: 'object',
+                        additionalProperties: false,
                         properties: { enabled: { type: 'boolean' }, coefficient: { type: 'number', minimum: 0 } }
                     },
                     ground: {
                         type: 'object',
+                        additionalProperties: false,
                         properties: {
                             enabled: { type: 'boolean' },
                             y: { type: 'number' },
@@ -593,10 +734,12 @@ export const FREE_LAB_CONFIG_CODEC: ConfigCodec<FreeLabConfig> = {
             },
             collisions: {
                 type: 'object',
+                additionalProperties: false,
                 properties: { enabled: { type: 'boolean' }, restitution: { type: 'number', minimum: 0, maximum: 1 } }
             },
             time: {
                 type: 'object',
+                additionalProperties: false,
                 required: ['duration', 'sampleCount'],
                 properties: {
                     duration: { type: 'number', exclusiveMinimum: 0 },
@@ -607,6 +750,7 @@ export const FREE_LAB_CONFIG_CODEC: ConfigCodec<FreeLabConfig> = {
         $defs: {
             vector: {
                 type: 'object',
+                additionalProperties: false,
                 required: ['x', 'y'],
                 properties: { x: { type: 'number' }, y: { type: 'number' } }
             }
@@ -616,15 +760,7 @@ export const FREE_LAB_CONFIG_CODEC: ConfigCodec<FreeLabConfig> = {
     validate: validateFreeLabConfig,
     normalize: normalizeFreeLabConfig,
     serialize: config => stableStringify(normalizeFreeLabConfig(config)),
-    deserialize: json => {
-        let parsed: unknown;
-        try {
-            parsed = JSON.parse(json);
-        } catch {
-            throw new ExperimentConfigError([{ field: '$', reason: '不是合法 JSON 文本' }]);
-        }
-        return normalizeFreeLabConfig(parsed);
-    },
+    deserialize: (json, options) => readFreeLabConfigText(json, options).config,
     hash: freeLabConfigHash
 };
 

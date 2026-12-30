@@ -14,9 +14,11 @@ import {
     buildMeasurementContext,
     freeLabConfigHash,
     listModels,
+    readFreeLabConfigText,
     runFreeLab,
     stableStringify,
-    toSimulationResultParts
+    toSimulationResultParts,
+    unknownFreeLabFields
 } from '../../src/index.js';
 import type { ExperimentSimulation, FreeLabConfig, RenderPrimitive } from '../../src/index.js';
 import { ExperimentConfigError, SolverUnavailableError } from '../../src/errors/index.js';
@@ -260,6 +262,58 @@ describe('WP07-2 配置层：JSON 保存/恢复与可复现性', () => {
     it('文档里的 JSON Schema 与代码中的 schema 一致（防止双源漂移）', () => {
         const documented = JSON.parse(readFileSync(SCHEMA_FILE, 'utf8'));
         expect(stableStringify(documented)).toBe(stableStringify(FREE_LAB_CONFIG_CODEC.jsonSchema));
+    });
+
+    it('未知字段默认严格拒绝：一次列出全部路径（含嵌套与向量内），且不误报已建模字段', () => {
+        const dirty = {
+            bodies: [
+                {
+                    id: 'b1',
+                    mass: 1,
+                    position: { x: 0, y: 1, z: 0 },
+                    mystery: 'should-not-be-here'
+                }
+            ],
+            environment: { gravity: { enabled: true, value: 9.8, mode: 'earth' }, ground: { enabled: true, y: 0 } },
+            time: { duration: 1, sampleCount: 10, fps: 60 },
+            version: 3
+        };
+        const error = catchError(() => FREE_LAB_CONFIG_CODEC.deserialize(JSON.stringify(dirty)));
+        expect(error).toBeInstanceOf(ExperimentConfigError);
+        const fields = (error as ExperimentConfigError).issues.map(issue => issue.field);
+        expect(fields.sort()).toEqual(
+            ['bodies[0].mystery', 'bodies[0].position.z', 'environment.gravity.mode', 'time.fps', 'version'].sort()
+        );
+        // 默认配置与示例配置都不含未建模字段（新增字段必须同时登记白名单）
+        expect(unknownFreeLabFields(FREE_LAB_CONFIG_CODEC.defaults())).toEqual([]);
+        for (const name of exampleNames()) expect(unknownFreeLabFields(loadExample(name))).toEqual([]);
+    });
+
+    it('显式 ignore 模式：忽略未知字段但不静默，指纹与干净配置一致（也证明指纹不是签名）', () => {
+        const clean = {
+            bodies: [{ id: 'b1', mass: 1, position: { x: 0, y: 1 }, velocity: { x: 0, y: 0 } }],
+            time: { duration: 1, sampleCount: 10 }
+        };
+        const dirty = { ...clean, mystery: 1, time: { ...clean.time, fps: 60 } };
+
+        const read = readFreeLabConfigText(JSON.stringify(dirty), { unknownFields: 'ignore' });
+        expect(read.ignoredPaths).toEqual(['mystery', 'time.fps']);
+        expect(read.warnings).toHaveLength(1);
+        expect(read.warnings[0]).toContain('未建模字段');
+        expect(read.warnings[0]).toContain('mystery');
+        expect(freeLabConfigHash(read.config)).toBe(freeLabConfigHash(FREE_LAB_CONFIG_CODEC.normalize(clean)));
+
+        // 同一份 JSON 在默认严格模式下抛错（不会被静默接受）
+        expect(() => FREE_LAB_CONFIG_CODEC.deserialize(JSON.stringify(dirty))).toThrow(ExperimentConfigError);
+
+        // 未建模字段的取值不影响指纹 → 指纹是"已建模字段的变更检测"，不能当签名/防篡改
+        const tampered = readFreeLabConfigText(JSON.stringify({ ...dirty, mystery: 999 }), { unknownFields: 'ignore' });
+        expect(freeLabConfigHash(tampered.config)).toBe(freeLabConfigHash(read.config));
+        // 而已建模字段一改，指纹立刻变
+        const changed = freeLabConfigHash(
+            FREE_LAB_CONFIG_CODEC.normalize({ ...clean, time: { duration: 2, sampleCount: 10 } })
+        );
+        expect(changed).not.toBe(freeLabConfigHash(read.config));
     });
 });
 

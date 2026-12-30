@@ -238,9 +238,13 @@ function buildDiagnostics(
     const warnings: string[] = [];
     const dissipative = isDissipative(config);
     if (!dissipative && !energy.conserved) {
+        // 注意措辞：带碰撞/触地的配置里，事件落点被量化到内部步边界，误差随 substeps
+        // 下降**不一定单调**（相位对齐会造成抖动，见契约文档 §3.3 实测表），所以这里
+        // 只能说"通常可减小"，不能说"必然单调下降"。
         warnings.push(
             `非耗散配置下机械能漂移 ${energy.maxDeviation.toExponential(3)} J 超过容差 ` +
-                `${energy.tolerance.toExponential(3)} J：这是${solver === 'analytical' ? '解析分支的数值舍入' : '数值方法的截断误差'}，提高 substeps 可减小`
+                `${energy.tolerance.toExponential(3)} J：这是${solver === 'analytical' ? '解析分支的数值舍入' : '数值方法的截断误差'}；` +
+                `提高 substeps 通常可减小（含碰撞/触地的配置因事件时间量化，不保证单调）`
         );
     }
     if (dissipative && energy.finalValue > energy.initialValue * (1 + 1e-12) && energy.initialValue !== 0) {
@@ -314,6 +318,13 @@ export function runFreeLab(configInput: FreeLabConfig, request: SolverRunRequest
     if (requestedSolver !== 'analytical') {
         allWarnings.push(
             `本次由显式指定的 ${requestedSolver.toUpperCase()} 求解（默认算法为 analytical）；图表/读数均取自本算法自身结果`
+        );
+    }
+    if (requestedSolver === 'analytical' && substeps !== 1) {
+        // 解析解逐点求值，不存在"内部子步"：请求值只记录不生效，必须说清楚，
+        // 否则 UI 会以为自己拿到了更精确的能量图。
+        allWarnings.push(
+            `解析分支不使用 substeps（本次 substeps=${substeps} 未生效；需要更细的采样请改 time.sampleCount）`
         );
     }
 

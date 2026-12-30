@@ -221,3 +221,77 @@ describe('WP07-2 求解器切换：误差排序与收敛阶', () => {
         expect(second.meta.timestamp).toBe('1970-01-01T00:00:00.000Z');
     });
 });
+
+/**
+ * 事件主导配置的阶数退化（D1，fix1 补测）
+ *
+ * 现象：摩擦滑行的连续段是**恒定减速度**，两种方法都精确；误差全部来自"静止事件"
+ * 被定位到内部步边界，偏差 ∝ h，与积分器阶数无关 —— 故四阶的 RK4 也只表现出一阶。
+ *
+ * 与旧表述的差别（重要）：早前报告写"RK4 与 Euler 逐位相同"，实测**不成立**。
+ * 二者只在机器精度级别有差别（本文档记录的实测：301 点中 14 点不同，首个差异在
+ * 索引 2，最大绝对差 2.22e-16 = 1 ulp @ 1.0），故下面断言"≤2 ulp"而不是"逐位相同"。
+ * 这里不锁"必然存在差异点"（跨 V8 版本舍入方向可能不同），只锁上界。
+ */
+describe('WP07-2 事件主导配置：Euler 与 RK4 都退化为一阶（阶数 ≈ 1.000）', () => {
+    const SUBSTEPS = [1, 2, 4, 8, 16];
+
+    function frictionConfig(): FreeLabConfig {
+        // 与 docs/wp07/experiment-examples/friction-slide.json 同参（m=2, v₀=4, μ=0.2）
+        return FREE_LAB_CONFIG_CODEC.normalize({
+            bodies: [{ id: 'block', mass: 2, radius: 0.1, position: { x: 0, y: 0.1 }, velocity: { x: 4, y: 0 } }],
+            environment: {
+                gravity: { enabled: true, value: 9.8 },
+                ground: { enabled: true, y: 0, friction: 0.2, restitution: 0 }
+            },
+            collisions: { enabled: false, restitution: 0 },
+            time: { duration: 3, sampleCount: 300 }
+        });
+    }
+
+    it('两种算法的实测收敛阶都落在 1.000 ± 0.01（四阶不占优）', () => {
+        const comparison = compareSolvers(frictionConfig(), { substeps: SUBSTEPS });
+        expect(comparison.reference.branch).toBe('friction-slide');
+
+        for (const solver of ['euler', 'rk4'] as const) {
+            const convergence = comparison.convergence.find(item => item.solver === solver);
+            expect(convergence).toBeDefined();
+            for (const order of convergence!.observedOrders.slice(1)) {
+                expect(order).not.toBeNull();
+                expect(Math.abs(order! - 1)).toBeLessThan(0.01);
+            }
+        }
+    });
+
+    it('同一 substeps 下两者误差到 12 位小数一致，轨迹只差机器精度（≤2 ulp，非逐位相同）', () => {
+        const config = frictionConfig();
+        const comparison = compareSolvers(config, { substeps: SUBSTEPS });
+        for (const level of SUBSTEPS) {
+            const eulerCase = comparison.cases.find(item => item.solver === 'euler' && item.substeps === level);
+            const rk4Case = comparison.cases.find(item => item.solver === 'rk4' && item.substeps === level);
+            expect(eulerCase && rk4Case).toBeTruthy();
+            // 误差完全相同（到 12 位小数）：误差由事件时间量化主导，与阶数无关
+            expect(rk4Case!.maxPositionError).toBeCloseTo(eulerCase!.maxPositionError, 12);
+        }
+
+        const eulerPoints = runFreeLab(config, { solver: 'euler', timestamp: '1970-01-01T00:00:00.000Z' }).tracks[0]
+            .points;
+        const rk4Points = runFreeLab(config, { solver: 'rk4', timestamp: '1970-01-01T00:00:00.000Z' }).tracks[0].points;
+        expect(rk4Points).toHaveLength(eulerPoints.length);
+
+        let maxAbsDiff = 0;
+        for (let i = 0; i < eulerPoints.length; i++) {
+            const a = eulerPoints[i];
+            const b = rk4Points[i];
+            maxAbsDiff = Math.max(
+                maxAbsDiff,
+                Math.abs(a.position.x - b.position.x),
+                Math.abs(a.position.y - b.position.y),
+                Math.abs(a.velocity.x - b.velocity.x),
+                Math.abs(a.velocity.y - b.velocity.y)
+            );
+        }
+        // 实测最大绝对差 = 2.22e-16（1 ulp @ 1.0）；留到 2 ulp 以容忍跨引擎舍入方向差异
+        expect(maxAbsDiff).toBeLessThanOrEqual(2 * Number.EPSILON);
+    });
+});

@@ -110,6 +110,25 @@ export interface PhysicalModelDescriptor {
 }
 
 /** 配置层：JSON 保存/恢复 + 校验 + 稳定哈希，全部纯函数 */
+/**
+ * 未知字段策略 —— 配置 JSON 里出现"模型没有建模的字段"时怎么办。
+ *
+ * 为什么必须显式规定：保存/恢复要跨版本、跨设备，调用方很容易把上一版的残留字段
+ * 或自己 UI 的私有字段一起塞进来。两种处理都比"静默丢弃"好：
+ *   - `reject`（默认，严格）：拒绝并抛 `ExperimentConfigError`，一次列出全部未知
+ *     字段路径。宁可让用户看到"这个字段没人认识"，也不要让一份配置带着无效字段
+ *     跑出"看起来对、其实少了东西"的结果。
+ *   - `ignore`（显式宽松）：忽略未知字段，但把被丢弃的路径**原样报出**
+ *     （{@link ConfigReadOptions} → 调用方转成告警），不允许静默丢数据。
+ */
+export type UnknownFieldPolicy = 'reject' | 'ignore';
+
+/** 配置读入选项（`ConfigCodec.normalize` / `deserialize` 的第二个参数） */
+export interface ConfigReadOptions {
+    /** 未知字段策略，默认 `reject` */
+    readonly unknownFields?: UnknownFieldPolicy;
+}
+
 export interface ConfigCodec<C> {
     /** 配置结构版本；与当前代码不匹配时 `deserialize` 报错而不是静默丢字段 */
     readonly schemaVersion: number;
@@ -119,13 +138,19 @@ export interface ConfigCodec<C> {
     readonly defaults: () => C;
     /** 结构/范围校验（不抛错，供参数面板实时反馈） */
     readonly validate: (config: C) => ValidationResult;
-    /** 补默认值 + 校验；非法则抛 `ExperimentConfigError`（一次性带全部问题） */
-    readonly normalize: (input: unknown) => C;
+    /** 补默认值 + 校验 + 未知字段策略；非法则抛 `ExperimentConfigError`（一次性带全部问题） */
+    readonly normalize: (input: unknown, options?: ConfigReadOptions) => C;
     /** 规范化后按稳定键序序列化为 JSON 文本 */
     readonly serialize: (config: C) => string;
     /** 从 JSON 文本恢复（抛 `ExperimentConfigError`），用于"保存/载入实验" */
-    readonly deserialize: (json: string) => C;
-    /** 配置指纹（稳定键序 + 数值最短往返表示，跨 Node/V8 版本一致） */
+    readonly deserialize: (json: string, options?: ConfigReadOptions) => C;
+    /**
+     * 配置指纹。
+     *
+     * **作用边界（勿误用）**：这是对**已建模字段**做稳定键序序列化后的变更检测，
+     * 用于"同配置恒等 / 配置变了就变"以及存档去重。它**不是签名**：无密钥、可被
+     * 任意构造碰撞，**不能**用于鉴权、防篡改或校验来源。未建模字段不参与指纹。
+     */
     readonly hash: (config: C) => string;
 }
 

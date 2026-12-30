@@ -18,7 +18,7 @@
 | 同一实验切换 solver | `analytical`（默认）/ `euler` / `rk4` 三档；其余 5 个算法族一律 `SolverUnavailableError` 并带具体理由 |
 | 误差对比 API | `compareSolvers(config, { substeps })`：参考解**只能是**解析闭式解，不可用时直接抛错（拒绝自证）；输出逐点误差、误差排序、实测收敛阶 |
 | 实测精度 | 弹簧振子：Euler 阶数 1.059→1.007，RK4 4.006→4.001；同档 RK4 比 Euler 好 **5.9×10⁵ 倍**（substeps=1） |
-| 测试 | 新增 **45 例**（3 个文件）；引擎 1401 / 前端 2591 / 合计 **3992**，全过 |
+| 测试 | 新增 **55 例**（4 个文件）；引擎 1411 / 前端 2591 / 合计 **4002**，全过 |
 | 123 个实验 | 未改一行模型与场景：能力表仍 114 条、`SimulationResult` 字段未动、golden 9 例对拍通过 |
 | 门禁 | `npm run precheck` **退出码 0**（见第 7 节）；未删测试、未降阈值 |
 | 与现有契约的冲突 | **无阻塞冲突**。为不改契约放弃了两件事，见第 6 节（不新增 `ModelType`、不做 UI） |
@@ -37,8 +37,35 @@
 | 自由实验台实现 | [`physics-core/src/experiment/free-lab/`](../../physics-core/src/experiment/free-lab) | 12 个文件、约 3 100 行 |
 | 通用向量积分器 | [`physics-core/src/solver/vector-integrator.ts`](../../physics-core/src/solver/vector-integrator.ts) | Euler / RK4 on `number[]`，与增量 1 的单体积分器交叉验证 |
 | 误差对比 API | [`physics-core/src/experiment/compare.ts`](../../physics-core/src/experiment/compare.ts) | `compareSolvers` |
-| 测试 | [`free-lab-analytic.test.ts`](../../physics-core/tests/accuracy/free-lab-analytic.test.ts)（9）、[`free-lab-solver-compare.test.ts`](../../physics-core/tests/accuracy/free-lab-solver-compare.test.ts)（9）、[`experiment-contract.test.ts`](../../physics-core/tests/unit/experiment-contract.test.ts)（27） | 45 例 |
-| 证据生成器 | [`scripts/wp07-free-lab-evidence.mjs`](../../scripts/wp07-free-lab-evidence.mjs) | 产出 `free-lab-convergence.{json,md}` |
+| 测试 | [`free-lab-analytic.test.ts`](../../physics-core/tests/accuracy/free-lab-analytic.test.ts)（9）、[`free-lab-solver-compare.test.ts`](../../physics-core/tests/accuracy/free-lab-solver-compare.test.ts)（11）、[`experiment-contract.test.ts`](../../physics-core/tests/unit/experiment-contract.test.ts)（29）、[`free-lab-boundaries.test.ts`](../../physics-core/tests/unit/free-lab-boundaries.test.ts)（6） | 55 例 |
+| 证据生成器 | [`scripts/wp07-free-lab-evidence.mjs`](../../scripts/wp07-free-lab-evidence.mjs) | 产出 `free-lab-convergence.{json,md}` 与 `free-lab-boundaries.{json,md}` |
+
+### 2.1 交付物范围：156 个文件里哪些是本次新写的
+
+`wp07-inc2-cumulative.patch` 相对 `fa8d487` 共 **156** 个文件（+27 983 / −2 209）。这个数字**不等于**增量 2 的工作量，必须先拆开：
+
+| 来源 | 文件数 | 说明 |
+| --- | --- | --- |
+| 前序 `merged-cumulative.patch`（WP02–WP06 与 P2） | 108 | 含 4 个 **WP02 修复** 的模型数值文件 |
+| 增量 1 新增（不在前序补丁内） | 19 | 能力表、路由、积分器、golden 判据等 |
+| **已验收前序小计** | **127** | 即 `fa8d487..f96db72`（增量 1 已验收树）的全部改动 |
+| 增量 2 新增文件 | 29 | 契约、自由实验台、测试、文档、证据生成器 |
+| 增量 2 修改的已验收文件 | 4 | `README.md`、`docs/plan.md`（测试计数标记）、`physics-core/src/index.ts`、`physics-core/src/errors/index.ts` |
+| **增量 2 小计** | **33** | `f96db72..cd941ee` |
+| **合计** | **156** | 127 + 29 |
+
+那 4 个模型数值文件是 `circuit.ts`、`force-composition.ts`、`photoresistor.ts`、`sound-waveform.ts`，全部落在**已验收的 WP02 修复**里：在前序 `merged-cumulative.patch` 中逐个可查（`grep -c 'src/models/circuit.ts' …` 非零），且**都不在**增量 2 的改动清单内。
+
+**用差异证明"增量 2 自身没碰模型与场景"**（命令可直接复跑）：
+
+```bash
+git diff --name-only f96db72 cd941ee -- . ':(exclude)wp07-deliverables*' | wc -l                 # 33
+git diff --name-only f96db72 cd941ee -- physics-core/src/models | wc -l                          # 0
+git diff --name-only f96db72 cd941ee -- visualization/src/scenes | wc -l                         # 0
+git diff --name-only f96db72 cd941ee -- physics-core/src/physics | wc -l                         # 0
+```
+
+也就是说：**123 个实验、113 个场景模型（引擎注册 114）、能力表 114 条、`SimulationResult` 契约，在增量 2 里一行都没动**；补丁里出现的模型文件全部属于已验收的前序阶段。
 
 ---
 
@@ -154,18 +181,53 @@ ExperimentDefinition
 | euler | 2.001e-2 | 1.000e-2 | 5.001e-3 | 2.500e-3 | 1.250e-3 | 恒为 1.000 |
 | rk4 | 2.001e-2 | 1.000e-2 | 5.001e-3 | 2.500e-3 | 1.250e-3 | 恒为 1.000 |
 
-**重要发现（如实记录）**：带离散事件的配置里，四阶方法**退化为一阶**，且与 Euler 逐位相同。原因是连续段（恒定减速度）被两种方法都精确积分，误差完全来自"静止事件"被定位到内部步边界的时刻偏差 —— 该偏差正比于 `h`，与积分器阶数无关。这条性质决定了：
+**重要发现（如实记录）**：带离散事件的配置里，四阶方法**退化为一阶**（实测阶数 1.00005 → 1.00019，两种算法完全相同）。原因是连续段（恒定减速度）被两种方法都精确积分，误差完全来自"静止事件"被定位到内部步边界的时刻偏差 —— 该偏差正比于 `h`，与积分器阶数无关。
+
+**更正（fix1）**：上一版此处写"与 Euler **逐位相同**"，**该表述不准确**，已作废。逐点比对（301 个采样点，配置同 `friction-slide.json`）的实测口径是：
+
+- 索引 0、1 两点逐位相同，**从索引 2（第 3 个采样点）起出现差异**，301 点中共 14 点不同；
+- 最大绝对差 **2.22×10⁻¹⁶**（= 1 ulp @ 1.0），按各点自身量级折合 ≤ 2 ulp；
+- 两种算法的最大位置误差到 **12 位小数完全相同**（2.0007e-2）。
+
+差异来源：摩擦/触地冲量在两条积分路径上的末位舍入不同，逐步累积到 ulp 级，但比物理误差小 14 个数量级。所以正确的表述是"**误差一致、轨迹只差机器精度**"，而不是"逐位相同"。测试 `free-lab-solver-compare.test.ts`「事件主导配置」组锁定两件事：两种算法实测阶数都在 `1.000 ± 0.01`，且逐点最大差 `≤ 2 ulp`。
+
+这条性质决定了：
 
 - 误差对比必须在**光滑配置**（弹簧振子）上验证阶数，不能拿碰撞/摩擦配置宣称"RK4 四阶"；
 - 想提高事件精度只有两条路：加密 `substeps`，或做事件定位（求根）—— 后者属后续增量。
 
-### 5.5 三条可证伪结论
+### 5.5 e = 1 弹跳：能量漂移是 O(h) 量级，但**不单调**
+
+从 5 m 静止下落、落地完全弹性反弹（`restitution = 1`）。该配置**没有解析解**（存在触地冲量，解析分支显式拒绝），因此参考值是手算的 `E₀ = m·g·y₀ = 1 × 9.8 × 5 = 49 J`：
+
+| 算法 | substeps=1 | 2 | 4 | 8 | 16 |
+| --- | --- | --- | --- | --- | --- |
+| Euler 全段最大漂移 ΔE (J) | 3.391 | 1.223 | 0.623 | 0.443 | 0.234 |
+| RK4 全段最大漂移 ΔE (J) | 0.980 | 0.0244 | 0.0244 | 0.143 | 0.0838 |
+
+- **量级是 O(h)**：触地判定只发生在内部步边界，物体届时已穿透 `δ ∝ h`，法向冲量按那一刻的速度计算，每次反弹的入射/出射速度都带 O(h) 偏差。加密子步总体能把漂移压下去（Euler 3.391 → 0.234 J，14.5 倍）。
+- **但不保证单调**：`δ ∈ [0, h)` 本质是"相位"，RK4 在 substeps=2 与 4 上漂移几乎相同、substeps=8 反而略升。故**不能**对用户承诺"加密一定更准"；代码里的告警文案已按此口径限定为"通常可减小（含碰撞/触地的配置因事件时间量化，不保证单调）"。
+- 同一档下 RK4 漂移小于 Euler（0.980 < 3.391），阶数差异仍在，但不改变"O(h) 量级"这个判断。
+
+诊断与告警口径（测试逐条断言）：`conservedQuantities` 中「系统总机械能」为 `conserved: false`（`maxDeviation` 远超容差 4.90e-5 J），并且 `warnings` 必带一条 `非耗散配置下机械能漂移 … J 超过容差 …`。
+
+### 5.6 能量图口径：UI 必须用默认 `substeps = 1`
+
+`runFreeLab(config)` 默认 `substeps = 1`，能量图（`energy_t`）与诊断（`diagnostics.energy`）取自**同一次**求解，因此"图末点 = 诊断末值"（测试按 10 位小数断言）。两条使用规则：
+
+1. 想让能量图与默认读数一致，就**不要传** `substeps`（或显式传 1）；
+2. 确实要提精度（事件主导配置）时**必须显式传** `substeps`，并在图上标出所用值 —— 提高后图表本身会变（测试断言 `substeps=8` 与 `substeps=1` 的 `energy_t` 不相等），不标注就会与"默认算法"的读数打架。
+
+解析分支不积分，`substeps` 只记录不生效（`meta.substeps` 仍记请求值），此时 `warnings` 会明确写 `解析分支不使用 substeps（本次 substeps=N 未生效…）`，避免 UI 误以为自己拿到了更细的能量图。
+
+### 5.7 四条可证伪结论
 
 | 结论 | 证据 |
 | --- | --- |
 | 同一配置切换算法后，误差排序稳定为 `rk4 ≪ euler` | `ranking = [rk4(1), euler(2)]`，各档 substeps 均成立 |
 | Euler 一阶、RK4 四阶 | 光滑配置实测阶数 1.059→1.007 与 4.006→4.001 |
 | 事件主导时阶数塌到一阶 | 摩擦滑行两种算法均 1.000（§5.4） |
+| 事件主导时两种算法的轨迹只差机器精度（**不是**逐位相同） | 301 点中 14 点不同、最大 1 ulp @ 1.0、误差到 12 位小数一致（§5.4 更正） |
 
 ---
 
@@ -187,22 +249,24 @@ ExperimentDefinition
 | 项目 | 命令 | 结果 |
 | --- | --- | --- |
 | 引擎构建 | `npm run build:core` | 通过（`tsc` 无错误、无 `any` 逃逸） |
-| 引擎测试 | `npm run test:core` | **1401 / 141 文件全过**（基线 1356 / 138；新增 45 例 / 3 文件） |
+| 引擎测试 | `npm run test:core` | **1411 / 142 文件全过**（基线 1356 / 138；增量 2 新增 55 例 / 4 文件） |
 | 前端测试 | `npm run test:viz` | **2591 / 144 文件全过**（与基线一致，未受影响） |
 | 类型检查 | `npx tsc --noEmit -p physics-core/tsconfig.typecheck.json` | 通过（含测试文件） |
 | lint / format | `npm run lint` / `npm run format:check` | 通过 |
-| 测试数同步 | `npm run count:sync` | README 与 `docs/plan.md` 标记已回写为 1401 / 2591 / 3992 |
+| 测试数同步 | `npm run count:sync` | README 与 `docs/plan.md` 标记已回写为 1411 / 2591 / 4002 |
 | 文档链接 | `npm run check:docs` | 通过（含本报告与契约文档的新链接） |
 | 门禁 | `npm run precheck` | **退出码 0**（日志 `precheck.log`） |
-| 补丁可复现 | 干净 `fa8d487` worktree 单次 `git apply` + `npm ci` + `build:core` + 3 个新测试文件 | 见 `patch-verify.log` |
+| 补丁可复现 | 干净 `fa8d487` worktree 单次 `git apply` + `npm ci` + `build:core` + 4 个新测试文件 | 见 `patch-verify.log` |
+| 渲染边界可证伪 | 把适配器改回"只接受 analytical"后重跑边界测试 | **3 例转红**（见 `render-boundary-mutation.log`） |
 
 引擎新增测试分布：
 
 | 文件 | 例数 | 覆盖 |
 | --- | --- | --- |
 | `tests/accuracy/free-lab-analytic.test.ts` | 9 | 自由落体、抛体、简谐、阻尼衰减、摩擦滑行、弹性/非弹性碰撞、能量与动量守恒、解析不可用即抛错 |
-| `tests/accuracy/free-lab-solver-compare.test.ts` | 9 | 误差排序、实测收敛阶、参考解独立性、未接入算法抛错、两套积分器同源、数值摩擦交叉验证、逐位可复现 |
-| `tests/unit/experiment-contract.test.ts` | 27 | 八层齐备、配置往返/指纹/非法配置、示例 JSON 全部可跑、schema 单源、回放/渲染/测量/教学四层契约、既有契约未被破坏 |
+| `tests/accuracy/free-lab-solver-compare.test.ts` | 11 | 误差排序、实测收敛阶、参考解独立性、未接入算法抛错、两套积分器同源、数值摩擦交叉验证、逐位可复现；**新增**事件主导配置的阶数退化（阶数 ≈1.000 + ≤2 ulp） |
+| `tests/unit/experiment-contract.test.ts` | 29 | 八层齐备、配置往返/指纹/非法配置、示例 JSON 全部可跑、schema 单源、回放/渲染/测量/教学四层契约、既有契约未被破坏；**新增**未知字段严格拒绝 + 显式 ignore（含指纹边界） |
+| `tests/unit/free-lab-boundaries.test.ts` | 6 | **新增**：渲染适配器与 solver 身份无关（3 例，含"不读 `meta.solver`"金丝雀）、能量图/诊断的 substeps 口径、e=1 弹跳的 O(h) 漂移与 `conserved=false` 告警 |
 
 需求 → 测试的覆盖对照：
 
@@ -210,10 +274,12 @@ ExperimentDefinition
 | --- | --- |
 | 八层契约、旁挂新增不推倒 123 实验 | `experiment-contract.test.ts`「八层分离」组（7 例） |
 | 器材闭环（物体/质量/初速/重力/弹簧/阻尼/地面/摩擦/碰撞/约束/测量） | `free-lab-analytic.test.ts` 全部 9 例 + 契约测试的渲染/测量组 |
-| JSON 保存/恢复、配置可复现 | 契约测试「配置层」组（7 例，含 6 份示例往返） |
-| 同一实验切换 solver + 误差对比 API | `free-lab-solver-compare.test.ts` 全部 9 例 |
+| JSON 保存/恢复、配置可复现 | 契约测试「配置层」组（9 例，含 6 份示例往返、未知字段策略） |
+| 同一实验切换 solver + 误差对比 API | `free-lab-solver-compare.test.ts` 11 例 |
 | 不适配算法抛 `SolverUnavailableError` | 两份测试各有一组（解析不可用 / 5 个未接入算法） |
 | 不得用被测求解器自证预期值 | `compareSolvers` 只接受解析参考解；解析不可用时抛错（测试含"拒绝"字样断言） |
+| 换算法后画面仍可渲染（fix1 D2） | `free-lab-boundaries.test.ts` 渲染组 3 例 + 变异实验 |
+| 弹跳能量 O(h)、诊断 `conserved=false` 与告警（fix1 D6） | `free-lab-boundaries.test.ts`「substeps 口径」组 |
 
 ---
 
@@ -233,10 +299,11 @@ npm run build:core
 cd physics-core
 npx vitest run tests/accuracy/free-lab-analytic.test.ts \
                tests/accuracy/free-lab-solver-compare.test.ts \
-               tests/unit/experiment-contract.test.ts
+               tests/unit/experiment-contract.test.ts \
+               tests/unit/free-lab-boundaries.test.ts
 cd ..
 
-# 4. 误差对比证据（可重新生成）
+# 4. 误差对比与边界证据（可重新生成）
 node scripts/wp07-free-lab-evidence.mjs .scratch
 
 # 5. 全量门禁
@@ -250,13 +317,23 @@ npm run precheck
 | 项目 | 状态 |
 | --- | --- |
 | 引擎构建 / 类型检查 / lint / format | ✅ 通过 |
-| 引擎测试 1401 / 前端测试 2591 / 合计 3992 | ✅ 全过 |
+| 引擎测试 1411 / 前端测试 2591 / 合计 4002 | ✅ 全过 |
 | `precheck` | ✅ 退出码 0 |
 | 123 个实验 golden 对拍（9 例） | ✅ 通过（本增量未触碰模型与场景） |
 | 能力表 114 条 / `SOLVER_KINDS` 8 个 | ✅ 未变 |
 | 干净基线单次打补丁复现 | ✅ 见 `patch-verify.log` |
 | GitHub CI / Pages 部署 | ⏳ 推送后由 CI 给出（本地无法替代） |
 | UI 落地 | ❌ 本增量明确不做（见 §6） |
+
+### 9.1 fix1 五项修订的状态
+
+| 编号 | 问题 | 处理 | 证据 |
+| --- | --- | --- | --- |
+| D1 | 报告称"RK4 与 Euler 逐位相同" | 改为实测口径：从索引 2 起不同、最大 1 ulp、误差到 12 位小数一致；契约文档补"事件主导 ⇒ 一阶退化"；测试断言阶数 1.000±0.01 且逐点差 ≤2 ulp | `free-lab-solver-compare.test.ts`（+2 例）、`core-tests.log` |
+| D2 | 缺可证伪的渲染边界 | 新增 3 例：三算法同构图元、图元取自传入帧、**不读 `meta.solver`**（访问即失败金丝雀）；变异实验记录"只接受 analytical 时 3 例转红" | `free-lab-boundaries.test.ts`、`render-boundary-mutation.log` |
+| D4 | 未知字段策略未定义 | 默认**严格拒绝**并一次列出全部路径；显式 `ignore` 时返回被丢弃路径 + 告警；指纹表述改为"已建模字段的变更检测，不是签名、不能防篡改" | `config.ts`、契约文档 §2.5、契约测试（+2 例） |
+| D5 | 交付物范围未说明 | 新增 §2.1：156 = 127（已验收前序）+ 29（增量 2 新增），并用 `f96db72..cd941ee` 差分证明未触碰模型与场景 | §2.1、`diffstat.log` |
+| D6 | 弹跳能量与能量图口径未写明 | 契约文档 §3.3 + 报告 §5.5/§5.6：O(h) 量级、**不单调**、`conserved=false` + 告警、UI 必须用默认 `substeps=1`；告警文案同步收紧 | `free-lab-boundaries.test.ts`、`free-lab-boundaries.{json,md}` |
 
 ---
 

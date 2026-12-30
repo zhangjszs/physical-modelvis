@@ -84,6 +84,12 @@ function computeViewport(config: FreeLabConfig, simulation: ExperimentSimulation
 /**
  * 生成场景图元。
  *
+ * **不读 `simulation.meta.solver`**：解析 / Euler / RK4 的结果都是合法输入，
+ * 适配器只消费 `tracks`（经 `sampleBodiesAt`）与 `frame`，因此"换算法后画面画不出来"
+ * 这类回归在类型层与测试层都被挡住。可证伪用例见
+ * `tests/unit/free-lab-boundaries.test.ts`（把本函数改成只接受 `analytical`
+ * 会让该测试立刻变红）。
+ *
  * @param frame 当前回放帧；缺省取轨迹起点（便于"参数面板改配置即时预览"）
  */
 export function buildFreeLabScene(
