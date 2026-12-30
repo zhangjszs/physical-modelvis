@@ -1,0 +1,24 @@
+{
+    "schemaVersion": 1,
+    "title": "自由落体：20 m 高处静止释放",
+    "bodies": [
+        {
+            "id": "ball",
+            "label": "铁球",
+            "mass": 2,
+            "radius": 0.1,
+            "position": { "x": 0, "y": 20 },
+            "velocity": { "x": 0, "y": 0 },
+            "color": "#2563eb"
+        }
+    ],
+    "springs": [],
+    "constraints": [],
+    "environment": {
+        "gravity": { "enabled": true, "value": 9.8 },
+        "damping": { "enabled": false, "coefficient": 0 },
+        "ground": { "enabled": false, "y": 0, "friction": 0, "restitution": 0 }
+    },
+    "collisions": { "enabled": false, "restitution": 0 },
+    "time": { "duration": 2, "sampleCount": 200 }
+}
