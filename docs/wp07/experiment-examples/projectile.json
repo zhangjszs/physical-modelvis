@@ -1,0 +1,24 @@
+{
+    "schemaVersion": 1,
+    "title": "抛体运动：v₀ = (12, 15) m/s",
+    "bodies": [
+        {
+            "id": "ball",
+            "label": "小球",
+            "mass": 1,
+            "radius": 0.08,
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 12, "y": 15 },
+            "color": "#0891b2"
+        }
+    ],
+    "springs": [],
+    "constraints": [],
+    "environment": {
+        "gravity": { "enabled": true, "value": 9.8 },
+        "damping": { "enabled": false, "coefficient": 0 },
+        "ground": { "enabled": false, "y": 0, "friction": 0, "restitution": 0 }
+    },
+    "collisions": { "enabled": false, "restitution": 0 },
+    "time": { "duration": 3.2, "sampleCount": 320 }
+}

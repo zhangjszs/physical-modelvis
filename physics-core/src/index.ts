@@ -117,8 +117,10 @@ export {
     UnsupportedModelError,
     ParameterOutOfRangeError,
     ConsistencyViolationError,
-    SolverUnavailableError
+    SolverUnavailableError,
+    ExperimentConfigError
 } from './errors/index.js';
+export type { ConfigIssue } from './errors/index.js';
 
 // === 基础设施导出 ===
 export { Vec2 } from './math/vector2d.js';
@@ -185,3 +187,16 @@ export {
     isGenericSolverKind,
     integrateModelTrajectory
 } from './solver/ode-models.js';
+
+// === 通用向量积分器 (WP07 增量 2: 多体/弹簧/约束体系) ===
+export type {
+    VectorDerivative,
+    VectorSolverKind,
+    IntegrateVectorOptions,
+    IntegrateVectorResult
+} from './solver/vector-integrator.js';
+export { vectorStep, integrateVector } from './solver/vector-integrator.js';
+
+// === 实验定义契约 + 自由实验台 (WP07 增量 2) ===
+// 旁挂新增: 不注册进 models/index.ts, ModelType 与能力表 114 条记录不受影响。
+export * from './experiment/index.js';

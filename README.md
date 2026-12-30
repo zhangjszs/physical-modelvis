@@ -15,7 +15,7 @@
 | **教材实验覆盖** | **176 个实验** | 覆盖人教版高中物理全套 6 册教材 / 27 章教学体系 |
 | **可视化场景** | **123 个场景** | 覆盖力学、电磁学、热学、光学、近代物理五大板块 |
 | **物理仿真模型** | **113 场景模型（引擎注册 114）** | 自研核心库，解析解为主，电磁复合场采用 Boris 数值积分；`collision-inelastic` 已注册但当前无场景使用 |
-| **自动化测试** | **全量通过** | core 1356 / viz 2591 / 总计 3947 <!-- test-count --> |
+| **自动化测试** | **全量通过** | core 1401 / viz 2591 / 总计 3992 <!-- test-count --> |
 | **首屏加载体积** | **≤ 70 kB gzip** | 生产入口 chunks 深度精简，路由与 3D 实验器材按需懒加载 |
 
 ---
@@ -205,9 +205,9 @@ npm run server:dev
 <!-- test-count -->
 
 ```
-physics-core:   1356 tests passed (138 files)
+physics-core:   1401 tests passed (141 files)
 visualization:  2591 tests passed (144 files)
-Total:          3947 tests passed
+Total:          3992 tests passed
 ```
 
 ### CI 与部署

@@ -1,0 +1,212 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://physvis.dev/schema/free-lab-config.v1.json",
+    "title": "自由实验台配置",
+    "type": "object",
+    "required": [
+        "bodies",
+        "time"
+    ],
+    "properties": {
+        "schemaVersion": {
+            "const": 1
+        },
+        "title": {
+            "type": "string"
+        },
+        "bodies": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "mass",
+                    "position"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "mass": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                    },
+                    "radius": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "position": {
+                        "$ref": "#/$defs/vector"
+                    },
+                    "velocity": {
+                        "$ref": "#/$defs/vector"
+                    },
+                    "color": {
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                }
+            }
+        },
+        "springs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "body",
+                    "anchor",
+                    "stiffness",
+                    "naturalLength"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "body": {
+                        "type": "string"
+                    },
+                    "anchor": {
+                        "$ref": "#/$defs/vector"
+                    },
+                    "stiffness": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "naturalLength": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "damping": {
+                        "type": "number",
+                        "minimum": 0
+                    }
+                }
+            }
+        },
+        "constraints": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "body",
+                    "kind"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "body": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "enum": [
+                            "pin",
+                            "horizontal-guide"
+                        ]
+                    }
+                }
+            }
+        },
+        "environment": {
+            "type": "object",
+            "properties": {
+                "gravity": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "value": {
+                            "type": "number",
+                            "minimum": 0
+                        }
+                    }
+                },
+                "damping": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "coefficient": {
+                            "type": "number",
+                            "minimum": 0
+                        }
+                    }
+                },
+                "ground": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "y": {
+                            "type": "number"
+                        },
+                        "friction": {
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "restitution": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                        }
+                    }
+                }
+            }
+        },
+        "collisions": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "restitution": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                }
+            }
+        },
+        "time": {
+            "type": "object",
+            "required": [
+                "duration",
+                "sampleCount"
+            ],
+            "properties": {
+                "duration": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "sampleCount": {
+                    "type": "integer",
+                    "minimum": 2
+                }
+            }
+        }
+    },
+    "$defs": {
+        "vector": {
+            "type": "object",
+            "required": [
+                "x",
+                "y"
+            ],
+            "properties": {
+                "x": {
+                    "type": "number"
+                },
+                "y": {
+                    "type": "number"
+                }
+            }
+        }
+    }
+}

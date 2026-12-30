@@ -1,0 +1,24 @@
+{
+    "schemaVersion": 1,
+    "title": "摩擦滑行：μ = 0.2、v₀ = 4 m/s",
+    "bodies": [
+        {
+            "id": "block",
+            "label": "木块",
+            "mass": 2,
+            "radius": 0.1,
+            "position": { "x": 0, "y": 0.1 },
+            "velocity": { "x": 4, "y": 0 },
+            "color": "#7c3aed"
+        }
+    ],
+    "springs": [],
+    "constraints": [],
+    "environment": {
+        "gravity": { "enabled": true, "value": 9.8 },
+        "damping": { "enabled": false, "coefficient": 0 },
+        "ground": { "enabled": true, "y": 0, "friction": 0.2, "restitution": 0 }
+    },
+    "collisions": { "enabled": false, "restitution": 0 },
+    "time": { "duration": 3, "sampleCount": 300 }
+}
