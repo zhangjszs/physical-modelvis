@@ -1,0 +1,19 @@
+== 158 = 127 前序 + 31 增量 2 ==
+inc1 补丁文件数: 127
+fix 补丁文件数: 158
+只在 fix 补丁中的文件: 31
+
+== 旧交付树 → 新交付树 在三个目录的差异 ==
+physics-core/src/models: 0
+visualization/src/scenes: 0
+physics-core/src/physics: 0
+
+== 新交付树 vs pristine fa8d487 在三目录的差异（属前序 WP02，非增量 2） ==
+ physics-core/src/models/circuit.ts                 | 39 +++++++++++++-
+ physics-core/src/models/force-composition.ts       | 61 ++++++++++++++++------
+ physics-core/src/models/photoresistor.ts           |  9 +++-
+ physics-core/src/models/sound-waveform.ts          | 31 +++++++++--
+ visualization/src/scenes/classroomScripts.ts       | 32 ++++++++++++
+ .../src/scenes/scenes/mechanics/cavendish.ts       | 13 +++--
+ .../scenes/scenes/mechanics/force-composition.ts   |  4 +-
+ 7 files changed, 160 insertions(+), 29 deletions(-)

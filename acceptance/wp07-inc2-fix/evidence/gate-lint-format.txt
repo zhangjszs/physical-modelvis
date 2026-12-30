@@ -1,0 +1,15 @@
+$ npx eslint scripts/wp07-inc2-fix-evidence.mjs
+
+/tmp/fix2/scripts/wp07-inc2-fix-evidence.mjs
+  79:5  error  The value assigned to 'strictMessage' is not used in subsequent statements  no-useless-assignment
+
+✖ 1 problem (1 error, 0 warnings)
+
+
+$ npx prettier --check "scripts/**/*.{mjs,cjs,js}"
+Checking formatting...
+[warn] scripts/wp07-inc2-fix-evidence.mjs
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+
+最小修复验证（仅改 let strictMessage = ""; → let strictMessage;）:
+  /tmp/mut3 上 eslint 退出码 = 0

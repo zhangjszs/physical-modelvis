@@ -1,0 +1,13 @@
+E0(手算) = 49
+euler sub= 1 drift=3.3906e+0 末=5.239060e+1 conserved=false 触地=2 内部上升点=400 有告警=true
+euler sub= 2 drift=1.2225e+0 末=5.022250e+1 conserved=false 触地=2 内部上升点=400 有告警=true
+euler sub= 4 drift=6.2345e-1 末=4.962345e+1 conserved=false 触地=2 内部上升点=400 有告警=true
+euler sub= 8 drift=4.4308e-1 末=4.944308e+1 conserved=false 触地=2 内部上升点=400 有告警=true
+euler sub=16 drift=2.3366e-1 末=4.923366e+1 conserved=false 触地=2 内部上升点=400 有告警=true
+rk4   sub= 1 drift=9.8000e-1 末=4.998000e+1 conserved=false 触地=2 内部上升点=87 有告警=true
+rk4   sub= 2 drift=2.4402e-2 末=4.902440e+1 conserved=false 触地=2 内部上升点=105 有告警=true
+rk4   sub= 4 drift=2.4402e-2 末=4.902440e+1 conserved=false 触地=2 内部上升点=147 有告警=true
+rk4   sub= 8 drift=1.4333e-1 末=4.914333e+1 conserved=false 触地=2 内部上升点=138 有告警=true
+rk4   sub=16 drift=8.3846e-2 末=4.908385e+1 conserved=false 触地=2 内部上升点=140 有告警=true
+rk4 漂移单调? false   euler 漂移单调? true
+euler 最粗档 |末-E0|/E0 = 6.920%

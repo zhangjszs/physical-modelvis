@@ -1,0 +1,11 @@
+默认模式抛错字段: ["mystery","bodies[0].massHack","springs[0].anchor.z","environment.gravity.accel","time.fps"]
+PASS | 默认严格拒绝并一次列出全部 5 条路径 | issues=5 code=EXPERIMENT_CONFIG_INVALID
+ignore.ignoredPaths: ["mystery","bodies[0].massHack","springs[0].anchor.z","environment.gravity.accel","time.fps"]
+ignore.warnings: ["已忽略 5 个未建模字段：mystery、bodies[0].massHack、springs[0].anchor.z、environment.gravity.accel、time.fps（不参与计算，也不进入配置指纹）"]
+PASS | ignore 模式返回全部 ignoredPaths（5 条） | ["mystery","bodies[0].massHack","springs[0].anchor.z","environment.gravity.accel","time.fps"]
+PASS | ignore 模式给出可读告警且提示"不进入配置指纹" | 已忽略 5 个未建模字段：mystery、bodies[0].massHack、springs[0].anchor.z、environment.gravity.accel、time.fps（不参与计算，也不进入配置指纹）
+PASS | 未知字段改值 → 指纹不变（指纹只覆盖已建模字段） | 4e495d1602a0ca92 vs 4e495d1602a0ca92
+PASS | 已建模字段改值 → 指纹改变 | 变更检测有效
+PASS | unknownFreeLabFields(默认配置) = [] | []
+PASS | 6 份示例配置均无未知字段 | ok
+PASS | describeIgnoredFreeLabFields([]) = undefined | ok

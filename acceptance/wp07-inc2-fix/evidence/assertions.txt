@@ -1,0 +1,16 @@
+== 断言 / skip 审计（增量 2 fix 差分）==
+
+被修改的测试文件（diff 无删除行，仅新增）:
+  physics-core/tests/accuracy/free-lab-solver-compare.test.ts
+    it(:     9 → 11
+    expect(: 43 → 51
+    删除的 expect 行: 0
+  physics-core/tests/unit/experiment-contract.test.ts
+    it(:     27 → 29
+    expect(: 124 → 136
+    删除的 expect 行: 0
+  小计 it 36 → 40，expect 167 → 187
+
+新增测试文件: physics-core/tests/unit/free-lab-boundaries.test.ts（6 例 / 31 条 expect）
+全仓 skip/only/todo/fails 计数: 0
+旧阈值保持: Euler 0.9–1.15 / RK4 3.8–4.25 / 摩擦停止距离 <1% 均未改（diff 无删除行）
