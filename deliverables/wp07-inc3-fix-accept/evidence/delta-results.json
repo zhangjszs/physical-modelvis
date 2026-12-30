@@ -1,0 +1,107 @@
+{
+  "results": [
+    {
+      "group": "D1",
+      "name": "勾选全局阻尼立即生效且系数自动 0.1、可编辑",
+      "ok": true,
+      "detail": "{\"checked\":true,\"enabled\":true,\"value\":\"0.1\",\"cfg\":{\"coefficient\":0.1,\"enabled\":true}}"
+    },
+    {
+      "group": "D1",
+      "name": "阻尼播放出现真实机械能衰减",
+      "ok": true,
+      "detail": "E 9.8 → 5.552"
+    },
+    {
+      "group": "D1",
+      "name": "取消再开启恢复上次非零系数 0.4",
+      "ok": true,
+      "detail": "{\"offVal\":{\"coefficient\":0.4,\"enabled\":false},\"onAgain\":{\"checked\":true,\"value\":\"0.4\",\"cfg\":{\"coefficient\":0.4,\"enabled\":true}}}"
+    },
+    {
+      "group": "D1",
+      "name": "JSON enabled:true, coefficient:0 仍按路径拒绝",
+      "ok": true,
+      "detail": "导入失败：实验配置有 1 处非法：environment.damping.coefficient（阻尼已开启但系数为 0；如不要阻尼请关闭 damping.enabled）"
+    },
+    {
+      "group": "D2",
+      "name": "解析解不可用时旧误差表消失",
+      "ok": true,
+      "detail": "before=1, after=0"
+    },
+    {
+      "group": "D2",
+      "name": "不可用时只显示原因",
+      "ok": true,
+      "detail": "解析解不可用：物体在仿真时长内触地（存在法向冲量与摩擦/反弹事件），闭式解不成立；请改用 euler / rk4。误差对比需要独立参考解，因此已禁用。"
+    },
+    {
+      "group": "D3",
+      "name": "RK4 5 档误差 ≤1e-12 的单元格逐格显示「机器精度」",
+      "ok": true,
+      "detail": "机器精度,机器精度,机器精度,机器精度,机器精度"
+    },
+    {
+      "group": "D3",
+      "name": "表中不再出现负阶",
+      "ok": true,
+      "detail": "—,1.000,1.000,1.000,1.000,机器精度,机器精度,机器精度,机器精度,机器精度"
+    },
+    {
+      "group": "D3",
+      "name": "Euler 仍显示数字阶（≈1）",
+      "ok": true,
+      "detail": "—,1.000,1.000,1.000,1.000"
+    },
+    {
+      "group": "D3",
+      "name": "机器精度解释段落存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "D4",
+      "name": "质量 0 显示已调整到允许范围 0.1–10 kg",
+      "ok": true,
+      "detail": "质量 m 已调整到允许范围 0.1–10 kg（输入 0，采用 0.1）"
+    },
+    {
+      "group": "D4",
+      "name": "提示不被同一次提交立即清空（1.2 s 后仍在）",
+      "ok": true,
+      "detail": "质量 m 已调整到允许范围 0.1–10 kg（输入 0，采用 0.1）"
+    },
+    {
+      "group": "D6",
+      "name": "拖拽突破旧 ±0.5 m 夹取，x 可达 ≈13.79 量级",
+      "ok": true,
+      "detail": "{\"x\":17.40662857142857,\"screenX\":406}"
+    },
+    {
+      "group": "D6",
+      "name": "拖到远处后物体仍在画布可见范围内",
+      "ok": true,
+      "detail": "{\"screenX\":406,\"w\":812}"
+    },
+    {
+      "group": "D6",
+      "name": "最小视野 4 m×3 m（默认视口跨度 ≥4 m）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "D6",
+      "name": "「适配内容」只复位视野不改配置",
+      "ok": true,
+      "detail": "hasFit=true"
+    },
+    {
+      "group": "控制台",
+      "name": "delta 流程 0 console error",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}
