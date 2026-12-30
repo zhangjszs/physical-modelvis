@@ -1,4 +1,5 @@
 import type { RecordedPendulumDisplay } from '../scientific/recordedPendulumDisplay';
+import type { PlaybackPlan } from '../scientific/playbackPlan';
 import type { SimulationResult, PhysicsProblem, ModelType, Vector2D } from 'physics-core';
 import type { PhotogateMeasurement } from '../utils/photogate';
 
@@ -14,6 +15,12 @@ export interface SceneParameter {
     step: number;
     default: number;
     description: string;
+    /**
+     * 滑块刻度: 默认线性。跨多个数量级的物理常量 (如悬丝扭转常数 1e-10~1e-2)
+     * 必须声明 `log`, 否则线性滑块把有效区间压成几个像素, `step` 也只能取
+     * 到退化值 (step=0 会让原生 range 退化为整数步进并夹到 min)。
+     */
+    scale?: 'linear' | 'log';
 }
 
 export interface ScenePreset {
@@ -114,6 +121,8 @@ export interface SimulationState {
     /** 已加载的场景配置(懒加载后缓存),未就绪时为空数组 */
     scenes: SceneConfig[];
     simulationResult: SimulationResult | null;
+    /** 当前结果的播放计划(时长/采样时刻/A–E 分类), 由 store 在写入结果时解析一次。 */
+    playbackPlan: PlaybackPlan | null;
     recordedPendulum: RecordedPendulumDisplay | null;
     currentTime: number;
     currentFrameIndex: number;
@@ -125,6 +134,12 @@ export interface SimulationState {
     theme: Theme;
     /** 实验特化数据（气垫导轨场景为光电门测量结果） */
     experimentData: PhotogateMeasurement[] | null;
+    /**
+     * 3D 器材直接操作（拖拽器材 / 点选部件）产生的参数编辑代号，每次 +1。
+     * 与参数面板分开是为了让「谁来触发重解」显式化：面板自己调 schedule，
+     * 舞台只发编辑事件，由工作台的仿真副作用统一防抖重解（同一份参数真源）。
+     */
+    stageEditEpoch: number;
 
     // 参数对比实验
     compareMode: boolean;
@@ -138,6 +153,8 @@ export interface SimulationState {
     ensureSceneParameters: (sceneId: string, defaults: Record<string, number>) => void;
     ensureScenesLoaded: () => void;
     setParameter: (name: string, value: number) => void;
+    /** 3D 器材直接操作：批量写入参数并发起一次真实重解 */
+    applyStageEdit: (patch: Record<string, number>) => void;
     applyPreset: (parameters: Record<string, number>) => void;
     setSimulationResult: (result: SimulationResult) => void;
     enterRecordedPendulum: (demo: RecordedPendulumDisplay) => boolean;

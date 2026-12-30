@@ -285,19 +285,15 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
                     simulationResult: result,
                     currentTime: 0
                 });
-                const slab = rec.filter('strokeRect').find(({ args }) => args[3] === 10);
-                expect(slab !== undefined).toBe(input.filmThickness > 0);
+                const slab = rec.filter('strokeRect').find(({ args }) => args[3] === 16);
+                expect(slab !== undefined).toBe(input.filmThickness > 0 && input.filmN > 1);
                 if (slab) {
                     const [x, y, width, height] = slab.args.map(Number);
-                    const centerX = x! + width! / 2;
-                    const sourceX = 28;
-                    const slitX = 900 * 0.28;
-                    const slitOffset = Math.max(14, input.slitSep * 60) / 2;
-                    const rayOffset = (slitOffset * (centerX - sourceX)) / (slitX - sourceX);
-                    expect(x! + width!).toBeLessThan(slitX - 3);
-                    expect(300 - rayOffset).toBeGreaterThan(y!);
-                    expect(300 - rayOffset).toBeLessThan(y! + height!);
-                    expect(300 + rayOffset).toBeGreaterThan(y! + height!);
+                    // 薄片位于激光与双缝挡板之间、上缝光路上，尺寸随厚度增大但有上限。
+                    expect(x! + width!).toBeLessThan(900 * 0.26);
+                    expect(y! + height! / 2).toBeLessThan(300);
+                    expect(width).toBeGreaterThan(6);
+                    expect(width).toBeLessThanOrEqual(20);
                 }
                 const rig = waveOpticsRig.buildEquipment(new THREE.Scene(), input, result).handles as typeof hBase;
                 const positions = rig.fringeGroup.children

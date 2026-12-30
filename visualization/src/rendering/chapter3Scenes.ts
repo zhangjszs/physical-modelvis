@@ -602,18 +602,22 @@ export function drawForceCompositionScene(opts: Chapter3SceneOptions): void {
     }
 
     // --- 公式展示 (右侧) ---
+    // 公式、HUD、信息条与所画分力必须同源: 一律用引擎当前帧的扫描夹角与合力,
+    // 不能一边按参数 θ₀ 写 cosθ、一边按扫描角画图 (旧版 t=0 即出现 cos90°=7.000N)。
     const formulaX = width * 0.7;
     const formulaY = height * 0.25;
     ctx.fillStyle = isDark ? 'rgba(15,23,42,0.7)' : 'rgba(255,255,255,0.85)';
+    const sweepDeg = read.sweepAngleDeg;
     const formulaText = [
         '合力公式 (余弦定理)',
         'F = √(F₁² + F₂² + 2·F₁·F₂·cosθ)',
-        `  = √(${F1}² + ${F2}² + 2×${F1}×${F2}×cos${angleDeg}°)`,
+        `  = √(${F1}² + ${F2}² + 2×${F1}×${F2}×cos${sweepDeg.toFixed(0)}°)`,
         `  = ${Fmag.toFixed(3)} N`,
         '',
         '方向角',
         `φ = ${FangleDeg.toFixed(2)}°`,
         '',
+        `θ₀=${angleDeg}° → F₀=${read.magnitudeAtAngle.toFixed(3)} N`,
         '特例验证',
         'θ=0°:  F = F₁+F₂ = ' + (F1 + F2).toFixed(2) + 'N',
         'θ=90°: F = √(F₁²+F₂²) = ' + Math.sqrt(F1 * F1 + F2 * F2).toFixed(2) + 'N',
@@ -631,20 +635,21 @@ export function drawForceCompositionScene(opts: Chapter3SceneOptions): void {
 
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
+    const titleLines = new Set(['合力公式 (余弦定理)', '方向角', '特例验证']);
     formulaText.forEach((line, i) => {
-        const isTitle = i === 0 || i === 5 || i === 8;
+        const isTitle = titleLines.has(line);
         ctx.font = isTitle ? 'bold 12px sans-serif' : '12px monospace';
         ctx.fillStyle = isTitle ? (isDark ? '#60a5fa' : '#2563eb') : isDark ? '#e2e8f0' : '#1e293b';
         ctx.fillText(line, formulaX + 12, formulaY + 10 + i * lineH);
     });
     ctx.textBaseline = 'alphabetic';
 
-    // --- 信息条 ---
+    // --- 信息条 (扫描角与设定角并列, 避免把设定参数误读成当前画面) ---
     drawInfoBar(
         ctx,
         width,
         height,
-        `F₁=${F1}N  F₂=${F2}N  θ=${angleDeg}°  →  F=${Fmag.toFixed(3)}N  φ=${FangleDeg.toFixed(2)}°`,
+        `F₁=${F1}N  F₂=${F2}N  θ=${sweepDeg.toFixed(0)}° (设定 θ₀=${angleDeg}°)  →  F=${Fmag.toFixed(3)}N  φ=${FangleDeg.toFixed(2)}°`,
         isDark,
         { height: 22, yOffset: 34 }
     );
@@ -653,8 +658,9 @@ export function drawForceCompositionScene(opts: Chapter3SceneOptions): void {
     drawHud(ctx, isDark, [
         { label: 'F₁', value: `${F1} N` },
         { label: 'F₂', value: `${F2} N` },
-        { label: 'θ', value: `${angleDeg}°` },
-        { label: 'F', value: `${Fmag.toFixed(3)} N` }
+        { label: 'θ', value: `${sweepDeg.toFixed(0)}°` },
+        { label: 'F', value: `${Fmag.toFixed(3)} N` },
+        { label: 'F₀(θ₀)', value: `${read.magnitudeAtAngle.toFixed(3)} N` }
     ]);
 
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);

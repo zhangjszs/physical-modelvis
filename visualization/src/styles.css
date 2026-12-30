@@ -2417,6 +2417,56 @@ body {
     background: var(--glass-border);
     margin: 0 2px;
 }
+
+/* WP05 直接操作读数：拖拽/悬停器材时显示写进引擎的那个参数值 */
+.stage-drag-hud {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    box-shadow: var(--shadow-md);
+    pointer-events: none;
+    z-index: 12;
+    white-space: nowrap;
+}
+.stage-drag-hud[hidden] {
+    display: none;
+}
+
+/* WP05 上下文丢失 / WebGL 不可用遮罩 */
+.stage-context-lost {
+    position: absolute;
+    inset: 0;
+    z-index: 14;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text2);
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    padding: 16px;
+    text-align: center;
+}
+
+/* 测量工具箱的说明行 */
+.hud-hint {
+    margin: 6px 2px 0;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--text3, var(--text2));
+    opacity: 0.85;
+}
 .view-hud-btn {
     display: flex;
     align-items: center;

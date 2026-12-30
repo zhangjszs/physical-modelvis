@@ -367,18 +367,64 @@ export function drawBulbVIScene(o: ElectromagnetismSceneOptions): void {
         return;
     }
     const padL = 70;
-    const padB = 50;
+    const padB = 76;
     const padT = 50;
     const padR = 30;
     const gx = padL;
     const gy = height - padB;
     const gw = width - padL - padR;
     const gh = height - padT - padB;
-    const uMax = E;
-    const iMax = Math.max(0.1, E / Math.max(0.1, r));
+    // 量程由数据决定: 旧版纵轴取 E/r (短路电流 12 A), 曲线峰值不足 1 A,
+    // 整条伏安曲线被压在图底约 9% 高度; 横轴取到 E 以便画出负载线终点。
+    const uDataMax = Math.max(...vi.points.map(p => p.x), 0.1);
+    const iDataMax = Math.max(...vi.points.map(p => p.y), 0);
+    const uMax = Math.max(uDataMax, E, 0.1);
+    const iMax = Math.max(iDataMax * 1.15, 0.05);
 
     const ux = (u: number) => gx + (u / uMax) * gw;
     const iy = (i: number) => gy - (i / iMax) * gh;
+
+    // 网格 + 两轴数值刻度 (旧版只有轴名, 无法读数)
+    const fmt = (v: number, digits: number) => v.toFixed(digits);
+    ctx.font = '10px monospace';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 1;
+    for (let k = 0; k <= 5; k++) {
+        const u = (uMax * k) / 5;
+        const px = ux(u);
+        ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(100,116,139,0.12)';
+        ctx.beginPath();
+        ctx.moveTo(px, padT);
+        ctx.lineTo(px, gy);
+        ctx.stroke();
+        ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(fmt(u, uMax >= 10 ? 0 : 1), px, gy + 6);
+        ctx.beginPath();
+        ctx.moveTo(px, gy);
+        ctx.lineTo(px, gy + 4);
+        ctx.strokeStyle = isDark ? '#64748b' : '#475569';
+        ctx.stroke();
+    }
+    for (let k = 0; k <= 4; k++) {
+        const i = (iMax * k) / 4;
+        const py = iy(i);
+        ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(100,116,139,0.12)';
+        ctx.beginPath();
+        ctx.moveTo(gx, py);
+        ctx.lineTo(gx + gw, py);
+        ctx.stroke();
+        ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(fmt(i, iMax >= 2 ? 1 : 2), gx - 8, py);
+        ctx.strokeStyle = isDark ? '#64748b' : '#475569';
+        ctx.beginPath();
+        ctx.moveTo(gx - 4, py);
+        ctx.lineTo(gx, py);
+        ctx.stroke();
+    }
 
     // 坐标轴
     ctx.strokeStyle = isDark ? '#64748b' : '#475569';
@@ -391,7 +437,8 @@ export function drawBulbVIScene(o: ElectromagnetismSceneOptions): void {
     ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
     ctx.font = '12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('电压 U (V)', gx + gw / 2, height - 14);
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('电压 U (V)', gx + gw / 2, gy + 32);
     ctx.save();
     ctx.translate(18, padT + gh / 2);
     ctx.rotate(-Math.PI / 2);
@@ -410,32 +457,75 @@ export function drawBulbVIScene(o: ElectromagnetismSceneOptions): void {
     });
     ctx.stroke();
 
-    // 负载线: I = (E - U)/r
+    // 负载线: I = (E - U)/r, 超出纵轴量程的部分裁到图框上边界
+    const rEff = Math.max(0.1, r);
+    const loadAt = (u: number) => (E - u) / rEff;
+    const loadStartU = Math.max(0, E - iMax * rEff);
+    const loadEndU = Math.min(uMax, E);
     ctx.strokeStyle = '#3b82f6';
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 4]);
-    ctx.beginPath();
-    ctx.moveTo(ux(0), iy(E / Math.max(0.1, r)));
-    ctx.lineTo(ux(E), iy(0));
-    ctx.stroke();
+    if (loadEndU > loadStartU) {
+        ctx.beginPath();
+        ctx.moveTo(ux(loadStartU), iy(loadAt(loadStartU)));
+        ctx.lineTo(ux(loadEndU), iy(0));
+        ctx.stroke();
+    }
     ctx.setLineDash([]);
+    ctx.fillStyle = '#3b82f6';
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'left';
+    // 放在左上 HUD 读数框下方, 避开曲线与工作点标注
+    ctx.fillText(`负载线 I=(E−U)/r  (E=${E}V, r=${r}Ω)`, gx + 8, padT + 62);
 
-    // 工作点: 伏安曲线与负载线交点 (数值找穿越)
+    // 工作点: 引擎 diagnostics 为唯一真源; 旧结果无该字段时按同一解析式
+    // (灯泡特性 ∩ 负载线) 分段线性求根, 不再把内阻重复计入灯的特性曲线。
+    const engOpU = simulationResult.diagnostics?.maxValues['bulbWorkingU'];
+    const engOpI = simulationResult.diagnostics?.maxValues['bulbWorkingI'];
     let op: { u: number; i: number } | null = null;
-    for (const p of vi.points) {
-        const loadI = (E - p.x) / Math.max(0.1, r);
-        if (Math.abs(loadI - p.y) < Math.max(1e-3, loadI * 0.02)) {
-            op = { u: p.x, i: p.y };
-            break;
+    if (
+        typeof engOpU === 'number' &&
+        typeof engOpI === 'number' &&
+        Number.isFinite(engOpU) &&
+        Number.isFinite(engOpI)
+    ) {
+        op = { u: engOpU, i: engOpI };
+    } else {
+        for (let idx = 1; idx < vi.points.length; idx++) {
+            const a = vi.points[idx - 1]!;
+            const b = vi.points[idx]!;
+            const fa = a.y - loadAt(a.x);
+            const fb = b.y - loadAt(b.x);
+            if (fa === 0 || fb === 0 || fa * fb < 0) {
+                const ratio = Math.abs(fa) + Math.abs(fb) > 0 ? fa / (fa - fb) : 0;
+                const u = a.x + (b.x - a.x) * ratio;
+                op = { u, i: a.y + (b.y - a.y) * ratio };
+                break;
+            }
         }
     }
     if (op) {
         const ox = ux(op.u);
         const oy = iy(op.i);
+        // 虚线投影, 便于读出坐标
+        ctx.strokeStyle = 'rgba(34,197,94,0.55)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(gx, oy);
+        ctx.lineTo(ox, oy);
+        ctx.lineTo(ox, gy);
+        ctx.stroke();
+        ctx.setLineDash([]);
         ctx.fillStyle = '#22c55e';
         ctx.beginPath();
         ctx.arc(ox, oy, 6, 0, Math.PI * 2);
         ctx.fill();
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`工作点 (${op.u.toFixed(2)} V, ${op.i.toFixed(3)} A)`, Math.min(ox + 8, gx + gw - 120), oy - 6);
+        ctx.textBaseline = 'alphabetic';
         drawHud(
             ctx,
             isDark,

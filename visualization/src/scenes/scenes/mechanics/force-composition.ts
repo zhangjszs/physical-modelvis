@@ -41,14 +41,14 @@ export const force_compositionScene: SceneConfig = {
         },
         {
             name: 'duration',
-            label: '动画时长',
+            label: '夹角扫描时长',
             unit: 's',
             value: 1,
             min: 0.5,
             max: 5,
             step: 0.5,
             default: 1,
-            description: 'F-θ 曲线扫描时长'
+            description: '从设定夹角出发扫过 0°~180° 的演示时长 (教学演示轴, 非物理时间)'
         }
     ],
     buildProblem: params => {

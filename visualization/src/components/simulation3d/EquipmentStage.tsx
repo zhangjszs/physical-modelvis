@@ -48,9 +48,12 @@ import {
     useSimulationStore
 } from '../../store/simulationStore';
 import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
+import { MAX_PLAYBACK_FRAME_STEP_MS } from '../../scientific/playbackTimeline';
+import { getPlaybackPlan } from '../../scientific/playbackPlan';
 import { resolveStage3DBackground } from '../../utils/themeTokens';
 import {
     createEnvironment,
+    createStudioEnvironment,
     makeTrajectoryLine,
     makeGhostBalls,
     makeShadowPlate,
@@ -58,6 +61,15 @@ import {
     disposeObject,
     makeSphere
 } from './primitives';
+import { currentRenderPerfTier, type RenderPerfTier } from './webglCapability';
+import {
+    StageInteractionController,
+    quantizeParamValue,
+    worldToScreen,
+    type StageDragHandle,
+    type StagePickHandle
+} from './stageInteraction';
+import type { ApparatusPlane, MeasureSample, StageMeasureApi, StageMeasureSink } from './stageMeasure';
 
 // ---------------------------------------------------------------------------
 // rig 接口 — 每个实验场景实现此接口即可接入 3D 舞台
@@ -128,6 +140,31 @@ export interface SceneRig {
     getOrigin(params: Record<string, number>, result?: SimulationResult | null): THREE.Vector3;
     /** 可选教学锚点；实物位置由器材 Rig 提供，屏幕标签由舞台布局。 */
     getOverlayAnchors?(handles: unknown, params: Record<string, number>): readonly WorldAnchor[];
+    /**
+     * 可直接拖拽的器材手柄（WP05）。
+     *
+     * 舞台用射线拾取 `object`（含子节点），拖拽时把指针投到 `plane` 上，
+     * 交给 `toValue` 换算成**参数值**，再由 store 写参数 → 引擎重解 →
+     * `updateEquipment` 把器材摆到新位置。**不允许**在这里直接改 mesh 位置：
+     * 那样读数/轨迹/2D 板书会与器材脱节。
+     *
+     * 每次参数或结果变化都会重新调用本函数，因此闭包可以放心读最新 params。
+     */
+    dragHandles?(
+        handles: unknown,
+        params: Record<string, number>,
+        result?: SimulationResult | null
+    ): readonly StageDragHandle[];
+    /** 可点选的离散操作（如翻转磁场方向）；返回值是参数补丁，同样走真实重解。 */
+    pickHandles?(
+        handles: unknown,
+        params: Record<string, number>,
+        result?: SimulationResult | null
+    ): readonly StagePickHandle[];
+    /** 测量器材平面（缺省 xy = 竖直板书平面；地面上的实验用 xz） */
+    measurementPlane?: ApparatusPlane;
+    /** 世界单位 → 米；缺省按 worldScale 推导，特殊缩放的 rig 可覆盖 */
+    metersPerWorldUnit?(params: Record<string, number>, result?: SimulationResult | null): number;
     /** 动画每帧回调 (用于悬绳、弹簧等器材部件实时连接到小球当前位置) */
     onAnimate?(
         handles: unknown,
@@ -174,6 +211,8 @@ interface EquipmentStageProps {
     /** 舞台说明文字 */
     caption?: (params: Record<string, number>) => string;
     readoutDock?: HTMLElement | null;
+    /** 测量工具箱读取的投影/轨迹数据源（由 SceneStage 持有） */
+    measureSink?: StageMeasureSink;
 }
 
 // ---------------------------------------------------------------------------
@@ -221,7 +260,8 @@ export function EquipmentStage({
     cameraPosition,
     cameraTarget,
     caption,
-    readoutDock
+    readoutDock,
+    measureSink
 }: EquipmentStageProps) {
     const worldAnchorRef = useRef<HTMLDivElement>(null);
     const traceRef = useRef<ReturnType<typeof createStageTraceEvidence> | null>(null);
@@ -256,6 +296,16 @@ export function EquipmentStage({
     const autoBoundsRef = useRef<THREE.Box3 | null>(null);
     const [photoelectricPart, setPhotoelectricPart] = useState<PhotoelectricPart | null>(null);
     const photoelectricPartRef = useRef<PhotoelectricPart | null>(null);
+
+    // —— WP05 直接操作 / 测量数据源 ——
+    /** 性能档：决定透射玻璃与环境反射是否启用（低端设备降级） */
+    const perfTier = useMemo<RenderPerfTier>(() => currentRenderPerfTier(), []);
+    const scenes = useSimulationStore(s => s.scenes);
+    const applyStageEdit = useSimulationStore(s => s.applyStageEdit);
+    const interactionRef = useRef<StageInteractionController | null>(null);
+    /** 引擎轨迹的世界采样（供测量工具箱做光电门穿越分析） */
+    const samplesRef = useRef<readonly MeasureSample[]>([]);
+    const dragHudRef = useRef<HTMLDivElement>(null);
 
     // 按需渲染脏标记 (#79)：暂停期间只有交互(controls change)或 store 状态变化才补一帧,
     // 初始为 true 保证挂载后首帧一定渲染
@@ -293,6 +343,37 @@ export function EquipmentStage({
         () => (showPendulumReadout && !recording ? measurePendulumPeriod(simulationResult?.trajectories[0]) : null),
         [showPendulumReadout, recording, simulationResult]
     );
+
+    /** 场景声明的参数范围（拖拽 clamp 的依据；不允许拖出非法物理量） */
+    const paramBounds = useMemo(() => {
+        const scene = scenes.find(s => s.id === sceneId);
+        const bounds = new Map<string, { min: number; max: number; step?: number }>();
+        for (const param of scene?.parameters ?? []) {
+            bounds.set(param.name, { min: param.min, max: param.max, step: param.step });
+        }
+        return bounds;
+    }, [scenes, sceneId]);
+    const paramBoundsRef = useRef(paramBounds);
+    paramBoundsRef.current = paramBounds;
+
+    /** 直接操作期间的值提示（不走 React state，避免拖拽每帧重渲染整棵子树） */
+    const showDragHud = (text: string | null) => {
+        const node = dragHudRef.current;
+        if (!node) return;
+        if (text === null) {
+            if (!node.hidden) node.hidden = true;
+            return;
+        }
+        if (node.textContent !== text) node.textContent = text;
+        if (node.hidden) node.hidden = false;
+    };
+    // 挂载期 effect 只跑一次：用 ref 取最新的 action / 提示函数 / 结果，避免闭包过期
+    const applyStageEditRef = useRef(applyStageEdit);
+    applyStageEditRef.current = applyStageEdit;
+    const showDragHudRef = useRef(showDragHud);
+    showDragHudRef.current = showDragHud;
+    const simulationResultRef = useRef(simulationResult);
+    simulationResultRef.current = simulationResult;
 
     const isPlaying = useSimulationStore(s => s.isPlaying);
     const theme = useSimulationStore(s => s.theme);
@@ -433,7 +514,9 @@ export function EquipmentStage({
         if (rig.getOverlayAnchors) window.addEventListener('scroll', markDirty, true);
         initialViewRef.current = { pos: defaultCamPos, target: defaultTarget, dist: initialFraming?.distance ?? 9.0 };
 
-        createEnvironment(scene);
+        // 摄影棚环境贴图：金属反射与玻璃层次的真源（每 renderer 只生成一次，低端档返回 null）
+        const environment = createStudioEnvironment(renderer, perfTier);
+        createEnvironment(scene, undefined, undefined, { environment, perfTier });
 
         // 器材 — try-catch 防御：rig.buildEquipment 抛错时用空 group 兜底，避免白屏
         let equipmentGroup: THREE.Group;
@@ -518,8 +601,109 @@ export function EquipmentStage({
         const ro = new ResizeObserver(resize);
         ro.observe(canvas);
 
+        // —— WP05 直接操作：射线拾取器材 → 写参数（拖拽全程不改 mesh） ——
+        const interaction = new StageInteractionController(
+            { canvas, camera, controls, params: () => parametersRef.current },
+            {
+                onEdit(handle, value, phase) {
+                    const bounds = handle.bounds ?? paramBoundsRef.current.get(handle.param);
+                    const next = quantizeParamValue(value, bounds);
+                    applyStageEditRef.current({ [handle.param]: next });
+                    if (import.meta.env.DEV) {
+                        const log = ((window as unknown as Record<string, unknown>)['__physvisDragLog'] ??=
+                            [] as unknown[]);
+                        if (Array.isArray(log)) {
+                            log.push({ id: handle.id, param: handle.param, value: next, phase });
+                            if (log.length > 200) log.shift();
+                        }
+                    }
+                    if (phase === 'end') showDragHudRef.current(null);
+                    else showDragHudRef.current(describeDrag(handle, next));
+                },
+                onPick(handle, patch) {
+                    applyStageEditRef.current(patch);
+                    dirtyRef.current = true;
+                    void handle;
+                },
+                onHover(hint) {
+                    showDragHudRef.current(hint ? hint.label : null);
+                }
+            }
+        );
+        interactionRef.current = interaction;
+
+        // —— 测量工具箱数据源（屏幕 ↔ 世界 ↔ 米） ——
+        const measureApi: StageMeasureApi = {
+            screenToPlane(clientX, clientY) {
+                const plane = rig.measurementPlane ?? 'xy';
+                const normal = plane === 'xy' ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0);
+                const point = screenRayPoint(canvas, camera, clientX, clientY, normal);
+                return point ? { x: point.x, y: point.y, z: point.z } : null;
+            },
+            worldToScreen(point) {
+                const rect = canvas.getBoundingClientRect();
+                const projected = worldToScreen(new THREE.Vector3(point.x, point.y, point.z), camera, {
+                    width: rect.width,
+                    height: rect.height
+                });
+                return projected;
+            },
+            canvasRect() {
+                const rect = canvas.getBoundingClientRect();
+                return { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+            },
+            metersPerUnit() {
+                const custom = rig.metersPerWorldUnit?.(parametersRef.current, simulationResultRef.current);
+                return typeof custom === 'number' && custom > 0 ? custom : 1 / (rig.worldScale ?? 0.16);
+            },
+            samples() {
+                return samplesRef.current;
+            },
+            plane() {
+                return rig.measurementPlane ?? 'xy';
+            },
+            time() {
+                return currentTimeRef.current;
+            },
+            ready() {
+                return samplesRef.current.length > 1;
+            }
+        };
+        if (measureSink) measureSink.current = measureApi;
+
+        // dev-only 验收探针：给出当前可拖拽手柄的**屏幕坐标**（用真实几何投影算出），
+        // 供 QA/巡检脚本在真实浏览器里点击器材 —— 不需要在脚本里硬编码像素位置。
+        if (import.meta.env.DEV) {
+            const probe = window as unknown as Record<string, unknown>;
+            const mountId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+            probe['__physvisStageMount'] = mountId;
+            probe['__physvisDragTargets'] = () => {
+                const current = handlesRef.current;
+                if (!current) return [];
+                const drags =
+                    rig.dragHandles?.(current.equipmentHandles, parametersRef.current, simulationResultRef.current) ??
+                    [];
+                const rect = canvas.getBoundingClientRect();
+                return drags.map(drag => {
+                    const world = drag.object.getWorldPosition(new THREE.Vector3());
+                    const screen = worldToScreen(world, camera, { width: rect.width, height: rect.height });
+                    return {
+                        id: drag.id,
+                        param: drag.param,
+                        x: rect.left + screen.x,
+                        y: rect.top + screen.y,
+                        visible: screen.visible
+                    };
+                });
+            };
+        }
+
         return () => {
             ro.disconnect();
+            if (measureSink && measureSink.current === measureApi) measureSink.current = null;
+            if (import.meta.env.DEV) delete (window as unknown as Record<string, unknown>)['__physvisDragTargets'];
+            interaction.dispose();
+            interactionRef.current = null;
             controls.removeEventListener('start', beginInteraction);
             controls.removeEventListener('end', endInteraction);
             controls.removeEventListener('change', markDirty);
@@ -539,6 +723,7 @@ export function EquipmentStage({
         } catch (err) {
             console.error('[EquipmentStage] updateEquipment failed:', err);
         }
+        refreshInteractionHandles(handles, parameters, simulationResult);
         // 自定义 Rig 始终提供默认视角；改参不会夺回用户已调整的镜头。
         const framing = rig.framing?.(parameters, simulationResult);
         if (framing) {
@@ -559,12 +744,38 @@ export function EquipmentStage({
         else applyView(preset);
     }
 
+    /**
+     * 重建直接操作手柄。参数或结果变化后器材位置会变，手柄的闭包/平面必须同步刷新；
+     * rig 抛错时清空手柄（宁可不能拖，也不能拖出错误参数）。
+     */
+    function refreshInteractionHandles(
+        handles: StageHandles,
+        params: Record<string, number>,
+        result: SimulationResult | null
+    ) {
+        const interaction = interactionRef.current;
+        if (!interaction) return;
+        if (!rig.dragHandles && !rig.pickHandles) {
+            interaction.setHandles([], []);
+            return;
+        }
+        try {
+            const drags = rig.dragHandles?.(handles.equipmentHandles, params, result) ?? [];
+            const picks = rig.pickHandles?.(handles.equipmentHandles, params, result) ?? [];
+            interaction.setHandles(drags, picks);
+        } catch (error) {
+            console.error('[EquipmentStage] dragHandles failed:', error);
+            interaction.setHandles([], []);
+        }
+    }
+
     // —— 3. 仿真结果变化：同步多体球/轨迹线数量 + 重建轨迹线 + 残影 ——
     useEffect(() => {
         const handles = handlesRef.current;
         if (!handles) return;
         autoBoundsRef.current = null;
         if (!simulationResult) {
+            samplesRef.current = [];
             if (!rig.framing && (!ownsParticles || nonSpatial)) {
                 autoBoundsRef.current = collectFramingBounds([], handles.equipmentGroup, ballRadius);
                 refitCamera();
@@ -573,6 +784,7 @@ export function EquipmentStage({
         }
         // rig 自绘质点 → 舞台不生成默认球/轨迹线 (也不做自动取景, 由 rig.framing 接管)
         if (ownsParticles) {
+            samplesRef.current = [];
             if (nonSpatial && !rig.framing) {
                 autoBoundsRef.current = collectFramingBounds([], handles.equipmentGroup, ballRadius);
                 refitCamera();
@@ -631,6 +843,17 @@ export function EquipmentStage({
         }
 
         const mainVisual = visualPointsList[0] ?? [];
+        // 测量工具箱的轨迹采样：世界坐标 + 引擎速率（同一份 getVisualPosition 映射）
+        const mainTrack = simulationResult.trajectories[0] ?? [];
+        samplesRef.current = mainVisual.map((world, index) => {
+            const sample = mainTrack[index];
+            return {
+                t: sample?.t ?? index,
+                world: { x: world.x, y: world.y, z: world.z },
+                speed: sample ? Math.hypot(sample.velocity.x, sample.velocity.y) : 0
+            };
+        });
+        refreshInteractionHandles(handles, parameters, simulationResult);
         if (!rig.framing) {
             autoBoundsRef.current = collectFramingBounds(
                 visualPointsList,
@@ -718,8 +941,13 @@ export function EquipmentStage({
             }
 
             if (simulationResult && isPlaying && !managed) {
-                const total = getPlaybackDuration(simulationResult.trajectories, useSimulationStore.getState());
-                const next = now + delta * playbackSpeed;
+                const state = useSimulationStore.getState();
+                const total =
+                    getPlaybackPlan(simulationResult)?.durationS ??
+                    getPlaybackDuration(simulationResult.trajectories, state);
+                // 旧播放路径同样把单帧推进钳到 50 ms, 避免长帧后一次跳过大段时间。
+                const step = Math.min(MAX_PLAYBACK_FRAME_STEP_MS / 1000, Math.max(0, delta));
+                const next = state.currentTime + step * playbackSpeed;
                 if (next >= total) {
                     setCurrentTime(total);
                     pause();
@@ -966,6 +1194,20 @@ export function EquipmentStage({
                         if (rigReadout.textContent !== text) rigReadout.textContent = text;
                     }
                     handles.renderer.render(handles.scene, handles.camera);
+                    if (import.meta.env.DEV && handles.renderer.info) {
+                        // 逐帧巡检探针：证明"这一帧到底是谁画的、画了多少"，
+                        // 避免"舞台 ready 了但画面还是上一个场景"的假通过。
+                        const probe = window as unknown as Record<string, unknown>;
+                        probe['__physvisStageStats'] = {
+                            mountId: probe['__physvisStageMount'],
+                            sceneId: useSimulationStore.getState().currentScene,
+                            frame: handles.renderer.info.render.frame,
+                            triangles: handles.renderer.info.render.triangles,
+                            geometries: handles.renderer.info.memory.geometries,
+                            textures: handles.renderer.info.memory.textures,
+                            programs: handles.renderer.info.programs?.length ?? 0
+                        };
+                    }
                 }
             }
             if (running) {
@@ -1080,6 +1322,8 @@ export function EquipmentStage({
                     readoutDock
                 )}
             {rig.getOverlayAnchors && <WorldAnchorOverlay rootRef={worldAnchorRef} />}
+            {/* 直接操作读数：拖拽/悬停时显示当前参数值（不是"预计值"，就是写进引擎的那个值） */}
+            <div className="stage-drag-hud" ref={dragHudRef} hidden role="status" aria-live="polite" />
             {simulationResult?.meta?.model === 'photoelectric' && (
                 <PhotoelectricDiscover
                     part={photoelectricPart}
@@ -1129,4 +1373,35 @@ export function EquipmentStage({
             </div>
         </>
     );
+}
+
+/** 拖拽 HUD 文案：rig 可自定义，缺省显示参数名与当前写入值 */
+function describeDrag(handle: StageDragHandle, value: number): string {
+    if (handle.label) return handle.label(value);
+    const text = Number.isInteger(value) ? String(value) : value.toFixed(2);
+    return `${handle.param} = ${text}`;
+}
+
+/**
+ * 屏幕点 → 指定法线平面上的世界点。
+ * 用于测量尺/光电门「把屏幕上落下的点换算成器材平面坐标」。
+ */
+function screenRayPoint(
+    canvas: HTMLCanvasElement,
+    camera: THREE.PerspectiveCamera,
+    clientX: number,
+    clientY: number,
+    normal: THREE.Vector3
+): THREE.Vector3 | null {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    const ndc = new THREE.Vector2(
+        ((clientX - rect.left) / rect.width) * 2 - 1,
+        -((clientY - rect.top) / rect.height) * 2 + 1
+    );
+    const raycaster = new THREE.Raycaster();
+    raycaster.setFromCamera(ndc, camera);
+    const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, new THREE.Vector3(0, 0, 0));
+    const hit = raycaster.ray.intersectPlane(plane, new THREE.Vector3());
+    return hit;
 }
