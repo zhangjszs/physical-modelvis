@@ -183,3 +183,15 @@ npm exec -w visualization -- vitest run \
 # 应用累积补丁（在应用 WP02/WP03 后的基线上）
 git apply deliverables/wp04/wp04-cumulative.patch
 ```
+
+## 13. 第二阶段验收 P2 修复：α 散射板书公式与读数
+
+| 项目 | 内容 |
+| --- | --- |
+| 验收问题 | 板书写 `k = 2Ze²/(4πε₀Eₖ)`，按 e²/4πε₀ = 1.44 MeV·fm、Z=79、Eₖ=5 MeV 自算为 **45.50 fm**；同屏引擎读数为 **9.10 fm**，相差 5 倍 |
+| 真源裁定 | 以 `physics-core` 的 [`alpha-scattering`](file:///workspace/physical-modelvis-cywvf31o/physics-core/src/models/alpha-scattering.ts) 与渲染实际取数为准：模型为 `k = 2Ze²/(4πε₀·5Eₖ)`（`5.0` 为模型固定系数，契约见 [`rendering-physics-audit`](file:///workspace/physical-modelvis-cywvf31o/docs/rendering-physics-audit.md#L310) 与 `single-source-contract.test.ts`） |
+| 根因 | 读数 `k` 一直读引擎 `maxValues.k`，但板书公式漏写了分母中的固定系数 5，导致“公式自算”与“同屏读数”互相矛盾 |
+| 修复 | [`nuclearScenes.ts`](file:///workspace/physical-modelvis-cywvf31o/visualization/src/rendering/nuclearScenes.ts#L114-L116) 板书公式改为 `k = 2Ze²/(4πε₀·5Eₖ) = <引擎值> fm`；**未改动**引擎、求解器、轨迹与任何读数来源 |
+| 回归断言 | [`board-scenes-layout.test.ts`](file:///workspace/physical-modelvis-cywvf31o/visualization/tests/rendering/board-scenes-layout.test.ts#L260-L297) 新增 1 例：从板书原文解析公式系数 → 用 e²/4πε₀ = 1.44 MeV·fm 独立复算 → 必须等于引擎 `maxValues.k`、公式行代入值与读数条数值；覆盖 (5 MeV, Z=79) 与 (10 MeV, Z=13) |
+| 验证 | `npm run build:core` 退出码 **0**；`npm run precheck` 退出码 **0**；测试总数 **3826**（core 1315 + viz 2511，较合并态 3825 +1） |
+| 交付 | 修复已并入相对 `fa8d487` 的合并累积补丁，导出到 `/home/trae/shared/stage2/merged-fix/` |

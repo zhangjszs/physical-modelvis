@@ -111,7 +111,9 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
             { label: '出射段', color: '#60a5fa', style: 'solid' },
             { label: '当前粒子', color: '#22c55e', style: 'swatch' }
         ],
-        formula: 'θ = 2·arctan(k/b)    k = 2Ze²/(4πε₀Eₖ)',
+        // 板书公式与引擎同口径：引擎 k = 2Ze²/(4πε₀·5Eₖ)（5 为模型固定系数），
+        // 并把当前引擎值直接代入公式行，避免公式自算与同屏读数互相矛盾（P2 回归）。
+        formula: `θ = 2·arctan(k/b)    k = 2Ze²/(4πε₀·5Eₖ) = ${k.toFixed(2)} fm`,
         conclusion:
             '绝大多数 α 粒子几乎不偏转，少数发生大角度偏转甚至反弹 —— 说明原子内部存在体积很小、集中正电荷的核。'
     });

@@ -16,7 +16,7 @@ index cc703fe..65ee211 100644
          run: |
            echo "运行环境: BASE_URL=$BASE_URL, SMOKE_BROWSER_CHANNEL='$SMOKE_BROWSER_CHANNEL'"
 diff --git a/README.md b/README.md
-index 719de43..6135957 100644
+index 719de43..04c5489 100644
 --- a/README.md
 +++ b/README.md
 @@ -15,7 +15,7 @@
@@ -24,7 +24,7 @@ index 719de43..6135957 100644
  | **可视化场景** | **123 个场景** | 覆盖力学、电磁学、热学、光学、近代物理五大板块 |
  | **物理仿真模型** | **113 个模型** | 自研核心库，解析解为主，电磁复合场采用 Boris 数值积分 |
 -| **自动化测试** | **全量通过** | core 1271 / viz 2231 / 总计 3502 <!-- test-count --> |
-+| **自动化测试** | **全量通过** | core 1315 / viz 2510 / 总计 3825 <!-- test-count --> |
++| **自动化测试** | **全量通过** | core 1315 / viz 2511 / 总计 3826 <!-- test-count --> |
  | **首屏加载体积** | **≤ 70 kB gzip** | 生产入口 chunks 深度精简，路由与 3D 实验器材按需懒加载 |
  
  ---
@@ -36,13 +36,13 @@ index 719de43..6135957 100644
 -visualization:  2231 tests passed (122 files)
 -Total:          3502 tests passed
 +physics-core:   1315 tests passed (135 files)
-+visualization:  2510 tests passed (136 files)
-+Total:          3825 tests passed
++visualization:  2511 tests passed (136 files)
++Total:          3826 tests passed
  ```
  
  ### CI 与部署
 diff --git a/docs/plan.md b/docs/plan.md
-index 9abc8f4..f216f34 100644
+index 9abc8f4..f755faa 100644
 --- a/docs/plan.md
 +++ b/docs/plan.md
 @@ -17,7 +17,7 @@
@@ -50,14 +50,32 @@ index 9abc8f4..f216f34 100644
    - README 补测试数行(core 923 / viz 1159 / 2082)
    - **audit 遗留低优先级清理完成**(liquid-crystal 透射率曲线迁引擎 x_t Tarasov + capillary 常量 ρ_汞 13534/θ 汞+石蜡 150° 对齐引擎,契约测试 21→23)
 -- 测试数: core 1271 (130 files) + viz 2231 (122 files) = 3502 (2026-12-27 实测) <!-- test-count -->
-+- 测试数: core 1315 (135 files) + viz 2510 (136 files) = 3825 (2026-12-29 实测) <!-- test-count -->
++- 测试数: core 1315 (135 files) + viz 2511 (136 files) = 3826 (2026-12-30 实测) <!-- test-count -->
  - `WorkbenchScene 拆分` — ProjectileScene(430 行) 拆为 components/workbench/ 组件族 (WorkbenchScene/SceneStage/InspectorPanel/DataDrawer/TextbookDirectory + useSceneRig/useCompareSimulations/useSceneSimulation)；CompareEntry 支持失败变体显式报错 (result 可空 + error)；tests/workbench/ 新增 16 例
  - `课堂教学脚本系统 (Classroom Scripts)` — 扩充至 **24 个高中高频核心实验** 的 5 阶段结构化教学全流程（目标 → 启发演示 → 变量对比 → 预测提问与错因剖析 → 结论与公式）+ `ClassroomScriptPanel` 组件 + 7 例契约测试全绿通过
  - `教材目录精讲高亮与置顶` — 在 `TextbookDirectory` 中加入 **“🌟 高中核心精讲 (24 节)”** 置顶推荐组与 `[精讲]` 勋章 Badge，极大提升老师备课选课效率
 diff --git a/docs/rendering-physics-audit.md b/docs/rendering-physics-audit.md
-index 288bf2f..b11bbb0 100644
+index 288bf2f..11c7234 100644
 --- a/docs/rendering-physics-audit.md
 +++ b/docs/rendering-physics-audit.md
+@@ -291,7 +291,7 @@ viz 测试数 1159 → 1161。
+ | `nuclearScenes.ts:118` 脉冲靶核发光 | 靶核 pulse | 豁免 (装饰动画): 引擎无"靶核发光强度"输出 (charts 为散射角直方图 + 示例轨迹); pulse 仅为存在感示意 | 注释记于 `drawAlphaScatteringScene` 脉冲处 |
+ | `nuclearScenes.ts:136` α 入射进度 | 入射 α 位置 | 豁免 (装饰动画): 引擎无"当前入射粒子随时间位置"输出; progress 仅为入射示意 | 同上注释; 计数器已读引擎 `charts.x_t`, k 已迁引擎 (见下) |
+ | `nuclearScenes.ts:210,222` 大角度闪烁 | 闪烁标注 | 豁免 (装饰动画): 与 pulse 同理, 闪烁频率无物理含义 | 同上注释覆盖 |
+-| `alpha-scattering` k 与示意径迹 | 碰撞参数 k、出射角与播放时长 | 2D/3D 共用引擎分段示意径迹；读取 `maxValues.k`，无结果只保留公式预览 | 出射角与 +x 夹角为 θ，时间轴使用配置时长，非实际微观运动时间；k 系数契约不变 |
++| `alpha-scattering` k 与示意径迹 | 碰撞参数 k、出射角与播放时长 | 2D/3D 共用引擎分段示意径迹；读取 `maxValues.k`，无结果只保留公式预览；板书公式 `k = 2Ze²/(4πε₀·5Eₖ)` 与引擎同口径并代入当前引擎值 | 出射角与 +x 夹角为 θ，时间轴使用配置时长，非实际微观运动时间；k 系数契约不变（5 为模型固定系数，板书不再写成缺省 5 的 `2Ze²/(4πε₀Eₖ)`） |
+ | `decay-statistics` 底部进度 | 采样进度条/闪烁点 | 豁免 (装饰动画): 直方图 + 高斯拟合已读引擎 `charts.x_t/y_t`; 进度仅为蒙特卡洛采样示意 | 注释记于 `drawDecayStatisticsScene` 底部 |
+ | `fission-chain` 激活相位/脉冲 | 级联点亮时序 | 豁免 (装饰动画): 引擎输出每代中子数 + 累计裂变, 无逐节点屏幕坐标; activationPhase 仅为点亮时序 | 注释记于 `drawFissionChainScene`; 每代 N_g 已读引擎, 无结果回退 k^g |
+ | `diffusion` | D 系数已迁 + 粒子位置豁免 | D 读引擎 `maxValues.diffusionCoeff`, 无结果回退 `D₀·(T/300)^1.5`; 粒子 drift/jitter 为装饰动画豁免 (引擎 trajectories 单点占位, 浓度曲线已读引擎 `charts.x_t`) | 实现 `readEngineDiffusionCoeff` (`molecularKineticScenes.ts:76`); 注释记于粒子处 |
+@@ -307,7 +307,7 @@ viz 测试数 1159 → 1161。
+ |------|------|
+ | diffusion | D 与 `1e-5·(T/300)^1.5` 独立复算一致; `readEngineDiffusionCoeff` 非法输入回退 null; 源码含 `readEngineDiffusionCoeff(simulationResult)` + 豁免注释 |
+ | brownian-motion | D 与 Stokes-Einstein 独立复算一致; 非法输入回退 null; 源码含 `readEngineBrownianCoeff(simulationResult)` + 豁免注释 |
+-| alpha-scattering | k 与 `2·Z·e²/(E·5.0)` 独立复算一致；2/5/10 秒时间轴、前向/后向与 θ 的独立复算、2D 取引擎径迹与帧；核发光是唯一装饰动画豁免 |
++| alpha-scattering | k 与 `2·Z·e²/(E·5.0)` 独立复算一致；板书公式 `2Ze²/(4πε₀·5Eₖ)` 的系数代回后等于引擎 `maxValues.k` 与同屏读数；2/5/10 秒时间轴、前向/后向与 θ 的独立复算、2D 取引擎径迹与帧；核发光是唯一装饰动画豁免 |
+ 
+ ## 第 9 批迁移进展 (2026-09-29): vertical-circle 临界徽标模型相关 (#34)
+ 
 @@ -707,3 +707,25 @@ grep -oE "scene\('[a-z0-9-]+'\)" visualization/tests/accuracy/single-source-cont
  水波衍射、全息、自感、扩散、布朗、油膜、表面张力、液晶、电功热、热传递、热力学方向性、电子衍射已通过实际窄屏截图确认长标牌投影过小或越界。
  独立读数区只读取对应 rig 现有 Sprite 的 userData.text，隐藏重复的 3D 标牌，不改变数据单位、数值或引擎逻辑。
@@ -9591,7 +9609,7 @@ index 2f8aee3..21b1f1e 100644
  
  export function drawEddyCurrentScene(opts: ElectromagnetismSceneOptions): void {
 diff --git a/visualization/src/rendering/nuclearScenes.ts b/visualization/src/rendering/nuclearScenes.ts
-index 7cd686e..ca0e071 100644
+index 7cd686e..a90a490 100644
 --- a/visualization/src/rendering/nuclearScenes.ts
 +++ b/visualization/src/rendering/nuclearScenes.ts
 @@ -20,8 +20,9 @@
@@ -9606,7 +9624,7 @@ index 7cd686e..ca0e071 100644
  import { roundRectPath, clearScene, drawTitle, drawHud, drawArrow, drawGlowCircle } from './renderingUtils';
  
  // ========== 共享类型 ==========
-@@ -92,19 +93,31 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
+@@ -92,19 +93,33 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
      const tracks = simulationResult?.trajectories ?? [];
      const hist = simulationResult ? chartsOf(simulationResult, 'alpha-scattering')?.x_t : undefined;
      const total = hist?.points.reduce((sum, point) => sum + point.y, 0);
@@ -9633,7 +9651,9 @@ index 7cd686e..ca0e071 100644
 +            { label: '出射段', color: '#60a5fa', style: 'solid' },
 +            { label: '当前粒子', color: '#22c55e', style: 'swatch' }
 +        ],
-+        formula: 'θ = 2·arctan(k/b)    k = 2Ze²/(4πε₀Eₖ)',
++        // 板书公式与引擎同口径：引擎 k = 2Ze²/(4πε₀·5Eₖ)（5 为模型固定系数），
++        // 并把当前引擎值直接代入公式行，避免公式自算与同屏读数互相矛盾（P2 回归）。
++        formula: `θ = 2·arctan(k/b)    k = 2Ze²/(4πε₀·5Eₖ) = ${k.toFixed(2)} fm`,
 +        conclusion:
 +            '绝大多数 α 粒子几乎不偏转，少数发生大角度偏转甚至反弹 —— 说明原子内部存在体积很小、集中正电荷的核。'
      });
@@ -9643,7 +9663,7 @@ index 7cd686e..ca0e071 100644
      const points = tracks.flat();
      const left = Math.min(0, ...points.map(p => p.position.x));
      const right = Math.max(0, ...points.map(p => p.position.x));
-@@ -112,10 +125,9 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
+@@ -112,10 +127,9 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
      const high = Math.max(0, ...points.map(p => p.position.y));
      const spanX = Math.max(1, right - left);
      const spanY = Math.max(1, high - low);
@@ -9657,7 +9677,7 @@ index 7cd686e..ca0e071 100644
  
      // 核发光是装饰动画豁免；位置始终与引擎坐标原点一致。
      drawGlowCircle(ctx, sx(0), sy(0), 12, '#ef4444', 0.7 + 0.3 * Math.sin(currentTime * 2.2));
-@@ -171,10 +183,9 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
+@@ -171,10 +185,9 @@ export function drawAlphaScatteringScene(o: NuclearSceneOptions): void {
          ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
          ctx.font = '12px sans-serif';
          ctx.textAlign = 'center';
@@ -12976,10 +12996,10 @@ index 0000000..cc0fed8
 +});
 diff --git a/visualization/tests/rendering/board-scenes-layout.test.ts b/visualization/tests/rendering/board-scenes-layout.test.ts
 new file mode 100644
-index 0000000..8005bb6
+index 0000000..79b2d6f
 --- /dev/null
 +++ b/visualization/tests/rendering/board-scenes-layout.test.ts
-@@ -0,0 +1,258 @@
+@@ -0,0 +1,298 @@
 +import { beforeAll, describe, expect, it } from 'vitest';
 +import type { SimulationResult } from 'physics-core';
 +import type { SceneConfig } from '../../src/types/visualization';
@@ -13236,6 +13256,46 @@ index 0000000..8005bb6
 +            expect(joined).toContain(testCase.titleToken);
 +            expect(joined).toContain(testCase.formulaToken);
 +        });
++    });
++});
++
++describe('α 散射：板书公式与引擎读数一致（第二阶段 P2 回归）', () => {
++    it('板书公式 k = 2Ze²/(4πε₀·5Eₖ) 的系数代回后等于同屏引擎 k 读数', () => {
++        const scene = scenes.find(s => s.id === 'alpha-scattering');
++        expect(scene, '场景 alpha-scattering 未注册').toBeTruthy();
++        // 覆盖两组参数，防止公式只对默认值巧合成立
++        for (const params of [
++            { alphaEnergy: 5, targetZ: 79 },
++            { alphaEnergy: 10, targetZ: 13 }
++        ]) {
++            const { result, error } = runSceneSimulation(scene!, { ...params, duration: 5 });
++            expect(error).toBeNull();
++            const engineK = result!.diagnostics.maxValues.k!;
++            expect(Number.isFinite(engineK)).toBe(true);
++
++            const rec = createRecordingCanvas({ width: 826, height: 413 });
++            drawAlphaScatteringScene({
++                ctx: rec.ctx,
++                width: 826,
++                height: 413,
++                isDark: true,
++                params,
++                simulationResult: result,
++                currentTime: 0
++            });
++
++            const formula = rec.texts.find(text => text.includes('k = 2Ze²'));
++            expect(formula, '板书应画出碰撞参数 k 的公式').toBeTruthy();
++            // 系数从板书原文解析，避免测试另存一份常量而与画面脱钩
++            const coeff = Number(formula!.match(/4πε₀·(\d+(?:\.\d+)?)Eₖ/)?.[1]);
++            expect(coeff).toBeGreaterThan(0);
++            // 板书公式独立复算（e²/4πε₀ = 1.44 MeV·fm）必须等于引擎读数
++            expect((2 * params.targetZ * 1.44) / (coeff * params.alphaEnergy)).toBeCloseTo(engineK, 6);
++            // 公式行代入的数值与同屏读数条显示同一个引擎 k
++            const substituted = Number(formula!.match(/=\s*([\d.]+)\s*fm/)?.[1]);
++            expect(substituted).toBeCloseTo(engineK, 2);
++            expect(rec.texts).toContain(`${engineK.toFixed(2)} fm`);
++        }
 +    });
 +});
 diff --git a/visualization/tests/rendering/chart-axes.test.ts b/visualization/tests/rendering/chart-axes.test.ts

@@ -14,12 +14,12 @@
 | WP05 补丁应用 | 22 改动 + 8 新增文件全部落地；仅 `README.md`、`docs/plan.md` 冲突（测试计数行） |
 | 冲突处理 | 取并集后由 `npm run count:sync` 依实测重写，**无**源码/测试冲突，**无**删除测试，**无**放宽门禁 |
 | `npm run build:core` | **退出码 0** |
-| `npm run precheck` | **退出码 0**（lint / tsc / 3825 测试 / bundle / docs / 自检 11 层全 PASS） |
-| 测试总数 | **3825**（core 1315 / 135 文件 + viz 2510 / 136 文件），较 WP04 的 3792 **+33** |
+| `npm run precheck` | **退出码 0**（lint / tsc / 3826 测试 / bundle / docs / 自检 11 层全 PASS） |
+| 测试总数 | **3826**（core 1315 / 135 文件 + viz 2511 / 136 文件）：WP05 合并 3825 + 第二阶段 P2 回归 1 例 |
 | WP05 33 例 | 4 个测试文件 **33/33 通过**（单独复跑确认） |
 | 3D 浏览器验收 | **37 / 37 通过**（24 核心场景 smoke + 直接拖拽 + 20 轮上下文回收 + 40 次切场 + 上下文丢失恢复 + 读数坞 + 无 WebGL 负向回退） |
 | 2D 浏览器验收 | 15 个精修场景、六档视口、深浅主题共 **66 次采集**；与 WP04 基准截图 **60/60 逐字节一致**，零回归 |
-| 累积补丁 | `merged-cumulative.patch`：88 文件 / +11038 / −1995，**已在干净 `fa8d487` 工作树 `git apply` 通过** |
+| 累积补丁 | `merged-cumulative.patch`：88 文件 / +11082 / −1997（含 P2 修复），**已在干净 `fa8d487` 工作树 `git apply` 通过** |
 
 ---
 
@@ -63,7 +63,7 @@ WP05 基线 viz 2309 + WP04 的 168 例 = 2477（WP04 侧）
 
 `precheck` 链（`build:core → typecheck → lint → format:check → check:docs → sweep:test → test → test:bridge → count:check → build:viz → check:bundle → check:publish → selfcheck`）全部通过：
 
-- 测试：`physics-core: 1315 tests passed (135 files)` / `visualization: 2510 tests passed (136 files)` / `Total: 3825 tests passed`
+- 测试：`physics-core: 1315 tests passed (135 files)` / `visualization: 2511 tests passed (136 files)` / `Total: 3826 tests passed`
 - 首屏包体积：`14.6 kB / 预算 70 kB`（检查通过）
 - 懒 chunk：`SimulationCanvas-DU2P8bcB.js: 107.3 kB / 预算 115 kB`、`webglCapability-w_NzZobk.js: 0.8 kB / 预算 60 kB`，51 个懒 chunk 全部达标
 - 发布检查：`packed 582.2 kB / 上界 976.6 kB`、`unpacked 2795.0 kB / 上界 4882.8 kB`
@@ -75,7 +75,8 @@ WP05 基线 viz 2309 + WP04 的 168 例 = 2477（WP04 侧）
 | --- | --- | --- |
 | WP04 板书测试 | 168 | 合并后仍在，全部通过 |
 | WP05 新增 | 33 | `rig-drag-contract` 12 + `webgl-capability` 10 + `stage-measure` 7 + `stage-interaction` 4 |
-| 合计 | 3792 → **3825** | 与任务要求"不少于 3792 且包含 WP05 的 33 例"一致 |
+| 第二阶段 P2 回归 | 1 | `board-scenes-layout`：板书公式系数代回 = 引擎 `maxValues.k` = 同屏读数 |
+| 合计 | 3792 → **3826** | WP05 合并 3825 + P2 回归 1；满足"不少于 3792 且包含 WP05 的 33 例" |
 
 单独复跑证据（`npm exec -w visualization -- vitest run ...`）：
 
@@ -142,7 +143,7 @@ Test Files 4 passed (4) · Tests 33 passed (33)
 ### 7.2 累积补丁范围
 
 ```
-88 files changed, 11038 insertions(+), 1995 deletions(-)
+88 files changed, 11082 insertions(+), 1997 deletions(-)
 ```
 
 含 WP02/WP03 基线（`1bb0efe`）+ WP04（`f3d6d81`）+ WP05 合并（`3f373a3`）；`b94b13c` 的 WP04 证据目录已按要求排除。补丁已在干净 `fa8d487` 工作树验证：
@@ -161,7 +162,7 @@ git checkout fa8d487
 git apply /path/to/merged-cumulative.patch
 npm ci
 npm run build:core
-npm run precheck                       # 退出码 0，3825 tests
+npm run precheck                       # 退出码 0，3826 tests
 node scripts/verify-wp05-3d.cjs        # 需先起 dev server，37/37
 ```
 
@@ -176,3 +177,14 @@ node scripts/verify-wp05-3d.cjs        # 需先起 dev server，37/37
 | WP05 报告登记的遗留项 | 延续未做：`uniform-magnetic-field` 磁场方向翻转受引擎契约限制、滑动变阻器接法参数缺失、器材倒角/丝印等造型细节、`pickHandles` 暂无场景使用 |
 | 2D 侧既有问题 | `interference` 1366×768 画布偏窄等响应式行为与 WP04 完全一致，未在本次范围调整 |
 | 冲突无法安全解决的情形 | 未发生；如需回滚，`3f373a3` 为单一合并提交，可 `git revert` 而不影响 WP04 提交 |
+
+### 8.1 第二阶段验收 P2：α 散射板书公式与引擎读数不一致（已修复）
+
+| 项 | 状态 |
+| --- | --- |
+| 现象 | 板书写 `k = 2Ze²/(4πε₀Eₖ)`（按 1.44 MeV·fm、Z=79、Eₖ=5 MeV 自算 45.50 fm），同屏引擎读数为 9.10 fm，差 5 倍 |
+| 真源 | `physics-core` alpha-scattering 的 `k = 2Ze²/(4πε₀·5Eₖ)`（`5.0` 为模型固定系数）；引擎与求解器**未改动** |
+| 修复 | `nuclearScenes.ts` 板书公式补上分母固定系数 5，并把当前引擎 `k` 代入公式行（`= 9.10 fm`），与读数条同源 |
+| 回归 | `board-scenes-layout.test.ts` 新增 1 例「板书公式系数代回 = 引擎 `maxValues.k` = 同屏读数」，覆盖 (5 MeV, Z=79) 与 (10 MeV, Z=13) |
+| 验证 | `build:core` 退出码 0；`precheck` 退出码 0；测试总数 **3826**（core 1315 + viz 2511） |
+| 交付 | 合并累积补丁已按本修复重新导出到 `/home/trae/shared/stage2/merged-fix/`（相对 `fa8d487`，排除 `deliverables/`） |

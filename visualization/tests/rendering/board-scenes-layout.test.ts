@@ -256,3 +256,43 @@ describe('15 个精修场景的统一板书版面', () => {
         });
     });
 });
+
+describe('α 散射：板书公式与引擎读数一致（第二阶段 P2 回归）', () => {
+    it('板书公式 k = 2Ze²/(4πε₀·5Eₖ) 的系数代回后等于同屏引擎 k 读数', () => {
+        const scene = scenes.find(s => s.id === 'alpha-scattering');
+        expect(scene, '场景 alpha-scattering 未注册').toBeTruthy();
+        // 覆盖两组参数，防止公式只对默认值巧合成立
+        for (const params of [
+            { alphaEnergy: 5, targetZ: 79 },
+            { alphaEnergy: 10, targetZ: 13 }
+        ]) {
+            const { result, error } = runSceneSimulation(scene!, { ...params, duration: 5 });
+            expect(error).toBeNull();
+            const engineK = result!.diagnostics.maxValues.k!;
+            expect(Number.isFinite(engineK)).toBe(true);
+
+            const rec = createRecordingCanvas({ width: 826, height: 413 });
+            drawAlphaScatteringScene({
+                ctx: rec.ctx,
+                width: 826,
+                height: 413,
+                isDark: true,
+                params,
+                simulationResult: result,
+                currentTime: 0
+            });
+
+            const formula = rec.texts.find(text => text.includes('k = 2Ze²'));
+            expect(formula, '板书应画出碰撞参数 k 的公式').toBeTruthy();
+            // 系数从板书原文解析，避免测试另存一份常量而与画面脱钩
+            const coeff = Number(formula!.match(/4πε₀·(\d+(?:\.\d+)?)Eₖ/)?.[1]);
+            expect(coeff).toBeGreaterThan(0);
+            // 板书公式独立复算（e²/4πε₀ = 1.44 MeV·fm）必须等于引擎读数
+            expect((2 * params.targetZ * 1.44) / (coeff * params.alphaEnergy)).toBeCloseTo(engineK, 6);
+            // 公式行代入的数值与同屏读数条显示同一个引擎 k
+            const substituted = Number(formula!.match(/=\s*([\d.]+)\s*fm/)?.[1]);
+            expect(substituted).toBeCloseTo(engineK, 2);
+            expect(rec.texts).toContain(`${engineK.toFixed(2)} fm`);
+        }
+    });
+});
