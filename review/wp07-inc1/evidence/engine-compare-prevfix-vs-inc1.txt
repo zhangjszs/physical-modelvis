@@ -1,0 +1,2 @@
+total diff leaves: 0
+scenes with diffs: 0 

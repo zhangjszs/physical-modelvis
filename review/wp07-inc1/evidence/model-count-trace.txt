@@ -1,0 +1,12 @@
+# 模型数量口径溯源
+
+## 注册表实例数（base fa8d487 与 inc1 均相同）
+base : 114
+inc1 : 114
+
+## 123 场景默认参数下实际被求解的模型数
+golden 覆盖 113
+注册但未被 golden 覆盖: collision-inelastic
+
+## 注册表 base vs inc1 差异
+（无差异）

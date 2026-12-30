@@ -1,0 +1,158 @@
+场景总数 123
+摘要全等 100 / 123
+漂移场景 23 projectile,circular-motion,energy-conservation,mechanical-wave,force-composition,galileo-incline,sound-waveform,work-energy,electric-field,em-combined,circuit,magnetic-force,mutual-inductance,em-wave-communication,em-spectrum,photoresistor,parallel-plate-capacitor,electrostatic-induction,efield-lines,bulb-vi,brownian-motion,photoelectric,black-body
+
+== projectile (model projectile/projectile, solver analytical/analytical)
+  trajN [992] -> [992]
+  lastPosY -7.105427357601002e-15 -> -7.105427357601002e-15
+  lastVelY -15.466091943344965 -> -15.466091943344965
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== circular-motion (model uniform-circular-motion/uniform-circular-motion, solver analytical/analytical)
+  trajN [601] -> [601]
+  lastPosY -4.287501758288913e-15 -> -4.287501758288913e-15
+  lastVelY 3 -> 3
+  conserved[动能] init 0.9000000000000001->0.9000000000000001 fin 0.9000000000000001->0.9000000000000001 maxDev 0->0
+  conserved[速率大小] init 3->3 fin 3->3 maxDev 0->0
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== energy-conservation (model uniform-accelerated/uniform-accelerated, solver analytical/analytical)
+  trajN [501] -> [501]
+  lastPosY -1.7763568394002505e-15 -> -1.7763568394002505e-15
+  lastVelY -14.000000000000002 -> -14.000000000000002
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== mechanical-wave (model mechanical-wave/mechanical-wave, solver analytical/analytical)
+  trajN [301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,81] -> [301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,301,81]
+  lastPosY 1.9594348786357652e-16 -> 1.9594348786357652e-16
+  lastVelY -1.2566370614359172 -> -1.2566370614359172
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== force-composition (model force-composition/force-composition, solver analytical/analytical)
+  trajN [361] -> [361]
+  lastPosY 4 -> 4.898587196589413e-16
+  lastVelY 5 -> 1
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== galileo-incline (model galileo-incline/galileo-incline, solver analytical/analytical)
+  trajN [513] -> [513]
+  lastPosY 0.9999999999999999 -> 0.9999999999999999
+  lastVelY 0 -> 0
+  conserved[机械能守恒 (mgh ↔ ½mv²)] init 9.799999999999999->9.799999999999999 fin 9.8->9.8 maxDev 1.7763568394002505e-15->1.7763568394002505e-15
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== sound-waveform (model sound-waveform/sound-waveform, solver analytical/analytical)
+  trajN [51] -> [51]
+  lastPosY 0 -> 0
+  lastVelY 0 -> 0
+  maxValues.sampleCount 500 -> undefined
+  maxValues.sampleIntervalMs 0.1 -> undefined
+  maxValues.sampleRateHz 10000 -> undefined
+  maxValues.samplesPerPeriod 22.727272727272727 -> undefined
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== work-energy (model uniform-accelerated/uniform-accelerated, solver analytical/analytical)
+  trajN [1001] -> [1001]
+  lastPosY -22.5 -> -22.5
+  lastVelY -15 -> -15
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== electric-field (model uniform-electric-field/uniform-electric-field, solver analytical/analytical)
+  trajN [1001] -> [1001]
+  lastPosY 1.125 -> 1.125
+  lastVelY 1.5 -> 1.5
+  conserved[总能量（动能+电势能）] init 0.0000016->0.0000016 fin 0.0000015999999999999997->0.0000015999999999999997 maxDev 0->0
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== em-combined (model em-combined-field/em-combined-field, solver numerical/numerical)
+  trajN [1001] -> [1001]
+  lastPosY 0.3438469455884284 -> 0.3438469455884284
+  lastVelY -23.014253505946968 -> -23.014253505946968
+  conserved[总能量（动能+电势能）] init 0.000004->0.000004 fin 0.000003999999999999975->0.000003999999999999975 maxDev 6.1409888675936775e-15->6.1409888675936775e-15
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== circuit (model circuit/circuit, solver analytical/analytical)
+  trajN [1] -> [1]
+  lastPosY 0 -> 0
+  lastVelY 0 -> 0
+  charts: vx_t: n 51->50 relFirstY=0 relLastY=0.039567002612915465
+  maxValues.bulbColdResistance 40 -> undefined
+  maxValues.bulbWorkingU 11.7374 -> undefined
+  maxValues.bulbWorkingI 0.2626 -> undefined
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== magnetic-force (model magnetic-force/magnetic-force, solver analytical/analytical)
+  trajN [201] -> [201]
+  lastPosY 0 -> 0
+  lastVelY 1000000 -> 1000000
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== mutual-inductance (model mutual-inductance/mutual-inductance, solver analytical/analytical)
+  trajN [1001] -> [1001]
+  lastPosY 4.656133759306296e-15 -> 4.656133759306296e-15
+  lastVelY 314.1592653589793 -> 314.1592653589793
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== em-wave-communication (model em-wave-communication/em-wave-communication, solver analytical/analytical)
+  trajN [101] -> [101]
+  lastPosY 0.7846960232649868 -> 0.7846960232649868
+  lastVelY 0 -> 0
+  warnings 1->1 errors 0->0 withinRange true->true
+
+== em-spectrum (model em-spectrum/em-spectrum, solver analytical/analytical)
+  trajN [6] -> [6]
+  lastPosY 1.7320508075688772e+21 -> 1.7320508075688772e+21
+  lastVelY 7163186.574293488 -> 7163186.574293488
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== photoresistor (model photoresistor/photoresistor, solver analytical/analytical)
+  trajN [51] -> [51]
+  lastPosY 802518.7979624785 -> 802518.7979624785
+  lastVelY 0 -> 0
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== parallel-plate-capacitor (model parallel-plate-capacitor/parallel-plate-capacitor, solver analytical/analytical)
+  trajN [1] -> [1]
+  lastPosY 0 -> 0
+  lastVelY 0 -> 0
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== electrostatic-induction (model electrostatic-induction/electrostatic-induction, solver analytical/analytical)
+  trajN [31] -> [31]
+  lastPosY 0.18484288354898337 -> 0.18484288354898337
+  lastVelY 1 -> 1
+  conserved[孤立导体总感应净电荷守恒] init 0->0 fin 0->0 maxDev 0->0
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== efield-lines (model electric-field-lines/electric-field-lines, solver analytical/analytical)
+  trajN [] -> []
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== bulb-vi (model circuit/circuit, solver analytical/analytical)
+  trajN [1] -> [1]
+  lastPosY 0 -> 0
+  lastVelY 0 -> 0
+  charts: vx_t: n 51->50 relFirstY=0 relLastY=0.09856262833675558
+  maxValues.bulbColdResistance 10 -> undefined
+  maxValues.bulbWorkingU 11.0083 -> undefined
+  maxValues.bulbWorkingI 0.9917 -> undefined
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== brownian-motion (model brownian-motion/brownian-motion, solver numerical/numerical)
+  trajN [501,501,501,501,501,501,501,501,501,501] -> [501,501,501,501,501,501,501,501,501,501]
+  lastPosY -8.7e-7 -> -8.7e-7
+  lastVelY -0.000004 -> -0.000004
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== photoelectric (model photoelectric/photoelectric, solver analytical/analytical)
+  trajN [121] -> [121]
+  lastPosY 0 -> 0
+  lastVelY 0 -> 0
+  warnings 0->0 errors 0->0 withinRange true->true
+
+== black-body (model black-body/black-body, solver analytical/analytical)
+  trajN [201] -> [201]
+  lastPosY 1.4091668023882506e-45 -> 1.4091668023882506e-45
+  lastVelY 0 -> 0
+  maxValues.maxI 2.140422268971034e-16 -> 2.1404222689710348e-16
+  warnings 0->0 errors 0->0 withinRange true->true

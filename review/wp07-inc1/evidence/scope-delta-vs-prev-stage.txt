@@ -1,0 +1,18 @@
+# 增量 1 相对上一阶段（fa8d487 + stage3/fix 累积补丁）的真实改动文件
+M docs/plan.md
+A docs: wp07
+M physics-core/src/errors/index.ts
+M physics-core/src/index.ts
+A physics-core/src/solver: capabilities.ts
+A physics-core/src/solver: integrators.ts
+A physics-core/src/solver: ode-models.ts
+M physics-core/src/solver/solver-router.ts
+A physics-core/src/types: solver.ts
+A physics-core/tests/unit: solver-capabilities.test.ts
+A physics-core/tests/unit: solver-integrators.test.ts
+A physics-core/tests/unit: solver-router.test.ts
+M README.md
+A scripts: wp07-gen-solver-docs.mjs
+A visualization/tests/accuracy: fixtures
+A visualization/tests/accuracy: solver-golden-parity.test.ts
+A visualization: tsconfig.tsbuildinfo

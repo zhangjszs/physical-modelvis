@@ -1,0 +1,47 @@
+=== 1) 积分器单元级收敛阶（简谐 x″=-ω²x，解析解已知）
+euler sub=1 err=4.576e-1
+     sub=2 err=2.100e-1 阶≈1.12
+     sub=4 err=1.004e-1 阶≈1.06
+     sub=8 err=4.909e-2 阶≈1.03
+     sub=16 err=2.427e-2 阶≈1.02
+     sub=32 err=1.206e-2 阶≈1.01
+rk4 sub=1 err=2.922e-6
+     sub=2 err=1.416e-7 阶≈4.37
+     sub=4 err=7.560e-9 阶≈4.23
+     sub=8 err=4.321e-10 阶≈4.13
+     sub=16 err=2.573e-11 阶≈4.07
+     sub=32 err=1.555e-12 阶≈4.05
+
+=== 2) 弹簧振子（API 级）：solveProblem(...,{solver}) 对解析解
+  euler sub=1 maxPosErr=6.631e-2
+  euler sub=2 maxPosErr=3.211e-2 阶≈1.05
+  euler sub=4 maxPosErr=1.580e-2 阶≈1.02
+  euler sub=8 maxPosErr=7.838e-3 阶≈1.01
+  euler sub=16 maxPosErr=3.904e-3 阶≈1.01
+  rk4 sub=1 maxPosErr=3.694e-9
+  rk4 sub=2 maxPosErr=2.308e-10 阶≈4.00
+  rk4 sub=4 maxPosErr=1.442e-11 阶≈4.00
+  rk4 sub=8 maxPosErr=9.038e-13 阶≈4.00
+  rk4 sub=16 maxPosErr=5.596e-14 阶≈4.01
+
+=== 3) 抛体：RK4 vs 解析解
+  rk4 sub=1 点数 native=992 rk4=992 maxPosErr=2.015e-2 maxTErr=1.302e-3
+  rk4 sub=2 点数 native=992 rk4=992 maxPosErr=2.015e-2 maxTErr=1.302e-3
+  位移量级 |y|max = 1.220e+1 → 相对误差 ≈ 8.193983537080585e-17
+
+=== 4) 匀速直线：euler/rk4 应精确
+  euler maxPosErr=1.033e-14
+  rk4 maxPosErr=1.033e-14
+
+=== 5) 不支持的算法必须抛 SolverUnavailableError
+  circuit + euler: SolverUnavailableError / code=SOLVER_UNAVAILABLE / 模型 "circuit" 不能用求解器 "euler" 求解: 模型 circuit 禁用 euler：闭式解析解没有状态递推可推进：每个采样点由公式直接求值，套欧拉只会额外引入一
+  circuit + rk4: SolverUnavailableError / code=SOLVER_UNAVAILABLE / 模型 "circuit" 不能用求解器 "rk4" 求解: 模型 circuit 禁用 rk4：闭式解析解没有 x″=a(t,x,v) 右端函数可积分，RK4 无处施加；强行套用等
+  projectile + boris: SolverUnavailableError / code=SOLVER_UNAVAILABLE / 模型 "projectile" 不能用求解器 "boris" 求解: 模型 projectile 禁用 boris：无电磁场耦合（只有恒定重力），Boris 的磁场旋转无对象
+  projectile + symplectic: SolverUnavailableError / code=SOLVER_UNAVAILABLE / 模型 "projectile" 不能用求解器 "symplectic" 求解: 模型 projectile 禁用 symplectic：恒定加速度的辛积分与 RK4 同为精确（y′
+  vertical-circle + analytical: SolverUnavailableError / code=SOLVER_UNAVAILABLE / 模型 "vertical-circle" 不能用求解器 "analytical" 求解: 模型 vertical-circle 禁用 analytical：绳/杆/环约束的大角度圆
+  em-combined-field + rk4: TypeError / code=undefined / Cannot read properties of undefined (reading 'model')
+  projectile + bogus: SolverUnavailableError / code=SOLVER_UNAVAILABLE / 模型 "projectile" 不能用求解器 "bogus" 求解: 未知算法 "bogus"
+
+=== 6) 默认路径不受 options 缺失影响 + 路由查询
+  resolveSolveRoute(spring) = {"model":"spring-oscillator","route":"analytical","effective":"analytical","generic":false}
+  resolveSolveRoute(spring,{solver:rk4}) = {"model":"spring-oscillator","route":"analytical","effective":"rk4","generic":true}

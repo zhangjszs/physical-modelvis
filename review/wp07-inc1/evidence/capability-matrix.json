@@ -1,0 +1,2054 @@
+[
+ {
+  "model": "ac-current",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "adiabatic-compression",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "alpha-scattering",
+  "native": "discrete-event",
+  "metaLabel": "numerical",
+  "available": "discrete-event",
+  "planned": "",
+  "discretization": "stochastic-event",
+  "cells": {
+   "analytical": "N",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "Y"
+  }
+ },
+ {
+  "model": "ampere-force",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "black-body",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "bohr-model",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "brownian-motion",
+  "native": "euler",
+  "metaLabel": "numerical",
+  "available": "euler",
+  "planned": "",
+  "discretization": "stochastic-event",
+  "cells": {
+   "analytical": "N",
+   "boris": "N",
+   "euler": "Y",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "capacitor-charge",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "capillary",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "cavendish",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "center-of-gravity",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "static-scan",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "centrifugal",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "circuit",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "collision-elastic",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "collision-inelastic",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "cosmic-ray",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "coulomb-force-explore",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "current-balance",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "current-magnetic-field",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "field-trace",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "curve-condition",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "curve-velocity-direction",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "decay-statistics",
+  "native": "discrete-event",
+  "metaLabel": "numerical",
+  "available": "discrete-event",
+  "planned": "",
+  "discretization": "stochastic-event",
+  "cells": {
+   "analytical": "N",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "Y"
+  }
+ },
+ {
+  "model": "diffraction-grating",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "diffusion",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "doppler",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "double-pendulum",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "eddy-current",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "electric-field-lines",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "field-trace",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "electron-diffraction",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "electroscope",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "electrostatic-induction",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "electrostatic-shielding",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "static-scan",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "em-combined-field",
+  "native": "boris/analytical",
+  "metaLabel": "computed",
+  "available": "boris",
+  "planned": "euler/rk4",
+  "discretization": "particle-em",
+  "cells": {
+   "analytical": "N",
+   "boris": "Y",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "em-damping",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "em-induction",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "em-spectrum",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "em-wave-communication",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "em-wave-hertz",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "energy-transformation",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "faraday-cup",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "static-scan",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "fission-chain",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "force-composition",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "forced-vibration",
+  "native": "symplectic",
+  "metaLabel": "numerical",
+  "available": "symplectic",
+  "planned": "rk4/adaptive",
+  "discretization": "constrained-dynamics",
+  "cells": {
+   "analytical": "N",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "Y",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "galileo-incline",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "gas-law",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "hall-effect",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "heat-direction",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "heat-transfer",
+  "native": "euler",
+  "metaLabel": "numerical",
+  "available": "euler",
+  "planned": "rk4/adaptive",
+  "discretization": "ode-explicit",
+  "cells": {
+   "analytical": "N",
+   "boris": "N",
+   "euler": "Y",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "hologram",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "inclined-plane",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "inertia",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "interference",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "joule-electrical",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "joule-mechanical",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "lc-oscillator",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "light-control-switch",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "liquid-crystal",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "liquid-mixing",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "load-voltage",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "magnetic-force",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "mechanical-wave",
+  "native": "adaptive",
+  "metaLabel": "analytical",
+  "available": "adaptive",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "N",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "Y",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "melting-curve",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "micro-deformation",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "micrometer",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "static-scan",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "molecular-force",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "momentum",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "moon-earth-test",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "motion-composition",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "multimeter",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "static-scan",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "mutual-inductance",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "neutron-discovery",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "newton-second-law",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "newton-third-law",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "newton-tube",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "oil-film",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "orbital",
+  "native": "symplectic",
+  "metaLabel": "numerical",
+  "available": "symplectic",
+  "planned": "rk4/adaptive",
+  "discretization": "constrained-dynamics",
+  "cells": {
+   "analytical": "N",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "Y",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "overweight",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "parallel-plate-capacitor",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "perpetuum-mobile",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "photoelectric",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "photoresistor",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "polarization",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "projectile",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical/euler/rk4",
+  "planned": "",
+  "discretization": "ode-explicit",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "Y",
+   "rk4": "Y",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "projectile-collision",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "radiation-deflection",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "radioactive-decay",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "reaction-time",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "reed-switch",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "refraction",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "resistance-law",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "resonance",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "static-scan",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "security-alarm",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "self-inductance",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "simple-pendulum",
+  "native": "symplectic",
+  "metaLabel": "numerical",
+  "available": "symplectic",
+  "planned": "rk4/adaptive",
+  "discretization": "constrained-dynamics",
+  "cells": {
+   "analytical": "N",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "Y",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "single-slit",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "static-scan",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "sliding-friction",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "sound-interference",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "sound-waveform",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "spring-oscillator",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical/euler/rk4",
+  "planned": "",
+  "discretization": "ode-explicit",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "Y",
+   "rk4": "Y",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "strain-gauge",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "surface-tension",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "thermistor",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "thin-film",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "ticker-timer",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "transmission-belt",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "uniform-accelerated",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "euler/rk4",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "uniform-circular-motion",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "uniform-electric-field",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "uniform-linear",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical/euler/rk4",
+  "planned": "",
+  "discretization": "ode-explicit",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "Y",
+   "rk4": "Y",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "uniform-magnetic-field",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "vernier-caliper",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "static-scan",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "vertical-circle",
+  "native": "rk4",
+  "metaLabel": "analytical",
+  "available": "rk4",
+  "planned": "symplectic/adaptive",
+  "discretization": "constrained-dynamics",
+  "cells": {
+   "analytical": "N",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "Y",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "water-diffraction",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ },
+ {
+  "model": "wetting",
+  "native": "analytical",
+  "metaLabel": "analytical",
+  "available": "analytical",
+  "planned": "",
+  "discretization": "closed-form",
+  "cells": {
+   "analytical": "Y",
+   "boris": "N",
+   "euler": "N",
+   "rk4": "N",
+   "adaptive": "N",
+   "symplectic": "N",
+   "verlet": "N",
+   "discrete-event": "N"
+  }
+ }
+]

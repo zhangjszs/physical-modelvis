@@ -1,0 +1,28 @@
+模型数 114 算法数 8 单元格 912
+缺口数（既不可用也无理由） 0 []
+空理由数 0
+能力表条目数 114 去重模型数 114
+路由表条目数 114
+可用单元格 120
+禁用单元格 792
+引用"本增量未实现"通用回退的单元格数 14
+不同禁用理由文案数 81
+最长理由长度 74
+最短理由长度 4
+不含任何机理关键词的理由文案数 12 [
+  '模型不读电磁场与电荷（无带电粒子状态），Boris 的半步 kick-rotate-kick 是空操作',
+  '无带电粒子在电磁场中的运动状态',
+  '场线追踪不含粒子运动方程',
+  '场线追踪已内置（沿弧长 ds 的显式欧拉），不需要再叠一层时间域欧拉',
+  '速度选择器直线分支由模型按 problem 条件自选，无法从外部强制；显式强制 analytical 会让不满足 v=E/B 的问题得到错误直线轨迹'
+]
+  closed-form: 92 个模型
+  stochastic-event: 3 个模型
+  static-scan: 8 个模型
+  field-trace: 2 个模型
+  particle-em: 1 个模型
+  constrained-dynamics: 4 个模型
+  ode-explicit: 4 个模型
+可切换算法的模型 3 projectile(analytical/euler/rk4), spring-oscillator(analytical/euler/rk4), uniform-linear(analytical/euler/rk4)
+metaLabel 分布 {"analytical":106,"numerical":7,"computed":1}
+native 分布 {"analytical":104,"discrete-event":2,"euler":2,"boris/analytical":1,"symplectic":3,"adaptive":1,"rk4":1}

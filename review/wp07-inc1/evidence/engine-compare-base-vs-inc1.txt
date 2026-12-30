@@ -1,0 +1,48 @@
+total diff leaves: 2797
+scenes with diffs: 5 force-composition,sound-waveform,circuit,photoresistor,bulb-vi
+
+== force-composition (2585 leaves)
+   $.trajectories[0][0].position.x 7 -> 3.0000000000000004 rel=5.714e-1
+   $.trajectories[0][0].position.y 0 -> 4 rel=NaN
+   $.trajectories[0][0].velocity.x 0 -> 90 rel=NaN
+   $.trajectories[0][0].velocity.y 7 -> 5 rel=2.857e-1
+   $.trajectories[0][0].acceleration.x 1 -> 6.123233995736766e-17 rel=1.000e+0
+   $.trajectories[0][0].acceleration.y 0 -> 1 rel=NaN
+   $.trajectories[0][0].kineticEnergy 7 -> 5 rel=2.857e-1
+   $.trajectories[0][1].position.x 6.999847692256685 -> 2.930190374250866 rel=5.814e-1
+
+== sound-waveform (4 leaves)
+   $.diagnostics.maxValues.sampleCount "<missing>" -> 500 
+   $.diagnostics.maxValues.sampleIntervalMs "<missing>" -> 0.1 
+   $.diagnostics.maxValues.sampleRateHz "<missing>" -> 10000 
+   $.diagnostics.maxValues.samplesPerPeriod "<missing>" -> 22.727272727272727 
+
+== circuit (53 leaves)
+   $.charts.vx_t.points.length 50 -> 51 
+   $.charts.vx_t.points[1].y 0.0058 -> 0.006 rel=3.448e-2
+   $.charts.vx_t.points[2].y 0.0117 -> 0.0119 rel=1.709e-2
+   $.charts.vx_t.points[3].y 0.0174 -> 0.0179 rel=2.874e-2
+   $.charts.vx_t.points[4].y 0.0232 -> 0.0238 rel=2.586e-2
+   $.charts.vx_t.points[5].y 0.0289 -> 0.0296 rel=2.422e-2
+   $.charts.vx_t.points[6].y 0.0346 -> 0.0355 rel=2.601e-2
+   $.charts.vx_t.points[7].y 0.0403 -> 0.0413 rel=2.481e-2
+
+== photoresistor (102 leaves)
+   $.trajectories[0][0].t 90 -> 0 rel=1.000e+0
+   $.trajectories[0][0].velocity.x 1 -> 4 rel=3.000e+0
+   $.trajectories[0][1].t 90.4 -> 0.1 rel=9.989e-1
+   $.trajectories[0][1].velocity.x 1 -> 4 rel=3.000e+0
+   $.trajectories[0][2].t 90.8 -> 0.2 rel=9.978e-1
+   $.trajectories[0][2].velocity.x 1 -> 4 rel=3.000e+0
+   $.trajectories[0][3].t 91.2 -> 0.3 rel=9.967e-1
+   $.trajectories[0][3].velocity.x 1 -> 4 rel=3.000e+0
+
+== bulb-vi (53 leaves)
+   $.charts.vx_t.points.length 50 -> 51 
+   $.charts.vx_t.points[1].y 0.0218 -> 0.0239 rel=9.633e-2
+   $.charts.vx_t.points[2].y 0.0434 -> 0.0478 rel=1.014e-1
+   $.charts.vx_t.points[3].y 0.065 -> 0.0715 rel=1.000e-1
+   $.charts.vx_t.points[4].y 0.0865 -> 0.0951 rel=9.942e-2
+   $.charts.vx_t.points[5].y 0.1079 -> 0.1186 rel=9.917e-2
+   $.charts.vx_t.points[6].y 0.1292 -> 0.142 rel=9.907e-2
+   $.charts.vx_t.points[7].y 0.1504 -> 0.1652 rel=9.840e-2

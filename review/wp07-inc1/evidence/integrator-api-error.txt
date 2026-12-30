@@ -1,0 +1,23 @@
+=== 抛体：按时刻对齐后比较 RK4 与解析解
+  RK4 vs 解析（同一 t）：maxAbsErr=3.625e-13 m @i=990 相对=8.647e-15
+  说明：native 轨迹按 tLand 重缩放采样（dt=3.048686e-3），RK4 轨迹按 duration/samples 采样（dt=3.050000e-3），两网格错位
+  末点（可落在落地判据前后）差异 y=1.776e-15，落地判据 stop: y<groundY
+
+=== 匀速直线：逐点差（按 t 对齐）
+  maxAbsDiff=2.065e-14  n=401/401
+
+=== SolverUnavailableError 边界（修正场景 id）
+  em-combined + rk4: SolverUnavailableError / 模型 "em-combined-field" 不能用求解器 "rk4" 求解: 模型 em-combined-field 禁用 rk4：该算法在本模型上原理可行，但本增量未实现/未验证（迁移路线记录在能力表 planne
+  em-combined + euler: SolverUnavailableError / 模型 "em-combined-field" 不能用求解器 "euler" 求解: 模型 em-combined-field 禁用 euler：该算法在本模型上原理可行，但本增量未实现/未验证（迁移路线记录在能力表 pl
+  em-combined + analytical: SolverUnavailableError / 模型 "em-combined-field" 不能用求解器 "analytical" 求解: 模型 em-combined-field 禁用 analytical：速度选择器直线分支由模型按 problem 条件自选，无
+  em-combined + boris: 允许（solver=numerical, traj=1001, warnings=0）
+  vertical-circle + euler: SolverUnavailableError / 模型 "vertical-circle" 不能用求解器 "euler" 求解: 模型 vertical-circle 禁用 euler：一阶欧拉会让"绳松弛/脱轨"判据提前或滞后触发，改变教学结论
+  spring + adaptive: SolverUnavailableError / 模型 "spring-oscillator" 不能用求解器 "adaptive" 求解: 模型 spring-oscillator 禁用 adaptive：RK4 固定步已足够（简谐振动周期内 20+ 步即达 1e-9 
+  spring + verlet: SolverUnavailableError / 模型 "spring-oscillator" 不能用求解器 "verlet" 求解: 模型 spring-oscillator 禁用 verlet：解析解已含阻尼与重力，Verlet 无增益
+  brownian-motion + rk4: SolverUnavailableError / 模型 "brownian-motion" 不能用求解器 "rk4" 求解: 模型 brownian-motion 禁用 rk4：RK4 是确定性推进器，无法承载布朗运动的高斯随机增量（SDE 需 Euler–Maruya
+  decay-statistics + euler: SolverUnavailableError / 模型 "decay-statistics" 不能用求解器 "euler" 求解: 模型 decay-statistics 禁用 euler：统计实验按指数抽样/计数事件推进，无时间步递推
+
+=== 切换积分器后 meta.solver 与 warnings
+  meta.solver = numerical | warning: 轨迹由通用 RK4 积分器生成（substeps=1）；关键帧/图表/诊断仍取自原生解析参考解（WP07 增量 1 只切换轨迹真源）
+  默认路径 warnings = 0 meta.solver = analytical
+  切换后图表是否仍为解析参考： null vs 默认 null

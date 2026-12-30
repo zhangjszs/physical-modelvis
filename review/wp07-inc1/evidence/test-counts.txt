@@ -1,0 +1,5 @@
+# 测试数（clean 重跑，已移除本人临时 dump 测试文件）
+core total 1356 passed 1356 failed 0 files 138
+viz  total 2589 passed 2588 failed 1 files 144
+total 3945 failed 1
+文档声明 README/plan: core 1356 / viz 2589 / 总 3945
