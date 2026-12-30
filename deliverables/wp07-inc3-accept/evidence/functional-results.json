@@ -1,0 +1,449 @@
+{
+  "results": [
+    {
+      "group": "入口",
+      "name": "基线教材目录项 = 147（123 场景 + 精讲/分组）",
+      "ok": true,
+      "detail": "count=147"
+    },
+    {
+      "group": "入口",
+      "name": "顶栏存在「自由实验台」入口",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "入口",
+      "name": "首屏未预加载 FreeLab chunk（懒加载）",
+      "ok": true,
+      "detail": "resources=0"
+    },
+    {
+      "group": "入口",
+      "name": "进入自由实验台：画布渲染 + 地址栏写 share token",
+      "ok": true,
+      "detail": "#free-lab=eyJib2RpZXMiOlt7ImNvbG9yIjoiIz"
+    },
+    {
+      "group": "入口",
+      "name": "实验台内顶栏保留「🧪 组合实验台」且隐藏「🧰 自由实验台」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "入口",
+      "name": "进入后才加载 FreeLab 懒 chunk",
+      "ok": true,
+      "detail": "FreeLab-B_JLp01M.js"
+    },
+    {
+      "group": "创建",
+      "name": "默认配置：1 物体、地面关闭、解析解可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "创建",
+      "name": "＋ 物体增加第二个物体并入历史",
+      "ok": true,
+      "detail": "b1,b2"
+    },
+    {
+      "group": "创建",
+      "name": "第二物体读数出现",
+      "ok": true,
+      "detail": "b2 水平位移,b2 高度,b2 速率,b2 水平速度,b2 竖直速度,b2 支持力,b2 摩擦力"
+    },
+    {
+      "group": "删除",
+      "name": "删除选中物体后剩余 1 个",
+      "ok": true,
+      "detail": "b1"
+    },
+    {
+      "group": "删除",
+      "name": "最后一个物体不可删除且有提示",
+      "ok": true,
+      "detail": "至少需要保留一个物体\n知道了"
+    },
+    {
+      "group": "拖拽",
+      "name": "拖拽只改初始位置（x 增、y 增）",
+      "ok": true,
+      "detail": "{\"x\":0.5,\"y\":1.4857145472935294}"
+    },
+    {
+      "group": "拖拽",
+      "name": "一次拖拽 = 一步历史",
+      "ok": true,
+      "detail": "+1"
+    },
+    {
+      "group": "拖拽",
+      "name": "撤销恢复拖拽前位置",
+      "ok": true,
+      "detail": "{\"x\":0,\"y\":1}"
+    },
+    {
+      "group": "拖拽",
+      "name": "拖出视口被夹在视口边界（x=maxX, y=maxY）且不丢失",
+      "ok": true,
+      "detail": "pos={\"x\":0.5,\"y\":3.940000000000005} viewport=x[-0.50,0.50] y[-21.54,3.94]"
+    },
+    {
+      "group": "拖拽",
+      "name": "Shift+拖拽设定初速（vx>0, vy>0）",
+      "ok": true,
+      "detail": "{\"x\":3.333,\"y\":14.857}"
+    },
+    {
+      "group": "拖拽",
+      "name": "初速按 Δx/(0.15 s) 换算（±3%，含视口夹取）",
+      "ok": true,
+      "detail": "vx=3.333 vs 3.333, vy=14.857 vs 14.857"
+    },
+    {
+      "group": "编辑",
+      "name": "数值输入 2.5 生效且滑块同步",
+      "ok": true,
+      "detail": "mass=2.5/slider=2.5"
+    },
+    {
+      "group": "编辑",
+      "name": "滑块改 3.5 后数值输入同步（同一路径）",
+      "ok": true,
+      "detail": "mass=3.5/input=3.5"
+    },
+    {
+      "group": "编辑",
+      "name": "位置/初速/半径编辑生效",
+      "ok": true,
+      "detail": "{\"color\":\"#2563eb\",\"id\":\"b1\",\"label\":\"物体 1\",\"mass\":3.5,\"position\":{\"x\":0,\"y\":2},\"radius\":0.2,\"velocity\":{\"x\":1,\"y\":0}}"
+    },
+    {
+      "group": "编辑",
+      "name": "重力开启时 g=0 被拒绝并给出字段路径",
+      "ok": true,
+      "detail": "参数被拒绝：实验配置有 1 处非法：environment.gravity.value（重力已开启但 g 为 0；如要失重请关闭 gravity.enabled）"
+    },
+    {
+      "group": "编辑",
+      "name": "阻尼开启被拒（c=0）并给出字段路径",
+      "ok": true,
+      "detail": "参数被拒绝：实验配置有 1 处非法：environment.damping.coefficient（阻尼已开启但系数为 0；如不要阻尼请关闭 damping.enabled）"
+    },
+    {
+      "group": "编辑",
+      "name": "【缺陷】UI 无法开启全局阻尼：开关回弹且系数框始终禁用",
+      "ok": true,
+      "detail": "checked=false, coefDisabled=true→true"
+    },
+    {
+      "group": "编辑",
+      "name": "JSON 导入可带阻尼（enabled=true, c=0.4），说明引擎支持",
+      "ok": true,
+      "detail": "checked=true, c=0.4"
+    },
+    {
+      "group": "地面",
+      "name": "地面 μ=0.3 / e=0.5 写入配置",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"friction\":0.3,\"restitution\":0.5,\"y\":0}"
+    },
+    {
+      "group": "求解",
+      "name": "触地配置解析解不可用 → 自动降级 RK4 并说明",
+      "ok": true,
+      "detail": "求解器 rk4 / 解析解不可用：物体在仿真时长内触地（存在法向冲量与摩擦/反弹事件），闭式解不成立；请改用 euler / rk4。误差对比需要独立参考解，因"
+    },
+    {
+      "group": "碰撞",
+      "name": "碰撞开关可关闭/恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "约束",
+      "name": "pin：t=1.0 s 位置保持 (0, 2)",
+      "ok": true,
+      "detail": "x=0, y=2"
+    },
+    {
+      "group": "约束",
+      "name": "horizontal-guide：x 变、y 保持 2",
+      "ok": true,
+      "detail": "x=1, y=2"
+    },
+    {
+      "group": "弹簧",
+      "name": "弹簧配置仅 body+anchor（物体↔固定锚点，无 bodyB）",
+      "ok": true,
+      "detail": "{\"anchor\":{\"x\":0,\"y\":2.3},\"body\":\"b1\",\"damping\":0,\"id\":\"s1\",\"label\":\"弹簧 1\",\"naturalLength\":0.8,\"stiffness\":20}"
+    },
+    {
+      "group": "弹簧",
+      "name": "弹簧运动非单调下落（存在回拉，非假动画）",
+      "ok": true,
+      "detail": "y(t)=1.500, 1.127, 0.603, 0.739, 1.303, 1.462, 1.087"
+    },
+    {
+      "group": "弹簧",
+      "name": "弹簧振动围绕解析平衡位置 y_eq=a−L₀−mg/k=1.01 m",
+      "ok": true,
+      "detail": "中点=1.051 vs 1.010"
+    },
+    {
+      "group": "弹簧",
+      "name": "弹簧测力计读数带 N 单位",
+      "ok": true,
+      "detail": "弹簧 1 弹力=11.373N"
+    },
+    {
+      "group": "历史",
+      "name": "一次滑块拖动合并为一步",
+      "ok": true,
+      "detail": "+1"
+    },
+    {
+      "group": "历史",
+      "name": "原地按下松开不产生空历史步",
+      "ok": true,
+      "detail": "before=24, after=24"
+    },
+    {
+      "group": "历史",
+      "name": "刷新后历史清空（撤销计数 0）",
+      "ok": true,
+      "detail": "undo=0"
+    },
+    {
+      "group": "历史",
+      "name": "65 次编辑后撤销深度上限 = 60",
+      "ok": true,
+      "detail": "undo=60"
+    },
+    {
+      "group": "历史",
+      "name": "连续 60 步撤销回到质量 1.5 且栈耗尽",
+      "ok": true,
+      "detail": "mass=1.5, undo=0"
+    },
+    {
+      "group": "历史",
+      "name": "连续 60 步重做回到质量 7.5",
+      "ok": true,
+      "detail": "mass=7.5"
+    },
+    {
+      "group": "播放",
+      "name": "播放推进时间",
+      "ok": true,
+      "detail": "t=0.796"
+    },
+    {
+      "group": "播放",
+      "name": "暂停后时间与读数冻结",
+      "ok": true,
+      "detail": "t=0.829→0.829"
+    },
+    {
+      "group": "播放",
+      "name": "重置=0、单步=+dt(0.01)、后退=0",
+      "ok": true,
+      "detail": "0/0.01/0"
+    },
+    {
+      "group": "播放",
+      "name": "seek 0.617 s 被吸附到采样帧 0.62 s，读数帧 #62 一致",
+      "ok": true,
+      "detail": "读数取最近帧 #62（t = 0.620 s） / t = 0.620 s / 2.000 s"
+    },
+    {
+      "group": "播放",
+      "name": "seek 后读数 = 解析解在该帧的值",
+      "ok": true,
+      "detail": "y=0.116/0.116, v=6.076/6.076"
+    },
+    {
+      "group": "播放",
+      "name": "seek 后画布像素重绘",
+      "ok": true,
+      "detail": "changed=8647"
+    },
+    {
+      "group": "播放",
+      "name": "水平位移保持 x0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "播放",
+      "name": "4× 速度档推进更快",
+      "ok": true,
+      "detail": "t=1.782"
+    },
+    {
+      "group": "测量",
+      "name": "8 件工具读数均带单位",
+      "ok": true,
+      "detail": "{\"m\":2,\"m/s\":3,\"s\":1,\"N\":2,\"J\":3,\"kg·m/s\":2}"
+    },
+    {
+      "group": "测量",
+      "name": "坐标尺 y(1) vs 解析",
+      "ok": true,
+      "detail": "-2.9 vs -2.900"
+    },
+    {
+      "group": "测量",
+      "name": "速度计 v(1) vs 解析",
+      "ok": true,
+      "detail": "9.8 vs 9.800"
+    },
+    {
+      "group": "测量",
+      "name": "能量表 E vs ½mv²+mgy",
+      "ok": true,
+      "detail": "19.6 vs 19.600"
+    },
+    {
+      "group": "测量",
+      "name": "动量计 |p_y| vs m·v",
+      "ok": true,
+      "detail": "-9.8 vs 9.800"
+    },
+    {
+      "group": "测量",
+      "name": "秒表 = 最近帧时刻",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "group": "测量",
+      "name": "帧内 ±4 ms 读数完全不变（同一最近帧）",
+      "ok": true,
+      "detail": "读数取最近帧 #100（t = 1.000 s） | 读数取最近帧 #100（t = 1.000 s）"
+    },
+    {
+      "group": "测量",
+      "name": "全关后无读数行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "JSON",
+      "name": "严格模式拒绝未知字段并列出两条路径",
+      "ok": true,
+      "detail": "导入失败：实验配置有 2 处非法：legacyField（未建模字段（默认严格模式拒绝；确需携带请显式传 { unknownFields: \"ignore\" }））；bodies[0].position.z（未建模字段（默认严格模式拒绝；确需携带请显式传 { unknownFields: \"ignore\" }）） | 知道了 | legacyField：未建模字段（默认严格模式拒绝；确需携带请显式传 { unknownFields: \"ignore\" }） | bodies[0].position.z：未建模字段（默认严格模式拒绝；确需携带请显式传 { unknownFields: \"ignore\" }）"
+    },
+    {
+      "group": "JSON",
+      "name": "拒绝后配置未被修改",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "JSON",
+      "name": "ignore 模式导入成功并显示 ignoredPaths",
+      "ok": true,
+      "detail": "ignoredPaths：legacyField、bodies[0].position.z"
+    },
+    {
+      "group": "JSON",
+      "name": "导出配置不含未知字段（legacyField / z）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "分享",
+      "name": "分享链接为 #free-lab= token（不新增 path 路由）",
+      "ok": true,
+      "detail": "http://localhost:4173/#free-lab=eyJib2RpZXMiOlt7ImNvbG9yIjoiIzI1NjNlYi"
+    },
+    {
+      "group": "分享",
+      "name": "分享链接复现质量 2.5 且提示从链接载入",
+      "ok": true,
+      "detail": "mass=2.5"
+    },
+    {
+      "group": "分享",
+      "name": "刷新后仍在实验台且质量仍 2.5",
+      "ok": true,
+      "detail": "mass=2.5"
+    },
+    {
+      "group": "求解",
+      "name": "切 Euler 只重算：导出 JSON 相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "求解",
+      "name": "切 Euler 画面重绘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "求解",
+      "name": "切 RK4 只重算且配置不变、画面重绘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "误差",
+      "name": "误差表 10 行（euler/rk4 × 5 档）且参考分支 free-2d",
+      "ok": true,
+      "detail": "rows=10"
+    },
+    {
+      "group": "误差",
+      "name": "RK4 末档误差 ≤1e-10（解析参考下几乎机器精度）、Euler 实测阶≈1",
+      "ok": true,
+      "detail": "rk4 err=8.171e-13, euler order=1.000"
+    },
+    {
+      "group": "误差",
+      "name": "【观察】RK4 高 substeps 的实测阶显示为负（-2.99），因误差已到 1e-13 舍入噪声，表格未提示",
+      "ok": true,
+      "detail": "rk4 observedOrder=-2.988"
+    },
+    {
+      "group": "误差",
+      "name": "参考解标注为解析解且不给数值解正当参考",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "误差",
+      "name": "解析解不可用时对比按钮禁用并说明原因",
+      "ok": true,
+      "detail": "disabled=true, 解析解不可用：物体在仿真时长内触地（存在法向冲量与摩擦/反弹事件），闭式解不成立；请改用 euler / rk4。误差对比需要独立参考解，因"
+    },
+    {
+      "group": "误差",
+      "name": "【观察】禁用后旧误差表仍留在面板（未清空）",
+      "ok": true,
+      "detail": "tables=1"
+    },
+    {
+      "group": "回归",
+      "name": "返回后目录项仍 147、组合实验台入口唯一",
+      "ok": true,
+      "detail": "count=147"
+    },
+    {
+      "group": "回归",
+      "name": "返回后仍可见「自由实验台」入口",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "控制台",
+      "name": "功能流程 0 console error",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": []
+}

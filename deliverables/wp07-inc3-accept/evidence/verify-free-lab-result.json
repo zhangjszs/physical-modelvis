@@ -1,0 +1,217 @@
+{
+  "base": "http://localhost:4173/",
+  "total": 35,
+  "failed": 0,
+  "results": [
+    {
+      "group": "入口",
+      "name": "顶栏「自由实验台」进入并渲染画布",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "求解",
+      "name": "默认配置解析解可用",
+      "ok": true,
+      "detail": "求解器 analytical"
+    },
+    {
+      "group": "测量",
+      "name": "8 件工具读数带单位",
+      "ok": true,
+      "detail": "26 行"
+    },
+    {
+      "group": "测量",
+      "name": "读数取最近帧",
+      "ok": true,
+      "detail": "读数取最近帧 #0（t = 0.000 s）"
+    },
+    {
+      "group": "播放",
+      "name": "播放推进时间且画面重绘",
+      "ok": true,
+      "detail": "t = 0.638 s / 2.000 s 变化像素 8713"
+    },
+    {
+      "group": "播放",
+      "name": "重置归零且单步推进一帧",
+      "ok": true,
+      "detail": "t = 0.010 s / 2.000 s"
+    },
+    {
+      "group": "拖拽",
+      "name": "画布拖拽改变初始位置",
+      "ok": true,
+      "detail": "0 → 0.5"
+    },
+    {
+      "group": "拖拽",
+      "name": "拖拽设定初速写入 vx/vy",
+      "ok": true,
+      "detail": "vx=3.333 vy=4.952"
+    },
+    {
+      "group": "历史",
+      "name": "拖拽初速可撤销并可重做",
+      "ok": true,
+      "detail": "3.333 → 0 → 3.333"
+    },
+    {
+      "group": "编辑",
+      "name": "质量编辑即时生效（读数重算）",
+      "ok": true,
+      "detail": "b1 水平位移"
+    },
+    {
+      "group": "刷新",
+      "name": "刷新后从地址栏恢复配置（质量仍在）",
+      "ok": true,
+      "detail": "质量 2.5"
+    },
+    {
+      "group": "JSON",
+      "name": "严格模式拒绝未知字段并列出路径",
+      "ok": true,
+      "detail": "导入失败：实验配置有 1 处非法：legacyField（未建模字段（默认严格模式拒绝；确需携带请显式传 { unknownFields: \"ignore\" }））"
+    },
+    {
+      "group": "JSON",
+      "name": "ignore 模式显示 ignoredPaths",
+      "ok": true,
+      "detail": "ignoredPaths：legacyField"
+    },
+    {
+      "group": "切换",
+      "name": "切到 Euler 只重算（画面随算法变化）",
+      "ok": true,
+      "detail": "变化像素 52861"
+    },
+    {
+      "group": "切换",
+      "name": "切到 RK4",
+      "ok": true,
+      "detail": "求解器 rk4"
+    },
+    {
+      "group": "误差",
+      "name": "误差表给出 10 行（2 算法 × 5 档 substeps）且参考解为解析解",
+      "ok": true,
+      "detail": "rows=10"
+    },
+    {
+      "group": "测量",
+      "name": "关闭全部工具后读数清空且画布浮层消失",
+      "ok": true,
+      "detail": "变化像素 54739"
+    },
+    {
+      "group": "测量",
+      "name": "8 件工具全开读数行 ≥ 8",
+      "ok": true,
+      "detail": "rows=13"
+    },
+    {
+      "group": "主题",
+      "name": "切换到浅色主题后画布配色变化",
+      "ok": true,
+      "detail": "变化像素 557029"
+    },
+    {
+      "group": "分享",
+      "name": "生成带 #free-lab= 的链接",
+      "ok": true,
+      "detail": "679 字符"
+    },
+    {
+      "group": "分享",
+      "name": "新页面从链接复现配置（质量 2.5）",
+      "ok": true,
+      "detail": "质量 2.5"
+    },
+    {
+      "group": "回归",
+      "name": "返回后教材实验目录仍在（≥123 场景）且组合实验台入口未变",
+      "ok": true,
+      "detail": "场景 147"
+    },
+    {
+      "group": "视口",
+      "name": "320x640 × dark",
+      "ok": true,
+      "detail": "overflow=0 canvas=302×258"
+    },
+    {
+      "group": "视口",
+      "name": "320x640 × light",
+      "ok": true,
+      "detail": "overflow=0 canvas=302×258"
+    },
+    {
+      "group": "视口",
+      "name": "390x844 × dark",
+      "ok": true,
+      "detail": "overflow=0 canvas=372×258"
+    },
+    {
+      "group": "视口",
+      "name": "390x844 × light",
+      "ok": true,
+      "detail": "overflow=0 canvas=372×258"
+    },
+    {
+      "group": "视口",
+      "name": "768x1024 × dark",
+      "ok": true,
+      "detail": "overflow=0 canvas=742×298"
+    },
+    {
+      "group": "视口",
+      "name": "768x1024 × light",
+      "ok": true,
+      "detail": "overflow=0 canvas=742×298"
+    },
+    {
+      "group": "视口",
+      "name": "1366x768 × dark",
+      "ok": true,
+      "detail": "overflow=0 canvas=738×554"
+    },
+    {
+      "group": "视口",
+      "name": "1366x768 × light",
+      "ok": true,
+      "detail": "overflow=0 canvas=738×554"
+    },
+    {
+      "group": "视口",
+      "name": "1440x900 × dark",
+      "ok": true,
+      "detail": "overflow=0 canvas=812×686"
+    },
+    {
+      "group": "视口",
+      "name": "1440x900 × light",
+      "ok": true,
+      "detail": "overflow=0 canvas=812×686"
+    },
+    {
+      "group": "视口",
+      "name": "1920x1080 × dark",
+      "ok": true,
+      "detail": "overflow=0 canvas=1292×888"
+    },
+    {
+      "group": "视口",
+      "name": "1920x1080 × light",
+      "ok": true,
+      "detail": "overflow=0 canvas=1292×888"
+    },
+    {
+      "group": "控制台",
+      "name": "全程 0 console error / 0 pageerror",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
