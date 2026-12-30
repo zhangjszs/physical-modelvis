@@ -33,7 +33,7 @@ const {
     unknownFreeLabFields
 } = core;
 
-const HEADER = (title) => [`# ${title}`, '', '# 命令：node scripts/wp07-inc2-fix-evidence.mjs', ''];
+const HEADER = title => [`# ${title}`, '', '# 命令：node scripts/wp07-inc2-fix-evidence.mjs', ''];
 
 mkdirSync(OUT_DIR, { recursive: true });
 
@@ -48,13 +48,19 @@ invariantLines.push(`- MODEL_SOLVER_ROUTES 条数：${Object.keys(MODEL_SOLVER_R
 invariantLines.push(
     `- 自由实验台（${FREE_LAB_MODEL.modelId}）是否出现在 ModelType 中：${models.includes(FREE_LAB_MODEL.modelId) ? '是（不应发生）' : '否'}`
 );
-invariantLines.push(`- 能力表每条 native 非空且以 native[0] 开头：${CAPABILITIES.every(c => c.native.length > 0) ? '是' : '否'}`);
-invariantLines.push(`- 路由与能力表单一真源：${CAPABILITIES.every(c => MODEL_SOLVER_ROUTES[c.model] === c.native[0]) ? '是' : '否'}`);
+invariantLines.push(
+    `- 能力表每条 native 非空且以 native[0] 开头：${CAPABILITIES.every(c => c.native.length > 0) ? '是' : '否'}`
+);
+invariantLines.push(
+    `- 路由与能力表单一真源：${CAPABILITIES.every(c => MODEL_SOLVER_ROUTES[c.model] === c.native[0]) ? '是' : '否'}`
+);
 invariantLines.push('');
 writeFileSync(resolve(OUT_DIR, 'contract-invariants.log'), invariantLines.join('\n') + '\n');
 
 // ── 2. 配置往返 + 未知字段策略 ───────────────────────────────────────────────
-const exampleFiles = readdirSync(EXAMPLES_DIR).filter(name => name.endsWith('.json')).sort();
+const exampleFiles = readdirSync(EXAMPLES_DIR)
+    .filter(name => name.endsWith('.json'))
+    .sort();
 const roundtripLines = HEADER('配置 JSON 保存 / 恢复闭环与未知字段策略（fix1）');
 roundtripLines.push('## 1. 示例配置逐份往返（serialize → deserialize → 指纹不变）', '');
 roundtripLines.push('| 示例 | 指纹 | 往返后指纹 | 结论 |');
@@ -76,14 +82,18 @@ const dirty = JSON.stringify({
 });
 roundtripLines.push('## 2. 未知字段：默认严格拒绝 / 显式忽略并告警', '');
 roundtripLines.push(`- 未建模字段路径：${JSON.stringify(unknownFreeLabFields(JSON.parse(dirty)))}`);
-let strictMessage = '';
-try {
-    FREE_LAB_CONFIG_CODEC.deserialize(dirty);
-    strictMessage = '未抛错（不应发生）';
-} catch (error) {
-    strictMessage = `${error.name}: ${error.message}`;
+
+/** 严格模式的实际结果（抛错则回显 `名称: 消息`，用于证明"默认拒绝"真的生效） */
+function describeStrictOutcome(json) {
+    try {
+        FREE_LAB_CONFIG_CODEC.deserialize(json);
+        return '未抛错（不应发生）';
+    } catch (error) {
+        return `${error.name}: ${error.message}`;
+    }
 }
-roundtripLines.push(`- 严格模式（默认）：${strictMessage}`);
+
+roundtripLines.push(`- 严格模式（默认）：${describeStrictOutcome(dirty)}`);
 const relaxed = readFreeLabConfigText(dirty, { unknownFields: 'ignore' });
 roundtripLines.push(`- ignore 模式丢弃路径：${JSON.stringify(relaxed.ignoredPaths)}`);
 roundtripLines.push(`- ignore 模式告警：${relaxed.warnings[0] ?? '（无）'}`);

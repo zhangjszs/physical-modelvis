@@ -42,7 +42,7 @@
 
 ### 2.1 交付物范围：158 个文件里哪些是本次新写的
 
-`wp07-inc2-cumulative.patch` 相对 `fa8d487` 共 **158** 个文件（+28 797 / −2 194）。这个数字**不等于**增量 2 的工作量，必须先拆开：
+`wp07-inc2-cumulative.patch` 相对 `fa8d487` 共 **158** 个文件（+28 822 / −2 194）。这个数字**不等于**增量 2 的工作量，必须先拆开：
 
 | 来源 | 文件数 | 说明 |
 | --- | --- | --- |
@@ -53,6 +53,8 @@
 | 增量 2 修改的已验收文件 | 4 | `README.md`、`docs/plan.md`（测试计数标记）、`physics-core/src/index.ts`、`physics-core/src/errors/index.ts` |
 | **增量 2 小计** | **35** | `f96db72..HEAD` |
 | **合计** | **158** | 127 + 31 |
+
+> **两个口径别混用**：`127 + 31 = 158` 是"最终补丁并集"口径（每个文件只算一次）；上表里 `增量 2 小计 = 35` 是"增量 2 的改动文件数"口径（31 个新增 + 4 个修改已验收文件）。两者不冲突：那 4 个被修改的文件（`README.md`、`docs/plan.md`、`index.ts`、`errors/index.ts`）已经在前序 127 里计过一次，并集里不再重复计数。
 
 那 4 个模型数值文件是 `circuit.ts`、`force-composition.ts`、`photoresistor.ts`、`sound-waveform.ts`，全部落在**已验收的 WP02 修复**里：在前序 `merged-cumulative.patch` 中逐个可查（`grep -c 'src/models/circuit.ts' …` 非零），且**都不在**增量 2 的改动清单内。
 

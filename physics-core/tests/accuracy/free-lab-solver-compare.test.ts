@@ -279,19 +279,32 @@ describe('WP07-2 事件主导配置：Euler 与 RK4 都退化为一阶（阶数 
         const rk4Points = runFreeLab(config, { solver: 'rk4', timestamp: '1970-01-01T00:00:00.000Z' }).tracks[0].points;
         expect(rk4Points).toHaveLength(eulerPoints.length);
 
-        let maxAbsDiff = 0;
+        // 判据用**逐分量 ulp 距离**，而不是绝对差：绝对界（如 2·EPSILON）对小幅值分量过松、
+        // 对大幅值分量过紧，和"只差机器精度"这个命题不是同一件事。
+        const buffer = new DataView(new ArrayBuffer(8));
+        const ulpDistance = (p: number, q: number): number => {
+            if (p === q) return 0;
+            buffer.setFloat64(0, p);
+            const a = buffer.getBigInt64(0);
+            buffer.setFloat64(0, q);
+            const b = buffer.getBigInt64(0);
+            return Number(a > b ? a - b : b - a);
+        };
+
+        let maxUlp = 0;
         for (let i = 0; i < eulerPoints.length; i++) {
             const a = eulerPoints[i];
             const b = rk4Points[i];
-            maxAbsDiff = Math.max(
-                maxAbsDiff,
-                Math.abs(a.position.x - b.position.x),
-                Math.abs(a.position.y - b.position.y),
-                Math.abs(a.velocity.x - b.velocity.x),
-                Math.abs(a.velocity.y - b.velocity.y)
-            );
+            for (const [p, q] of [
+                [a.position.x, b.position.x],
+                [a.position.y, b.position.y],
+                [a.velocity.x, b.velocity.x],
+                [a.velocity.y, b.velocity.y]
+            ]) {
+                maxUlp = Math.max(maxUlp, ulpDistance(p, q));
+            }
         }
-        // 实测最大绝对差 = 2.22e-16（1 ulp @ 1.0）；留到 2 ulp 以容忍跨引擎舍入方向差异
-        expect(maxAbsDiff).toBeLessThanOrEqual(2 * Number.EPSILON);
+        // 实测最大 ulp 距离 = 2（对应绝对差 2.22e-16）；与量级无关，故对任何分量都成立
+        expect(maxUlp).toBeLessThanOrEqual(2);
     });
 });
