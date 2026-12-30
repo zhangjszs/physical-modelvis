@@ -93,4 +93,53 @@ describe('ForceCompositionModel', () => {
         const phi = r.diagnostics.maxValues.currentAngle;
         expect(phi).toBeCloseTo(45, 1);
     });
+
+    describe('扫描轴首帧必须锚定用户指定夹角 (WP02 回归)', () => {
+        it('t=0 的扫描角 = θ₀, 合力 = 余弦定理值 (不再是共线 7 N)', () => {
+            const r = model.solve(makeProblem({ f1: 3, f2: 4, angleDeg: 90 }));
+            const first = r.trajectories[0]![0]!;
+            expect(first.t).toBe(0);
+            expect(first.velocity.x).toBeCloseTo(90, 6);
+            expect(first.velocity.y).toBeCloseTo(5, 6);
+            // 合力矢量 = F1(+x) + F2(转 90°)
+            expect(first.position.x).toBeCloseTo(3, 6);
+            expect(first.position.y).toBeCloseTo(4, 6);
+        });
+
+        it('参数 θ₀ 变化真正改变首帧画面 (30°/90°/150°)', () => {
+            for (const angleDeg of [30, 90, 150]) {
+                const r = model.solve(makeProblem({ f1: 3, f2: 4, angleDeg }));
+                const first = r.trajectories[0]![0]!;
+                const rad = (angleDeg * Math.PI) / 180;
+                const expected = Math.sqrt(9 + 16 + 2 * 3 * 4 * Math.cos(rad));
+                expect(first.velocity.x).toBeCloseTo(angleDeg, 6);
+                expect(first.velocity.y).toBeCloseTo(expected, 6);
+            }
+        });
+
+        it('每个轨迹样本都满足余弦定理 (引擎内部自洽)', () => {
+            const r = model.solve(makeProblem({ f1: 5, f2: 2, angleDeg: 70 }));
+            for (const p of r.trajectories[0]!) {
+                const rad = (p.velocity.x * Math.PI) / 180;
+                const expected = Math.sqrt(25 + 4 + 2 * 5 * 2 * Math.cos(rad));
+                expect(p.velocity.y).toBeCloseTo(expected, 6);
+                expect(Math.hypot(p.position.x, p.position.y)).toBeCloseTo(expected, 6);
+            }
+        });
+
+        it('扫描折返: 首末帧同角, 全程覆盖 0°~180°', () => {
+            const r = model.solve(makeProblem({ angleDeg: 90 }));
+            const traj = r.trajectories[0]!;
+            expect(traj.at(-1)!.velocity.x).toBeCloseTo(90, 6);
+            const angles = traj.map(p => p.velocity.x);
+            expect(Math.min(...angles)).toBeLessThan(0.5);
+            expect(Math.max(...angles)).toBeGreaterThan(179.5);
+        });
+
+        it('F-θ 曲线与动画扫描方向解耦, 始终按 0°→180° 单调采样', () => {
+            const r = model.solve(makeProblem({ f1: 3, f2: 4, angleDeg: 120 }));
+            const xs = r.charts.F_theta!.points.map(p => p.x);
+            for (let i = 1; i < xs.length; i++) expect(xs[i]!).toBeGreaterThan(xs[i - 1]!);
+        });
+    });
 });

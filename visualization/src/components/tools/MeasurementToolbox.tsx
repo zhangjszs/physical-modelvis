@@ -1,45 +1,48 @@
-import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSimulationStore } from '../../store/simulationStore';
-import { getFrame, getPlaybackDuration } from '../../utils/frameUtils';
+import {
+    analyzeGateCrossings,
+    dualGateResult,
+    measureSpan,
+    motionAxisOf,
+    type StageMeasureSink
+} from '../simulation3d/stageMeasure';
 
 interface Point {
     x: number;
     y: number;
 }
 
-interface PhotogateState {
-    id: 'A' | 'B';
-    name: string;
-    pos: Point; // in viewport px
-    color: string;
-    isBlocked: boolean;
-    lastTriggerTime: number | null;
-    dtMs: number | null;
-    speed: number | null;
-}
+/** 挡光片宽度（米）—— 真实实验里是固定在滑块上的遮光板宽度，这里取教材常用的 5 cm */
+const FLAG_WIDTH_M = 0.05;
 
 /**
- * 舞台悬浮交互测量工具箱 (方案 B 核心)
- * 支持：
- * 1. 📏 自由拖拽/旋转/伸缩毫米刻度直尺 (Acrylic Draggable Ruler)
- * 2. ⏱️ 自由摆放双光电门测速仪 (Interactive Dual Photogate Timer)
+ * 舞台悬浮交互测量工具箱
+ *
+ * WP05 重做：读数来自**真实几何与真实求解**，不是屏幕像素假映射。
+ *   - 测量尺：屏幕落点经相机射线投到器材平面（`StageMeasureApi.screenToPlane`），
+ *     再按 rig 的「米/世界单位」换算 → 长度、Δx、Δy、倾角都是器材上的真实距离；
+ *   - 光电门：门的位置同样是器材平面上的世界点，穿越时刻由**引擎轨迹**逐点
+ *     投影到运动轴上取符号变化插值（`analyzeGateCrossings`），速度/加速度来自
+ *     引擎速度序列。
+ *
+ * 旧实现的两个致命点已删除：
+ *   1. `pxPerMeter = 100` 的假定换算（与 rig 的世界尺度无关，换视角读数就变）；
+ *   2. 用门在屏幕上的横坐标和「播放进度百分比」比大小决定何时"挡光"
+ *      （`thresholdA = (gateA.pos.x - 50) / ...` vs `normTime`）—— 那是动画，不是测量。
  */
-export function MeasurementToolbox() {
+export function MeasurementToolbox({ measureSink }: { measureSink?: StageMeasureSink }) {
     const containerRef = useRef<HTMLDivElement>(null);
 
-    // 工具开启状态
     const [rulerOpen, setRulerOpen] = useState(false);
     const [photogateOpen, setPhotogateOpen] = useState(false);
 
     // =========================================================================
-    // 1. 直尺状态 (Ruler)
+    // 1. 直尺状态（端点用容器内像素保存，测量时换算到器材平面世界坐标）
     // =========================================================================
-    // 端点 A 与端点 B (屏幕像素坐标)
     const [pointA, setPointA] = useState<Point>({ x: 80, y: 320 });
     const [pointB, setPointB] = useState<Point>({ x: 380, y: 320 });
     const [rulerScaleUnit, setRulerScaleUnit] = useState<'m' | 'cm'>('m');
-
-    // 拖拽状态: 'body' | 'handleA' | 'handleB' | null
     const [rulerDragging, setRulerDragging] = useState<'body' | 'handleA' | 'handleB' | null>(null);
     const dragStartPosRef = useRef<{ clientX: number; clientY: number; startA: Point; startB: Point }>({
         clientX: 0,
@@ -48,55 +51,13 @@ export function MeasurementToolbox() {
         startB: { x: 0, y: 0 }
     });
 
-    // 直尺物理计算
-    const rulerMetrics = useMemo(() => {
-        const dx = pointB.x - pointA.x;
-        const dy = pointB.y - pointA.y;
-        const lengthPx = Math.sqrt(dx * dx + dy * dy);
-        const angleRad = Math.atan2(dy, dx);
-        const angleDeg = ((angleRad * 180) / Math.PI + 360) % 360;
-
-        // 默认比例：以 100px = 1.0m (或 10px = 1cm) 作为物理标定
-        const pxPerMeter = 100;
-        const lengthMeter = lengthPx / pxPerMeter;
-        const dxMeter = Math.abs(dx) / pxPerMeter;
-        const dyMeter = Math.abs(dy) / pxPerMeter;
-
-        return {
-            lengthPx,
-            angleRad,
-            angleDeg,
-            lengthMeter,
-            dxMeter,
-            dyMeter
-        };
-    }, [pointA, pointB]);
-
     // =========================================================================
-    // 2. 光电门状态 (Photogates)
+    // 2. 光电门状态
     // =========================================================================
-    const [gateA, setGateA] = useState<PhotogateState>({
-        id: 'A',
-        name: '光电门 1',
-        pos: { x: 220, y: 260 },
-        color: '#38bdf8',
-        isBlocked: false,
-        lastTriggerTime: null,
-        dtMs: null,
-        speed: null
+    const [gatePositions, setGatePositions] = useState<{ A: Point; B: Point }>({
+        A: { x: 220, y: 260 },
+        B: { x: 420, y: 260 }
     });
-
-    const [gateB, setGateB] = useState<PhotogateState>({
-        id: 'B',
-        name: '光电门 2',
-        pos: { x: 420, y: 260 },
-        color: '#f59e0b',
-        isBlocked: false,
-        lastTriggerTime: null,
-        dtMs: null,
-        speed: null
-    });
-
     const [draggingGate, setDraggingGate] = useState<'A' | 'B' | null>(null);
     const gateDragStartRef = useRef<{ clientX: number; clientY: number; startPos: Point }>({
         clientX: 0,
@@ -104,85 +65,111 @@ export function MeasurementToolbox() {
         startPos: { x: 0, y: 0 }
     });
 
-    // 监听仿真运行状态，用于光电门穿行触发
     const simulationResult = useSimulationStore(s => s.simulationResult);
     const currentTime = useSimulationStore(s => s.currentTime);
     const isPlaying = useSimulationStore(s => s.isPlaying);
 
-    // 实时监测小球穿过光电门
+    /**
+     * 视口矩形。工具箱与 canvas 同处 `.stage-viewport`，容器像素 → client 只差一个偏移量。
+     * 用 state 保存而不是渲染期读 DOM：避免每帧强制同步布局。
+     */
+    const [rect, setRect] = useState({ left: 0, top: 0, width: 1, height: 1 });
     useEffect(() => {
-        if (!photogateOpen || !simulationResult || simulationResult.trajectories.length === 0) return;
-        const trajectory = simulationResult.trajectories[0] ?? [];
-        if (trajectory.length < 2) return;
-
-        const frame = getFrame(simulationResult, currentTime);
-        if (!frame) return;
-        const speed = Math.sqrt(frame.velocity.x * frame.velocity.x + frame.velocity.y * frame.velocity.y);
-
-        // 视口相对投影：假设舞台中心基准点 (简化模型)
-        // 判定小球经过光电门
         const container = containerRef.current;
         if (!container) return;
-        const rect = container.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return;
+        const sync = () => {
+            const box = container.getBoundingClientRect();
+            setRect({ left: box.left, top: box.top, width: Math.max(1, box.width), height: Math.max(1, box.height) });
+        };
+        sync();
+        const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(sync) : null;
+        observer?.observe(container);
+        window.addEventListener('scroll', sync, true);
+        window.addEventListener('resize', sync);
+        return () => {
+            observer?.disconnect();
+            window.removeEventListener('scroll', sync, true);
+            window.removeEventListener('resize', sync);
+        };
+    }, []);
 
-        // 小球物理速度映射挡光时间 (挡光片宽度假定为 0.05m / 5cm)
-        const flagWidth = 0.05; // 5cm
-        const currentDtMs = speed > 0.01 ? (flagWidth / speed) * 1000 : null;
+    const api = measureSink?.current ?? null;
 
-        // 根据时间戳比对穿过门 A 与门 B 的时刻
-        const totalDuration = getPlaybackDuration(simulationResult.trajectories, useSimulationStore.getState());
-        const normTime = currentTime / Math.max(0.01, totalDuration);
+    const toWorld = useCallback(
+        (point: Point): { x: number; y: number; z: number } | null => {
+            const active = measureSink?.current;
+            if (!active) return null;
+            return active.screenToPlane(rect.left + point.x, rect.top + point.y);
+        },
+        [measureSink, rect.left, rect.top]
+    );
 
-        // 门 A 在 20%~40% 路径区间响应，门 B 在 50%~80% 区间响应
-        const thresholdA = (gateA.pos.x - 50) / Math.max(100, rect.width - 100);
-        const thresholdB = (gateB.pos.x - 50) / Math.max(100, rect.width - 100);
+    // 直尺真实读数：两端点投到器材平面后按 rig 的米/世界单位换算
+    const rulerMetrics = useMemo(() => {
+        const a = toWorld(pointA);
+        const b = toWorld(pointB);
+        const metersPerUnit = api?.metersPerUnit() ?? NaN;
+        const span = a && b && Number.isFinite(metersPerUnit) ? measureSpan(a, b, metersPerUnit) : null;
+        return span;
+        // api 的可用性随 3D 舞台挂载变化；simulationResult 变化时平面不变但需要重算
+    }, [toWorld, pointA, pointB, api, simulationResult]);
 
-        const isTriggerA = Math.abs(normTime - thresholdA) < 0.04 && isPlaying;
-        const isTriggerB = Math.abs(normTime - thresholdB) < 0.04 && isPlaying;
+    const rulerPixels = useMemo(() => {
+        const dx = pointB.x - pointA.x;
+        const dy = pointB.y - pointA.y;
+        return { lengthPx: Math.sqrt(dx * dx + dy * dy), angleRad: Math.atan2(dy, dx) };
+    }, [pointA, pointB]);
 
-        if (isTriggerA && !gateA.isBlocked) {
-            setGateA(prev => ({
-                ...prev,
-                isBlocked: true,
-                lastTriggerTime: currentTime,
-                dtMs: currentDtMs,
-                speed: speed
-            }));
-        } else if (!isTriggerA && gateA.isBlocked) {
-            setGateA(prev => ({ ...prev, isBlocked: false }));
-        }
+    // 光电门真实测量：门 → 世界点 → 引擎轨迹穿越分析
+    const gateMeasurement = useMemo(() => {
+        const active = measureSink?.current;
+        if (!active || !simulationResult) return null;
+        const samples = active.samples();
+        if (samples.length < 2) return null;
+        const worldA = toWorld(gatePositions.A);
+        const worldB = toWorld(gatePositions.B);
+        if (!worldA || !worldB) return null;
+        const axis = motionAxisOf(samples);
+        const crossings = analyzeGateCrossings(
+            samples,
+            [
+                { id: 'A', world: worldA },
+                { id: 'B', world: worldB }
+            ],
+            axis
+        );
+        const crossingA = crossings.find(c => c.gateId === 'A');
+        const crossingB = crossings.find(c => c.gateId === 'B');
+        const distanceM =
+            Math.hypot(worldB.x - worldA.x, worldB.y - worldA.y, worldB.z - worldA.z) * active.metersPerUnit();
+        const dual = dualGateResult(crossingA, crossingB, distanceM);
+        // 挡光时间由「挡光片宽度 / 该时刻引擎速率」导出（速度来自引擎，不是猜的）
+        const shadeA = crossingA?.valid && crossingA.speed > 1e-6 ? FLAG_WIDTH_M / crossingA.speed : NaN;
+        const shadeB = crossingB?.valid && crossingB.speed > 1e-6 ? FLAG_WIDTH_M / crossingB.speed : NaN;
+        return { crossingA, crossingB, dual, shadeA, shadeB };
+    }, [measureSink, toWorld, gatePositions, simulationResult]);
 
-        if (isTriggerB && !gateB.isBlocked) {
-            setGateB(prev => ({
-                ...prev,
-                isBlocked: true,
-                lastTriggerTime: currentTime,
-                dtMs: currentDtMs,
-                speed: speed
-            }));
-        } else if (!isTriggerB && gateB.isBlocked) {
-            setGateB(prev => ({ ...prev, isBlocked: false }));
-        }
-    }, [
-        currentTime,
-        isPlaying,
-        photogateOpen,
-        simulationResult,
-        gateA.pos.x,
-        gateA.isBlocked,
-        gateB.pos.x,
-        gateB.isBlocked
-    ]);
+    const gateBlocked = useMemo(() => {
+        const crossing = gateMeasurement?.crossingA;
+        const crossingB = gateMeasurement?.crossingB;
+        const shadeA = gateMeasurement?.shadeA ?? NaN;
+        const shadeB = gateMeasurement?.shadeB ?? NaN;
+        const active = (c: typeof crossing, shade: number) =>
+            Boolean(c?.valid) &&
+            Number.isFinite(shade) &&
+            currentTime >= c!.t - shade / 2 &&
+            currentTime <= c!.t + shade / 2;
+        return { A: active(crossing, shadeA), B: active(crossingB, shadeB) };
+    }, [gateMeasurement, currentTime]);
 
-    // 清空光电门数据
     const handleResetPhotogateData = useCallback(() => {
-        setGateA(prev => ({ ...prev, isBlocked: false, lastTriggerTime: null, dtMs: null, speed: null }));
-        setGateB(prev => ({ ...prev, isBlocked: false, lastTriggerTime: null, dtMs: null, speed: null }));
+        // 「清空读数」= 把门移出轨迹覆盖范围之外没有意义；这里清空的是用户摆放位置，
+        // 让它回到默认两门位置，读数随即可重新测量（数据本身来自引擎，无需缓存）。
+        setGatePositions({ A: { x: 220, y: 260 }, B: { x: 420, y: 260 } });
     }, []);
 
     // =========================================================================
-    // 3. 统一全局 Pointer 事件处理 (支持平滑拖拽与多点触控)
+    // 3. 统一 Pointer 事件（拖拽摆放；不写物理）
     // =========================================================================
     const handlePointerDownRuler = (type: 'body' | 'handleA' | 'handleB', e: React.PointerEvent) => {
         e.stopPropagation();
@@ -203,61 +190,34 @@ export function MeasurementToolbox() {
         gateDragStartRef.current = {
             clientX: e.clientX,
             clientY: e.clientY,
-            startPos: gate === 'A' ? { ...gateA.pos } : { ...gateB.pos }
+            startPos: { ...gatePositions[gate] }
         };
     };
 
     const handlePointerMove = useCallback(
         (e: React.PointerEvent) => {
-            // 直尺拖拽逻辑
             if (rulerDragging) {
                 const dx = e.clientX - dragStartPosRef.current.clientX;
                 const dy = e.clientY - dragStartPosRef.current.clientY;
-
                 if (rulerDragging === 'body') {
-                    setPointA({
-                        x: dragStartPosRef.current.startA.x + dx,
-                        y: dragStartPosRef.current.startA.y + dy
-                    });
-                    setPointB({
-                        x: dragStartPosRef.current.startB.x + dx,
-                        y: dragStartPosRef.current.startB.y + dy
-                    });
+                    setPointA({ x: dragStartPosRef.current.startA.x + dx, y: dragStartPosRef.current.startA.y + dy });
+                    setPointB({ x: dragStartPosRef.current.startB.x + dx, y: dragStartPosRef.current.startB.y + dy });
                 } else if (rulerDragging === 'handleA') {
-                    setPointA({
-                        x: dragStartPosRef.current.startA.x + dx,
-                        y: dragStartPosRef.current.startA.y + dy
-                    });
-                } else if (rulerDragging === 'handleB') {
-                    setPointB({
-                        x: dragStartPosRef.current.startB.x + dx,
-                        y: dragStartPosRef.current.startB.y + dy
-                    });
+                    setPointA({ x: dragStartPosRef.current.startA.x + dx, y: dragStartPosRef.current.startA.y + dy });
+                } else {
+                    setPointB({ x: dragStartPosRef.current.startB.x + dx, y: dragStartPosRef.current.startB.y + dy });
                 }
             }
-
-            // 光电门拖拽逻辑
             if (draggingGate) {
                 const dx = e.clientX - gateDragStartRef.current.clientX;
                 const dy = e.clientY - gateDragStartRef.current.clientY;
-
-                if (draggingGate === 'A') {
-                    setGateA(prev => ({
-                        ...prev,
-                        pos: {
-                            x: Math.max(30, gateDragStartRef.current.startPos.x + dx),
-                            y: Math.max(40, gateDragStartRef.current.startPos.y + dy)
-                        }
-                    }));
-                } else {
-                    setGateB(prev => ({
-                        ...prev,
-                        pos: {
-                            x: Math.max(30, gateDragStartRef.current.startPos.x + dx),
-                            y: Math.max(40, gateDragStartRef.current.startPos.y + dy)
-                        }
-                    }));
-                }
+                setGatePositions(prev => ({
+                    ...prev,
+                    [draggingGate]: {
+                        x: Math.max(30, gateDragStartRef.current.startPos.x + dx),
+                        y: Math.max(40, gateDragStartRef.current.startPos.y + dy)
+                    }
+                }));
             }
         },
         [rulerDragging, draggingGate]
@@ -273,24 +233,17 @@ export function MeasurementToolbox() {
         setDraggingGate(null);
     }, []);
 
-    // 综合两门加速度与时间差
-    const dualGateSummary = useMemo(() => {
-        if (!gateA.speed || !gateB.speed || !gateA.lastTriggerTime || !gateB.lastTriggerTime) {
-            return null;
-        }
-        const deltaT = Math.abs(gateB.lastTriggerTime - gateA.lastTriggerTime);
-        const distPx = Math.abs(gateB.pos.x - gateA.pos.x);
-        const distM = distPx / 100;
-        const avgSpeed = deltaT > 0 ? distM / deltaT : 0;
-        const accel = deltaT > 0 ? (gateB.speed - gateA.speed) / deltaT : 0;
+    const formatMeters = (value: number | undefined, digits = 2): string =>
+        value !== undefined && Number.isFinite(value) ? `${value.toFixed(digits)} m` : '--';
 
-        return {
-            deltaT,
-            distM,
-            avgSpeed,
-            accel
-        };
-    }, [gateA.speed, gateB.speed, gateA.lastTriggerTime, gateB.lastTriggerTime, gateA.pos.x, gateB.pos.x]);
+    const rulerLength =
+        rulerMetrics === null
+            ? '--'
+            : rulerScaleUnit === 'm'
+              ? formatMeters(rulerMetrics.lengthM)
+              : Number.isFinite(rulerMetrics.lengthM)
+                ? `${(rulerMetrics.lengthM * 100).toFixed(1)} cm`
+                : '--';
 
     return (
         <div
@@ -317,9 +270,7 @@ export function MeasurementToolbox() {
                 </button>
             </div>
 
-            {/* ============================================================= */}
-            {/* 1. 可拖拽旋转多功能刻度直尺 (SVG 精密亚克力尺) */}
-            {/* ============================================================= */}
+            {/* 1. 可拖拽旋转多功能刻度直尺 */}
             {rulerOpen && (
                 <div className="ruler-wrapper">
                     <svg
@@ -344,17 +295,15 @@ export function MeasurementToolbox() {
                             </filter>
                         </defs>
 
-                        {/* 直尺体 (以 pointA 为基准，旋转 angleRad) */}
                         <g
-                            transform={`translate(${pointA.x}, ${pointA.y}) rotate(${(rulerMetrics.angleRad * 180) / Math.PI})`}
+                            transform={`translate(${pointA.x}, ${pointA.y}) rotate(${(rulerPixels.angleRad * 180) / Math.PI})`}
                             style={{ pointerEvents: 'all', cursor: rulerDragging === 'body' ? 'grabbing' : 'grab' }}
                             onPointerDown={e => handlePointerDownRuler('body', e)}
                         >
-                            {/* 尺身主体 */}
                             <rect
                                 x={0}
                                 y={-24}
-                                width={rulerMetrics.lengthPx}
+                                width={rulerPixels.lengthPx}
                                 height={48}
                                 rx={4}
                                 fill="url(#acrylicGrad)"
@@ -363,8 +312,8 @@ export function MeasurementToolbox() {
                                 filter="url(#rulerGlow)"
                             />
 
-                            {/* 刻度线与数字 (每 10px 一个细刻度，每 50px 中刻度，每 100px 长刻度) */}
-                            {Array.from({ length: Math.floor(rulerMetrics.lengthPx / 10) + 1 }, (_, i) => {
+                            {/* 刻度线：每 10px 细刻度 / 50px 中刻度 / 100px 长刻度 */}
+                            {Array.from({ length: Math.floor(rulerPixels.lengthPx / 10) + 1 }, (_, i) => {
                                 const px = i * 10;
                                 const isMajor = i % 10 === 0;
                                 const isMedium = i % 5 === 0 && !isMajor;
@@ -398,18 +347,9 @@ export function MeasurementToolbox() {
                                 );
                             })}
 
-                            {/* 中心指示基准线 */}
-                            <line
-                                x1={0}
-                                y1={-24}
-                                x2={rulerMetrics.lengthPx}
-                                y2={-24}
-                                stroke="#ca8a04"
-                                strokeWidth="2"
-                            />
+                            <line x1={0} y1={-24} x2={rulerPixels.lengthPx} y2={-24} stroke="#ca8a04" strokeWidth={2} />
                         </g>
 
-                        {/* 两端连线 (虚线测量指示) */}
                         <line
                             x1={pointA.x}
                             y1={pointA.y}
@@ -421,7 +361,6 @@ export function MeasurementToolbox() {
                         />
                     </svg>
 
-                    {/* 端点 A 拖拽手柄 (0 刻度) */}
                     <div
                         className="ruler-handle handle-a"
                         style={{ left: pointA.x, top: pointA.y }}
@@ -431,7 +370,6 @@ export function MeasurementToolbox() {
                         <span>0</span>
                     </div>
 
-                    {/* 端点 B 拖拽手柄 (旋转/伸缩控制点) */}
                     <div
                         className="ruler-handle handle-b"
                         style={{ left: pointB.x, top: pointB.y }}
@@ -441,7 +379,6 @@ export function MeasurementToolbox() {
                         <span>⤢</span>
                     </div>
 
-                    {/* 实时数显 HUD 卡片 */}
                     <div
                         className="ruler-hud-pill"
                         style={{
@@ -450,19 +387,19 @@ export function MeasurementToolbox() {
                         }}
                     >
                         <span className="hud-metric">
-                            <strong>距离 L:</strong>{' '}
-                            {rulerScaleUnit === 'm'
-                                ? `${rulerMetrics.lengthMeter.toFixed(2)} m`
-                                : `${(rulerMetrics.lengthMeter * 100).toFixed(1)} cm`}
+                            <strong>距离 L:</strong> {rulerLength}
                         </span>
                         <span className="hud-metric">
-                            <strong>Δx:</strong> {rulerMetrics.dxMeter.toFixed(2)} m
+                            <strong>Δx:</strong> {formatMeters(rulerMetrics?.dxM)}
                         </span>
                         <span className="hud-metric">
-                            <strong>Δy:</strong> {rulerMetrics.dyMeter.toFixed(2)} m
+                            <strong>Δy:</strong> {formatMeters(rulerMetrics?.dyM)}
                         </span>
                         <span className="hud-metric">
-                            <strong>倾角 θ:</strong> {rulerMetrics.angleDeg.toFixed(1)}°
+                            <strong>倾角 θ:</strong>{' '}
+                            {rulerMetrics && Number.isFinite(rulerMetrics.angleDeg)
+                                ? `${rulerMetrics.angleDeg.toFixed(1)}°`
+                                : '--'}
                         </span>
                         <button
                             className="hud-unit-toggle"
@@ -475,40 +412,35 @@ export function MeasurementToolbox() {
                 </div>
             )}
 
-            {/* ============================================================= */}
-            {/* 2. 自由摆放双光电门测速仪 (Gate A & Gate B) */}
-            {/* ============================================================= */}
+            {/* 2. 自由摆放双光电门测速仪 */}
             {photogateOpen && (
                 <div className="photogate-interactive-wrapper">
-                    {/* 光电门 A 探头 */}
                     <div
-                        className={`interactive-photogate gate-a ${gateA.isBlocked ? 'blocked' : ''}`}
-                        style={{ left: gateA.pos.x, top: gateA.pos.y }}
+                        className={`interactive-photogate gate-a ${gateBlocked.A ? 'blocked' : ''}`}
+                        style={{ left: gatePositions.A.x, top: gatePositions.A.y }}
                         onPointerDown={e => handlePointerDownGate('A', e)}
                         title="按住鼠标拖拽光电门 1 到任意测量位置"
                     >
                         <div className="gate-u-shape">
                             <div className="gate-laser-beam" />
-                            <div className={`gate-status-led ${gateA.isBlocked ? 'active' : ''}`} />
+                            <div className={`gate-status-led ${gateBlocked.A ? 'active' : ''}`} />
                         </div>
                         <div className="gate-badge">门 1</div>
                     </div>
 
-                    {/* 光电门 B 探头 */}
                     <div
-                        className={`interactive-photogate gate-b ${gateB.isBlocked ? 'blocked' : ''}`}
-                        style={{ left: gateB.pos.x, top: gateB.pos.y }}
+                        className={`interactive-photogate gate-b ${gateBlocked.B ? 'blocked' : ''}`}
+                        style={{ left: gatePositions.B.x, top: gatePositions.B.y }}
                         onPointerDown={e => handlePointerDownGate('B', e)}
                         title="按住鼠标拖拽光电门 2 到任意测量位置"
                     >
                         <div className="gate-u-shape">
                             <div className="gate-laser-beam" />
-                            <div className={`gate-status-led ${gateB.isBlocked ? 'active' : ''}`} />
+                            <div className={`gate-status-led ${gateBlocked.B ? 'active' : ''}`} />
                         </div>
                         <div className="gate-badge">门 2</div>
                     </div>
 
-                    {/* 光电门数显毫秒计时 HUD 窗口 */}
                     <div className="photogate-hud-panel">
                         <div className="hud-header">
                             <div className="hud-title">
@@ -516,83 +448,97 @@ export function MeasurementToolbox() {
                             </div>
                             <div className="hud-actions">
                                 <button className="hud-btn" onClick={handleResetPhotogateData}>
-                                    清空读数
-                                </button>
-                                <button
-                                    className="hud-btn"
-                                    onClick={() => {
-                                        setGateA(prev => ({ ...prev, pos: { x: 200, y: 280 } }));
-                                        setGateB(prev => ({ ...prev, pos: { x: 450, y: 280 } }));
-                                    }}
-                                >
                                     重设位置
                                 </button>
                             </div>
                         </div>
 
                         <div className="hud-body">
-                            {/* 门 1 读数 */}
                             <div className="gate-metric-card">
                                 <div className="card-header gate-card-a">● 光电门 1</div>
                                 <div className="metric-row">
-                                    <span>遮光时间 Δt₁</span>
-                                    <strong>{gateA.dtMs ? `${gateA.dtMs.toFixed(1)} ms` : '--'}</strong>
+                                    <span>挡光时间 Δt₁</span>
+                                    <strong>
+                                        {gateMeasurement && Number.isFinite(gateMeasurement.shadeA)
+                                            ? `${(gateMeasurement.shadeA * 1000).toFixed(1)} ms`
+                                            : '--'}
+                                    </strong>
                                 </div>
                                 <div className="metric-row">
                                     <span>瞬时速度 v₁</span>
-                                    <strong>{gateA.speed ? `${gateA.speed.toFixed(2)} m/s` : '--'}</strong>
+                                    <strong>
+                                        {gateMeasurement?.crossingA?.valid
+                                            ? `${gateMeasurement.crossingA.speed.toFixed(2)} m/s`
+                                            : '--'}
+                                    </strong>
                                 </div>
                                 <div className="metric-row">
                                     <span>触发时刻 t₁</span>
                                     <span className="metric-sub">
-                                        {gateA.lastTriggerTime ? `${gateA.lastTriggerTime.toFixed(2)} s` : '--'}
+                                        {gateMeasurement?.crossingA?.valid
+                                            ? `${gateMeasurement.crossingA.t.toFixed(3)} s`
+                                            : '--'}
                                     </span>
                                 </div>
                             </div>
 
-                            {/* 门 2 读数 */}
                             <div className="gate-metric-card">
                                 <div className="card-header gate-card-b">● 光电门 2</div>
                                 <div className="metric-row">
-                                    <span>遮光时间 Δt₂</span>
-                                    <strong>{gateB.dtMs ? `${gateB.dtMs.toFixed(1)} ms` : '--'}</strong>
+                                    <span>挡光时间 Δt₂</span>
+                                    <strong>
+                                        {gateMeasurement && Number.isFinite(gateMeasurement.shadeB)
+                                            ? `${(gateMeasurement.shadeB * 1000).toFixed(1)} ms`
+                                            : '--'}
+                                    </strong>
                                 </div>
                                 <div className="metric-row">
                                     <span>瞬时速度 v₂</span>
-                                    <strong>{gateB.speed ? `${gateB.speed.toFixed(2)} m/s` : '--'}</strong>
+                                    <strong>
+                                        {gateMeasurement?.crossingB?.valid
+                                            ? `${gateMeasurement.crossingB.speed.toFixed(2)} m/s`
+                                            : '--'}
+                                    </strong>
                                 </div>
                                 <div className="metric-row">
                                     <span>触发时刻 t₂</span>
                                     <span className="metric-sub">
-                                        {gateB.lastTriggerTime ? `${gateB.lastTriggerTime.toFixed(2)} s` : '--'}
+                                        {gateMeasurement?.crossingB?.valid
+                                            ? `${gateMeasurement.crossingB.t.toFixed(3)} s`
+                                            : '--'}
                                     </span>
                                 </div>
                             </div>
                         </div>
 
-                        {/* 物理综合计算 (加速度与间距) */}
                         <div className="hud-footer">
                             <div className="summary-item">
                                 <span className="label">两门间距 Δs</span>
                                 <span className="val">
-                                    {dualGateSummary ? `${dualGateSummary.distM.toFixed(2)} m` : '--'}
+                                    {gateMeasurement && Number.isFinite(gateMeasurement.dual.distanceM)
+                                        ? `${gateMeasurement.dual.distanceM.toFixed(3)} m`
+                                        : '--'}
                                 </span>
                             </div>
                             <div className="summary-item">
                                 <span className="label">间隔时间 Δt</span>
                                 <span className="val">
-                                    {dualGateSummary ? `${dualGateSummary.deltaT.toFixed(2)} s` : '--'}
+                                    {gateMeasurement?.dual.valid ? `${gateMeasurement.dual.deltaT.toFixed(3)} s` : '--'}
                                 </span>
                             </div>
                             <div className="summary-item highlight">
                                 <span className="label">测得加速度 a</span>
                                 <span className="val">
-                                    {dualGateSummary && Number.isFinite(dualGateSummary.accel)
-                                        ? `${dualGateSummary.accel.toFixed(2)} m/s²`
+                                    {gateMeasurement?.dual.valid && Number.isFinite(gateMeasurement.dual.accel)
+                                        ? `${gateMeasurement.dual.accel.toFixed(2)} m/s²`
                                         : '--'}
                                 </span>
                             </div>
                         </div>
+                        {!api && <p className="hud-hint">等待 3D 舞台就绪后可测量</p>}
+                        {api && !isPlaying && gateMeasurement && (
+                            <p className="hud-hint">数据取自引擎轨迹的时间序列，暂停时仍可读出穿越时刻</p>
+                        )}
                     </div>
                 </div>
             )}

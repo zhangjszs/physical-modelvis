@@ -181,6 +181,12 @@ jobs:
         env:
           BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
 
+      - name: "浏览器探针: 播放中四消费者同刻一致（画布/滑块/图表/3D）"
+        run: node scripts/verify-playback-consistency.cjs
+        env:
+          BASE_URL: http://localhost:4173/${{ github.event.repository.name }}/
+          PB_OUT: playback-consistency.json
+
       - name: "浏览器探针 (3/4): 暗/亮主题 Portal 设计令牌继承"
         run: |
           echo "运行环境: BASE_URL=$BASE_URL, SMOKE_BROWSER_CHANNEL='$SMOKE_BROWSER_CHANNEL'"

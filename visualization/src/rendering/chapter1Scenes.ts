@@ -1,12 +1,5 @@
 import { createBoardReadoutBands } from './boardReadoutBands';
-import { traceSegments } from '../scientific/traceEvidence';
-import { drawTraceEvidence, traceLegendRows } from './drawTraceEvidence';
-import {
-    QUANTITY_SEMANTICS,
-    quantityColor,
-    quantityLegend,
-    SCIENTIFIC_VELOCITY_SCALE
-} from '../scientific/quantitySemantics';
+import { QUANTITY_SEMANTICS, quantityColor, SCIENTIFIC_VELOCITY_SCALE } from '../scientific/quantitySemantics';
 /**
  * 力学场景渲染模块 — 第一章 运动的描述 / 第二章 匀变速直线运动
  *
@@ -36,6 +29,17 @@ import {
     drawGround,
     getFrame
 } from './renderingUtils';
+import { createBoardLayout } from './boardLayout';
+import {
+    createLabelPlacer,
+    drawVectorComponents,
+    drawTracePath,
+    drawEqualTimeDots,
+    drawReferenceLine,
+    drawKeyMoment,
+    drawAxis,
+    drawVector
+} from './boardKit';
 
 export interface MechanicsSceneOptions {
     ctx: CanvasRenderingContext2D;
@@ -183,83 +187,202 @@ export function drawFreeFallScene(opts: MechanicsSceneOptions): void {
         tImpact: read.tImpact,
         landed: read.landed
     };
+    const vColor = quantityColor('velocity', isDark);
+    const traj = simulationResult?.trajectories?.[0] ?? [];
+    const frame = getFrame(simulationResult, tShown);
+    const yNow = frame ? clamp(frame.position.y, 0, h0) : Math.max(0, h0 - fallen);
 
-    const narrow = width < 460;
-    const topY = narrow ? 100 : 55;
-    const groundY = height - (narrow ? 72 : 62);
-    const rulerX = width * 0.28;
-    const fallX = width * 0.55;
-    const scale = (groundY - topY) / Math.max(1, h0);
-    const ballY = clamp(topY + fallen * scale, topY, groundY);
+    const board = createBoardLayout(ctx, width, height, isDark, {
+        title: '自由落体运动',
+        subtitle: `初速度 v₀ = 0 · h₀ = ${h0.toFixed(1)} m · g = ${g.toFixed(2)} m/s² · 忽略空气阻力`,
+        readouts: [
+            { label: 't', value: `${tShown.toFixed(3)} s` },
+            { label: 's', value: `${fallen.toFixed(2)} m`, color: vColor },
+            { label: 'v', value: `${v.toFixed(2)} m/s`, color: vColor }
+        ],
+        legend: [
+            { label: '真实轨迹（已发生）', color: vColor, style: 'solid' },
+            { label: '预测轨迹', color: mutedColor(isDark), style: 'dashed' },
+            { label: '等时点 0.25 s', color: mutedColor(isDark), style: 'swatch' }
+        ],
+        formula: 'h = ½gt²    v = gt    v² = 2gh',
+        conclusion:
+            `落地时刻 t = √(2h₀/g) = ${tImpact.toFixed(2)} s，落地速率 v = √(2gh₀) = ${Math.sqrt(2 * g * h0).toFixed(2)} m/s` +
+            (landed ? '；物体已落地，读数冻结在落地状态。' : '。')
+    });
+    board.drawChrome();
 
-    drawTitle(ctx, '自由落体: h = 1/2 gt^2', width, isDark);
-    drawGround(ctx, groundY, width, isDark);
+    const plot = board.plot;
+    const groundY = plot.y + plot.h - 18;
+    const topY = plot.y + 16;
+    const trackX = plot.x + plot.w * 0.46;
+    const scale = (groundY - topY) / Math.max(0.5, h0);
+    const yPx = (h: number) => groundY - clamp(h, 0, h0) * scale;
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
 
-    ctx.strokeStyle = mutedColor(isDark);
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(rulerX, topY);
-    ctx.lineTo(rulerX, groundY);
-    ctx.stroke();
-    ctx.font = '10px monospace';
-    ctx.textAlign = 'right';
-    ctx.fillStyle = mutedColor(isDark);
-    for (let i = 0; i <= 5; i++) {
-        const y = topY + (i / 5) * (groundY - topY);
-        ctx.beginPath();
-        ctx.moveTo(rulerX, y);
-        ctx.lineTo(rulerX + 9, y);
-        ctx.stroke();
-        ctx.fillText(`${((h0 * i) / 5).toFixed(0)}m`, rulerX - 6, y + 3);
+    // 轨迹：预测虚线 + 已发生实线 + 等时点
+    const points = traj.map(p => ({ x: trackX, y: yPx(p.position.y) }));
+    if (points.length > 1) {
+        drawTracePath(ctx, points, 'dashed', board.colors.muted, { width: 1.5 });
+        let played = 0;
+        while (played + 1 < traj.length && traj[played + 1]!.t <= tShown + 1e-9) played += 1;
+        if (played > 0) drawTracePath(ctx, points, 'solid', vColor, { to: played });
+        const dt = traj.length > 1 ? traj[1]!.t - traj[0]!.t : 0.01;
+        drawEqualTimeDots(ctx, points, board.colors.muted, {
+            step: Math.max(1, Math.round(0.25 / Math.max(1e-6, dt))),
+            upTo: played,
+            radius: 2.4
+        });
     }
 
-    ctx.setLineDash([5, 4]);
-    ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.35)' : 'rgba(100,116,139,0.28)';
+    // 高度标尺（引擎 h₀ 等分，米制刻度）
+    drawAxis(ctx, {
+        origin: { x: trackX - plot.w * 0.16, y: groundY },
+        length: groundY - topY,
+        direction: 'y',
+        min: 0,
+        max: h0,
+        ticks: Math.min(6, Math.max(2, Math.round(h0 / 5))),
+        isDark,
+        font: '10px monospace',
+        format: value => `${value.toFixed(0)}`
+    });
+    // 地面
+    drawGround(ctx, groundY, width, isDark);
+    ctx.save();
+    ctx.strokeStyle = board.colors.border;
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(fallX, topY);
-    ctx.lineTo(fallX, groundY);
+    ctx.moveTo(plot.x, groundY);
+    ctx.lineTo(plot.x + plot.w, groundY);
     ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.restore();
 
-    const grad = ctx.createRadialGradient(fallX - 6, ballY - 7, 3, fallX, ballY, 16);
+    const ballY = yPx(yNow);
+    const grad = ctx.createRadialGradient(trackX - 6, ballY - 7, 3, trackX, ballY, 16);
     grad.addColorStop(0, '#fef3c7');
     grad.addColorStop(0.5, ORANGE);
     grad.addColorStop(1, '#b45309');
     ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.arc(fallX, ballY, 16, 0, Math.PI * 2);
+    ctx.arc(trackX, ballY, 15, 0, Math.PI * 2);
     ctx.fill();
-    drawArrow(ctx, fallX + 28, ballY - 12, fallX + 28, ballY + 50, RED, 'g');
 
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: 't', value: `${tShown.toFixed(3)} s` },
-            { label: 's', value: `${fallen.toFixed(2)} m` },
-            { label: 'v', value: `${v.toFixed(2)} m/s` }
-        ],
-        narrow ? { boxW: 146, boxY: 32, lineH: 13, font: '11px monospace' } : undefined
-    );
-    if (narrow) {
-        drawInfoBar(ctx, width, height, `h₀=${h0}m  g=${g.toFixed(2)}m/s²`, isDark, { yOffset: 52, height: 22 });
-        drawInfoBar(
-            ctx,
-            width,
-            height,
-            `s=${fallen.toFixed(2)}m${landed ? ` · 已落地 t=${tImpact.toFixed(2)}s` : ''}`,
+    // 速度与重力：速度实线、重力点划线，标签自动避让
+    const vLen = Math.min(70, Math.abs(v) * 5 + 8);
+    if (v > 0.05)
+        drawVector(ctx, {
+            from: { x: trackX + 24, y: ballY },
+            to: { x: trackX + 24, y: ballY + vLen },
+            color: vColor,
+            label: 'v',
+            placer,
+            labelSide: 'right'
+        });
+    drawVector(ctx, {
+        from: { x: trackX - 24, y: ballY },
+        to: { x: trackX - 24, y: ballY + 44 },
+        color: quantityColor('force', isDark),
+        label: 'g',
+        dash: QUANTITY_SEMANTICS.force.dash,
+        placer,
+        labelSide: 'left'
+    });
+
+    // 关键时刻：释放点与地面
+    drawKeyMoment(ctx, {
+        at: { x: trackX, y: topY },
+        label: `释放点 h₀ = ${h0.toFixed(1)} m`,
+        color: '#38bdf8',
+        placer,
+        side: 'right'
+    });
+    drawKeyMoment(ctx, {
+        at: { x: trackX, y: groundY - 2 },
+        label: landed ? `落点 · t = ${tImpact.toFixed(2)} s` : '地面',
+        color: ORANGE,
+        placer,
+        side: 'right',
+        hollow: true
+    });
+    // 当前高度参考线
+    drawReferenceLine(ctx, {
+        from: { x: trackX - plot.w * 0.16, y: ballY },
+        to: { x: trackX + 58, y: ballY },
+        color: board.colors.muted,
+        label: `h = ${yNow.toFixed(2)} m`,
+        placer,
+        labelSide: 'right'
+    });
+
+    // 右侧 v–t 图像：斜率即重力加速度，与左侧运动图共用引擎轨迹。
+    if (plot.w >= 430 && traj.length > 1) {
+        const chartLeft = plot.x + plot.w * 0.6;
+        const chartRight = plot.x + plot.w - 8;
+        const chartTop = plot.y + 18;
+        const chartBottom = plot.y + plot.h - 30;
+        const chartW = chartRight - chartLeft;
+        const chartH = chartBottom - chartTop;
+        const vMax = Math.max(1e-6, ...traj.map(p => Math.abs(p.velocity.y)));
+        const tMax = Math.max(1e-6, traj[traj.length - 1]!.t);
+        ctx.save();
+        ctx.font = '10px sans-serif';
+        ctx.fillStyle = board.colors.muted;
+        ctx.textAlign = 'left';
+        ctx.fillText(`v–t 图像（斜率 = g = ${g.toFixed(2)} m/s²）`, chartLeft, chartTop - 10);
+        ctx.restore();
+        drawAxis(ctx, {
+            origin: { x: chartLeft, y: chartBottom },
+            length: chartW,
+            direction: 'x',
+            min: 0,
+            max: tMax,
+            ticks: 4,
             isDark,
-            { yOffset: 28, height: 22 }
-        );
-    } else
-        drawInfoBar(
-            ctx,
-            width,
-            height,
-            `h0=${h0}m  g=${g.toFixed(2)}m/s^2  s=1/2gt^2=${fallen.toFixed(2)}m` +
-                (landed ? `  [已落地 t=${tImpact.toFixed(2)}s]` : ''),
+            format: v => v.toFixed(1)
+        });
+        drawAxis(ctx, {
+            origin: { x: chartLeft, y: chartBottom },
+            length: chartH,
+            direction: 'y',
+            min: 0,
+            max: vMax,
+            ticks: 4,
             isDark
-        );
+        });
+        ctx.save();
+        ctx.beginPath();
+        let lastIndex = -1;
+        traj.forEach((p, i) => {
+            const x = chartLeft + (p.t / tMax) * chartW;
+            const y = chartBottom - (Math.abs(p.velocity.y) / vMax) * chartH;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+            if (p.t <= tShown + 1e-9) lastIndex = i;
+        });
+        ctx.strokeStyle = vColor;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.restore();
+        if (lastIndex >= 0) {
+            const p = traj[lastIndex]!;
+            const lx = chartLeft + (p.t / tMax) * chartW;
+            const ly = chartBottom - (Math.abs(p.velocity.y) / vMax) * chartH;
+            ctx.save();
+            ctx.fillStyle = vColor;
+            ctx.beginPath();
+            ctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+        ctx.save();
+        ctx.font = '10px sans-serif';
+        ctx.fillStyle = board.colors.muted;
+        ctx.textAlign = 'right';
+        ctx.fillText('t / s', chartRight, chartBottom + 26);
+        ctx.restore();
+    }
+
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
@@ -500,165 +623,163 @@ export function drawProjectileScene(
 ): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
     const read = projectileBoardReadouts(params, simulationResult, currentTime, opts.projectileSample);
-
     const traj = simulationResult?.trajectories?.[0] ?? [];
-    // —— 视野: 包住整条轨迹 (含发射高度) ——
+    const vColor = quantityColor('velocity', isDark);
+
     let maxX = Math.max(1, read.range);
     let maxY = Math.max(1, read.apexHeight);
     for (const p of traj) {
         maxX = Math.max(maxX, p.position.x);
         maxY = Math.max(maxY, p.position.y);
     }
-    const narrow = width < 480;
-    const left = width * 0.1;
-    const right = width * 0.9;
-    const bottom = height - 78;
-    const top = Math.min(174, bottom - 30);
-    const scale = Math.min((right - left) / Math.max(0.5, maxX), (bottom - top) / Math.max(0.5, maxY));
-    const ox = left;
-    const oy = bottom;
-    const px = (m: number) => ox + m * scale;
-    const py = (m: number) => oy - m * scale;
-
-    drawTitle(ctx, '抛体运动: 水平匀速 + 竖直匀加速', width, isDark);
-    drawGround(ctx, oy, width, isDark);
-
-    // —— 水平刻度 (每 10 m 一格, 与世界尺度同源) ——
-    ctx.strokeStyle = mutedColor(isDark);
-    ctx.fillStyle = mutedColor(isDark);
-    ctx.lineWidth = 1;
-    ctx.font = '10px monospace';
-    ctx.textAlign = 'center';
-    const gridStep = maxX > 60 ? 20 : maxX > 24 ? 10 : 5;
-    for (let m = 0; m <= maxX + 1e-6; m += gridStep) {
-        ctx.beginPath();
-        ctx.moveTo(px(m), oy);
-        ctx.lineTo(px(m), oy + 5);
-        ctx.stroke();
-        ctx.fillText(`${m.toFixed(0)}`, px(m), oy + 16);
-    }
-    ctx.textAlign = 'right';
-    ctx.fillText('x / m', right, oy + 16);
-
-    // —— 竖直刻度 ——
-    ctx.textAlign = 'left';
-    const vGridStep = maxY > 40 ? 10 : maxY > 12 ? 5 : 2;
-    for (let m = 0; m <= maxY + 1e-6; m += vGridStep) {
-        ctx.beginPath();
-        ctx.moveTo(ox - 5, py(m));
-        ctx.lineTo(ox, py(m));
-        ctx.stroke();
-        ctx.fillText(`${m.toFixed(0)}`, ox + 4, py(m) - 3);
-    }
-
     const showTrace = opts.scientificTrace !== false && traj.length > 1;
-    if (showTrace) drawTraceEvidence(ctx, traceSegments(traj), currentTime, px, py, isDark);
+    const board = createBoardLayout(ctx, width, height, isDark, {
+        title: '抛体运动：水平匀速 + 竖直匀加速',
+        subtitle: `v₀ = ${(params['v0'] ?? 20).toFixed(1)} m/s · θ = ${read.thetaDeg.toFixed(0)}° · h₀ = ${(params['h0'] ?? 2).toFixed(1)} m`,
+        readouts: [
+            { label: 't', value: `${currentTime.toFixed(2)} s` },
+            { label: 'x', value: `${read.x.toFixed(2)} m` },
+            { label: 'y', value: `${read.y.toFixed(2)} m` },
+            { label: 'vₓ', value: `${read.vx.toFixed(2)} m/s`, color: vColor },
+            { label: 'vᵧ', value: `${read.vy.toFixed(2)} m/s`, color: vColor }
+        ],
+        legend: [
+            { label: '已发生轨迹', color: vColor, style: 'solid' },
+            { label: '预测轨迹', color: mutedColor(isDark), style: 'dashed' },
+            { label: '等时点 0.25 s', color: mutedColor(isDark), style: 'swatch' },
+            { label: '速度分量', color: vColor, style: 'dashed' }
+        ],
+        formula: 'x = v₀cosθ·t    y = v₀sinθ·t − ½gt²    vᵧ = v₀sinθ − gt',
+        conclusion: `最高点 H = ${read.apexHeight.toFixed(2)} m，射程 R = ${read.range.toFixed(2)} m，飞行时间 t = ${read.flightTime.toFixed(2)} s；最高点处 vᵧ = 0，水平分速度保持不变。`
+    });
+    board.drawChrome();
 
-    // —— 最高点水平虚线 (体现「水平位移与竖直位移同时到达」) ——
-    ctx.setLineDash([5, 5]);
-    ctx.strokeStyle = isDark ? 'rgba(248,113,113,0.6)' : 'rgba(239,68,68,0.5)';
-    ctx.lineWidth = 1.4;
+    const plot = board.plot;
+    const padX = plot.w < 420 ? 34 : 44;
+    const padTop = 22;
+    const padBottom = 24;
+    const originX = plot.x + padX;
+    const groundY = plot.y + plot.h - padBottom;
+    const topY = plot.y + padTop;
+    const sx = (m: number) => originX + (m / maxX) * (plot.w - padX - 8);
+    const sy = (m: number) => groundY - (m / maxY) * (groundY - topY);
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
+
+    // 坐标轴与地面
+    drawAxis(ctx, {
+        origin: { x: originX, y: groundY },
+        length: plot.w - padX - 8,
+        direction: 'x',
+        min: 0,
+        max: maxX,
+        ticks: 5,
+        isDark,
+        unit: 'x / m'
+    });
+    drawAxis(ctx, {
+        origin: { x: originX, y: groundY },
+        length: groundY - topY,
+        direction: 'y',
+        min: 0,
+        max: maxY,
+        ticks: 4,
+        isDark
+    });
+    ctx.save();
+    ctx.strokeStyle = board.colors.muted;
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(px(0), py(read.apexHeight));
-    ctx.lineTo(px(Math.min(maxX, read.range)), py(read.apexHeight));
+    ctx.moveTo(plot.x, groundY);
+    ctx.lineTo(plot.x + plot.w, groundY);
     ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.restore();
 
-    // —— 最高点标记 ——
-    const engineApex = traj.reduce((best, p) => (p.position.y > (best?.position.y ?? -Infinity) ? p : best), traj[0]);
-    const ax = engineApex ? px(engineApex.position.x) : px(0);
-    const ay = py(read.apexHeight);
-    ctx.fillStyle = RED;
-    ctx.beginPath();
-    ctx.arc(ax, ay, 6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'left';
-    // 标牌放在最高点线**上方**, 避免与小球/速度箭头叠字
-    const apexLabel = `最高点 H=${read.apexHeight.toFixed(1)}m`;
-    ctx.fillText(apexLabel, Math.min(ax + 10, width - ctx.measureText(apexLabel).width - 6), ay - 14);
+    const points = traj.map(p => ({ x: sx(p.position.x), y: sy(p.position.y) }));
+    if (showTrace) {
+        drawTracePath(ctx, points, 'dashed', board.colors.muted, { width: 1.5 });
+        let played = 0;
+        while (played + 1 < traj.length && traj[played + 1]!.t <= currentTime + 1e-9) played += 1;
+        if (played > 0) drawTracePath(ctx, points, 'solid', vColor, { to: played });
+        const dt = traj[1]!.t - traj[0]!.t;
+        drawEqualTimeDots(ctx, points, board.colors.muted, {
+            step: Math.max(1, Math.round(0.25 / Math.max(1e-6, dt))),
+            upTo: played,
+            radius: 2.5
+        });
+    } else {
+        drawTracePath(ctx, points, 'solid', vColor);
+    }
 
-    // —— 落点标记 ——
-    ctx.fillStyle = ORANGE;
-    ctx.beginPath();
-    ctx.arc(px(read.range), oy, 6, 0, Math.PI * 2);
-    ctx.fill();
-    const landingLabel = `落点 R=${read.range.toFixed(1)}m`;
-    ctx.fillText(landingLabel, Math.min(px(read.range) - 10, width - ctx.measureText(landingLabel).width - 6), oy - 10);
+    // 最高点 / 发射点 / 落点
+    const engineApex = traj.reduce(
+        (best, p) => (p.position.y > (best?.position.y ?? Number.NEGATIVE_INFINITY) ? p : best),
+        traj[0]
+    );
+    const apex = { x: sx(engineApex?.position.x ?? read.range / 2), y: sy(read.apexHeight) };
+    drawReferenceLine(ctx, {
+        from: { x: originX, y: apex.y },
+        to: { x: apex.x, y: apex.y },
+        color: QUANTITY_SEMANTICS.acceleration.dash.length ? '#f97316' : '#f97316',
+        placer,
+        label: '',
+        labelSide: 'above'
+    });
+    drawKeyMoment(ctx, {
+        at: apex,
+        label: `最高点 H = ${read.apexHeight.toFixed(2)} m（vᵧ = 0）`,
+        color: '#f97316',
+        placer,
+        side: 'above'
+    });
+    drawKeyMoment(ctx, {
+        at: { x: sx(0), y: sy((params['h0'] ?? 2) > 0 ? (params['h0'] ?? 2) : 0) },
+        label: '发射点',
+        color: '#38bdf8',
+        placer,
+        side: 'right',
+        radius: 4
+    });
+    drawKeyMoment(ctx, {
+        at: { x: sx(read.range), y: groundY },
+        label: `落点 R = ${read.range.toFixed(2)} m`,
+        color: ORANGE,
+        placer,
+        side: 'left',
+        hollow: true
+    });
 
-    // —— 当前物体 ——
-    const bx = px(read.x);
-    const by = py(read.y);
-    const grad = ctx.createRadialGradient(bx - 5, by - 6, 2, bx, by, 13);
+    // 当前物体 + 速度分解 + 加速度
+    const ball = { x: sx(read.x), y: sy(read.y) };
+    const grad = ctx.createRadialGradient(ball.x - 5, ball.y - 6, 2, ball.x, ball.y, 13);
     grad.addColorStop(0, '#fef3c7');
     grad.addColorStop(0.5, ORANGE);
     grad.addColorStop(1, '#b45309');
     ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.arc(bx, by, 13, 0, Math.PI * 2);
+    ctx.arc(ball.x, ball.y, 12, 0, Math.PI * 2);
     ctx.fill();
 
     const sample = opts.projectileSample ?? getFrame(simulationResult, currentTime);
-    const v = QUANTITY_SEMANTICS.velocity;
-    const { pixelsPerMps } = SCIENTIFIC_VELOCITY_SCALE;
-    const maxPixels = narrow ? 48 : SCIENTIFIC_VELOCITY_SCALE.maxPixels;
     if (sample) {
-        const vScale = Math.min(pixelsPerMps, maxPixels / Math.max(Number.EPSILON, read.v));
-        const color = quantityColor('velocity', isDark);
-        drawArrow(ctx, bx, by - 26, bx + read.vx * vScale, by - 26, color, 'vₓ', { dash: v.dash });
-        drawArrow(ctx, bx, by - 26, bx, by - 26 - read.vy * vScale, color, 'vᵧ', { dash: v.dash });
-        if (sample.acceleration) {
-            const { x, y } = sample.acceleration;
-            const a = QUANTITY_SEMANTICS.acceleration;
-            drawArrow(ctx, bx, by, bx + x * 4, by - y * 4, quantityColor('acceleration', isDark), a.symbol, {
-                dash: a.dash
-            });
-        }
+        const { pixelsPerMps, maxPixels } = SCIENTIFIC_VELOCITY_SCALE;
+        const k = Math.min(pixelsPerMps, maxPixels / Math.max(Number.EPSILON, read.v));
+        drawVectorComponents(ctx, ball, read.vx * k, -read.vy * k, vColor, {
+            labels: ['vₓ', 'vᵧ', 'v'],
+            placer,
+            isDark
+        });
+        drawVector(ctx, {
+            from: ball,
+            to: { x: ball.x, y: ball.y + 34 },
+            color: quantityColor('acceleration', isDark),
+            dash: QUANTITY_SEMANTICS.acceleration.dash,
+            label: 'a = g',
+            placer,
+            labelSide: 'left'
+        });
     }
 
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: 't', value: `${currentTime.toFixed(2)} s` },
-            { label: 'x', value: `${read.x.toFixed(2)} m` },
-            { label: 'y', value: `${read.y.toFixed(2)} m` },
-            {
-                label: quantityLegend('velocity'),
-                value: sample ? `${read.vx.toFixed(2)}, ${read.vy.toFixed(2)} ${v.unit}` : '—'
-            },
-            { label: '速度比例', value: `${pixelsPerMps} px/(m/s) · ≤${maxPixels} px` },
-            ...(showTrace ? traceLegendRows(false) : []),
-            ...(sample?.acceleration ? [{ label: quantityLegend('acceleration'), value: '4 px/(m/s²)' }] : [])
-        ],
-        { boxW: Math.min(width - 18, 310), boxY: 30, font: '11px monospace', lineH: 12 }
-    );
-    if (narrow) {
-        drawInfoBar(
-            ctx,
-            width,
-            height,
-            `v₀=${(params['v0'] ?? 20).toFixed(1)}m/s  θ=${read.thetaDeg.toFixed(0)}°  h₀=${(params['h0'] ?? 2).toFixed(1)}m`,
-            isDark,
-            { yOffset: 46, height: 20 }
-        );
-        drawInfoBar(
-            ctx,
-            width,
-            height,
-            `H=${read.apexHeight.toFixed(2)}m R=${read.range.toFixed(2)}m t=${read.flightTime.toFixed(2)}s`,
-            isDark,
-            { yOffset: 24, height: 20 }
-        );
-    } else
-        drawInfoBar(
-            ctx,
-            width,
-            height,
-            `v₀=${(params['v0'] ?? 20).toFixed(1)}m/s  θ=${read.thetaDeg.toFixed(0)}°  h₀=${(params['h0'] ?? 2).toFixed(1)}m  ` +
-                `H_max=${read.apexHeight.toFixed(2)}m  R=${read.range.toFixed(2)}m  t_flight=${read.flightTime.toFixed(2)}s`,
-            isDark
-        );
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
@@ -1466,22 +1587,33 @@ export function drawCollisionScene(
     const read = collisionReadouts(params, simulationResult, currentTime, opts.collisionSamples);
     const tokens = getThemeTokens(isDark);
 
-    const title = '一维碰撞: 动量守恒 m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′';
-    const rows = [
-        { label: 't', value: `${currentTime.toFixed(3)} s` },
-        { label: 'v₁', value: `${read.v1Now.toFixed(2)} m/s` },
-        { label: 'v₂', value: `${read.v2Now.toFixed(2)} m/s` }
-    ];
-    const footer =
-        `m₁=${read.m1}kg m₂=${read.m2}kg e=${read.e}  |  碰前 P=${read.pBefore.toFixed(2)}  碰后 P=${read.pAfter.toFixed(2)}  ` +
-        `当前 P=${read.pNow.toFixed(2)} kg·m/s`;
-    const bands = width < 520 ? createBoardReadoutBands(ctx, width, height, isDark, { title, rows, footer }) : null;
+    const board = createBoardLayout(ctx, width, height, isDark, {
+        title: '一维碰撞：动量守恒',
+        subtitle: `m₁ = ${read.m1} kg · m₂ = ${read.m2} kg · 恢复系数 e = ${read.e}`,
+        readouts: [
+            { label: 't', value: `${currentTime.toFixed(3)} s` },
+            { label: 'v₁', value: `${read.v1Now.toFixed(2)} m/s`, color: '#3b82f6' },
+            { label: 'v₂', value: `${read.v2Now.toFixed(2)} m/s`, color: '#ef4444' },
+            { label: 'P', value: `${read.pNow.toFixed(2)} kg·m/s` }
+        ],
+        legend: [
+            { label: '物体 1', color: '#3b82f6', style: 'swatch' },
+            { label: '物体 2', color: '#ef4444', style: 'swatch' },
+            { label: '速度', color: quantityColor('velocity', isDark), style: 'solid' },
+            { label: '碰撞时刻', color: '#f59e0b', style: 'dashed' }
+        ],
+        formula: 'm₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′    e = (v₂′ − v₁′)/(v₁ − v₂)',
+        conclusion:
+            `碰前总动量 P = ${read.pBefore.toFixed(2)} kg·m/s，碰后 P = ${read.pAfter.toFixed(2)} kg·m/s，` +
+            `当前 P = ${read.pNow.toFixed(2)} kg·m/s；碰撞前后总动量守恒。`
+    });
+    board.drawChrome();
 
-    // —— 屏幕映射: 由引擎轨迹包围盒决定, 导轨与方块同源 ——
+    const plot = board.plot;
     const traj1 = simulationResult?.trajectories?.[0] ?? [];
     const traj2 = simulationResult?.trajectories?.[1] ?? [];
-    let minX = Infinity;
-    let maxX = -Infinity;
+    let minX = Number.POSITIVE_INFINITY;
+    let maxX = Number.NEGATIVE_INFINITY;
     for (const t of [traj1, traj2]) {
         for (const p of t) {
             minX = Math.min(minX, p.position.x);
@@ -1492,37 +1624,35 @@ export function drawCollisionScene(
         minX = -2;
         maxX = 13;
     }
-    const marginX = 60;
-    const maxW = Math.max(120, width - marginX * 2);
-    const scale = maxW / Math.max(0.5, maxX - minX);
-    const originX = marginX - minX * scale;
-    const trackY = bands ? bands.top + (bands.bottom - bands.top) * 0.67 : height * 0.6;
-    const sx = (x: number) => originX + x * scale;
+    const padX = 34;
+    const trackY = plot.y + plot.h * 0.76;
+    const scale = (plot.w - padX * 2) / Math.max(0.5, maxX - minX);
+    const sx = (x: number) => plot.x + padX + (x - minX) * scale;
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
 
-    if (!bands) drawTitle(ctx, title, width, isDark);
-
-    // —— 导轨 ——
-    ctx.strokeStyle = mutedColor(isDark);
-    ctx.lineWidth = 6;
+    // 导轨
+    ctx.strokeStyle = board.colors.muted;
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(10, trackY);
-    ctx.lineTo(width - 10, trackY);
+    ctx.moveTo(plot.x + 8, trackY);
+    ctx.lineTo(plot.x + plot.w - 8, trackY);
     ctx.stroke();
-    ctx.strokeStyle = mutedColor(isDark);
+    ctx.lineCap = 'butt';
+    ctx.strokeStyle = board.colors.border;
     ctx.lineWidth = 1;
-    for (let i = 0; i <= 20; i++) {
-        const px = 10 + ((width - 20) * i) / 20;
+    for (let i = 0; i <= 24; i += 1) {
+        const px = plot.x + 8 + ((plot.w - 16) * i) / 24;
         ctx.beginPath();
-        ctx.moveTo(px, trackY + 4);
-        ctx.lineTo(px - 6, trackY + 12);
+        ctx.moveTo(px, trackY + 3);
+        ctx.lineTo(px - 5, trackY + 10);
         ctx.stroke();
     }
 
-    // —— 两个方块 (引擎位置) ——
     const f1 = opts.collisionSamples?.[0] ?? getFrame(simulationResult, currentTime, 0);
     const f2 = opts.collisionSamples?.[1] ?? getFrame(simulationResult, currentTime, 1);
-    const blockW = 44;
-    const blockH = 34;
+    const blockW = width < 560 ? 28 : 44;
+    const blockH = width < 560 ? 24 : 34;
     const drawBox = (x: number, color: string, label: string) => {
         const bx = sx(x) - blockW / 2;
         const by = trackY - blockH;
@@ -1536,57 +1666,117 @@ export function drawCollisionScene(
         roundRectPath(ctx, bx + 3, by + 3, blockW - 6, blockH * 0.3, 3);
         ctx.fill();
         ctx.fillStyle = '#fff';
-        ctx.font = 'bold 12px sans-serif';
+        ctx.font = `bold ${width < 560 ? 9 : 12}px sans-serif`;
         ctx.textAlign = 'center';
-        ctx.fillText(label, bx + blockW / 2, by + blockH / 2 + 4);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(width < 560 ? label.split('=')[0]! : label, bx + blockW / 2, by + blockH / 2);
+        ctx.textBaseline = 'alphabetic';
     };
     if (f1) drawBox(f1.position.x, '#3b82f6', `m₁=${read.m1}kg`);
     if (f2) drawBox(f2.position.x, '#ef4444', `m₂=${read.m2}kg`);
 
-    // —— 速度矢量 (引擎当前速度) ——
-    const velScale = 18; // 1 m/s = 18px
-    const arrow = (x: number, v: number, color: string, label: string, up: boolean) => {
+    // 碰撞时刻参考线（引擎位置）
+    if (read.collisionTime > 0) {
+        const c1 = getFrame(simulationResult, read.collisionTime, 0);
+        const c2 = getFrame(simulationResult, read.collisionTime, 1);
+        if (c1 && c2) {
+            const cx = sx((c1.position.x + c2.position.x) / 2);
+            drawReferenceLine(ctx, {
+                from: { x: cx, y: trackY + 8 },
+                to: { x: cx, y: plot.y + 8 },
+                color: '#f59e0b',
+                placer,
+                label: plot.w < 420 ? '' : `碰撞 t = ${read.collisionTime.toFixed(3)} s`,
+                labelSide: 'above'
+            });
+            drawKeyMoment(ctx, { at: { x: cx, y: trackY + 8 }, color: '#f59e0b', label: '', radius: 3.5 });
+        }
+    }
+
+    // 动量重分布条：碰前 / 碰后各自的 P₁、P₂，总长度守恒
+    const lastT = Math.max(traj1.at(-1)?.t ?? 0, traj2.at(-1)?.t ?? 0);
+    const dt = Math.max(1e-3, (traj1[1]?.t ?? 0.01) - (traj1[0]?.t ?? 0));
+    const afterT = Math.min(lastT, read.collisionTime + dt);
+    const af1 = getFrame(simulationResult, afterT, 0);
+    const af2 = getFrame(simulationResult, afterT, 1);
+    if (read.collisionTime > 0 && af1 && af2 && plot.h > 180) {
+        const p1b = read.m1 * read.v1;
+        const p2b = read.m2 * read.v2;
+        const p1a = read.m1 * af1.velocity.x;
+        const p2a = read.m2 * af2.velocity.x;
+        const pMax = Math.max(Math.abs(p1b), Math.abs(p2b), Math.abs(p1a), Math.abs(p2a), 1e-6);
+        const zeroX = plot.x + plot.w * 0.44;
+        const barMax = plot.w * 0.32;
+        const rowH = 17;
+        const rows: Array<{ title: string; p1: number; p2: number; y: number }> = [
+            { title: '碰前', p1: p1b, p2: p2b, y: plot.y + 14 },
+            { title: '碰后', p1: p1a, p2: p2a, y: plot.y + 14 + rowH * 2 + 16 }
+        ];
+        rows.forEach(row => {
+            ctx.save();
+            ctx.font = '11px sans-serif';
+            ctx.fillStyle = board.colors.muted;
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(row.title, zeroX - 8, row.y + rowH * 0.5);
+            ctx.strokeStyle = board.colors.border;
+            ctx.beginPath();
+            ctx.moveTo(zeroX, row.y - 2);
+            ctx.lineTo(zeroX, row.y + rowH * 2 + 2);
+            ctx.stroke();
+            const seg = (p: number, y: number, color: string, label: string) => {
+                const w = (Math.abs(p) / pMax) * barMax;
+                const x = p >= 0 ? zeroX : zeroX - w;
+                ctx.fillStyle = color;
+                roundRectPath(ctx, x, y, Math.max(1.5, w), rowH - 3, 3);
+                ctx.fill();
+                const text = `${label} = ${p.toFixed(2)}`;
+                const textW = ctx.measureText(text).width;
+                const plotRight = plot.x + plot.w - 2;
+                let align: CanvasTextAlign = p >= 0 ? 'left' : 'right';
+                let tx = p >= 0 ? x + Math.max(1.5, w) + 4 : x - 4;
+                if (align === 'left' && tx + textW > plotRight) {
+                    align = 'right';
+                    tx = plotRight;
+                } else if (align === 'right' && tx - textW < plot.x) {
+                    align = 'left';
+                    tx = plot.x;
+                }
+                ctx.fillStyle = board.colors.text;
+                ctx.textAlign = align;
+                ctx.fillText(text, tx, y + (rowH - 3) / 2);
+            };
+            seg(row.p1, row.y, '#3b82f6', 'P₁');
+            seg(row.p2, row.y + rowH, '#ef4444', 'P₂');
+            ctx.restore();
+        });
+        ctx.save();
+        ctx.font = '10px sans-serif';
+        ctx.fillStyle = board.colors.muted;
+        ctx.textAlign = 'left';
+        ctx.fillText('横条长度 ∝ 动量，碰前 / 碰后总长相等', plot.x + 2, plot.y + plot.h - 6);
+        ctx.restore();
+    }
+
+    // 速度矢量
+    const velScale = 18;
+    const arrow = (x: number, v: number, color: string, label: string, row: number) => {
         const len = v * velScale;
         if (Math.abs(len) < 1) return;
-        const y = up ? trackY - blockH - 22 : trackY - blockH - 46;
-        const text = `${label}=${v.toFixed(2)}m/s`;
-        if (!bands) {
-            drawArrow(ctx, sx(x), y, sx(x) + len, y, color, text);
-            return;
-        }
-        // 保留速度方向和真实数值；窄屏箭头端点与标签单独限制到画布内。
-        const end = clamp(sx(x) + len, 8, width - 8);
-        drawArrow(ctx, sx(x), y, end, y, color);
-        ctx.save();
-        ctx.fillStyle = color;
-        ctx.font = 'bold 12px sans-serif';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(text, clamp(end + 6, 4, Math.max(4, width - ctx.measureText(text).width - 4)), y - 8);
-        ctx.restore();
+        const y = trackY - blockH - 20 - row * 24;
+        drawVector(ctx, {
+            from: { x: sx(x), y },
+            to: { x: clamp(sx(x) + len, plot.x + 4, plot.x + plot.w - 4), y },
+            color,
+            label: `${label} = ${v.toFixed(2)} m/s`,
+            placer,
+            labelSide: 'above',
+            width: 2.2
+        });
     };
-    if (f1) arrow(f1.position.x, read.v1Now, '#3b82f6', 'v₁', true);
-    if (f2) arrow(f2.position.x, read.v2Now, '#ef4444', 'v₂', false);
+    if (f1) arrow(f1.position.x, read.v1Now, '#3b82f6', 'v₁', 0);
+    if (f2) arrow(f2.position.x, read.v2Now, '#ef4444', 'v₂', 1);
 
-    // —— 碰撞时刻标记 ——
-    if (read.collisionTime > 0) {
-        const tc = read.collisionTime;
-        const before = currentTime < tc;
-        ctx.fillStyle = before ? '#f59e0b' : '#22c55e';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(
-            before ? `碰撞前 (t_碰 = ${tc.toFixed(3)}s)` : `碰撞后 (t_碰 = ${tc.toFixed(3)}s)`,
-            width / 2,
-            trackY - blockH - 78
-        );
-    }
-
-    if (bands) bands.draw();
-    else {
-        drawHud(ctx, isDark, rows);
-        drawInfoBar(ctx, width, height, footer, isDark);
-    }
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 
@@ -1665,93 +1855,109 @@ export function drawSpringScene(opts: MechanicsSceneOptions): void {
     const { ctx, width, height, isDark, params, simulationResult, currentTime } = opts;
     const read = springReadouts(params, simulationResult, currentTime);
     const tokens = getThemeTokens(isDark);
+    const frame = getFrame(simulationResult, currentTime);
+    const vColor = quantityColor('velocity', isDark);
 
-    // —— 屏幕映射: 世界长度与像素同源 ——
-    const narrow = width < 460;
-    const wallX = narrow ? 42 : 70;
-    const trackY = narrow ? height - 112 : height * 0.58;
-    const tall = narrow ? 85 : 120;
-    const maxSpringM = Math.max(read.naturalLength + read.amplitude, 0.5) * 1.25;
-    const maxSpringPx = Math.min(width - wallX - 90, width * 0.62);
-    const pixelsPerMeter = maxSpringPx / maxSpringM;
-    const sx = (x: number) => wallX + x * pixelsPerMeter;
+    const board = createBoardLayout(ctx, width, height, isDark, {
+        title: '弹簧振子：简谐运动',
+        subtitle: `k = ${read.k} N/m · m = ${read.m} kg · A = ${read.amplitude.toFixed(2)} m`,
+        readouts: [
+            { label: 't', value: `${currentTime.toFixed(3)} s` },
+            { label: 'x', value: `${read.x.toFixed(3)} m`, color: '#38bdf8' },
+            { label: 'v', value: `${read.v.toFixed(3)} m/s`, color: vColor },
+            { label: 'T', value: `${read.period.toFixed(3)} s` }
+        ],
+        legend: [
+            { label: '平衡位置 O', color: '#eab308', style: 'dashed' },
+            { label: '振幅 +A / −A', color: '#38bdf8', style: 'dashed' },
+            { label: '速度 v', color: vColor, style: 'solid' },
+            { label: '回复力 F = −kx', color: quantityColor('force', isDark), style: 'dashdot' }
+        ],
+        formula: 'x = A·cos(ωt)    ω = √(k/m)    T = 2π/ω    E = ½kA²',
+        conclusion: `平衡位置处速率最大、回复力为零；±A 处速度为零、回复力最大。当前机械能 E = ${read.energy.toFixed(3)} J。`
+    });
+    board.drawChrome();
 
-    drawTitle(
-        ctx,
-        narrow ? '弹簧振子：x=A·cos(ωt)' : `弹簧振子: x = A·cos(ωt), ω = √(k/m) = ${read.omega.toFixed(2)} rad/s`,
-        width,
-        isDark
-    );
+    const plot = board.plot;
+    const wallX = plot.x + 8;
+    const trackY = plot.y + plot.h * 0.52;
+    const trackBottom = plot.y + plot.h - 12;
+    const blockW = width < 560 ? 36 : 46;
+    const blockH = width < 560 ? 28 : 34;
+    const maxSpringM = Math.max(read.naturalLength + read.amplitude, 0.5) * 1.12;
+    const usableW = plot.w - 30 - blockW - 16;
+    const pixelsPerMeter = usableW / maxSpringM;
+    const sx = (x: number) => wallX + 14 + x * pixelsPerMeter;
 
-    // —— 墙面 ——
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
+
+    // 墙面与底座
     ctx.fillStyle = isDark ? '#475569' : '#94a3b8';
-    ctx.fillRect(wallX - 16, trackY - tall, 16, tall + 40);
-    ctx.strokeStyle = mutedColor(isDark);
+    ctx.fillRect(wallX, plot.y + 8, 12, trackBottom - plot.y - 8);
+    ctx.strokeStyle = board.colors.border;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(wallX - 16, trackY - tall);
-    ctx.lineTo(wallX - 16, trackY + 40);
+    ctx.moveTo(wallX + 12, plot.y + 8);
+    ctx.lineTo(wallX + 12, trackBottom);
     ctx.stroke();
-
-    // —— 底座 ——
-    ctx.strokeStyle = mutedColor(isDark);
-    ctx.lineWidth = 5;
+    ctx.strokeStyle = board.colors.muted;
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(10, trackY + 40);
-    ctx.lineTo(width - 10, trackY + 40);
+    ctx.moveTo(plot.x + 4, trackY + blockH / 2 + 6);
+    ctx.lineTo(plot.x + plot.w - 4, trackY + blockH / 2 + 6);
     ctx.stroke();
+    ctx.lineCap = 'butt';
 
-    // —— 平衡位置与振幅标线 ——
+    // 平衡位置与振幅参考线
     const eqX = sx(read.naturalLength);
-    ctx.setLineDash([5, 4]);
-    ctx.strokeStyle = '#eab308';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(eqX, trackY - tall + 10);
-    ctx.lineTo(eqX, trackY + 34);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#ca8a04';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('平衡位置 O', eqX, trackY - tall + 4);
+    drawReferenceLine(ctx, {
+        from: { x: eqX, y: plot.y + 14 },
+        to: { x: eqX, y: trackY + blockH },
+        color: '#eab308',
+        placer,
+        label: '平衡位置 O',
+        labelSide: 'above'
+    });
+    drawReferenceLine(ctx, {
+        from: { x: sx(read.naturalLength + read.amplitude), y: plot.y + 30 },
+        to: { x: sx(read.naturalLength + read.amplitude), y: trackY + blockH },
+        color: '#38bdf8',
+        placer,
+        label: '+A',
+        labelSide: 'right'
+    });
+    drawReferenceLine(ctx, {
+        from: { x: sx(read.naturalLength - read.amplitude), y: plot.y + 30 },
+        to: { x: sx(read.naturalLength - read.amplitude), y: trackY + blockH },
+        color: '#38bdf8',
+        placer,
+        label: `−A`,
+        labelSide: 'left'
+    });
 
-    // 振幅标线 (当前位移)
-    const curX = sx(read.naturalLength + read.x);
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(eqX, trackY + 18);
-    ctx.lineTo(curX, trackY + 18);
-    ctx.stroke();
-    ctx.fillStyle = '#0284c7';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(`x = ${read.x.toFixed(3)} m`, Math.min(curX, eqX) + 4, trackY + 34);
-
-    // —— 螺旋弹簧 (从墙面到物块) ——
-    const coils = 16;
-    const springEnd = curX;
-    const springLen = springEnd - wallX;
-    const amplitudePx = 9;
+    // 螺旋弹簧
+    const blockCenter = sx(read.naturalLength + read.x);
+    const springEnd = blockCenter - blockW / 2;
+    const springLen = Math.max(6, springEnd - wallX - 12);
+    const coils = 15;
+    const amplitudePx = Math.min(8, blockH * 0.22);
     ctx.strokeStyle = isDark ? '#67e8f9' : '#0891b2';
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 2.2;
     ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(wallX, trackY);
-    for (let i = 0; i <= coils; i++) {
-        const px = wallX + (springLen * i) / coils;
+    ctx.moveTo(wallX + 12, trackY);
+    for (let i = 0; i <= coils; i += 1) {
+        const px = wallX + 12 + (springLen * i) / coils;
         const py = trackY + (i === 0 || i === coils ? 0 : i % 2 === 0 ? -amplitudePx : amplitudePx);
         ctx.lineTo(px, py);
     }
     ctx.stroke();
     ctx.lineJoin = 'miter';
 
-    // —— 物块 (引擎位置) ——
-    const blockW = 46;
-    const blockH = 34;
-    const bx = springEnd - blockW / 2;
-    const by = trackY - blockH / 2 - amplitudePx;
+    // 物块
+    const bx = blockCenter - blockW / 2;
+    const by = trackY - blockH / 2;
     ctx.fillStyle = tokens.canvasShadowStrong;
     roundRectPath(ctx, bx + 3, by + 3, blockW, blockH, 4);
     ctx.fill();
@@ -1762,41 +1968,66 @@ export function drawSpringScene(opts: MechanicsSceneOptions): void {
     roundRectPath(ctx, bx + 3, by + 3, blockW - 6, blockH * 0.3, 3);
     ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px sans-serif';
+    ctx.font = `bold ${width < 560 ? 10 : 12}px sans-serif`;
     ctx.textAlign = 'center';
-    ctx.fillText(`m=${read.m}kg`, bx + blockW / 2, by + blockH / 2 + 4);
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`m=${read.m}kg`, blockCenter, trackY);
+    ctx.textBaseline = 'alphabetic';
 
-    drawHud(
-        ctx,
-        isDark,
-        [
-            { label: 't', value: `${currentTime.toFixed(3)} s` },
-            { label: 'x', value: `${read.x.toFixed(3)} m` },
-            { label: 'v', value: `${read.v.toFixed(3)} m/s` }
-        ],
-        narrow ? { boxW: 156, boxY: 32, lineH: 13, font: '11px monospace' } : undefined
-    );
-    if (narrow) {
-        drawInfoBar(ctx, width, height, `k=${read.k}N/m  m=${read.m}kg  A=${read.amplitude.toFixed(2)}m`, isDark, {
-            yOffset: 52,
-            height: 22
+    // 速度与回复力
+    const vLen = Math.max(-46, Math.min(46, read.v * 26));
+    if (Math.abs(vLen) > 2) {
+        drawVector(ctx, {
+            from: { x: blockCenter, y: trackY - blockH / 2 - 12 },
+            to: { x: blockCenter + vLen, y: trackY - blockH / 2 - 12 },
+            color: vColor,
+            label: 'v',
+            placer,
+            labelSide: read.v >= 0 ? 'right' : 'left'
         });
-        drawInfoBar(
-            ctx,
-            width,
-            height,
-            `ω=${read.omega.toFixed(2)}rad/s  T=${read.period.toFixed(3)}s  E=${read.energy.toFixed(3)}J`,
-            isDark,
-            { yOffset: 28, height: 22 }
-        );
-    } else
-        drawInfoBar(
-            ctx,
-            width,
-            height,
-            `k=${read.k}N/m  m=${read.m}kg  A=${read.amplitude.toFixed(2)}m  ω=${read.omega.toFixed(2)}rad/s  T=${read.period.toFixed(3)}s  ` +
-                `E=${read.energy.toFixed(3)}J`,
-            isDark
-        );
+    }
+    const forceLen = Math.max(-36, Math.min(36, -read.x * 40));
+    if (Math.abs(forceLen) > 3) {
+        drawVector(ctx, {
+            from: { x: blockCenter, y: trackY + blockH / 2 + 12 },
+            to: { x: blockCenter + forceLen, y: trackY + blockH / 2 + 12 },
+            color: quantityColor('force', isDark),
+            dash: QUANTITY_SEMANTICS.force.dash,
+            label: 'F = −kx',
+            placer,
+            labelSide: forceLen >= 0 ? 'right' : 'left'
+        });
+    }
+
+    // 能量条（动能 / 弹性势能，取引擎帧能量）
+    const KE = frame?.kineticEnergy ?? 0.5 * read.m * read.v * read.v;
+    const PE = frame?.potentialEnergy ?? 0.5 * read.k * read.x * read.x;
+    const totalE = Math.max(1e-9, KE + PE);
+    if (plot.w >= 420) {
+        const barW = 14;
+        const barX = plot.x + plot.w - 22;
+        const barH = Math.min(plot.h * 0.6, 150);
+        const barTop = plot.y + 10;
+        ctx.fillStyle = isDark ? 'rgba(100,116,139,0.25)' : 'rgba(203,213,225,0.5)';
+        roundRectPath(ctx, barX, barTop, barW, barH, 4);
+        ctx.fill();
+        const peH = (PE / totalE) * barH;
+        const keH = (KE / totalE) * barH;
+        ctx.fillStyle = '#ef4444';
+        roundRectPath(ctx, barX, barTop + barH - peH, barW, peH, 4);
+        ctx.fill();
+        ctx.fillStyle = '#22c55e';
+        roundRectPath(ctx, barX, barTop + barH - peH - keH, barW, keH, 4);
+        ctx.fill();
+        ctx.save();
+        ctx.font = '10px sans-serif';
+        ctx.fillStyle = '#22c55e';
+        ctx.textAlign = 'right';
+        ctx.fillText('Ek', barX - 4, barTop + 8);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillText('Ep', barX - 4, barTop + barH);
+        ctx.restore();
+    }
+
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }

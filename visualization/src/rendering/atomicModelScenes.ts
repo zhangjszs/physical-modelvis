@@ -10,6 +10,8 @@
 import type { SimulationResult } from 'physics-core';
 import { chartsOf } from 'physics-core';
 import { clearScene, drawTitle, drawBoardValues, drawGlowCircle } from './renderingUtils';
+import { createBoardLayout } from './boardLayout';
+import { createLabelPlacer } from './boardKit';
 
 export interface ModernSceneOptions {
     ctx: CanvasRenderingContext2D;
@@ -115,108 +117,145 @@ function wavelengthToColor(nm: number): string {
 
 export function drawBohrScene(o: ModernSceneOptions): void {
     const { ctx, width: w, height: h, isDark, params, simulationResult } = o;
-    clearScene(ctx, w, h, isDark);
-    drawTitle(ctx, '玻尔氢原子模型 — 能级与发射光谱', w, isDark, { size: 18, y: 28 });
-
     const seriesNum = params['seriesB'] ?? 1;
     const maxN = Math.max(3, Math.round(params['maxN'] ?? 6));
     const n1 = seriesNum === 0 ? 1 : seriesNum === 2 ? 3 : 2;
-    const seriesName = seriesNum === 0 ? '赖曼系(紫外)' : seriesNum === 2 ? '帕邢系(红外)' : '巴尔末系(可见)';
+    const seriesName = seriesNum === 0 ? '赖曼系（紫外）' : seriesNum === 2 ? '帕邢系（红外）' : '巴尔末系（可见）';
     const seriesColor = seriesNum === 0 ? COL.purple : seriesNum === 2 ? COL.orange : COL.green;
-    /**
-     * 能级 E(n): 优先读引擎能级表 (Eₙ=E₁/n², 见 readEngineBohrLevels),
-     * 引擎改公式时标注自动跟随; 无引擎结果回退玻尔公式。
-     */
     const engineLevels = readEngineBohrLevels(simulationResult);
-    const E = (n: number) => engineLevels?.get(n) ?? -13.6 / (n * n); // eV
-    /**
-     * 本线系谱线波长 (nm): 引擎 charts.y_t 按 n₂ 升序排列,
-     * 元素 i 对应 n₂=n₁+1+i (引擎 seriesLines 嵌套循环同序, 见 bohr.ts);
-     * 无引擎结果回退里德伯公式。
-     */
+    const E = (n: number) => engineLevels?.get(n) ?? -13.6 / (n * n);
     const engineSpectrum = simulationResult ? chartsOf(simulationResult, 'bohr-model')?.y_t?.points : undefined;
-    const Rydberg = 1.097e7; // m⁻¹ (回退公式用; 引擎真源为 maxValues.R_inf)
+    const Rydberg = 1.097e7;
     const lambdaNmFor = (n2: number): number => {
         const y = engineSpectrum?.[n2 - n1 - 1]?.y;
         if (typeof y === 'number' && Number.isFinite(y)) return y;
         return (1 / (Rydberg * (1 / (n1 * n1) - 1 / (n2 * n2)))) * 1e9;
     };
+    const mv = simulationResult?.diagnostics?.maxValues;
+    const visibleLines = typeof mv?.['visibleLineCount'] === 'number' ? mv['visibleLineCount'] : null;
 
-    // 能量向上增加。示意图等距排列，数值标签保留实际能量。
-    const leftX = 68,
-        topY = 91,
-        botY = h - 26;
-    const xE0 = w * 0.41;
-    const levelY = (n: number) => botY - ((n - 1) / (maxN - 1)) * (botY - topY);
-    for (let n = 1; n <= maxN; n++) {
+    const board = createBoardLayout(ctx, w, h, isDark, {
+        title: '玻尔氢原子模型：能级与发射光谱',
+        subtitle: `线系：${seriesName} · n₁ = ${n1} · n_max = ${maxN}`,
+        readouts: [
+            { label: 'n₁', value: String(n1) },
+            { label: 'n_max', value: String(maxN) },
+            { label: '谱线', value: `${maxN - n1} 条` },
+            { label: 'E₁', value: `${E(1).toFixed(2)} eV` },
+            { label: '可见谱线', value: visibleLines === null ? '—' : `${visibleLines} 条`, color: seriesColor }
+        ],
+        legend: [
+            { label: '能级 Eₙ', color: '#94a3b8', style: 'solid' },
+            { label: '跃迁', color: seriesColor, style: 'dashdot' },
+            { label: '发射光谱', color: '#fbbf24', style: 'swatch' }
+        ],
+        formula: 'Eₙ = E₁/n²    ΔE = hc/λ    1/λ = R(1/n₁² − 1/n₂²)',
+        conclusion: `电子从高能级 n₂ 跃迁到 n₁ = ${n1} 时发出光子，能量差 ΔE 决定谱线波长；${seriesName}共 ${maxN - n1} 条谱线。`
+    });
+    board.drawChrome();
+
+    const plot = board.plot;
+    const compactSpec = plot.w < 520;
+    const ladderRight = compactSpec ? plot.x + plot.w - 34 : plot.x + plot.w * 0.5;
+    const topY = plot.y + 14;
+    const ladderBottom = compactSpec ? plot.y + plot.h * 0.54 : plot.y + plot.h - 14;
+    const levelY = (n: number) => ladderBottom - ((n - 1) / Math.max(1, maxN - 1)) * (ladderBottom - topY);
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
+
+    // 能级
+    for (let n = 1; n <= maxN; n += 1) {
         const y = levelY(n);
-        ctx.strokeStyle = isDark ? '#475569' : '#94a3b8';
-        ctx.lineWidth = 1;
+        ctx.save();
+        ctx.strokeStyle = n === n1 ? seriesColor : isDark ? '#475569' : '#94a3b8';
+        ctx.lineWidth = n === n1 ? 2 : 1.2;
         ctx.beginPath();
-        ctx.moveTo(leftX, y);
-        ctx.lineTo(xE0, y);
+        ctx.moveTo(plot.x + 58, y);
+        ctx.lineTo(ladderRight, y);
         ctx.stroke();
-        ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
+        ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
         ctx.font = '10px monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText(`n=${n}`, xE0 + 6, y + 3);
         ctx.textAlign = 'right';
-        ctx.fillText(`${E(n).toFixed(2)} eV`, leftX - 4, y + 3);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${E(n).toFixed(2)} eV`, plot.x + 50, y);
+        ctx.textAlign = 'left';
+        ctx.fillText(`n=${n}`, ladderRight + 5, y);
+        ctx.restore();
     }
-    ctx.textAlign = 'left';
+
     // 跃迁箭头
-    for (let n2 = n1 + 1; n2 <= maxN; n2++) {
-        const y1 = levelY(n1),
-            y2 = levelY(n2);
-        const arrowX = leftX + ((n2 - n1) * (xE0 - leftX)) / (maxN - n1 + 1);
+    for (let n2 = n1 + 1; n2 <= maxN; n2 += 1) {
+        const y1 = levelY(n1);
+        const y2 = levelY(n2);
+        const arrowX = plot.x + 70 + ((n2 - n1 - 1) / Math.max(1, maxN - n1 - 1)) * (ladderRight - plot.x - 90);
+        ctx.save();
         ctx.strokeStyle = seriesColor;
-        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.moveTo(arrowX, y2);
         ctx.lineTo(arrowX, y1);
         ctx.stroke();
         ctx.beginPath();
         ctx.moveTo(arrowX, y1);
-        ctx.lineTo(arrowX - 4, y1 - 6);
-        ctx.lineTo(arrowX + 4, y1 - 6);
+        ctx.lineTo(arrowX - 4, y1 + 7);
+        ctx.lineTo(arrowX + 4, y1 + 7);
         ctx.closePath();
         ctx.fillStyle = seriesColor;
         ctx.fill();
+        ctx.restore();
     }
 
-    // 右半: 发射光谱条带
-    const specX = w * 0.56,
-        specW = w - specX - 30,
-        specY = Math.max(115, h * 0.3),
-        specH = 40;
+    // 发射光谱：宽屏放右侧；窄屏改为能级下方的整幅光谱带，避免标签互压。
+    const specX = compactSpec ? plot.x + 8 : plot.x + plot.w * 0.58;
+    const specW = compactSpec ? plot.w - 16 : plot.x + plot.w - specX - 8;
+    const specY = compactSpec ? ladderBottom + 24 : plot.y + 30;
+    const specH = compactSpec ? 22 : Math.min(46, plot.h * 0.3);
+    ctx.save();
     ctx.fillStyle = isDark ? '#0b1220' : '#0f172a';
     ctx.fillRect(specX, specY, specW, specH);
-    for (let n2 = n1 + 1; n2 <= maxN; n2++) {
+    ctx.strokeStyle = board.colors.border;
+    ctx.strokeRect(specX, specY, specW, specH);
+    ctx.fillStyle = board.colors.muted;
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'left';
+    if (compactSpec) ctx.fillText('发射光谱 λ / nm', specX, specY - 8);
+    const lp = (nm: number) => specX + ((nm - 380) / (780 - 380)) * specW;
+    if (!compactSpec) {
+        for (let nm = 400; nm <= 760; nm += 120) {
+            ctx.strokeStyle = board.colors.border;
+            ctx.beginPath();
+            ctx.moveTo(lp(nm), specY + specH);
+            ctx.lineTo(lp(nm), specY + specH + 4);
+            ctx.stroke();
+            ctx.fillStyle = board.colors.muted;
+            ctx.textAlign = 'center';
+            ctx.fillText(String(nm), lp(nm), specY + specH + 15);
+        }
+    }
+    ctx.restore();
+    for (let n2 = n1 + 1; n2 <= maxN; n2 += 1) {
         const lamNm = lambdaNmFor(n2);
         const color = wavelengthToColor(lamNm);
-        const xPos = specX + ((n2 - n1 - 0.5) / Math.max(1, maxN - n1)) * specW;
+        const xPos = lp(Math.max(380, Math.min(780, lamNm)));
+        ctx.save();
         ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.moveTo(xPos, specY - 10);
-        ctx.lineTo(xPos, specY + specH + 10);
+        ctx.moveTo(xPos, specY - 6);
+        ctx.lineTo(xPos, specY + specH + 6);
         ctx.stroke();
-        ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
-        ctx.font = '9px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(
-            `${lamNm.toFixed(0)}nm`,
-            xPos,
-            specY + specH + 24 + ((n2 - n1 - 1) % 3) * 14,
-            Math.min(48, (2.9 * specW) / (maxN - n1))
+        ctx.restore();
+        placer.draw(
+            `${lamNm.toFixed(0)} nm`,
+            { x: xPos, y: compactSpec ? specY + specH + 4 : specY - (n2 % 2 === 0 ? 4 : 16) },
+            {
+                side: compactSpec ? (n2 % 2 === 0 ? 'below' : 'right') : 'above',
+                color,
+                font: '9px monospace',
+                gap: 2
+            }
         );
     }
-    ctx.textAlign = 'left';
-    ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
-    ctx.font = '11px sans-serif';
-    ctx.fillText('发射光谱 (波长)', specX, specY - 16);
-
-    drawBoardValues(ctx, w, isDark, [seriesName, `n₁ = ${n1}`, `n_max = ${maxN}`, `谱线 ${maxN - n1} 条`]);
 }
 
 export function drawBohrOrbitScene(o: ModernSceneOptions): void {

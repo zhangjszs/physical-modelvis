@@ -169,5 +169,31 @@ export const inclineRig: SceneRig = {
         const angleRad = geometryFor(params, result).angleRad;
         const along = acceleration.x * Math.cos(angleRad) - acceleration.y * Math.sin(angleRad);
         if (along !== h.acceleration) updateAcceleration(h, angleRad, acceleration);
+    },
+
+    /**
+     * 直接操作（WP05）：拖斜面板下端 = 改倾角 `theta`。
+     *
+     * 面板绕自身中心旋转且长度固定，下端点为 (x, centerY) 处的切向端点，
+     * 因此 `atan2(centerY − y, x)` 恰好就是倾角 —— 拖到哪就是多少度，
+     * 同时引擎会按新角度重解加速度与运动。
+     */
+    dragHandles(handles, params, result) {
+        const h = handles as InclineRigHandles;
+        return [
+            {
+                id: 'incline-angle',
+                object: h.planeHandles.panel,
+                param: 'theta',
+                plane: 'xy' as const,
+                cursor: 'ns-resize',
+                origin: () => new THREE.Vector3(0, geometryFor(params, result).centerY, 0),
+                toValue: point => {
+                    const geometry = geometryFor(params, result);
+                    return (Math.atan2(geometry.centerY - point.y, point.x) * 180) / Math.PI;
+                },
+                label: value => `倾角 θ = ${value.toFixed(0)}°`
+            }
+        ];
     }
 };

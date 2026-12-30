@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-30T11:57:37.004Z",
+  "capability": {
+    "models": 114,
+    "routes": 114
+  },
+  "projectile": {
+    "analytic": 247,
+    "euler": {
+      "s1": {
+        "points": 248,
+        "maxAbsDY": 0.12102999999986333,
+        "maxAbsDVy": 1.2434497875801753e-13
+      },
+      "s2": {
+        "points": 248,
+        "maxAbsDY": 0.06051499999944539,
+        "maxAbsDVy": 2.6290081223123707e-13
+      },
+      "s8": {
+        "points": 248,
+        "maxAbsDY": 0.015128750000803354,
+        "maxAbsDVy": 5.222489107836736e-13
+      }
+    },
+    "rk4": {
+      "s1": {
+        "points": 248,
+        "maxAbsDY": 1.3677947663381929e-13,
+        "maxAbsDVy": 1.2434497875801753e-13
+      }
+    },
+    "analyticVsRk4Meta": "numerical"
+  },
+  "spring": {
+    "rk4Err": {
+      "s1": 2.958003972874934e-7,
+      "s5": 4.713274215362162e-10,
+      "s20": 1.84297022087776e-12
+    }
+  },
+  "routeSample": {
+    "projectile": "analytical",
+    "em-combined-field": "boris",
+    "vertical-circle": "rk4"
+  }
+}

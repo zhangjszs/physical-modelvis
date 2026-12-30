@@ -33,6 +33,8 @@ import {
     arrowHead,
     clearScene
 } from './renderingUtils';
+import { createBoardLayout } from './boardLayout';
+import { createLabelPlacer, drawVector } from './boardKit';
 
 export interface MechanicsSceneOptions {
     ctx: CanvasRenderingContext2D;
@@ -343,13 +345,38 @@ export function drawSimplePendulumScene(
         (position ? Math.atan2(position.x, -position.y) : null) ??
         angleRad0 * Math.cos(omega0 * currentTime) * (damping > 0 ? Math.exp(-damping * currentTime * 0.5) : 1);
 
-    // 布局
-    const pivotX = width * 0.5;
-    const pivotY = 80;
-    const bobR = 18 + mass * 2;
-    // 屏幕缩放以最低点的摆球外缘为界；物理长度、当前位置与速度标尺不变。
-    const bottomClearance = Math.max(1, height - pivotY - bobR - 8);
-    const ropeLen = Math.min(height * 0.5, L * 180, bottomClearance);
+    // 布局：统一板书版面（标题 / 读数 / 绘制区 / 图例 / 公式结论）
+    const probeVelocity =
+        velocity ?? (!channels && !recordedTitle ? getFrame(simulationResult, currentTime)?.velocity : null);
+    const speedNow = probeVelocity ? Math.hypot(probeVelocity.x, probeVelocity.y) : null;
+    const board = createBoardLayout(ctx, width, height, isDark, {
+        title: recordedTitle ?? '单摆：简谐运动',
+        subtitle: `L = ${L} m · θ₀ = ${angleDeg}° · m = ${mass} kg · g = ${g.toFixed(2)} m/s²${damping > 0 ? ` · 阻尼 = ${damping}` : ''}`,
+        readouts: [
+            { label: 't', value: `${currentTime.toFixed(3)} s` },
+            { label: 'θ', value: `${((theta * 180) / Math.PI).toFixed(1)}°` },
+            { label: 'T', value: `${T.toFixed(3)} s` },
+            {
+                label: 'v',
+                value: speedNow === null ? '—' : `${speedNow.toFixed(2)} m/s`,
+                color: quantityColor('velocity', isDark)
+            }
+        ],
+        legend: [
+            { label: '已发生轨迹', color: quantityColor('velocity', isDark), style: 'solid' },
+            { label: '预测轨迹', color: mutedColor(isDark), style: 'dashed' },
+            { label: '速度 v', color: quantityColor('velocity', isDark), style: 'solid' },
+            { label: '拉力 T / 重力 mg', color: quantityColor('appliedForce', isDark), style: 'dashdot' }
+        ],
+        formula: 'T = 2π√(L/g)    θ(t) = θ₀cos(√(g/L)·t)    Eₖ + Eₚ = 常量',
+        conclusion: `小角度周期 2π√(L/g) = ${Tsmall.toFixed(3)}s；实测周期 T = ${T.toFixed(3)}s（${Tsource}）。摆长越长周期越大，与摆球质量无关。`
+    });
+    const plot = board.plot;
+    const pivotX = plot.x + plot.w * 0.48;
+    const pivotY = plot.y + 52;
+    const bobR = 14 + Math.min(6, mass * 2);
+    const bottomClearance = Math.max(1, plot.y + plot.h - pivotY - bobR - 10);
+    const ropeLen = Math.min(plot.h * 0.72, L * 180, bottomClearance);
     const scale = ropeLen / Math.max(L, Number.EPSILON);
     const trace = opts.recordedTracePairs ?? simulationResult?.trajectories[0];
     const showTrace = opts.scientificTrace !== false && Boolean(trace?.length);
@@ -364,21 +391,22 @@ export function drawSimplePendulumScene(
         );
     }
     if ((recordedTitle || channels) && !position) {
+        board.drawChrome();
         if (recordedTitle) {
-            drawTitle(ctx, `${currentTime.toFixed(3)} s：此时刻无观测数据`, width, isDark);
-            if (showTrace) drawHud(ctx, isDark, traceLegendRows(true));
-        } else drawEmptyState(ctx, width, height, isDark);
+            ctx.save();
+            ctx.fillStyle = mutedColor(isDark);
+            ctx.font = '13px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`${currentTime.toFixed(3)} s：此时刻无观测数据`, width / 2, plot.y + plot.h / 2);
+            ctx.restore();
+        }
         return;
     }
     const bobX = pivotX + (position ? scale * position.x : ropeLen * Math.sin(theta));
     const bobY = pivotY + (position ? -scale * position.y : ropeLen * Math.cos(theta));
 
-    drawTitle(
-        ctx,
-        recordedTitle ?? `单摆: T = ${T.toFixed(3)}s (${Tsource})  |  2π√(L/g) = ${Tsmall.toFixed(3)}s`,
-        width,
-        isDark
-    );
+    board.drawChrome();
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
 
     // 支架
     ctx.fillStyle = isDark ? '#475569' : '#94a3b8';
@@ -442,16 +470,14 @@ export function drawSimplePendulumScene(
     if (visualVelocity && speed !== null && speed > 0) {
         const dy = channels ? -visualVelocity.y : visualVelocity.y;
         const k = Math.min(pixelsPerMps, maxPixels / speed);
-        drawArrow(
-            ctx,
-            bobX,
-            bobY,
-            bobX + visualVelocity.x * k,
-            bobY + dy * k,
-            quantityColor('velocity', isDark),
-            QUANTITY_SEMANTICS.velocity.symbol,
-            { dash: QUANTITY_SEMANTICS.velocity.dash }
-        );
+        drawVector(ctx, {
+            from: { x: bobX, y: bobY },
+            to: { x: bobX + visualVelocity.x * k, y: bobY + dy * k },
+            color: quantityColor('velocity', isDark),
+            label: QUANTITY_SEMANTICS.velocity.symbol,
+            placer,
+            labelSide: 'right'
+        });
     }
     const velocityLegend = {
         label: quantityLegend('velocity'),
@@ -472,10 +498,24 @@ export function drawSimplePendulumScene(
 
     const force = QUANTITY_SEMANTICS.appliedForce;
     const forceColor = quantityColor('appliedForce', isDark);
-    drawArrow(ctx, bobX + bobR + 8, bobY, bobX + bobR + 8, bobY + 50, forceColor, 'mg', { dash: force.dash });
+    drawVector(ctx, {
+        from: { x: bobX + bobR + 8, y: bobY },
+        to: { x: bobX + bobR + 8, y: bobY + 50 },
+        color: forceColor,
+        dash: force.dash,
+        label: 'mg',
+        placer,
+        labelSide: 'right'
+    });
     const tensionDir = { x: (pivotX - bobX) / ropeLen, y: (pivotY - bobY) / ropeLen };
-    drawArrow(ctx, bobX, bobY, bobX + tensionDir.x * 50, bobY + tensionDir.y * 50, forceColor, 'T', {
-        dash: force.dash
+    drawVector(ctx, {
+        from: { x: bobX, y: bobY },
+        to: { x: bobX + tensionDir.x * 50, y: bobY + tensionDir.y * 50 },
+        color: forceColor,
+        dash: force.dash,
+        label: 'T',
+        placer,
+        labelSide: 'left'
     });
 
     // 能量条: 优先用引擎 pe_t/ke_t 图表 (动能=½mv² 机械能守恒精确), 回退原近似
@@ -509,10 +549,10 @@ export function drawSimplePendulumScene(
     const KE = KE_engine ?? 0.5 * mass * v * v;
     const PE = PE_engine ?? mass * g * h;
     const totalE = mass * g * L * (1 - Math.cos(angleRad0));
-    const barX = width * 0.78;
-    const barW = 28;
-    const barH = height * 0.45;
-    const barTop = height * 0.2;
+    const barW = 20;
+    const barH = Math.max(90, plot.h * 0.52);
+    const barX = plot.x + plot.w - 74;
+    const barTop = plot.y + 16;
 
     // 总能量
     ctx.fillStyle = isDark ? 'rgba(100,116,139,0.2)' : 'rgba(203,213,225,0.3)';
@@ -530,30 +570,12 @@ export function drawSimplePendulumScene(
     ctx.fill();
     // 标签
     ctx.fillStyle = RED;
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(`PE=${PE.toFixed(2)}J`, barX + barW + 6, barTop + barH - 4);
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`Eₚ=${PE.toFixed(2)}J`, barX - 5, barTop + barH - 4);
     ctx.fillStyle = GREEN;
-    ctx.fillText(`KE=${KE.toFixed(2)}J`, barX + barW + 6, barTop + barH - peH - 4);
+    ctx.fillText(`Eₖ=${KE.toFixed(2)}J`, barX - 5, barTop + barH - peH - 4);
 
-    drawHud(ctx, isDark, [
-        { label: 't', value: `${currentTime.toFixed(3)} s` },
-        { label: 'θ', value: channels && angle === null ? '—' : `${((theta * 180) / Math.PI).toFixed(1)}°` },
-        { label: 'T', value: `${T.toFixed(3)} s (${Tsource})` },
-        velocityLegend,
-        scaleLegend,
-        ...(showTrace ? traceLegendRows(false) : []),
-        { label: quantityLegend('appliedForce'), value: '仅示意方向' }
-    ]);
-    drawInfoBar(
-        ctx,
-        width,
-        height,
-        `L=${L}m  θ₀=${angleDeg}°  T(${Tsource})=${T.toFixed(3)}s  2π√(L/g)=${Tsmall.toFixed(3)}s${
-            damping > 0 ? `  阻尼=${damping}` : ''
-        }`,
-        isDark
-    );
     if (!simulationResult) drawEmptyState(ctx, width, height, isDark);
 }
 

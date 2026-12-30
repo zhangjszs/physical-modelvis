@@ -1,0 +1,15 @@
+92f4b534585ae6f236ccce7d3f1e0636b81d7a802dd8b8ff67d33432e6cc9ffd  ./evidence/core-tests.json
+274e7301d318acbad450504d754fb6d32d8e8b9bc0ffdaad4b3861603f12fcc7  ./evidence/integrator-error-evidence.json
+d133fb805793c52ed6bfbf0e4fb7b0f29eb4a1b3699502721469039dd4388be6  ./evidence/parity-run1.log
+c0a207ab50b5be1da877e9170fe67c8966caf670a997741e9d62216d729cf163  ./evidence/parity-run2.log
+8e91b25e136cb3f9c123c418436268416605630e57e37e52aa8d8f063a33cdc2  ./evidence/patch-applycheck.log
+3196fb6f323acf0b2452b1c4d77dca3fe2e11faa8c37fa7b095d658307484fcb  ./evidence/patch-verify.log
+dcaa5f1ff87f09febf71b25ca7219c6e87bc3e841ce51be76527632b000610b5  ./evidence/precheck.log
+226efd16a1accd5c2c356392aae5b8729d2d6d3576116768998538c115853751  ./evidence/viz-tests.json
+af058b85a535134268985741f046f82bcfc5ed8b8e7dd1372c18621f1ef06644  ./evidence/wp07-inc1-cumulative.patch.sha256
+e2ecb67907ff846011ef86cb23f7d97cc119f3c65cf9193b4f3982210bde292a  ./evidence/wp07-solver-golden-baseline.json
+b80be216f7d607a3f6d909434d94af95bf77f9c74c9d1a6fb27e862005cbde20  ./model-solver-audit.json
+b96892a80b68a9aa2a1dd7468e66aca1cbd2202992c20726777d9ff8ae879a5e  ./SOLVER-CAPABILITY-TABLE.md
+97cf83d728708e61c2dbff42ef979f3f4d74a4e873292e3e44db892e12d90dc0  ./SOLVER-MIGRATION-LIST.md
+faa48ee47f0852360c49dbee5c82b5735405c7788817e58e73ca02d6ba117fba  ./wp07-inc1-cumulative.patch
+0908bf55cfcb7c0b3f9c4ef09501c62d8e3038e9047632e44f6d643c417dc8e2  ./WP07-INCREMENT1-REPORT.md

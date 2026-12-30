@@ -66,6 +66,7 @@ export function ParameterPanel({ onRunSimulation, onScheduleSimulation }: Parame
                     min={param.min}
                     max={param.max}
                     step={param.step}
+                    scale={param.scale}
                     liveUpdate={liveUpdate}
                     onChange={v => handleChange(param, v)}
                 />

@@ -5,7 +5,6 @@
  *   1. drawSoundWaveformScene    — 声波波形 (疏密波 + f, λ, v 标注)
  *   2. drawWaterDiffractionScene — 水波单缝衍射 (直传 vs 衍射扩散)
  *   3. drawDopplerScene          — 多普勒效应 (运动声源 + 疏密波前)
- *   4. drawDoubleSlitScene       — 双缝干涉 (杨氏实验 + I(x) 包络)
  *   5. drawSingleSlitScene       — 单缝衍射 (I(θ) 曲线 + 中央明纹)
  *   6. drawThinFilmScene         — 薄膜干涉 (截面+等厚条纹)
  *
@@ -21,7 +20,6 @@ import {
     clearScene,
     drawTitle,
     drawSubtitle,
-    drawBoardValues,
     clamp,
     roundRectPath,
     drawArrow,
@@ -30,6 +28,8 @@ import {
     drawInfoBar,
     interpSeries
 } from './renderingUtils';
+import { createBoardLayout } from './boardLayout';
+import { createLabelPlacer, drawVector, drawReferenceLine, drawKeyMoment } from './boardKit';
 
 // ========== 共享类型 ==========
 
@@ -48,7 +48,6 @@ export interface WaveOptSceneOptions {
 const BLUE = '#3b82f6';
 const GREEN = '#22c55e';
 const ORANGE = '#f59e0b';
-const RED = '#ef4444';
 const PURPLE = '#a855f7';
 
 // ========== 1. 声波波形 ==========
@@ -65,6 +64,23 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
     const centerY = h / 2;
     const k = (2 * Math.PI) / Math.max(lambda, 1);
     const omega = 2 * Math.PI * freq;
+    /**
+     * 空间-屏幕比例: 1 m = 40 px (与下方 λ 标注 `lambda * 40` 同一口径)。
+     *
+     * 行波快照 y(x) = A·sin(k·x_m − ω·t) 中的 x 是**米**, 画布 x 是**像素**,
+     * 必须经 PX_PER_METER 换算。旧实现直接用 vPx = ω/k = v (m/s) 当 px/s,
+     * 于是每前进 1 px 对应 1/v 秒 —— 默认 f=440 Hz 时 1/340 s≈2.94 ms 与周期
+     * 2.27 ms 同量级错拍, 波形被采样成恒定相位, 画面退化为一条直线。
+     */
+    const PX_PER_METER = 40;
+    /**
+     * 空间比例自适应: 保证一个波长至少 24 px, 否则高频 (λ≈3 px) 会被逐像素采样
+     * 成锯齿/直线。比例变化不影响物理量, 只改变"演示缩放", 并在画布上标注实际比例。
+     */
+    const MIN_WAVELENGTH_PX = 24;
+    const zoomFactor = Math.min(40, Math.max(1, MIN_WAVELENGTH_PX / Math.max(1e-9, lambda * PX_PER_METER)));
+    const pxPerMeter = PX_PER_METER * zoomFactor;
+    const tAt = (xPx: number): number => t - xPx / (waveSpeed * pxPerMeter);
 
     // 引擎波形 (时域, ms 轴): y(x) = engine_wave[(t - x/v) mod duration] — 行波快照等效时移
     // 波形数组已含 duration 跨度, 用二分+线性插值采样
@@ -106,15 +122,12 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
     ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    // 屏幕行波速度 (px/s): 原公式 sin(k·x - ω·t) 中 ω/k 决定快照平移速度
-    const vPx = omega / k;
     for (let x = 0; x < w; x++) {
         let y: number;
         if (enginePts) {
-            const tEng = t - x / vPx;
-            y = centerY + amp * sampleWave(tEng);
+            y = centerY + amp * sampleWave(tAt(x));
         } else {
-            y = centerY + amp * Math.sin(k * x - omega * t);
+            y = centerY + amp * Math.sin(k * (x / pxPerMeter) - omega * t);
         }
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
@@ -122,7 +135,7 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
     ctx.stroke();
 
     // 波长标注 (一个完整周期)
-    const pixelLambda = lambda * 40;
+    const pixelLambda = lambda * pxPerMeter;
     if (pixelLambda > 20 && pixelLambda < w) {
         ctx.strokeStyle = isDark ? '#fbbf24' : '#d97706';
         ctx.setLineDash([4, 4]);
@@ -139,56 +152,113 @@ export function drawSoundWaveformScene(o: WaveOptSceneOptions) {
         ctx.textAlign = 'left';
     }
 
-    // HUD
+    // HUD: 频率/波速/波长 + 采样信息 (采样间隔与每周期点数决定波形是否可信)
+    const engMax = simulationResult?.diagnostics?.maxValues as Record<string, number> | undefined;
+    const sampleIntervalMs = engMax?.['sampleIntervalMs'];
+    const samplesPerPeriod = engMax?.['samplesPerPeriod'];
     drawSubtitle(ctx, `频率 f = ${freq.toFixed(0)} Hz`, 20, h - 80, isDark);
     drawSubtitle(ctx, `波速 v = ${waveSpeed} m/s`, 20, h - 60, isDark);
     drawSubtitle(ctx, `波长 λ = v/f = ${lambda.toFixed(3)} m`, 20, h - 40, isDark);
+    // 横轴为空间距离, 且为演示比例 (非等比实景), 需明示
+    drawSubtitle(ctx, `横轴: 距离 x (演示比例 1 m = ${pxPerMeter.toFixed(0)} px)`, 20, h - 100, isDark);
+    if (sampleIntervalMs !== undefined && samplesPerPeriod !== undefined) {
+        const undersampled = samplesPerPeriod < 8;
+        ctx.fillStyle = undersampled ? '#ef4444' : isDark ? '#94a3b8' : '#64748b';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(
+            `引擎采样: Δt = ${sampleIntervalMs.toFixed(3)} ms · 每周期 ${samplesPerPeriod.toFixed(1)} 点${undersampled ? ' (采样不足, 波形混叠)' : ''}`,
+            20,
+            h - 120
+        );
+    }
+    if (Math.abs(amp * (params['amplitude'] ?? 1)) < 0.5) {
+        // 零振幅不是"画不出来": 静止介质就是一条基线, 必须说明而不是让人误以为渲染失败
+        ctx.fillStyle = isDark ? '#fbbf24' : '#b45309';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('振幅 A = 0 · 无声波 (介质无位移)', 20, h - 140);
+    }
 }
 
 // ========== 2. 水波+单缝衍射 ==========
 
 export function drawWaterDiffractionScene(o: WaveOptSceneOptions) {
     const { ctx, width: w, height: h, isDark, params, currentTime: t, simulationResult } = o;
-    clearScene(ctx, w, h, isDark);
     const lambda = Math.max(0.5, params.wavelength ?? 4);
     const slitWidth = Math.max(0.5, params.slitWidth ?? 5);
-    const borderTop = 48,
-        borderBottom = h - 47;
-    const sourceY = (borderTop + borderBottom) / 2;
-    const slitX = w * 0.46;
-    const radius = Math.max(1, Math.min(w * 0.49, (borderBottom - borderTop) / 2));
-    const scale = Math.min(radius / Math.max(12, lambda * 3), (radius * 1.65) / slitWidth);
-    const pitch = lambda * scale;
-    const gap = slitWidth * scale;
-    // 水池背景
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, isDark ? '#0c4a6e' : '#bae6fd');
-    grad.addColorStop(1, isDark ? '#082f49' : '#7dd3fc');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    drawTitle(ctx, '水波单缝衍射', w, isDark, { size: 18, y: 29 });
     const engMax = simulationResult?.diagnostics?.maxValues;
     const ratio = engMax?.['ratio'] ?? slitWidth / lambda;
     const halfWidthDeg = engMax?.['halfWidthAngle'];
     const mode = ratio < 2 ? '明显衍射' : '近似直线传播';
-    // 同一厘米比例和相位；波前向右传播，速度仅供演示。
+    const spread = halfWidthDeg ?? (ratio < 2 ? 26 : 8);
+
+    const board = createBoardLayout(ctx, w, h, isDark, {
+        title: '水波衍射：缝宽与波长的关系',
+        subtitle: `λ = ${lambda} cm · 缝宽 a = ${slitWidth} cm · a/λ = ${ratio.toFixed(1)}`,
+        readouts: [
+            { label: 'λ', value: `${lambda} cm` },
+            { label: 'a', value: `${slitWidth} cm` },
+            { label: 'a/λ', value: ratio.toFixed(1) },
+            { label: '半宽', value: halfWidthDeg === undefined ? '—' : `${halfWidthDeg.toFixed(1)}°` }
+        ],
+        legend: [
+            { label: '已传播波前', color: '#38bdf8', style: 'solid' },
+            { label: '波前（下一时刻）', color: '#7dd3fc', style: 'dashed' },
+            { label: '衍射边界', color: '#22d3ee', style: 'dashed' }
+        ],
+        formula: 'sinθ ≈ λ/a    a ≲ λ 时衍射明显',
+        conclusion:
+            halfWidthDeg === undefined
+                ? `a/λ = ${ratio.toFixed(1)}：${mode}。`
+                : `a/λ = ${ratio.toFixed(1)}：${mode}，主极大半宽约 ${halfWidthDeg.toFixed(1)}°；缝越窄、波长越长，衍射越明显。`
+    });
+    board.drawChrome();
+
+    const plot = board.plot;
+    ctx.save();
+    // 水池背景
+    const grad = ctx.createLinearGradient(0, plot.y, 0, plot.y + plot.h);
+    grad.addColorStop(0, isDark ? '#0c4a6e' : '#bae6fd');
+    grad.addColorStop(1, isDark ? '#082f49' : '#7dd3fc');
+    ctx.fillStyle = grad;
+    roundRectPath(ctx, plot.x, plot.y, plot.w, plot.h, 6);
+    ctx.fill();
+    ctx.clip();
+
+    const borderTop = plot.y + 8;
+    const borderBottom = plot.y + plot.h - 8;
+    const sourceY = (borderTop + borderBottom) / 2;
+    const slitX = plot.x + plot.w * 0.36;
+    const radius = Math.max(80, plot.x + plot.w - slitX - 4);
+    const pitch = Math.max(7, Math.min(18, plot.w / 30));
+    const scale = pitch / Math.max(0.5, lambda);
+    const gap = Math.max(3, slitWidth * scale);
     const phase = (t * 1.25) % 1;
+
+    // 入射平面波
     ctx.strokeStyle = isDark ? '#7dd3fc' : '#0369a1';
-    ctx.lineWidth = 1.5;
-    for (let x = slitX - (1 - phase) * pitch; x > 6; x -= pitch) {
+    ctx.globalAlpha = 0.75;
+    ctx.lineWidth = 1.4;
+    for (let x = slitX - (1 - phase) * pitch; x > plot.x + 4; x -= pitch) {
         ctx.beginPath();
-        ctx.moveTo(x, borderTop);
-        ctx.lineTo(x, borderBottom);
+        ctx.moveTo(x, borderTop + 6);
+        ctx.lineTo(x, borderBottom - 6);
         ctx.stroke();
     }
+    ctx.globalAlpha = 1;
+
+    // 挡板与缝
     ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
     ctx.fillRect(slitX - 3, borderTop, 6, sourceY - gap / 2 - borderTop);
     ctx.fillRect(slitX - 3, sourceY + gap / 2, 6, borderBottom - sourceY - gap / 2);
+
+    // 出射波前：a/λ 小时圆形扩散，否则近似直传
     ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
+    ctx.lineWidth = 1.4;
     for (let r = phase * pitch; r < radius; r += pitch) {
-        ctx.beginPath();
         ctx.globalAlpha = 1 - (0.55 * r) / radius;
+        ctx.beginPath();
         if (ratio < 2) ctx.arc(slitX, sourceY, r, -Math.PI / 2, Math.PI / 2);
         else {
             ctx.moveTo(slitX + r, sourceY - gap / 2);
@@ -197,16 +267,49 @@ export function drawWaterDiffractionScene(o: WaveOptSceneOptions) {
         ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
+
+    // 衍射边界与角度标注
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
+    const rad = (spread * Math.PI) / 180;
+    const maxByX = (plot.x + plot.w - slitX - 8) / Math.max(1e-6, Math.cos(rad));
+    const maxByY = Math.min(sourceY - borderTop - 6, borderBottom - sourceY - 6) / Math.max(1e-6, Math.sin(rad));
+    const rayLen = Math.max(24, Math.min(maxByX, maxByY));
+    for (const sign of [-1, 1]) {
+        drawReferenceLine(ctx, {
+            from: { x: slitX, y: sourceY },
+            to: { x: slitX + rayLen * Math.cos(rad), y: sourceY + sign * rayLen * Math.sin(rad) },
+            color: '#22d3ee',
+            dash: [6, 5],
+            placer,
+            label: sign > 0 ? `θ ≈ ${spread.toFixed(1)}°` : '',
+            labelSide: 'right'
+        });
+    }
+    drawKeyMoment(ctx, {
+        at: { x: slitX, y: sourceY },
+        color: '#f8fafc',
+        label: '单缝',
+        placer,
+        side: 'left',
+        radius: 3.5
+    });
+
+    const infoY = plot.y + plot.h - 8;
+    ctx.save();
+    ctx.font = '10px sans-serif';
     ctx.fillStyle = isDark ? '#e0f2fe' : '#0c4a6e';
-    ctx.font = '13px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(`λ = ${lambda} cm   ·   a = ${slitWidth} cm`, w / 2, h - 26, w - 12);
-    ctx.fillText(
-        `a/λ = ${ratio.toFixed(1)} | ${mode}${halfWidthDeg !== undefined ? ` | 主极大半宽 ${halfWidthDeg.toFixed(1)}°` : ''}`,
-        w / 2,
-        h - 9,
-        w - 12
-    );
+    ctx.textAlign = 'left';
+    ctx.fillText(`缝宽 a = ${slitWidth} cm`, plot.x + 8, infoY);
+    ctx.restore();
+    if (!simulationResult) {
+        ctx.save();
+        ctx.fillStyle = isDark ? '#e0f2fe' : '#0c4a6e';
+        ctx.font = '13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('点击「运行仿真」生成衍射波前', plot.x + plot.w / 2, plot.y + plot.h / 2);
+        ctx.restore();
+    }
 }
 
 // 波动与光学
@@ -427,132 +530,148 @@ export function drawDopplerScene(o: WaveOptSceneOptions) {
     );
 }
 
-// ========== 4. 双缝干涉 ==========
-
-export function drawDoubleSlitScene(o: WaveOptSceneOptions) {
-    const { ctx, width: w, height: h, isDark, params } = o;
-    clearScene(ctx, w, h, isDark);
-    drawTitle(ctx, '杨氏双缝干涉', w, isDark, { size: 20, y: 32 });
-
-    const lambda = params.wavelength ?? 5;
-    const d = params.slitDistance ?? 20;
-    const L = params.screenDistance ?? 400;
-    const slitX = w * 0.3;
-    const screenX = slitX + 220;
-
-    // 光源
-    ctx.fillStyle = isDark ? '#ef4444' : '#dc2626';
-    ctx.beginPath();
-    ctx.arc(30, h / 2, 8, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.fillStyle = isDark ? '#f1f5f9' : '#1e293b';
-    ctx.font = '12px sans-serif';
-    ctx.fillText('激光', 18, h / 2 - 16);
-
-    // 双缝挡板
-    ctx.fillStyle = isDark ? '#475569' : '#94a3b8';
-    const slitSep = d * 3;
-    ctx.fillRect(slitX - 3, 40, 6, h / 2 - slitSep / 2 - 40);
-    ctx.fillRect(slitX - 3, h / 2 - slitSep / 2, 6, slitSep);
-    ctx.fillRect(slitX - 3, h / 2 + slitSep / 2, 6, h - h / 2 - slitSep / 2 - 40);
-
-    // 屏幕
-    ctx.fillStyle = isDark ? '#1e293b' : '#e2e8f0';
-    ctx.fillRect(screenX, 40, 4, h - 80);
-
-    // 干涉条纹
-    ctx.font = '10px sans-serif';
-    ctx.textAlign = 'left';
-    const screenH = h - 80;
-    for (let py = 0; py < screenH; py++) {
-        const y = 40 + py - h / 2;
-        const theta = Math.atan(y / L);
-        const pathDiff = d * Math.sin(theta);
-        const intensity = Math.cos((Math.PI * pathDiff) / lambda) ** 2;
-        const yPx = py + 40;
-        const r = Math.floor(255 * intensity);
-        ctx.fillStyle = `rgb(${r},${r * 0.9},${Math.floor(r * 0.3)})`;
-        ctx.fillRect(screenX, yPx, 4, 1);
-    }
-    ctx.textAlign = 'left';
-
-    // 上方显示光强曲线
-    const curveW = screenX - slitX - 10;
-    ctx.strokeStyle = isDark ? '#fbbf24' : '#d97706';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    for (let py = 0; py < screenH; py++) {
-        const y = py - screenH / 2;
-        const theta = Math.atan(y / L);
-        const pathDiff = d * Math.sin(theta);
-        const intensity = Math.cos((Math.PI * pathDiff) / lambda) ** 2;
-        const x = slitX + 10 + intensity * curveW;
-        if (py === 0) ctx.moveTo(x, 40 + py);
-        else ctx.lineTo(x, 40 + py);
-    }
-    ctx.stroke();
-    ctx.fillStyle = isDark ? '#fbbf24' : '#d97706';
-    ctx.font = '10px sans-serif';
-    ctx.fillText('I(x)', slitX + 10, 50);
-
-    drawSubtitle(ctx, `λ=${lambda} d=${d} L=${L} Δx=λL/d`, 20, h - 20, isDark);
-}
-
 // ========== 5. 单缝衍射 ==========
 
 export function drawSingleSlitScene(o: WaveOptSceneOptions) {
-    const { ctx, width: w, height: h, isDark, params } = o;
-    clearScene(ctx, w, h, isDark);
-    drawTitle(ctx, '单缝衍射', w, isDark, { size: 20, y: 32 });
-
+    const { ctx, width: w, height: h, isDark, params, simulationResult } = o;
     const a = params.slitWidth ?? 15;
     const lambda = params.wavelength ?? 5;
     const L = params.screenDistance ?? 400;
+    const mv = simulationResult?.diagnostics?.maxValues;
+    const theta1Deg = typeof mv?.['theta1Deg'] === 'number' ? mv['theta1Deg'] : null;
+    const centralWidth = typeof mv?.['centralWidthMm'] === 'number' ? mv['centralWidthMm'] : null;
+    const secondary = typeof mv?.['secondaryPeakCount'] === 'number' ? mv['secondaryPeakCount'] : null;
+    const curve = simulationResult ? chartsOf(simulationResult, 'single-slit')?.intensity_angle : undefined;
 
-    // 单缝
+    const board = createBoardLayout(ctx, w, h, isDark, {
+        title: '单缝衍射：中央明纹与光强分布',
+        subtitle: `缝宽 a = ${a} mm · λ = ${lambda} nm · 缝屏距 L = ${L} m`,
+        readouts: [
+            { label: 'a', value: `${a} mm` },
+            { label: 'λ', value: `${lambda} nm` },
+            { label: '第一极小 θ₁', value: theta1Deg === null ? '—' : `${theta1Deg.toFixed(2)}°`, color: '#fb923c' },
+            { label: '中央明纹宽', value: centralWidth === null ? '—' : `${centralWidth.toFixed(2)} mm` },
+            { label: '次级明纹', value: secondary === null ? '—' : `${secondary} 条` }
+        ],
+        legend: [
+            { label: '光强 I(θ)', color: '#fb923c', style: 'solid' },
+            { label: '第一极小 θ₁ = ±λ/a', color: '#22d3ee', style: 'dashed' }
+        ],
+        formula: 'I(θ) = I₀(sinβ/β)²    β = πa·sinθ/λ    sinθ₁ = λ/a',
+        conclusion:
+            theta1Deg === null
+                ? '运行仿真后由引擎给出第一极小角与中央明纹宽度。'
+                : `第一极小出现在 ±${theta1Deg.toFixed(2)}°，中央明纹宽 ${centralWidth?.toFixed(2)} mm；缝越窄，中央明纹越宽。`
+    });
+    board.drawChrome();
+
+    const plot = board.plot;
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
+    const slitX = plot.x + plot.w * 0.26;
+    const screenX = plot.x + plot.w * 0.58;
+    const midY = plot.y + plot.h / 2;
+    const stripTop = plot.y + 12;
+    const stripH = plot.h - 24;
+    const gapPx = Math.max(4, Math.min(34, 34 - Math.log10(Math.max(0.005, a)) * 8));
+
+    // 入射平行光
+    ctx.save();
+    ctx.strokeStyle = 'rgba(239,68,68,0.55)';
+    ctx.lineWidth = 1.2;
+    for (let y = stripTop + 10; y < stripTop + stripH; y += 14) {
+        ctx.beginPath();
+        ctx.moveTo(plot.x + 10, y);
+        ctx.lineTo(slitX - 8, y);
+        ctx.stroke();
+    }
+    // 挡板
     ctx.fillStyle = isDark ? '#475569' : '#94a3b8';
-    const slitPos = w * 0.3;
-    const slitPx = a * 4;
-    ctx.fillRect(slitPos - 3, 40, 6, h / 2 - slitPx / 2 - 40);
-    ctx.fillRect(slitPos - 3, h / 2 + slitPx / 2, 6, h - h / 2 - slitPx / 2 - 40);
+    ctx.fillRect(slitX - 3, stripTop, 6, midY - gapPx / 2 - stripTop);
+    ctx.fillRect(slitX - 3, midY + gapPx / 2, 6, stripTop + stripH - midY - gapPx / 2);
+    ctx.restore();
+    placer.draw(
+        '单缝',
+        { x: slitX, y: stripTop },
+        { side: 'below', color: board.colors.muted, font: '10px sans-serif' }
+    );
 
-    // 屏幕条纹
-    const screenX = slitPos + 200;
-    ctx.fillStyle = isDark ? '#1e293b' : '#e2e8f0';
-    ctx.fillRect(screenX, 40, 4, h - 80);
+    // 屏
+    ctx.save();
+    ctx.fillStyle = isDark ? '#0b1220' : '#0f172a';
+    ctx.fillRect(screenX, stripTop, 12, stripH);
+    ctx.strokeStyle = board.colors.border;
+    ctx.strokeRect(screenX, stripTop, 12, stripH);
+    ctx.restore();
 
-    const screenH = h - 80;
-    const intensities: number[] = [];
-    for (let py = 0; py < screenH; py++) {
-        const y = py - screenH / 2;
-        const theta = Math.atan(y / L);
-        const beta = (Math.PI * a * Math.sin(theta)) / lambda;
-        const intensity = beta === 0 ? 1 : Math.sin(beta) / beta;
-        const I = intensity ** 2;
-        intensities.push(I);
-        const r = Math.floor(200 * I + 55);
-        const g = Math.floor(180 * I + 40);
-        const b = Math.floor(60 * I + 30);
-        ctx.fillStyle = `rgb(${r},${g},${b})`;
-        ctx.fillRect(screenX, 40 + py, 4, 1);
+    if (curve && curve.points.length > 1) {
+        const pts = curve.points;
+        const dMin = pts[0]!.x;
+        const dMax = pts[pts.length - 1]!.x;
+        const yOfDeg = (deg: number) => stripTop + ((deg - dMin) / Math.max(1e-9, dMax - dMin)) * stripH;
+        // 衍射条纹
+        for (const p of pts) {
+            const y = yOfDeg(p.x);
+            const I = Math.max(0, Math.min(1, p.y));
+            const r = Math.round(60 + 195 * I);
+            const g = Math.round(40 + 190 * I);
+            const b = Math.round(20 + 100 * I);
+            ctx.fillStyle = `rgb(${r},${g},${b})`;
+            ctx.fillRect(screenX + 2, y, 8, 1.2);
+        }
+        // 光强曲线
+        const curveX = screenX + 26;
+        const curveW = Math.min(plot.w * 0.3, plot.x + plot.w - curveX - 8);
+        drawReferenceLine(ctx, {
+            from: { x: curveX, y: stripTop },
+            to: { x: curveX, y: stripTop + stripH },
+            color: board.colors.border,
+            dash: [2, 4]
+        });
+        ctx.save();
+        ctx.beginPath();
+        for (const [i, p] of pts.entries()) {
+            const x = curveX + Math.max(0, Math.min(1, p.y)) * curveW;
+            const y = yOfDeg(p.x);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#fb923c';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.restore();
+        // 第一极小参考线
+        if (theta1Deg !== null && Number.isFinite(theta1Deg)) {
+            for (const sign of [-1, 1]) {
+                const y = yOfDeg(sign * theta1Deg);
+                if (y > stripTop && y < stripTop + stripH) {
+                    drawReferenceLine(ctx, {
+                        from: { x: slitX + 6, y },
+                        to: { x: screenX + 6, y },
+                        color: '#22d3ee',
+                        dash: [5, 4],
+                        placer,
+                        label: sign > 0 ? `θ₁ = ${theta1Deg.toFixed(2)}°` : '',
+                        labelSide: 'right'
+                    });
+                }
+            }
+        }
+        drawKeyMoment(ctx, {
+            at: { x: screenX + 6, y: midY },
+            color: '#fbbf24',
+            label: '中央明纹',
+            placer,
+            side: 'left',
+            radius: 3
+        });
+    } else if (!simulationResult) {
+        ctx.save();
+        ctx.fillStyle = board.colors.muted;
+        ctx.font = '13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('点击「运行仿真」生成衍射光强', plot.x + plot.w / 2, plot.y + plot.h / 2);
+        ctx.restore();
     }
-
-    // I(θ) 包络曲线
-    const curveX = screenX + 40;
-    ctx.strokeStyle = isDark ? '#f97316' : '#ea580c';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let py = 0; py < screenH; py++) {
-        const x = curveX + (intensities[py] ?? 0) * 80;
-        if (py === 0) ctx.moveTo(x, 40 + py);
-        else ctx.lineTo(x, 40 + py);
-    }
-    ctx.stroke();
-    ctx.fillStyle = isDark ? '#f97316' : '#ea580c';
-    ctx.font = '10px sans-serif';
-    ctx.fillText('I(θ)', curveX, 38);
-
-    drawSubtitle(ctx, `缝宽 a=${a} λ=${lambda} 中央明纹 Δθ=2λ/a 次级明纹≈±1.43λ/a`, 20, h - 20, isDark);
 }
 
 // ========== 6. 薄膜干涉 ==========
@@ -710,24 +829,12 @@ function mutedText(isDark: boolean): string {
 
 export function drawInterferenceScene(o: WaveOptSceneOptions) {
     const { ctx, width: w, height: h, isDark, params, simulationResult } = o;
-    clearScene(ctx, w, h, isDark);
-    drawTitle(ctx, '双缝干涉 (杨氏实验)', w, isDark, { size: 20, y: 32 });
-
     const lambdaNm = params.wavelength ?? 600;
     const dMm = params.slitSep ?? 0.5;
     const LM = params.screenDist ?? 2.0;
     const filmThicknessUm = params.filmThickness ?? 0;
     const filmN = params.filmN ?? 1.38;
     const hasFilm = filmThicknessUm > 0 && filmN > 1;
-    const lambda = lambdaNm * 1e-9;
-    const d = Math.max(dMm * 1e-3, 1e-6);
-    const L = LM;
-    const slitX = w * 0.28;
-    const screenX = slitX + 230;
-    const slitSep = clamp(dMm * 60, 14, 120);
-
-    // 条纹间距与单缝薄片平移量消费引擎 maxValues (#62, #181);
-    // 屏上条纹带与光强曲线为像素空间示意图 (覆盖 5·Δy 视窗并同步平移 Δx = fringeShiftMm)
     const mvInterf = simulationResult?.diagnostics?.maxValues as
         | {
               deltaYmm?: number;
@@ -736,132 +843,199 @@ export function drawInterferenceScene(o: WaveOptSceneOptions) {
               filmShiftOrders?: number;
           }
         | undefined;
-    const deltaYmm = mvInterf?.deltaYmm ?? ((lambda * L) / d) * 1e3;
-    const dY = deltaYmm / 1000; // m
-    const deltaOptUmFallback = hasFilm ? (filmN - 1) * filmThicknessUm : 0;
-    const filmOpticalPathDiffUm = mvInterf?.filmOpticalPathDiffUm ?? deltaOptUmFallback;
-    const fringeShiftMm = mvInterf?.fringeShiftMm ?? (hasFilm ? ((deltaOptUmFallback * 1e-6 * L) / d) * 1e3 : 0);
-    const filmShiftOrders = mvInterf?.filmShiftOrders ?? (deltaYmm > 0 ? fringeShiftMm / deltaYmm : 0);
+    const deltaY = mvInterf?.deltaYmm ?? null;
+    const shift = mvInterf?.fringeShiftMm ?? 0;
+    const opticalPath = mvInterf?.filmOpticalPathDiffUm ?? 0;
+    const orders = mvInterf?.filmShiftOrders ?? 0;
+    const curve = simulationResult ? chartsOf(simulationResult, 'interference')?.x_t : undefined;
 
-    // 光源
-    ctx.fillStyle = RED;
-    ctx.beginPath();
-    ctx.arc(28, h / 2, 8, 0, 2 * Math.PI);
-    ctx.fill();
-
-    // 双缝挡板 (上缝中心 h/2 - slitSep/2，下缝中心 h/2 + slitSep/2)
-    const slitGapPx = 6;
-    const upperSlitY = h / 2 - slitSep / 2;
-    const lowerSlitY = h / 2 + slitSep / 2;
-    ctx.fillStyle = isDark ? '#475569' : '#94a3b8';
-    ctx.fillRect(slitX - 3, 40, 6, Math.max(0, upperSlitY - slitGapPx / 2 - 40));
-    ctx.fillRect(slitX - 3, upperSlitY + slitGapPx / 2, 6, Math.max(0, lowerSlitY - upperSlitY - slitGapPx));
-    ctx.fillRect(slitX - 3, lowerSlitY + slitGapPx / 2, 6, Math.max(0, h - 40 - (lowerSlitY + slitGapPx / 2)));
-
-    // 两条入射路径起于同一光源，薄片只覆盖上缝的入射路径。
-    ctx.strokeStyle = RED;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (const slitY of [upperSlitY, lowerSlitY]) {
-        ctx.moveTo(28, h / 2);
-        ctx.lineTo(slitX - 3, slitY);
-    }
-    ctx.stroke();
-
-    if (filmThicknessUm > 0) {
-        const slabW = clamp(6 + filmThicknessUm * 6, 7, 18);
-        const slabX = slitX - 5 - slabW;
-        const rayFraction = (slabX + slabW / 2 - 28) / (slitX - 3 - 28);
-        const slabY = h / 2 + rayFraction * (upperSlitY - h / 2);
-        const slabH = 10;
-        ctx.fillStyle = isDark ? 'rgba(56,189,248,0.45)' : 'rgba(14,165,233,0.35)';
-        ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
-        ctx.lineWidth = 1.5;
-        ctx.fillRect(slabX, slabY - slabH / 2, slabW, slabH);
-        ctx.strokeRect(slabX, slabY - slabH / 2, slabW, slabH);
-        ctx.fillStyle = isDark ? '#7dd3fc' : '#0369a1';
-        ctx.font = '11px sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(`薄片 n=${filmN.toFixed(2)}, t=${filmThicknessUm.toFixed(2)}μm`, slabX - 4, slabY - 10);
-    }
-
-    // 屏幕 + 条纹 (视窗 [-2.5·Δy, +2.5·Δy]，正 x 向上指向插片上缝，与引擎 Δ_total=d·x/L−Δ_opt 同号平移)
-    ctx.fillStyle = isDark ? '#1e293b' : '#e2e8f0';
-    ctx.fillRect(screenX, 40, 6, h - 80);
-    const screenH = h - 80;
-    const windowMm = 5 * Math.max(deltaYmm, 1e-6);
-    for (let py = 0; py < screenH; py++) {
-        const xMm = ((screenH / 2 - py) / screenH) * windowMm;
-        const totalOrders = (xMm - fringeShiftMm) / Math.max(deltaYmm, 1e-6);
-        const I = Math.cos(Math.PI * totalOrders) ** 2;
-        const r = Math.floor(255 * I);
-        ctx.fillStyle = `rgb(${r},${Math.floor(r * 0.9)},${Math.floor(r * 0.3)})`;
-        ctx.fillRect(screenX, 40 + py, 6, 1);
-    }
-    // 光强曲线 I(x)
-    const curveW = screenX - slitX - 36;
-    ctx.strokeStyle = ORANGE;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    for (let py = 0; py < screenH; py++) {
-        const xMm = ((screenH / 2 - py) / screenH) * windowMm;
-        const totalOrders = (xMm - fringeShiftMm) / Math.max(deltaYmm, 1e-6);
-        const I = Math.cos(Math.PI * totalOrders) ** 2;
-        const x = slitX + 30 + I * curveW;
-        if (py === 0) ctx.moveTo(x, 40 + py);
-        else ctx.lineTo(x, 40 + py);
-    }
-    ctx.stroke();
-
-    // 若发生平移，标出中央零级明纹 k=0 平移位置
-    if (hasFilm) {
-        const pyZero = screenH / 2 - (fringeShiftMm / windowMm) * screenH;
-        if (pyZero >= 0 && pyZero <= screenH) {
-            ctx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
-            ctx.setLineDash([4, 3]);
-            ctx.beginPath();
-            ctx.moveTo(slitX + 30, 40 + pyZero);
-            ctx.lineTo(screenX + 6, 40 + pyZero);
-            ctx.stroke();
-            ctx.setLineDash([]);
-            ctx.fillStyle = isDark ? '#7dd3fc' : '#0369a1';
-            ctx.font = '11px sans-serif';
-            ctx.fillText(`k=0 (+${fringeShiftMm.toFixed(2)}mm)`, screenX + 12, 44 + pyZero);
-        }
-    }
-
-    drawHud(
-        ctx,
-        isDark,
-        [
+    const board = createBoardLayout(ctx, w, h, isDark, {
+        title: '杨氏双缝干涉',
+        subtitle:
+            `λ = ${lambdaNm.toFixed(0)} nm · d = ${dMm.toFixed(2)} mm · L = ${LM.toFixed(2)} m` +
+            (hasFilm ? ` · 单缝薄片 n=${filmN.toFixed(2)}, t=${filmThicknessUm.toFixed(2)} μm` : ''),
+        readouts: [
             { label: 'λ', value: `${lambdaNm.toFixed(0)} nm` },
             { label: 'd', value: `${dMm.toFixed(2)} mm` },
-            { label: 'Δy', value: `${deltaYmm.toFixed(2)} mm` },
-            { label: 'Δx', value: `${fringeShiftMm.toFixed(2)} mm` }
+            { label: 'Δy', value: deltaY === null ? '—' : `${deltaY.toFixed(3)} mm`, color: '#fbbf24' },
+            { label: 'Δx', value: `${shift.toFixed(2)}mm`, color: '#38bdf8' }
         ],
-        {
-            boxX: 8,
-            boxY: 32,
-            boxW: 168,
-            lineH: 20,
-            borderRadius: 8,
-            bgAlpha: { dark: 0.7, light: 0.82 },
-            font: '13px sans-serif',
-            textBaseline: 'alphabetic',
-            textStartY: 54,
-            twoColumn: true,
-            valueX: 62,
-            boxH: 90
-        }
+        legend: [
+            { label: '光强分布 I(x)', color: '#fbbf24', style: 'solid' },
+            { label: '相干光束', color: '#ef4444', style: 'dashed' },
+            { label: '中央明纹 k=0', color: '#22d3ee', style: 'dashed' },
+            ...(hasFilm ? [{ label: '透明薄片', color: '#38bdf8', style: 'swatch' as const }] : [])
+        ],
+        formula: 'Δy = λL/d    Δx = (n−1)t·L/d    I(x) = I₀cos²(πd(x−Δx)/(λL))',
+        conclusion:
+            deltaY === null
+                ? '运行仿真后由引擎给出条纹间距与光强分布。'
+                : hasFilm
+                  ? `相邻明纹间距 Δy = ${deltaY.toFixed(3)} mm（不变）；薄片附加光程 ${(opticalPath * 1000).toFixed(0)} nm，条纹整体平移 Δx = +${shift.toFixed(2)}mm（${orders.toFixed(2)}Δy）。`
+                  : `相邻明纹间距 Δy = λL/d = ${deltaY.toFixed(3)} mm；中央为零级明纹，两侧对称分布。`
+    });
+    board.drawChrome();
+
+    const plot = board.plot;
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
+    const slitX = plot.x + plot.w * 0.24;
+    const screenX = plot.x + plot.w * 0.58;
+    const midY = plot.y + plot.h / 2;
+    const stripTop = plot.y + 12;
+    const stripH = plot.h - 24;
+    const slitGap = Math.max(10, Math.min(34, (plot.h - 30) * 0.18));
+
+    // 光源与入射光
+    ctx.save();
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.arc(plot.x + 16, midY, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(239,68,68,0.6)';
+    ctx.lineWidth = 1.2;
+    for (const sign of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(plot.x + 22, midY);
+        ctx.lineTo(slitX - 3, midY + (sign * slitGap) / 2);
+        ctx.stroke();
+    }
+    ctx.restore();
+    placer.draw('激光', { x: plot.x + 16, y: midY }, { side: 'above', color: '#ef4444', font: '10px sans-serif' });
+
+    // 双缝挡板与薄片
+    ctx.save();
+    ctx.fillStyle = isDark ? '#475569' : '#94a3b8';
+    ctx.fillRect(slitX - 3, stripTop, 6, midY - slitGap / 2 - stripTop);
+    ctx.fillRect(slitX - 3, midY - slitGap / 2 + 4, 6, slitGap - 8);
+    ctx.fillRect(slitX - 3, midY + slitGap / 2, 6, stripTop + stripH - midY - slitGap / 2);
+    ctx.fillStyle = '#0ea5e9';
+    for (const sign of [-1, 1]) {
+        ctx.beginPath();
+        ctx.arc(slitX, midY + (sign * slitGap) / 2, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    if (hasFilm) {
+        const slabW = Math.min(20, 6 + filmThicknessUm * 8);
+        const slabY = midY - slitGap / 2 - 2;
+        ctx.fillStyle = 'rgba(56,189,248,0.4)';
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(slitX - 8 - slabW, slabY - 8, slabW, 16);
+        ctx.strokeRect(slitX - 8 - slabW, slabY - 8, slabW, 16);
+    }
+    ctx.restore();
+    placer.draw(
+        'S₁',
+        { x: slitX, y: midY - slitGap / 2 },
+        { side: 'left', color: '#38bdf8', font: 'bold 10px sans-serif' }
     );
-    drawSubtitle(
-        ctx,
-        hasFilm
-            ? `单缝加薄片: Δ_opt=(n−1)t=${(filmOpticalPathDiffUm * 1000).toFixed(0)}nm | 条纹平移 Δx=+${fringeShiftMm.toFixed(2)}mm (${filmShiftOrders.toFixed(2)}Δy) | Δy=${deltaYmm.toFixed(2)}mm`
-            : `Δy = λL/d = ${dY.toExponential(2)} m`,
-        20,
-        h - 20,
-        isDark
+    placer.draw(
+        'S₂',
+        { x: slitX, y: midY + slitGap / 2 },
+        { side: 'left', color: '#38bdf8', font: 'bold 10px sans-serif' }
+    );
+    if (hasFilm) {
+        placer.draw(
+            '薄片',
+            { x: slitX - 18, y: midY - slitGap / 2 },
+            { side: 'above', color: '#38bdf8', font: '10px sans-serif' }
+        );
+    }
+
+    // 相干光束
+    for (const sign of [-1, 1]) {
+        drawReferenceLine(ctx, {
+            from: { x: slitX, y: midY + (sign * slitGap) / 2 },
+            to: { x: screenX, y: midY },
+            color: 'rgba(239,68,68,0.5)',
+            dash: [5, 5]
+        });
+    }
+
+    // 屏
+    ctx.save();
+    ctx.fillStyle = isDark ? '#0b1220' : '#0f172a';
+    ctx.fillRect(screenX, stripTop, 12, stripH);
+    ctx.strokeStyle = board.colors.border;
+    ctx.strokeRect(screenX, stripTop, 12, stripH);
+    ctx.restore();
+
+    // 屏上条纹由引擎 x_t 曲线在像素空间映射，属示意图；Δy / Δx 均来自 maxValues。
+    if (curve && curve.points.length > 1) {
+        const pts = curve.points;
+        const xMin = pts[0]!.x;
+        const xMax = pts[pts.length - 1]!.x;
+        const yOf = (xmm: number) => stripTop + ((xmm - xMin) / Math.max(1e-9, xMax - xMin)) * stripH;
+        for (const p of pts) {
+            const y = yOf(p.x);
+            const I = Math.max(0, Math.min(1, p.y));
+            const r = Math.round(80 + 175 * I);
+            const g = Math.round(55 + 180 * I);
+            const b = Math.round(25 + 95 * I);
+            ctx.fillStyle = `rgb(${r},${g},${b})`;
+            ctx.fillRect(screenX + 2, y, 8, 1.2);
+        }
+        const curveX = screenX + 26;
+        const curveW = Math.min(plot.w * 0.3, plot.x + plot.w - curveX - 8);
+        drawReferenceLine(ctx, {
+            from: { x: curveX, y: stripTop },
+            to: { x: curveX, y: stripTop + stripH },
+            color: board.colors.border,
+            dash: [2, 4]
+        });
+        ctx.save();
+        ctx.beginPath();
+        for (const [i, p] of pts.entries()) {
+            const x = curveX + Math.max(0, Math.min(1, p.y)) * curveW;
+            const y = yOf(p.x);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.restore();
+
+        // 中央明纹（含薄片平移）
+        const zeroY = yOf(shift);
+        if (zeroY > stripTop && zeroY < stripTop + stripH) {
+            drawKeyMoment(ctx, {
+                at: { x: screenX + 6, y: zeroY },
+                color: '#22d3ee',
+                label: hasFilm ? `k=0（+${shift.toFixed(2)} mm）` : '中央明纹 k=0',
+                placer,
+                side: 'left',
+                radius: 3.2
+            });
+        }
+        if (deltaY !== null) {
+            for (const order of [-1, 1]) {
+                const y = yOf(shift + order * deltaY);
+                if (y > stripTop && y < stripTop + stripH) {
+                    drawKeyMoment(ctx, {
+                        at: { x: screenX + 6, y },
+                        color: '#22d3ee',
+                        label: `k=${order > 0 ? '+1' : '−1'}`,
+                        placer,
+                        side: order > 0 ? 'right' : 'left',
+                        radius: 2.6,
+                        hollow: true
+                    });
+                }
+            }
+        }
+    } else if (!simulationResult) {
+        ctx.save();
+        ctx.fillStyle = board.colors.muted;
+        ctx.font = '13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('点击「运行仿真」生成干涉条纹', plot.x + plot.w / 2, plot.y + plot.h / 2);
+        ctx.restore();
+    }
+    placer.draw(
+        '屏',
+        { x: screenX + 6, y: stripTop },
+        { side: 'below', color: board.colors.muted, font: '10px sans-serif' }
     );
 }
 
@@ -1046,82 +1220,127 @@ export function drawPolarizationMalusScene(o: WaveOptSceneOptions) {
 // ========== 11. 全息照相 (干涉记录) ==========
 
 export function drawHologramScene(o: WaveOptSceneOptions) {
-    const { ctx, width: w, height: h, isDark, params, currentTime: t } = o;
-    clearScene(ctx, w, h, isDark);
-    drawTitle(ctx, '全息照相 (干涉记录)', w, isDark, { size: 20, y: 32 });
-
+    const { ctx, width: w, height: h, isDark, params, simulationResult } = o;
     const thr = ((params.refAngle ?? 30) * Math.PI) / 180;
     const tho = ((params.objAngle ?? -10) * Math.PI) / 180;
     const lambdaNm = params.wavelength ?? 632.8;
-    const ar = params.refAmp ?? 1;
-    const ao = params.objAmp ?? 0.5;
-    const difference = Math.sin(thr) - Math.sin(tho);
-    const fringeSpacing = (lambdaNm * 1e-9) / Math.abs(difference);
-    const plateX = w * 0.65;
-    const plateTop = 82;
-    const plateH = Math.max(30, h - plateTop - 45);
-    const hitX = plateX - 14,
-        hitY = plateTop + plateH / 2;
-    drawBoardValues(ctx, w, isDark, [
-        `λ = ${lambdaNm.toFixed(1)} nm`,
-        `参考光 ${params.refAngle ?? 30}°`,
-        `物光 ${params.objAngle ?? -10}°`
-    ]);
-    ctx.save();
-    ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = isDark ? '#94a3b8' : '#475569';
-    ctx.beginPath();
-    ctx.moveTo(10, hitY);
-    ctx.lineTo(hitX, hitY);
-    ctx.stroke();
-    ctx.restore();
-    // 以干板法线为零度，正角从上方入射，保持像素坐标等比例。
-    ctx.font = 'bold 13px sans-serif';
-    ctx.textAlign = 'right';
-    for (const [angle, color, label, offset] of [
-        [thr, RED, '参考光', -7],
-        [tho, GREEN, '物光', 14]
-    ] as const) {
-        const dx = Math.min(hitX - 64, (plateH * 0.42) / Math.max(1e-6, Math.abs(Math.tan(angle))));
-        const x = hitX - dx,
-            y = hitY - dx * Math.tan(angle);
-        drawArrow(ctx, x, y, hitX, hitY, color);
-        ctx.fillStyle = color;
-        ctx.fillText(label, x - 6, y + offset);
-    }
+    const mv = simulationResult?.diagnostics?.maxValues;
+    const spacingUm = typeof mv?.['fringeSpacing_um'] === 'number' ? mv['fringeSpacing_um'] : null;
+    const density = typeof mv?.['fringeDensity'] === 'number' ? mv['fringeDensity'] : null;
+    const record = simulationResult ? chartsOf(simulationResult, 'hologram')?.record_curve : undefined;
+
+    const board = createBoardLayout(ctx, w, h, isDark, {
+        title: '全息照相：干涉记录与波前再现',
+        subtitle: `λ = ${lambdaNm.toFixed(1)} nm · 参考光 ${params.refAngle ?? 30}° · 物光 ${params.objAngle ?? -10}°`,
+        readouts: [
+            { label: 'λ', value: `${lambdaNm.toFixed(1)} nm` },
+            { label: 'θᵣ', value: `${params.refAngle ?? 30}°` },
+            { label: 'θₒ', value: `${params.objAngle ?? -10}°` },
+            { label: '条纹 Λ', value: spacingUm === null ? '—' : `${spacingUm.toFixed(2)} μm`, color: '#fbbf24' },
+            { label: '密度', value: density === null ? '—' : `${density.toFixed(0)} 线/mm` }
+        ],
+        legend: [
+            { label: '参考光', color: '#ef4444', style: 'solid' },
+            { label: '物光', color: '#22c55e', style: 'solid' },
+            { label: '再现光', color: '#3b82f6', style: 'solid' },
+            { label: '记录条纹', color: '#fbbf24', style: 'swatch' }
+        ],
+        formula: 'I(x) = Aᵣ² + Aₒ² + 2AᵣAₒcos(2πx·Δsinθ/λ)    Λ = λ/|sinθᵣ − sinθₒ|',
+        conclusion:
+            spacingUm === null
+                ? '运行仿真后由引擎给出记录条纹间距与密度。'
+                : `两束相干光在干板上形成间距 ${spacingUm.toFixed(2)} μm 的干涉条纹；再现光同时生成原始物光波前。`
+    });
+    board.drawChrome();
+
+    const plot = board.plot;
+    const placer = createLabelPlacer(ctx, { x: plot.x + 2, y: plot.y + 2, w: plot.w - 4, h: plot.h - 4 }, isDark);
+    const plateX = plot.x + plot.w * 0.64;
+    const plateTop = plot.y + 10;
+    const plateH = plot.h - 20;
+    const hitY = plateTop + plateH / 2;
+
     // 干板
+    ctx.save();
     ctx.fillStyle = isDark ? '#1e293b' : '#e2e8f0';
     ctx.strokeStyle = isDark ? '#64748b' : '#475569';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5;
     ctx.fillRect(plateX, plateTop, 10, plateH);
     ctx.strokeRect(plateX, plateTop, 10, plateH);
-    // 记录条纹 (cos 调制)
-    const phaseShift = t * 0.6;
-    for (let y = 0; y < plateH; y += 2) {
-        const yy = plateTop + y;
-        const Int =
-            ar * ar +
-            ao * ao +
-            2 * ar * ao * Math.cos((2 * Math.PI * (yy - hitY) * 1e-7 * difference) / (lambdaNm * 1e-9) + phaseShift);
-        const norm = clamp(Int / (ar * ar + ao * ao + 2 * ar * ao + 1e-6), 0, 1);
-        const c = Math.floor(255 * norm);
-        ctx.fillStyle = `rgb(${c},${c},${Math.floor(c * 0.7)})`;
-        ctx.fillRect(plateX - 14, yy, 14, 2);
-    }
-    // 再现光束 (重建)
-    drawArrow(ctx, plateX + 16, hitY, w - 14, hitY - plateH * 0.22, BLUE);
-    ctx.fillStyle = BLUE;
-    ctx.textAlign = 'center';
-    ctx.fillText('再现', (plateX + w) / 2, hitY + 20);
-    ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
-    ctx.fillText(
-        Number.isFinite(fringeSpacing)
-            ? `条纹间距 Λ = λ/|sinθr−sinθo| = ${(fringeSpacing * 1e6).toFixed(2)} μm`
-            : '两束光同向，无空间条纹',
-        w / 2,
-        h - 16,
-        w - 16
+    ctx.restore();
+    placer.draw(
+        '全息干板',
+        { x: plateX + 5, y: plateTop },
+        { side: 'below', color: board.colors.muted, font: '10px sans-serif' }
     );
+
+    // 两束入射光
+    const beamLen = Math.min(plot.w * 0.42, plateX - plot.x - 20);
+    const maxRise = hitY - plot.y - 12;
+    for (const [angle, color, label, dy] of [
+        [thr, '#ef4444', '参考光', -1],
+        [tho, '#22c55e', '物光', 1]
+    ] as const) {
+        const tan = Math.max(1e-6, Math.abs(Math.tan(angle)));
+        const dx = Math.max(24, Math.min(beamLen, maxRise / tan));
+        const x = plateX - dx;
+        const y = hitY - dx * Math.tan(angle);
+        drawVector(ctx, {
+            from: { x, y },
+            to: { x: plateX, y: hitY },
+            color,
+            label,
+            placer,
+            labelSide: dy < 0 ? 'above' : 'below',
+            labelAtEnd: false,
+            width: 2
+        });
+    }
+
+    // 记录条纹（引擎 record_curve → 干板亮度）
+    if (record && record.points.length > 1) {
+        const pts = record.points;
+        const xMin = pts[0]!.x;
+        const xMax = pts[pts.length - 1]!.x;
+        const maxI = Math.max(...pts.map(p => p.y), 1e-9);
+        for (const p of pts) {
+            const y = plateTop + ((p.x - xMin) / Math.max(1e-9, xMax - xMin)) * plateH;
+            const norm = Math.max(0, Math.min(1, p.y / maxI));
+            const c = Math.round(50 + 205 * norm);
+            ctx.fillStyle = `rgb(${c},${Math.round(c * 0.82)},${Math.round(c * 0.4)})`;
+            ctx.fillRect(plateX + 1, y, 8, 1.6);
+        }
+    }
+
+    // 再现光：0 级与前后的 ±1 级
+    const orders: Array<{ angle: number; color: string; label: string }> = [
+        { angle: 0, color: '#3b82f6', label: '0 级（直射）' },
+        { angle: (params.objAngle ?? -10) * (Math.PI / 180), color: '#60a5fa', label: '−1 级（实像）' },
+        { angle: -(params.objAngle ?? -10) * (Math.PI / 180), color: '#93c5fd', label: '+1 级（虚像）' }
+    ];
+    for (const order of orders) {
+        drawVector(ctx, {
+            from: { x: plateX + 10, y: hitY },
+            to: {
+                x: plateX + Math.min(plot.w * 0.28, plot.x + plot.w - plateX - 12),
+                y: hitY + Math.tan(order.angle) * Math.min(plot.w * 0.28, plot.x + plot.w - plateX - 12)
+            },
+            color: order.color,
+            label: order.label,
+            placer,
+            labelSide: 'right',
+            width: 1.8
+        });
+    }
+
+    if (!simulationResult) {
+        ctx.save();
+        ctx.fillStyle = board.colors.muted;
+        ctx.font = '13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('点击「运行仿真」生成全息记录', plot.x + plot.w / 2, plot.y + plot.h / 2);
+        ctx.restore();
+    }
 }
 
 export function drawTotalInternalReflectionScene(o: WaveOptSceneOptions): void {

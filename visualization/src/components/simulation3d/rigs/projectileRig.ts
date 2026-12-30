@@ -157,6 +157,42 @@ export const projectileRig: SceneRig = {
         const angle = num(params['angle'], 45);
         const h0 = num(params['h0'], 2);
         return getVisualLaunchPoint(angle, h0, WORLD_SCALE);
+    },
+
+    /**
+     * 直接操作（WP05）：拖发射筒调发射角、拖升降柱调发射高度。
+     * 两者都只写场景参数 `angle` / `h0`，由引擎重解 → 轨迹、落点垫、高度尺、
+     * 2D 板书一起更新；不是把试管转个方向而已。
+     */
+    dragHandles(handles) {
+        const h = handles as ProjectileHandles;
+        return [
+            {
+                id: 'launcher-angle',
+                object: h.launcher.barrel,
+                param: 'angle',
+                plane: 'xy' as const,
+                cursor: 'ns-resize',
+                // 以支点为圆心：支点 → 指针 的方向就是发射筒指向
+                origin: () => h.launcher.pivot.position.clone(),
+                toValue: point => {
+                    const pivot = h.launcher.pivot.position;
+                    return (Math.atan2(point.y - pivot.y, point.x - pivot.x) * 180) / Math.PI;
+                },
+                label: value => `发射角 θ = ${value.toFixed(0)}°`
+            },
+            {
+                id: 'launcher-height',
+                object: h.launcher.liftColumn,
+                param: 'h0',
+                plane: 'xy' as const,
+                cursor: 'ns-resize',
+                origin: () => h.launcher.liftColumn.position.clone(),
+                // 发射口高度 = 球半径 + h0 × 世界尺度（与 getVisualLaunchPoint 同式）
+                toValue: point => (point.y - BALL_RADIUS) / WORLD_SCALE,
+                label: value => `发射高度 h₀ = ${value.toFixed(1)} m`
+            }
+        ];
     }
 };
 

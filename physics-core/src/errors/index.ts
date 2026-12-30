@@ -32,6 +32,23 @@ export class ParameterOutOfRangeError extends PhysicsError {
     }
 }
 
+/**
+ * 求解器不可用 —— WP07 显式路由：请求了模型能力表未开放（或被禁用）的算法。
+ *
+ * 与 `UnsupportedModelError` 区分：模型本身存在且可解，只是**不能用这个算法解**。
+ * 消息里必须带上禁用理由，避免调用方只能看到"失败"却不知道原因。
+ */
+export class SolverUnavailableError extends PhysicsError {
+    constructor(modelType: string, solver: string, reason: string) {
+        super('SOLVER_UNAVAILABLE', `模型 "${modelType}" 不能用求解器 "${solver}" 求解: ${reason}`, {
+            modelType,
+            solver,
+            reason
+        });
+        this.name = 'SolverUnavailableError';
+    }
+}
+
 /** 守恒律校验失败 */
 export class ConsistencyViolationError extends PhysicsError {
     constructor(law: string, expected: number, actual: number, tolerance: number) {

@@ -150,5 +150,29 @@ export const opticsRig: SceneRig = {
 
     getOrigin(_params) {
         return new THREE.Vector3(0, CENTER_Y, 0.05);
+    },
+
+    /**
+     * 直接操作（WP05）：沿分度盘拖激光器 = 改入射角 `angle`（光源与光路联动）。
+     *
+     * 激光器摆动臂位于第二象限，位置是 (−sinθ₁·r, centerY + cosθ₁·r)，
+     * 因此 `atan2(−x, y − centerY)` 就是入射角；拖到哪里，引擎就按哪个角度
+     * 重解折射角/临界角/全反射状态，光路、标牌、2D 板书同步。
+     */
+    dragHandles(handles) {
+        const h = handles as OpticsHandles;
+        const arm = h.diskHandles.laserEmitter;
+        return [
+            {
+                id: 'laser-arm',
+                object: arm,
+                param: 'angle',
+                plane: 'xy' as const,
+                cursor: 'grab',
+                origin: () => new THREE.Vector3(0, CENTER_Y, 0.05),
+                toValue: point => (Math.atan2(-point.x, point.y - CENTER_Y) * 180) / Math.PI,
+                label: value => `入射角 θ₁ = ${value.toFixed(1)}°`
+            }
+        ];
     }
 };

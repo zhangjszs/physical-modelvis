@@ -3,8 +3,8 @@ import { createPendulumSession, PENDULUM_BOB } from './pendulumProvider';
 import type { PendulumChannels, PendulumSource } from './pendulumProvider';
 import { createPlaybackTimeline } from './playbackTimeline';
 import type { TimelineClock, TimelineSnapshot } from './playbackTimeline';
+import type { ManagedSceneKey } from './playbackRegistry';
 
-type ManagedScene = 'simple-pendulum' | 'projectile' | 'collision';
 type Frame<Sample, Collision> =
     | {
           readonly scene: 'simple-pendulum';
@@ -24,6 +24,12 @@ type Frame<Sample, Collision> =
           readonly runId: number;
           readonly timeS: number;
           readonly samples: Collision;
+      }
+    | {
+          // 通用托管场景只托管时钟；帧内容由渲染层按 timeS 采样。
+          readonly scene: `generic:${string}`;
+          readonly runId: number;
+          readonly timeS: number;
       };
 
 interface PlaybackState<Result> {
@@ -58,7 +64,7 @@ export function createManagedPlaybackController<Result extends object, Sample, R
     const currentFrame = createCurrentFrameReader<Result, Frame<Sample, Collision>>();
     const pendulumSession = createPendulumSession();
     let latestRunId = 0;
-    let active: { scene: ManagedScene; result: Result; runId: number } | null = null;
+    let active: { scene: ManagedSceneKey; sceneId: string; result: Result; runId: number } | null = null;
     let beforeDemo: Restore | null = null;
 
     function owns(result: Result | null, state = getState()): boolean {
@@ -66,7 +72,7 @@ export function createManagedPlaybackController<Result extends object, Sample, R
             result !== null &&
             result === active?.result &&
             state.simulationResult === result &&
-            state.currentScene === active.scene &&
+            state.currentScene === active.sceneId &&
             state.appMode === 'scenes'
         );
     }
@@ -102,7 +108,14 @@ export function createManagedPlaybackController<Result extends object, Sample, R
             beforeDemo = null;
             return restore;
         },
-        start(scene: ManagedScene, result: Result, samples: readonly number[], rate: number, source?: PendulumSource) {
+        start(
+            scene: ManagedSceneKey,
+            result: Result,
+            samples: readonly number[],
+            rate: number,
+            source?: PendulumSource,
+            sceneId: string = scene
+        ) {
             let sourceId: number | undefined;
             if (source) {
                 sourceId = pendulumSession.beginRun();
@@ -124,14 +137,17 @@ export function createManagedPlaybackController<Result extends object, Sample, R
                     const samples = sampleCollision?.(result, timeS);
                     return samples == null ? null : { scene, runId, timeS, samples };
                 }
-                // 平抛直接读取引擎坐标，不使用单摆坐标转换。
-                const sample = sampleProjectile(result, timeS);
-                return sample == null ? null : { scene, runId, timeS, sample };
+                if (scene === 'projectile') {
+                    // 平抛直接读取引擎坐标，不使用单摆坐标转换。
+                    const sample = sampleProjectile(result, timeS);
+                    return sample == null ? null : { scene, runId, timeS, sample };
+                }
+                return { scene, runId, timeS };
             });
-            active = { scene, result, runId };
+            active = { scene, sceneId, result, runId };
             return true;
         },
-        read(scene: ManagedScene, result: Result | null, timeS: number) {
+        read(scene: ManagedSceneKey, result: Result | null, timeS: number) {
             if (!result || active?.scene !== scene) return null;
             const state = getState();
             if (!owns(result, state) || state.currentTime !== timeS) return null;

@@ -116,7 +116,8 @@ export {
     PhysicsError,
     UnsupportedModelError,
     ParameterOutOfRangeError,
-    ConsistencyViolationError
+    ConsistencyViolationError,
+    SolverUnavailableError
 } from './errors/index.js';
 
 // === 基础设施导出 ===
@@ -158,4 +159,29 @@ export { PhysicsModelBase, registerModel, getModel, listModels } from './models/
 export * from './models/index.js';
 
 // === 求解器导出 ===
-export { solveProblem } from './solver/solver-router.js';
+export { solveProblem, resolveSolveRoute } from './solver/solver-router.js';
+export type { SolveOptions, SolveRoute } from './solver/solver-router.js';
+
+// === 求解器能力表 (WP07) ===
+// SolverKind 是算法族声明；SimulationResult.meta.solver 的二元标签契约不变。
+export type { SolverKind, SolverCapability, DiscretizationClass } from './types/solver.js';
+export { SOLVER_KINDS } from './types/solver.js';
+export {
+    CAPABILITIES,
+    MODEL_SOLVER_ROUTES,
+    getCapability,
+    getSolverRoute,
+    isSolverSelectable,
+    disabledReason,
+    assertSolverSelectable
+} from './solver/capabilities.js';
+export type { OdeState, AccelerationFn, StepperFn, IntegrateOdeOptions, EnergyFn } from './solver/integrators.js';
+export { eulerStep, rk4Step, integrateOde } from './solver/integrators.js';
+export type { GenericOdeEntry, GenericOdeTask, GenericSolverKind } from './solver/ode-models.js';
+export {
+    GENERIC_ODE_ENTRIES,
+    hasGenericOde,
+    getGenericOde,
+    isGenericSolverKind,
+    integrateModelTrajectory
+} from './solver/ode-models.js';
