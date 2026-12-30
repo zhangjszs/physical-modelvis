@@ -16,7 +16,7 @@
 import * as THREE from 'three';
 import type { SimulationResult } from 'physics-core';
 import type { SceneRig } from '../EquipmentStage';
-import { makeCylinder, makeLabelSprite, setSpriteGlyphHeight } from '../primitives';
+import { makeCylinder, makeGlassMaterial, makeLabelSprite, setSpriteGlyphHeight } from '../primitives';
 import { setLabel } from './params';
 
 /** 磁腔半径 (世界单位) */
@@ -227,17 +227,20 @@ function stateText(read: MagneticFieldRigReadouts): string {
 /**
  * 造一个 ⊙ 符号 (圆圈 + 中心实心点) —— 垂直纸面向外的磁场。
  * 用几何而不是字符贴图: ⊙ 的字形在不同字体下可能缺失, 几何一定画得出来。
+ *
+ * 注: 本场景的磁场方向由引擎固定为 +z 出纸面(`direction: 'out'`), `Bz` 参数
+ * 下限为 0.01 T, 因此没有"翻转方向"的可调参数 —— 画面只画 ⊙, 与计算一致。
  */
 function makeOutOfPageSymbol(radius: number): THREE.Group {
     const group = new THREE.Group();
-    const ring = new THREE.Mesh(
-        new THREE.RingGeometry(radius * 0.78, radius, 24),
-        new THREE.MeshBasicMaterial({ color: 0x059669, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
-    );
-    const dot = new THREE.Mesh(
-        new THREE.CircleGeometry(radius * 0.3, 16),
-        new THREE.MeshBasicMaterial({ color: 0x059669, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
-    );
+    const material = new THREE.MeshBasicMaterial({
+        color: 0x059669,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.75
+    });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(radius * 0.78, radius, 24), material);
+    const dot = new THREE.Mesh(new THREE.CircleGeometry(radius * 0.3, 16), material);
     group.add(ring, dot);
     return group;
 }
@@ -265,17 +268,12 @@ export const magneticFieldRig: SceneRig = {
     buildEquipment(scene, params, result) {
         const group = new THREE.Group();
 
-        // 1. 圆形匀强磁场腔 (浅绿色半透明圆柱)
+        // 1. 圆形匀强磁场腔 (浅绿色半透明玻璃圆柱)
+        // 用共享玻璃材质：高端档走透射（能看见腔体内的轨迹与符号层次），
+        // 低端档自动回落半透明标准材质。两端都不写深度，否则腔内轨迹会被整段遮掉。
         const chamber = new THREE.Mesh(
             new THREE.CylinderGeometry(CHAMBER_RADIUS, CHAMBER_RADIUS, 0.6, 48),
-            new THREE.MeshStandardMaterial({
-                color: 0x10b981,
-                transparent: true,
-                opacity: 0.12,
-                roughness: 0.3,
-                // 不写深度: 半透明腔壁若写深度, 腔内的轨迹线会被整段遮掉
-                depthWrite: false
-            })
+            makeGlassMaterial({ color: 0x10b981, opacity: 0.12, thickness: 0.4, roughness: 0.2 })
         );
         chamber.rotation.x = Math.PI / 2;
         chamber.position.set(0, MAGNETIC_FIELD_CENTER_Y, 0);

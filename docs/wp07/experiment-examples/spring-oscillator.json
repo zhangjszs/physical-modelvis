@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "title": "弹簧振子：k = 4 N/m、L₀ = 0.3 m、振幅 0.2 m",
+    "bodies": [
+        {
+            "id": "slider",
+            "label": "滑块",
+            "mass": 1,
+            "radius": 0.02,
+            "position": { "x": 0.5, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "color": "#f59e0b"
+        }
+    ],
+    "springs": [
+        {
+            "id": "spring",
+            "label": "弹簧",
+            "body": "slider",
+            "anchor": { "x": 0, "y": 0 },
+            "stiffness": 4,
+            "naturalLength": 0.3,
+            "damping": 0
+        }
+    ],
+    "constraints": [],
+    "environment": {
+        "gravity": { "enabled": false, "value": 0 },
+        "damping": { "enabled": false, "coefficient": 0 },
+        "ground": { "enabled": false, "y": 0, "friction": 0, "restitution": 0 }
+    },
+    "collisions": { "enabled": false, "restitution": 0 },
+    "time": { "duration": 3.141592653589793, "sampleCount": 120 }
+}

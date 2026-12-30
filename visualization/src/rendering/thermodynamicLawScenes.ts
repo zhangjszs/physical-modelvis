@@ -283,7 +283,7 @@ export function drawHeatTransferScene(o: ThermalSceneOptions): void {
             const xs = chartT.points.map(p => p.x);
             const ysT = chartT.points.map(p => p.y);
             const ysQ = chartQ.points.map(p => p.y);
-            drawMiniChart({
+            const tFrame = drawMiniChart({
                 ctx,
                 x: panelX,
                 y: chartY,
@@ -301,28 +301,17 @@ export function drawHeatTransferScene(o: ThermalSceneOptions): void {
             // 简化: 在同一图上用不同颜色画 Qdot (归一化)
             const qMax = Math.max(...ysQ);
             const tMax = Math.max(...ysT);
-            if (qMax > 0 && tMax > 0) {
-                const xMin = xs[0]!;
-                const xMax = xs[xs.length - 1]!;
-                let yMinT = Math.min(...ysT);
-                let yMaxT = Math.max(...ysT);
-                if (yMaxT - yMinT < 1e-9) {
-                    yMaxT = yMinT + 1;
-                }
-                const padY = (yMaxT - yMinT) * 0.12;
-                yMinT -= padY;
-                yMaxT += padY;
-                const sx2 = (xv: number) => panelX + ((xv - xMin) / (xMax - xMin)) * panelW;
-                const sy2 = (yv: number) => chartY + chartH - ((yv - yMinT) / (yMaxT - yMinT)) * chartH;
+            if (tFrame && qMax > 0 && tMax > 0) {
+                // 归一化曲线与主曲线共用同一投影 (旧实现自行复刻 sx2/sy2, 与绘图域漂移)
                 ctx.strokeStyle = '#f59e0b';
                 ctx.lineWidth = 1.5;
                 ctx.setLineDash([4, 3]);
                 ctx.beginPath();
                 for (let i = 0; i < xs.length; i++) {
                     // 将 Qdot 归一化到 T 范围
-                    const qNorm = yMinT + (ysQ[i]! / qMax) * (yMaxT - yMinT);
-                    const px = sx2(xs[i]!);
-                    const py = sy2(qNorm);
+                    const qNorm = tFrame.y.min + (ysQ[i]! / qMax) * (tFrame.y.max - tFrame.y.min);
+                    const px = tFrame.px(xs[i]!);
+                    const py = tFrame.py(qNorm);
                     if (i === 0) ctx.moveTo(px, py);
                     else ctx.lineTo(px, py);
                 }

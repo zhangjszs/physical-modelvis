@@ -12,6 +12,7 @@ import { useSceneSimulation } from './useSceneSimulation';
 import { useCompareSimulations } from './useCompareSimulations';
 import { CurrentPendulumBindingPreview } from './PendulumBindingPreview';
 import { hasSceneRig } from '../simulation3d/rigs';
+import { resetWebGLProbeCache } from '../simulation3d/webglCapability';
 
 const NARROW_DIRECTORY_QUERY = '(max-width: 820px)';
 
@@ -109,6 +110,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
         setGalleryOpen(false);
     };
     const [dataOpen, setDataOpen] = useState(false);
+    const [dataTab, setDataTab] = useState<'chart' | 'analysis'>('chart');
     const [narrow, setNarrow] = useState(
         () => typeof window !== 'undefined' && window.matchMedia?.(NARROW_DIRECTORY_QUERY).matches === true
     );
@@ -118,6 +120,16 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
     const desktopDirectory = useRef<HTMLElement>(null);
     const transferDirectoryFocus = useRef(false);
     const closeDirectory = () => setDirectoryOpen(false);
+
+    // 教学面板「打开分析工具」动作：展开数据抽屉并切到分析页，不改动 2D 板书版面
+    useEffect(() => {
+        const openAnalysis = () => {
+            setDataOpen(true);
+            setDataTab('analysis');
+        };
+        window.addEventListener('physvis:open-analysis', openAnalysis);
+        return () => window.removeEventListener('physvis:open-analysis', openAnalysis);
+    }, []);
 
     useEffect(() => {
         const media = window.matchMedia?.(NARROW_DIRECTORY_QUERY);
@@ -142,11 +154,20 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
     }, [narrow]);
 
     const [requestedMode, setRenderMode] = useState<'3d' | '2d'>('3d');
-    const [failedScene, setFailedScene] = useState<string | null>(null);
-    const failed = failedScene === currentScene;
+    /**
+     * 3D 回退状态。
+     * `deviceLevel` 表示 WebGL 本身不可用（初始化失败 / 上下文丢失未恢复）—— 这种失败
+     * 与场景无关，必须**记忆**下来：否则用户每切一个实验就要重踩一次同样的异常，
+     * 每个场景都闪一下 3D 再回退 2D。场景级失败仍然逐场景重置。
+     */
+    const [fallback, setFallback] = useState<{ scene: string; reason: string | null; deviceLevel: boolean } | null>(
+        null
+    );
+    const failed = fallback !== null && (fallback.deviceLevel || fallback.scene === currentScene);
     const renderMode = failed ? '2d' : requestedMode;
     useEffect(() => {
-        setFailedScene(null);
+        // 切场景只清「场景级」失败；设备级失败保留，用户可显式点「3D 器材」重试
+        setFallback(prev => (prev && prev.deviceLevel ? prev : null));
     }, [currentScene]);
     const is3DScene = hasSceneRig(currentScene);
 
@@ -205,7 +226,9 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                                     type="button"
                                     className={`btn btn-sm ${renderMode === '3d' ? 'btn-primary' : 'btn-secondary'}`}
                                     onClick={() => {
-                                        setFailedScene(null);
+                                        setFallback(null);
+                                        // 显式重试：清掉探测缓存，设备/驱动已修复时能真正回到 3D
+                                        resetWebGLProbeCache();
                                         setRenderMode('3d');
                                     }}
                                     title="切换到 3D 实验器材仿真模式"
@@ -216,7 +239,7 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                                     type="button"
                                     className={`btn btn-sm ${renderMode === '2d' ? 'btn-primary' : 'btn-secondary'}`}
                                     onClick={() => {
-                                        setFailedScene(null);
+                                        setFallback(null);
                                         setRenderMode('2d');
                                     }}
                                     title="切换到 2D 板书示意模式"
@@ -225,7 +248,15 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                                 </button>
                             </div>
                         )}
-                        <button className="btn btn-secondary" onClick={() => setDataOpen(prev => !prev)}>
+                        <button
+                            className="btn btn-secondary"
+                            onClick={() =>
+                                setDataOpen(prev => {
+                                    if (!prev) setDataTab('chart');
+                                    return !prev;
+                                })
+                            }
+                        >
                             {dataOpen ? '收起数据' : '数据/图像'}
                         </button>
                         {currentScene === 'simple-pendulum' && enablePendulumTimeline && (
@@ -255,17 +286,19 @@ export function WorkbenchScene({ onAssembleProjectile }: { onAssembleProjectile?
                 {recordingError && currentScene === 'simple-pendulum' && <p role="alert">无法加载独立 CSV 演示</p>}
                 {failed && (
                     <div className="equipment-error" role="alert">
-                        ⚠ 该实验 3D 渲染出错，已回退到 2D 画面
+                        ⚠ {fallback?.reason ?? '该实验 3D 渲染出错'}，已回退到 2D 画面
                     </div>
                 )}
                 <SceneStage
                     renderMode={renderMode}
                     dataOpen={dataOpen}
-                    onFallback={() => setFailedScene(currentScene)}
+                    onFallback={(reason, options) =>
+                        setFallback({ scene: currentScene, reason, deviceLevel: options.deviceLevel })
+                    }
                 />
                 <PlaybackControls />
 
-                {dataOpen && <DataDrawer onClose={() => setDataOpen(false)} />}
+                {dataOpen && <DataDrawer initialTab={dataTab} onClose={() => setDataOpen(false)} />}
             </main>
 
             {!recorded && (

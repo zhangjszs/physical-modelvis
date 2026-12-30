@@ -1,0 +1,19 @@
+== 交付 golden fixture 与 pristine fa8d487 的逐场景偏差 ==
+（pristine 树 /tmp/base @ fa8d487，独立 npm build:core，脚本 scripts/wp07-solver-golden.mts --capture）
+
+$ npx tsx scripts/wp07-solver-golden.mts --check   # 在 pristine fa8d487 上
+基线不可复现：5 个场景与现有基线不同 → force-composition, sound-waveform, circuit, photoresistor, bulb-vi
+
+$ npx tsx scripts/wp07-solver-golden.mts --check   # 在 inc1 树 / 增量 2 树上
+基线可复现：123 个场景一致（v22.23.4）
+
+$ node /tmp/audit/golden-diff.mjs
+场景数: 123
+偏差 > 1e-12 的场景: 4
+   force-composition | model force-composition | maxRel 1.707e+0 | tol 1.2855606546201985e-12 | class bounded
+   circuit | model circuit | maxRel 7.692e-2 | tol 1e-12 | class bit-stable
+   photoresistor | model photoresistor | maxRel 1.000e+0 | tol 1e-12 | class bounded
+   bulb-vi | model circuit | maxRel 9.856e-2 | tol 1e-12 | class bit-stable
+
+note: sound-waveform 的差异仅在 amp.param 元数据（2.2e-16 vs 3.6e-16），物理数值一致；
+      其余 4 个场景为模型修复带来的真实数值变化（见 scope-delta.txt）。

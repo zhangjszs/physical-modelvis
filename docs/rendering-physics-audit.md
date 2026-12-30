@@ -291,7 +291,7 @@ viz 测试数 1159 → 1161。
 | `nuclearScenes.ts:118` 脉冲靶核发光 | 靶核 pulse | 豁免 (装饰动画): 引擎无"靶核发光强度"输出 (charts 为散射角直方图 + 示例轨迹); pulse 仅为存在感示意 | 注释记于 `drawAlphaScatteringScene` 脉冲处 |
 | `nuclearScenes.ts:136` α 入射进度 | 入射 α 位置 | 豁免 (装饰动画): 引擎无"当前入射粒子随时间位置"输出; progress 仅为入射示意 | 同上注释; 计数器已读引擎 `charts.x_t`, k 已迁引擎 (见下) |
 | `nuclearScenes.ts:210,222` 大角度闪烁 | 闪烁标注 | 豁免 (装饰动画): 与 pulse 同理, 闪烁频率无物理含义 | 同上注释覆盖 |
-| `alpha-scattering` k 与示意径迹 | 碰撞参数 k、出射角与播放时长 | 2D/3D 共用引擎分段示意径迹；读取 `maxValues.k`，无结果只保留公式预览 | 出射角与 +x 夹角为 θ，时间轴使用配置时长，非实际微观运动时间；k 系数契约不变 |
+| `alpha-scattering` k 与示意径迹 | 碰撞参数 k、出射角与播放时长 | 2D/3D 共用引擎分段示意径迹；读取 `maxValues.k`，无结果只保留公式预览；板书公式 `k = 2Ze²/(4πε₀·5Eₖ)` 与引擎同口径并代入当前引擎值 | 出射角与 +x 夹角为 θ，时间轴使用配置时长，非实际微观运动时间；k 系数契约不变（5 为模型固定系数，板书不再写成缺省 5 的 `2Ze²/(4πε₀Eₖ)`） |
 | `decay-statistics` 底部进度 | 采样进度条/闪烁点 | 豁免 (装饰动画): 直方图 + 高斯拟合已读引擎 `charts.x_t/y_t`; 进度仅为蒙特卡洛采样示意 | 注释记于 `drawDecayStatisticsScene` 底部 |
 | `fission-chain` 激活相位/脉冲 | 级联点亮时序 | 豁免 (装饰动画): 引擎输出每代中子数 + 累计裂变, 无逐节点屏幕坐标; activationPhase 仅为点亮时序 | 注释记于 `drawFissionChainScene`; 每代 N_g 已读引擎, 无结果回退 k^g |
 | `diffusion` | D 系数已迁 + 粒子位置豁免 | D 读引擎 `maxValues.diffusionCoeff`, 无结果回退 `D₀·(T/300)^1.5`; 粒子 drift/jitter 为装饰动画豁免 (引擎 trajectories 单点占位, 浓度曲线已读引擎 `charts.x_t`) | 实现 `readEngineDiffusionCoeff` (`molecularKineticScenes.ts:76`); 注释记于粒子处 |
@@ -307,7 +307,7 @@ viz 测试数 1159 → 1161。
 |------|------|
 | diffusion | D 与 `1e-5·(T/300)^1.5` 独立复算一致; `readEngineDiffusionCoeff` 非法输入回退 null; 源码含 `readEngineDiffusionCoeff(simulationResult)` + 豁免注释 |
 | brownian-motion | D 与 Stokes-Einstein 独立复算一致; 非法输入回退 null; 源码含 `readEngineBrownianCoeff(simulationResult)` + 豁免注释 |
-| alpha-scattering | k 与 `2·Z·e²/(E·5.0)` 独立复算一致；2/5/10 秒时间轴、前向/后向与 θ 的独立复算、2D 取引擎径迹与帧；核发光是唯一装饰动画豁免 |
+| alpha-scattering | k 与 `2·Z·e²/(E·5.0)` 独立复算一致；板书公式 `2Ze²/(4πε₀·5Eₖ)` 的系数代回后等于引擎 `maxValues.k` 与同屏读数；2/5/10 秒时间轴、前向/后向与 θ 的独立复算、2D 取引擎径迹与帧；核发光是唯一装饰动画豁免 |
 
 ## 第 9 批迁移进展 (2026-09-29): vertical-circle 临界徽标模型相关 (#34)
 
@@ -707,3 +707,25 @@ grep -oE "scene\('[a-z0-9-]+'\)" visualization/tests/accuracy/single-source-cont
 水波衍射、全息、自感、扩散、布朗、油膜、表面张力、液晶、电功热、热传递、热力学方向性、电子衍射已通过实际窄屏截图确认长标牌投影过小或越界。
 独立读数区只读取对应 rig 现有 Sprite 的 userData.text，隐藏重复的 3D 标牌，不改变数据单位、数值或引擎逻辑。
 旧有单摆/抛体专用浮层与非目标场景不受影响。
+
+## WP02 物理正确性与数据真源 (2026-12-28)
+
+以 WP01 全量浏览器审计 (`audit-wp01`) 为输入复核并修复 6 处「画面数值与引擎不一致」的严重项，同时把刻度域与时间轴口径收敛为可复用契约。
+
+- **力的合成 `force-composition`**：引擎伪轨迹固定从 0° 起扫，默认帧画共线分力 (7 N)，HUD/公式却按参数 θ₀=90° 标注，同帧并列 `cos90°` 与 `F=7.000 N`。改为伪轨迹时间轴锚定 θ₀ 并折返扫过 0°~180°；F-θ 曲线按 0°→180° 独立采样；2D 公式/HUD/信息条一律读引擎当前扫描角。回归：`physics-core/tests/unit/force-composition.test.ts`（首帧=θ₀、逐点余弦定理、折返闭合）。
+- **热敏电阻 `thermistor` / 光敏电阻 `photoresistor`**：`drawMiniChart` 先按线性量程加 12% 余量使 yMin<0，`logY` 判定失败后**静默退化**为线性轴，出现负电阻刻度。新增 `miniChartDomain`：对数轴在对数空间留余量并保证 yMin>0；纵轴按整十进位补刻度。回归：`visualization/tests/rendering/mini-chart-log-axis.test.ts`。
+- **光控开关 `light-control-switch`**：曲线用（退化后的）线性域绘制，临界照度虚线另按 log 域单独换算，两坐标系错开约 28.8 px。叠加线复用 `miniChartDomain`/`miniChartY`，与曲线共用同一份域。回归：`visualization/tests/rendering/physics-data-truth.test.ts`。
+- **小灯泡伏安特性 `bulb-vi`**：纵轴量程取短路电流 E/r=12 A，而曲线峰值 <1 A，曲线被压在图底约 8% 高；两轴无数值刻度。量程改取数据上限；补网格与两轴数值刻度；负载线按图框裁剪；工作点改分段线性求根并画投影线。
+- **声音波形 `sound-waveform`**：行波快照用 `vPx = ω/k = v` (m/s) 当 px/s，每像素恰好跨一个周期，波形被采样成恒定相位恒为直线。引入 `PX_PER_METER = 40` 与 λ 标注同口径；横轴明示「距离 x（演示比例 1 m = 40 px）」。实测振幅由 0.5 px 恢复到 40.5 px。
+- **卡文迪什扭秤测 G `cavendish`**：参数 `step: 0` 使原生 range 退化为整数步进并把默认 1e-4 夹到 min=1e-10，滑块拖不动。`SceneParameter` 增 `scale: 'log'`（`NumberField` 支持对数滑块），但生产参数保持 DOM 物理值与 Schema 一致：`k` 改为 `step=1e-7`、量程 `1e-6..1e-3`，滑块行程 10% 处即默认值且拖动有效。回归：`visualization/tests/unit/scene-parameter-contract.test.ts`（全 123 场景 step 合法、量程与默认值合规）。
+
+时间轴口径同时写入数据面：`PlaybackPlan` 增 `axisKind`（physical / demonstration / none）与 `axisNote`，播放条显式标注「物理时间轴 · 引擎求解时长」或「教学演示时间 · 非物理时刻」，明确水波/全息等演示轴与卫星轨道 7200 s 物理轴的区别，不改动任何物理量。
+
+## WP02–WP03 第二增量 (2026-12-28)
+
+在既有 6 项修复与统一时间轴之上补缺口，重点是把「坐标 / 采样 / 能力」三件事收敛到公共契约，并排查同类问题。
+
+- **公共图表坐标系统**：仓库原有 3 份 `drawMiniChart`（`renderingUtils`、`chapter2Scenes`、`emEquipmentScenes`）与多处调用方自算的 `(v-min)/(max-min)`。新增 `rendering/chartAxes.ts` 的 `AxisScale`（线性/对数、`position`/`valueAt` 双向映射、刻度、退化与非法域）与 `ChartFrame`（`px/py/xAt/yAt`）；`drawMiniChart` 返回该帧，阈值线/工作点/尖峰通过 `marks`/`points` 共用同一投影。对数轴仅在数据全为正时启用，否则 `degraded` 并在画面标注「对数轴不可用」。回归：`visualization/tests/rendering/chart-axes.test.ts`（含光控阈值线落在曲线上的黑盒断言）。
+- **声音波形采样**：固定 500 点在 f=5000 Hz、duration=0.5 s 时采样率仅 1 kHz，输出混叠假波形。引擎改按最高有效频率（复合音取 3f）× 每周期 16 点取采样数（上限 20000），达上限仍不足 Nyquist 时写入告警，并输出 `sampleIntervalMs/sampleRateHz/samplesPerPeriod`；渲染端空间比例自适应保证 λ≥24 px，标注实际比例与采样信息，零振幅标注「无声波」。回归：`physics-core/tests/unit/sound-waveform-physics.test.ts`、`visualization/tests/rendering/sound-waveform-physics.test.ts`。
+- **播放能力声明**：`PlaybackPlan` 增 `capabilities`（playback/pause/step/timeline/parameterSweep/reset），控件据此启用；单步改读 `sampleTimesS`（动态=一个引擎采样、演示轴=`duration/120`），播放中单步先暂停；时间读数与滑块步长随步长自适应（电磁复合场 1e-4 s 不再显示 0.00）。静态场景禁用时间轴并说明。回归：`visualization/tests/unit/playback-plan.test.ts`。
+- **浮点参数量程**：全 123 场景排查 range 控件。放弃「把 33 个宽量程参数改成对数滑块」的方案——对数滑块会让 DOM 的 `min/max/value` 变成 0–1000 的坐标，破坏 Slider / NumberInput / Scene Schema 三者一致（WP01 审计也会判为参数不一致）。改为保持物理值渲染并修正 `step`：卡文迪什 k 由 `step=0`（拖不动）改为 `step=1e-7`、量程 `1e-6..1e-3`；另记录 4 个超宽线性量程（电感、载流子密度、万用表量程/测试电压）为 WP04 遗留项。回归：`visualization/tests/unit/scene-parameter-contract.test.ts`、`physics-core/tests/unit/cavendish-physics.test.ts`。

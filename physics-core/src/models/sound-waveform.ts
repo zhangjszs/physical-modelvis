@@ -51,7 +51,23 @@ export class SoundWaveformModel extends PhysicsModelBase {
         const waveType = c.waveType;
         const harmonics: number[] = c.harmonics ?? [];
         const duration = problem.timeConfig.duration;
-        const sampleCount = problem.timeConfig.sampleCount ?? 500;
+        /**
+         * 采样点数必须满足 Nyquist, 否则时域波形本身就是混叠的假信号。
+         *
+         * 旧实现固定 500 点: f=5000 Hz + duration=0.5 s 时采样率仅 1 kHz, 远低于
+         * 2f=10 kHz, 画出的是折叠频率的假正弦。这里按「每周期至少 16 点」提高采样
+         * 数 (上限 20000, 保证图表体积可控), 达到上限仍不足 2 点时把混叠写进告警。
+         */
+        const MIN_SAMPLES_PER_PERIOD = 16;
+        const MAX_SAMPLE_COUNT = 20000;
+        /** 最高有效频率: 复合音取最高谐波 (harmonics[0] 是 2 倍频) */
+        const maxFrequency = f * (waveType === 'complex' ? Math.max(1, harmonics.length + 1) : 1);
+        const requestedCount = problem.timeConfig.sampleCount ?? 500;
+        const nyquistCount = Math.ceil(maxFrequency * duration * MIN_SAMPLES_PER_PERIOD);
+        const sampleCount = Math.min(MAX_SAMPLE_COUNT, Math.max(requestedCount, nyquistCount));
+        /** 实际采样间隔 (s) 与采样率 (Hz) */
+        const sampleIntervalS = duration / sampleCount;
+        const sampleRateHz = 1 / sampleIntervalS;
 
         const waveform: ChartSeries = {
             xLabel: '时间 (ms)',
@@ -106,7 +122,9 @@ export class SoundWaveformModel extends PhysicsModelBase {
         };
 
         const trajectory: TrajectoryPoint[] = [];
-        for (let i = 0; i <= sampleCount; i += 10) {
+        // 轨迹只用于时间轴定位, 保持 ~50 个点, 不随波形采样数膨胀。
+        const trajectoryStride = Math.max(10, Math.ceil(sampleCount / 50));
+        for (let i = 0; i <= sampleCount; i += trajectoryStride) {
             const t = (i / sampleCount) * duration;
             trajectory.push({
                 t,
@@ -174,6 +192,9 @@ export class SoundWaveformModel extends PhysicsModelBase {
         if (f < 20) warnings.push('频率在人耳听阈以下 (<20 Hz)');
         if (f > 20000) warnings.push('频率超出人耳听阈 (>20 kHz)');
         if (waveType === 'complex' && harmonics.length === 0) warnings.push('复合音模式但 harmonics 为空');
+        if (sampleRateHz < 2 * f * (harmonics.length + 1)) {
+            warnings.push(`采样率 ${(sampleRateHz / 1000).toFixed(1)} kHz 低于最高谐波的 Nyquist 频率, 波形存在混叠`);
+        }
 
         return {
             meta: this.makeMeta('analytical'),
@@ -190,7 +211,11 @@ export class SoundWaveformModel extends PhysicsModelBase {
                     periodMs: T_ms,
                     amplitude: A,
                     maxDisp: maxOf(waveform.points.map(p => Math.abs(p.y))),
-                    harmonicCount: harmonics.length
+                    harmonicCount: harmonics.length,
+                    sampleCount,
+                    sampleIntervalMs: sampleIntervalS * 1000,
+                    sampleRateHz,
+                    samplesPerPeriod: T_ms / 1000 / sampleIntervalS
                 },
                 rangeCheck: { withinRange: warnings.length === 0, warnings }
             },

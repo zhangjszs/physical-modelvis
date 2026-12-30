@@ -1,0 +1,683 @@
+{
+    "substeps": [
+        1,
+        2,
+        4,
+        8,
+        16
+    ],
+    "results": [
+        {
+            "name": "spring-oscillator",
+            "description": "弹簧振子（无阻尼，ω = 2 rad/s）",
+            "configHash": "4e495d1602a0ca92",
+            "sampleCount": 121,
+            "branch": "axis-1d",
+            "referenceDescription": "弹簧振子（轴向一维）：m·s̈ = −k(s−L₀) − b·ṡ + m·a_轴，按 γ 与 ω₀ 关系分四支闭式求解",
+            "cases": [
+                {
+                    "solver": "euler",
+                    "substeps": 1,
+                    "stepSize": 0.02617993877991494,
+                    "maxPositionError": 0.03570222969082648,
+                    "rmsPositionError": 0.014580602245289611,
+                    "finalPositionError": 0.03570222969082648,
+                    "maxSpeedError": 0.054189852832913554,
+                    "maxEnergyError": 0.031114733495577418,
+                    "observedOrder": null
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 2,
+                    "stepSize": 0.01308996938995747,
+                    "maxPositionError": 0.017138384703510035,
+                    "rmsPositionError": 0.007091638657179699,
+                    "finalPositionError": 0.017138384703510035,
+                    "maxSpeedError": 0.026127444930910182,
+                    "maxEnergyError": 0.014298350373766117,
+                    "observedOrder": 1.058783035335901
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 4,
+                    "stepSize": 0.006544984694978735,
+                    "maxPositionError": 0.00839537798404355,
+                    "rmsPositionError": 0.0034965546154532563,
+                    "finalPositionError": 0.00839537798404355,
+                    "maxSpeedError": 0.012831953835575727,
+                    "maxEnergyError": 0.0068572783140058435,
+                    "observedOrder": 1.029563955522112
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 8,
+                    "stepSize": 0.0032724923474893677,
+                    "maxPositionError": 0.00415481395617856,
+                    "rmsPositionError": 0.0017360233705890702,
+                    "finalPositionError": 0.00415481395617856,
+                    "maxSpeedError": 0.006358696752036319,
+                    "maxEnergyError": 0.0033583767938960424,
+                    "observedOrder": 1.0148114033059021
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 16,
+                    "stepSize": 0.0016362461737446838,
+                    "maxPositionError": 0.0020667622865154778,
+                    "rmsPositionError": 0.0008649566865631788,
+                    "finalPositionError": 0.0020667622865154778,
+                    "maxSpeedError": 0.003165113229068872,
+                    "maxEnergyError": 0.0016619528829917712,
+                    "observedOrder": 1.0074114142249118
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 1,
+                    "stepSize": 0.02617993877991494,
+                    "maxPositionError": 6.083243309085162e-8,
+                    "rmsPositionError": 3.172539319193855e-8,
+                    "finalPositionError": 3.433156203769272e-9,
+                    "maxSpeedError": 1.572634263465099e-7,
+                    "maxEnergyError": 2.7465125868042506e-9,
+                    "observedOrder": null
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 2,
+                    "stepSize": 0.01308996938995747,
+                    "maxPositionError": 3.78579767534859e-9,
+                    "rmsPositionError": 1.9722300108605865e-9,
+                    "finalPositionError": 1.0731332489299916e-10,
+                    "maxSpeedError": 9.836187388068017e-9,
+                    "maxEnergyError": 8.58506182810359e-11,
+                    "observedOrder": 4.006171492106941
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 4,
+                    "stepSize": 0.006544984694978735,
+                    "maxPositionError": 2.361092987790414e-10,
+                    "rmsPositionError": 1.2293262979565562e-10,
+                    "finalPositionError": 3.353539668182748e-12,
+                    "maxSpeedError": 6.148745497535058e-10,
+                    "maxEnergyError": 2.682840061218883e-12,
+                    "observedOrder": 4.003070545063727
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 8,
+                    "stepSize": 0.0032724923474893677,
+                    "maxPositionError": 1.4739931497587122e-11,
+                    "rmsPositionError": 7.672609386785564e-12,
+                    "finalPositionError": 1.0474954237338352e-13,
+                    "maxSpeedError": 3.8430594684222397e-11,
+                    "maxEnergyError": 8.38079605713915e-14,
+                    "observedOrder": 4.001653136098073
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 16,
+                    "stepSize": 0.0016362461737446838,
+                    "maxPositionError": 9.207079543216423e-13,
+                    "rmsPositionError": 4.791980728704691e-13,
+                    "finalPositionError": 2.886579864025407e-15,
+                    "maxSpeedError": 2.4012545825603604e-12,
+                    "maxEnergyError": 2.3314683517128287e-15,
+                    "observedOrder": 4.00084239890486
+                }
+            ],
+            "ranking": [
+                {
+                    "solver": "rk4",
+                    "maxPositionError": 6.083243309085162e-8,
+                    "rank": 1
+                },
+                {
+                    "solver": "euler",
+                    "maxPositionError": 0.03570222969082648,
+                    "rank": 2
+                }
+            ],
+            "convergence": [
+                {
+                    "solver": "euler",
+                    "substeps": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16
+                    ],
+                    "observedOrders": [
+                        null,
+                        1.058783035335901,
+                        1.029563955522112,
+                        1.0148114033059021,
+                        1.0074114142249118
+                    ]
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16
+                    ],
+                    "observedOrders": [
+                        null,
+                        4.006171492106941,
+                        4.003070545063727,
+                        4.001653136098073,
+                        4.00084239890486
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "damped-oscillation",
+            "description": "阻尼振动（γ = 0.2 s⁻¹）",
+            "configHash": "6d1e7dd2774d5806",
+            "sampleCount": 801,
+            "branch": "axis-1d",
+            "referenceDescription": "弹簧振子（轴向一维）：m·s̈ = −k(s−L₀) − b·ṡ + m·a_轴，按 γ 与 ω₀ 关系分四支闭式求解",
+            "cases": [
+                {
+                    "solver": "euler",
+                    "substeps": 1,
+                    "stepSize": 0.01,
+                    "maxPositionError": 0.0077403649094471005,
+                    "rmsPositionError": 0.004694073099364996,
+                    "finalPositionError": 0.006696270293282958,
+                    "maxSpeedError": 0.015572148761223176,
+                    "maxEnergyError": 0.003271658126652005,
+                    "observedOrder": null
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 2,
+                    "stepSize": 0.005,
+                    "maxPositionError": 0.0037785326160925947,
+                    "rmsPositionError": 0.002288565125296175,
+                    "finalPositionError": 0.003215287399738531,
+                    "maxSpeedError": 0.0075739786224951755,
+                    "maxEnergyError": 0.0016002664587553422,
+                    "observedOrder": 1.034575505842327
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 4,
+                    "stepSize": 0.0025,
+                    "maxPositionError": 0.0018669018712143826,
+                    "rmsPositionError": 0.0011301186476877572,
+                    "finalPositionError": 0.0015758410429205782,
+                    "maxSpeedError": 0.003735429700377574,
+                    "maxEnergyError": 0.0007914404674853812,
+                    "observedOrder": 1.0171799780264796
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 8,
+                    "stepSize": 0.00125,
+                    "maxPositionError": 0.000927927156015057,
+                    "rmsPositionError": 0.0005615734534583609,
+                    "finalPositionError": 0.0007801392228647952,
+                    "maxSpeedError": 0.0018550040542046897,
+                    "maxEnergyError": 0.0003935691397912375,
+                    "observedOrder": 1.0085626373856171
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 16,
+                    "stepSize": 0.000625,
+                    "maxPositionError": 0.0004625909760108682,
+                    "rmsPositionError": 0.000279922047819516,
+                    "finalPositionError": 0.0003881450461588609,
+                    "maxSpeedError": 0.0009243464726452211,
+                    "maxEnergyError": 0.0001962495401658937,
+                    "observedOrder": 1.0042744327005872
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 1,
+                    "stepSize": 0.01,
+                    "maxPositionError": 9.855242733003422e-10,
+                    "rmsPositionError": 5.812043566914915e-10,
+                    "finalPositionError": 4.867378167183745e-10,
+                    "maxSpeedError": 1.9644274817931517e-9,
+                    "maxEnergyError": 2.2359376156133592e-10,
+                    "observedOrder": null
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 2,
+                    "stepSize": 0.005,
+                    "maxPositionError": 6.154454723628078e-11,
+                    "rmsPositionError": 3.6290665849018414e-11,
+                    "finalPositionError": 3.076616739150495e-11,
+                    "maxSpeedError": 1.2265988225124147e-10,
+                    "maxEnergyError": 1.414293682167056e-11,
+                    "observedOrder": 4.001188458393999
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 4,
+                    "stepSize": 0.0025,
+                    "maxPositionError": 3.845146423486767e-12,
+                    "rmsPositionError": 2.2670214415692898e-12,
+                    "finalPositionError": 1.933175841628554e-12,
+                    "maxSpeedError": 7.663453205353221e-12,
+                    "maxEnergyError": 8.890527203320175e-13,
+                    "observedOrder": 4.000520599251068
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 8,
+                    "stepSize": 0.00125,
+                    "maxPositionError": 2.3975266216780255e-13,
+                    "rmsPositionError": 1.4143008282931544e-13,
+                    "finalPositionError": 1.2051470932306074e-13,
+                    "maxSpeedError": 4.776873341327814e-13,
+                    "maxEnergyError": 5.5719318048375044e-14,
+                    "observedOrder": 4.003419797321608
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 16,
+                    "stepSize": 0.000625,
+                    "maxPositionError": 1.587618925213974e-14,
+                    "rmsPositionError": 9.0543427667718e-15,
+                    "finalPositionError": 7.771561172376096e-15,
+                    "maxSpeedError": 3.172462292866385e-14,
+                    "maxEnergyError": 3.3931191190106347e-15,
+                    "observedOrder": 3.9166102644286327
+                }
+            ],
+            "ranking": [
+                {
+                    "solver": "rk4",
+                    "maxPositionError": 9.855242733003422e-10,
+                    "rank": 1
+                },
+                {
+                    "solver": "euler",
+                    "maxPositionError": 0.0077403649094471005,
+                    "rank": 2
+                }
+            ],
+            "convergence": [
+                {
+                    "solver": "euler",
+                    "substeps": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16
+                    ],
+                    "observedOrders": [
+                        null,
+                        1.034575505842327,
+                        1.0171799780264796,
+                        1.0085626373856171,
+                        1.0042744327005872
+                    ]
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16
+                    ],
+                    "observedOrders": [
+                        null,
+                        4.001188458393999,
+                        4.000520599251068,
+                        4.003419797321608,
+                        3.9166102644286327
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "projectile",
+            "description": "抛体（常加速度）",
+            "configHash": "b1b068ed1fa394e9",
+            "sampleCount": 321,
+            "branch": "free-2d",
+            "referenceDescription": "无耗散自由运动：x 匀速、y 匀变速（抛体/自由落体）",
+            "cases": [
+                {
+                    "solver": "euler",
+                    "substeps": 1,
+                    "stepSize": 0.01,
+                    "maxPositionError": 0.15679999999985705,
+                    "rmsPositionError": 0.09059922001128523,
+                    "finalPositionError": 0.15679999999985705,
+                    "maxSpeedError": 7.815970093361102e-14,
+                    "maxEnergyError": 1.5366400000001192,
+                    "observedOrder": null
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 2,
+                    "stepSize": 0.005,
+                    "maxPositionError": 0.07840000000015124,
+                    "rmsPositionError": 0.0452996100057547,
+                    "finalPositionError": 0.07840000000015124,
+                    "maxSpeedError": 8.526512829121202e-14,
+                    "maxEnergyError": 0.7683199999997612,
+                    "observedOrder": 0.9999999999959017
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 4,
+                    "stepSize": 0.0025,
+                    "maxPositionError": 0.039200000000348734,
+                    "rmsPositionError": 0.022649805003000505,
+                    "finalPositionError": 0.039200000000348734,
+                    "maxSpeedError": 1.7408297026122455e-13,
+                    "maxEnergyError": 0.38415999999995165,
+                    "observedOrder": 0.9999999999899485
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 8,
+                    "stepSize": 0.00125,
+                    "maxPositionError": 0.019600000000438378,
+                    "rmsPositionError": 0.011324902501614043,
+                    "finalPositionError": 0.019600000000438378,
+                    "maxSpeedError": 2.2026824808563106e-13,
+                    "maxEnergyError": 0.19208000000062952,
+                    "observedOrder": 0.9999999999805669
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 16,
+                    "stepSize": 0.000625,
+                    "maxPositionError": 0.009799999997091469,
+                    "rmsPositionError": 0.005662451249284875,
+                    "finalPositionError": 0.009799999997091469,
+                    "maxSpeedError": 1.552535877635819e-12,
+                    "maxEnergyError": 0.09604000000300061,
+                    "observedOrder": 1.0000000004604435
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 1,
+                    "stepSize": 0.01,
+                    "maxPositionError": 1.6023745491725646e-13,
+                    "rmsPositionError": 8.15550474818687e-14,
+                    "finalPositionError": 1.538805958918119e-13,
+                    "maxSpeedError": 7.815970093361102e-14,
+                    "maxEnergyError": 6.821210263296962e-13,
+                    "observedOrder": null
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 2,
+                    "stepSize": 0.005,
+                    "maxPositionError": 3.16591692933763e-13,
+                    "rmsPositionError": 1.5223486466618135e-13,
+                    "finalPositionError": 1.652017829572442e-13,
+                    "maxSpeedError": 8.526512829121202e-14,
+                    "maxEnergyError": 8.810729923425242e-13,
+                    "observedOrder": -0.9824119891813938
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 4,
+                    "stepSize": 0.0025,
+                    "maxPositionError": 7.711753300052292e-13,
+                    "rmsPositionError": 3.2486547223171106e-13,
+                    "finalPositionError": 7.711753300052292e-13,
+                    "maxSpeedError": 1.7408297026122455e-13,
+                    "maxEnergyError": 1.1652900866465643e-12,
+                    "observedOrder": -1.284435499292216
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 8,
+                    "stepSize": 0.00125,
+                    "maxPositionError": 1.1536097463423209e-12,
+                    "rmsPositionError": 5.695117630619353e-13,
+                    "finalPositionError": 1.1536097463423209e-12,
+                    "maxSpeedError": 2.2026824808563106e-13,
+                    "maxEnergyError": 1.2221335055073723e-12,
+                    "observedOrder": -0.5810244530151146
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 16,
+                    "stepSize": 0.000625,
+                    "maxPositionError": 3.1784055455967894e-12,
+                    "rmsPositionError": 1.5917566251614304e-12,
+                    "finalPositionError": 3.1784055455967894e-12,
+                    "maxSpeedError": 1.552535877635819e-12,
+                    "maxEnergyError": 1.0857093002414331e-11,
+                    "observedOrder": -1.462147957276547
+                }
+            ],
+            "ranking": [
+                {
+                    "solver": "rk4",
+                    "maxPositionError": 1.6023745491725646e-13,
+                    "rank": 1
+                },
+                {
+                    "solver": "euler",
+                    "maxPositionError": 0.15679999999985705,
+                    "rank": 2
+                }
+            ],
+            "convergence": [
+                {
+                    "solver": "euler",
+                    "substeps": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16
+                    ],
+                    "observedOrders": [
+                        null,
+                        0.9999999999959017,
+                        0.9999999999899485,
+                        0.9999999999805669,
+                        1.0000000004604435
+                    ]
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16
+                    ],
+                    "observedOrders": [
+                        null,
+                        -0.9824119891813938,
+                        -1.284435499292216,
+                        -0.5810244530151146,
+                        -1.462147957276547
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "friction-slide",
+            "description": "摩擦滑行（a = −μg）",
+            "configHash": "7b8b9322a4496f66",
+            "sampleCount": 301,
+            "branch": "friction-slide",
+            "referenceDescription": "贴地滑行：a = −μg（恒定），静止时刻由 t* = v₀/(μg) 精确给出",
+            "cases": [
+                {
+                    "solver": "euler",
+                    "substeps": 1,
+                    "stepSize": 0.01,
+                    "maxPositionError": 0.020007346938763604,
+                    "rmsPositionError": 0.01478602963097483,
+                    "finalPositionError": 0.020007346938763604,
+                    "maxSpeedError": 9.325873406851315e-15,
+                    "maxEnergyError": 2.5757174171303632e-14,
+                    "observedOrder": null
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 2,
+                    "stepSize": 0.005,
+                    "maxPositionError": 0.010003346938833424,
+                    "rmsPositionError": 0.007392873898456364,
+                    "finalPositionError": 0.010003346938833424,
+                    "maxSpeedError": 3.907985046680551e-14,
+                    "maxEnergyError": 1.5720758028692217e-13,
+                    "observedOrder": 1.0000470918700808
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 4,
+                    "stepSize": 0.0025,
+                    "maxPositionError": 0.005001346938710682,
+                    "rmsPositionError": 0.0036962960349566907,
+                    "finalPositionError": 0.005001346938710682,
+                    "maxSpeedError": 5.1514348342607263e-14,
+                    "maxEnergyError": 2.0694557179012918e-13,
+                    "observedOrder": 1.0000941883973506
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 8,
+                    "stepSize": 0.00125,
+                    "maxPositionError": 0.00250034693868173,
+                    "rmsPositionError": 0.0018480071089750786,
+                    "finalPositionError": 0.00250034693868173,
+                    "maxSpeedError": 7.72715225139109e-14,
+                    "maxEnergyError": 2.0694557179012918e-13,
+                    "observedOrder": 1.0001883952256738
+                },
+                {
+                    "solver": "euler",
+                    "substeps": 16,
+                    "stepSize": 0.000625,
+                    "maxPositionError": 0.0012500813142262146,
+                    "rmsPositionError": 0.0009239637884150922,
+                    "finalPositionError": 0.0012500813142262146,
+                    "maxSpeedError": 3.1086244689504383e-13,
+                    "maxEnergyError": 1.2452261444195756e-12,
+                    "observedOrder": 1.000106350543019
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 1,
+                    "stepSize": 0.01,
+                    "maxPositionError": 0.020007346938763604,
+                    "rmsPositionError": 0.014786029630974832,
+                    "finalPositionError": 0.020007346938763604,
+                    "maxSpeedError": 9.325873406851315e-15,
+                    "maxEnergyError": 2.5757174171303632e-14,
+                    "observedOrder": null
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 2,
+                    "stepSize": 0.005,
+                    "maxPositionError": 0.010003346938833424,
+                    "rmsPositionError": 0.007392873898456365,
+                    "finalPositionError": 0.010003346938833424,
+                    "maxSpeedError": 3.907985046680551e-14,
+                    "maxEnergyError": 1.5720758028692217e-13,
+                    "observedOrder": 1.0000470918700808
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 4,
+                    "stepSize": 0.0025,
+                    "maxPositionError": 0.005001346938710682,
+                    "rmsPositionError": 0.0036962960349566907,
+                    "finalPositionError": 0.005001346938710682,
+                    "maxSpeedError": 5.1514348342607263e-14,
+                    "maxEnergyError": 2.0694557179012918e-13,
+                    "observedOrder": 1.0000941883973506
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 8,
+                    "stepSize": 0.00125,
+                    "maxPositionError": 0.00250034693868173,
+                    "rmsPositionError": 0.001848007108975079,
+                    "finalPositionError": 0.00250034693868173,
+                    "maxSpeedError": 7.72715225139109e-14,
+                    "maxEnergyError": 2.0694557179012918e-13,
+                    "observedOrder": 1.0001883952256738
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": 16,
+                    "stepSize": 0.000625,
+                    "maxPositionError": 0.0012500813142262146,
+                    "rmsPositionError": 0.000923963788415092,
+                    "finalPositionError": 0.0012500813142262146,
+                    "maxSpeedError": 3.1086244689504383e-13,
+                    "maxEnergyError": 1.2452261444195756e-12,
+                    "observedOrder": 1.000106350543019
+                }
+            ],
+            "ranking": [
+                {
+                    "solver": "euler",
+                    "maxPositionError": 0.020007346938763604,
+                    "rank": 1
+                },
+                {
+                    "solver": "rk4",
+                    "maxPositionError": 0.020007346938763604,
+                    "rank": 2
+                }
+            ],
+            "convergence": [
+                {
+                    "solver": "euler",
+                    "substeps": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16
+                    ],
+                    "observedOrders": [
+                        null,
+                        1.0000470918700808,
+                        1.0000941883973506,
+                        1.0001883952256738,
+                        1.000106350543019
+                    ]
+                },
+                {
+                    "solver": "rk4",
+                    "substeps": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16
+                    ],
+                    "observedOrders": [
+                        null,
+                        1.0000470918700808,
+                        1.0000941883973506,
+                        1.0001883952256738,
+                        1.000106350543019
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,287 @@
+[
+  {
+    "name": "自由落体 y=y0-½gt², v=-gt (g=9.81,y0=45)",
+    "ok": true,
+    "detail": "max|dev|=0.000e+0"
+  },
+  {
+    "name": "自由落体机械能守恒 E=mgy0=1324.35 J",
+    "ok": true,
+    "detail": "max|drift|=2.274e-13 J"
+  },
+  {
+    "name": "抛体 x=vx·t, y=vy·t-½gt²",
+    "ok": true,
+    "detail": "max|dev|=0.000e+0"
+  },
+  {
+    "name": "抛体末端高度复算",
+    "ok": true,
+    "detail": "实测 0.855000000000004 vs 复算 0.855000000000004"
+  },
+  {
+    "name": "弹簧简谐 x=L0+A·cos(ωt)（ω=4）",
+    "ok": true,
+    "detail": "max|dev|=0.000e+0"
+  },
+  {
+    "name": "简谐周期对照 T=2π/ω=π/2，t=T 回到初位移",
+    "ok": true,
+    "detail": "x(T)=0.7"
+  },
+  {
+    "name": "半周期 x=l0-A=0.1",
+    "ok": true,
+    "detail": "x(T/2)=0.10000000000000009"
+  },
+  {
+    "name": "简谐能量 ½kA²=0.36 J 守恒",
+    "ok": true,
+    "detail": "max|drift|=2.220e-16 J"
+  },
+  {
+    "name": "阻尼振动闭式解 欠阻尼 γ=0.8",
+    "ok": true,
+    "detail": "max|dev|=0.000e+0 m"
+  },
+  {
+    "name": "阻尼能量单调不增 欠阻尼 γ=0.8",
+    "ok": true,
+    "detail": "E0=0.360000 E末=5.906e-4"
+  },
+  {
+    "name": "欠阻尼相邻峰值比 ≈ e^(-γT)（离散采样误差 <1e-4 相对）",
+    "ok": true,
+    "detail": "ratio=0.277322728 理论=0.277329256 相对偏差=2.35e-5"
+  },
+  {
+    "name": "峰值比随采样加密收敛到理论值",
+    "ok": true,
+    "detail": "4000 点 ratio=0.277329022 相对偏差=8.42e-7"
+  },
+  {
+    "name": "阻尼振动闭式解 临界 γ=ω0=4",
+    "ok": true,
+    "detail": "max|dev|=0.000e+0 m"
+  },
+  {
+    "name": "阻尼能量单调不增 临界 γ=ω0=4",
+    "ok": true,
+    "detail": "E0=0.360000 E末=2.485e-12"
+  },
+  {
+    "name": "阻尼振动闭式解 过阻尼 γ=12",
+    "ok": true,
+    "detail": "max|dev|=1.110e-16 m"
+  },
+  {
+    "name": "阻尼能量单调不增 过阻尼 γ=12",
+    "ok": true,
+    "detail": "E0=0.360000 E末=1.623e-3"
+  },
+  {
+    "name": "摩擦滑行静止时刻 t*=v0/(μg)",
+    "ok": true,
+    "detail": "实测 1.7006802721088436 复算 1.7006802721088436"
+  },
+  {
+    "name": "摩擦滑行停止距离 s=v0²/(2μg)=4.25170",
+    "ok": true,
+    "detail": "实测 4.251700680272109 复算 4.251700680272109"
+  },
+  {
+    "name": "摩擦滑行逐点 x(t)/v(t) 闭式核对",
+    "ok": true,
+    "detail": "max|dev|=0.000e+0"
+  },
+  {
+    "name": "摩擦滑行数值解 euler 停止距离复算（<1%）",
+    "ok": true,
+    "detail": "s=4.257953 vs 4.251701 相对误差 0.147%"
+  },
+  {
+    "name": "摩擦滑行数值解 euler 减速度 ≈ μg=2.94",
+    "ok": true,
+    "detail": "实测 2.940000000"
+  },
+  {
+    "name": "摩擦滑行数值解 rk4 停止距离复算（<1%）",
+    "ok": true,
+    "detail": "s=4.257953 vs 4.251701 相对误差 0.147%"
+  },
+  {
+    "name": "摩擦滑行数值解 rk4 减速度 ≈ μg=2.94",
+    "ok": true,
+    "detail": "实测 2.940000000"
+  },
+  {
+    "name": "碰撞后速度 v1′=(m1-e·m2)v/(m1+m2)=2.4、v2′=m1(1+e)v/(m1+m2)=4.8",
+    "ok": true,
+    "detail": "实测 2.4, 4.800000000000001"
+  },
+  {
+    "name": "碰撞动量守恒 p=12 kg·m/s",
+    "ok": true,
+    "detail": "前 12 后 12"
+  },
+  {
+    "name": "非弹性碰撞动能损失 = ½μ(1-e²)v² = 3.84 J",
+    "ok": true,
+    "detail": "损失 3.840000000 复算 3.840000000"
+  },
+  {
+    "name": "碰撞时刻 t*=(0.8·?)…复算 0.45 s",
+    "ok": true,
+    "detail": "实测 0.45 复算 0.45"
+  },
+  {
+    "name": "完全弹性碰撞 m1=1,m2=3,v=4 ⇒ v1′=-2、v2′=2（动能守恒）",
+    "ok": true,
+    "detail": "实测 -2, 2，E=8.000000000 J"
+  },
+  {
+    "name": "竖直弹簧+重力：平衡位置 y_eq=L0-mg/k，绕平衡位置简谐",
+    "ok": true,
+    "detail": "max|dev|=0.000e+0（yEq=0.402）"
+  },
+  {
+    "name": "竖直弹簧总机械能守恒（含重力势+弹性势）",
+    "ok": true,
+    "detail": "max|drift|=5.329e-15 J, E0=12.760000"
+  },
+  {
+    "name": "Euler 实测收敛阶 ≈1（0.9–1.15）",
+    "ok": true,
+    "detail": "min=1.0148 max=1.1152"
+  },
+  {
+    "name": "RK4 实测收敛阶 ≈4（3.8–4.25）",
+    "ok": true,
+    "detail": "min=4.0017 max=4.0127"
+  },
+  {
+    "name": "摩擦滑行：RK4 与 Euler 逐位（Object.is）相同",
+    "ok": false,
+    "detail": "首个差异 {\"i\":2,\"t\":0.02,\"euler\":[0.099706,4.9412],\"rk4\":[0.09970600000000002,4.9412]}"
+  },
+  {
+    "name": "摩擦滑行：RK4 实测阶数退化为一阶（≈1）",
+    "ok": true,
+    "detail": "rk4 orders=[null,\"1.000\",\"1.000\",\"1.000\"]"
+  },
+  {
+    "name": "摩擦滑行：Euler 与 RK4 误差同量级（退化后无优势）",
+    "ok": true,
+    "detail": "euler=[null,\"1.000\",\"1.000\",\"1.000\"]"
+  },
+  {
+    "name": "算法 boris → SolverUnavailableError（code/理由）",
+    "ok": true,
+    "detail": "SolverUnavailableError code=SOLVER_UNAVAILABLE reason=\"本实验台不含带电粒子与电磁场，Boris 的半步…\""
+  },
+  {
+    "name": "算法 symplectic → SolverUnavailableError（code/理由）",
+    "ok": true,
+    "detail": "SolverUnavailableError code=SOLVER_UNAVAILABLE reason=\"辛积分作为独立算法族尚未接入自由实验台；本增量已…\""
+  },
+  {
+    "name": "算法 verlet → SolverUnavailableError（code/理由）",
+    "ok": true,
+    "detail": "SolverUnavailableError code=SOLVER_UNAVAILABLE reason=\"位置式 Verlet 面向多体近邻/约束体系；本…\""
+  },
+  {
+    "name": "算法 adaptive → SolverUnavailableError（code/理由）",
+    "ok": true,
+    "detail": "SolverUnavailableError code=SOLVER_UNAVAILABLE reason=\"自适应步长尚未接入：误差对比依赖固定输出节拍与可…\""
+  },
+  {
+    "name": "算法 discrete-event → SolverUnavailableError（code/理由）",
+    "ok": true,
+    "detail": "SolverUnavailableError code=SOLVER_UNAVAILABLE reason=\"触地/碰撞目前按内部步边界判定，而非事件驱动推进…\""
+  },
+  {
+    "name": "三体配置：解析不可用且 compareSolvers 拒绝自证",
+    "ok": true,
+    "detail": "availability.reason=\"解析碰撞分支只支持两体（当前 3 个物体）；多体碰撞的顺序与…\"；compare 抛 SolverUnavailableError"
+  },
+  {
+    "name": "serialize/deserialize 往返幂等（文本逐字节）",
+    "ok": true,
+    "detail": "len=627"
+  },
+  {
+    "name": "键序无关（深逆序 JSON → 同一规范文本/指纹）",
+    "ok": true,
+    "detail": "stableStringify 排序键"
+  },
+  {
+    "name": "指纹稳定（16 位十六进制、往返不变）",
+    "ok": true,
+    "detail": "0e66361f7d730a03"
+  },
+  {
+    "name": "同配置两次求解轨迹逐位一致",
+    "ok": true,
+    "detail": "JSON 序列化逐字节比对"
+  },
+  {
+    "name": "configHash 与轨迹指纹进入 meta",
+    "ok": true,
+    "detail": "meta.configHash=0e66361f7d730a03"
+  },
+  {
+    "name": "篡改质量 → 指纹改变",
+    "ok": true,
+    "detail": "0e66361f7d730a03 → 871f68d311f4eccf"
+  },
+  {
+    "name": "未知字段（注入 massHack/injected）被指纹或校验发现",
+    "ok": false,
+    "detail": "指纹 0e66361f7d730a03（与 0e66361f7d730a03 相同 → 未发现），validate.valid=true"
+  },
+  {
+    "name": "非法物理值（mass=-2）→ ExperimentConfigError",
+    "ok": true,
+    "detail": "ExperimentConfigError: bodies[0].mass"
+  },
+  {
+    "name": "schemaVersion 不匹配 → 显式拒绝",
+    "ok": true,
+    "detail": "不支持的结构版本 7（当前 1）"
+  },
+  {
+    "name": "跨字段矛盾（重力开但 g=0）→ 拒绝",
+    "ok": true,
+    "detail": "environment.gravity.value"
+  },
+  {
+    "name": "示例 damped-oscillation.json 载入并求解（branch=axis-1d）",
+    "ok": true,
+    "detail": "tracks=1 pts=801"
+  },
+  {
+    "name": "示例 elastic-collision.json 载入并求解（branch=two-body-impulse）",
+    "ok": true,
+    "detail": "tracks=2 pts=101"
+  },
+  {
+    "name": "示例 free-fall.json 载入并求解（branch=free-2d）",
+    "ok": true,
+    "detail": "tracks=1 pts=201"
+  },
+  {
+    "name": "示例 friction-slide.json 载入并求解（branch=friction-slide）",
+    "ok": true,
+    "detail": "tracks=1 pts=301"
+  },
+  {
+    "name": "示例 projectile.json 载入并求解（branch=free-2d）",
+    "ok": true,
+    "detail": "tracks=1 pts=321"
+  },
+  {
+    "name": "示例 spring-oscillator.json 载入并求解（branch=axis-1d）",
+    "ok": true,
+    "detail": "tracks=1 pts=121"
+  }
+]

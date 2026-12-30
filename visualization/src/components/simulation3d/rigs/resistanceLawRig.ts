@@ -228,5 +228,34 @@ export const resistanceLawRig: SceneRig = {
         const read = resistanceLawRigReadouts(_params, result);
         void read;
         return new THREE.Vector3(0, 0.12, 0);
+    },
+
+    /**
+     * 直接操作（WP05）—— 滑动变阻器/测量夹：左右拖滑夹改接入长度 `length`。
+     *
+     * 滑夹位置按对数刻度映射（L 跨 0.01~100 m 四个数量级，线性刻度会把
+     * 小长度全挤在左端）。拖动只反解出 L 写回参数，R = ρ·L/S 由引擎重算，
+     * 读数标牌、R-L 曲线、2D 板书同步更新 —— 不是把夹子挪个位置。
+     */
+    dragHandles(handles) {
+        const h = handles as ResistanceBoardHandles;
+        const usable = 3.2 - 0.6;
+        const lo = Math.log10(L_DISPLAY_MIN);
+        const hi = Math.log10(L_DISPLAY_MAX);
+        return [
+            {
+                id: 'rheostat-clip',
+                object: h.clip,
+                param: 'length',
+                plane: 'xz' as const,
+                cursor: 'ew-resize',
+                origin: () => new THREE.Vector3(STAGE_CENTER_X + h.clip.position.x, 0.2, h.clip.position.z),
+                toValue: point => {
+                    const ratio = THREE.MathUtils.clamp((point.x - STAGE_CENTER_X + usable / 2) / usable, 0.05, 0.95);
+                    return Math.pow(10, lo + ratio * (hi - lo));
+                },
+                label: value => `接入长度 L = ${value.toFixed(2)} m`
+            }
+        ];
     }
 };

@@ -116,8 +116,11 @@ export {
     PhysicsError,
     UnsupportedModelError,
     ParameterOutOfRangeError,
-    ConsistencyViolationError
+    ConsistencyViolationError,
+    SolverUnavailableError,
+    ExperimentConfigError
 } from './errors/index.js';
+export type { ConfigIssue } from './errors/index.js';
 
 // === 基础设施导出 ===
 export { Vec2 } from './math/vector2d.js';
@@ -158,4 +161,42 @@ export { PhysicsModelBase, registerModel, getModel, listModels } from './models/
 export * from './models/index.js';
 
 // === 求解器导出 ===
-export { solveProblem } from './solver/solver-router.js';
+export { solveProblem, resolveSolveRoute } from './solver/solver-router.js';
+export type { SolveOptions, SolveRoute } from './solver/solver-router.js';
+
+// === 求解器能力表 (WP07) ===
+// SolverKind 是算法族声明；SimulationResult.meta.solver 的二元标签契约不变。
+export type { SolverKind, SolverCapability, DiscretizationClass } from './types/solver.js';
+export { SOLVER_KINDS } from './types/solver.js';
+export {
+    CAPABILITIES,
+    MODEL_SOLVER_ROUTES,
+    getCapability,
+    getSolverRoute,
+    isSolverSelectable,
+    disabledReason,
+    assertSolverSelectable
+} from './solver/capabilities.js';
+export type { OdeState, AccelerationFn, StepperFn, IntegrateOdeOptions, EnergyFn } from './solver/integrators.js';
+export { eulerStep, rk4Step, integrateOde } from './solver/integrators.js';
+export type { GenericOdeEntry, GenericOdeTask, GenericSolverKind } from './solver/ode-models.js';
+export {
+    GENERIC_ODE_ENTRIES,
+    hasGenericOde,
+    getGenericOde,
+    isGenericSolverKind,
+    integrateModelTrajectory
+} from './solver/ode-models.js';
+
+// === 通用向量积分器 (WP07 增量 2: 多体/弹簧/约束体系) ===
+export type {
+    VectorDerivative,
+    VectorSolverKind,
+    IntegrateVectorOptions,
+    IntegrateVectorResult
+} from './solver/vector-integrator.js';
+export { vectorStep, integrateVector } from './solver/vector-integrator.js';
+
+// === 实验定义契约 + 自由实验台 (WP07 增量 2) ===
+// 旁挂新增: 不注册进 models/index.ts, ModelType 与能力表 114 条记录不受影响。
+export * from './experiment/index.js';

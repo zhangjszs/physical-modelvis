@@ -403,7 +403,8 @@ export function drawPhotoresistorScene(o: SensorSceneOptions): void {
         }
     }
 
-    drawMiniChart({
+    // 阈值线与曲线共用 drawMiniChart 返回的投影 (旧实现按独立域复算, 对数轴下会错位)
+    const prFrame = drawMiniChart({
         ctx,
         x: chartX,
         y: chartY,
@@ -419,15 +420,13 @@ export function drawPhotoresistorScene(o: SensorSceneOptions): void {
         showPeakX: E,
         peakLabel: `E=${E} lx`,
         logX: true,
-        logY: true
+        logY: true,
+        includeX: [thresholdE]
     });
 
-    // 阈值线 (位置按实际绘制域 [xs[0], xs[n-1]] 的 log 标定, 兼容引擎/回退两种数据源)
-    const dEmin = xs[0] ?? eMin;
-    const dEmax = xs[xs.length - 1] ?? eMax;
-    const thresholdX =
-        chartX + ((Math.log10(thresholdE) - Math.log10(dEmin)) / (Math.log10(dEmax) - Math.log10(dEmin))) * chartW;
-    if (thresholdX >= chartX && thresholdX <= chartX + chartW) {
+    // 阈值线
+    const thresholdX = prFrame ? prFrame.px(thresholdE) : NaN;
+    if (Number.isFinite(thresholdX) && thresholdX >= chartX && thresholdX <= chartX + chartW) {
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 1;
         ctx.setLineDash([5, 3]);
@@ -1216,21 +1215,14 @@ export function drawStrainGaugeScene(o: SensorSceneOptions): void {
         yLabel: 'ΔU (mV)',
         showPeakX: strain > 0 ? strain : undefined,
         peakLabel: `${strain}`,
-        fillUnder: 'rgba(6,182,212,0.15)'
+        fillUnder: 'rgba(6,182,212,0.15)',
+        // 工作点与曲线共用投影: 旧实现用未含 12% 余量的 yMin/yMax 复算,
+        // 白点沿纵轴与曲线偏离 (画面出现「点不在线上」)。
+        points:
+            strain >= -5000 && strain <= 5000
+                ? [{ x: strain, y: (UK / 4) * K * (strain * 1e-6) * 1000, color: '#06b6d4', radius: 4 }]
+                : undefined
     });
-
-    // 目前应变点
-    if (strain >= -5000 && strain <= 5000) {
-        const dotX = chartX + ((strain - -5000) / 10000) * chartW;
-        const yVal = (UK / 4) * K * (strain * 1e-6) * 1000;
-        const yMax = Math.max(...ys);
-        const yMin = Math.min(...ys);
-        const dotY = chartY + chartH - ((yVal - yMin) / (yMax - yMin)) * chartH;
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(dotX, dotY, 4, 0, Math.PI * 2);
-        ctx.fill();
-    }
 
     // 公式
     const formX = w * 0.52;

@@ -22,6 +22,8 @@ export interface NumberFieldProps {
     max?: number;
     /** 步进 */
     step?: number;
+    /** 滑块刻度 (默认线性); 跨数量级参数用 'log' */
+    scale?: 'linear' | 'log';
     /** 描述文案（slider 模式渲染 `.param-desc`） */
     description?: string;
     /** 单位后缀（slider 模式渲染 `.param-unit`） */
@@ -33,9 +35,24 @@ export interface NumberFieldProps {
 }
 
 export function NumberField(props: NumberFieldProps) {
-    const { label, value, onChange, min, max, step, description, unit, disabled } = props;
+    const { label, value, onChange, min, max, step, description, unit, disabled, scale } = props;
     const sliderMode = typeof min === 'number' && typeof max === 'number';
     const safeValue = Number.isFinite(value) ? value : 0;
+    const logScale = scale === 'log' && sliderMode && (min as number) > 0 && (max as number) > (min as number);
+
+    /** 对数滑块的刻度总数 (0..LOG_STEPS 映射 [min,max] 的等对数间隔) */
+    const LOG_STEPS = 1000;
+    const logPosToValue = (pos: number): number => {
+        const lo = Math.log10(min as number);
+        const hi = Math.log10(max as number);
+        return Number(Math.pow(10, lo + ((hi - lo) * pos) / LOG_STEPS).toPrecision(6));
+    };
+    const valueToLogPos = (v: number): number => {
+        const lo = Math.log10(min as number);
+        const hi = Math.log10(max as number);
+        const clamped = Math.min(hi, Math.max(lo, Math.log10(Math.max(v, min as number))));
+        return Math.round(((clamped - lo) / (hi - lo)) * LOG_STEPS);
+    };
 
     /** slider 模式统一回传：非法 → 0，再按 [min,max] 截断 */
     const emitClamped = (raw: number): void => {
@@ -72,20 +89,23 @@ export function NumberField(props: NumberFieldProps) {
             <div className="param-control">
                 <input
                     type="range"
-                    min={min}
-                    max={max}
-                    step={step}
-                    value={safeValue}
+                    min={logScale ? 0 : min}
+                    max={logScale ? LOG_STEPS : max}
+                    step={logScale ? 1 : step}
+                    value={logScale ? valueToLogPos(safeValue) : safeValue}
                     disabled={disabled}
-                    onChange={e => emitClamped(Number(e.target.value))}
+                    onChange={e =>
+                        emitClamped(logScale ? logPosToValue(Number(e.target.value)) : Number(e.target.value))
+                    }
                     className="param-slider"
                     aria-label={label}
+                    aria-valuetext={`${safeValue}`}
                 />
                 <input
                     type="number"
                     min={min}
                     max={max}
-                    step={step}
+                    step={logScale ? 'any' : step}
                     value={safeValue}
                     disabled={disabled}
                     onChange={e => emitClamped(Number(e.target.value))}

@@ -45,9 +45,12 @@ describe('α 散射板书使用引擎的同一条示意径迹', () => {
             expect(end[index]![0]! - bend[index]![0]!).toBeCloseTo((last.x - mid.x) * scale, 5);
             expect(end[index]![1]! - bend[index]![1]!).toBeCloseTo(-(last.y - mid.y) * scale, 5);
         });
-        expect(rec.texts).toContain('Z = 13');
-        expect(rec.texts).toContain('N = 100');
-        expect(rec.texts).toContain('t = 10.00 / 10.00 s');
+        expect(rec.texts).toContain('Z');
+        expect(rec.texts).toContain('13');
+        expect(rec.texts).toContain('N');
+        expect(rec.texts).toContain('100');
+        expect(rec.texts).toContain('t');
+        expect(rec.texts).toContain('10.00 / 10.00 s');
         expect(rec.texts).not.toContain('Au');
     });
 
@@ -64,7 +67,9 @@ describe('α 散射板书使用引擎的同一条示意径迹', () => {
         });
         expect(rec.filter('arc').filter(call => call.args[2] === 4)).toHaveLength(0);
         expect(rec.texts).toContain('暂无引擎径迹');
-        expect(rec.texts).toContain('N = 暂无结果');
-        expect(rec.texts).toContain('t = —');
+        expect(rec.texts).toContain('N');
+        expect(rec.texts).toContain('暂无结果');
+        expect(rec.texts).toContain('t');
+        expect(rec.texts).toContain('—');
     });
 });

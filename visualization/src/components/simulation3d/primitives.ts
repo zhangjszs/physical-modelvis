@@ -4,6 +4,7 @@
  */
 import * as THREE from 'three';
 import { applyShadowQuality, exposeShadowQualityProbe, type ShadowQualityTier } from './shadowQuality';
+import { supportsExpensiveMaterial, type RenderPerfTier } from './webglCapability';
 
 // ---------------------------------------------------------------------------
 // 基础几何体
@@ -339,11 +340,38 @@ export function makeGhostBalls(count: number, radius: number, color = 0x60a5fa):
 }
 
 export function makeShadowPlate(radius: number): THREE.Mesh {
-    const plate = new THREE.Mesh(
-        new THREE.PlaneGeometry(radius * 2.2, radius * 1.2),
-        new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.16 })
-    );
+    // 接地阴影用径向渐变贴图：纯色矩形在俯视/斜视下会露出硬边直角，
+    // 读起来像"贴了一张纸"而不是物体挡住光。渐变 blob 才像真实软阴影。
+    const size = 128;
+    const canvas = typeof document !== 'undefined' ? document.createElement('canvas') : null;
+    if (canvas) {
+        canvas.width = size;
+        canvas.height = size;
+    }
+    const ctx = canvas?.getContext('2d') ?? null;
+    let material: THREE.Material | null = null;
+    // jsdom / 无 2D 上下文的环境里 createRadialGradient 可能返回 undefined，回落纯色板
+    if (ctx && typeof ctx.createRadialGradient === 'function') {
+        try {
+            const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+            gradient.addColorStop(0, 'rgba(15,23,42,0.34)');
+            gradient.addColorStop(0.55, 'rgba(15,23,42,0.16)');
+            gradient.addColorStop(1, 'rgba(15,23,42,0)');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.colorSpace = THREE.SRGBColorSpace;
+            material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false });
+        } catch {
+            material = null;
+        }
+    }
+    if (!material) {
+        material = new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.16 });
+    }
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(radius * 3.2, radius * 2.4), material);
     plate.rotation.x = -Math.PI / 2;
+    plate.renderOrder = 1;
     return plate;
 }
 
@@ -352,6 +380,167 @@ export function makeProjectionLine(color = 0x0f766e, opacity = 0.56): THREE.Line
     const positions = new Float32Array(6);
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     return new THREE.Line(geometry, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
+}
+
+// ---------------------------------------------------------------------------
+// 材质助手 (WP05 真实感) — 玻璃透射 / 金属反射
+// ---------------------------------------------------------------------------
+
+export interface GlassOptions {
+    color?: number;
+    /** 低端档/无透射时的假玻璃不透明度 */
+    opacity?: number;
+    thickness?: number;
+    ior?: number;
+    roughness?: number;
+    /** 覆盖性能档（缺省 medium = 走物理玻璃） */
+    tier?: RenderPerfTier;
+    side?: THREE.Side;
+}
+
+/**
+ * 实验玻璃件材质（玻璃砖 / 真空管 / 气缸 / 磁腔）。
+ *
+ * 高端档用 `MeshPhysicalMaterial` 的透射（transmission）通道：透射材质会额外
+ * 渲染一遍屏幕空间折射 pass，观感是「真的能透过去看见后面的器材」；
+ * 低端档回落旧的半透明标准材质（不透明 + `depthWrite:false`），
+ * 只损失观感，不损失可读性。
+ */
+export function makeGlassMaterial(options: GlassOptions = {}): THREE.Material {
+    const color = options.color ?? 0xe0f2fe;
+    const side = options.side ?? THREE.FrontSide;
+    const richness = supportsExpensiveMaterial(options.tier ?? 'medium');
+    if (!richness) {
+        return new THREE.MeshStandardMaterial({
+            color,
+            metalness: 0,
+            roughness: 0.12,
+            transparent: true,
+            opacity: options.opacity ?? 0.22,
+            depthWrite: false,
+            side
+        });
+    }
+    return new THREE.MeshPhysicalMaterial({
+        color,
+        metalness: 0,
+        roughness: options.roughness ?? 0.06,
+        transparent: true,
+        opacity: options.opacity ?? 1,
+        depthWrite: false,
+        side,
+        ior: options.ior ?? 1.5,
+        transmission: 0.86,
+        thickness: options.thickness ?? 0.35,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.08,
+        // 玻璃靠环境反射才"有厚度"：没有 env 时提高自发光对比度会发灰，故取 1
+        envMapIntensity: 1
+    });
+}
+
+export interface MetalOptions {
+    metalness?: number;
+    roughness?: number;
+    envMapIntensity?: number;
+}
+
+/**
+ * 金属器材材质。金属的"贵气"几乎全部来自环境反射（`envMapIntensity`），
+ * 因此在 `createStudioEnvironment` 提供环境贴图后才有可见收益。
+ */
+export function makeMetalMaterial(color: number, options: MetalOptions = {}): THREE.MeshStandardMaterial {
+    return new THREE.MeshStandardMaterial({
+        color,
+        metalness: options.metalness ?? 0.92,
+        roughness: options.roughness ?? 0.24,
+        envMapIntensity: options.envMapIntensity ?? 1.15
+    });
+}
+
+/**
+ * 摄影棚环境贴图（PMREM）。为金属/玻璃提供可反射的"房间"，
+ * 否则金属在高光之外是一片死灰，玻璃没有环境层次。
+ *
+ * 贴图由**程序化竖向渐变**生成（32×16 = 2 kB，无外部资源、无网络请求），
+ * 经 PMREM 预滤波后得到粗糙度分级的环境反射。每个 renderer 只生成一次
+ * （WeakMap 缓存），上下文恢复时由 `invalidateStudioEnvironment` 失效重建。
+ */
+const studioEnvCache = new WeakMap<THREE.WebGLRenderer, THREE.Texture | null>();
+
+function gradientSkyTexture(): THREE.DataTexture {
+    const width = 32;
+    const height = 16;
+    const data = new Uint8Array(width * height * 4);
+    // 顶部天光 → 地平线亮 → 地面反射；三段线性插值，避免出现明显色带
+    const stops = [
+        { at: 0, rgb: [214, 231, 255] },
+        { at: 0.45, rgb: [248, 250, 252] },
+        { at: 0.55, rgb: [226, 236, 248] },
+        { at: 1, rgb: [176, 192, 212] }
+    ];
+    for (let y = 0; y < height; y++) {
+        const t = y / (height - 1);
+        let lo = stops[0]!;
+        let hi = stops[stops.length - 1]!;
+        for (let i = 0; i < stops.length - 1; i++) {
+            if (t >= stops[i]!.at && t <= stops[i + 1]!.at) {
+                lo = stops[i]!;
+                hi = stops[i + 1]!;
+                break;
+            }
+        }
+        const span = hi.at - lo.at || 1;
+        const k = (t - lo.at) / span;
+        const rgb = lo.rgb.map((v, i) => Math.round(v + (hi.rgb[i]! - v) * k));
+        for (let x = 0; x < width; x++) {
+            // 左上角加一块柔光箱高光，让金属高光有方向感
+            const key = Math.max(0, 1 - Math.hypot((x - 6) / 10, (y - 3) / 5));
+            const offset = (y * width + x) * 4;
+            data[offset] = Math.min(255, rgb[0]! + key * 40);
+            data[offset + 1] = Math.min(255, rgb[1]! + key * 40);
+            data[offset + 2] = Math.min(255, rgb[2]! + key * 36);
+            data[offset + 3] = 255;
+        }
+    }
+    const texture = new THREE.DataTexture(data, width, height, THREE.RGBAFormat);
+    texture.mapping = THREE.EquirectangularReflectionMapping;
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.needsUpdate = true;
+    return texture;
+}
+
+/** 取（或首次生成）该 renderer 的摄影棚环境贴图；低端档不生成。 */
+export function createStudioEnvironment(
+    renderer: THREE.WebGLRenderer,
+    tier: RenderPerfTier = 'medium'
+): THREE.Texture | null {
+    if (!richnessForTier(tier)) return null;
+    if (studioEnvCache.has(renderer)) return studioEnvCache.get(renderer) ?? null;
+    let texture = null;
+    try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const source = gradientSkyTexture();
+        texture = pmrem.fromEquirectangular(source).texture;
+        source.dispose();
+        pmrem.dispose();
+    } catch (error) {
+        // 软件渲染器/受限环境可能不支持 PMREM：退化为无环境反射，不阻断舞台
+        console.warn('[primitives] 环境贴图生成失败，已退化为无反射材质:', error);
+    }
+    studioEnvCache.set(renderer, texture);
+    return texture;
+}
+
+/** 上下文恢复后环境贴图已失效，需要重建。 */
+export function invalidateStudioEnvironment(renderer: THREE.WebGLRenderer): void {
+    const texture = studioEnvCache.get(renderer);
+    texture?.dispose();
+    studioEnvCache.delete(renderer);
+}
+
+function richnessForTier(tier: RenderPerfTier): boolean {
+    return supportsExpensiveMaterial(tier);
 }
 
 // ---------------------------------------------------------------------------
@@ -365,43 +554,69 @@ export interface Environment {
     lights: THREE.Light[];
 }
 
-export function createEnvironment(scene: THREE.Scene, bgColor = 0xf8fafc, shadowTier?: ShadowQualityTier): Environment {
+export interface EnvironmentOptions {
+    /** 摄影棚环境贴图（金属/玻璃反射来源）；null = 不启用反射 */
+    environment?: THREE.Texture | null;
+    /** 性能档：低端档减少一盏补光并关掉环境反射 */
+    perfTier?: RenderPerfTier;
+}
+
+export function createEnvironment(
+    scene: THREE.Scene,
+    bgColor = 0xf8fafc,
+    shadowTier?: ShadowQualityTier,
+    options: EnvironmentOptions = {}
+): Environment {
+    const perfTier = options.perfTier ?? 'medium';
+    const environment = richnessForTier(perfTier) ? (options.environment ?? null) : null;
+    if (environment) {
+        scene.environment = environment;
+        // 环境只提供反射细节，不参与整体照明强度（否则浅色地面会被洗白）
+        scene.environmentIntensity = 0.45;
+    }
+
     // 工作台主体可贴近原点或随轨迹取景，有限背景会露出暗色直角。
     // 大型摄影棚平面覆盖常用相机视野；实际刻度网格仍保持原 20 单位。
     const ground = new THREE.Mesh(
         new THREE.PlaneGeometry(240, 240),
-        new THREE.MeshStandardMaterial({ color: 0xeef6ff, roughness: 0.82, metalness: 0.02 })
+        new THREE.MeshStandardMaterial({ color: 0xe8f1fb, roughness: 0.78, metalness: 0.06, envMapIntensity: 0.5 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(3.6, 0, 0);
     ground.receiveShadow = true;
     scene.add(ground);
 
-    const grid = new THREE.GridHelper(20, 20, 0xcbd5e1, 0xe5edf7);
+    const grid = new THREE.GridHelper(20, 20, 0xb6c6da, 0xdfe9f5);
     grid.position.set(3.6, 0.014, 0);
     (grid.material as THREE.Material).transparent = true;
-    (grid.material as THREE.Material).opacity = 0.26;
+    (grid.material as THREE.Material).opacity = 0.22;
     scene.add(grid);
 
+    // 背板后移：原 z=-3.05 离器材太近，浅色墙把器材压成"贴墙贴纸"，
+    // 也让雾效完全不起作用。后移到雾的中段，远景自然消隐。
     const wall = new THREE.Mesh(
         new THREE.PlaneGeometry(240, 120),
-        new THREE.MeshStandardMaterial({ color: bgColor, roughness: 0.9, metalness: 0 })
+        new THREE.MeshStandardMaterial({ color: bgColor, roughness: 0.95, metalness: 0 })
     );
-    wall.position.set(3.6, 60, -3.05);
+    wall.position.set(3.6, 60, -14);
     wall.receiveShadow = true;
     scene.add(wall);
 
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 2.0);
+    // 三点布光：半球环境光打底 → 主光（唯一投影光源）定方向 → 冷色轮廓光勾边
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xc7d9ef, 1.35);
     scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xffffff, 2.8);
+    const key = new THREE.DirectionalLight(0xfff6e8, 3.0);
     key.position.set(-3, 7, 5);
     key.castShadow = true;
     // 阴影贴图自适应 (#95): 档位由设备能力驱动 (shadowQuality.ts), 缺省 medium =
     // M2.6 基线 1024² + radius=2 —— 保持阴影柔和无明显硬锯齿, 显存 4MB 量级,
     // 避免快速切换多场景时 GPU 上下文卡死; 低端设备降 512²(1MB), 高分设备升 2048²(16MB)
-    exposeShadowQualityProbe(applyShadowQuality(key, shadowTier));
+    const quality = applyShadowQuality(key, shadowTier);
+    exposeShadowQualityProbe(quality);
     key.shadow.bias = -0.0005;
+    // 法线偏移消除斜面上的阴影痤疮（细长器材如导轨/摆线最容易出现）
+    key.shadow.normalBias = 0.02;
     key.shadow.camera.left = -8;
     key.shadow.camera.right = 8;
     key.shadow.camera.top = 8;
@@ -410,11 +625,15 @@ export function createEnvironment(scene: THREE.Scene, bgColor = 0xf8fafc, shadow
     key.shadow.camera.far = 30;
     scene.add(key);
 
-    const fill = new THREE.PointLight(0x93c5fd, 28, 18);
+    const rim = new THREE.DirectionalLight(0xbfdbfe, 1.15);
+    rim.position.set(6, 3.2, -7);
+    scene.add(rim);
+
+    const fill = new THREE.PointLight(0x93c5fd, perfTier === 'low' ? 12 : 22, 18);
     fill.position.set(6, 4, -5);
     scene.add(fill);
 
-    return { ground, grid, wall, lights: [hemi, key, fill] };
+    return { ground, grid, wall, lights: [hemi, key, rim, fill] };
 }
 
 // ---------------------------------------------------------------------------
@@ -434,8 +653,21 @@ function disposeMaterial(material: THREE.Material): void {
     material.dispose();
 }
 
+/**
+ * 释放光源持有的 GPU 资源。
+ *
+ * `DirectionalLight.castShadow` 的阴影贴图是一个独立的 GPU 渲染目标
+ * （medium 档 1024² ≈ 4 MB）。它挂在 `light.shadow.map` 上，**不在**场景图里，
+ * 所以 `disposeObject` 遍历不到 —— 不显式 dispose 的话，每切一个场景就漏一张
+ * 阴影贴图（WP05 实测：20 轮切换后纹理计数从 58 涨到 108，线性增长）。
+ */
+function disposeLight(light: THREE.Light): void {
+    const disposable = light as unknown as { dispose?: () => void };
+    disposable.dispose?.();
+}
 export function disposeObject(obj: THREE.Object3D): void {
     obj.traverse(child => {
+        if ((child as THREE.Light).isLight) disposeLight(child as THREE.Light);
         const drawable = child as THREE.Mesh | THREE.Line | THREE.Sprite;
         // ArrowHelper 的线身和锥头复用 Three.js 的共享几何，只有材质归各实例所有。
         if (!(child.parent instanceof THREE.ArrowHelper) && 'geometry' in drawable && drawable.geometry) {

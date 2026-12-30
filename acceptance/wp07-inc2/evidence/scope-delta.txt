@@ -1,0 +1,40 @@
+== 增量 2 相对 增量 1（inc1-fix 补丁）的文件增量 ==
+docs/wp07/EXPERIMENT-DEFINITION-CONTRACT.md
+docs/wp07/experiment-examples/damped-oscillation.json
+docs/wp07/experiment-examples/elastic-collision.json
+docs/wp07/experiment-examples/free-fall.json
+docs/wp07/experiment-examples/friction-slide.json
+docs/wp07/experiment-examples/projectile.json
+docs/wp07/experiment-examples/spring-oscillator.json
+docs/wp07/free-lab-config.schema.json
+docs/wp07/WP07-INCREMENT2-REPORT.md
+physics-core/src/experiment/compare.ts
+physics-core/src/experiment/free-lab/analytical.ts
+physics-core/src/experiment/free-lab/config.ts
+physics-core/src/experiment/free-lab/definition.ts
+physics-core/src/experiment/free-lab/dynamics.ts
+physics-core/src/experiment/free-lab/measurement.ts
+physics-core/src/experiment/free-lab/model.ts
+physics-core/src/experiment/free-lab/numerical.ts
+physics-core/src/experiment/free-lab/playback.ts
+physics-core/src/experiment/free-lab/rendering.ts
+physics-core/src/experiment/free-lab/sampling.ts
+physics-core/src/experiment/free-lab/simulation.ts
+physics-core/src/experiment/free-lab/teaching.ts
+physics-core/src/experiment/index.ts
+physics-core/src/experiment/types.ts
+physics-core/src/solver/vector-integrator.ts
+physics-core/tests/accuracy/free-lab-analytic.test.ts
+physics-core/tests/accuracy/free-lab-solver-compare.test.ts
+physics-core/tests/unit/experiment-contract.test.ts
+scripts/wp07-free-lab-evidence.mjs
+
+== 两版补丁共有但内容再次变化的文件 ==
+README.md docs/plan.md physics-core/src/errors/index.ts physics-core/src/index.ts
+
+== 累积补丁改动的 4 个物理模型文件 ==
+ physics-core/src/models/circuit.ts           | 39 +++++++++++++++++-
+ physics-core/src/models/force-composition.ts | 61 ++++++++++++++++++++--------
+ physics-core/src/models/photoresistor.ts     |  9 +++-
+ physics-core/src/models/sound-waveform.ts    | 31 ++++++++++++--
+ 4 files changed, 116 insertions(+), 24 deletions(-)

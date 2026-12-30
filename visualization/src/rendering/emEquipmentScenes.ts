@@ -18,7 +18,15 @@
 import type { SimulationResult } from 'physics-core';
 import { chartsOf } from 'physics-core';
 import { G_ACCELERATION } from './constants';
-import { roundRectPath, drawEmptyState, drawHud, drawInfoBar, drawArrow, interpSeries } from './renderingUtils';
+import {
+    roundRectPath,
+    drawEmptyState,
+    drawHud,
+    drawInfoBar,
+    drawArrow,
+    drawMiniChart,
+    interpSeries
+} from './renderingUtils';
 
 // ========== 共享类型 ==========
 
@@ -33,110 +41,6 @@ export interface EmEquipSceneOptions {
 }
 
 // ========== 共享工具函数 ==========
-
-/** 迷你折线图: 在指定区域内绘制 x-y 数据 */
-function drawMiniChart(opts: {
-    ctx: CanvasRenderingContext2D;
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-    xs: number[];
-    ys: number[];
-    isDark: boolean;
-    lineColor: string;
-    label?: string;
-    dashedRefY?: number; // 参考 Y 值 (画虚线)
-    refColor?: string;
-    refLabel?: string;
-}): void {
-    const { ctx, x, y, w, h, xs, ys, isDark, label } = opts;
-    if (xs.length === 0 || ys.length === 0) return;
-
-    const xMin = xs[0]!;
-    const xMax = xs[xs.length - 1]!;
-    let yMin = Math.min(...ys);
-    let yMax = Math.max(...ys);
-    if (opts.dashedRefY !== undefined) {
-        yMin = Math.min(yMin, opts.dashedRefY);
-        yMax = Math.max(yMax, opts.dashedRefY);
-    }
-    if (yMax - yMin < 1e-9) {
-        yMax = yMin + 1;
-    }
-    const padY = (yMax - yMin) * 0.15;
-    yMin -= padY;
-    yMax += padY;
-
-    // 背景
-    ctx.fillStyle = isDark ? 'rgba(15,23,42,0.55)' : 'rgba(255,255,255,0.65)';
-    roundRectPath(ctx, x, y, w, h, 6);
-    ctx.fill();
-    ctx.strokeStyle = isDark ? 'rgba(100,116,139,0.4)' : 'rgba(100,116,139,0.25)';
-    ctx.lineWidth = 1;
-    roundRectPath(ctx, x, y, w, h, 6);
-    ctx.stroke();
-
-    const sx = (xv: number) => x + ((xv - xMin) / (xMax - xMin)) * w;
-    const sy = (yv: number) => y + h - ((yv - yMin) / (yMax - yMin)) * h;
-
-    // 网格
-    ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.15)' : 'rgba(100,116,139,0.10)';
-    ctx.lineWidth = 1;
-    for (let i = 1; i < 5; i++) {
-        const gx = x + (w * i) / 5;
-        ctx.beginPath();
-        ctx.moveTo(gx, y);
-        ctx.lineTo(gx, y + h);
-        ctx.stroke();
-    }
-
-    // 参考虚线
-    if (opts.dashedRefY !== undefined) {
-        const ry = sy(opts.dashedRefY);
-        ctx.strokeStyle = opts.refColor ?? '#ef4444';
-        ctx.lineWidth = 1.2;
-        ctx.setLineDash([4, 3]);
-        ctx.beginPath();
-        ctx.moveTo(x, ry);
-        ctx.lineTo(x + w, ry);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        if (opts.refLabel) {
-            ctx.fillStyle = opts.refColor ?? '#ef4444';
-            ctx.font = 'bold 10px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(opts.refLabel, x + w / 2, y - 4);
-        }
-    }
-
-    // 折线
-    ctx.strokeStyle = opts.lineColor;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i < xs.length; i++) {
-        const px = sx(xs[i]!);
-        const py = sy(ys[i]!);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-
-    // 轴标签
-    ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
-    ctx.font = '10px monospace';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText(yMax.toFixed(2), x + 4, y + 4);
-    ctx.fillText(yMin.toFixed(2), x + 4, y + h - 14);
-
-    if (label) {
-        ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
-        ctx.font = 'bold 11px sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(label, x + 4, y + h + 4);
-    }
-}
 
 /** 绘制一个线圈 (水平跑道形) */
 function drawCoilHorizontal(
