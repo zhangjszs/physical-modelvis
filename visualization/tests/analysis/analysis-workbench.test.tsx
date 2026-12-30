@@ -137,6 +137,63 @@ it('时间游标同步：移动游标会写回播放时间', () => {
     expect(xs).toContain(1);
 });
 
+it('C12：2D 模式下「导出截图」导出板书画布，而不是分析图表', async () => {
+    const result = solveProjectile();
+    useSimulationStore.setState({ currentScene: 'projectile', simulationResult: result, parameters: {} });
+
+    const stage = document.createElement('div');
+    stage.className = 'stage-viewport';
+    stage.dataset.renderMode = '2d';
+    // 复现缺陷现场：2D 板画布挂在常驻的 3D 舞台容器内（旧守卫因此恒真）
+    const persistentStage = document.createElement('div');
+    persistentStage.className = 'projectile-3d-stage';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'canvas-wrapper';
+    const canvas = document.createElement('canvas');
+    canvas.width = 826;
+    canvas.height = 413;
+    const png = Uint8Array.from(
+        atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGO4o6EBAAMQAS0ujiXaAAAAAElFTkSuQmCC'),
+        char => char.charCodeAt(0)
+    );
+    canvas.toBlob = callback => callback(new Blob([png], { type: 'image/png' }));
+    wrapper.appendChild(canvas);
+    persistentStage.appendChild(wrapper);
+    stage.appendChild(persistentStage);
+    document.body.appendChild(stage);
+
+    const created: Blob[] = [];
+    Object.defineProperty(URL, 'createObjectURL', {
+        configurable: true,
+        value: vi.fn((blob: Blob) => {
+            created.push(blob);
+            return 'blob:mock';
+        })
+    });
+    Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: vi.fn() });
+    const downloads: string[] = [];
+    const click = vi.spyOn(HTMLElement.prototype, 'click').mockImplementation(function (this: HTMLElement) {
+        downloads.push((this as HTMLAnchorElement).download);
+    });
+
+    try {
+        render(<AnalysisWorkbench />);
+        await act(async () => {
+            fireEvent.click(screen.getByRole('button', { name: '导出截图' }));
+        });
+        expect(await screen.findByText('已导出 2D 板书截图')).toBeTruthy();
+        expect(downloads).toEqual(['projectile_board.png']);
+        expect(created).toHaveLength(1);
+        const bytes = new Uint8Array(await created[0]!.arrayBuffer());
+        expect([...bytes.slice(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    } finally {
+        click.mockRestore();
+        stage.remove();
+        delete (URL as unknown as Record<string, unknown>)['createObjectURL'];
+        delete (URL as unknown as Record<string, unknown>)['revokeObjectURL'];
+    }
+});
+
 it('单摆可从曲线测周期，并与 2π√(L/g) 对照', () => {
     const { result, error } = runSceneSimulation(simple_pendulumScene, { length: 1, angle: 5, g: 9.8 });
     if (!result) throw new Error(error ?? '求解失败');

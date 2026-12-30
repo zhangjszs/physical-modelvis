@@ -43,6 +43,7 @@ import {
 } from '../../analysis/chartAnalysis';
 import { theoryMetricsOf } from '../../analysis/theoryMetrics';
 import { buildAnalysisCsv, downloadPng } from '../../analysis/analysisExport';
+import { captureBoardPng, captureChartPng, resolveScreenshotTarget } from '../../analysis/analysisScreenshot';
 
 /** 单条曲线在图上降采样后的目标桶数（两倍即展示点数上限） */
 const BUCKETS = 220;
@@ -65,45 +66,6 @@ function downloadText(filename: string, text: string): void {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-}
-
-/** 把分析图表的 SVG 序列化为 PNG（不依赖新库） */
-async function captureSvgAsPng(svg: SVGSVGElement | null): Promise<Blob | null> {
-    if (!svg) return null;
-    const rect = svg.getBoundingClientRect();
-    const width = Math.max(320, Math.round(rect.width));
-    const height = Math.max(200, Math.round(rect.height));
-    const clone = svg.cloneNode(true) as SVGSVGElement;
-    clone.setAttribute('width', String(width));
-    clone.setAttribute('height', String(height));
-    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    const source = new XMLSerializer().serializeToString(clone);
-    const image = new Image();
-    const loaded = new Promise<void>((resolve, reject) => {
-        image.onload = () => resolve();
-        image.onerror = () => reject(new Error('svg render failed'));
-    });
-    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
-    await loaded;
-    const canvas = document.createElement('canvas');
-    canvas.width = width * 2;
-    canvas.height = height * 2;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    ctx.scale(2, 2);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, width, height);
-    ctx.drawImage(image, 0, 0, width, height);
-    return await new Promise<Blob | null>(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'));
-}
-
-/** 2D 板书画布 → PNG；3D 舞台的 WebGL 画布未开启 preserveDrawingBuffer，不能用 toBlob */
-async function captureBoardPng(): Promise<Blob | null> {
-    if (typeof document === 'undefined') return null;
-    if (document.querySelector('.projectile-3d-stage')) return null;
-    const canvas = document.querySelector('.stage-viewport canvas') as HTMLCanvasElement | null;
-    if (!canvas || canvas.width < 2 || canvas.height < 2) return null;
-    return await new Promise<Blob | null>(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'));
 }
 
 export function AnalysisWorkbench() {
@@ -374,11 +336,13 @@ export function AnalysisWorkbench() {
             setExportNote('已导出 2D 板书截图');
             return;
         }
+        const target = resolveScreenshotTarget();
+        const reason = target.kind === 'chart' ? target.reason : '当前画面无板书画布';
         const svg = chartRef.current?.querySelector('svg') as SVGSVGElement | null;
-        const png = await captureSvgAsPng(svg);
+        const png = await captureChartPng(svg);
         if (png) {
             downloadPng(png, `${currentScene}_chart.png`);
-            setExportNote('已导出分析图表截图（3D 画布未开启 preserveDrawingBuffer，故导出图表）');
+            setExportNote(`已导出分析图表截图（${reason}）`);
         } else {
             setExportNote('截图导出失败：当前无可捕获区域');
         }

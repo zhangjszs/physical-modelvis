@@ -182,6 +182,15 @@ export function validateTeachingFlow(flow: TeachingFlow): string[] {
     return problems;
 }
 
+/**
+ * 关键帧时刻限制在物理时长内（越界时夹取到 [0, totalDuration]）。
+ * 关键帧是按典型参数写的，换参数后时长可能变短，定位前必须夹取，避免提示与实际不符。
+ */
+export function clampKeyframeTime(t: number, totalDuration: number): number {
+    if (!Number.isFinite(t) || !(totalDuration > 0)) return 0;
+    return Math.min(totalDuration, Math.max(0, t));
+}
+
 /** 生成一行空白实验记录 */
 export function emptyRecordRow(fields: TeachingRecordField[]): TeachingRecordRow {
     const row: TeachingRecordRow = {};

@@ -16,6 +16,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSimulationStore } from '../../store/simulationStore';
 import { getClassroomScript, getTeachingFlow } from '../../scenes/classroomScripts';
 import {
+    clampKeyframeTime,
     orderedSections,
     recordRowFromState,
     recordsToCsv,
@@ -47,6 +48,12 @@ function persistRecords(sceneId: string, rows: TeachingRecordRow[]): void {
     } catch {
         /* 隐私模式下写入失败不影响课堂使用 */
     }
+}
+
+/** 关键帧列表里的时刻文案：越界时直接标出实际可定位的时刻 */
+function keyframeTimeText(t: number, totalDuration: number): string {
+    const clamped = clampKeyframeTime(t, totalDuration);
+    return clamped < t - 1e-6 ? `t = ${t} s（超出时长，实际 ${clamped.toFixed(2)} s）` : `t = ${t} s`;
 }
 
 function openAnalysis(): void {
@@ -153,7 +160,7 @@ export function ClassroomScriptPanel({ onRunSimulation }: { onRunSimulation: () 
                 pause();
                 return;
             }
-            setCurrentTime(frames[cursor]!.t);
+            setCurrentTime(clampKeyframeTime(frames[cursor]!.t, totalDuration));
             cursor += 1;
         };
         tick();
@@ -254,8 +261,14 @@ export function ClassroomScriptPanel({ onRunSimulation }: { onRunSimulation: () 
             setNote('该实验为静态图表，无时间轴可定位');
             return;
         }
-        setCurrentTime(t);
-        setNote(`已定位到 t = ${t} s`);
+        // 关键帧按典型参数编写，换参数后物理时长可能更短：必须先夹取，提示实际定位时刻
+        const clamped = clampKeyframeTime(t, totalDuration);
+        setCurrentTime(clamped);
+        setNote(
+            clamped < t - 1e-6
+                ? `关键帧 t = ${t} s 超出本段时长 ${totalDuration.toFixed(2)} s，已定位到 t = ${clamped.toFixed(2)} s`
+                : `已定位到 t = ${clamped.toFixed(2)} s`
+        );
     };
 
     const progress = ((index + 1) / sections.length) * 100;
@@ -406,7 +419,10 @@ export function ClassroomScriptPanel({ onRunSimulation }: { onRunSimulation: () 
                                 <div key={frameIndex} className="teach-keyframe">
                                     <div>
                                         <strong>{frame.label}</strong>
-                                        <span className="analysis-unit"> t = {frame.t} s</span>
+                                        <span className="analysis-unit">
+                                            {' '}
+                                            {keyframeTimeText(frame.t, totalDuration)}
+                                        </span>
                                     </div>
                                     <div className="analysis-unit">{frame.expect}</div>
                                     <button

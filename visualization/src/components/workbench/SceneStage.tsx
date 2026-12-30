@@ -87,7 +87,7 @@ export function SceneStage({ renderMode = '3d', onFallback, dataOpen = false }: 
             (currentScene === 'projectile' && shortPortrait));
     return (
         <>
-            <div className="stage-viewport">
+            <div className="stage-viewport" data-render-mode={show3D ? '3d' : '2d'}>
                 <ErrorBoundary
                     key={show3D ? '3d' : '2d'}
                     onError={

@@ -2,9 +2,11 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { ClassroomScriptPanel } from '../../src/components/guidance/ClassroomScriptPanel';
 import { runSceneSimulation } from '../../src/adapters/physicsCoreAdapter';
+import { energy_conservationScene } from '../../src/scenes/scenes/mechanics/energy-conservation';
 import { projectileScene } from '../../src/scenes/scenes/mechanics/projectile';
 import { getClassroomScript, getTeachingFlow } from '../../src/scenes/classroomScripts';
 import { useSimulationStore } from '../../src/store/simulationStore';
+import { getTotalDuration } from '../../src/utils/frameUtils';
 
 const initial = useSimulationStore.getState();
 
@@ -149,6 +151,40 @@ describe('课堂 12 段流程面板', () => {
         expect(locateButtons.length).toBe(flow.keyframes.length);
         fireEvent.click(locateButtons[flow.keyframes.indexOf(frame)]!);
         expect(useSimulationStore.getState().currentTime).toBeCloseTo(frame.t, 6);
+    });
+
+    it('关键帧超出物理时长时定位到实际时间并说明（机械能守恒回归）', () => {
+        const params = { h0: 10, v0: 0, mass: 1, g: 9.8 };
+        const { result, error } = runSceneSimulation(energy_conservationScene, params);
+        if (!result) throw new Error(error ?? '求解失败');
+        const total = getTotalDuration(result.trajectories);
+        expect(total).toBeCloseTo(1.4286, 3);
+
+        useSimulationStore.setState({
+            currentScene: 'energy-conservation',
+            simulationResult: result,
+            parameters: params,
+            currentTime: 0
+        });
+        render(<ClassroomScriptPanel onRunSimulation={() => undefined} />);
+
+        const select = screen.getByLabelText('选择教学段') as HTMLSelectElement;
+        act(() => {
+            fireEvent.change(select, { target: { value: '6' } });
+        });
+        const flow = getTeachingFlow('energy-conservation')!;
+        const landing = flow.keyframes.find(frame => frame.t > total)!;
+        expect(landing.t).toBe(2);
+        // 列表里直接标出实际可定位的时刻，而不是只写越界的 2 s
+        expect(screen.getByText(/t = 2 s（超出时长，实际 1\.43 s）/)).toBeTruthy();
+
+        const locateButtons = screen.getAllByRole('button', { name: '定位' });
+        fireEvent.click(locateButtons[flow.keyframes.indexOf(landing)]!);
+
+        expect(useSimulationStore.getState().currentTime).toBeCloseTo(total, 6);
+        const note = screen.getByText(/已定位到 t = /);
+        expect(note.textContent).toContain('已定位到 t = 1.43 s');
+        expect(note.textContent).not.toContain('已定位到 t = 2 s');
     });
 
     it('未收录的场景给出空态而不是崩溃', () => {
