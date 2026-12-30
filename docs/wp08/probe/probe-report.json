@@ -1,0 +1,886 @@
+{
+ "magnetic-field": {
+  "id": "magnetic-field",
+  "name": "匀强磁场",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": false,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "time": {
+   "before": "0.0000s",
+   "after": "0.0567s"
+  },
+  "reset": {
+   "label": "reset",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 2,
+   "path": 2,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-t曲线时间0.00 sy00.0750.150.2250.3t (s)-1-0.75-0.5-0.250y (m)当前实时状态时间 t0 s位置 x0 m位置 y0 m速度 vx25.000 m/s速度 vy0 m/s速率 |v|25.000 m/s加速度 |a|1250.000 m/s²动能 Ek6.250e-6 J势能 Ep0 J机械能 E6.250e-6 J诊断报告求解方法解析解模型uniform-magnetic-field计算耗时2.20 ms守恒量检查动能✓ 守恒极值统计maxSpeed25.000cyclotronRadius0.500cyclotronPeriod"
+  },
+  "pageErrors": []
+ },
+ "perpetuum-mobile": {
+  "id": "perpetuum-mobile",
+  "name": "永动机不可能 (热二律)",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": false,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "time": {
+   "before": "0.00s",
+   "after": "0.06s"
+  },
+  "reset": {
+   "label": "reset",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 462,
+     "y": 818,
+     "w": 43,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-icon",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 34350
+   }
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 835,
+     "y": 79,
+     "w": 77,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-sm btn-secondary",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 50687
+   }
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 3,
+   "path": 3,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线温度 T (K) / 熵 S (mJ/K)300 – 600 K1 mJ/K10 mJ/K卡诺效率 η / 温差比 ξ = Tc / Th0 – 1 0 1 输出功 W (J) / 吸收热量 Q_hot (J)25 – 500 J50 J1000 J实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型perpetuum-mobile计算耗时0.40 ms极值统计Th_K600.000Tc_K300.000etaCarnot0.500violates2ndLaw0modeCode0✓所有检查通过"
+  },
+  "pageErrors": []
+ },
+ "newton-tube": {
+  "id": "newton-tube",
+  "name": "牛顿管 (真空 vs 空气)",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": false,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "time": {
+   "before": "0.000s",
+   "after": "0.063s"
+  },
+  "reset": {
+   "label": "reset",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 462,
+     "y": 841,
+     "w": 43,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-icon",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 32960
+   }
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 2,
+   "path": 2,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-t曲线时间2.00 sy00.511.52t (s)02468y (m)当前实时状态时间 t2.000 s位置 x0 m位置 y0 m速度 vx0 m/s速度 vy0 m/s速率 |v|0 m/s加速度 |a|0 m/s²动能 Ek0 J势能 Ep0 J机械能 E0 J诊断报告求解方法解析解模型newton-tube计算耗时1.70 ms极值统计height5.000g9.800coinLandTime1.010featherLandTime3.288featherTerminalSpeed1.600✓所有检查通过"
+  },
+  "pageErrors": []
+ },
+ "hall-effect": {
+  "id": "hall-effect",
+  "name": "霍尔元件 (VH-IS)",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": false,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "time": {
+   "before": "0.00s",
+   "after": "0.01s"
+  },
+  "reset": {
+   "label": "reset",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 462,
+     "y": 818,
+     "w": 43,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-icon",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 36095
+   }
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 835,
+     "y": 79,
+     "w": 77,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-sm btn-secondary",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 54192
+   }
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 3,
+   "path": 3,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线霍尔电压 UH (mV) / 电流 I (A)-224.694 – 0 mV0 A1.2 A霍尔电压 UH (mV) / 磁感应强度 B (T)-224.694 – 0 mV0 T0.36 T霍尔电压 UH (mV) / 厚度 t (mm)-18724.5 – -62.4151 mV0.01 mm3 mm实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型hall-effect计算耗时2.40 ms极值统计hallVoltage_mV-187.245hallVoltageAbs_mV187.245hal"
+  },
+  "pageErrors": []
+ },
+ "adiabatic-compression": {
+  "id": "adiabatic-compression",
+  "name": "绝热压缩 (气体点火)",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": false,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "time": {
+   "before": "0.00s",
+   "after": "0.06s"
+  },
+  "reset": {
+   "label": "reset",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 462,
+     "y": 818,
+     "w": 43,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-icon",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 35467
+   }
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 835,
+     "y": 79,
+     "w": 77,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-sm btn-secondary",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 52442
+   }
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 3,
+   "path": 3,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线温度 T (K) / 压缩比 r = V1/V2300 – 722.467 K1 9 压强 p (kPa) / 体积 V (L)101.3 – 2195.58 kPa2.73577 L24.6219 L绝热不变量 p·V^γ (kPa·L^γ) / 体积 V (L)8983.8 – 8983.8 kPa·L^γ2.73577 L24.6219 L实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型adiabatic-compression计算耗时0.70 ms极值统计gamma1.400compress"
+  },
+  "pageErrors": []
+ },
+ "bohr": {
+  "id": "bohr",
+  "name": "玻尔氢原子模型 (能级与光谱)",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": true,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": true,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": true,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": true,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": false,
+   "count": 1,
+   "enabled": false,
+   "reason": "disabled"
+  },
+  "time": {
+   "before": "",
+   "after": ""
+  },
+  "reset": {
+   "label": "reset",
+   "ok": false,
+   "count": 1,
+   "enabled": false,
+   "reason": "disabled"
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 2,
+   "path": 2,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线能量 E (eV) / 主量子数 n-13.6 – -0.378 eV1: -13.6 eV2: -3.4 eV3: -1.511 eV4: -0.85 eV5: -0.544 eV6: -0.378 eV1 6 波长 λ (nm) / 跃迁410.2 – 656.3 nm0: 656.3 nm1: 486.2 nm2: 434.1 nm3: 410.2 nm0 3 实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型bohr-model计算耗时0.30 ms极值统计R_inf1.097e+7E1_eV"
+  },
+  "pageErrors": []
+ },
+ "brownian-motion": {
+  "id": "brownian-motion",
+  "name": "布朗运动 (微粒抖动)",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": false,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "time": {
+   "before": "0.00s",
+   "after": "0.01s"
+  },
+  "reset": {
+   "label": "reset",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 462,
+     "y": 841,
+     "w": 43,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-icon",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 39634
+   }
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 835,
+     "y": 79,
+     "w": 77,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-sm btn-secondary",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 59498
+   }
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 2,
+   "path": 2,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "x-ty-tvx-tvy-ta-tEk-tEp-tE-t曲线时间4.66 sy0245t (s)-9e-7-4.5e-704.5e-79e-7y (m)当前实时状态时间 t4.663 s位置 x2.750e-8 m位置 y-2.225e-7 m速度 vx2.500e-6 m/s速度 vy-1.250e-6 m/s速率 |v|2.795e-6 m/s加速度 |a|—动能 Ek0 J势能 Ep0 J机械能 E0 J诊断报告求解方法数值积分模型brownian-motion计算耗时10.00 ms极值统计particleRadius1.000e-6liquidTemp300.000fluidViscosity0.001diffusionC"
+  },
+  "pageErrors": []
+ },
+ "diffusion": {
+  "id": "diffusion",
+  "name": "扩散现象 (浓度梯度)",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": false,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "time": {
+   "before": "0.00s",
+   "after": "0.06s"
+  },
+  "reset": {
+   "label": "reset",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 462,
+     "y": 818,
+     "w": 43,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-icon",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 34554
+   }
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 835,
+     "y": 79,
+     "w": 77,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-sm btn-secondary",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 51083
+   }
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 2,
+   "path": 2,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线浓度 C (a.u.) / 位置 x (μm)77090200 – 345494000 a.u.-1 μm1 μm均方位移 MSD (μm²) / 时间 t (s)0 – 0.333333 μm²0 s0 s实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型diffusion计算耗时0.50 ms极值统计temperature300.000diffusionCoeff1.000e-5particleCount500.000gridSize1.000e-6tSample1.667e-8peakConce"
+  },
+  "pageErrors": []
+ },
+ "electron-diffraction": {
+  "id": "electron-diffraction",
+  "name": "电子衍射",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": true,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": true,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": true,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": true,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": false,
+   "count": 1,
+   "enabled": false,
+   "reason": "disabled"
+  },
+  "time": {
+   "before": "",
+   "after": ""
+  },
+  "reset": {
+   "label": "reset",
+   "ok": false,
+   "count": 1,
+   "enabled": false,
+   "reason": "disabled"
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 2,
+   "path": 2,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线波长 λ (nm) / 加速电压 U (V)0.00548474 – 0.0385943 nm1009.8 V50000 V衍射环半径 (cm) / 级次 n2.883 – 11.751 cm1 4 实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型electron-diffraction计算耗时0.20 ms极值统计U10000.000lambdaNm0.012d_nm0.213firstRingRadiusCm2.883visibleRingCount4.000✓所有检查通过"
+  },
+  "pageErrors": []
+ },
+ "melting-curve": {
+  "id": "melting-curve",
+  "name": "熔化/凝固曲线 (T-t)",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": false,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "time": {
+   "before": "0.00s",
+   "after": "0.06s"
+  },
+  "reset": {
+   "label": "reset",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 462,
+     "y": 841,
+     "w": 43,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-icon",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 33216
+   }
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": false,
+   "count": 1,
+   "enabled": true,
+   "reason": "locator.click: Timeout 8000ms exceeded.",
+   "diag": {
+    "rect": {
+     "x": 835,
+     "y": 79,
+     "w": 77,
+     "h": 40
+    },
+    "visible": true,
+    "hit": "button.btn btn-sm btn-secondary",
+    "hitPointerEvents": "auto",
+    "docHidden": false,
+    "now": 49653
+   }
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 3,
+   "path": 3,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线温度 T (°C) / 时间 t (min)-10 – 56.6 °C0 min20 min加热功率 P (W) / 时间 t (min)0.833333 – 0.833333 W0 min20 min液相分数 / 时间 t (min)0 – 1 0 min20 min实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型melting-curve计算耗时3.70 ms极值统计modeCode1.000meltingPoint0heatingRate5.000initialTemp-10.000durat"
+  },
+  "pageErrors": []
+ },
+ "oil-film": {
+  "id": "oil-film",
+  "name": "油膜法测分子直径",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": true,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": true,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": true,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": true,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": false,
+   "count": 1,
+   "enabled": false,
+   "reason": "disabled"
+  },
+  "time": {
+   "before": "",
+   "after": ""
+  },
+  "reset": {
+   "label": "reset",
+   "ok": false,
+   "count": 1,
+   "enabled": false,
+   "reason": "disabled"
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 2,
+   "path": 2,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线频率 (次) / 直径 d (10⁻¹⁰ m)0.0111 – 1 次14 10⁻¹⁰ m26 10⁻¹⁰ m直径 d (10⁻¹⁰ m) / 浓度 (1:x)1 – 23.2558 10⁻¹⁰ m430 10000 实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型oil-film计算耗时0.30 ms极值统计oilConcentration500.000dropsPerMl50.000filmArea200.000drops1.000dropVolume0.020voL4.000e-5vo0S0."
+  },
+  "pageErrors": []
+ },
+ "photoelectric": {
+  "id": "photoelectric",
+  "name": "光电效应 (爱因斯坦方程)",
+  "opened": true,
+  "buttons": [
+   {
+    "title": "重置",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "后退一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   },
+   {
+    "title": "播放",
+    "disabled": false,
+    "cls": "btn btn-icon btn-primary "
+   },
+   {
+    "title": "前进一步",
+    "disabled": false,
+    "cls": "btn btn-icon"
+   }
+  ],
+  "play": {
+   "label": "play/pause",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "time": {
+   "before": "0.00s",
+   "after": "0.35s"
+  },
+  "reset": {
+   "label": "reset",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "switch2d": {
+   "label": "2d",
+   "ok": true,
+   "count": 1,
+   "enabled": true
+  },
+  "canvasAfter2d": 1,
+  "drawer": {
+   "svg": 2,
+   "path": 2,
+   "canvas": 0,
+   "canvasInk": [],
+   "text": "模型原始图表横纵轴采用引擎定义的物理量及单位；扫描样本不是运动时间轴。模型曲线截止电压 U_c (V) / 入射光频率 ν (THz)0.0077 – 3.9035 V558 THz1500 THz最大初动能 E_k (eV) / 入射光频率 ν (THz)0.0077 – 3.9035 eV558 THz1500 THz实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告求解方法解析解模型photoelectric计算耗时0.50 ms极值统计workFunction_eV2.300thresholdFrequency_THz556.138h0e0h_over_e0slope_dUc_dnu0✓"
+  },
+  "pageErrors": []
+ }
+}

@@ -1,0 +1,4510 @@
+{
+ "generatedAt": "2026-12-30T19:14:25.226Z",
+ "base": "http://127.0.0.1:4321/",
+ "baseCommit": "fa8d4877bb74bef47929b270c1d86cb1497c93f2",
+ "patchSha256": "7dde61df6166ceff082b2853b227f294ee4ea9aa82dc29da8b5fa991cdcf575e",
+ "sceneCount": 123,
+ "env": {
+  "browser": "160.0.8195.19",
+  "browserChannel": "Playwright chromium (headless)",
+  "gl": {
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "vendor": "Google Inc. (Google)",
+   "maxTextureSize": 8192
+  },
+  "node": "v26.7.0",
+  "platform": "linux",
+  "arch": "x64",
+  "viewport": "1440x900 dpr=1",
+  "base": "http://127.0.0.1:4321/",
+  "catalogCommit": "fa8d4877bb74bef47929b270c1d86cb1497c93f2",
+  "patchSha256": "7dde61df6166ceff082b2853b227f294ee4ea9aa82dc29da8b5fa991cdcf575e",
+  "sceneCount": 123
+ },
+ "firstLoad": {
+  "method": "5 次全新 context（run1 禁用缓存），等待 .stage-viewport canvas 可见 + 2 rAF；另 3 次暖缓存重载",
+  "runs": [
+   {
+    "run": 1,
+    "coldCache": true,
+    "stageVisibleMs": 880,
+    "ttfb": 9.4,
+    "domContentLoaded": 439.4,
+    "loadEventEnd": 439.7,
+    "transferKB": 1.2,
+    "paints": [
+     {
+      "name": "first-paint",
+      "start": 444
+     },
+     {
+      "name": "first-contentful-paint",
+      "start": 444
+     }
+    ],
+    "lcp": 744,
+    "premount": [
+     "http://127.0.0.1:4321/",
+     "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+     "http://127.0.0.1:4321/assets/index-D3iqxEeo.js",
+     "http://127.0.0.1:4321/assets/index-C1h1Hqg6.css",
+     "http://127.0.0.1:4321/assets/bootstrap-Hpm2sw3j.js",
+     "http://127.0.0.1:4321/assets/rolldown-runtime-BLXQ4ufn.js",
+     "http://127.0.0.1:4321/assets/simulationStore-_n7wRFrK.js",
+     "http://127.0.0.1:4321/assets/vendor-react-BgcHYK7w.js",
+     "http://127.0.0.1:4321/assets/vendor-state-CB48L7kp.js",
+     "http://127.0.0.1:4321/assets/OverlayDrawer-DimsJTq_.js",
+     "http://127.0.0.1:4321/assets/scene-mechanics-cO1PmQq_.js"
+    ],
+    "premountKb": 106.2,
+    "premountRows": [
+     {
+      "file": "index.html",
+      "kb": 0.6
+     },
+     {
+      "file": "assets/index-D3iqxEeo.js",
+      "kb": 1.3
+     },
+     {
+      "file": "assets/index-C1h1Hqg6.css",
+      "kb": 14.4
+     },
+     {
+      "file": "assets/bootstrap-Hpm2sw3j.js",
+      "kb": 14
+     },
+     {
+      "file": "assets/rolldown-runtime-BLXQ4ufn.js",
+      "kb": 0.4
+     },
+     {
+      "file": "assets/simulationStore-_n7wRFrK.js",
+      "kb": 6
+     },
+     {
+      "file": "assets/vendor-react-BgcHYK7w.js",
+      "kb": 43.6
+     },
+     {
+      "file": "assets/vendor-state-CB48L7kp.js",
+      "kb": 0.4
+     },
+     {
+      "file": "assets/OverlayDrawer-DimsJTq_.js",
+      "kb": 1.5
+     },
+     {
+      "file": "assets/scene-mechanics-cO1PmQq_.js",
+      "kb": 24
+     }
+    ],
+    "gl": {
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxTextureSize": 8192
+    },
+    "consoleErrors": 0
+   },
+   {
+    "run": 2,
+    "coldCache": false,
+    "stageVisibleMs": 409,
+    "ttfb": 2.8,
+    "domContentLoaded": 215.6,
+    "loadEventEnd": 215.7,
+    "transferKB": 1.2,
+    "paints": [
+     {
+      "name": "first-paint",
+      "start": 216
+     },
+     {
+      "name": "first-contentful-paint",
+      "start": 216
+     }
+    ],
+    "lcp": 428,
+    "premount": [
+     "http://127.0.0.1:4321/",
+     "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+     "http://127.0.0.1:4321/assets/index-D3iqxEeo.js",
+     "http://127.0.0.1:4321/assets/index-C1h1Hqg6.css",
+     "http://127.0.0.1:4321/assets/bootstrap-Hpm2sw3j.js",
+     "http://127.0.0.1:4321/assets/rolldown-runtime-BLXQ4ufn.js",
+     "http://127.0.0.1:4321/assets/vendor-react-BgcHYK7w.js",
+     "http://127.0.0.1:4321/assets/vendor-state-CB48L7kp.js",
+     "http://127.0.0.1:4321/assets/simulationStore-_n7wRFrK.js",
+     "http://127.0.0.1:4321/assets/scene-mechanics-cO1PmQq_.js",
+     "http://127.0.0.1:4321/assets/OverlayDrawer-DimsJTq_.js"
+    ],
+    "premountKb": 106.2,
+    "premountRows": [
+     {
+      "file": "index.html",
+      "kb": 0.6
+     },
+     {
+      "file": "assets/index-D3iqxEeo.js",
+      "kb": 1.3
+     },
+     {
+      "file": "assets/index-C1h1Hqg6.css",
+      "kb": 14.4
+     },
+     {
+      "file": "assets/bootstrap-Hpm2sw3j.js",
+      "kb": 14
+     },
+     {
+      "file": "assets/rolldown-runtime-BLXQ4ufn.js",
+      "kb": 0.4
+     },
+     {
+      "file": "assets/vendor-react-BgcHYK7w.js",
+      "kb": 43.6
+     },
+     {
+      "file": "assets/vendor-state-CB48L7kp.js",
+      "kb": 0.4
+     },
+     {
+      "file": "assets/simulationStore-_n7wRFrK.js",
+      "kb": 6
+     },
+     {
+      "file": "assets/scene-mechanics-cO1PmQq_.js",
+      "kb": 24
+     },
+     {
+      "file": "assets/OverlayDrawer-DimsJTq_.js",
+      "kb": 1.5
+     }
+    ],
+    "gl": {
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxTextureSize": 8192
+    },
+    "consoleErrors": 0
+   },
+   {
+    "run": 3,
+    "coldCache": false,
+    "stageVisibleMs": 444,
+    "ttfb": 2.9,
+    "domContentLoaded": 224.9,
+    "loadEventEnd": 234.3,
+    "transferKB": 1.2,
+    "paints": [
+     {
+      "name": "first-paint",
+      "start": 240
+     },
+     {
+      "name": "first-contentful-paint",
+      "start": 240
+     }
+    ],
+    "lcp": 464,
+    "premount": [
+     "http://127.0.0.1:4321/",
+     "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+     "http://127.0.0.1:4321/assets/index-D3iqxEeo.js",
+     "http://127.0.0.1:4321/assets/index-C1h1Hqg6.css",
+     "http://127.0.0.1:4321/assets/bootstrap-Hpm2sw3j.js",
+     "http://127.0.0.1:4321/assets/rolldown-runtime-BLXQ4ufn.js",
+     "http://127.0.0.1:4321/assets/vendor-react-BgcHYK7w.js",
+     "http://127.0.0.1:4321/assets/simulationStore-_n7wRFrK.js",
+     "http://127.0.0.1:4321/assets/vendor-state-CB48L7kp.js",
+     "http://127.0.0.1:4321/assets/scene-mechanics-cO1PmQq_.js",
+     "http://127.0.0.1:4321/assets/OverlayDrawer-DimsJTq_.js"
+    ],
+    "premountKb": 106.2,
+    "premountRows": [
+     {
+      "file": "index.html",
+      "kb": 0.6
+     },
+     {
+      "file": "assets/index-D3iqxEeo.js",
+      "kb": 1.3
+     },
+     {
+      "file": "assets/index-C1h1Hqg6.css",
+      "kb": 14.4
+     },
+     {
+      "file": "assets/bootstrap-Hpm2sw3j.js",
+      "kb": 14
+     },
+     {
+      "file": "assets/rolldown-runtime-BLXQ4ufn.js",
+      "kb": 0.4
+     },
+     {
+      "file": "assets/vendor-react-BgcHYK7w.js",
+      "kb": 43.6
+     },
+     {
+      "file": "assets/simulationStore-_n7wRFrK.js",
+      "kb": 6
+     },
+     {
+      "file": "assets/vendor-state-CB48L7kp.js",
+      "kb": 0.4
+     },
+     {
+      "file": "assets/scene-mechanics-cO1PmQq_.js",
+      "kb": 24
+     },
+     {
+      "file": "assets/OverlayDrawer-DimsJTq_.js",
+      "kb": 1.5
+     }
+    ],
+    "gl": {
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxTextureSize": 8192
+    },
+    "consoleErrors": 0
+   },
+   {
+    "run": 4,
+    "coldCache": false,
+    "stageVisibleMs": 467,
+    "ttfb": 2.7,
+    "domContentLoaded": 256.8,
+    "loadEventEnd": 272.7,
+    "transferKB": 1.2,
+    "paints": [
+     {
+      "name": "first-paint",
+      "start": 280
+     },
+     {
+      "name": "first-contentful-paint",
+      "start": 280
+     }
+    ],
+    "lcp": 488,
+    "premount": [
+     "http://127.0.0.1:4321/",
+     "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+     "http://127.0.0.1:4321/assets/index-C1h1Hqg6.css",
+     "http://127.0.0.1:4321/assets/index-D3iqxEeo.js",
+     "http://127.0.0.1:4321/assets/bootstrap-Hpm2sw3j.js",
+     "http://127.0.0.1:4321/assets/rolldown-runtime-BLXQ4ufn.js",
+     "http://127.0.0.1:4321/assets/vendor-react-BgcHYK7w.js",
+     "http://127.0.0.1:4321/assets/simulationStore-_n7wRFrK.js",
+     "http://127.0.0.1:4321/assets/vendor-state-CB48L7kp.js",
+     "http://127.0.0.1:4321/assets/scene-mechanics-cO1PmQq_.js",
+     "http://127.0.0.1:4321/assets/OverlayDrawer-DimsJTq_.js"
+    ],
+    "premountKb": 106.2,
+    "premountRows": [
+     {
+      "file": "index.html",
+      "kb": 0.6
+     },
+     {
+      "file": "assets/index-C1h1Hqg6.css",
+      "kb": 14.4
+     },
+     {
+      "file": "assets/index-D3iqxEeo.js",
+      "kb": 1.3
+     },
+     {
+      "file": "assets/bootstrap-Hpm2sw3j.js",
+      "kb": 14
+     },
+     {
+      "file": "assets/rolldown-runtime-BLXQ4ufn.js",
+      "kb": 0.4
+     },
+     {
+      "file": "assets/vendor-react-BgcHYK7w.js",
+      "kb": 43.6
+     },
+     {
+      "file": "assets/simulationStore-_n7wRFrK.js",
+      "kb": 6
+     },
+     {
+      "file": "assets/vendor-state-CB48L7kp.js",
+      "kb": 0.4
+     },
+     {
+      "file": "assets/scene-mechanics-cO1PmQq_.js",
+      "kb": 24
+     },
+     {
+      "file": "assets/OverlayDrawer-DimsJTq_.js",
+      "kb": 1.5
+     }
+    ],
+    "gl": {
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxTextureSize": 8192
+    },
+    "consoleErrors": 0
+   },
+   {
+    "run": 5,
+    "coldCache": false,
+    "stageVisibleMs": 465,
+    "ttfb": 2.3,
+    "domContentLoaded": 259.9,
+    "loadEventEnd": 273.9,
+    "transferKB": 1.2,
+    "paints": [
+     {
+      "name": "first-paint",
+      "start": 280
+     },
+     {
+      "name": "first-contentful-paint",
+      "start": 280
+     }
+    ],
+    "lcp": 340,
+    "premount": [
+     "http://127.0.0.1:4321/",
+     "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+     "http://127.0.0.1:4321/assets/index-D3iqxEeo.js",
+     "http://127.0.0.1:4321/assets/index-C1h1Hqg6.css",
+     "http://127.0.0.1:4321/assets/bootstrap-Hpm2sw3j.js",
+     "http://127.0.0.1:4321/assets/rolldown-runtime-BLXQ4ufn.js",
+     "http://127.0.0.1:4321/assets/vendor-react-BgcHYK7w.js",
+     "http://127.0.0.1:4321/assets/vendor-state-CB48L7kp.js",
+     "http://127.0.0.1:4321/assets/simulationStore-_n7wRFrK.js",
+     "http://127.0.0.1:4321/assets/OverlayDrawer-DimsJTq_.js",
+     "http://127.0.0.1:4321/assets/scene-mechanics-cO1PmQq_.js"
+    ],
+    "premountKb": 106.2,
+    "premountRows": [
+     {
+      "file": "index.html",
+      "kb": 0.6
+     },
+     {
+      "file": "assets/index-D3iqxEeo.js",
+      "kb": 1.3
+     },
+     {
+      "file": "assets/index-C1h1Hqg6.css",
+      "kb": 14.4
+     },
+     {
+      "file": "assets/bootstrap-Hpm2sw3j.js",
+      "kb": 14
+     },
+     {
+      "file": "assets/rolldown-runtime-BLXQ4ufn.js",
+      "kb": 0.4
+     },
+     {
+      "file": "assets/vendor-react-BgcHYK7w.js",
+      "kb": 43.6
+     },
+     {
+      "file": "assets/vendor-state-CB48L7kp.js",
+      "kb": 0.4
+     },
+     {
+      "file": "assets/simulationStore-_n7wRFrK.js",
+      "kb": 6
+     },
+     {
+      "file": "assets/OverlayDrawer-DimsJTq_.js",
+      "kb": 1.5
+     },
+     {
+      "file": "assets/scene-mechanics-cO1PmQq_.js",
+      "kb": 24
+     }
+    ],
+    "gl": {
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxTextureSize": 8192
+    },
+    "consoleErrors": 0
+   }
+  ],
+  "stageVisibleMs": {
+   "n": 5,
+   "min": 409,
+   "p50": 465,
+   "p90": 880,
+   "p95": 880,
+   "p99": 880,
+   "max": 880,
+   "mean": 533
+  },
+  "warmReloadMs": {
+   "n": 3,
+   "min": 431,
+   "p50": 434,
+   "p90": 458,
+   "p95": 458,
+   "p99": 458,
+   "max": 458,
+   "mean": 441
+  },
+  "premountKb": 106.2,
+  "premountBreakdown": [
+   {
+    "file": "index.html",
+    "kb": 0.6
+   },
+   {
+    "file": "assets/index-D3iqxEeo.js",
+    "kb": 1.3
+   },
+   {
+    "file": "assets/index-C1h1Hqg6.css",
+    "kb": 14.4
+   },
+   {
+    "file": "assets/bootstrap-Hpm2sw3j.js",
+    "kb": 14
+   },
+   {
+    "file": "assets/rolldown-runtime-BLXQ4ufn.js",
+    "kb": 0.4
+   },
+   {
+    "file": "assets/simulationStore-_n7wRFrK.js",
+    "kb": 6
+   },
+   {
+    "file": "assets/vendor-react-BgcHYK7w.js",
+    "kb": 43.6
+   },
+   {
+    "file": "assets/vendor-state-CB48L7kp.js",
+    "kb": 0.4
+   },
+   {
+    "file": "assets/OverlayDrawer-DimsJTq_.js",
+    "kb": 1.5
+   },
+   {
+    "file": "assets/scene-mechanics-cO1PmQq_.js",
+    "kb": 24
+   }
+  ],
+  "gl": {
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "vendor": "Google Inc. (Google)",
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "maxTextureSize": 8192
+  }
+ },
+ "first3d": {
+  "method": "冷启动到 canvas 有 WebGL 上下文且 drawingBuffer>0；另含 5 次 2D→3D 重挂载（StageRenderer 卸载销毁上下文后重建）",
+  "coldStartTo3dMs": {
+   "n": 3,
+   "min": 4677,
+   "p50": 4718,
+   "p90": 4787,
+   "p95": 4787,
+   "p99": 4787,
+   "max": 4787,
+   "mean": 4727.3
+  },
+  "remount2dTo3dMs": {
+   "n": 5,
+   "min": 5414,
+   "p50": 5478,
+   "p90": 5648,
+   "p95": 5648,
+   "p99": 5648,
+   "max": 5648,
+   "mean": 5520.2
+  },
+  "contextsCreated": 6,
+  "gl": {
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "vendor": "Google Inc. (Google)",
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "maxTextureSize": 8192
+  }
+ },
+ "sceneSwitch": {
+  "method": "目录点击 → .directory-scene.active 与目标名匹配 → 2 rAF；100 次（场景顺序 = catalog 顺序循环），暖场 24 个场景",
+  "switches": [
+   {
+    "i": 1,
+    "id": "projectile",
+    "ms": 938,
+    "readyOk": true
+   },
+   {
+    "i": 2,
+    "id": "uniform-accelerated",
+    "ms": 856,
+    "readyOk": true
+   },
+   {
+    "i": 3,
+    "id": "free-fall",
+    "ms": 1007,
+    "readyOk": true
+   },
+   {
+    "i": 4,
+    "id": "collision",
+    "ms": 973,
+    "readyOk": true
+   },
+   {
+    "i": 5,
+    "id": "spring",
+    "ms": 990,
+    "readyOk": true
+   },
+   {
+    "i": 6,
+    "id": "inclined-plane",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 7,
+    "id": "circular-motion",
+    "ms": 973,
+    "readyOk": true
+   },
+   {
+    "i": 8,
+    "id": "orbital",
+    "ms": 873,
+    "readyOk": true
+   },
+   {
+    "i": 9,
+    "id": "air-track",
+    "ms": 840,
+    "readyOk": true
+   },
+   {
+    "i": 10,
+    "id": "energy-conservation",
+    "ms": 1023,
+    "readyOk": true
+   },
+   {
+    "i": 11,
+    "id": "momentum",
+    "ms": 905,
+    "readyOk": true
+   },
+   {
+    "i": 12,
+    "id": "mechanical-wave",
+    "ms": 1057,
+    "readyOk": true
+   },
+   {
+    "i": 13,
+    "id": "simple-pendulum",
+    "ms": 857,
+    "readyOk": true
+   },
+   {
+    "i": 14,
+    "id": "hooke-law",
+    "ms": 956,
+    "readyOk": true
+   },
+   {
+    "i": 15,
+    "id": "sliding-friction",
+    "ms": 1023,
+    "readyOk": true
+   },
+   {
+    "i": 16,
+    "id": "force-composition",
+    "ms": 1323,
+    "readyOk": true
+   },
+   {
+    "i": 17,
+    "id": "newton-second-law",
+    "ms": 856,
+    "readyOk": true
+   },
+   {
+    "i": 18,
+    "id": "newton-first-law",
+    "ms": 1040,
+    "readyOk": true
+   },
+   {
+    "i": 19,
+    "id": "newton-third-law",
+    "ms": 974,
+    "readyOk": true
+   },
+   {
+    "i": 20,
+    "id": "ticker-timer",
+    "ms": 923,
+    "readyOk": true
+   },
+   {
+    "i": 21,
+    "id": "reaction-time",
+    "ms": 901,
+    "readyOk": true
+   },
+   {
+    "i": 22,
+    "id": "galileo-incline",
+    "ms": 873,
+    "readyOk": true
+   },
+   {
+    "i": 23,
+    "id": "center-of-gravity",
+    "ms": 2158,
+    "readyOk": true
+   },
+   {
+    "i": 24,
+    "id": "inertia",
+    "ms": 989,
+    "readyOk": true
+   },
+   {
+    "i": 25,
+    "id": "overweight",
+    "ms": 2423,
+    "readyOk": true
+   },
+   {
+    "i": 26,
+    "id": "curve-velocity-direction",
+    "ms": 1057,
+    "readyOk": true
+   },
+   {
+    "i": 27,
+    "id": "curve-condition",
+    "ms": 1023,
+    "readyOk": true
+   },
+   {
+    "i": 28,
+    "id": "motion-composition",
+    "ms": 2306,
+    "readyOk": true
+   },
+   {
+    "i": 29,
+    "id": "transmission-belt",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 30,
+    "id": "vertical-circle",
+    "ms": 908,
+    "readyOk": true
+   },
+   {
+    "i": 31,
+    "id": "centrifugal",
+    "ms": 879,
+    "readyOk": true
+   },
+   {
+    "i": 32,
+    "id": "cavendish",
+    "ms": 2506,
+    "readyOk": true
+   },
+   {
+    "i": 33,
+    "id": "moon-earth-test",
+    "ms": 856,
+    "readyOk": true
+   },
+   {
+    "i": 34,
+    "id": "double-pendulum-sync",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 35,
+    "id": "forced-vibration-freq",
+    "ms": 2041,
+    "readyOk": true
+   },
+   {
+    "i": 36,
+    "id": "resonance-curve",
+    "ms": 1823,
+    "readyOk": true
+   },
+   {
+    "i": 37,
+    "id": "sound-waveform",
+    "ms": 922,
+    "readyOk": true
+   },
+   {
+    "i": 38,
+    "id": "doppler-effect",
+    "ms": 857,
+    "readyOk": true
+   },
+   {
+    "i": 39,
+    "id": "water-diffraction",
+    "ms": 990,
+    "readyOk": true
+   },
+   {
+    "i": 40,
+    "id": "sound-interference",
+    "ms": 756,
+    "readyOk": true
+   },
+   {
+    "i": 41,
+    "id": "projectile-collision",
+    "ms": 848,
+    "readyOk": true
+   },
+   {
+    "i": 42,
+    "id": "newton-tube",
+    "ms": 2223,
+    "readyOk": true
+   },
+   {
+    "i": 43,
+    "id": "work-energy",
+    "ms": 907,
+    "readyOk": true
+   },
+   {
+    "i": 44,
+    "id": "ball-xt",
+    "ms": 1090,
+    "readyOk": true
+   },
+   {
+    "i": 45,
+    "id": "electric-field",
+    "ms": 1023,
+    "readyOk": true
+   },
+   {
+    "i": 46,
+    "id": "magnetic-field",
+    "ms": 2375,
+    "readyOk": true
+   },
+   {
+    "i": 47,
+    "id": "em-combined",
+    "ms": 1021,
+    "readyOk": true
+   },
+   {
+    "i": 48,
+    "id": "circuit",
+    "ms": 1040,
+    "readyOk": true
+   },
+   {
+    "i": 49,
+    "id": "magnetic-force",
+    "ms": 968,
+    "readyOk": true
+   },
+   {
+    "i": 50,
+    "id": "em-induction",
+    "ms": 745,
+    "readyOk": true
+   },
+   {
+    "i": 51,
+    "id": "ac-current",
+    "ms": 778,
+    "readyOk": true
+   },
+   {
+    "i": 52,
+    "id": "lc-oscillator",
+    "ms": 940,
+    "readyOk": true
+   },
+   {
+    "i": 53,
+    "id": "current-balance",
+    "ms": 923,
+    "readyOk": true
+   },
+   {
+    "i": 54,
+    "id": "eddy-current",
+    "ms": 822,
+    "readyOk": true
+   },
+   {
+    "i": 55,
+    "id": "em-damping",
+    "ms": 806,
+    "readyOk": true
+   },
+   {
+    "i": 56,
+    "id": "mutual-inductance",
+    "ms": 757,
+    "readyOk": true
+   },
+   {
+    "i": 57,
+    "id": "self-inductance",
+    "ms": 723,
+    "readyOk": true
+   },
+   {
+    "i": 58,
+    "id": "em-wave-communication",
+    "ms": 857,
+    "readyOk": true
+   },
+   {
+    "i": 59,
+    "id": "em-spectrum",
+    "ms": 790,
+    "readyOk": true
+   },
+   {
+    "i": 60,
+    "id": "hall-effect",
+    "ms": 3006,
+    "readyOk": true
+   },
+   {
+    "i": 61,
+    "id": "reed-switch",
+    "ms": 896,
+    "readyOk": true
+   },
+   {
+    "i": 62,
+    "id": "photoresistor",
+    "ms": 838,
+    "readyOk": true
+   },
+   {
+    "i": 63,
+    "id": "thermistor",
+    "ms": 857,
+    "readyOk": true
+   },
+   {
+    "i": 64,
+    "id": "strain-gauge",
+    "ms": 806,
+    "readyOk": true
+   },
+   {
+    "i": 65,
+    "id": "security-alarm",
+    "ms": 824,
+    "readyOk": true
+   },
+   {
+    "i": 66,
+    "id": "light-control-switch",
+    "ms": 956,
+    "readyOk": true
+   },
+   {
+    "i": 67,
+    "id": "capacitor-charge",
+    "ms": 991,
+    "readyOk": true
+   },
+   {
+    "i": 68,
+    "id": "parallel-plate-capacitor",
+    "ms": 2239,
+    "readyOk": true
+   },
+   {
+    "i": 69,
+    "id": "load-voltage",
+    "ms": 1007,
+    "readyOk": true
+   },
+   {
+    "i": 70,
+    "id": "resistance-law",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 71,
+    "id": "coulomb-force-explore",
+    "ms": 815,
+    "readyOk": true
+   },
+   {
+    "i": 72,
+    "id": "electroscope",
+    "ms": 2263,
+    "readyOk": true
+   },
+   {
+    "i": 73,
+    "id": "electrostatic-induction",
+    "ms": 2316,
+    "readyOk": true
+   },
+   {
+    "i": 74,
+    "id": "electrostatic-shielding",
+    "ms": 2323,
+    "readyOk": true
+   },
+   {
+    "i": 75,
+    "id": "faraday-cup",
+    "ms": 475,
+    "readyOk": true
+   },
+   {
+    "i": 76,
+    "id": "ampere-force",
+    "ms": 1222,
+    "readyOk": true
+   },
+   {
+    "i": 77,
+    "id": "em-wave-hertz",
+    "ms": 906,
+    "readyOk": true
+   },
+   {
+    "i": 78,
+    "id": "multimeter-tool",
+    "ms": 774,
+    "readyOk": true
+   },
+   {
+    "i": 79,
+    "id": "vernier-caliper-tool",
+    "ms": 706,
+    "readyOk": true
+   },
+   {
+    "i": 80,
+    "id": "micrometer-tool",
+    "ms": 690,
+    "readyOk": true
+   },
+   {
+    "i": 81,
+    "id": "current-magnetic",
+    "ms": 808,
+    "readyOk": true
+   },
+   {
+    "i": 82,
+    "id": "efield-lines",
+    "ms": 740,
+    "readyOk": true
+   },
+   {
+    "i": 83,
+    "id": "bulb-vi",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 84,
+    "id": "refraction",
+    "ms": 2143,
+    "readyOk": true
+   },
+   {
+    "i": 85,
+    "id": "interference",
+    "ms": 820,
+    "readyOk": true
+   },
+   {
+    "i": 86,
+    "id": "thin-film",
+    "ms": 825,
+    "readyOk": true
+   },
+   {
+    "i": 87,
+    "id": "single-slit",
+    "ms": 855,
+    "readyOk": true
+   },
+   {
+    "i": 88,
+    "id": "diffraction-grating",
+    "ms": 857,
+    "readyOk": true
+   },
+   {
+    "i": 89,
+    "id": "polarization-malus",
+    "ms": 773,
+    "readyOk": true
+   },
+   {
+    "i": 90,
+    "id": "hologram",
+    "ms": 923,
+    "readyOk": true
+   },
+   {
+    "i": 91,
+    "id": "total-internal-reflection",
+    "ms": 2065,
+    "readyOk": true
+   },
+   {
+    "i": 92,
+    "id": "gas-law",
+    "ms": 2937,
+    "readyOk": true
+   },
+   {
+    "i": 93,
+    "id": "diffusion",
+    "ms": 2472,
+    "readyOk": true
+   },
+   {
+    "i": 94,
+    "id": "brownian-motion",
+    "ms": 3256,
+    "readyOk": true
+   },
+   {
+    "i": 95,
+    "id": "oil-film",
+    "ms": 2273,
+    "readyOk": true
+   },
+   {
+    "i": 96,
+    "id": "liquid-mixing",
+    "ms": 2258,
+    "readyOk": true
+   },
+   {
+    "i": 97,
+    "id": "molecular-force",
+    "ms": 922,
+    "readyOk": true
+   },
+   {
+    "i": 98,
+    "id": "melting-curve",
+    "ms": 2373,
+    "readyOk": true
+   },
+   {
+    "i": 99,
+    "id": "surface-tension",
+    "ms": 1907,
+    "readyOk": true
+   },
+   {
+    "i": 100,
+    "id": "capillary",
+    "ms": 2440,
+    "readyOk": true
+   },
+   {
+    "i": 101,
+    "id": "wetting",
+    "ms": 1910,
+    "readyOk": true
+   },
+   {
+    "i": 102,
+    "id": "liquid-crystal",
+    "ms": 3173,
+    "readyOk": true
+   },
+   {
+    "i": 103,
+    "id": "joule-mechanical",
+    "ms": 2173,
+    "readyOk": true
+   },
+   {
+    "i": 104,
+    "id": "joule-electrical",
+    "ms": 2123,
+    "readyOk": true
+   },
+   {
+    "i": 105,
+    "id": "adiabatic-compression",
+    "ms": 2440,
+    "readyOk": true
+   },
+   {
+    "i": 106,
+    "id": "heat-transfer",
+    "ms": 907,
+    "readyOk": true
+   },
+   {
+    "i": 107,
+    "id": "energy-transformation",
+    "ms": 906,
+    "readyOk": true
+   },
+   {
+    "i": 108,
+    "id": "perpetuum-mobile",
+    "ms": 2342,
+    "readyOk": true
+   },
+   {
+    "i": 109,
+    "id": "heat-direction",
+    "ms": 855,
+    "readyOk": true
+   },
+   {
+    "i": 110,
+    "id": "photoelectric",
+    "ms": 1875,
+    "readyOk": true
+   },
+   {
+    "i": 111,
+    "id": "bohr",
+    "ms": 2542,
+    "readyOk": true
+   },
+   {
+    "i": 112,
+    "id": "radioactive",
+    "ms": 807,
+    "readyOk": true
+   },
+   {
+    "i": 113,
+    "id": "micro-deformation",
+    "ms": 939,
+    "readyOk": true
+   },
+   {
+    "i": 114,
+    "id": "alpha-scattering",
+    "ms": 956,
+    "readyOk": true
+   },
+   {
+    "i": 115,
+    "id": "black-body",
+    "ms": 857,
+    "readyOk": true
+   },
+   {
+    "i": 116,
+    "id": "electron-diffraction",
+    "ms": 790,
+    "readyOk": true
+   },
+   {
+    "i": 117,
+    "id": "radiation-deflection",
+    "ms": 973,
+    "readyOk": true
+   },
+   {
+    "i": 118,
+    "id": "decay-statistics",
+    "ms": 807,
+    "readyOk": true
+   },
+   {
+    "i": 119,
+    "id": "cosmic-ray",
+    "ms": 990,
+    "readyOk": true
+   },
+   {
+    "i": 120,
+    "id": "neutron-discovery",
+    "ms": 856,
+    "readyOk": true
+   },
+   {
+    "i": 121,
+    "id": "fission-chain",
+    "ms": 778,
+    "readyOk": true
+   },
+   {
+    "i": 122,
+    "id": "bohr-orbit",
+    "ms": 806,
+    "readyOk": true
+   },
+   {
+    "i": 123,
+    "id": "geiger-counter",
+    "ms": 856,
+    "readyOk": true
+   },
+   {
+    "i": 124,
+    "id": "projectile",
+    "ms": 940,
+    "readyOk": true
+   },
+   {
+    "i": 125,
+    "id": "uniform-accelerated",
+    "ms": 856,
+    "readyOk": true
+   },
+   {
+    "i": 126,
+    "id": "free-fall",
+    "ms": 1007,
+    "readyOk": true
+   },
+   {
+    "i": 127,
+    "id": "collision",
+    "ms": 973,
+    "readyOk": true
+   },
+   {
+    "i": 128,
+    "id": "spring",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 129,
+    "id": "inclined-plane",
+    "ms": 940,
+    "readyOk": true
+   },
+   {
+    "i": 130,
+    "id": "circular-motion",
+    "ms": 974,
+    "readyOk": true
+   },
+   {
+    "i": 131,
+    "id": "orbital",
+    "ms": 872,
+    "readyOk": true
+   },
+   {
+    "i": 132,
+    "id": "air-track",
+    "ms": 972,
+    "readyOk": true
+   },
+   {
+    "i": 133,
+    "id": "energy-conservation",
+    "ms": 990,
+    "readyOk": true
+   },
+   {
+    "i": 134,
+    "id": "momentum",
+    "ms": 907,
+    "readyOk": true
+   },
+   {
+    "i": 135,
+    "id": "mechanical-wave",
+    "ms": 1023,
+    "readyOk": true
+   },
+   {
+    "i": 136,
+    "id": "simple-pendulum",
+    "ms": 873,
+    "readyOk": true
+   },
+   {
+    "i": 137,
+    "id": "hooke-law",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 138,
+    "id": "sliding-friction",
+    "ms": 991,
+    "readyOk": true
+   },
+   {
+    "i": 139,
+    "id": "force-composition",
+    "ms": 1324,
+    "readyOk": true
+   },
+   {
+    "i": 140,
+    "id": "newton-second-law",
+    "ms": 854,
+    "readyOk": true
+   },
+   {
+    "i": 141,
+    "id": "newton-first-law",
+    "ms": 1076,
+    "readyOk": true
+   },
+   {
+    "i": 142,
+    "id": "newton-third-law",
+    "ms": 991,
+    "readyOk": true
+   },
+   {
+    "i": 143,
+    "id": "ticker-timer",
+    "ms": 485,
+    "readyOk": true
+   },
+   {
+    "i": 144,
+    "id": "reaction-time",
+    "ms": 1221,
+    "readyOk": true
+   },
+   {
+    "i": 145,
+    "id": "galileo-incline",
+    "ms": 839,
+    "readyOk": true
+   },
+   {
+    "i": 146,
+    "id": "center-of-gravity",
+    "ms": 2040,
+    "readyOk": true
+   },
+   {
+    "i": 147,
+    "id": "inertia",
+    "ms": 1006,
+    "readyOk": true
+   },
+   {
+    "i": 148,
+    "id": "overweight",
+    "ms": 2441,
+    "readyOk": true
+   },
+   {
+    "i": 149,
+    "id": "curve-velocity-direction",
+    "ms": 1056,
+    "readyOk": true
+   },
+   {
+    "i": 150,
+    "id": "curve-condition",
+    "ms": 1006,
+    "readyOk": true
+   },
+   {
+    "i": 151,
+    "id": "motion-composition",
+    "ms": 2089,
+    "readyOk": true
+   },
+   {
+    "i": 152,
+    "id": "transmission-belt",
+    "ms": 510,
+    "readyOk": true
+   },
+   {
+    "i": 153,
+    "id": "vertical-circle",
+    "ms": 1302,
+    "readyOk": true
+   },
+   {
+    "i": 154,
+    "id": "centrifugal",
+    "ms": 873,
+    "readyOk": true
+   },
+   {
+    "i": 155,
+    "id": "cavendish",
+    "ms": 2457,
+    "readyOk": true
+   },
+   {
+    "i": 156,
+    "id": "moon-earth-test",
+    "ms": 840,
+    "readyOk": true
+   },
+   {
+    "i": 157,
+    "id": "double-pendulum-sync",
+    "ms": 956,
+    "readyOk": true
+   },
+   {
+    "i": 158,
+    "id": "forced-vibration-freq",
+    "ms": 2041,
+    "readyOk": true
+   },
+   {
+    "i": 159,
+    "id": "resonance-curve",
+    "ms": 1906,
+    "readyOk": true
+   },
+   {
+    "i": 160,
+    "id": "sound-waveform",
+    "ms": 890,
+    "readyOk": true
+   },
+   {
+    "i": 161,
+    "id": "doppler-effect",
+    "ms": 851,
+    "readyOk": true
+   },
+   {
+    "i": 162,
+    "id": "water-diffraction",
+    "ms": 939,
+    "readyOk": true
+   },
+   {
+    "i": 163,
+    "id": "sound-interference",
+    "ms": 773,
+    "readyOk": true
+   },
+   {
+    "i": 164,
+    "id": "projectile-collision",
+    "ms": 873,
+    "readyOk": true
+   },
+   {
+    "i": 165,
+    "id": "newton-tube",
+    "ms": 2239,
+    "readyOk": true
+   },
+   {
+    "i": 166,
+    "id": "work-energy",
+    "ms": 907,
+    "readyOk": true
+   },
+   {
+    "i": 167,
+    "id": "ball-xt",
+    "ms": 1023,
+    "readyOk": true
+   },
+   {
+    "i": 168,
+    "id": "electric-field",
+    "ms": 1023,
+    "readyOk": true
+   },
+   {
+    "i": 169,
+    "id": "magnetic-field",
+    "ms": 2306,
+    "readyOk": true
+   },
+   {
+    "i": 170,
+    "id": "em-combined",
+    "ms": 1023,
+    "readyOk": true
+   },
+   {
+    "i": 171,
+    "id": "circuit",
+    "ms": 956,
+    "readyOk": true
+   },
+   {
+    "i": 172,
+    "id": "magnetic-force",
+    "ms": 974,
+    "readyOk": true
+   },
+   {
+    "i": 173,
+    "id": "em-induction",
+    "ms": 735,
+    "readyOk": true
+   },
+   {
+    "i": 174,
+    "id": "ac-current",
+    "ms": 783,
+    "readyOk": true
+   },
+   {
+    "i": 175,
+    "id": "lc-oscillator",
+    "ms": 916,
+    "readyOk": true
+   },
+   {
+    "i": 176,
+    "id": "current-balance",
+    "ms": 907,
+    "readyOk": true
+   },
+   {
+    "i": 177,
+    "id": "eddy-current",
+    "ms": 789,
+    "readyOk": true
+   },
+   {
+    "i": 178,
+    "id": "em-damping",
+    "ms": 806,
+    "readyOk": true
+   },
+   {
+    "i": 179,
+    "id": "mutual-inductance",
+    "ms": 790,
+    "readyOk": true
+   },
+   {
+    "i": 180,
+    "id": "self-inductance",
+    "ms": 740,
+    "readyOk": true
+   },
+   {
+    "i": 181,
+    "id": "em-wave-communication",
+    "ms": 864,
+    "readyOk": true
+   },
+   {
+    "i": 182,
+    "id": "em-spectrum",
+    "ms": 806,
+    "readyOk": true
+   },
+   {
+    "i": 183,
+    "id": "hall-effect",
+    "ms": 3072,
+    "readyOk": true
+   },
+   {
+    "i": 184,
+    "id": "reed-switch",
+    "ms": 839,
+    "readyOk": true
+   },
+   {
+    "i": 185,
+    "id": "photoresistor",
+    "ms": 839,
+    "readyOk": true
+   },
+   {
+    "i": 186,
+    "id": "thermistor",
+    "ms": 839,
+    "readyOk": true
+   },
+   {
+    "i": 187,
+    "id": "strain-gauge",
+    "ms": 807,
+    "readyOk": true
+   },
+   {
+    "i": 188,
+    "id": "security-alarm",
+    "ms": 824,
+    "readyOk": true
+   },
+   {
+    "i": 189,
+    "id": "light-control-switch",
+    "ms": 956,
+    "readyOk": true
+   },
+   {
+    "i": 190,
+    "id": "capacitor-charge",
+    "ms": 990,
+    "readyOk": true
+   },
+   {
+    "i": 191,
+    "id": "parallel-plate-capacitor",
+    "ms": 2231,
+    "readyOk": true
+   },
+   {
+    "i": 192,
+    "id": "load-voltage",
+    "ms": 1007,
+    "readyOk": true
+   },
+   {
+    "i": 193,
+    "id": "resistance-law",
+    "ms": 958,
+    "readyOk": true
+   },
+   {
+    "i": 194,
+    "id": "coulomb-force-explore",
+    "ms": 823,
+    "readyOk": true
+   },
+   {
+    "i": 195,
+    "id": "electroscope",
+    "ms": 2205,
+    "readyOk": true
+   },
+   {
+    "i": 196,
+    "id": "electrostatic-induction",
+    "ms": 2190,
+    "readyOk": true
+   },
+   {
+    "i": 197,
+    "id": "electrostatic-shielding",
+    "ms": 2340,
+    "readyOk": true
+   },
+   {
+    "i": 198,
+    "id": "faraday-cup",
+    "ms": 874,
+    "readyOk": true
+   },
+   {
+    "i": 199,
+    "id": "ampere-force",
+    "ms": 873,
+    "readyOk": true
+   },
+   {
+    "i": 200,
+    "id": "em-wave-hertz",
+    "ms": 873,
+    "readyOk": true
+   },
+   {
+    "i": 201,
+    "id": "multimeter-tool",
+    "ms": 758,
+    "readyOk": true
+   },
+   {
+    "i": 202,
+    "id": "vernier-caliper-tool",
+    "ms": 707,
+    "readyOk": true
+   },
+   {
+    "i": 203,
+    "id": "micrometer-tool",
+    "ms": 706,
+    "readyOk": true
+   },
+   {
+    "i": 204,
+    "id": "current-magnetic",
+    "ms": 807,
+    "readyOk": true
+   },
+   {
+    "i": 205,
+    "id": "efield-lines",
+    "ms": 745,
+    "readyOk": true
+   },
+   {
+    "i": 206,
+    "id": "bulb-vi",
+    "ms": 919,
+    "readyOk": true
+   },
+   {
+    "i": 207,
+    "id": "refraction",
+    "ms": 2123,
+    "readyOk": true
+   },
+   {
+    "i": 208,
+    "id": "interference",
+    "ms": 806,
+    "readyOk": true
+   },
+   {
+    "i": 209,
+    "id": "thin-film",
+    "ms": 807,
+    "readyOk": true
+   },
+   {
+    "i": 210,
+    "id": "single-slit",
+    "ms": 806,
+    "readyOk": true
+   },
+   {
+    "i": 211,
+    "id": "diffraction-grating",
+    "ms": 810,
+    "readyOk": true
+   },
+   {
+    "i": 212,
+    "id": "polarization-malus",
+    "ms": 774,
+    "readyOk": true
+   },
+   {
+    "i": 213,
+    "id": "hologram",
+    "ms": 923,
+    "readyOk": true
+   },
+   {
+    "i": 214,
+    "id": "total-internal-reflection",
+    "ms": 2090,
+    "readyOk": true
+   },
+   {
+    "i": 215,
+    "id": "gas-law",
+    "ms": 2990,
+    "readyOk": true
+   },
+   {
+    "i": 216,
+    "id": "diffusion",
+    "ms": 2424,
+    "readyOk": true
+   },
+   {
+    "i": 217,
+    "id": "brownian-motion",
+    "ms": 3172,
+    "readyOk": true
+   },
+   {
+    "i": 218,
+    "id": "oil-film",
+    "ms": 2273,
+    "readyOk": true
+   },
+   {
+    "i": 219,
+    "id": "liquid-mixing",
+    "ms": 1140,
+    "readyOk": true
+   },
+   {
+    "i": 220,
+    "id": "molecular-force",
+    "ms": 1939,
+    "readyOk": true
+   },
+   {
+    "i": 221,
+    "id": "melting-curve",
+    "ms": 2333,
+    "readyOk": true
+   },
+   {
+    "i": 222,
+    "id": "surface-tension",
+    "ms": 1924,
+    "readyOk": true
+   },
+   {
+    "i": 223,
+    "id": "capillary",
+    "ms": 2440,
+    "readyOk": true
+   },
+   {
+    "i": 224,
+    "id": "wetting",
+    "ms": 2040,
+    "readyOk": true
+   },
+   {
+    "i": 225,
+    "id": "liquid-crystal",
+    "ms": 3123,
+    "readyOk": true
+   },
+   {
+    "i": 226,
+    "id": "joule-mechanical",
+    "ms": 2190,
+    "readyOk": true
+   },
+   {
+    "i": 227,
+    "id": "joule-electrical",
+    "ms": 2140,
+    "readyOk": true
+   },
+   {
+    "i": 228,
+    "id": "adiabatic-compression",
+    "ms": 2506,
+    "readyOk": true
+   },
+   {
+    "i": 229,
+    "id": "heat-transfer",
+    "ms": 907,
+    "readyOk": true
+   },
+   {
+    "i": 230,
+    "id": "energy-transformation",
+    "ms": 906,
+    "readyOk": true
+   },
+   {
+    "i": 231,
+    "id": "perpetuum-mobile",
+    "ms": 2327,
+    "readyOk": true
+   },
+   {
+    "i": 232,
+    "id": "heat-direction",
+    "ms": 873,
+    "readyOk": true
+   },
+   {
+    "i": 233,
+    "id": "photoelectric",
+    "ms": 1859,
+    "readyOk": true
+   },
+   {
+    "i": 234,
+    "id": "bohr",
+    "ms": 2538,
+    "readyOk": true
+   },
+   {
+    "i": 235,
+    "id": "radioactive",
+    "ms": 773,
+    "readyOk": true
+   },
+   {
+    "i": 236,
+    "id": "micro-deformation",
+    "ms": 940,
+    "readyOk": true
+   },
+   {
+    "i": 237,
+    "id": "alpha-scattering",
+    "ms": 973,
+    "readyOk": true
+   },
+   {
+    "i": 238,
+    "id": "black-body",
+    "ms": 857,
+    "readyOk": true
+   },
+   {
+    "i": 239,
+    "id": "electron-diffraction",
+    "ms": 790,
+    "readyOk": true
+   },
+   {
+    "i": 240,
+    "id": "radiation-deflection",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 241,
+    "id": "decay-statistics",
+    "ms": 804,
+    "readyOk": true
+   },
+   {
+    "i": 242,
+    "id": "cosmic-ray",
+    "ms": 1009,
+    "readyOk": true
+   },
+   {
+    "i": 243,
+    "id": "neutron-discovery",
+    "ms": 854,
+    "readyOk": true
+   },
+   {
+    "i": 244,
+    "id": "fission-chain",
+    "ms": 775,
+    "readyOk": true
+   },
+   {
+    "i": 245,
+    "id": "bohr-orbit",
+    "ms": 805,
+    "readyOk": true
+   },
+   {
+    "i": 246,
+    "id": "geiger-counter",
+    "ms": 872,
+    "readyOk": true
+   },
+   {
+    "i": 247,
+    "id": "projectile",
+    "ms": 923,
+    "readyOk": true
+   },
+   {
+    "i": 248,
+    "id": "uniform-accelerated",
+    "ms": 890,
+    "readyOk": true
+   },
+   {
+    "i": 249,
+    "id": "free-fall",
+    "ms": 1040,
+    "readyOk": true
+   },
+   {
+    "i": 250,
+    "id": "collision",
+    "ms": 973,
+    "readyOk": true
+   },
+   {
+    "i": 251,
+    "id": "spring",
+    "ms": 968,
+    "readyOk": true
+   },
+   {
+    "i": 252,
+    "id": "inclined-plane",
+    "ms": 990,
+    "readyOk": true
+   },
+   {
+    "i": 253,
+    "id": "circular-motion",
+    "ms": 1040,
+    "readyOk": true
+   },
+   {
+    "i": 254,
+    "id": "orbital",
+    "ms": 907,
+    "readyOk": true
+   },
+   {
+    "i": 255,
+    "id": "air-track",
+    "ms": 823,
+    "readyOk": true
+   },
+   {
+    "i": 256,
+    "id": "energy-conservation",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 257,
+    "id": "momentum",
+    "ms": 910,
+    "readyOk": true
+   },
+   {
+    "i": 258,
+    "id": "mechanical-wave",
+    "ms": 1037,
+    "readyOk": true
+   },
+   {
+    "i": 259,
+    "id": "simple-pendulum",
+    "ms": 872,
+    "readyOk": true
+   },
+   {
+    "i": 260,
+    "id": "hooke-law",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 261,
+    "id": "sliding-friction",
+    "ms": 1029,
+    "readyOk": true
+   },
+   {
+    "i": 262,
+    "id": "force-composition",
+    "ms": 1340,
+    "readyOk": true
+   },
+   {
+    "i": 263,
+    "id": "newton-second-law",
+    "ms": 873,
+    "readyOk": true
+   },
+   {
+    "i": 264,
+    "id": "newton-first-law",
+    "ms": 1040,
+    "readyOk": true
+   },
+   {
+    "i": 265,
+    "id": "newton-third-law",
+    "ms": 973,
+    "readyOk": true
+   },
+   {
+    "i": 266,
+    "id": "ticker-timer",
+    "ms": 923,
+    "readyOk": true
+   },
+   {
+    "i": 267,
+    "id": "reaction-time",
+    "ms": 907,
+    "readyOk": true
+   },
+   {
+    "i": 268,
+    "id": "galileo-incline",
+    "ms": 890,
+    "readyOk": true
+   },
+   {
+    "i": 269,
+    "id": "center-of-gravity",
+    "ms": 2093,
+    "readyOk": true
+   },
+   {
+    "i": 270,
+    "id": "inertia",
+    "ms": 987,
+    "readyOk": true
+   },
+   {
+    "i": 271,
+    "id": "overweight",
+    "ms": 2417,
+    "readyOk": true
+   },
+   {
+    "i": 272,
+    "id": "curve-velocity-direction",
+    "ms": 1023,
+    "readyOk": true
+   },
+   {
+    "i": 273,
+    "id": "curve-condition",
+    "ms": 990,
+    "readyOk": true
+   },
+   {
+    "i": 274,
+    "id": "motion-composition",
+    "ms": 2140,
+    "readyOk": true
+   },
+   {
+    "i": 275,
+    "id": "transmission-belt",
+    "ms": 974,
+    "readyOk": true
+   },
+   {
+    "i": 276,
+    "id": "vertical-circle",
+    "ms": 906,
+    "readyOk": true
+   },
+   {
+    "i": 277,
+    "id": "centrifugal",
+    "ms": 874,
+    "readyOk": true
+   },
+   {
+    "i": 278,
+    "id": "cavendish",
+    "ms": 2523,
+    "readyOk": true
+   },
+   {
+    "i": 279,
+    "id": "moon-earth-test",
+    "ms": 840,
+    "readyOk": true
+   },
+   {
+    "i": 280,
+    "id": "double-pendulum-sync",
+    "ms": 973,
+    "readyOk": true
+   },
+   {
+    "i": 281,
+    "id": "forced-vibration-freq",
+    "ms": 2091,
+    "readyOk": true
+   },
+   {
+    "i": 282,
+    "id": "resonance-curve",
+    "ms": 1940,
+    "readyOk": true
+   },
+   {
+    "i": 283,
+    "id": "sound-waveform",
+    "ms": 906,
+    "readyOk": true
+   },
+   {
+    "i": 284,
+    "id": "doppler-effect",
+    "ms": 907,
+    "readyOk": true
+   },
+   {
+    "i": 285,
+    "id": "water-diffraction",
+    "ms": 990,
+    "readyOk": true
+   },
+   {
+    "i": 286,
+    "id": "sound-interference",
+    "ms": 773,
+    "readyOk": true
+   },
+   {
+    "i": 287,
+    "id": "projectile-collision",
+    "ms": 874,
+    "readyOk": true
+   },
+   {
+    "i": 288,
+    "id": "newton-tube",
+    "ms": 2273,
+    "readyOk": true
+   },
+   {
+    "i": 289,
+    "id": "work-energy",
+    "ms": 956,
+    "readyOk": true
+   },
+   {
+    "i": 290,
+    "id": "ball-xt",
+    "ms": 1039,
+    "readyOk": true
+   },
+   {
+    "i": 291,
+    "id": "electric-field",
+    "ms": 995,
+    "readyOk": true
+   },
+   {
+    "i": 292,
+    "id": "magnetic-field",
+    "ms": 2246,
+    "readyOk": true
+   },
+   {
+    "i": 293,
+    "id": "em-combined",
+    "ms": 1034,
+    "readyOk": true
+   },
+   {
+    "i": 294,
+    "id": "circuit",
+    "ms": 974,
+    "readyOk": true
+   },
+   {
+    "i": 295,
+    "id": "magnetic-force",
+    "ms": 957,
+    "readyOk": true
+   },
+   {
+    "i": 296,
+    "id": "em-induction",
+    "ms": 738,
+    "readyOk": true
+   },
+   {
+    "i": 297,
+    "id": "ac-current",
+    "ms": 725,
+    "readyOk": true
+   },
+   {
+    "i": 298,
+    "id": "lc-oscillator",
+    "ms": 906,
+    "readyOk": true
+   },
+   {
+    "i": 299,
+    "id": "current-balance",
+    "ms": 891,
+    "readyOk": true
+   },
+   {
+    "i": 300,
+    "id": "eddy-current",
+    "ms": 773,
+    "readyOk": true
+   }
+  ],
+  "ms": {
+   "n": 300,
+   "min": 475,
+   "p50": 957,
+   "p90": 2316,
+   "p95": 2457,
+   "p99": 3172,
+   "max": 3256,
+   "mean": 1235.1
+  },
+  "budgetMs": 10000,
+  "breaches": [],
+  "readyMisses": 0,
+  "problems": [],
+  "resourceCurve": [
+   {
+    "switches": 10,
+    "heapMB": 11.1,
+    "liveBuffers": 112,
+    "liveTextures": 13,
+    "livePrograms": 7,
+    "liveVertexArrays": 43,
+    "liveFramebuffers": 42,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 3519,
+    "reactCommits": 146
+   },
+   {
+    "switches": 20,
+    "heapMB": 10.97,
+    "liveBuffers": 103,
+    "liveTextures": 12,
+    "livePrograms": 7,
+    "liveVertexArrays": 38,
+    "liveFramebuffers": 42,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 4807,
+    "reactCommits": 186
+   },
+   {
+    "switches": 30,
+    "heapMB": 11.35,
+    "liveBuffers": 78,
+    "liveTextures": 15,
+    "livePrograms": 9,
+    "liveVertexArrays": 27,
+    "liveFramebuffers": 48,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 5897,
+    "reactCommits": 228
+   },
+   {
+    "switches": 40,
+    "heapMB": 11.43,
+    "liveBuffers": 40,
+    "liveTextures": 17,
+    "livePrograms": 5,
+    "liveVertexArrays": 19,
+    "liveFramebuffers": 54,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 6719,
+    "reactCommits": 271
+   },
+   {
+    "switches": 50,
+    "heapMB": 11.95,
+    "liveBuffers": 34,
+    "liveTextures": 19,
+    "livePrograms": 5,
+    "liveVertexArrays": 15,
+    "liveFramebuffers": 58,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 8051,
+    "reactCommits": 313
+   },
+   {
+    "switches": 60,
+    "heapMB": 12.42,
+    "liveBuffers": 43,
+    "liveTextures": 20,
+    "livePrograms": 12,
+    "liveVertexArrays": 27,
+    "liveFramebuffers": 60,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 8585,
+    "reactCommits": 358
+   },
+   {
+    "switches": 70,
+    "heapMB": 12.71,
+    "liveBuffers": 80,
+    "liveTextures": 26,
+    "livePrograms": 5,
+    "liveVertexArrays": 31,
+    "liveFramebuffers": 62,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 9303,
+    "reactCommits": 402
+   },
+   {
+    "switches": 80,
+    "heapMB": 12.69,
+    "liveBuffers": 39,
+    "liveTextures": 23,
+    "livePrograms": 4,
+    "liveVertexArrays": 14,
+    "liveFramebuffers": 68,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 9895,
+    "reactCommits": 445
+   },
+   {
+    "switches": 90,
+    "heapMB": 13.21,
+    "liveBuffers": 58,
+    "liveTextures": 23,
+    "livePrograms": 4,
+    "liveVertexArrays": 28,
+    "liveFramebuffers": 70,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 10781,
+    "reactCommits": 488
+   },
+   {
+    "switches": 100,
+    "heapMB": 13.63,
+    "liveBuffers": 71,
+    "liveTextures": 33,
+    "livePrograms": 9,
+    "liveVertexArrays": 32,
+    "liveFramebuffers": 88,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 11931,
+    "reactCommits": 535
+   },
+   {
+    "switches": 110,
+    "heapMB": 14.16,
+    "liveBuffers": 104,
+    "liveTextures": 43,
+    "livePrograms": 9,
+    "liveVertexArrays": 33,
+    "liveFramebuffers": 100,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 13085,
+    "reactCommits": 583
+   },
+   {
+    "switches": 120,
+    "heapMB": 13.91,
+    "liveBuffers": 35,
+    "liveTextures": 42,
+    "livePrograms": 6,
+    "liveVertexArrays": 14,
+    "liveFramebuffers": 100,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 13830,
+    "reactCommits": 627
+   },
+   {
+    "switches": 130,
+    "heapMB": 14.59,
+    "liveBuffers": 86,
+    "liveTextures": 46,
+    "livePrograms": 9,
+    "liveVertexArrays": 31,
+    "liveFramebuffers": 100,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 14524,
+    "reactCommits": 669
+   },
+   {
+    "switches": 140,
+    "heapMB": 14.49,
+    "liveBuffers": 110,
+    "liveTextures": 40,
+    "livePrograms": 8,
+    "liveVertexArrays": 41,
+    "liveFramebuffers": 100,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 15552,
+    "reactCommits": 709
+   },
+   {
+    "switches": 150,
+    "heapMB": 14.79,
+    "liveBuffers": 114,
+    "liveTextures": 43,
+    "livePrograms": 10,
+    "liveVertexArrays": 46,
+    "liveFramebuffers": 104,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 16854,
+    "reactCommits": 751
+   },
+   {
+    "switches": 160,
+    "heapMB": 14.65,
+    "liveBuffers": 115,
+    "liveTextures": 46,
+    "livePrograms": 9,
+    "liveVertexArrays": 51,
+    "liveFramebuffers": 112,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 17868,
+    "reactCommits": 793
+   },
+   {
+    "switches": 170,
+    "heapMB": 15.22,
+    "liveBuffers": 155,
+    "liveTextures": 51,
+    "livePrograms": 9,
+    "liveVertexArrays": 54,
+    "liveFramebuffers": 116,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 19086,
+    "reactCommits": 835
+   },
+   {
+    "switches": 180,
+    "heapMB": 14.6,
+    "liveBuffers": 38,
+    "liveTextures": 46,
+    "livePrograms": 6,
+    "liveVertexArrays": 16,
+    "liveFramebuffers": 116,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 19650,
+    "reactCommits": 878
+   },
+   {
+    "switches": 190,
+    "heapMB": 14.88,
+    "liveBuffers": 85,
+    "liveTextures": 49,
+    "livePrograms": 6,
+    "liveVertexArrays": 38,
+    "liveFramebuffers": 118,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 20234,
+    "reactCommits": 923
+   },
+   {
+    "switches": 200,
+    "heapMB": 14.8,
+    "liveBuffers": 63,
+    "liveTextures": 53,
+    "livePrograms": 5,
+    "liveVertexArrays": 25,
+    "liveFramebuffers": 126,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 21076,
+    "reactCommits": 967
+   },
+   {
+    "switches": 210,
+    "heapMB": 15.12,
+    "liveBuffers": 138,
+    "liveTextures": 54,
+    "livePrograms": 6,
+    "liveVertexArrays": 50,
+    "liveFramebuffers": 128,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 21886,
+    "reactCommits": 1009
+   },
+   {
+    "switches": 220,
+    "heapMB": 15.05,
+    "liveBuffers": 56,
+    "liveTextures": 60,
+    "livePrograms": 7,
+    "liveVertexArrays": 25,
+    "liveFramebuffers": 140,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 22940,
+    "reactCommits": 1055
+   },
+   {
+    "switches": 230,
+    "heapMB": 15.15,
+    "liveBuffers": 45,
+    "liveTextures": 67,
+    "livePrograms": 6,
+    "liveVertexArrays": 18,
+    "liveFramebuffers": 156,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 23992,
+    "reactCommits": 1104
+   },
+   {
+    "switches": 240,
+    "heapMB": 15.29,
+    "liveBuffers": 80,
+    "liveTextures": 69,
+    "livePrograms": 7,
+    "liveVertexArrays": 25,
+    "liveFramebuffers": 158,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 24677,
+    "reactCommits": 1150
+   },
+   {
+    "switches": 250,
+    "heapMB": 16.15,
+    "liveBuffers": 140,
+    "liveTextures": 72,
+    "livePrograms": 7,
+    "liveVertexArrays": 55,
+    "liveFramebuffers": 158,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 25463,
+    "reactCommits": 1192
+   },
+   {
+    "switches": 260,
+    "heapMB": 15.77,
+    "liveBuffers": 117,
+    "liveTextures": 73,
+    "livePrograms": 4,
+    "liveVertexArrays": 52,
+    "liveFramebuffers": 158,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 26399,
+    "reactCommits": 1232
+   },
+   {
+    "switches": 270,
+    "heapMB": 15.89,
+    "liveBuffers": 120,
+    "liveTextures": 71,
+    "livePrograms": 9,
+    "liveVertexArrays": 47,
+    "liveFramebuffers": 160,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 27593,
+    "reactCommits": 1273
+   },
+   {
+    "switches": 280,
+    "heapMB": 15.76,
+    "liveBuffers": 107,
+    "liveTextures": 74,
+    "livePrograms": 8,
+    "liveVertexArrays": 38,
+    "liveFramebuffers": 166,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 28647,
+    "reactCommits": 1313
+   },
+   {
+    "switches": 290,
+    "heapMB": 16.22,
+    "liveBuffers": 120,
+    "liveTextures": 77,
+    "livePrograms": 9,
+    "liveVertexArrays": 43,
+    "liveFramebuffers": 172,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 29585,
+    "reactCommits": 1357
+   },
+   {
+    "switches": 300,
+    "heapMB": 15.54,
+    "liveBuffers": 39,
+    "liveTextures": 77,
+    "livePrograms": 5,
+    "liveVertexArrays": 14,
+    "liveFramebuffers": 174,
+    "contextsCreated": 1,
+    "contextsLost": 0,
+    "drawsTotal": 30665,
+    "reactCommits": 1399
+   }
+  ],
+  "heap": {
+   "baselineMB": 11.06,
+   "finalMB": 15.54,
+   "deltaMB": 4.48
+  },
+  "countersBefore": {
+   "contexts": 1,
+   "contextsLost": 0,
+   "buffers": 116,
+   "textures": 12,
+   "programs": 9,
+   "vertexArrays": 47,
+   "framebuffers": 42,
+   "draws": 2659,
+   "reactCommits": 106,
+   "reactPerformedWork": 1767,
+   "longTasks": 52,
+   "longTaskMs": 27662,
+   "domMutations": 1358,
+   "gl": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxTextureSize": 8192
+   }
+  },
+  "countersAfter": {
+   "contexts": 1,
+   "contextsLost": 0,
+   "buffers": 39,
+   "textures": 77,
+   "programs": 5,
+   "vertexArrays": 14,
+   "framebuffers": 174,
+   "draws": 30665,
+   "reactCommits": 1399,
+   "reactPerformedWork": 27905,
+   "longTasks": 664,
+   "longTaskMs": 387746,
+   "domMutations": 18851,
+   "gl": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "maxTextureSize": 8192
+   }
+  }
+ },
+ "fps": {
+  "method": "切场→指定模式→播放→rAF 采样 8s (帧间隔序列)，另 3s 暂停态对照；React 提交数经 DevTools hook onCommitFiberRoot 计数",
+  "rows": [
+   {
+    "id": "projectile",
+    "mode": "3d",
+    "label": "抛体运动 3D",
+    "sceneName": "抛体运动 (平抛+斜抛)",
+    "canPlay": true,
+    "heapMB": {
+     "before": 9.21,
+     "after": 9.92
+    },
+    "framesPlayback": {
+     "frames": 20,
+     "windowMs": 8135.9,
+     "fps": 2.5,
+     "p50": 400,
+     "p95": 433.3,
+     "p99": 433.3,
+     "max": 433.3,
+     "distinctIntervals": 6,
+     "topIntervalsMs": [
+      {
+       "ms": 400,
+       "count": 7
+      },
+      {
+       "ms": 416.7,
+       "count": 6
+      },
+      {
+       "ms": 399.9,
+       "count": 3
+      }
+     ],
+     "over33ms": 20,
+     "over50ms": 20,
+     "longFramesRatio": 1
+    },
+    "framesIdle": {
+     "frames": 180,
+     "windowMs": 3002.9,
+     "fps": 59.9,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8,
+     "max": 16.8,
+     "distinctIntervals": 4,
+     "topIntervalsMs": [
+      {
+       "ms": 16.7,
+       "count": 97
+      },
+      {
+       "ms": 16.6,
+       "count": 69
+      },
+      {
+       "ms": 16.8,
+       "count": 12
+      }
+     ],
+     "over33ms": 0,
+     "over50ms": 0,
+     "longFramesRatio": 0
+    },
+    "reactCommitsDuringPlayback": 26,
+    "reactPerformedWorkDuringPlayback": 208,
+    "domMutationsDuringPlayback": 177,
+    "drawsDuringPlayback": 1850,
+    "longTasksDuringPlayback": 25,
+    "longTaskMsDuringPlayback": 10108,
+    "gl": {
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxTextureSize": 8192
+    }
+   },
+   {
+    "id": "projectile",
+    "mode": "2d",
+    "label": "抛体运动 2D",
+    "sceneName": "抛体运动 (平抛+斜抛)",
+    "canPlay": true,
+    "heapMB": {
+     "before": 8.35,
+     "after": 8.61
+    },
+    "framesPlayback": {
+     "frames": 480,
+     "windowMs": 8011.5,
+     "fps": 59.9,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8,
+     "max": 16.8,
+     "distinctIntervals": 4,
+     "topIntervalsMs": [
+      {
+       "ms": 16.7,
+       "count": 270
+      },
+      {
+       "ms": 16.6,
+       "count": 181
+      },
+      {
+       "ms": 16.8,
+       "count": 25
+      }
+     ],
+     "over33ms": 0,
+     "over50ms": 0,
+     "longFramesRatio": 0
+    },
+    "framesIdle": {
+     "frames": 180,
+     "windowMs": 3007.2,
+     "fps": 59.9,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "distinctIntervals": 3,
+     "topIntervalsMs": [
+      {
+       "ms": 16.7,
+       "count": 108
+      },
+      {
+       "ms": 16.6,
+       "count": 67
+      },
+      {
+       "ms": 16.8,
+       "count": 5
+      }
+     ],
+     "over33ms": 0,
+     "over50ms": 0,
+     "longFramesRatio": 0
+    },
+    "reactCommitsDuringPlayback": 184,
+    "reactPerformedWorkDuringPlayback": 1288,
+    "domMutationsDuringPlayback": 552,
+    "drawsDuringPlayback": 0,
+    "longTasksDuringPlayback": 0,
+    "longTaskMsDuringPlayback": 0,
+    "gl": {
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxTextureSize": 8192
+    }
+   },
+   {
+    "id": "circuit",
+    "mode": "3d",
+    "label": "电路 3D",
+    "sceneName": "直流电路分析 (串并联)",
+    "canPlay": true,
+    "heapMB": {
+     "before": 8.51,
+     "after": 9.07
+    },
+    "framesPlayback": {
+     "frames": 19,
+     "windowMs": 8356.8,
+     "fps": 2.3,
+     "p50": 433.4,
+     "p95": 450,
+     "p99": 450,
+     "max": 450,
+     "distinctIntervals": 4,
+     "topIntervalsMs": [
+      {
+       "ms": 433.3,
+       "count": 9
+      },
+      {
+       "ms": 450,
+       "count": 6
+      },
+      {
+       "ms": 449.9,
+       "count": 2
+      }
+     ],
+     "over33ms": 19,
+     "over50ms": 19,
+     "longFramesRatio": 1
+    },
+    "framesIdle": {
+     "frames": 180,
+     "windowMs": 3006.7,
+     "fps": 59.9,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8,
+     "max": 16.8,
+     "distinctIntervals": 4,
+     "topIntervalsMs": [
+      {
+       "ms": 16.7,
+       "count": 95
+      },
+      {
+       "ms": 16.6,
+       "count": 70
+      },
+      {
+       "ms": 16.8,
+       "count": 13
+      }
+     ],
+     "over33ms": 0,
+     "over50ms": 0,
+     "longFramesRatio": 0
+    },
+    "reactCommitsDuringPlayback": 22,
+    "reactPerformedWorkDuringPlayback": 396,
+    "domMutationsDuringPlayback": 66,
+    "drawsDuringPlayback": 840,
+    "longTasksDuringPlayback": 20,
+    "longTaskMsDuringPlayback": 8805,
+    "gl": {
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxTextureSize": 8192
+    }
+   },
+   {
+    "id": "interference",
+    "mode": "3d",
+    "label": "光的干涉 3D",
+    "sceneName": "双缝干涉 (杨氏实验)",
+    "canPlay": true,
+    "heapMB": {
+     "before": 8.6,
+     "after": 9.15
+    },
+    "framesPlayback": {
+     "frames": 22,
+     "windowMs": 8284.2,
+     "fps": 2.7,
+     "p50": 383.3,
+     "p95": 383.4,
+     "p99": 383.4,
+     "max": 383.4,
+     "distinctIntervals": 6,
+     "topIntervalsMs": [
+      {
+       "ms": 383.4,
+       "count": 6
+      },
+      {
+       "ms": 383.3,
+       "count": 5
+      },
+      {
+       "ms": 366.7,
+       "count": 5
+      }
+     ],
+     "over33ms": 22,
+     "over50ms": 22,
+     "longFramesRatio": 1
+    },
+    "framesIdle": {
+     "frames": 180,
+     "windowMs": 3005.5,
+     "fps": 59.9,
+     "p50": 16.7,
+     "p95": 16.7,
+     "p99": 16.8,
+     "max": 16.8,
+     "distinctIntervals": 4,
+     "topIntervalsMs": [
+      {
+       "ms": 16.7,
+       "count": 105
+      },
+      {
+       "ms": 16.6,
+       "count": 65
+      },
+      {
+       "ms": 16.8,
+       "count": 8
+      }
+     ],
+     "over33ms": 0,
+     "over50ms": 0,
+     "longFramesRatio": 0
+    },
+    "reactCommitsDuringPlayback": 26,
+    "reactPerformedWorkDuringPlayback": 416,
+    "domMutationsDuringPlayback": 78,
+    "drawsDuringPlayback": 950,
+    "longTasksDuringPlayback": 24,
+    "longTaskMsDuringPlayback": 9031,
+    "gl": {
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "vendor": "Google Inc. (Google)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxTextureSize": 8192
+    }
+   }
+  ],
+  "playback": {
+   "n": 4,
+   "min": 2.3,
+   "p50": 2.7,
+   "p90": 59.9,
+   "p95": 59.9,
+   "p99": 59.9,
+   "max": 59.9,
+   "mean": 16.9
+  },
+  "frameP50": {
+   "n": 4,
+   "min": 16.7,
+   "p50": 400,
+   "p90": 433.4,
+   "p95": 433.4,
+   "p99": 433.4,
+   "max": 433.4,
+   "mean": 308.4
+  },
+  "frameP95": {
+   "n": 4,
+   "min": 16.8,
+   "p50": 433.3,
+   "p90": 450,
+   "p95": 450,
+   "p99": 450,
+   "max": 450,
+   "mean": 320.9
+  },
+  "frameP99": {
+   "n": 4,
+   "min": 16.8,
+   "p50": 433.3,
+   "p90": 450,
+   "p95": 450,
+   "p99": 450,
+   "max": 450,
+   "mean": 320.9
+  }
+ },
+ "switch300": {
+  "count": 300,
+  "ms": {
+   "n": 300,
+   "min": 475,
+   "p50": 957,
+   "p90": 2316,
+   "p95": 2457,
+   "p99": 3172,
+   "max": 3256,
+   "mean": 1235.1
+  },
+  "heapStart": 11.06,
+  "heapEnd": 15.54,
+  "fboStart": 42,
+  "fboEnd": 174,
+  "fboPeak": 174,
+  "texStart": 13,
+  "texEnd": 77,
+  "texPeak": 77,
+  "bufStart": 112,
+  "bufEnd": 39,
+  "bufPeak": 155,
+  "contexts": 1,
+  "contextsLost": 0,
+  "curve": [
+   {
+    "switches": 10,
+    "heapMB": 11.1,
+    "buffers": 112,
+    "textures": 13,
+    "programs": 7,
+    "vertexArrays": 43,
+    "framebuffers": 42
+   },
+   {
+    "switches": 20,
+    "heapMB": 10.97,
+    "buffers": 103,
+    "textures": 12,
+    "programs": 7,
+    "vertexArrays": 38,
+    "framebuffers": 42
+   },
+   {
+    "switches": 30,
+    "heapMB": 11.35,
+    "buffers": 78,
+    "textures": 15,
+    "programs": 9,
+    "vertexArrays": 27,
+    "framebuffers": 48
+   },
+   {
+    "switches": 40,
+    "heapMB": 11.43,
+    "buffers": 40,
+    "textures": 17,
+    "programs": 5,
+    "vertexArrays": 19,
+    "framebuffers": 54
+   },
+   {
+    "switches": 50,
+    "heapMB": 11.95,
+    "buffers": 34,
+    "textures": 19,
+    "programs": 5,
+    "vertexArrays": 15,
+    "framebuffers": 58
+   },
+   {
+    "switches": 60,
+    "heapMB": 12.42,
+    "buffers": 43,
+    "textures": 20,
+    "programs": 12,
+    "vertexArrays": 27,
+    "framebuffers": 60
+   },
+   {
+    "switches": 70,
+    "heapMB": 12.71,
+    "buffers": 80,
+    "textures": 26,
+    "programs": 5,
+    "vertexArrays": 31,
+    "framebuffers": 62
+   },
+   {
+    "switches": 80,
+    "heapMB": 12.69,
+    "buffers": 39,
+    "textures": 23,
+    "programs": 4,
+    "vertexArrays": 14,
+    "framebuffers": 68
+   },
+   {
+    "switches": 90,
+    "heapMB": 13.21,
+    "buffers": 58,
+    "textures": 23,
+    "programs": 4,
+    "vertexArrays": 28,
+    "framebuffers": 70
+   },
+   {
+    "switches": 100,
+    "heapMB": 13.63,
+    "buffers": 71,
+    "textures": 33,
+    "programs": 9,
+    "vertexArrays": 32,
+    "framebuffers": 88
+   },
+   {
+    "switches": 110,
+    "heapMB": 14.16,
+    "buffers": 104,
+    "textures": 43,
+    "programs": 9,
+    "vertexArrays": 33,
+    "framebuffers": 100
+   },
+   {
+    "switches": 120,
+    "heapMB": 13.91,
+    "buffers": 35,
+    "textures": 42,
+    "programs": 6,
+    "vertexArrays": 14,
+    "framebuffers": 100
+   },
+   {
+    "switches": 130,
+    "heapMB": 14.59,
+    "buffers": 86,
+    "textures": 46,
+    "programs": 9,
+    "vertexArrays": 31,
+    "framebuffers": 100
+   },
+   {
+    "switches": 140,
+    "heapMB": 14.49,
+    "buffers": 110,
+    "textures": 40,
+    "programs": 8,
+    "vertexArrays": 41,
+    "framebuffers": 100
+   },
+   {
+    "switches": 150,
+    "heapMB": 14.79,
+    "buffers": 114,
+    "textures": 43,
+    "programs": 10,
+    "vertexArrays": 46,
+    "framebuffers": 104
+   },
+   {
+    "switches": 160,
+    "heapMB": 14.65,
+    "buffers": 115,
+    "textures": 46,
+    "programs": 9,
+    "vertexArrays": 51,
+    "framebuffers": 112
+   },
+   {
+    "switches": 170,
+    "heapMB": 15.22,
+    "buffers": 155,
+    "textures": 51,
+    "programs": 9,
+    "vertexArrays": 54,
+    "framebuffers": 116
+   },
+   {
+    "switches": 180,
+    "heapMB": 14.6,
+    "buffers": 38,
+    "textures": 46,
+    "programs": 6,
+    "vertexArrays": 16,
+    "framebuffers": 116
+   },
+   {
+    "switches": 190,
+    "heapMB": 14.88,
+    "buffers": 85,
+    "textures": 49,
+    "programs": 6,
+    "vertexArrays": 38,
+    "framebuffers": 118
+   },
+   {
+    "switches": 200,
+    "heapMB": 14.8,
+    "buffers": 63,
+    "textures": 53,
+    "programs": 5,
+    "vertexArrays": 25,
+    "framebuffers": 126
+   },
+   {
+    "switches": 210,
+    "heapMB": 15.12,
+    "buffers": 138,
+    "textures": 54,
+    "programs": 6,
+    "vertexArrays": 50,
+    "framebuffers": 128
+   },
+   {
+    "switches": 220,
+    "heapMB": 15.05,
+    "buffers": 56,
+    "textures": 60,
+    "programs": 7,
+    "vertexArrays": 25,
+    "framebuffers": 140
+   },
+   {
+    "switches": 230,
+    "heapMB": 15.15,
+    "buffers": 45,
+    "textures": 67,
+    "programs": 6,
+    "vertexArrays": 18,
+    "framebuffers": 156
+   },
+   {
+    "switches": 240,
+    "heapMB": 15.29,
+    "buffers": 80,
+    "textures": 69,
+    "programs": 7,
+    "vertexArrays": 25,
+    "framebuffers": 158
+   },
+   {
+    "switches": 250,
+    "heapMB": 16.15,
+    "buffers": 140,
+    "textures": 72,
+    "programs": 7,
+    "vertexArrays": 55,
+    "framebuffers": 158
+   },
+   {
+    "switches": 260,
+    "heapMB": 15.77,
+    "buffers": 117,
+    "textures": 73,
+    "programs": 4,
+    "vertexArrays": 52,
+    "framebuffers": 158
+   },
+   {
+    "switches": 270,
+    "heapMB": 15.89,
+    "buffers": 120,
+    "textures": 71,
+    "programs": 9,
+    "vertexArrays": 47,
+    "framebuffers": 160
+   },
+   {
+    "switches": 280,
+    "heapMB": 15.76,
+    "buffers": 107,
+    "textures": 74,
+    "programs": 8,
+    "vertexArrays": 38,
+    "framebuffers": 166
+   },
+   {
+    "switches": 290,
+    "heapMB": 16.22,
+    "buffers": 120,
+    "textures": 77,
+    "programs": 9,
+    "vertexArrays": 43,
+    "framebuffers": 172
+   },
+   {
+    "switches": 300,
+    "heapMB": 15.54,
+    "buffers": 39,
+    "textures": 77,
+    "programs": 5,
+    "vertexArrays": 14,
+    "framebuffers": 174
+   }
+  ]
+ },
+ "soak": {
+  "method": "30 分钟连续播放单场景 (抛体运动 (平抛+斜抛))，每 30s 采样 GC 后 JS 堆 / WebGL 存活资源 / 3s 帧率",
+  "scene": "抛体运动 (平抛+斜抛)",
+  "minutes": 30,
+  "samples": [
+   {
+    "tick": 1,
+    "atMin": 0.6,
+    "heapMB": 9.66,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 2,
+    "atMin": 1.1,
+    "heapMB": 9.66,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.9,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 3,
+    "atMin": 1.7,
+    "heapMB": 9.66,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.9,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 4,
+    "atMin": 2.2,
+    "heapMB": 9.67,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.9,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 5,
+    "atMin": 2.8,
+    "heapMB": 9.67,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.8,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 6,
+    "atMin": 3.3,
+    "heapMB": 9.67,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.9,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 7,
+    "atMin": 3.9,
+    "heapMB": 9.67,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.9,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 8,
+    "atMin": 4.4,
+    "heapMB": 9.68,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 9,
+    "atMin": 5,
+    "heapMB": 9.7,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 10,
+    "atMin": 5.5,
+    "heapMB": 9.7,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 11,
+    "atMin": 6.1,
+    "heapMB": 9.7,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 12,
+    "atMin": 6.6,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 13,
+    "atMin": 7.2,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 14,
+    "atMin": 7.7,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 15,
+    "atMin": 8.3,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 16,
+    "atMin": 8.8,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 17,
+    "atMin": 9.4,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 18,
+    "atMin": 9.9,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 19,
+    "atMin": 10.5,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 20,
+    "atMin": 11,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 21,
+    "atMin": 11.6,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.8,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 22,
+    "atMin": 12.1,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 23,
+    "atMin": 12.7,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 24,
+    "atMin": 13.2,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.9,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 25,
+    "atMin": 13.8,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.8,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 26,
+    "atMin": 14.3,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 27,
+    "atMin": 14.9,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 28,
+    "atMin": 15.4,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 29,
+    "atMin": 16,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 30,
+    "atMin": 16.5,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 31,
+    "atMin": 17.1,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 32,
+    "atMin": 17.6,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 33,
+    "atMin": 18.2,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.8,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 34,
+    "atMin": 18.7,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 35,
+    "atMin": 19.3,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.9,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 36,
+    "atMin": 19.8,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 37,
+    "atMin": 20.4,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.9,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 38,
+    "atMin": 20.9,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.8,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 39,
+    "atMin": 21.5,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 40,
+    "atMin": 22,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.9,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 41,
+    "atMin": 22.6,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 42,
+    "atMin": 23.1,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 43,
+    "atMin": 23.7,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 44,
+    "atMin": 24.2,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 45,
+    "atMin": 24.8,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.8,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 46,
+    "atMin": 25.3,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 47,
+    "atMin": 25.9,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 48,
+    "atMin": 26.4,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.8,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 49,
+    "atMin": 27,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 50,
+    "atMin": 27.5,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 51,
+    "atMin": 28.1,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.8,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 52,
+    "atMin": 28.6,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.7,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 53,
+    "atMin": 29.2,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.8,
+    "p95": 16.8,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 54,
+    "atMin": 29.7,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 59.9,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   },
+   {
+    "tick": 55,
+    "atMin": 30.1,
+    "heapMB": 9.73,
+    "liveBuffers": 125,
+    "liveTextures": 22,
+    "livePrograms": 10,
+    "liveVertexArrays": 62,
+    "contexts": 1,
+    "contextsLost": 0,
+    "reactCommits": 43,
+    "longTasks": 38,
+    "fps": 60,
+    "p95": 16.7,
+    "time": {
+     "current": "3.021s",
+     "total": "3.021s"
+    }
+   }
+  ],
+  "heapDriftMB": 0.07,
+  "heapSlopeMBPerMin": 0.002,
+  "fpsFirst": 59.7,
+  "fpsLast": 60,
+  "errors": []
+ }
+}

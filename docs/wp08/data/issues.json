@@ -1,0 +1,247 @@
+{
+ "generatedAt": "2026-12-30T19:04:43.557Z",
+ "baselineCommit": "fa8d4877bb74bef47929b270c1d86cb1497c93f2",
+ "count": 10,
+ "issues": [
+  {
+   "id": "magnetic-field|图表缺失/为空",
+   "sceneId": "magnetic-field",
+   "sceneName": "匀强磁场",
+   "modelId": "uniform-magnetic-field",
+   "domain": "必修三 (电磁学)",
+   "category": "图表缺失/为空",
+   "severity": "major",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「匀强磁场」→ 数据/图像",
+   "expected": "至少一条引擎数据曲线与坐标轴",
+   "actual": "svg=0 path=0 polyline=0 empty=[]",
+   "screenshot": "shots/magnetic-field/data_drawer.jpg",
+   "evidence": {
+    "svgCount": 0,
+    "pathCount": 0,
+    "polylineCount": 0,
+    "polylineEmpty": 0,
+    "rechartsLines": 0,
+    "chartHeadings": [],
+    "figcaptions": [],
+    "empties": [],
+    "sideEmpties": [],
+    "textLength": 256,
+    "text": "数据图表加载中...实时状态时间 t0 s位置 x0 m位置 y0 m速度 vx25.000 m/s速度 vy0 m/s速率 |v|25.000 m/s加速度 |a|1250.000 m/s²动能 Ek6.250e-6 J势能 Ep0 J机械能 E6.250e-6 J诊断报告求解方法解析解模型uniform-magnetic-field计算耗时0.50 ms守恒量检查动能✓ 守恒极值统计maxSpeed25.000cyclotronRadius0.500cyclotronPeriod0.126✓所有检查通过",
+    "hasNaN": false
+   },
+   "source": "automated"
+  },
+  {
+   "id": "newton-tube|采集失败/页面异常",
+   "sceneId": "newton-tube",
+   "sceneName": "牛顿管 (真空 vs 空气)",
+   "modelId": "newton-tube",
+   "domain": "必修一 (力学基础)",
+   "category": "采集失败/页面异常",
+   "severity": "critical",
+   "modes": [
+    "n/a"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「牛顿管 (真空 vs 空气)」",
+   "expected": "场景可正常打开并交互",
+   "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"播放\"], .playback-buttons button[title=\"暂停\"]').first()\n    - locator resolved to <button title=\"暂停\" class=\"btn btn-icon btn-primary active\">⏸</button>\n  - attempting click action\n ",
+   "screenshot": "",
+   "evidence": {},
+   "source": "automated"
+  },
+  {
+   "id": "hall-effect|采集失败/页面异常",
+   "sceneId": "hall-effect",
+   "sceneName": "霍尔元件 (VH-IS)",
+   "modelId": "hall-effect",
+   "domain": "选必二 (电磁感应/传感器)",
+   "category": "采集失败/页面异常",
+   "severity": "critical",
+   "modes": [
+    "n/a"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「霍尔元件 (VH-IS)」",
+   "expected": "场景可正常打开并交互",
+   "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"播放\"], .playback-buttons button[title=\"暂停\"]').first()\n    - locator resolved to <button title=\"暂停\" class=\"btn btn-icon btn-primary active\">⏸</button>\n  - attempting click action\n ",
+   "screenshot": "",
+   "evidence": {},
+   "source": "automated"
+  },
+  {
+   "id": "bohr|采集失败/页面异常",
+   "sceneId": "bohr",
+   "sceneName": "玻尔氢原子模型 (能级与光谱)",
+   "modelId": "bohr-model",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "采集失败/页面异常",
+   "severity": "critical",
+   "modes": [
+    "n/a"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「玻尔氢原子模型 (能级与光谱)」",
+   "expected": "场景可正常打开并交互",
+   "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"重置\"]')\n    - locator resolved to <button disabled title=\"重置\" class=\"btn btn-icon\">⏮</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and st",
+   "screenshot": "",
+   "evidence": {},
+   "source": "automated"
+  },
+  {
+   "id": "diffusion|采集失败/页面异常",
+   "sceneId": "diffusion",
+   "sceneName": "扩散现象 (浓度梯度)",
+   "modelId": "diffusion",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "采集失败/页面异常",
+   "severity": "critical",
+   "modes": [
+    "n/a"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「扩散现象 (浓度梯度)」",
+   "expected": "场景可正常打开并交互",
+   "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"播放\"], .playback-buttons button[title=\"暂停\"]').first()\n    - locator resolved to <button title=\"暂停\" class=\"btn btn-icon btn-primary active\">⏸</button>\n  - attempting click action\n ",
+   "screenshot": "",
+   "evidence": {},
+   "source": "automated"
+  },
+  {
+   "id": "electron-diffraction|采集失败/页面异常",
+   "sceneId": "electron-diffraction",
+   "sceneName": "电子衍射",
+   "modelId": "electron-diffraction",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "采集失败/页面异常",
+   "severity": "critical",
+   "modes": [
+    "n/a"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「电子衍射」",
+   "expected": "场景可正常打开并交互",
+   "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"重置\"]')\n    - locator resolved to <button disabled title=\"重置\" class=\"btn btn-icon\">⏮</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and st",
+   "screenshot": "",
+   "evidence": {},
+   "source": "automated"
+  },
+  {
+   "id": "melting-curve|采集失败/页面异常",
+   "sceneId": "melting-curve",
+   "sceneName": "熔化/凝固曲线 (T-t)",
+   "modelId": "melting-curve",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "采集失败/页面异常",
+   "severity": "critical",
+   "modes": [
+    "n/a"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「熔化/凝固曲线 (T-t)」",
+   "expected": "场景可正常打开并交互",
+   "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"播放\"], .playback-buttons button[title=\"暂停\"]').first()\n    - locator resolved to <button title=\"暂停\" class=\"btn btn-icon btn-primary active\">⏸</button>\n  - attempting click action\n ",
+   "screenshot": "",
+   "evidence": {},
+   "source": "automated"
+  },
+  {
+   "id": "oil-film|采集失败/页面异常",
+   "sceneId": "oil-film",
+   "sceneName": "油膜法测分子直径",
+   "modelId": "oil-film",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "采集失败/页面异常",
+   "severity": "critical",
+   "modes": [
+    "n/a"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「油膜法测分子直径」",
+   "expected": "场景可正常打开并交互",
+   "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"重置\"]')\n    - locator resolved to <button disabled title=\"重置\" class=\"btn btn-icon\">⏮</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and st",
+   "screenshot": "",
+   "evidence": {},
+   "source": "automated"
+  },
+  {
+   "id": "perpetuum-mobile|图表缺失/为空",
+   "sceneId": "perpetuum-mobile",
+   "sceneName": "永动机不可能 (热二律)",
+   "modelId": "perpetuum-mobile",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "图表缺失/为空",
+   "severity": "major",
+   "modes": [
+    "3d"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「永动机不可能 (热二律)」→ 数据/图像",
+   "expected": "至少一条引擎数据曲线与坐标轴",
+   "actual": "svg=0 path=0 polyline=0 empty=[\"本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。\"]",
+   "screenshot": "shots/perpetuum-mobile/data_drawer.jpg",
+   "evidence": {
+    "svgCount": 0,
+    "pathCount": 0,
+    "polylineCount": 0,
+    "polylineEmpty": 0,
+    "rechartsLines": 0,
+    "chartHeadings": [],
+    "figcaptions": [],
+    "empties": [
+     "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+    ],
+    "sideEmpties": [
+     "本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。"
+    ],
+    "textLength": 60,
+    "text": "数据图表加载中...实验状态本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。诊断报告加载中...",
+    "hasNaN": false
+   },
+   "source": "automated"
+  },
+  {
+   "id": "photoelectric|采集失败/页面异常",
+   "sceneId": "photoelectric",
+   "sceneName": "光电效应 (爱因斯坦方程)",
+   "modelId": "photoelectric",
+   "domain": "选必三 (热学/量子/原子)",
+   "category": "采集失败/页面异常",
+   "severity": "critical",
+   "modes": [
+    "n/a"
+   ],
+   "viewports": [
+    "1440x900"
+   ],
+   "reproduction": "打开「光电效应 (爱因斯坦方程)」",
+   "expected": "场景可正常打开并交互",
+   "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.segmented-switch button').filter({ hasText: '📐 2D 板书' }).first()\n    - locator resolved to <button type=\"button\" title=\"切换到 2D 板书示意模式\" class=\"btn btn-sm btn-secondary\">📐 2D 板书</button>\n  - attempting click a",
+   "screenshot": "",
+   "evidence": {},
+   "source": "automated"
+  }
+ ]
+}

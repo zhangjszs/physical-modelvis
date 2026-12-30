@@ -1,0 +1,1937 @@
+{
+ "generatedAt": "2026-12-30T19:04:43.707Z",
+ "baseline": {
+  "dir": "/home/trae/shared/audit-wp01",
+  "commit": "fa8d4877bb74bef47929b270c1d86cb1497c93f2",
+  "issues": 80,
+  "issuesAutomated": 51,
+  "issuesManual": 29,
+  "matrixRows": 2460,
+  "rowsByStatus": {
+   "pass": 2213,
+   "warn": 100,
+   "fail": 147
+  },
+  "screenshots": 3690,
+  "capturedScenes": 123
+ },
+ "current": {
+  "dir": "/tmp/wp08-audit",
+  "commit": "fa8d4877bb74bef47929b270c1d86cb1497c93f2",
+  "issues": 10,
+  "issuesAutomated": 10,
+  "matrixRows": 2460,
+  "rowsByStatus": {
+   "pass": 2359,
+   "warn": 91,
+   "fail": 4,
+   "not-audited": 6
+  },
+  "screenshots": 3559,
+  "capturedScenes": 123
+ },
+ "issues": {
+  "fixedCount": 80,
+  "stillCount": 0,
+  "newCount": 10,
+  "fixed": [
+   {
+    "id": "cavendish|参数与配置不一致",
+    "sceneId": "cavendish",
+    "category": "参数与配置不一致",
+    "severity": "major",
+    "source": "automated",
+    "actual": "{\"mismatched\":[{\"label\":\"悬丝扭转常数 k\",\"issue\":\"默认值不一致 DOM=1e-10 声明=0.0001\"}],\"extra\":[]}"
+   },
+   {
+    "id": "cavendish|参数滑块与数值不一致/无法调节",
+    "sceneId": "cavendish",
+    "category": "参数滑块与数值不一致/无法调节",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "滑块把手停在最左端（min=1e-10），数值框显示 0.0001；拖动滑块位置不变（读回仍为 1e-10）。原因：该参数 step=0，range 输入退化为整数步进并把 1e-4 夹到 min"
+   },
+   {
+    "id": "circular-motion|模型过小/画面空白过大",
+    "sceneId": "circular-motion",
+    "category": "模型过小/画面空白过大",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "器材（支架+圆环+小球）仅占舞台宽度约 30%、高度约 35%，四周大面积空白；「F=1.80N」「圆心 O」等标注约 8px 不可读；顶部三行公式文字却有 24-30px，层级失衡"
+   },
+   {
+    "id": "collision|浅色主题下器材标注不可读",
+    "sceneId": "collision",
+    "category": "浅色主题下器材标注不可读",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "「挡门」「光电门」为浅灰字压在白底上，几乎不可见；绿色动量公式「总动量 p = m₁v₁ + m₂v₂ = 5.00 kg·m/s | 碰撞动量守恒」压在白底且被小球遮挡，无法阅读"
+   },
+   {
+    "id": "orbital|标注过小/主体过细",
+    "sceneId": "orbital",
+    "category": "标注过小/主体过细",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "顶部状态条「h = 400 km | v = 7.67 km/s | e = 0.00 | 圆轨道」约 10px 浅灰字；轨道线为 1px 细线、卫星为 6px 圆点，在 826×690 舞台中辨识度低"
+   },
+   {
+    "id": "bulb-vi|图表纵轴量程错误/曲线被压扁",
+    "sceneId": "bulb-vi",
+    "category": "图表纵轴量程错误/曲线被压扁",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "纵轴量程取 E/r=12 A，而曲线实际最大电流约 1.09 A，整条伏安曲线被压在图底部约 9% 高度、近乎水平；负载线与曲线交点标记不可见；两轴只有轴名「电压 U (V)」「电流 I (A)」而无任何数值刻度"
+   },
+   {
+    "id": "air-track|文字重叠",
+    "sceneId": "air-track",
+    "category": "文字重叠",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "「v=0.50 m/s」与下方动量标注（P≈0.10 kg·m/s）重叠，并与绿色速度箭头交叠，放大后仍无法辨认"
+   },
+   {
+    "id": "force-composition|参数与画面不一致/公式数值错误",
+    "sceneId": "force-composition",
+    "category": "参数与画面不一致/公式数值错误",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "t=0 时画布按引擎扫掠角 0° 画出共线分力，但 HUD/信息条仍标「θ=90°」，并显示「F=7.000 N」「φ=0.00°」；公式框把「√(3²+4²+2×3×4×cos90°)」与「= 7.000 N」并列，数学上应为 5.000 N。同帧 3D 器材正确显示「θ=0°, F≈7.00N」，2D 与 3D 读数互相矛盾"
+   },
+   {
+    "id": "spring|文字被器材遮挡",
+    "sceneId": "spring",
+    "category": "文字被器材遮挡",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "「A=0.500m, T=1.99s (k=10N/m, m=1kg) | 简谐振动」左半段被左侧黑色墙面挡住，「A=0.500m」与「T=」不可读；浅色主题下该行蓝字压在白底上，对比度进一步下降"
+   },
+   {
+    "id": "uniform-accelerated|文字重叠/被器材遮挡",
+    "sceneId": "uniform-accelerated",
+    "category": "文字重叠/被器材遮挡",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "左侧「h₀=20.0 m」被水平黑线穿过；右侧「释放高度 h₀ = 20.0 m」与「H = 40.4 m」字号约 8-10px、浅灰低对比，1440×900 下不可读；器材仅占舞台中间约 8% 宽度，其余为空白"
+   },
+   {
+    "id": "*|移动端 2D 板书整体缩放导致文字不可读",
+    "sceneId": "*",
+    "category": "移动端 2D 板书整体缩放导致文字不可读",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "2D 画布按 2:1 缩放到 370×185，仅占 690px 高舞台的 27%，整幅板书等比缩至 0.45，正文与小标注仅 4-6px；仅 14 个 wideBoard 场景提供「窄屏可左右滑动」的横向滚动，其余场景直接缩放"
+   },
+   {
+    "id": "*|3D 器材取景过小（系统性）",
+    "sceneId": "*",
+    "category": "3D 器材取景过小（系统性）",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "多数场景器材仅占舞台宽度 10%~35%、高度不足 40%，四周留白 60%~80%；饱和主体面积 <5% 的场景达 15 个（liquid-mixing 0.3%、vernier-caliper 0.6%、black-body 2.0%、photoresistor 2.4%、reed-switch 2.9%、geiger-counter 3.0%、micrometer-tool 3.1%、melting-curve 3.2%、thermistor 3.3%…），与 circular-motion/orbital 已记录的人工发现同源"
+   },
+   {
+    "id": "light-control-switch|图表阈值线与曲线不一致",
+    "sceneId": "light-control-switch",
+    "category": "图表阈值线与曲线不一致",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "曲线按线性坐标绘制（顶部刻度 5.6e+4），而临界照度虚线位置按 log10(0.5..50000) 单独计算，两者坐标系不一致，虚线并未落在曲线 10 lx 位置；纵轴仅一个科学计数刻度，无法读数"
+   },
+   {
+    "id": "photoresistor|图表坐标轴错误（对数轴失效）",
+    "sceneId": "photoresistor",
+    "category": "图表坐标轴错误（对数轴失效）",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "纵轴刻度「-1.2e+5」为负电阻，曲线为陡降双曲线（线性坐标），与「双对数」标题不符；红色「阈值 E<5lx」文字与两条虚线重叠"
+   },
+   {
+    "id": "thermistor|图表坐标轴错误（对数轴失效）",
+    "sceneId": "thermistor",
+    "category": "图表坐标轴错误（对数轴失效）",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "纵轴刻度为「7.5e+6」与「-8.0e+5」（负电阻），曲线按线性坐标绘制并在大部分温区压成贴底直线；原因是 drawMiniChart 先给 y 加 12% 余量使 yMin<0，随后 logY 判定失败静默退化为线性"
+   },
+   {
+    "id": "sound-waveform|板书核心内容缺失/波形退化为直线",
+    "sceneId": "sound-waveform",
+    "category": "板书核心内容缺失/波形退化为直线",
+    "severity": "major",
+    "source": "visual-review",
+    "actual": "画布只有声源三角、一条水平基线与「λ」虚线标记，波形曲线始终是一条 1px 直线：逐列扫描 826×413 画布，蓝色曲线像素 y 恒为 206（振幅 0）；引擎波形数据本身正常（501 点，y∈[-0.8,0.8]）"
+   },
+   {
+    "id": "ampere-force|单步无效",
+    "sceneId": "ampere-force",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "bulb-vi|单步无效",
+    "sceneId": "bulb-vi",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "capacitor-charge|单步无效",
+    "sceneId": "capacitor-charge",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "circuit|单步无效",
+    "sceneId": "circuit",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "current-magnetic|单步无效",
+    "sceneId": "current-magnetic",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "efield-lines|单步无效",
+    "sceneId": "efield-lines",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "electrostatic-shielding|单步无效",
+    "sceneId": "electrostatic-shielding",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "em-combined|单步无效",
+    "sceneId": "em-combined",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "em-wave-hertz|单步无效",
+    "sceneId": "em-wave-hertz",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "faraday-cup|单步无效",
+    "sceneId": "faraday-cup",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "magnetic-field|单步无效",
+    "sceneId": "magnetic-field",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "parallel-plate-capacitor|单步无效",
+    "sceneId": "parallel-plate-capacitor",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "resistance-law|单步无效",
+    "sceneId": "resistance-law",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "center-of-gravity|单步无效",
+    "sceneId": "center-of-gravity",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "force-composition|板书横向溢出/内容被裁",
+    "sceneId": "force-composition",
+    "category": "板书横向溢出/内容被裁",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "板书按固定 1000×400 渲染，舞台仅 826px 宽，公式框右半（「θ=90°: F=√(F₁²+F₂…」等）默认被裁在滚动区之外，需横向滚动才能看到；提示语固定为「窄屏可左右滑动查看完整板书」，在 1440 桌面语义不符"
+   },
+   {
+    "id": "micro-deformation|单步无效",
+    "sceneId": "micro-deformation",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "micrometer-tool|单步无效",
+    "sceneId": "micrometer-tool",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "micrometer-tool|模型过小/画面空白过大",
+    "sceneId": "micrometer-tool",
+    "category": "模型过小/画面空白过大",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "彩色主体包围盒仅占舞台面积 3.1%（宽度 22%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小"
+   },
+   {
+    "id": "multimeter-tool|单步无效",
+    "sceneId": "multimeter-tool",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "vernier-caliper-tool|单步无效",
+    "sceneId": "vernier-caliper-tool",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "ac-current|单步无效",
+    "sceneId": "ac-current",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "em-damping|模型过小/画面空白过大",
+    "sceneId": "em-damping",
+    "category": "模型过小/画面空白过大",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "彩色主体包围盒仅占舞台面积 4.8%（宽度 16%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小"
+   },
+   {
+    "id": "em-induction|单步无效",
+    "sceneId": "em-induction",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "em-induction|模型过小/画面空白过大",
+    "sceneId": "em-induction",
+    "category": "模型过小/画面空白过大",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "彩色主体包围盒仅占舞台面积 4.0%（宽度 18%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小"
+   },
+   {
+    "id": "em-wave-communication|单步无效",
+    "sceneId": "em-wave-communication",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "hall-effect|单步无效",
+    "sceneId": "hall-effect",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "lc-oscillator|单步无效",
+    "sceneId": "lc-oscillator",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "light-control-switch|单步无效",
+    "sceneId": "light-control-switch",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "magnetic-force|单步无效",
+    "sceneId": "magnetic-force",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "mutual-inductance|单步无效",
+    "sceneId": "mutual-inductance",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "mutual-inductance|模型过小/画面空白过大",
+    "sceneId": "mutual-inductance",
+    "category": "模型过小/画面空白过大",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "彩色主体包围盒仅占舞台面积 8.6%（宽度 36%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小"
+   },
+   {
+    "id": "photoresistor|模型过小/画面空白过大",
+    "sceneId": "photoresistor",
+    "category": "模型过小/画面空白过大",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "彩色主体包围盒仅占舞台面积 2.4%（宽度 28%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小"
+   },
+   {
+    "id": "reed-switch|模型过小/画面空白过大",
+    "sceneId": "reed-switch",
+    "category": "模型过小/画面空白过大",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "彩色主体包围盒仅占舞台面积 2.9%（宽度 33%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小"
+   },
+   {
+    "id": "security-alarm|单步无效",
+    "sceneId": "security-alarm",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "self-inductance|模型过小/画面空白过大",
+    "sceneId": "self-inductance",
+    "category": "模型过小/画面空白过大",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "彩色主体包围盒仅占舞台面积 6.2%（宽度 54%），背景占比 95%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小"
+   },
+   {
+    "id": "strain-gauge|单步无效",
+    "sceneId": "strain-gauge",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "thermistor|单步无效",
+    "sceneId": "thermistor",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "thermistor|模型过小/画面空白过大",
+    "sceneId": "thermistor",
+    "category": "模型过小/画面空白过大",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "彩色主体包围盒仅占舞台面积 3.3%（宽度 21%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小"
+   },
+   {
+    "id": "adiabatic-compression|单步无效",
+    "sceneId": "adiabatic-compression",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "bohr|单步无效",
+    "sceneId": "bohr",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "capillary|单步无效",
+    "sceneId": "capillary",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "diffusion|单步无效",
+    "sceneId": "diffusion",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "energy-transformation|单步无效",
+    "sceneId": "energy-transformation",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "gas-law|单步无效",
+    "sceneId": "gas-law",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "geiger-counter|单步无效",
+    "sceneId": "geiger-counter",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "geiger-counter|模型过小/画面空白过大",
+    "sceneId": "geiger-counter",
+    "category": "模型过小/画面空白过大",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "彩色主体包围盒仅占舞台面积 3.0%（宽度 20%），背景占比 96%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小"
+   },
+   {
+    "id": "joule-electrical|单步无效",
+    "sceneId": "joule-electrical",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "joule-mechanical|单步无效",
+    "sceneId": "joule-mechanical",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "liquid-crystal|单步无效",
+    "sceneId": "liquid-crystal",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "liquid-mixing|单步无效",
+    "sceneId": "liquid-mixing",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "liquid-mixing|模型过小/画面空白过大",
+    "sceneId": "liquid-mixing",
+    "category": "模型过小/画面空白过大",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "彩色主体包围盒仅占舞台面积 0.3%（宽度 10%），背景占比 89%，器材集中在上半部，下半部大面积空白；标注字号随之一并偏小"
+   },
+   {
+    "id": "molecular-force|单步无效",
+    "sceneId": "molecular-force",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "perpetuum-mobile|单步无效",
+    "sceneId": "perpetuum-mobile",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "radiation-deflection|板书内容过少/缺少必要标注",
+    "sceneId": "radiation-deflection",
+    "category": "板书内容过少/缺少必要标注",
+    "severity": "minor",
+    "source": "visual-review",
+    "actual": "画布仅有一条约 60px 的橙色圆弧与虚线场区边界，无粒子标记、无放射源与入射方向箭头、无轨迹标注；HUD 三行参数在左上角，画面 90% 以上空白"
+   },
+   {
+    "id": "radioactive|单步无效",
+    "sceneId": "radioactive",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "surface-tension|单步无效",
+    "sceneId": "surface-tension",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "wetting|单步无效",
+    "sceneId": "wetting",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "interference|单步无效",
+    "sceneId": "interference",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "refraction|单步无效",
+    "sceneId": "refraction",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "resonance-curve|单步无效",
+    "sceneId": "resonance-curve",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "single-slit|单步无效",
+    "sceneId": "single-slit",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "total-internal-reflection|单步无效",
+    "sceneId": "total-internal-reflection",
+    "category": "单步无效",
+    "severity": "minor",
+    "source": "automated",
+    "actual": "时间轴值 0 → 0"
+   },
+   {
+    "id": "*|「前进一步」在图表型模型场景无效",
+    "sceneId": "*",
+    "category": "「前进一步」在图表型模型场景无效",
+    "severity": "info",
+    "source": "visual-review",
+    "actual": "按钮可点但时间轴与画面均不变（0.00 s → 0.00 s），同场景播放与时间轴拖动正常；根因是 stepForward 在无 demo 时长且 trajectories[0] 为空时取 points[-1].t=0"
+   },
+   {
+    "id": "*|2D 板书画布未填满舞台（已知取舍）",
+    "sceneId": "*",
+    "category": "2D 板书画布未填满舞台（已知取舍）",
+    "severity": "info",
+    "source": "visual-review",
+    "actual": "2D 画布固定为 2:1（1440×900 下 826×413），舞台高 690px，底部约 277px（40%）为空白；styles.css 注释明确记录为有意保留（16 节板书按 393px 高度写死），属已知取舍而非本轮回归"
+   }
+  ],
+  "still": [],
+  "added": [
+   {
+    "id": "magnetic-field|图表缺失/为空",
+    "sceneId": "magnetic-field",
+    "category": "图表缺失/为空",
+    "severity": "major",
+    "actual": "svg=0 path=0 polyline=0 empty=[]"
+   },
+   {
+    "id": "newton-tube|采集失败/页面异常",
+    "sceneId": "newton-tube",
+    "category": "采集失败/页面异常",
+    "severity": "critical",
+    "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"播放\"], .playback-buttons button[title=\"暂停\"]').first()\n    - locator resolved to <button title=\"暂停\" class=\"btn btn-icon btn-primary active\">⏸</button>\n  - attempting click action\n "
+   },
+   {
+    "id": "hall-effect|采集失败/页面异常",
+    "sceneId": "hall-effect",
+    "category": "采集失败/页面异常",
+    "severity": "critical",
+    "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"播放\"], .playback-buttons button[title=\"暂停\"]').first()\n    - locator resolved to <button title=\"暂停\" class=\"btn btn-icon btn-primary active\">⏸</button>\n  - attempting click action\n "
+   },
+   {
+    "id": "bohr|采集失败/页面异常",
+    "sceneId": "bohr",
+    "category": "采集失败/页面异常",
+    "severity": "critical",
+    "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"重置\"]')\n    - locator resolved to <button disabled title=\"重置\" class=\"btn btn-icon\">⏮</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and st"
+   },
+   {
+    "id": "diffusion|采集失败/页面异常",
+    "sceneId": "diffusion",
+    "category": "采集失败/页面异常",
+    "severity": "critical",
+    "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"播放\"], .playback-buttons button[title=\"暂停\"]').first()\n    - locator resolved to <button title=\"暂停\" class=\"btn btn-icon btn-primary active\">⏸</button>\n  - attempting click action\n "
+   },
+   {
+    "id": "electron-diffraction|采集失败/页面异常",
+    "sceneId": "electron-diffraction",
+    "category": "采集失败/页面异常",
+    "severity": "critical",
+    "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"重置\"]')\n    - locator resolved to <button disabled title=\"重置\" class=\"btn btn-icon\">⏮</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and st"
+   },
+   {
+    "id": "melting-curve|采集失败/页面异常",
+    "sceneId": "melting-curve",
+    "category": "采集失败/页面异常",
+    "severity": "critical",
+    "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"播放\"], .playback-buttons button[title=\"暂停\"]').first()\n    - locator resolved to <button title=\"暂停\" class=\"btn btn-icon btn-primary active\">⏸</button>\n  - attempting click action\n "
+   },
+   {
+    "id": "oil-film|采集失败/页面异常",
+    "sceneId": "oil-film",
+    "category": "采集失败/页面异常",
+    "severity": "critical",
+    "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.playback-buttons button[title=\"重置\"]')\n    - locator resolved to <button disabled title=\"重置\" class=\"btn btn-icon\">⏮</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and st"
+   },
+   {
+    "id": "perpetuum-mobile|图表缺失/为空",
+    "sceneId": "perpetuum-mobile",
+    "category": "图表缺失/为空",
+    "severity": "major",
+    "actual": "svg=0 path=0 polyline=0 empty=[\"本实验的模型数据不是统一的质点运动状态。请查看原始物理量图表与诊断报告。\"]"
+   },
+   {
+    "id": "photoelectric|采集失败/页面异常",
+    "sceneId": "photoelectric",
+    "category": "采集失败/页面异常",
+    "severity": "critical",
+    "actual": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('.segmented-switch button').filter({ hasText: '📐 2D 板书' }).first()\n    - locator resolved to <button type=\"button\" title=\"切换到 2D 板书示意模式\" class=\"btn btn-sm btn-secondary\">📐 2D 板书</button>\n  - attempting click a"
+   }
+  ],
+  "fixedByCategory": {
+   "参数与配置不一致": 1,
+   "参数滑块与数值不一致/无法调节": 1,
+   "模型过小/画面空白过大": 11,
+   "浅色主题下器材标注不可读": 1,
+   "标注过小/主体过细": 1,
+   "图表纵轴量程错误/曲线被压扁": 1,
+   "文字重叠": 1,
+   "参数与画面不一致/公式数值错误": 1,
+   "文字被器材遮挡": 1,
+   "文字重叠/被器材遮挡": 1,
+   "移动端 2D 板书整体缩放导致文字不可读": 1,
+   "3D 器材取景过小（系统性）": 1,
+   "图表阈值线与曲线不一致": 1,
+   "图表坐标轴错误（对数轴失效）": 2,
+   "板书核心内容缺失/波形退化为直线": 1,
+   "单步无效": 50,
+   "板书横向溢出/内容被裁": 1,
+   "板书内容过少/缺少必要标注": 1,
+   "「前进一步」在图表型模型场景无效": 1,
+   "2D 板书画布未填满舞台（已知取舍）": 1
+  },
+  "stillByCategory": {},
+  "addedByCategory": {
+   "图表缺失/为空": 2,
+   "采集失败/页面异常": 8
+  }
+ },
+ "matrix": {
+  "commonRows": 2460,
+  "changedCount": 161,
+  "changed": [
+   {
+    "key": "uniform-accelerated|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "uniform-accelerated|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "collision|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "collision|3d|1440x900|深/浅主题",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "spring|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "spring|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "circular-motion|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "circular-motion|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "orbital|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "air-track|2d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "air-track|2d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "force-composition|2d|1366x768|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "force-composition|2d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "force-composition|2d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "force-composition|3d|1440x900|参数修改",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "center-of-gravity|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "center-of-gravity|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "cavendish|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "cavendish|3d|1440x900|参数修改",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "resonance-curve|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "resonance-curve|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "sound-waveform|2d|1366x768|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "sound-waveform|2d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "sound-waveform|2d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "magnetic-field|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "magnetic-field|3d|1440x900|数据抽屉/图表",
+    "before": "pass",
+    "after": "fail",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-combined|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-combined|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "circuit|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "circuit|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "magnetic-force|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "magnetic-force|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-induction|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-induction|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-induction|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "ac-current|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "ac-current|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "lc-oscillator|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "lc-oscillator|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-damping|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-damping|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "mutual-inductance|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "mutual-inductance|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "mutual-inductance|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "self-inductance|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "self-inductance|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-wave-communication|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-wave-communication|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "hall-effect|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "hall-effect|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "reed-switch|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "reed-switch|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "photoresistor|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "photoresistor|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "photoresistor|2d|1366x768|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "photoresistor|2d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "photoresistor|3d|1440x900|数据抽屉/图表",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "thermistor|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "thermistor|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "thermistor|2d|1366x768|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "thermistor|2d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "thermistor|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "thermistor|3d|1440x900|数据抽屉/图表",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "strain-gauge|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "strain-gauge|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "security-alarm|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "security-alarm|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "light-control-switch|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "light-control-switch|2d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "light-control-switch|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "light-control-switch|3d|1440x900|数据抽屉/图表",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "capacitor-charge|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "capacitor-charge|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "parallel-plate-capacitor|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "parallel-plate-capacitor|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "resistance-law|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "resistance-law|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "electrostatic-shielding|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "electrostatic-shielding|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "faraday-cup|3d|1366x768|static",
+    "before": "warn",
+    "after": "pass",
+    "beforeFlags": [
+     "no-3d-equipment"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "faraday-cup|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "faraday-cup|3d|1920x1080|static",
+    "before": "warn",
+    "after": "pass",
+    "beforeFlags": [
+     "no-3d-equipment"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "faraday-cup|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "ampere-force|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "ampere-force|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-wave-hertz|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "em-wave-hertz|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "multimeter-tool|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "multimeter-tool|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "vernier-caliper-tool|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "vernier-caliper-tool|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "micrometer-tool|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "micrometer-tool|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "micrometer-tool|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "current-magnetic|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "current-magnetic|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "efield-lines|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "efield-lines|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "bulb-vi|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "bulb-vi|2d|1366x768|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "bulb-vi|2d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "bulb-vi|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "bulb-vi|3d|1440x900|数据抽屉/图表",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "refraction|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "refraction|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "interference|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "interference|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "single-slit|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "single-slit|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "total-internal-reflection|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "total-internal-reflection|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "gas-law|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "gas-law|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "diffusion|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "diffusion|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "liquid-mixing|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "liquid-mixing|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "liquid-mixing|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "molecular-force|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "molecular-force|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "surface-tension|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "surface-tension|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "capillary|3d|390x844|static",
+    "before": "warn",
+    "after": "pass",
+    "beforeFlags": [
+     "no-3d-equipment"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "capillary|3d|768x1024|static",
+    "before": "warn",
+    "after": "pass",
+    "beforeFlags": [
+     "no-3d-equipment"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "capillary|3d|1366x768|static",
+    "before": "warn",
+    "after": "pass",
+    "beforeFlags": [
+     "no-3d-equipment"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "capillary|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [
+     "no-3d-equipment"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "capillary|3d|1920x1080|static",
+    "before": "warn",
+    "after": "pass",
+    "beforeFlags": [
+     "no-3d-equipment"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "capillary|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "wetting|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "wetting|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "liquid-crystal|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "liquid-crystal|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "joule-mechanical|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "joule-mechanical|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "joule-electrical|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "joule-electrical|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "adiabatic-compression|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "adiabatic-compression|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "energy-transformation|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "energy-transformation|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "perpetuum-mobile|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "perpetuum-mobile|3d|1440x900|数据抽屉/图表",
+    "before": "pass",
+    "after": "fail",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "photoelectric|2d|320x640|static",
+    "before": "warn",
+    "after": "not-audited",
+    "beforeFlags": [
+     "stage-below-fold"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "photoelectric|2d|390x844|static",
+    "before": "pass",
+    "after": "not-audited",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "photoelectric|2d|768x1024|static",
+    "before": "pass",
+    "after": "not-audited",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "photoelectric|2d|1366x768|static",
+    "before": "pass",
+    "after": "not-audited",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "photoelectric|2d|1440x900|static",
+    "before": "pass",
+    "after": "not-audited",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "photoelectric|2d|1920x1080|static",
+    "before": "pass",
+    "after": "not-audited",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "bohr|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "bohr|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "radioactive|3d|1366x768|static",
+    "before": "warn",
+    "after": "pass",
+    "beforeFlags": [
+     "no-3d-equipment"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "radioactive|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [
+     "no-3d-equipment"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "radioactive|3d|1920x1080|static",
+    "before": "warn",
+    "after": "pass",
+    "beforeFlags": [
+     "no-3d-equipment"
+    ],
+    "afterFlags": []
+   },
+   {
+    "key": "radioactive|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "micro-deformation|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "micro-deformation|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "radiation-deflection|2d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "radiation-deflection|2d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "geiger-counter|3d|1440x900|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "geiger-counter|3d|1920x1080|static",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   },
+   {
+    "key": "geiger-counter|3d|1440x900|单步",
+    "before": "fail",
+    "after": "pass",
+    "beforeFlags": [],
+    "afterFlags": []
+   }
+  ],
+  "onlyBaseline": 0,
+  "onlyCurrent": 0
+ }
+}

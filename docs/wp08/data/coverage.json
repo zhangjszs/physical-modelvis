@@ -1,0 +1,107 @@
+{
+ "totalScenes": 123,
+ "capturedScenes": 123,
+ "missingScenes": [],
+ "matrixRows": 2460,
+ "rowsByStatus": {
+  "pass": 2359,
+  "warn": 91,
+  "fail": 4,
+  "not-audited": 6
+ },
+ "rowsByViewport": {
+  "320x640": 246,
+  "390x844": 246,
+  "768x1024": 246,
+  "1366x768": 246,
+  "1440x900": 1230,
+  "1920x1080": 246
+ },
+ "rowsByMode": {
+  "3d": 1722,
+  "2d": 738
+ },
+ "screenshots": 3559,
+ "checks": {
+  "play": 118,
+  "pause": 115,
+  "reset": 115,
+  "step": 115,
+  "timeline": 115,
+  "param": 115,
+  "paramExtremes": 115,
+  "dataDrawer": 115,
+  "dataDrawerMobile": 115,
+  "themeLight": 460,
+  "fallback": 123,
+  "formula": 115
+ },
+ "fallbackPass": 123,
+ "fallbackFail": 0,
+ "scenesWithIssues": 10,
+ "issuesBySeverity": {
+  "major": 2,
+  "critical": 8
+ },
+ "issuesByCategory": {
+  "图表缺失/为空": 2,
+  "采集失败/页面异常": 8
+ },
+ "issuesByDomain": {
+  "必修三 (电磁学)": 1,
+  "必修一 (力学基础)": 1,
+  "选必二 (电磁感应/传感器)": 1,
+  "选必三 (热学/量子/原子)": 7
+ },
+ "domainCoverage": {
+  "必修一 (力学基础)": {
+   "scenes": 23,
+   "captured": 23,
+   "classroom": 10,
+   "issues": 1
+  },
+  "必修二 (曲线运动/能量)": {
+   "scenes": 13,
+   "captured": 13,
+   "classroom": 4,
+   "issues": 0
+  },
+  "选必一 (振动/波/光)": {
+   "scenes": 20,
+   "captured": 20,
+   "classroom": 3,
+   "issues": 0
+  },
+  "必修三 (电磁学)": {
+   "scenes": 18,
+   "captured": 18,
+   "classroom": 4,
+   "issues": 1
+  },
+  "选必二 (电磁感应/传感器)": {
+   "scenes": 18,
+   "captured": 18,
+   "classroom": 1,
+   "issues": 1
+  },
+  "选必三 (热学/量子/原子)": {
+   "scenes": 31,
+   "captured": 31,
+   "classroom": 2,
+   "issues": 7
+  }
+ },
+ "canvasMetrics": {
+  "scenes": 0,
+  "overflowScenes": [],
+  "heightFillMedian": null,
+  "lowOccupancy": []
+ },
+ "manualReview": {
+  "reviewedScenes": [],
+  "manualFindings": 0,
+  "dismissed": 0
+ },
+ "generatedAt": "2026-12-30T19:04:43.557Z",
+ "baselineCommit": "fa8d4877bb74bef47929b270c1d86cb1497c93f2"
+}
