@@ -1,0 +1,22 @@
+P2 修复 delta 复核（merged-fix/merged-cumulative.patch）
+========================================================
+1) 补丁应用：干净 fa8d487 工作树 /tmp/s2fix
+   git apply --check → 0；git apply → 0
+   58 修改 + 30 新增 = 88 文件（与上一版同集合），tree 22998033e4109b03b1b3344aca321e602af6d988
+   blob 逐文件：新侧 88/88 命中、旧侧 58/58 命中
+   无 deliverables/evidence/screens-*/png 入库（补丁 0 命中；工作树无该目录）
+2) 与上一版补丁的差异仅 5 个文件：
+   README.md、docs/plan.md（3825→3826）、docs/rendering-physics-audit.md、
+   visualization/src/rendering/nuclearScenes.ts、visualization/tests/rendering/board-scenes-layout.test.ts
+   其余 83 个文件 diff 段逐字节不变
+3) 门禁：build:core 0；precheck 0；core 1315 + viz 2511 = 3826；count:check 13 数字/3 标记一致；
+   check:bundle 14.6/70 kB；check:publish packed 582.2/976.6 kB；selfcheck 11/11 PASS
+4) 断言变化：expect +582/−17（上一版 +574/−17）→ 新增 8 条，全部在新回归用例内；
+   删除量不变（仍为改写），无 skip/only 新增
+5) 回归有效性（变异验证，临时改 scratch 树后已恢复）：
+   - 板书公式回退为旧文案 'k = 2Ze²/(4πε₀Eₖ)' → 新用例 FAIL：expected NaN to be greater than 0
+   - 恢复后 136/136 PASS；恢复后文件 blob 与补丁新侧一致
+6) 真实页面复核（两组参数，dev server，真实参数面板输入）：
+   (5 MeV, Z=79): engine k=9.1008 → 读数 9.10 fm、公式 'k = 2Ze²/(4πε₀·5Eₖ) = 9.10 fm'，独立复算 9.1008 ✓
+   (10 MeV, Z=13): engine k=0.7488 → 读数 0.75 fm、公式代入 0.75 fm，独立复算 0.7488 ✓
+   320×640 窄屏：公式换行后仍含 '4πε₀·5Eₖ'，读数 0.75 fm 与引擎一致，0 文字越界，无页面错误

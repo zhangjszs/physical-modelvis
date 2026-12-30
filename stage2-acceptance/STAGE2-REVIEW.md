@@ -11,11 +11,11 @@
 
 | 项目 | 结论 | 依据 |
 | --- | --- | --- |
-| **WP04（2D 板书）** | **PARTIAL** | 版面/视口/主题/无回退全部通过（180 次采集 × 16 判据 = 2880 项全 PASS，0 文字越界）；与 WP04 交付基线 **60/60 像素零差异**。但内容层发现 1 处 **P2**：α 散射板书新写的公式 `k = 2Ze²/(4πε₀Eₖ)`（45.50 fm）与引擎同一画面读数 `k = 9.10 fm` 相差 5 倍 |
+| **WP04（2D 板书）** | **PASS**（P2 修复后） | 版面/视口/主题/无回退全部通过（180 次采集 × 16 判据 = 2880 项全 PASS，0 文字越界）；与 WP04 交付基线 **60/60 像素零差异**。原 **P2**（α 散射板书公式与引擎 k 差 5 倍）已在 `merged-fix` 修复：公式改为 `k = 2Ze²/(4πε₀·5Eₖ)` 并代入当前引擎值，新增回归用例 + 两组参数实机复算通过（§13） |
 | **WP05（3D 器材与交互）** | **PASS** | 3D 实测 **37/37**（24 场景 smoke、直接操作→引擎重解、20 轮上下文回收、40 次切场、Context Lost/restore、读数坞、无 WebGL 负向）；WP05 33 例单文件复跑 **33/33**；2D 侧零像素回归。1 处脚本语义观察项（§6.3），不影响产品结论 |
-| 测试总数 3825 | **一致** | 实测 core 1315 / viz 2510 / Total 3825，`count:check` 13 数字 3 标记全一致；WP04 基线 viz 实跑 2477 = 2309+168，合并 2510 = 2477+33 |
+| 测试总数 | **一致** | 修复版实测 core 1315 / viz 2511 / Total **3826**，`count:check` 13 数字 3 标记全一致；修复前 3825 = 1315+2510（WP04 基线 viz 2477 = 2309+168） |
 | 合并冲突范围 | **一致** | WP04 与 WP05 两补丁文件交集**只有** `README.md`、`docs/plan.md`，且这两处 old/new blob 都在改同一行计数 → 冲突确为 2 处计数行，无源码/测试冲突 |
-| **能否进入 WP06** | **可以** | 门禁、补丁一致性、2D/3D 功能验收全部通过；WP04 的 P2 属内容文案缺陷，列为进入课程内容发布前必须修复项，不阻塞 WP06 开工 |
+| **能否进入 WP06** | **可以** | 门禁、补丁一致性、2D/3D 功能验收全部通过；原 P2 已修复并回归（§13），无阻塞项 |
 
 ---
 
@@ -151,7 +151,7 @@
 
 | # | 级别 | 归属 | 问题 | 证据 | 建议 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **P2** | **WP04 引入** | α 粒子散射板书公式 `k = 2Ze²/(4πε₀Eₖ)` 代入 Z=79、E=5 MeV 得 **45.50 fm**，而同一画面读数/引擎 k 为 **9.10 fm**（引擎 `k = 2Ze²/(5E)`），差 5 倍；学生按板书公式算不出画面值 | [07-numeric-spotcheck.txt](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/07-numeric-spotcheck.txt)（唯一 FAIL 项） | 二者取一：改板书公式文案以匹配引擎常量（或注明 k 为教材口径的 1/5 缩放），并在 board 测试锁定 |
+| 1 | ~~P2~~ **已修复** | **WP04 引入 → 修复版关闭** | α 粒子散射板书公式 `k = 2Ze²/(4πε₀Eₖ)` 代入 Z=79、E=5 MeV 得 **45.50 fm**，而同一画面读数/引擎 k 为 **9.10 fm**（引擎 `k = 2Ze²/(5E)`），差 5 倍；学生按板书公式算不出画面值 | [07-numeric-spotcheck.txt](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/07-numeric-spotcheck.txt)、[08-delta-p2-fix.txt](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/08-delta-p2-fix.txt) | 修复版已改为 `k = 2Ze²/(4πε₀·5Eₖ) = <引擎值> fm`，并由 `board-scenes-layout.test.ts` 解析板书系数 + `1.44 MeV·fm` 独立复算锁定（§13） |
 | 2 | P3 | 既有（stage1 已有） | 1366×768 有 22/30 次画布停在 **246 px**（外层容器 752 px），板书挤在左侧、右侧大片留白；`768→1366` 序列 100% 复现，stage1 基线同样复现 | [1366-narrow-projectile.png](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/1366-narrow-projectile.png) | 画布尺寸未跟随容器（ResizeObserver/尺寸同步）；属既有缺陷，建议单独立项 |
 | 3 | P3 | 既有（stage1 已有） | 单缝衍射副标题读 `缝屏距 L = 400 m`，实际参数键是 `screenDist`（默认 1.5 m），代码取 `params.screenDistance ?? 400` 落到兜底 400；引擎按 L=1.5 m 算得中央明纹 16.50 mm（读数正确，只有副标题错） | 单缝场景源码 + 数值抽查 | 改用 `screenDist` 键，副标题显示 1.5 m |
 | 4 | P3 | WP05 脚本 | 见 §6.3，恢复渲染 PASS 允许回退分支 | 3D 脚本 328-349 行 | 收紧为必须 `triangles>0` |
@@ -177,7 +177,7 @@
 **可以进入 WP06。** 前置条件与建议：
 
 1. 门禁、补丁一致性、2D/3D 功能验收均已通过，无阻塞项。
-2. **进入课程内容发布前必须修复 P2（α 散射公式与引擎 k 不一致）**，并补一条板书文案与引擎读数一致性的回归断言（可挂在 `board-scenes-layout` 或 `physics-data-truth` 上）。
+2. ~~P2（α 散射公式与引擎 k 不一致）~~ **已修复并回归**：板书公式改为 `k = 2Ze²/(4πε₀·5Eₖ)` 并代入引擎值，新增 1 例回归用例（解析板书系数 + `1.44 MeV·fm` 独立复算，覆盖 5 MeV/Z=79 与 10 MeV/Z=13），变异验证可捕获旧文案（§13）。
 3. P3-2（1366 画布 246 px）与 P3-3（单缝副标题 L=400 m）属既有问题，建议纳入 WP06 的响应式/文案修复清单，但不作为准入条件。
 4. 交付下游前补做 Node 26 + 远端 CI/Pages，以及真机 GPU 至少一档的回归。
 
@@ -216,8 +216,55 @@ npm ci && npm run build:core && (cd visualization && npx vite --port 3001)
 | [05-merge-conflict.txt](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/05-merge-conflict.txt) | 冲突范围与计数推导 |
 | [06-2d-summary.txt](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/06-2d-summary.txt) / [2d-matrix.json](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/2d-matrix.json) | 2D 矩阵 180 次 |
 | [pixel-diff.json](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/pixel-diff.json) / [shots-compare.json](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/shots-compare.json) | 60 张前后对比（像素/字节） |
-| [07-numeric-spotcheck.txt](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/07-numeric-spotcheck.txt) | 26 项教材公式独立重算（25 PASS / 1 FAIL） |
+| [07-numeric-spotcheck.txt](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/07-numeric-spotcheck.txt) | 26 项教材公式独立重算（25 PASS / 1 FAIL，FAIL 即当时 P2） |
 | [screens-merged](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/screens-merged) / [screens-wp04](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/screens-wp04) | 合并树 / WP04 基线各 60 张板书截图 |
 | [1366-narrow-projectile.png](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/1366-narrow-projectile.png) | 既有 246 px 窄画布现象 |
 | [prod-3d-projectile.png](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/prod-3d-projectile.png) | 生产构建 3D 冒烟 |
-| [probes/](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/probes) | 复审用只读探针（2D 矩阵、像素比对、数值抽查），未进入业务代码 |
+| [probes/](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/probes) | 复审用只读探针（2D 矩阵、像素比对、数值抽查、P2 delta），未进入业务代码 |
+
+---
+
+## 13. P2 修复 delta 复核（`merged-fix/merged-cumulative.patch`）
+
+### 13.1 补丁与范围
+
+| 检查 | 结果 |
+| --- | --- |
+| `git apply --check` / `git apply`（干净 `fa8d487`） | 退出码 **0 / 0** |
+| 文件数 | **88**（58 修改 + 30 新增，与上一版同一集合）；tree `22998033e4109b03b1b3344aca321e602af6d988` |
+| blob 逐文件 | 新侧 **88/88**、旧侧 **58/58** 命中 |
+| deliverables/evidence | 补丁 0 命中；工作树无 `deliverables/`、`evidence/` |
+| 与上一版补丁的差异 | **仅 5 个文件**：`README.md`、`docs/plan.md`（3825→3826）、`docs/rendering-physics-audit.md`、`nuclearScenes.ts`、`board-scenes-layout.test.ts`；其余 83 个 diff 段逐字节不变 |
+| 删除断言 / 放宽标准 | 无：`expect` 由 +574/−17 变为 **+582/−17**（新增 8 条全在新用例），`skip/only` 无新增，阈值与 `scripts/` 审计脚本未动 |
+
+### 13.2 板书公式与引擎一致性（真实页面，真实参数面板）
+
+| 参数 | 引擎 `maxValues.k` | 读数条 | 板书公式 | 独立复算 `2Z·1.44/(5E)` |
+| --- | --- | --- | --- | --- |
+| 5 MeV, Z=79 | 9.1008 fm | `9.10 fm` | `θ = 2·arctan(k/b)  k = 2Ze²/(4πε₀·5Eₖ) = 9.10 fm` | **9.1008** ✓ |
+| 10 MeV, Z=13 | 0.7488 fm | `0.75 fm` | 同上，`= 0.75 fm` | **0.7488** ✓ |
+
+320×640 窄屏：公式换行后合并文本仍含 `4πε₀·5Eₖ`，读数与引擎一致，0 文字越界，无 pageerror。
+
+### 13.3 新断言是否自证（独立性审查）
+
+`board-scenes-layout.test.ts` 新增用例的做法：
+
+1. 从**板书原文**正则解析分母系数：`/4πε₀·(\d+(?:\.\d+)?)Eₖ/` → `coeff = 5`（不是测试里另存常量）；
+2. 用测试内写死的物理常量 `e²/4πε₀ = 1.44 MeV·fm` **独立复算** `(2·Z·1.44)/(coeff·E)` 并与引擎 `maxValues.k` 比较（6 位）；
+3. 再从板书公式行解析代入值 `= x fm`，与读数条 `${k.toFixed(2)} fm`、引擎值三方对齐；
+4. 覆盖 (5, 79) 与 (10, 13) 两组，避免只对默认值巧合成立。
+
+**变异验证**（临时改 scratch 树后已恢复）：把板书公式回退为旧文案 `k = 2Ze²/(4πε₀Eₖ)` 后，该用例立即 **FAIL**（`expected NaN to be greater than 0`）；恢复后 `board-scenes-layout.test.ts` **136/136 PASS**，恢复文件 blob `a90a490` 与补丁新侧一致。→ 新断言不是"拿引擎自证"，且确实能拦住原 P2。
+
+### 13.4 门禁
+
+`build:core` 0；`precheck` **0**；core 1315 + viz **2511** = **3826**；`count:check` 13 数字/3 标记一致；bundle 首屏 14.6/70 kB；publish packed 582.2/976.6 kB；selfcheck **11/11 PASS**。
+
+证据：[08-delta-p2-fix.txt](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/08-delta-p2-fix.txt)、[delta-precheck.log](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/delta-precheck.log)、[delta-alpha-p2.json](computer:///workspace/physical-modelvis-878hf08y/stage2-acceptance/evidence/delta-alpha-p2.json)
+
+### 13.5 最终结论
+
+- **WP04：PASS**（原 P2 已修复、可复现回归、无回退；P3 均为既有问题，不改变结论）
+- **WP05：PASS**（无变更，前次 37/37 结论继续有效）
+- **第二阶段：PASS，可进入 WP06**；未测项仍为真机 GPU、移动端真机、Node 26、远端 CI/Pages（不计入 PASS）。

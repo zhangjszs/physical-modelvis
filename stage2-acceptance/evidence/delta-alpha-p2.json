@@ -1,0 +1,90 @@
+{
+  "base": "http://localhost:3003/",
+  "rows": [
+    {
+      "width": 1440,
+      "params": {
+        "alphaEnergy": 5,
+        "targetZ": 79
+      },
+      "css": "826x413",
+      "engineK": 9.1008,
+      "kValueText": "9.10 fm",
+      "formulaLine": [
+        "θ = 2·arctan(k/b) k = 2Ze²/(4πε₀·5Eₖ) = 9.10 fm"
+      ],
+      "substituted": 9.1,
+      "hasFive": true,
+      "independent": 9.1008,
+      "displayMatchesEngine": true,
+      "formulaMatchesEngine": true,
+      "independentMatchesEngine": true,
+      "overflow": 0,
+      "engineOk": true
+    },
+    {
+      "width": 1440,
+      "params": {
+        "alphaEnergy": 10,
+        "targetZ": 13
+      },
+      "css": "826x413",
+      "engineK": 0.7487999999999999,
+      "kValueText": "0.75 fm",
+      "formulaLine": [
+        "θ = 2·arctan(k/b) k = 2Ze²/(4πε₀·5Eₖ) = 0.75 fm"
+      ],
+      "substituted": 0.75,
+      "hasFive": true,
+      "independent": 0.7488,
+      "displayMatchesEngine": true,
+      "formulaMatchesEngine": true,
+      "independentMatchesEngine": true,
+      "overflow": 0,
+      "engineOk": true
+    },
+    {
+      "width": 320,
+      "params": {
+        "alphaEnergy": 10,
+        "targetZ": 13
+      },
+      "css": "298x460",
+      "engineK": 0.7487999999999999,
+      "kValueText": "0.75 fm",
+      "formulaLine": [
+        "θ = 2·arctan(k/b) k = 2Ze²/(4πε₀·5Eₖ)"
+      ],
+      "substituted": 0.75,
+      "hasFive": true,
+      "independent": 0.7488,
+      "displayMatchesEngine": true,
+      "formulaMatchesEngine": true,
+      "independentMatchesEngine": true,
+      "overflow": 0,
+      "engineOk": true
+    },
+    {
+      "width": 320,
+      "params": {
+        "alphaEnergy": 10,
+        "targetZ": 13
+      },
+      "css": "298x460",
+      "engineK": 0.7487999999999999,
+      "kValueText": "0.75 fm",
+      "formulaLine": [
+        "θ = 2·arctan(k/b) k = 2Ze²/(4πε₀·5Eₖ)"
+      ],
+      "substituted": 0.75,
+      "hasFive": true,
+      "independent": 0.7488,
+      "displayMatchesEngine": true,
+      "formulaMatchesEngine": true,
+      "independentMatchesEngine": true,
+      "overflow": 0,
+      "engineOk": true
+    }
+  ],
+  "pageErrors": []
+}
