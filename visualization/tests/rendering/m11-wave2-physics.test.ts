@@ -288,12 +288,26 @@ describe('M11 Wave 2: 2D/3D 与引擎单一真源回归', () => {
                 const slab = rec.filter('strokeRect').find(({ args }) => args[3] === 16);
                 expect(slab !== undefined).toBe(input.filmThickness > 0 && input.filmN > 1);
                 if (slab) {
-                    const [x, y, width, height] = slab.args.map(Number);
-                    // 薄片位于激光与双缝挡板之间、上缝光路上，尺寸随厚度增大但有上限。
-                    expect(x! + width!).toBeLessThan(900 * 0.26);
-                    expect(y! + height! / 2).toBeLessThan(300);
-                    expect(width).toBeGreaterThan(6);
-                    expect(width).toBeLessThanOrEqual(20);
+                    const [x, y, width, height] = slab.args.map(Number) as [number, number, number, number];
+                    // 双缝几何从同一帧的缝孔圆心反推（S₁/S₂ 圆弧半径 2.4 px），不硬编码布局常量。
+                    const slitArcs = rec
+                        .filter('arc')
+                        .filter(({ args }) => args[2] === 2.4)
+                        .map(({ args }) => ({ x: Number(args[0]), y: Number(args[1]) }));
+                    expect(slitArcs).toHaveLength(2);
+                    const slitX = slitArcs[0]!.x;
+                    const upperSlitY = Math.min(...slitArcs.map(point => point.y));
+                    const slabW = Math.min(20, 6 + input.filmThickness * 8);
+                    // ① 尺寸：宽 = min(20, 6 + 8t)、高固定 16 px（厚度编码在宽度里，不超上限）。
+                    expect(width).toBeCloseTo(slabW, 10);
+                    expect(height).toBe(16);
+                    // ② 水平：右边缘贴住挡板左侧 8 px，整体在挡板之前。
+                    expect(x + width).toBeCloseTo(slitX - 8, 10);
+                    expect(x).toBeLessThan(slitX);
+                    // ③ 竖直：以 S₁ 为中心上下各 8 px，必然覆盖上缝光轴。
+                    expect(y).toBeCloseTo(upperSlitY - 10, 10);
+                    expect(y).toBeLessThan(upperSlitY);
+                    expect(y + height).toBeGreaterThan(upperSlitY);
                 }
                 const rig = waveOpticsRig.buildEquipment(new THREE.Scene(), input, result).handles as typeof hBase;
                 const positions = rig.fringeGroup.children

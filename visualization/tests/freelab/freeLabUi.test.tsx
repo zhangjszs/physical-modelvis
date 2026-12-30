@@ -120,3 +120,63 @@ describe('FreeLab UI', () => {
         expect(link.value.startsWith('http')).toBe(true);
     });
 });
+
+describe('FreeLab UI · 验收修正（D1 / D2 / D3 / D4 / D6）', () => {
+    beforeEach(resetStore);
+
+    it('D1 勾选全局阻尼后系数输入不再禁用，且自动带上有效系数', () => {
+        render(<FreeLab />);
+        const dampingBox = screen.getByRole('checkbox', { name: /全局阻尼/ }) as HTMLInputElement;
+        expect(dampingBox.checked).toBe(false);
+        fireEvent.click(dampingBox);
+        expect(dampingBox.checked).toBe(true);
+        const coefficient = screen.getByRole('spinbutton', { name: '阻尼系数 c 数值输入' }) as HTMLInputElement;
+        expect(coefficient.disabled).toBe(false);
+        expect(Number(coefficient.value)).toBeGreaterThan(0);
+        expect(state().config.environment.damping.enabled).toBe(true);
+
+        fireEvent.change(coefficient, { target: { value: '0.8' } });
+        fireEvent.click(screen.getByRole('checkbox', { name: /全局阻尼/ }));
+        fireEvent.click(screen.getByRole('checkbox', { name: /全局阻尼/ }));
+        expect(state().config.environment.damping.coefficient).toBeCloseTo(0.8, 12);
+    });
+
+    it('D2/D3 误差表显示「机器精度」并在配置变化后消失', async () => {
+        render(<FreeLab />);
+        await act(async () => {
+            fireEvent.click(screen.getByRole('button', { name: '运行误差对比（参考解 = 解析解）' }));
+        });
+        const table = screen.getByTestId('free-lab-comparison');
+        // 逐单元格断言：RK4 的 5 档实测阶必须都显示「机器精度」，且不出现负数阶
+        const orderCells = [...table.querySelectorAll('td[data-numeric]')].map(cell => cell.textContent ?? '');
+        expect(orderCells.filter(text => text === '机器精度')).toHaveLength(5);
+        expect(orderCells.some(text => text.startsWith('-'))).toBe(false);
+        expect(screen.getByTestId('free-lab-machine-precision').textContent).toContain('双精度');
+
+        await act(async () => {
+            fireEvent.click(screen.getByRole('checkbox', { name: '地面' }));
+        });
+        expect(screen.queryByTestId('free-lab-comparison')).toBeNull();
+        expect(screen.queryByTestId('free-lab-machine-precision')).toBeNull();
+        expect(screen.getByText(/解析解不可用/)).not.toBeNull();
+    });
+
+    it('D4 质量输入 0 时夹取有可见提示，不是静默改数', () => {
+        render(<FreeLab />);
+        const massInput = screen.getByRole('spinbutton', { name: '质量 m 数值输入' });
+        fireEvent.change(massInput, { target: { value: '0' } });
+        const notice = screen.getByTestId('free-lab-notice');
+        expect(notice.textContent).toContain('已调整到允许范围');
+        expect(notice.textContent).toContain('质量 m');
+        expect(state().config.bodies[0]!.mass).toBe(0.1);
+    });
+
+    it('D6 提供「适配内容」按钮，取景后物体位置不变', () => {
+        render(<FreeLab />);
+        const before = state().config.bodies[0]!.position;
+        const fit = screen.getByRole('button', { name: '适配内容' });
+        fireEvent.click(fit);
+        expect(state().config.bodies[0]!.position).toEqual(before);
+        expect(state().time).toBe(0);
+    });
+});

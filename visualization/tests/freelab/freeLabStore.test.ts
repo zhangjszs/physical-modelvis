@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { FREE_LAB_CONFIG_CODEC } from 'physics-core';
+import { FREE_LAB_CONFIG_CODEC, FREE_LAB_MEASUREMENT } from 'physics-core';
 import { FREE_LAB_HISTORY_LIMIT, freeLabDefaultConfig, useFreeLabStore } from '../../src/store/freeLabStore';
 
 /**
@@ -287,5 +287,101 @@ describe('freeLabStore · 同配置可复现', () => {
         state().setSolver('analytical');
         expect(sample()).toEqual(analytical);
         expect(state().simulation!.meta.sampleCount).toBe(freeLabDefaultConfig().time.sampleCount);
+    });
+});
+
+describe('freeLabStore · 全局阻尼（修正 D1）', () => {
+    beforeEach(resetStore);
+
+    it('勾选阻尼自动给有效系数，不再"点了就弹回"', () => {
+        expect(state().config.environment.damping.enabled).toBe(false);
+        state().setDamping({ enabled: true });
+        expect(state().config.environment.damping.enabled).toBe(true);
+        expect(state().config.environment.damping.coefficient).toBeGreaterThan(0);
+        expect(state().notice).toBeNull();
+    });
+
+    it('调系数后播放出现阻尼衰减（机械能下降、诊断标耗散）', () => {
+        state().setDamping({ enabled: true });
+        state().setDamping({ coefficient: 0.8 });
+        const config = state().config;
+        const simulation = state().simulation!;
+        const energyAt = (t: number): number =>
+            FREE_LAB_MEASUREMENT.measure(config, simulation, t, ['energy-meter']).find(
+                value => value.quantity === 'mechanical-energy'
+            )!.value;
+        expect(energyAt(1.5)).toBeLessThan(energyAt(0) - 1);
+        expect(simulation.diagnostics.energy.dissipative).toBe(true);
+    });
+
+    it('取消再开启不丢系数；系数被清成 0 后开启恢复上次非零值', () => {
+        state().setDamping({ enabled: true });
+        state().setDamping({ coefficient: 0.8 });
+        state().setDamping({ enabled: false });
+        state().setDamping({ enabled: true });
+        expect(state().config.environment.damping.coefficient).toBeCloseTo(0.8, 12);
+
+        state().setDamping({ enabled: false });
+        state().setDamping({ coefficient: 0 });
+        state().setDamping({ enabled: true });
+        expect(state().config.environment.damping.coefficient).toBeCloseTo(0.8, 12);
+        expect(state().notice).toBeNull();
+    });
+
+    it('JSON 里 enabled:true + coefficient:0 仍按字段路径拒绝', () => {
+        const parsed = JSON.parse(state().exportJson()) as {
+            environment: { damping: { enabled: boolean; coefficient: number } };
+        };
+        parsed.environment.damping = { enabled: true, coefficient: 0 };
+        state().importJson(JSON.stringify(parsed), 'reject');
+        expect(state().notice?.kind).toBe('error');
+        expect(state().notice?.paths?.some(path => path.startsWith('environment.damping.coefficient'))).toBe(true);
+        // 被拒绝后落库配置仍是原来的（阻尼关闭）
+        expect(state().config.environment.damping.enabled).toBe(false);
+    });
+});
+
+describe('freeLabStore · 误差表不残留（修正 D2）', () => {
+    beforeEach(resetStore);
+
+    it('配置一变即清空误差表，避免误读旧结果', () => {
+        state().runComparison();
+        expect(state().comparison).not.toBeNull();
+        state().setGround({ enabled: true });
+        expect(state().comparison).toBeNull();
+        expect(state().comparisonError).toBeNull();
+    });
+
+    it('切换算法同样清空误差表（表只对产生它的算法组合有效）', () => {
+        state().runComparison();
+        expect(state().comparison).not.toBeNull();
+        state().setSolver('euler');
+        expect(state().comparison).toBeNull();
+    });
+
+    it('解析解不可用时重新对比给出理由且不产生表', () => {
+        state().setGround({ enabled: true });
+        state().runComparison();
+        expect(state().comparison).toBeNull();
+        expect(state().comparisonError).toContain('独立参考解');
+    });
+});
+
+describe('freeLabStore · 越界提示与取景（修正 D4 / D6）', () => {
+    beforeEach(resetStore);
+
+    it('notifyAdjusted 写入可见提示（供数值控件夹取时调用）', () => {
+        state().notifyAdjusted('质量 m 已调整到允许范围 0.1–10 kg（输入 0，采用 0.1）');
+        expect(state().notice?.kind).toBe('info');
+        expect(state().notice?.message).toContain('已调整到允许范围');
+    });
+
+    it('fitContent 重新取景：不改配置、回到 t=0、结果仍在', () => {
+        state().seek(0.5);
+        const before = state().exportJson();
+        state().fitContent();
+        expect(state().exportJson()).toBe(before);
+        expect(state().time).toBe(0);
+        expect(state().simulation).not.toBeNull();
     });
 });

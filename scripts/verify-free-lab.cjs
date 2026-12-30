@@ -86,21 +86,58 @@ function defaultLabConfig() {
  * 由引擎场景 + 画布尺寸反推物体在屏幕上的位置（用于精确点击/拖拽）。
  * `patch` 传入页面当前的位置/初速，保证投影与页面看到的一致（视口由轨迹决定）。
  */
+
+/** 与 visualization/src/components/free-lab/freeLabCanvas.ts 的 fitViewport 同步（最小视野 4 m × 3 m + 8% 边距） */
+function fitViewport(base, points = [], minSpan = { x: 4, y: 3 }) {
+    let { minX, maxX, minY, maxY } = base;
+    for (const point of points) {
+        minX = Math.min(minX, point.x);
+        maxX = Math.max(maxX, point.x);
+        minY = Math.min(minY, point.y);
+        maxY = Math.max(maxY, point.y);
+    }
+    if (maxX - minX < minSpan.x) {
+        const center = (minX + maxX) / 2;
+        minX = center - minSpan.x / 2;
+        maxX = center + minSpan.x / 2;
+    }
+    if (maxY - minY < minSpan.y) {
+        const center = (minY + maxY) / 2;
+        minY = center - minSpan.y / 2;
+        maxY = center + minSpan.y / 2;
+    }
+    const marginX = (maxX - minX) * 0.08;
+    const marginY = (maxY - minY) * 0.08;
+    return { minX: minX - marginX, maxX: maxX + marginX, minY: minY - marginY, maxY: maxY + marginY };
+}
+
 function projectBody(width, height, patch = {}) {
     const base = defaultLabConfig();
     const config = { ...base, bodies: [{ ...base.bodies[0], ...patch }] };
     const simulation = core.runFreeLab(config, { solver: 'analytical' });
     const scene = core.buildFreeLabScene(config, simulation);
-    const spanX = scene.viewport.maxX - scene.viewport.minX;
-    const spanY = scene.viewport.maxY - scene.viewport.minY;
+    const body = config.bodies[0];
+    // 与前端 freeLabCanvas.fitViewport 同一口径：内容 ∪ 物体位置 ∪ 最小 4 m × 3 m ∪ 8% 边距
+    const view = fitViewport(scene.viewport, [body.position]);
+    const spanX = view.maxX - view.minX;
+    const spanY = view.maxY - view.minY;
     const scale = Math.min(width / spanX, height / spanY);
     const offsetX = (width - spanX * scale) / 2;
     const offsetY = (height - spanY * scale) / 2;
-    const body = config.bodies[0];
     return {
-        x: offsetX + (body.position.x - scene.viewport.minX) * scale,
-        y: height - offsetY - (body.position.y - scene.viewport.minY) * scale
+        x: offsetX + (body.position.x - view.minX) * scale,
+        y: height - offsetY - (body.position.y - view.minY) * scale
     };
+}
+
+/** 读取读数表里某个标签的数值（第一行匹配） */
+async function readoutValue(page, label) {
+    return page.evaluate(label => {
+        const rows = [...document.querySelectorAll('[data-testid="free-lab-readouts"] li')];
+        const row = rows.find(item => item.querySelector('span')?.textContent?.trim() === label);
+        const text = row?.querySelector('strong')?.textContent ?? '';
+        return Number(text.replace(/[^-0-9.eE+]/g, ''));
+    }, label);
 }
 
 async function canvasDataUrl(page) {
@@ -390,6 +427,103 @@ async function runFunctionalFlow(browser, errors) {
     );
     await shared.screenshot({ path: path.join(OUT_DIR, 'free-lab-shared.png') });
     await shared.close();
+
+    // ── 回到默认配置：误差表在自由落体（解析解可用）下才体现"机器精度" ────
+    await page.getByRole('button', { name: '清空重来' }).click();
+    await page.waitForTimeout(300);
+    await page.getByRole('button', { name: '运行误差对比（参考解 = 解析解）' }).click();
+    await page.getByTestId('free-lab-comparison').waitFor({ timeout: 20000 });
+
+    // ── D3：机器精度行不显示负数阶 ──────────────────────────────────────
+    const machineHint = await page.getByTestId('free-lab-machine-precision').count();
+    const orderCells = await page
+        .locator('[data-testid="free-lab-comparison"] tbody tr td:nth-child(4)')
+        .allInnerTexts();
+    record(
+        '误差',
+        'RK4 误差到机器精度时标注「机器精度」而不是负数阶',
+        machineHint === 1 && orderCells.includes('机器精度') && !orderCells.some(text => text.startsWith('-')),
+        orderCells.join(',')
+    );
+
+    // ── D2：配置变化后旧误差表清空并给出原因 ─────────────────────────────
+    await page.getByRole('checkbox', { name: '地面' }).click();
+    await page.waitForTimeout(250);
+    const tableAfterChange = await page.getByTestId('free-lab-comparison').count();
+    const reasonText = await page.locator('.free-lab-hint-warn').first().innerText();
+    record(
+        '误差',
+        '配置变化即清空误差表并说明原因（不误导旧结果）',
+        tableAfterChange === 0 && reasonText.includes('解析解不可用'),
+        reasonText.split('\n')[0]
+    );
+    await page.getByRole('checkbox', { name: '地面' }).click();
+    await page.waitForTimeout(250);
+
+    // ── D1：全局阻尼勾选后不再死锁，播放出现真实衰减 ─────────────────────
+    await page.getByRole('checkbox', { name: /全局阻尼/ }).click();
+    await page.waitForTimeout(250);
+    const coefficient = page.getByRole('spinbutton', { name: '阻尼系数 c 数值输入', exact: true });
+    const coefficientEnabled = await coefficient.isEnabled();
+    const coefficientValue = Number(await coefficient.inputValue());
+    const energyBefore = await readoutValue(page, '总机械能');
+    await page.getByRole('button', { name: '播放' }).click();
+    await page.waitForTimeout(600);
+    await page.getByRole('button', { name: '暂停' }).click();
+    await page.waitForTimeout(150);
+    const energyAfter = await readoutValue(page, '总机械能');
+    record(
+        '阻尼',
+        '勾选全局阻尼自动给有效系数且输入可用',
+        coefficientEnabled &&
+            coefficientValue > 0 &&
+            (await page.getByRole('checkbox', { name: /全局阻尼/ }).isChecked()),
+        `c=${coefficientValue}`
+    );
+    record(
+        '阻尼',
+        '播放后系统机械能下降（真实阻尼衰减）',
+        Number.isFinite(energyBefore) && Number.isFinite(energyAfter) && energyAfter < energyBefore - 1e-3,
+        `${energyBefore} → ${energyAfter}`
+    );
+    await page.getByRole('button', { name: '重置' }).click();
+
+    // ── D4：越界夹取必须有可见提示 ───────────────────────────────────────
+    const massSpin = page.getByRole('spinbutton', { name: '质量 m 数值输入', exact: true });
+    await massSpin.fill('0');
+    await page.waitForTimeout(250);
+    const clampNotice = await page.getByTestId('free-lab-notice').innerText();
+    record(
+        '编辑',
+        '质量输入 0 有可见夹取提示（不静默改数）',
+        clampNotice.includes('已调整到允许范围') && Number(await massSpin.inputValue()) > 0,
+        clampNotice.split('\n')[0]
+    );
+
+    // ── D6：默认视野不再只有 ±0.5 m，拖拽可越过旧夹取边界 ────────────────
+    await page.getByRole('button', { name: '清空重来' }).click();
+    await page.getByRole('button', { name: '重置' }).click();
+    await page.waitForTimeout(300);
+    const boxDrag = await page.locator('[data-testid="free-lab-canvas"]').boundingBox();
+    const anchorPoint = projectBody(boxDrag.width, boxDrag.height);
+    await page.mouse.move(boxDrag.x + anchorPoint.x, boxDrag.y + anchorPoint.y);
+    await page.mouse.down();
+    await page.mouse.move(boxDrag.x + anchorPoint.x + 320, boxDrag.y + anchorPoint.y, { steps: 12 });
+    await page.mouse.up();
+    await page.waitForTimeout(300);
+    const draggedFar = Number(
+        await page.getByRole('spinbutton', { name: '位置 x 数值输入', exact: true }).inputValue()
+    );
+    await page.getByRole('button', { name: '适配内容' }).click();
+    await page.waitForTimeout(250);
+    const afterFit = Number(await page.getByRole('spinbutton', { name: '位置 x 数值输入', exact: true }).inputValue());
+    record(
+        '取景',
+        '拖拽可越过旧 ±0.5 m 夹取边界，且「适配内容」不改配置',
+        draggedFar > 0.6 && Math.abs(afterFit - draggedFar) < 1e-9,
+        `拖到 x=${draggedFar}，取景后仍 x=${afterFit}`
+    );
+    await page.screenshot({ path: path.join(OUT_DIR, 'free-lab-fit-content.png') });
 
     // ── 返回教材实验：123 场景导航不受影响 ──────────────────────────────
     await page.getByRole('button', { name: '← 返回教材实验' }).click();

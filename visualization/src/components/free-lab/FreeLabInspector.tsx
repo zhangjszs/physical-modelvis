@@ -3,8 +3,10 @@ import { freeLabAvailability } from 'physics-core';
 import type { SolverKind } from 'physics-core';
 import { useFreeLabStore } from '../../store/freeLabStore';
 import { NumberField } from '../common/NumberField';
+import type { NumberFieldProps } from '../common/NumberField';
 import { PanelSection } from '../common/PanelSection';
 import { FREE_LAB_TOOL_LIST } from './freeLabMeasure';
+import { describeObservedOrder } from './freeLabComparison';
 
 /**
  * 自由实验台（WP07 增量 3）— 右侧检查器。
@@ -14,6 +16,28 @@ import { FREE_LAB_TOOL_LIST } from './freeLabMeasure';
  * 两个控件读同一个值、写同一条路径；越界/矛盾（如重力开启但 g=0）会被拒绝并在
  * 面板顶部给出带字段路径的提示。
  */
+
+/**
+ * 带"越界可见反馈"的数值控件（验收 D4）。
+ *
+ * `NumberField` 在 slider 模式下会把越界值截到 [min,max]。静默截断的后果是
+ * "输入 0 kg 变成 0.1 kg 却没有任何提示"，所以实验台统一换成这个包装：
+ * 发生截断时把原始值与落库值一起写进提示条。
+ */
+function LabField(props: NumberFieldProps) {
+    const notifyAdjusted = useFreeLabStore(s => s.notifyAdjusted);
+    const { label, min, max, unit } = props;
+    return (
+        <NumberField
+            {...props}
+            onClamp={(raw, clamped) =>
+                notifyAdjusted(
+                    `${label} 已调整到允许范围 ${min}–${max}${unit ? ` ${unit}` : ''}（输入 ${raw}，采用 ${clamped}）`
+                )
+            }
+        />
+    );
+}
 
 const SOLVER_LABEL: Record<string, string> = {
     analytical: '解析解（analytical）',
@@ -49,7 +73,7 @@ function BodyEditor() {
             </label>
             {body && (
                 <div onPointerDown={beginGesture} className="free-lab-field-group">
-                    <NumberField
+                    <LabField
                         label="质量 m"
                         unit="kg"
                         value={body.mass}
@@ -58,7 +82,7 @@ function BodyEditor() {
                         step={0.1}
                         onChange={value => updateBody(body.id, { mass: value })}
                     />
-                    <NumberField
+                    <LabField
                         label="半径 r"
                         unit="m"
                         value={body.radius}
@@ -67,7 +91,7 @@ function BodyEditor() {
                         step={0.01}
                         onChange={value => updateBody(body.id, { radius: value })}
                     />
-                    <NumberField
+                    <LabField
                         label="位置 x"
                         unit="m"
                         value={body.position.x}
@@ -76,7 +100,7 @@ function BodyEditor() {
                         step={0.05}
                         onChange={value => updateBody(body.id, { position: { ...body.position, x: value } })}
                     />
-                    <NumberField
+                    <LabField
                         label="高度 y"
                         unit="m"
                         value={body.position.y}
@@ -85,7 +109,7 @@ function BodyEditor() {
                         step={0.05}
                         onChange={value => updateBody(body.id, { position: { ...body.position, y: value } })}
                     />
-                    <NumberField
+                    <LabField
                         label="水平初速 vx"
                         unit="m/s"
                         value={body.velocity.x}
@@ -94,7 +118,7 @@ function BodyEditor() {
                         step={0.1}
                         onChange={value => updateBody(body.id, { velocity: { ...body.velocity, x: value } })}
                     />
-                    <NumberField
+                    <LabField
                         label="竖直初速 vy"
                         unit="m/s"
                         value={body.velocity.y}
@@ -160,7 +184,7 @@ function EnvironmentEditor() {
                     />
                     <span>重力</span>
                 </label>
-                <NumberField
+                <LabField
                     label="重力加速度 g"
                     unit="m/s²"
                     value={environment.gravity.value}
@@ -178,7 +202,7 @@ function EnvironmentEditor() {
                     />
                     <span>全局阻尼 F = −c·v</span>
                 </label>
-                <NumberField
+                <LabField
                     label="阻尼系数 c"
                     unit="kg/s"
                     value={environment.damping.coefficient}
@@ -196,7 +220,7 @@ function EnvironmentEditor() {
                     />
                     <span>地面</span>
                 </label>
-                <NumberField
+                <LabField
                     label="地面高度 y"
                     unit="m"
                     value={environment.ground.y}
@@ -206,7 +230,7 @@ function EnvironmentEditor() {
                     disabled={!environment.ground.enabled}
                     onChange={value => setGround({ y: value })}
                 />
-                <NumberField
+                <LabField
                     label="动摩擦因数 μ"
                     unit=""
                     value={environment.ground.friction}
@@ -216,7 +240,7 @@ function EnvironmentEditor() {
                     disabled={!environment.ground.enabled}
                     onChange={value => setGround({ friction: value })}
                 />
-                <NumberField
+                <LabField
                     label="地面恢复系数 e"
                     unit=""
                     value={environment.ground.restitution}
@@ -234,7 +258,7 @@ function EnvironmentEditor() {
                     />
                     <span>物体间碰撞</span>
                 </label>
-                <NumberField
+                <LabField
                     label="碰撞恢复系数 e"
                     unit=""
                     value={collisions.restitution}
@@ -289,7 +313,7 @@ function SpringEditor() {
                             删除
                         </button>
                     </div>
-                    <NumberField
+                    <LabField
                         label={`${spring.label} 劲度 k`}
                         unit="N/m"
                         value={spring.stiffness}
@@ -298,7 +322,7 @@ function SpringEditor() {
                         step={1}
                         onChange={value => updateSpring(spring.id, { stiffness: value })}
                     />
-                    <NumberField
+                    <LabField
                         label={`${spring.label} 原长 L₀`}
                         unit="m"
                         value={spring.naturalLength}
@@ -307,7 +331,7 @@ function SpringEditor() {
                         step={0.05}
                         onChange={value => updateSpring(spring.id, { naturalLength: value })}
                     />
-                    <NumberField
+                    <LabField
                         label={`${spring.label} 轴向阻尼 b`}
                         unit="N·s/m"
                         value={spring.damping}
@@ -316,7 +340,7 @@ function SpringEditor() {
                         step={0.05}
                         onChange={value => updateSpring(spring.id, { damping: value })}
                     />
-                    <NumberField
+                    <LabField
                         label={`${spring.label} 锚点 x`}
                         unit="m"
                         value={spring.anchor.x}
@@ -325,7 +349,7 @@ function SpringEditor() {
                         step={0.05}
                         onChange={value => updateSpring(spring.id, { anchor: { ...spring.anchor, x: value } })}
                     />
-                    <NumberField
+                    <LabField
                         label={`${spring.label} 锚点 y`}
                         unit="m"
                         value={spring.anchor.y}
@@ -390,7 +414,7 @@ function SolverPanel() {
                 </p>
             )}
             <div onPointerDown={beginGesture}>
-                <NumberField
+                <LabField
                     label="内部子步数 substeps"
                     unit=""
                     value={substeps}
@@ -415,7 +439,7 @@ function SolverPanel() {
                 运行误差对比（参考解 = 解析解）
             </button>
             {comparisonError && <p className="free-lab-hint free-lab-hint-warn">{comparisonError}</p>}
-            {comparison && (
+            {comparison && reference.available && (
                 <div className="free-lab-comparison" data-testid="free-lab-comparison">
                     <p className="free-lab-hint">
                         参考分支 {comparison.reference.branch} · 配置指纹 {comparison.reference.configHash}
@@ -430,19 +454,30 @@ function SolverPanel() {
                             </tr>
                         </thead>
                         <tbody>
-                            {comparison.cases.map(item => (
-                                <tr key={`${item.solver}-${item.substeps}`}>
-                                    <td>{item.solver}</td>
-                                    <td>{item.substeps}</td>
-                                    <td>{item.maxPositionError.toExponential(3)}</td>
-                                    <td>{item.observedOrder === null ? '—' : item.observedOrder.toFixed(3)}</td>
-                                </tr>
-                            ))}
+                            {comparison.cases.map(item => {
+                                const order = describeObservedOrder(item);
+                                return (
+                                    <tr key={`${item.solver}-${item.substeps}`}>
+                                        <td>{item.solver}</td>
+                                        <td>{item.substeps}</td>
+                                        <td>{item.maxPositionError.toExponential(3)}</td>
+                                        <td title={order.hint ?? undefined} data-numeric={order.numeric ? '1' : '0'}>
+                                            {order.text}
+                                        </td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                     <p className="free-lab-hint">
                         排序（substeps=1）：{comparison.ranking.map(item => `${item.solver}#${item.rank}`).join(' · ')}
                     </p>
+                    {comparison.cases.some(item => !describeObservedOrder(item).numeric) && (
+                        <p className="free-lab-hint" data-testid="free-lab-machine-precision">
+                            标「机器精度」的行：最大误差已在双精度舍入量级（≈1e-14 m），实测阶是两个舍入噪声相除，
+                            没有物理意义；把 substeps 调小或换用有截断误差的配置（如带阻尼）才能看到真实阶数。
+                        </p>
+                    )}
                 </div>
             )}
         </PanelSection>

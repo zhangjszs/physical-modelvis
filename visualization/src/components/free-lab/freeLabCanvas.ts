@@ -50,6 +50,53 @@ export function createProjection(viewport: RenderScene['viewport'], width: numbe
     };
 }
 
+export interface FitSpan {
+    readonly x: number;
+    readonly y: number;
+}
+
+/** 默认最小视野（米）：自由落体的轨迹是一条竖线，x 方向若只按内容取景会缩到 ±0.5 m */
+export const FREE_LAB_MIN_FIT_SPAN: FitSpan = { x: 4, y: 3 };
+
+/**
+ * 取景：内容包围盒 ∪ 参考点 ∪ 最小视野，再留 8% 边距。
+ *
+ * 为什么需要它（验收 D6）：引擎的 `viewport` 只框住轨迹，竖直自由落体的 x 跨度是 0，
+ * 于是视口退化成 x ∈ [-0.5, 0.5]，画布拖拽一出手就被夹住。这里给一个最小 4 m × 3 m
+ * 的视野，并把"当前各体位置"并进来 —— 拖拽过程中视野随物体自动扩张，松手重解后由
+ * 引擎内容包围盒接管。纯函数，可在 Node 里逐值断言。
+ */
+export function fitViewport(
+    base: RenderScene['viewport'],
+    points: readonly Vector2D[] = [],
+    minSpan: FitSpan = FREE_LAB_MIN_FIT_SPAN
+): RenderScene['viewport'] {
+    let minX = base.minX;
+    let maxX = base.maxX;
+    let minY = base.minY;
+    let maxY = base.maxY;
+    for (const point of points) {
+        if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
+        minX = Math.min(minX, point.x);
+        maxX = Math.max(maxX, point.x);
+        minY = Math.min(minY, point.y);
+        maxY = Math.max(maxY, point.y);
+    }
+    if (maxX - minX < minSpan.x) {
+        const center = (minX + maxX) / 2;
+        minX = center - minSpan.x / 2;
+        maxX = center + minSpan.x / 2;
+    }
+    if (maxY - minY < minSpan.y) {
+        const center = (minY + maxY) / 2;
+        minY = center - minSpan.y / 2;
+        maxY = center + minSpan.y / 2;
+    }
+    const marginX = (maxX - minX) * 0.08;
+    const marginY = (maxY - minY) * 0.08;
+    return { minX: minX - marginX, maxX: maxX + marginX, minY: minY - marginY, maxY: maxY + marginY };
+}
+
 export interface FreeLabCanvasTheme {
     readonly background: string;
     readonly grid: string;
@@ -259,31 +306,39 @@ export interface DrawFreeLabOptions {
     /** 系统级读数（画布左上角 HUD） */
     readonly systemReadouts?: readonly string[];
     readonly selectedBodyId?: string | null;
+    /**
+     * 视口覆盖（默认用 `scene.viewport`）。
+     *
+     * 舞台会传 `fitViewport(...)` 的结果：绘制、网格、命中测试必须用**同一个**视口，
+     * 否则"看到的位置"和"点得到的位置"会错位。
+     */
+    readonly viewport?: RenderScene['viewport'];
 }
 
 /** 画一帧（纯绘制：不读 store、不读时钟） */
 export function drawFreeLabScene(ctx: CanvasRenderingContext2D, options: DrawFreeLabOptions): void {
     const { scene, width, height } = options;
     const theme = FREE_LAB_CANVAS_THEMES[options.theme];
-    const projection = createProjection(scene.viewport, width, height);
+    const viewport = options.viewport ?? scene.viewport;
+    const projection = createProjection(viewport, width, height);
 
     ctx.setLineDash([]);
     ctx.fillStyle = theme.background;
     ctx.fillRect(0, 0, width, height);
 
     // 网格：步长按当前缩放选，保证格子在 40–160 px 之间
-    const step = niceGridStep(scene.viewport.maxX - scene.viewport.minX, width);
-    const startX = Math.ceil(scene.viewport.minX / step) * step;
-    const startY = Math.ceil(scene.viewport.minY / step) * step;
+    const step = niceGridStep(viewport.maxX - viewport.minX, width);
+    const startX = Math.ceil(viewport.minX / step) * step;
+    const startY = Math.ceil(viewport.minY / step) * step;
     ctx.strokeStyle = theme.grid;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    for (let x = startX; x <= scene.viewport.maxX; x += step) {
+    for (let x = startX; x <= viewport.maxX; x += step) {
         const screen = projection.toScreen({ x, y: 0 });
         ctx.moveTo(screen.x, 0);
         ctx.lineTo(screen.x, height);
     }
-    for (let y = startY; y <= scene.viewport.maxY; y += step) {
+    for (let y = startY; y <= viewport.maxY; y += step) {
         const screen = projection.toScreen({ x: 0, y });
         ctx.moveTo(0, screen.y);
         ctx.lineTo(width, screen.y);
@@ -294,12 +349,12 @@ export function drawFreeLabScene(ctx: CanvasRenderingContext2D, options: DrawFre
     ctx.strokeStyle = theme.axis;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    if (scene.viewport.minX <= 0 && scene.viewport.maxX >= 0) {
+    if (viewport.minX <= 0 && viewport.maxX >= 0) {
         const originX = projection.toScreen({ x: 0, y: 0 }).x;
         ctx.moveTo(originX, 0);
         ctx.lineTo(originX, height);
     }
-    if (scene.viewport.minY <= 0 && scene.viewport.maxY >= 0) {
+    if (viewport.minY <= 0 && viewport.maxY >= 0) {
         const originY = projection.toScreen({ x: 0, y: 0 }).y;
         ctx.moveTo(0, originY);
         ctx.lineTo(width, originY);

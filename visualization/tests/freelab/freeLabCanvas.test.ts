@@ -3,8 +3,10 @@ import { buildFreeLabScene, runFreeLab } from 'physics-core';
 import { createRecordingCanvas } from '../utils/canvasMock';
 import {
     FREE_LAB_CANVAS_THEMES,
+    FREE_LAB_MIN_FIT_SPAN,
     createProjection,
     drawFreeLabScene,
+    fitViewport,
     hitTestBody,
     niceGridStep
 } from '../../src/components/free-lab/freeLabCanvas';
@@ -109,5 +111,42 @@ describe('freeLabCanvas · 命中测试', () => {
         const center = projection.toScreen(circle.kind === 'circle' ? circle.center : { x: 0, y: 0 });
         expect(hitTestBody(scene, projection, center)).toBe('b1');
         expect(hitTestBody(scene, projection, { x: center.x + 400, y: center.y + 300 })).toBeNull();
+    });
+});
+
+describe('freeLabCanvas · 取景（修正 D6）', () => {
+    it('最小视野 4 m × 3 m：竖直自由落体不再退化成 x ∈ ±0.5 m', () => {
+        const fitted = fitViewport({ minX: -0.5, maxX: 0.5, minY: -9.9, maxY: 1.5 });
+        expect(fitted.maxX - fitted.minX).toBeGreaterThanOrEqual(FREE_LAB_MIN_FIT_SPAN.x);
+        expect(fitted.maxY - fitted.minY).toBeGreaterThanOrEqual(FREE_LAB_MIN_FIT_SPAN.y);
+        // 中心保持在原内容中心（0），只向两侧扩张
+        expect((fitted.minX + fitted.maxX) / 2).toBeCloseTo(0, 10);
+        expect(fitted.maxX).toBeGreaterThan(1.5);
+        // 原内容仍完整在内
+        expect(fitted.minY).toBeLessThanOrEqual(-9.9);
+        expect(fitted.maxY).toBeGreaterThanOrEqual(1.5);
+    });
+
+    it('给定点（拖拽中的物体）会被并进视野，且在边界内留 8% 边距', () => {
+        const fitted = fitViewport({ minX: -2, maxX: 2, minY: -1, maxY: 2 }, [{ x: 10, y: 5 }]);
+        expect(fitted.maxX).toBeGreaterThan(10);
+        expect(fitted.maxY).toBeGreaterThan(5);
+        // 内容跨度 12 m（-2..10），上下左右各留 8% 边距 = 0.96 m
+        expect(fitted.maxX - 10).toBeCloseTo(0.96, 10);
+        expect(-2 - fitted.minX).toBeCloseTo(0.96, 10);
+        // 非有限点被忽略，不影响取景
+        const ignoreNaN = fitViewport({ minX: -2, maxX: 2, minY: -1, maxY: 2 }, [{ x: Number.NaN, y: 0 }]);
+        expect(ignoreNaN).toEqual(fitViewport({ minX: -2, maxX: 2, minY: -1, maxY: 2 }));
+    });
+
+    it('绘制与命中测试使用同一份覆盖视口（否则"看到的位置"和"点得到的位置"会错位）', () => {
+        const override = { minX: -2, maxX: 2, minY: -2, maxY: 2 };
+        const recording = createRecordingCanvas({ width: 400, height: 400 });
+        drawFreeLabScene(recording.ctx, { scene, width: 400, height: 400, theme: 'light', viewport: override });
+        // 视口 4×4 → scale 100，原点在 (200,200)；物体初始 (0,1) → (200,100)
+        const arcs = recording.filter('arc').map(({ args }) => args);
+        expect(arcs.some(args => args[0] === 200 && args[1] === 100 && args[2] === 10)).toBe(true);
+        const projection = createProjection(override, 400, 400);
+        expect(hitTestBody(scene, projection, { x: 200, y: 100 })).toBe('b1');
     });
 });

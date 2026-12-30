@@ -4,7 +4,7 @@ import type { Vector2D } from 'physics-core';
 import { useFreeLabStore } from '../../store/freeLabStore';
 import { useSimulationStore } from '../../store/simulationStore';
 import { groupReadings } from './freeLabMeasure';
-import { createProjection, drawFreeLabScene, hitTestBody } from './freeLabCanvas';
+import { createProjection, drawFreeLabScene, fitViewport, hitTestBody } from './freeLabCanvas';
 
 /**
  * 自由实验台（WP07 增量 3）— 2D 舞台。
@@ -51,6 +51,7 @@ export function FreeLabStage() {
     const endGesture = useFreeLabStore(s => s.endGesture);
     const moveBodyLive = useFreeLabStore(s => s.moveBodyLive);
     const updateBody = useFreeLabStore(s => s.updateBody);
+    const fitContent = useFreeLabStore(s => s.fitContent);
     const theme = useSimulationStore(s => s.theme);
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -74,9 +75,20 @@ export function FreeLabStage() {
         [simulation]
     );
     const grouped = useMemo(() => groupReadings(readings), [readings]);
+    // 取景 = 引擎内容包围盒 ∪ 当前各体位置 ∪ 最小 4 m × 3 m（见 fitViewport 注释 / 验收 D6）
+    const viewport = useMemo(
+        () =>
+            scene
+                ? fitViewport(
+                      scene.viewport,
+                      (frame?.bodies ?? []).map(body => body.position)
+                  )
+                : null,
+        [scene, frame]
+    );
     const projection = useMemo(
-        () => (scene && size.width > 0 ? createProjection(scene.viewport, size.width, size.height) : null),
-        [scene, size]
+        () => (viewport && size.width > 0 ? createProjection(viewport, size.width, size.height) : null),
+        [viewport, size]
     );
 
     // 画布尺寸跟随容器（ResizeObserver + devicePixelRatio，最多 2x 防高分屏浪费）
@@ -92,7 +104,7 @@ export function FreeLabStage() {
 
     useEffect(() => {
         const canvas = canvasRef.current;
-        if (!canvas || !scene || size.width <= 0 || size.height <= 0) return;
+        if (!canvas || !scene || !viewport || size.width <= 0 || size.height <= 0) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.max(1, Math.round(size.width * dpr));
         canvas.height = Math.max(1, Math.round(size.height * dpr));
@@ -104,12 +116,13 @@ export function FreeLabStage() {
             width: size.width,
             height: size.height,
             theme,
+            viewport,
             trails,
             perBodyReadouts: grouped.perBody,
             systemReadouts: grouped.system,
             selectedBodyId
         });
-    }, [scene, size, theme, trails, grouped, selectedBodyId]);
+    }, [scene, size, theme, trails, grouped, selectedBodyId, viewport]);
 
     // 唯一时间推进：rAF → advance(墙钟增量)。单个帧增量封顶 100 ms，避免切标签回来"瞬移"
     useEffect(() => {
@@ -150,9 +163,10 @@ export function FreeLabStage() {
         if (!body) return;
         const pointer = pointerOf(event);
         const model = projection.toModel(pointer.x, pointer.y);
+        // 视野随拖拽自动扩张，不再把物体夹在初始视口内（验收 D6）；这里只防极端值
         const clamped: Vector2D = {
-            x: Math.min(Math.max(model.x, scene.viewport.minX), scene.viewport.maxX),
-            y: Math.min(Math.max(model.y, scene.viewport.minY), scene.viewport.maxY)
+            x: Math.min(Math.max(model.x, -1000), 1000),
+            y: Math.min(Math.max(model.y, -1000), 1000)
         };
         if (drag.mode === 'move') {
             moveBodyLive(drag.bodyId, clamped);
@@ -197,6 +211,14 @@ export function FreeLabStage() {
                         拖拽设定初速
                     </button>
                 </div>
+                <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={fitContent}
+                    title="按当前轨迹与物体重新取景（复位视野）"
+                >
+                    适配内容
+                </button>
                 <span className="free-lab-stage-hint">
                     {drag?.mode === 'velocity' && ghostVelocity
                         ? `松手设定初速 v = (${ghostVelocity.x.toFixed(2)}, ${ghostVelocity.y.toFixed(2)}) m/s`

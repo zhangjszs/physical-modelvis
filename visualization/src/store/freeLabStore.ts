@@ -151,6 +151,10 @@ export interface FreeLabActions {
     shareLink: () => string;
     resetLab: () => void;
     dismissNotice: () => void;
+    /** 数值控件越界被夹取时的可见提示（验收 D4：不允许静默夹取） */
+    notifyAdjusted: (message: string) => void;
+    /** 重新取景：按当前配置重解并把视野复位到内容包围盒（验收 D6） */
+    fitContent: () => void;
 }
 
 export type FreeLabStore = FreeLabState & FreeLabActions;
@@ -163,6 +167,22 @@ export type FreeLabStore = FreeLabState & FreeLabActions;
 let controller: PlaybackController | null = null;
 /** 连续操作开始时的配置快照（非 null 表示正处于一次手势中） */
 let gestureSnapshot: FreeLabConfig | null = null;
+/**
+ * 最近一次有效的全局阻尼系数。
+ *
+ * 引擎契约要求 `damping.enabled === true` 时 `coefficient > 0`，所以勾选阻尼时必须
+ * 立刻给一个有效值（否则 `normalize` 拒绝 → 复选框"点了就弹回"，见验收 D1）。
+ * 取消勾选后再勾上应恢复用户上次调好的系数，而不是每次重置成默认值。
+ */
+let lastDampingCoefficient = 0.1;
+/**
+ * 数值控件越界提示的"待保留"文案。
+ *
+ * 顺序问题：`onClamp` 先于 `onChange` 触发，而 `onChange` 会走 `commit`，
+ * `commit` 成功时会把 notice 清空。若不中转，提示刚显示就被同一次提交抹掉
+ * （验收 D4 里"质量输入 0 无可见反馈"就是这个 bug）。这里让提示跨越一次提交。
+ */
+let pendingAdjustment: string | null = null;
 
 function storage(): Storage | null {
     try {
@@ -336,7 +356,10 @@ export const useFreeLabStore = create<FreeLabStore>()((set, get) => {
             solveNotice: outcome.solveNotice,
             playing: false,
             time,
-            configHash: FREE_LAB_CONFIG_CODEC.hash(config)
+            configHash: FREE_LAB_CONFIG_CODEC.hash(config),
+            // 误差表只对"产生它的那份配置"有效：配置或算法一变就清掉，避免误读旧表（验收 D2）
+            comparison: null,
+            comparisonError: null
         });
         syncRuntime({ config, simulation: outcome.simulation, time });
     };
@@ -364,7 +387,17 @@ export const useFreeLabStore = create<FreeLabStore>()((set, get) => {
             remember && gestureSnapshot === null
                 ? { undoStack: [...get().undoStack, previous].slice(-FREE_LAB_HISTORY_LIMIT), redoStack: [] }
                 : {};
-        set({ config, configHash: FREE_LAB_CONFIG_CODEC.hash(config), notice: null, ...history });
+        if (config.environment.damping.coefficient > 0) {
+            lastDampingCoefficient = config.environment.damping.coefficient;
+        }
+        const adjustment = pendingAdjustment;
+        pendingAdjustment = null;
+        set({
+            config,
+            configHash: FREE_LAB_CONFIG_CODEC.hash(config),
+            notice: adjustment ? { kind: 'info', message: adjustment } : null,
+            ...history
+        });
         if (resolve) {
             installSimulation(config, { solver: get().solver, substeps: get().substeps }, resetPlayhead);
             writeStoredConfig(storage(), config);
@@ -622,11 +655,20 @@ export const useFreeLabStore = create<FreeLabStore>()((set, get) => {
 
         setDamping: patch => {
             const state = get();
+            const current = state.config.environment.damping;
+            const merged: FreeLabDampingConfig = { ...current, ...patch };
+            // 勾选阻尼但系数还是 0/缺失 → 自动补一个有效系数（用户显式把系数改成 0 仍会被引擎拒绝）
+            const coefficient =
+                patch.enabled === true && patch.coefficient === undefined && !(merged.coefficient > 0)
+                    ? lastDampingCoefficient > 0
+                        ? lastDampingCoefficient
+                        : 0.1
+                    : merged.coefficient;
             commit({
                 ...state.config,
                 environment: {
                     ...state.config.environment,
-                    damping: { ...state.config.environment.damping, ...patch }
+                    damping: { ...merged, coefficient }
                 }
             });
         },
@@ -808,6 +850,17 @@ export const useFreeLabStore = create<FreeLabStore>()((set, get) => {
             }
         },
 
-        dismissNotice: () => set({ notice: null })
+        dismissNotice: () => set({ notice: null }),
+
+        notifyAdjusted: message => {
+            pendingAdjustment = message;
+            set({ notice: { kind: 'info', message } });
+        },
+
+        fitContent: () => {
+            const state = get();
+            installSimulation(state.config, { solver: state.solver, substeps: state.substeps }, true);
+            set({ notice: null });
+        }
     };
 });

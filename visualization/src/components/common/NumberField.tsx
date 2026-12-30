@@ -32,10 +32,17 @@ export interface NumberFieldProps {
     liveUpdate?: boolean;
     /** 禁用两个输入控件 */
     disabled?: boolean;
+    /**
+     * 越界回调（仅在 slider 模式下发生截断时触发）：`raw` 是用户原始输入，`clamped` 是落库值。
+     *
+     * 存在的意义：静默夹取会让"输入 0 却变成 0.1"这类行为无迹可查（见 WP07 增量 3 验收 D4）。
+     * 需要提示的调用方在这里给出可见反馈；不传则保持原有静默截断语义。
+     */
+    onClamp?: (raw: number, clamped: number) => void;
 }
 
 export function NumberField(props: NumberFieldProps) {
-    const { label, value, onChange, min, max, step, description, unit, disabled, scale } = props;
+    const { label, value, onChange, min, max, step, description, unit, disabled, scale, onClamp } = props;
     const sliderMode = typeof min === 'number' && typeof max === 'number';
     const safeValue = Number.isFinite(value) ? value : 0;
     const logScale = scale === 'log' && sliderMode && (min as number) > 0 && (max as number) > (min as number);
@@ -54,10 +61,12 @@ export function NumberField(props: NumberFieldProps) {
         return Math.round(((clamped - lo) / (hi - lo)) * LOG_STEPS);
     };
 
-    /** slider 模式统一回传：非法 → 0，再按 [min,max] 截断 */
+    /** slider 模式统一回传：非法 → 0，再按 [min,max] 截断；发生截断时通知调用方 */
     const emitClamped = (raw: number): void => {
         const base = Number.isFinite(raw) ? raw : 0;
-        onChange(min !== undefined && max !== undefined ? Math.max(min, Math.min(max, base)) : base);
+        const bounded = min !== undefined && max !== undefined ? Math.max(min, Math.min(max, base)) : base;
+        if (bounded !== base) onClamp?.(base, bounded);
+        onChange(bounded);
     };
 
     // 纯 number input 模式（无 min/max）：非有限值不回传，保持 CompositionLab 原语义
