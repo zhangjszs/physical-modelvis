@@ -1,5 +1,9 @@
 # 第三阶段独立验收报告 · WP06 + P2 合并结果（只读复审）
 
+> **更正（Delta 复核后，2026-12-30）**：本报告 §4.1 对 C12 的 FAIL 判定**已撤回**。
+> 复测证明修复前的代码在 **2D 模式**下导出即为 `_board.png`（826×413），当轮验收是在默认 **3D 器材模式**下点击导出（3D 回退图表属正确行为），因此"C12 死代码/恒不可达"的结论不成立。
+> 由此 **WP06 最终判定由 PARTIAL 更正为 PASS**，第三阶段可进入 WP07。详见 [STAGE3-DELTA-REVIEW.md](computer:///workspace/physical-modelvis-r9lozunh/deliverables/stage3-review/STAGE3-DELTA-REVIEW.md)。
+
 - 仓库：`physical-modelvis`（PhysVis）
 - 基线：`fa8d487`（本工作区 `/workspace/physical-modelvis-r9lozunh` 保持干净，未改动业务代码）
 - 被测补丁：`/home/trae/shared/stage3/merged/merged-cumulative.patch`（106 文件 / +16355 / −2187）
@@ -18,7 +22,7 @@
 | 分析侧 12 项能力 | **11 PASS + 1 FAIL**（第 12 项「2D 板截图导出」实际不可达，见 §4.1） |
 | 教学侧 24 节 × 12 段 | **PASS**（32/32 检查；1 处内容瑕疵见 §5.1） |
 | 回归（2D 180 组 / 3D 37 项 / α P2 两组） | **PASS** |
-| **WP06 判定** | **PARTIAL** —— 门禁与物理/教学闭环全部达标，12 项分析能力中「实验截图导出」在 2D 场景下退化 |
+| **WP06 判定** | ~~PARTIAL~~ → **PASS**（Delta 复核后更正：C12 的 FAIL 系验收方法误判，2D 导出本就可用） |
 | **第三阶段能否进入 WP07** | **可以进入**（无门禁、物理、教学阻断），但建议把 C12 修复作为 WP07 的首个提交 |
 
 ---
@@ -107,7 +111,7 @@
 | 11 | CSV 导出 | `projectile_analysis.csv` 37 513 B / 2012 行落盘；含元信息头（`# scene: projectile`、`# 游标`）、`项目,物理量,数值,单位,备注`、两点差值/割线斜率/积分/拟合、理论对照（含单位列）、`# === 曲线 x_t ===` 等原始曲线（表头 `时间 (s),水平位移 (m)`）；与 UI 拟合斜率 `14.1421` 交叉一致 | PASS |
 | 12 | 实验截图导出 | 点击后下载 `projectile_chart.png`（640×400 分析图表），**不是** 2D 板书；提示文案「3D 画布未开启 preserveDrawingBuffer，故导出图表」出现在纯 2D 场景 | **FAIL** |
 
-### 4.1 C12 缺陷（可复现、最小）
+### 4.1 C12「缺陷」——**结论已撤回（见文首更正）**
 
 - **现象**：任何场景（抛体 / 双缝干涉 / 单摆 / α 散射）点「导出截图」都得到 `*_chart.png`（分析图表），2D 板书永不被导出；提示还错误地归因为 3D。
 - **根因**：`visualization/src/components/analysis/AnalysisWorkbench.tsx:103` 的

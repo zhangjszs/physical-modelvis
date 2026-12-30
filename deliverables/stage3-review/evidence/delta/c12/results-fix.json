@@ -1,0 +1,30 @@
+{
+  "tag": "fix",
+  "baseUrl": "http://127.0.0.1:3000/",
+  "results": [
+    {
+      "id": "C12-1",
+      "name": "2D 模式导出 `_board.png`（合法 PNG、尺寸贴合板画布）",
+      "ok": true,
+      "detail": "文件 projectile_board.png · 826×413 · 板画布 826×413 · 提示「已导出 2D 板书截图」· data-render-mode=2d"
+    },
+    {
+      "id": "C12-2",
+      "name": "3D 模式回退图表，原因文案指向 preserveDrawingBuffer",
+      "ok": true,
+      "detail": "文件 projectile_chart.png · 640×400 · 提示「已导出分析图表截图（3D 画布未开启 preserveDrawingBuffer，无法直接截取）」· 与 2D 产物字节不同=true · data-render-mode=3d"
+    },
+    {
+      "id": "C12-3",
+      "name": "2D 产物与图表导出字节不同（非同一条码流）",
+      "ok": true,
+      "detail": "board 826×413 sha 164b3e275a vs chart 640×400 sha c85da1575d"
+    },
+    {
+      "id": "C12-4",
+      "name": "导出过程无 console/page error",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

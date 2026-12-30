@@ -1,0 +1,9 @@
+# 抛体运动 · 舞台 DOM 实测（同一探针对修复前/后两棵树）
+修复后 (fix, :3000)
+  3D 模式: {"mode":"3d","has3dStage":true,"has3dCanvas":true,"hasWrapper":false,"canvases":["826x690"]}
+  2D 模式: {"mode":"2d","has3dStage":false,"has3dCanvas":false,"hasWrapper":true,"canvases":["826x413"]}
+修复前 (old, :3100)
+  3D 模式: {"mode":null,"has3dStage":true,"has3dCanvas":true,"hasWrapper":false,"canvases":["826x690"]}
+  2D 模式: {"mode":null,"has3dStage":false,"has3dCanvas":false,"hasWrapper":true,"canvases":["826x413"]}
+结论：2D 模式下 `.projectile-3d-stage` 根本不存在，旧守卫在 2D 下并不会误判；
+      默认（进入场景）为 3D 模式，此时回退图表是正确行为。

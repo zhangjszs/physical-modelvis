@@ -1,0 +1,8 @@
+DIFF docs/plan.md
+DIFF README.md
+DIFF visualization/src/components/analysis/AnalysisWorkbench.tsx
+DIFF visualization/src/components/guidance/ClassroomScriptPanel.tsx
+DIFF visualization/src/components/workbench/SceneStage.tsx
+DIFF visualization/src/scenes/teachingFlow.ts
+DIFF visualization/tests/analysis/analysis-workbench.test.tsx
+DIFF visualization/tests/guidance/classroom-script-panel.test.tsx
