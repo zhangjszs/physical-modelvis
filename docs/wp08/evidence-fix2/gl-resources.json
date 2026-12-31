@@ -1,0 +1,602 @@
+{
+  "base": "http://127.0.0.1:4322/",
+  "switches": 300,
+  "dwellMs": 1200,
+  "warmup": 24,
+  "thresholds": {
+    "maxTextureGrowth": 6,
+    "maxFboGrowth": 6,
+    "heapBudgetMB": 8
+  },
+  "curve": [
+    {
+      "switches": 10,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 71,
+      "programs": 9,
+      "vertexArrays": 32
+    },
+    {
+      "switches": 20,
+      "textures": 13,
+      "framebuffers": 42,
+      "buffers": 112,
+      "programs": 7,
+      "vertexArrays": 43
+    },
+    {
+      "switches": 30,
+      "textures": 12,
+      "framebuffers": 42,
+      "buffers": 147,
+      "programs": 13,
+      "vertexArrays": 81
+    },
+    {
+      "switches": 40,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 133,
+      "programs": 15,
+      "vertexArrays": 76
+    },
+    {
+      "switches": 50,
+      "textures": 15,
+      "framebuffers": 42,
+      "buffers": 81,
+      "programs": 5,
+      "vertexArrays": 35
+    },
+    {
+      "switches": 60,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 61,
+      "programs": 5,
+      "vertexArrays": 25
+    },
+    {
+      "switches": 70,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 96,
+      "programs": 6,
+      "vertexArrays": 40
+    },
+    {
+      "switches": 80,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 32,
+      "programs": 5,
+      "vertexArrays": 11
+    },
+    {
+      "switches": 90,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 43,
+      "programs": 4,
+      "vertexArrays": 16
+    },
+    {
+      "switches": 100,
+      "textures": 10,
+      "framebuffers": 42,
+      "buffers": 209,
+      "programs": 10,
+      "vertexArrays": 128
+    },
+    {
+      "switches": 110,
+      "textures": 10,
+      "framebuffers": 42,
+      "buffers": 71,
+      "programs": 9,
+      "vertexArrays": 42
+    },
+    {
+      "switches": 120,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 203,
+      "programs": 4,
+      "vertexArrays": 96
+    },
+    {
+      "switches": 130,
+      "textures": 14,
+      "framebuffers": 42,
+      "buffers": 105,
+      "programs": 9,
+      "vertexArrays": 40
+    },
+    {
+      "switches": 140,
+      "textures": 15,
+      "framebuffers": 42,
+      "buffers": 115,
+      "programs": 4,
+      "vertexArrays": 52
+    },
+    {
+      "switches": 150,
+      "textures": 12,
+      "framebuffers": 42,
+      "buffers": 105,
+      "programs": 7,
+      "vertexArrays": 38
+    },
+    {
+      "switches": 160,
+      "textures": 12,
+      "framebuffers": 42,
+      "buffers": 114,
+      "programs": 9,
+      "vertexArrays": 42
+    },
+    {
+      "switches": 170,
+      "textures": 10,
+      "framebuffers": 42,
+      "buffers": 41,
+      "programs": 5,
+      "vertexArrays": 22
+    },
+    {
+      "switches": 180,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 125,
+      "programs": 11,
+      "vertexArrays": 69
+    },
+    {
+      "switches": 190,
+      "textures": 12,
+      "framebuffers": 42,
+      "buffers": 96,
+      "programs": 7,
+      "vertexArrays": 27
+    },
+    {
+      "switches": 200,
+      "textures": 14,
+      "framebuffers": 42,
+      "buffers": 100,
+      "programs": 7,
+      "vertexArrays": 35
+    },
+    {
+      "switches": 210,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 50,
+      "programs": 5,
+      "vertexArrays": 19
+    },
+    {
+      "switches": 220,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 46,
+      "programs": 5,
+      "vertexArrays": 27
+    },
+    {
+      "switches": 230,
+      "textures": 10,
+      "framebuffers": 42,
+      "buffers": 35,
+      "programs": 7,
+      "vertexArrays": 15
+    },
+    {
+      "switches": 240,
+      "textures": 10,
+      "framebuffers": 42,
+      "buffers": 61,
+      "programs": 4,
+      "vertexArrays": 24
+    },
+    {
+      "switches": 250,
+      "textures": 12,
+      "framebuffers": 42,
+      "buffers": 76,
+      "programs": 7,
+      "vertexArrays": 23
+    },
+    {
+      "switches": 260,
+      "textures": 14,
+      "framebuffers": 42,
+      "buffers": 80,
+      "programs": 10,
+      "vertexArrays": 25
+    },
+    {
+      "switches": 270,
+      "textures": 12,
+      "framebuffers": 42,
+      "buffers": 118,
+      "programs": 14,
+      "vertexArrays": 72
+    },
+    {
+      "switches": 280,
+      "textures": 10,
+      "framebuffers": 42,
+      "buffers": 41,
+      "programs": 4,
+      "vertexArrays": 14
+    },
+    {
+      "switches": 290,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 126,
+      "programs": 15,
+      "vertexArrays": 88
+    },
+    {
+      "switches": 300,
+      "textures": 11,
+      "framebuffers": 42,
+      "buffers": 63,
+      "programs": 10,
+      "vertexArrays": 35
+    }
+  ],
+  "errors": [],
+  "ok": true,
+  "sceneCount": 123,
+  "only": null,
+  "baseline": {
+    "counts": {
+      "contexts": 1,
+      "contextsLost": 0,
+      "buffers": 114,
+      "textures": 12,
+      "programs": 14,
+      "vertexArrays": 72,
+      "framebuffers": 42,
+      "draws": 2786
+    },
+    "heap": 10.98
+  },
+  "final": {
+    "counts": {
+      "contexts": 1,
+      "contextsLost": 0,
+      "buffers": 63,
+      "textures": 11,
+      "programs": 10,
+      "vertexArrays": 35,
+      "framebuffers": 42,
+      "draws": 31454
+    },
+    "heap": 15.53
+  },
+  "growth": {
+    "textures": -1,
+    "framebuffers": 0,
+    "buffers": -51,
+    "programs": -4,
+    "vertexArrays": -37,
+    "heapMB": 4.55
+  },
+  "gl": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "contexts": 1,
+  "contextsLost": 0,
+  "peaks": {
+    "textures": 15,
+    "framebuffers": 42
+  },
+  "soak": {
+    "minutes": 30,
+    "switches": 1179,
+    "curve": [
+      {
+        "minute": 0.6,
+        "switches": 25,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 1.1,
+        "switches": 50,
+        "textures": 9,
+        "framebuffers": 42
+      },
+      {
+        "minute": 2,
+        "switches": 75,
+        "textures": 14,
+        "framebuffers": 42
+      },
+      {
+        "minute": 2.9,
+        "switches": 100,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 3.6,
+        "switches": 125,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 4.5,
+        "switches": 150,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 5,
+        "switches": 175,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 5.8,
+        "switches": 200,
+        "textures": 14,
+        "framebuffers": 42
+      },
+      {
+        "minute": 6.4,
+        "switches": 225,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 7,
+        "switches": 250,
+        "textures": 13,
+        "framebuffers": 42
+      },
+      {
+        "minute": 7.6,
+        "switches": 275,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 8.1,
+        "switches": 300,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 8.9,
+        "switches": 325,
+        "textures": 14,
+        "framebuffers": 42
+      },
+      {
+        "minute": 9.5,
+        "switches": 350,
+        "textures": 14,
+        "framebuffers": 42
+      },
+      {
+        "minute": 10.1,
+        "switches": 375,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 10.7,
+        "switches": 400,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 11.3,
+        "switches": 425,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 11.9,
+        "switches": 450,
+        "textures": 17,
+        "framebuffers": 42
+      },
+      {
+        "minute": 12.5,
+        "switches": 475,
+        "textures": 12,
+        "framebuffers": 42
+      },
+      {
+        "minute": 13.2,
+        "switches": 500,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 13.8,
+        "switches": 525,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 14.4,
+        "switches": 550,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 15,
+        "switches": 575,
+        "textures": 14,
+        "framebuffers": 42
+      },
+      {
+        "minute": 15.6,
+        "switches": 600,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 16.3,
+        "switches": 625,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 16.8,
+        "switches": 650,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 17.6,
+        "switches": 675,
+        "textures": 9,
+        "framebuffers": 42
+      },
+      {
+        "minute": 18.1,
+        "switches": 700,
+        "textures": 15,
+        "framebuffers": 42
+      },
+      {
+        "minute": 18.7,
+        "switches": 725,
+        "textures": 12,
+        "framebuffers": 42
+      },
+      {
+        "minute": 19.3,
+        "switches": 750,
+        "textures": 12,
+        "framebuffers": 42
+      },
+      {
+        "minute": 19.9,
+        "switches": 775,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 20.7,
+        "switches": 800,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 21.3,
+        "switches": 825,
+        "textures": 12,
+        "framebuffers": 42
+      },
+      {
+        "minute": 21.9,
+        "switches": 850,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 22.4,
+        "switches": 875,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 23,
+        "switches": 900,
+        "textures": 15,
+        "framebuffers": 42
+      },
+      {
+        "minute": 23.7,
+        "switches": 925,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 24.4,
+        "switches": 950,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 24.9,
+        "switches": 975,
+        "textures": 12,
+        "framebuffers": 42
+      },
+      {
+        "minute": 25.5,
+        "switches": 1000,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 26.1,
+        "switches": 1025,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 26.8,
+        "switches": 1050,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 27.4,
+        "switches": 1075,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 28.1,
+        "switches": 1100,
+        "textures": 10,
+        "framebuffers": 42
+      },
+      {
+        "minute": 28.6,
+        "switches": 1125,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 29.2,
+        "switches": 1150,
+        "textures": 11,
+        "framebuffers": 42
+      },
+      {
+        "minute": 29.9,
+        "switches": 1175,
+        "textures": 11,
+        "framebuffers": 42
+      }
+    ],
+    "start": {
+      "textures": 11,
+      "framebuffers": 42
+    },
+    "end": {
+      "textures": 12,
+      "framebuffers": 42
+    },
+    "growth": {
+      "textures": 1,
+      "framebuffers": 0
+    }
+  }
+}

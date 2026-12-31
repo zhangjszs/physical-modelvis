@@ -1,0 +1,111 @@
+{
+  "base": "http://127.0.0.1:4323/",
+  "switches": 60,
+  "dwellMs": 1200,
+  "warmup": 24,
+  "thresholds": {
+    "maxTextureGrowth": 6,
+    "maxFboGrowth": 6,
+    "heapBudgetMB": 8
+  },
+  "curve": [
+    {
+      "switches": 10,
+      "textures": 14,
+      "framebuffers": 48,
+      "buffers": 71,
+      "programs": 9,
+      "vertexArrays": 32
+    },
+    {
+      "switches": 20,
+      "textures": 16,
+      "framebuffers": 48,
+      "buffers": 112,
+      "programs": 7,
+      "vertexArrays": 43
+    },
+    {
+      "switches": 30,
+      "textures": 19,
+      "framebuffers": 56,
+      "buffers": 147,
+      "programs": 13,
+      "vertexArrays": 81
+    },
+    {
+      "switches": 40,
+      "textures": 20,
+      "framebuffers": 60,
+      "buffers": 133,
+      "programs": 15,
+      "vertexArrays": 76
+    },
+    {
+      "switches": 50,
+      "textures": 25,
+      "framebuffers": 62,
+      "buffers": 81,
+      "programs": 5,
+      "vertexArrays": 35
+    },
+    {
+      "switches": 60,
+      "textures": 25,
+      "framebuffers": 70,
+      "buffers": 61,
+      "programs": 5,
+      "vertexArrays": 25
+    }
+  ],
+  "errors": [],
+  "ok": false,
+  "sceneCount": 123,
+  "only": null,
+  "baseline": {
+    "counts": {
+      "contexts": 1,
+      "contextsLost": 0,
+      "buffers": 114,
+      "textures": 14,
+      "programs": 14,
+      "vertexArrays": 72,
+      "framebuffers": 46,
+      "draws": 2786
+    },
+    "heap": 10.95
+  },
+  "final": {
+    "counts": {
+      "contexts": 1,
+      "contextsLost": 0,
+      "buffers": 61,
+      "textures": 25,
+      "programs": 5,
+      "vertexArrays": 25,
+      "framebuffers": 70,
+      "draws": 9453
+    },
+    "heap": 12.43
+  },
+  "growth": {
+    "textures": 11,
+    "framebuffers": 24,
+    "buffers": -53,
+    "programs": -9,
+    "vertexArrays": -47,
+    "heapMB": 1.48
+  },
+  "gl": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "contexts": 1,
+  "contextsLost": 0,
+  "peaks": {
+    "textures": 25,
+    "framebuffers": 70
+  },
+  "failure": "预热后 60 次切场 texture 增长 11 > 6（疑似泄漏）"
+}

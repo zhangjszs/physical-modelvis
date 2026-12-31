@@ -1,0 +1,168 @@
+{
+  "baseUrl": "http://127.0.0.1:4322/",
+  "toleranceS": 0.08,
+  "stallMs": 600,
+  "scenes": [
+    {
+      "scene": "α 粒子散射实验",
+      "samples": 84,
+      "clockReadings": 267,
+      "compared": 66,
+      "maxClockDiffS": 0.0050000000000000044,
+      "maxTotalDiffS": 0,
+      "maxChartDiffS": null,
+      "worst": {
+        "at": 12183.5,
+        "slider": 0.275,
+        "max": 5,
+        "disabled": false,
+        "canvasCurrent": 0.27,
+        "canvasTotal": 5,
+        "canvasAgeMs": 0.19999999972060323,
+        "chartCurrent": null
+      },
+      "last": {
+        "at": 13200,
+        "slider": 0.963,
+        "max": 5,
+        "disabled": false,
+        "canvasCurrent": 0.96,
+        "canvasTotal": 5,
+        "canvasAgeMs": 0.19999999972060323,
+        "chartCurrent": null
+      },
+      "clockWait": true,
+      "drawer": {
+        "opened": true,
+        "chartReady": false
+      },
+      "errors": [],
+      "time3D": {
+        "before": 0.963,
+        "after": 0.963
+      }
+    },
+    {
+      "scene": "单摆 (简谐运动)",
+      "samples": 83,
+      "clockReadings": 92,
+      "compared": 63,
+      "maxClockDiffS": 0,
+      "maxTotalDiffS": null,
+      "maxChartDiffS": 0.0040000000000000036,
+      "worst": {
+        "at": 7943,
+        "slider": 0.167,
+        "max": 10,
+        "disabled": false,
+        "canvasCurrent": 0.167,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.5,
+        "chartCurrent": 0.17
+      },
+      "last": {
+        "at": 8982.299999999814,
+        "slider": 0.967,
+        "max": 10,
+        "disabled": false,
+        "canvasCurrent": 0.967,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.2999999998137355,
+        "chartCurrent": 0.97
+      },
+      "clockWait": true,
+      "drawer": {
+        "opened": true,
+        "chartReady": true
+      },
+      "errors": [],
+      "time3D": {
+        "before": 0.967,
+        "after": 0.967
+      }
+    },
+    {
+      "scene": "抛体运动 (平抛+斜抛)",
+      "samples": 85,
+      "clockReadings": 95,
+      "compared": 67,
+      "maxClockDiffS": 0.0040000000000000036,
+      "maxTotalDiffS": null,
+      "maxChartDiffS": 0.0040000000000000036,
+      "worst": {
+        "at": 7318.199999999721,
+        "slider": 0.274,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "canvasCurrent": 0.27,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.39999999990686774,
+        "chartCurrent": 0.27
+      },
+      "last": {
+        "at": 8334.19999999972,
+        "slider": 0.963,
+        "max": 3.0212477109261133,
+        "disabled": false,
+        "canvasCurrent": 0.96,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.2999999998137355,
+        "chartCurrent": 0.96
+      },
+      "clockWait": true,
+      "drawer": {
+        "opened": true,
+        "chartReady": true
+      },
+      "errors": [],
+      "time3D": {
+        "before": 0.963,
+        "after": 0.963
+      }
+    },
+    {
+      "scene": "碰撞",
+      "samples": 86,
+      "clockReadings": 94,
+      "compared": 68,
+      "maxClockDiffS": 0,
+      "maxTotalDiffS": null,
+      "maxChartDiffS": 0.0050000000000000044,
+      "worst": {
+        "at": 7574,
+        "slider": 0.166,
+        "max": 3,
+        "disabled": false,
+        "canvasCurrent": 0.166,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.5,
+        "chartCurrent": 0.17
+      },
+      "last": {
+        "at": 8666.399999999907,
+        "slider": 0.972,
+        "max": 3,
+        "disabled": false,
+        "canvasCurrent": 0.972,
+        "canvasTotal": null,
+        "canvasAgeMs": 0.3000000002793968,
+        "chartCurrent": 0.97
+      },
+      "clockWait": true,
+      "drawer": {
+        "opened": true,
+        "chartReady": true
+      },
+      "errors": [],
+      "time3D": {
+        "before": 0.972,
+        "after": 0.972
+      }
+    }
+  ],
+  "partials": [
+    "α 粒子散射实验：数据抽屉已打开但图表无时间标签，图表游标一致性未验证"
+  ],
+  "ok": true,
+  "partial": true
+}

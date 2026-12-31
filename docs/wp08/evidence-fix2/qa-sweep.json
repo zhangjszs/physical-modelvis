@@ -1,0 +1,3950 @@
+{
+  "base": "http://127.0.0.1:5199/",
+  "at": "2026-12-31T00:43:36.970Z",
+  "strict": "error",
+  "session": {
+    "continuous": false,
+    "reloads": 6,
+    "documentsLoaded": 7,
+    "stageContextFindings": []
+  },
+  "perf": {
+    "tier": "nightly",
+    "scenes": 30,
+    "heap": {
+      "baselineMB": 19.7,
+      "finalMB": 20.2,
+      "deltaMB": 0.5,
+      "budgetMB": 12,
+      "ok": true
+    },
+    "switchTime": {
+      "budgetMs": 10000,
+      "maxMs": 2899,
+      "readyMisses": 0,
+      "breached": [],
+      "ok": true
+    },
+    "times": [
+      {
+        "name": "抛体运动 (平抛+斜抛)",
+        "ms": 951
+      },
+      {
+        "name": "自由落体",
+        "ms": 1033
+      },
+      {
+        "name": "竖直运动（自由落体/上抛）",
+        "ms": 899
+      },
+      {
+        "name": "斜面运动",
+        "ms": 965
+      },
+      {
+        "name": "碰撞",
+        "ms": 998
+      },
+      {
+        "name": "弹簧振子",
+        "ms": 999
+      },
+      {
+        "name": "匀强电场",
+        "ms": 1049
+      },
+      {
+        "name": "匀强磁场",
+        "ms": 2316
+      },
+      {
+        "name": "电磁复合场",
+        "ms": 1097
+      },
+      {
+        "name": "单摆 (简谐运动)",
+        "ms": 900
+      },
+      {
+        "name": "机械波 (横波/纵波/干涉)",
+        "ms": 1098
+      },
+      {
+        "name": "LC 电磁振荡",
+        "ms": 965
+      },
+      {
+        "name": "匀速圆周运动 (向心力)",
+        "ms": 1015
+      },
+      {
+        "name": "万有引力与航天 (卫星轨道)",
+        "ms": 914
+      },
+      {
+        "name": "光电效应 (爱因斯坦方程)",
+        "ms": 1869
+      },
+      {
+        "name": "气垫导轨测速度",
+        "ms": 2628
+      },
+      {
+        "name": "胡克定律 F=kx",
+        "ms": 998
+      },
+      {
+        "name": "牛顿第二定律 F=ma",
+        "ms": 899
+      },
+      {
+        "name": "力的合成 (平行四边形定则)",
+        "ms": 1333
+      },
+      {
+        "name": "机械能守恒定律 (动能↔势能)",
+        "ms": 1031
+      },
+      {
+        "name": "伽利略斜面理想实验",
+        "ms": 900
+      },
+      {
+        "name": "电阻定律 (R=ρ·L/S)",
+        "ms": 967
+      },
+      {
+        "name": "光的折射定律 (Snell)",
+        "ms": 2145
+      },
+      {
+        "name": "理想气体状态方程",
+        "ms": 2899
+      },
+      {
+        "name": "牛顿第一定律 (惯性)",
+        "ms": 1041
+      },
+      {
+        "name": "牛顿管 (真空 vs 空气)",
+        "ms": 2321
+      },
+      {
+        "name": "打点计时器测瞬时速度",
+        "ms": 922
+      },
+      {
+        "name": "测反应时间",
+        "ms": 910
+      },
+      {
+        "name": "惯性实验 (棋子/鸡蛋/小车)",
+        "ms": 998
+      },
+      {
+        "name": "超重与失重 (电梯台秤)",
+        "ms": 2371
+      }
+    ],
+    "problems": [],
+    "consoleErrorsDuringPass": 0,
+    "errors": []
+  },
+  "ocr": {
+    "checked": true,
+    "opened": true,
+    "healthShown": true,
+    "closed": true,
+    "errorCount": 0,
+    "findings": []
+  },
+  "results": [
+    {
+      "index": 1,
+      "name": "抛体运动 (平抛+斜抛)",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.554,
+          "pausedAt": 0.554,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3.0212477109261133,
+          "actual": 3.021
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "自由落体",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "竖直运动（自由落体/上抛）",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "斜面运动",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.467,
+          "pausedAt": 0.467,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name": "碰撞",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.465,
+          "pausedAt": 0.465,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name": "弹簧振子",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.465,
+          "pausedAt": 0.465,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name": "匀强电场",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.467,
+          "pausedAt": 0.467,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1.5,
+          "actual": 1.5
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "name": "匀强磁场",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.269099999999995,
+          "pausedAt": 0.269099999999995,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 0.3,
+          "actual": 0.299999999999994
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "name": "电磁复合场",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.099900000000002,
+          "pausedAt": 0.099900000000002,
+          "stop": "ended"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 0.1,
+          "actual": 0.099900000000002
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "name": "单摆 (简谐运动)",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "skip",
+            "reason": "无参数滑块"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (10)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.467,
+          "pausedAt": 0.467,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 10,
+          "actual": 10
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "name": "机械波 (横波/纵波/干涉)",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.469,
+          "pausedAt": 0.469,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "name": "LC 电磁振荡",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "name": "匀速圆周运动 (向心力)",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.461,
+          "pausedAt": 0.461,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6.283185307179585,
+          "actual": 6.283
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "name": "万有引力与航天 (卫星轨道)",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 7200,
+          "actual": 7200
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "name": "光电效应 (爱因斯坦方程)",
+      "worst": "ERROR",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "blocked",
+        "reason": "播放按钮 2 s 内不可点击：locator.click: Timeout 2000ms exceeded."
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        },
+        {
+          "level": "ERROR",
+          "kind": "playback-blocked",
+          "text": "播放按钮 2 s 内不可点击：locator.click: Timeout 2000ms exceeded."
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "name": "气垫导轨测速度",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.467,
+          "pausedAt": 0.467,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 2,
+          "actual": 2
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "name": "胡克定律 F=kx",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.464,
+          "pausedAt": 0.464,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 4,
+          "actual": 4
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "name": "牛顿第二定律 F=ma",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "name": "力的合成 (平行四边形定则)",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.36,
+          "pausedAt": 0.36,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1,
+          "actual": 1
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "name": "机械能守恒定律 (动能↔势能)",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "skip",
+            "reason": "无参数滑块"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (1.428)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.463,
+          "pausedAt": 0.463,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1.4285714285714286,
+          "actual": 1.428
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "name": "伽利略斜面理想实验",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.462,
+          "pausedAt": 0.462,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1.9035079029052513,
+          "actual": 1.903
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "name": "电阻定律 (R=ρ·L/S)",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.464,
+          "pausedAt": 0.464,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "name": "光的折射定律 (Snell)",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.162,
+          "pausedAt": 0.162,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "name": "理想气体状态方程",
+      "worst": "OK",
+      "params": 0,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.265,
+          "pausedAt": 0.265,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": [
+        {
+          "level": "INFO",
+          "kind": "clipped",
+          "text": "visually-hidden \"选择教学段\" +79px"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "name": "牛顿第一定律 (惯性)",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.463,
+          "pausedAt": 0.463,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 26,
+      "name": "牛顿管 (真空 vs 空气)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.265,
+          "pausedAt": 0.265,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 2,
+          "actual": 2
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 27,
+      "name": "打点计时器测瞬时速度",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 0.78,
+          "actual": 0.78
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 28,
+      "name": "测反应时间",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.468,
+          "pausedAt": 0.468,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1,
+          "actual": 1
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 29,
+      "name": "惯性实验 (棋子/鸡蛋/小车)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.464,
+          "pausedAt": 0.464,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 30,
+      "name": "超重与失重 (电梯台秤)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "pass",
+            "reason": "参数「电梯运动阶段」→ 读数随动且还原归位"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (4)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.264,
+          "pausedAt": 0.264,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 4,
+          "actual": 4
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 31,
+      "name": "悬挂法确定重心",
+      "worst": "OK",
+      "params": 2,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.262,
+          "pausedAt": 0.262,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 32,
+      "name": "光杠杆放大微小形变",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.465,
+          "pausedAt": 0.465,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 33,
+      "name": "游标卡尺读数",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.567,
+          "pausedAt": 0.567,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 34,
+      "name": "螺旋测微器读数",
+      "worst": "OK",
+      "params": 2,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.562,
+          "pausedAt": 0.562,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 35,
+      "name": "多用电表 (选档读数)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.565,
+          "pausedAt": 0.565,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 36,
+      "name": "牛顿第三定律",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.46,
+          "pausedAt": 0.46,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 37,
+      "name": "滑动摩擦力 f=μN",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.464,
+          "pausedAt": 0.464,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 4,
+          "actual": 4
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 38,
+      "name": "曲线运动速度方向",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.465,
+          "pausedAt": 0.465,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1,
+          "actual": 1
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 39,
+      "name": "曲线运动条件",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 40,
+      "name": "运动的合成与分解",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "pass",
+            "reason": "参数「水平速度 vx」→ 读数随动且还原归位"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (3)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.265,
+          "pausedAt": 0.265,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 41,
+      "name": "传动方式 (皮带/齿轮/摩擦轮/同轴)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.46,
+          "pausedAt": 0.46,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 2,
+          "actual": 2
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 42,
+      "name": "竖直圆周最高点条件",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.464,
+          "pausedAt": 0.464,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 43,
+      "name": "离心现象",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 44,
+      "name": "卡文迪什扭秤测 G",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.164,
+          "pausedAt": 0.164,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1,
+          "actual": 1
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 45,
+      "name": "月地检验 (牛顿)",
+      "worst": "OK",
+      "params": 1,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.567,
+          "pausedAt": 0.567,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1,
+          "actual": 1
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 46,
+      "name": "动能定理 W = ΔEk",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.465,
+          "pausedAt": 0.465,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 47,
+      "name": "电场线分布",
+      "worst": "OK",
+      "params": 7,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.56,
+          "pausedAt": 0.56,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 48,
+      "name": "电流的磁场",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.463,
+          "pausedAt": 0.463,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 49,
+      "name": "直流电路分析 (串并联)",
+      "worst": "OK",
+      "params": 7,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.463,
+          "pausedAt": 0.463,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 50,
+      "name": "小灯泡伏安特性",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "pass",
+            "reason": "参数「电动势 E」→ 读数随动且还原归位"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (6)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.462,
+          "pausedAt": 0.462,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 51,
+      "name": "电容充放电 (RC 暂态电路)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.468,
+          "pausedAt": 0.468,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 52,
+      "name": "平行板电容器因素 (C=εr·S/4πkd)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.168,
+          "pausedAt": 0.168,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 53,
+      "name": "路端电压与负载 (U=E−Ir)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.457,
+          "pausedAt": 0.457,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 54,
+      "name": "静电感应 (近/远端感应电荷)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.168,
+          "pausedAt": 0.168,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1.5,
+          "actual": 1.5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 55,
+      "name": "验电器 (箔片张角 vs 电量)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.166,
+          "pausedAt": 0.166,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 56,
+      "name": "探究电荷间作用力 (库仑定律)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.568,
+          "pausedAt": 0.568,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 57,
+      "name": "静电屏蔽 (接地 vs 不接地)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.261,
+          "pausedAt": 0.261,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 58,
+      "name": "法拉第圆筒 (内表面电荷=0)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.464,
+          "pausedAt": 0.464,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 59,
+      "name": "安培力因素 (F=BIL·sinθ)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.458,
+          "pausedAt": 0.458,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 60,
+      "name": "赫兹电磁波实验 (LC振荡+驻波)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "pass",
+            "reason": "参数「振荡频率 f」→ 读数随动且还原归位"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (6)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 61,
+      "name": "双缝干涉 (杨氏实验)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.56,
+          "pausedAt": 0.56,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 62,
+      "name": "动量定理与反冲",
+      "worst": "OK",
+      "params": 7,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.464,
+          "pausedAt": 0.464,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 3,
+          "actual": 3
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 63,
+      "name": "声音波形 (纯音+复合)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.05,
+          "pausedAt": 0.05,
+          "stop": "ended"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 0.05,
+          "actual": 0.05
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 64,
+      "name": "水波衍射 (遇障碍物)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.461,
+          "pausedAt": 0.461,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1,
+          "actual": 1
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 65,
+      "name": "声波干涉 (双喇叭)",
+      "worst": "OK",
+      "params": 7,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.563,
+          "pausedAt": 0.563,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 10,
+          "actual": 10
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 66,
+      "name": "多普勒效应 (声源运动)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.465,
+          "pausedAt": 0.465,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 10,
+          "actual": 10
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 67,
+      "name": "薄膜干涉 (等厚)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.564,
+          "pausedAt": 0.564,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 10,
+          "actual": 10
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 68,
+      "name": "全息照相 (干涉记录)",
+      "worst": "OK",
+      "params": 7,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.459,
+          "pausedAt": 0.459,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1,
+          "actual": 1
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 69,
+      "name": "单缝衍射 (光强分布)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.561,
+          "pausedAt": 0.561,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 70,
+      "name": "光栅衍射 (光栅方程)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "pass",
+            "reason": "参数「光栅常数 d」→ 读数随动且还原归位"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (10)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.561,
+          "pausedAt": 0.561,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 10,
+          "actual": 10
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 71,
+      "name": "偏振光 (马吕斯定律)",
+      "worst": "OK",
+      "params": 7,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.566,
+          "pausedAt": 0.566,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 10,
+          "actual": 10
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 72,
+      "name": "受迫振动 (频率响应)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.265,
+          "pausedAt": 0.265,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 20,
+          "actual": 20
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 73,
+      "name": "共振曲线 (幅-频)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.263,
+          "pausedAt": 0.263,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 74,
+      "name": "双单摆步调比较",
+      "worst": "OK",
+      "params": 7,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.462,
+          "pausedAt": 0.462,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 10,
+          "actual": 10
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 75,
+      "name": "小球 x-t 图像 (简谐运动)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 10,
+          "actual": 10
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 76,
+      "name": "全反射与光导",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.26,
+          "pausedAt": 0.26,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 77,
+      "name": "平抛碰撞 (验证动量守恒)",
+      "worst": "OK",
+      "params": 7,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.36,
+          "pausedAt": 0.36,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 0.40406101782088427,
+          "actual": 0.404
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 78,
+      "name": "安培力与洛伦兹力",
+      "worst": "OK",
+      "params": 8,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.459,
+          "pausedAt": 0.459,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 79,
+      "name": "电磁感应 (法拉第定律)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.566,
+          "pausedAt": 0.566,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 80,
+      "name": "交变电流与变压器 (选必二§3)",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "pass",
+            "reason": "参数「峰值电动势 Eₘ」→ 读数随动且还原归位"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (6)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.566,
+          "pausedAt": 0.566,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 81,
+      "name": "电流天平 (安培力测量)",
+      "worst": "OK",
+      "params": 7,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.462,
+          "pausedAt": 0.462,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 82,
+      "name": "涡流现象 (阻尼摆动)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.562,
+          "pausedAt": 0.562,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 10,
+          "actual": 10
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 83,
+      "name": "电磁阻尼/驱动",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.567,
+          "pausedAt": 0.567,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 84,
+      "name": "互感现象 (双线圈)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.199800000000005,
+          "pausedAt": 0.199800000000005,
+          "stop": "ended"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 0.2,
+          "actual": 0.199800000000005
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 85,
+      "name": "自感现象 (断电自感)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.5,
+          "pausedAt": 0.5,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 0.5,
+          "actual": 0.5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 86,
+      "name": "电磁波发射接收",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.462,
+          "pausedAt": 0.462,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 87,
+      "name": "电磁波谱 (频段分布)",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.562,
+          "pausedAt": 0.562,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 88,
+      "name": "霍尔元件 (VH-IS)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.263,
+          "pausedAt": 0.263,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 89,
+      "name": "干簧管 (磁控开关)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.564,
+          "pausedAt": 0.564,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1,
+          "actual": 1
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 90,
+      "name": "热敏电阻 (R-T特性)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "pass",
+            "reason": "参数「当前温度 T」→ 读数随动且还原归位"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (6)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.561,
+          "pausedAt": 0.561,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 91,
+      "name": "光敏电阻 (R-L特性)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.562,
+          "pausedAt": 0.562,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 92,
+      "name": "电阻应变片 (惠斯通电桥)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.565,
+          "pausedAt": 0.565,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 93,
+      "name": "门窗防盗报警 (磁控)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.566,
+          "pausedAt": 0.566,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 94,
+      "name": "光控开关 (光敏+继电器)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.465,
+          "pausedAt": 0.465,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 95,
+      "name": "玻尔氢原子模型 (能级与光谱)",
+      "worst": "WARN",
+      "params": 2,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "fail",
+        "reason": "找不到可用的主时间轴、播放或重置按钮"
+      },
+      "findings": [
+        {
+          "level": "WARN",
+          "kind": "playback",
+          "text": "找不到可用的主时间轴、播放或重置按钮"
+        }
+      ]
+    },
+    {
+      "index": 96,
+      "name": "玻尔氢原子模型 (轨道能级)",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.567,
+          "pausedAt": 0.567,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 2,
+          "actual": 2
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 97,
+      "name": "放射性衰变 (云室径迹)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.561,
+          "pausedAt": 0.561,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 39,
+          "actual": 39
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 98,
+      "name": "盖革计数器",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.467,
+          "pausedAt": 0.467,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 39,
+          "actual": 39
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 99,
+      "name": "扩散现象 (浓度梯度)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.266,
+          "pausedAt": 0.266,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 100,
+      "name": "布朗运动 (微粒抖动)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "pass",
+            "reason": "参数「微粒半径 r」→ 读数随动且还原归位"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (5)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.264,
+          "pausedAt": 0.264,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 101,
+      "name": "分子力曲线 (F-r)",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.459,
+          "pausedAt": 0.459,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 102,
+      "name": "液体混合 (扩散)",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.165,
+          "pausedAt": 0.165,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 103,
+      "name": "油膜法测分子直径",
+      "worst": "WARN",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "fail",
+        "reason": "找不到可用的主时间轴、播放或重置按钮"
+      },
+      "findings": [
+        {
+          "level": "WARN",
+          "kind": "playback",
+          "text": "找不到可用的主时间轴、播放或重置按钮"
+        }
+      ]
+    },
+    {
+      "index": 104,
+      "name": "熔化/凝固曲线 (T-t)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.267,
+          "pausedAt": 0.267,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1200,
+          "actual": 1200
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 105,
+      "name": "表面张力 (膜收缩)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.264,
+          "pausedAt": 0.264,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 106,
+      "name": "毛细现象 (液面升降)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.264,
+          "pausedAt": 0.264,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 107,
+      "name": "润湿/不润湿 (接触角)",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.167,
+          "pausedAt": 0.167,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 108,
+      "name": "液晶 (光学各向异性)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.164,
+          "pausedAt": 0.164,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 109,
+      "name": "探究做功与内能关系 (机械功)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.166,
+          "pausedAt": 0.166,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 110,
+      "name": "探究做功与内能关系 (电功)",
+      "worst": "OK",
+      "params": 5,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "pass",
+            "reason": "参数「电源电压 U」→ 读数随动且还原归位"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (6)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.161,
+          "pausedAt": 0.161,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 111,
+      "name": "绝热压缩 (气体点火)",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.165,
+          "pausedAt": 0.165,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 112,
+      "name": "热传递 (三种模式对比)",
+      "worst": "OK",
+      "params": 6,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.462,
+          "pausedAt": 0.462,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 60,
+          "actual": 60
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 113,
+      "name": "能量转化 (能量守恒)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.463,
+          "pausedAt": 0.463,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 114,
+      "name": "永动机不可能 (热二律)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.165,
+          "pausedAt": 0.165,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 6,
+          "actual": 6
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 115,
+      "name": "热力学方向性 (热二定律)",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.463,
+          "pausedAt": 0.463,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 116,
+      "name": "α 粒子散射实验",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.467,
+          "pausedAt": 0.467,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 5,
+          "actual": 5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 117,
+      "name": "黑体辐射",
+      "worst": "OK",
+      "params": 2,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.465,
+          "pausedAt": 0.465,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 2,
+          "actual": 2
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 118,
+      "name": "电子衍射",
+      "worst": "WARN",
+      "params": 2,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "fail",
+        "reason": "找不到可用的主时间轴、播放或重置按钮"
+      },
+      "findings": [
+        {
+          "level": "WARN",
+          "kind": "playback",
+          "text": "找不到可用的主时间轴、播放或重置按钮"
+        }
+      ]
+    },
+    {
+      "index": 119,
+      "name": "放射线磁场偏转",
+      "worst": "OK",
+      "params": 4,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.466,
+          "pausedAt": 0.466,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 0.5,
+          "actual": 0.5
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 120,
+      "name": "衰变统计规律",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": true,
+          "paramFollowsDiag": {
+            "verdict": "pass",
+            "reason": "参数「平均计数 N̄」→ 读数随动且还原归位"
+          },
+          "timelineFollowsTime": {
+            "verdict": "pass",
+            "reason": "时间轴 → 读数随动 (0.49)"
+          }
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.49,
+          "pausedAt": 0.49,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 0.49,
+          "actual": 0.49
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 121,
+      "name": "宇宙射线",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.45,
+          "pausedAt": 0.45,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 0.45,
+          "actual": 0.45
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 122,
+      "name": "中子发现 (查德威克实验)",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.564,
+          "pausedAt": 0.564,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1.4000000000000001,
+          "actual": 1.4
+        }
+      },
+      "findings": []
+    },
+    {
+      "index": 123,
+      "name": "核裂变链式反应",
+      "worst": "OK",
+      "params": 3,
+      "drawer": {
+        "opened": true,
+        "skipped": false,
+        "interaction": {
+          "sampled": false
+        }
+      },
+      "playback": {
+        "verdict": "pass",
+        "play": {
+          "ok": true,
+          "from": 0,
+          "to": 0.563,
+          "pausedAt": 0.563,
+          "stop": "paused"
+        },
+        "seekEnd": {
+          "ok": true,
+          "target": 1,
+          "actual": 1
+        }
+      },
+      "findings": []
+    }
+  ]
+}
